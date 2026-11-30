@@ -12,6 +12,13 @@ func (e AgentVersionListObject) ToPointer() *AgentVersionListObject {
 	return &e
 }
 
+// AgentVersionListObjectValues returns every known AgentVersionListObject value in schema order.
+func AgentVersionListObjectValues() []AgentVersionListObject {
+	return []AgentVersionListObject{
+		AgentVersionListObjectList,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentVersionListObject) IsExact() bool {
 	if e != nil {

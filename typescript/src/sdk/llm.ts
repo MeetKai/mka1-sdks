@@ -3,6 +3,7 @@
  */
 
 import { ClientSDK } from "../lib/sdks.js";
+import { Audio } from "./audio.js";
 import { Batches } from "./batches.js";
 import { Chat } from "./chat.js";
 import { Classify } from "./classify.js";
@@ -31,6 +32,11 @@ export class Llm extends ClientSDK {
   private _audit?: SDKLlmAudit;
   get audit(): SDKLlmAudit {
     return (this._audit ??= new SDKLlmAudit(this._options));
+  }
+
+  private _audio?: Audio;
+  get audio(): Audio {
+    return (this._audio ??= new Audio(this._options));
   }
 
   private _batches?: Batches;

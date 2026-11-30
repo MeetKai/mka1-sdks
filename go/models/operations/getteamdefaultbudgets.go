@@ -35,6 +35,20 @@ func (e GetTeamDefaultBudgetsScope) ToPointer() *GetTeamDefaultBudgetsScope {
 	return &e
 }
 
+// GetTeamDefaultBudgetsScopeValues returns every known GetTeamDefaultBudgetsScope value in schema order.
+func GetTeamDefaultBudgetsScopeValues() []GetTeamDefaultBudgetsScope {
+	return []GetTeamDefaultBudgetsScope{
+		GetTeamDefaultBudgetsScopeOrg,
+		GetTeamDefaultBudgetsScopeApikey,
+		GetTeamDefaultBudgetsScopeUser,
+		GetTeamDefaultBudgetsScopeTeam,
+		GetTeamDefaultBudgetsScopeExternalUser,
+		GetTeamDefaultBudgetsScopeUserDefault,
+		GetTeamDefaultBudgetsScopeTeamDefault,
+		GetTeamDefaultBudgetsScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetTeamDefaultBudgetsScope) IsExact() bool {
 	if e != nil {
@@ -55,6 +69,14 @@ const (
 
 func (e GetTeamDefaultBudgetsOwner) ToPointer() *GetTeamDefaultBudgetsOwner {
 	return &e
+}
+
+// GetTeamDefaultBudgetsOwnerValues returns every known GetTeamDefaultBudgetsOwner value in schema order.
+func GetTeamDefaultBudgetsOwnerValues() []GetTeamDefaultBudgetsOwner {
+	return []GetTeamDefaultBudgetsOwner{
+		GetTeamDefaultBudgetsOwnerCluster,
+		GetTeamDefaultBudgetsOwnerOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -80,6 +102,15 @@ func (e GetTeamDefaultBudgetsPeriod) ToPointer() *GetTeamDefaultBudgetsPeriod {
 	return &e
 }
 
+// GetTeamDefaultBudgetsPeriodValues returns every known GetTeamDefaultBudgetsPeriod value in schema order.
+func GetTeamDefaultBudgetsPeriodValues() []GetTeamDefaultBudgetsPeriod {
+	return []GetTeamDefaultBudgetsPeriod{
+		GetTeamDefaultBudgetsPeriodDaily,
+		GetTeamDefaultBudgetsPeriodWeekly,
+		GetTeamDefaultBudgetsPeriodMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetTeamDefaultBudgetsPeriod) IsExact() bool {
 	if e != nil {
@@ -100,6 +131,14 @@ const (
 
 func (e GetTeamDefaultBudgetsAction) ToPointer() *GetTeamDefaultBudgetsAction {
 	return &e
+}
+
+// GetTeamDefaultBudgetsActionValues returns every known GetTeamDefaultBudgetsAction value in schema order.
+func GetTeamDefaultBudgetsActionValues() []GetTeamDefaultBudgetsAction {
+	return []GetTeamDefaultBudgetsAction{
+		GetTeamDefaultBudgetsActionAlert,
+		GetTeamDefaultBudgetsActionBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

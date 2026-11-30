@@ -19,6 +19,14 @@ const (
 func (e QuotaPeriodRequest) ToPointer() *QuotaPeriodRequest {
 	return &e
 }
+
+// QuotaPeriodRequestValues returns every known QuotaPeriodRequest value in schema order.
+func QuotaPeriodRequestValues() []QuotaPeriodRequest {
+	return []QuotaPeriodRequest{
+		QuotaPeriodRequestDay,
+		QuotaPeriodRequestMonth,
+	}
+}
 func (e *QuotaPeriodRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -110,6 +118,14 @@ const (
 
 func (e UpdateOrgQuotaQuotaPeriodResponse) ToPointer() *UpdateOrgQuotaQuotaPeriodResponse {
 	return &e
+}
+
+// UpdateOrgQuotaQuotaPeriodResponseValues returns every known UpdateOrgQuotaQuotaPeriodResponse value in schema order.
+func UpdateOrgQuotaQuotaPeriodResponseValues() []UpdateOrgQuotaQuotaPeriodResponse {
+	return []UpdateOrgQuotaQuotaPeriodResponse{
+		UpdateOrgQuotaQuotaPeriodResponseDay,
+		UpdateOrgQuotaQuotaPeriodResponseMonth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

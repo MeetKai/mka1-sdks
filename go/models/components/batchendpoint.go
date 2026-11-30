@@ -19,6 +19,16 @@ const (
 func (e BatchEndpoint) ToPointer() *BatchEndpoint {
 	return &e
 }
+
+// BatchEndpointValues returns every known BatchEndpoint value in schema order.
+func BatchEndpointValues() []BatchEndpoint {
+	return []BatchEndpoint{
+		BatchEndpointRootV1ChatCompletions,
+		BatchEndpointRootV1Responses,
+		BatchEndpointRootV1Embeddings,
+		BatchEndpointRootV1ImagesGenerations,
+	}
+}
 func (e *BatchEndpoint) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -30,6 +30,15 @@ func (e GetOrgTokenQuotaPeriod) ToPointer() *GetOrgTokenQuotaPeriod {
 	return &e
 }
 
+// GetOrgTokenQuotaPeriodValues returns every known GetOrgTokenQuotaPeriod value in schema order.
+func GetOrgTokenQuotaPeriodValues() []GetOrgTokenQuotaPeriod {
+	return []GetOrgTokenQuotaPeriod{
+		GetOrgTokenQuotaPeriodMinute,
+		GetOrgTokenQuotaPeriodDay,
+		GetOrgTokenQuotaPeriodMonth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetOrgTokenQuotaPeriod) IsExact() bool {
 	if e != nil {

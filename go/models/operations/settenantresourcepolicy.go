@@ -19,6 +19,14 @@ const (
 func (e SetTenantResourcePolicyScope) ToPointer() *SetTenantResourcePolicyScope {
 	return &e
 }
+
+// SetTenantResourcePolicyScopeValues returns every known SetTenantResourcePolicyScope value in schema order.
+func SetTenantResourcePolicyScopeValues() []SetTenantResourcePolicyScope {
+	return []SetTenantResourcePolicyScope{
+		SetTenantResourcePolicyScopeOrganization,
+		SetTenantResourcePolicyScopeTeam,
+	}
+}
 func (e *SetTenantResourcePolicyScope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

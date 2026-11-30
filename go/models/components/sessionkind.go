@@ -14,6 +14,15 @@ func (e SessionKind) ToPointer() *SessionKind {
 	return &e
 }
 
+// SessionKindValues returns every known SessionKind value in schema order.
+func SessionKindValues() []SessionKind {
+	return []SessionKind{
+		SessionKindStandard,
+		SessionKindBrowser,
+		SessionKindCodingHarness,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SessionKind) IsExact() bool {
 	if e != nil {

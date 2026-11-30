@@ -13,6 +13,14 @@ func (e RegistryModelOrigin) ToPointer() *RegistryModelOrigin {
 	return &e
 }
 
+// RegistryModelOriginValues returns every known RegistryModelOrigin value in schema order.
+func RegistryModelOriginValues() []RegistryModelOrigin {
+	return []RegistryModelOrigin{
+		RegistryModelOriginAPI,
+		RegistryModelOriginYaml,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RegistryModelOrigin) IsExact() bool {
 	if e != nil {

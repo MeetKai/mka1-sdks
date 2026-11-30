@@ -17,6 +17,17 @@ func (e VectorStoreConnectorRunTrigger) ToPointer() *VectorStoreConnectorRunTrig
 	return &e
 }
 
+// VectorStoreConnectorRunTriggerValues returns every known VectorStoreConnectorRunTrigger value in schema order.
+func VectorStoreConnectorRunTriggerValues() []VectorStoreConnectorRunTrigger {
+	return []VectorStoreConnectorRunTrigger{
+		VectorStoreConnectorRunTriggerSchedule,
+		VectorStoreConnectorRunTriggerManual,
+		VectorStoreConnectorRunTriggerCreated,
+		VectorStoreConnectorRunTriggerLinked,
+		VectorStoreConnectorRunTriggerRulesChanged,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStoreConnectorRunTrigger) IsExact() bool {
 	if e != nil {

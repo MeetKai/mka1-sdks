@@ -23,6 +23,18 @@ const (
 func (e ImageGenerationRequestQuality) ToPointer() *ImageGenerationRequestQuality {
 	return &e
 }
+
+// ImageGenerationRequestQualityValues returns every known ImageGenerationRequestQuality value in schema order.
+func ImageGenerationRequestQualityValues() []ImageGenerationRequestQuality {
+	return []ImageGenerationRequestQuality{
+		ImageGenerationRequestQualityLow,
+		ImageGenerationRequestQualityMedium,
+		ImageGenerationRequestQualityHigh,
+		ImageGenerationRequestQualityAuto,
+		ImageGenerationRequestQualityStandard,
+		ImageGenerationRequestQualityHd,
+	}
+}
 func (e *ImageGenerationRequestQuality) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -58,6 +70,14 @@ const (
 func (e ResponseFormatEnum) ToPointer() *ResponseFormatEnum {
 	return &e
 }
+
+// ResponseFormatEnumValues returns every known ResponseFormatEnum value in schema order.
+func ResponseFormatEnumValues() []ResponseFormatEnum {
+	return []ResponseFormatEnum{
+		ResponseFormatEnumURL,
+		ResponseFormatEnumB64JSON,
+	}
+}
 func (e *ResponseFormatEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -90,6 +110,20 @@ const (
 
 func (e ImageGenerationRequestSize) ToPointer() *ImageGenerationRequestSize {
 	return &e
+}
+
+// ImageGenerationRequestSizeValues returns every known ImageGenerationRequestSize value in schema order.
+func ImageGenerationRequestSizeValues() []ImageGenerationRequestSize {
+	return []ImageGenerationRequestSize{
+		ImageGenerationRequestSizeTwoHundredAndFiftySixx256,
+		ImageGenerationRequestSizeFiveHundredAndTwelvex512,
+		ImageGenerationRequestSizeOneThousandAndTwentyFourx1024,
+		ImageGenerationRequestSizeOneThousandAndTwentyFourx1536,
+		ImageGenerationRequestSizeOneThousandFiveHundredAndThirtySixx1024,
+		ImageGenerationRequestSizeOneThousandSevenHundredAndNinetyTwox1024,
+		ImageGenerationRequestSizeOneThousandAndTwentyFourx1792,
+		ImageGenerationRequestSizeAuto,
+	}
 }
 func (e *ImageGenerationRequestSize) UnmarshalJSON(data []byte) error {
 	var v string
@@ -130,6 +164,14 @@ const (
 func (e Style) ToPointer() *Style {
 	return &e
 }
+
+// StyleValues returns every known Style value in schema order.
+func StyleValues() []Style {
+	return []Style{
+		StyleVivid,
+		StyleNatural,
+	}
+}
 func (e *Style) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -157,6 +199,15 @@ const (
 
 func (e ImageGenerationRequestOutputFormat) ToPointer() *ImageGenerationRequestOutputFormat {
 	return &e
+}
+
+// ImageGenerationRequestOutputFormatValues returns every known ImageGenerationRequestOutputFormat value in schema order.
+func ImageGenerationRequestOutputFormatValues() []ImageGenerationRequestOutputFormat {
+	return []ImageGenerationRequestOutputFormat{
+		ImageGenerationRequestOutputFormatPng,
+		ImageGenerationRequestOutputFormatWebp,
+		ImageGenerationRequestOutputFormatJpeg,
+	}
 }
 func (e *ImageGenerationRequestOutputFormat) UnmarshalJSON(data []byte) error {
 	var v string

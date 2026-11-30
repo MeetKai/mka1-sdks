@@ -278,7 +278,7 @@ namespace MeetKai.MKA1.Types.Components
         /// Audio output configuration. Optional when modalities includes 'audio'; defaults are applied if omitted.
         /// </summary>
         [JsonProperty("audio")]
-        public Audio? Audio { get; set; }
+        public Types.Components.Audio? Audio { get; set; }
 
         /// <summary>
         /// DEPRECATED: A unique identifier for the end-user. Use safety_identifier for policy violation detection and prompt_cache_key for caching instead. This field is maintained for backwards compatibility.

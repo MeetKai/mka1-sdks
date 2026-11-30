@@ -206,10 +206,12 @@ export const AddOrgMemberAuthOrgsResponse429ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddOrgMemberAuthOrgsResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddOrgMemberAuthOrgsResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -247,10 +249,12 @@ export const AddOrgMemberAuthOrgsResponse410ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddOrgMemberAuthOrgsResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddOrgMemberAuthOrgsResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -288,10 +292,12 @@ export const AddOrgMemberAuthOrgsResponse409ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddOrgMemberAuthOrgsResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddOrgMemberAuthOrgsResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -329,10 +335,12 @@ export const AddOrgMemberAuthOrgsResponse404ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddOrgMemberAuthOrgsResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddOrgMemberAuthOrgsResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -370,10 +378,12 @@ export const AddOrgMemberAuthOrgsResponseResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new AddOrgMemberAuthOrgsResponseResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new AddOrgMemberAuthOrgsResponseResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -411,10 +421,12 @@ export const AddOrgMemberAuthOrgsResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new AddOrgMemberAuthOrgsResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new AddOrgMemberAuthOrgsResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -450,10 +462,12 @@ export const AddOrgMemberResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new AddOrgMemberResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new AddOrgMemberResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

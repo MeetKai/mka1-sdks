@@ -23,6 +23,14 @@ const (
 func (e ConversationsItemsListOrder) ToPointer() *ConversationsItemsListOrder {
 	return &e
 }
+
+// ConversationsItemsListOrderValues returns every known ConversationsItemsListOrder value in schema order.
+func ConversationsItemsListOrderValues() []ConversationsItemsListOrder {
+	return []ConversationsItemsListOrder{
+		ConversationsItemsListOrderAsc,
+		ConversationsItemsListOrderDesc,
+	}
+}
 func (e *ConversationsItemsListOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -115,6 +123,16 @@ const (
 
 func (e ConversationsItemsListRole) ToPointer() *ConversationsItemsListRole {
 	return &e
+}
+
+// ConversationsItemsListRoleValues returns every known ConversationsItemsListRole value in schema order.
+func ConversationsItemsListRoleValues() []ConversationsItemsListRole {
+	return []ConversationsItemsListRole{
+		ConversationsItemsListRoleUser,
+		ConversationsItemsListRoleAssistant,
+		ConversationsItemsListRoleSystem,
+		ConversationsItemsListRoleDeveloper,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -227,11 +227,12 @@ export const RegenerateScopedApiKeyAuthApiKeysResponse429ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new RegenerateScopedApiKeyAuthApiKeysResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new RegenerateScopedApiKeyAuthApiKeysResponse429ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -269,11 +270,12 @@ export const RegenerateScopedApiKeyAuthApiKeysResponse410ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new RegenerateScopedApiKeyAuthApiKeysResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new RegenerateScopedApiKeyAuthApiKeysResponse410ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -311,11 +313,12 @@ export const RegenerateScopedApiKeyAuthApiKeysResponse409ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new RegenerateScopedApiKeyAuthApiKeysResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new RegenerateScopedApiKeyAuthApiKeysResponse409ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -353,11 +356,12 @@ export const RegenerateScopedApiKeyAuthApiKeysResponse404ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new RegenerateScopedApiKeyAuthApiKeysResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new RegenerateScopedApiKeyAuthApiKeysResponse404ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -396,10 +400,12 @@ export const RegenerateScopedApiKeyAuthApiKeysResponseResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new RegenerateScopedApiKeyAuthApiKeysResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RegenerateScopedApiKeyAuthApiKeysResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -439,10 +445,12 @@ export const RegenerateScopedApiKeyAuthApiKeysResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RegenerateScopedApiKeyAuthApiKeysResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RegenerateScopedApiKeyAuthApiKeysResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -529,10 +537,12 @@ export const RegenerateScopedApiKeyResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new RegenerateScopedApiKeyResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new RegenerateScopedApiKeyResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

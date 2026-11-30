@@ -24,6 +24,16 @@ func (e InputMessageRole) ToPointer() *InputMessageRole {
 	return &e
 }
 
+// InputMessageRoleValues returns every known InputMessageRole value in schema order.
+func InputMessageRoleValues() []InputMessageRole {
+	return []InputMessageRole{
+		InputMessageRoleUser,
+		InputMessageRoleAssistant,
+		InputMessageRoleSystem,
+		InputMessageRoleDeveloper,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InputMessageRole) IsExact() bool {
 	if e != nil {

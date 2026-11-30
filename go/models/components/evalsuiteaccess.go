@@ -14,6 +14,14 @@ func (e EvalSuiteAccess) ToPointer() *EvalSuiteAccess {
 	return &e
 }
 
+// EvalSuiteAccessValues returns every known EvalSuiteAccess value in schema order.
+func EvalSuiteAccessValues() []EvalSuiteAccess {
+	return []EvalSuiteAccess{
+		EvalSuiteAccessOwner,
+		EvalSuiteAccessShared,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalSuiteAccess) IsExact() bool {
 	if e != nil {

@@ -223,9 +223,11 @@ export const RequestOwnerKeyRecoveryAuthClusterResponse429ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RequestOwnerKeyRecoveryAuthClusterResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -264,9 +266,11 @@ export const RequestOwnerKeyRecoveryAuthClusterResponse410ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RequestOwnerKeyRecoveryAuthClusterResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -307,9 +311,11 @@ export const RequestOwnerKeyRecoveryAuthClusterResponse409ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RequestOwnerKeyRecoveryAuthClusterResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -352,9 +358,11 @@ export const RequestOwnerKeyRecoveryAuthClusterResponse404ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RequestOwnerKeyRecoveryAuthClusterResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -394,11 +402,12 @@ export const RequestOwnerKeyRecoveryAuthClusterResponseResponseBody$inboundSchem
       body$: z.string(),
     })
       .transform((v) => {
-        return new RequestOwnerKeyRecoveryAuthClusterResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new RequestOwnerKeyRecoveryAuthClusterResponseResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -437,10 +446,12 @@ export const RequestOwnerKeyRecoveryAuthClusterResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RequestOwnerKeyRecoveryAuthClusterResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RequestOwnerKeyRecoveryAuthClusterResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -477,10 +488,12 @@ export const RequestOwnerKeyRecoveryResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new RequestOwnerKeyRecoveryResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new RequestOwnerKeyRecoveryResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

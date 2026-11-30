@@ -32,6 +32,28 @@ const (
 func (e PolicyToolType) ToPointer() *PolicyToolType {
 	return &e
 }
+
+// PolicyToolTypeValues returns every known PolicyToolType value in schema order.
+func PolicyToolTypeValues() []PolicyToolType {
+	return []PolicyToolType{
+		PolicyToolTypeFunction,
+		PolicyToolTypeCustom,
+		PolicyToolTypeLocalShell,
+		PolicyToolTypeFileSearch,
+		PolicyToolTypeWebSearch,
+		PolicyToolTypeCodeInterpreter,
+		PolicyToolTypeShell,
+		PolicyToolTypeImageGeneration,
+		PolicyToolTypeMcp,
+		PolicyToolTypeOpenapi,
+		PolicyToolTypeAgent,
+		PolicyToolTypeHistory,
+		PolicyToolTypeSleep,
+		PolicyToolTypeApproval,
+		PolicyToolTypeSchedule,
+		PolicyToolTypeBrowser,
+	}
+}
 func (e *PolicyToolType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -206,6 +206,14 @@ func (e ListEvalSuiteLeaderboardRunsTruncation) ToPointer() *ListEvalSuiteLeader
 	return &e
 }
 
+// ListEvalSuiteLeaderboardRunsTruncationValues returns every known ListEvalSuiteLeaderboardRunsTruncation value in schema order.
+func ListEvalSuiteLeaderboardRunsTruncationValues() []ListEvalSuiteLeaderboardRunsTruncation {
+	return []ListEvalSuiteLeaderboardRunsTruncation{
+		ListEvalSuiteLeaderboardRunsTruncationAuto,
+		ListEvalSuiteLeaderboardRunsTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListEvalSuiteLeaderboardRunsTruncation) IsExact() bool {
 	if e != nil {
@@ -228,6 +236,16 @@ const (
 
 func (e ListEvalSuiteLeaderboardRunsServiceTier) ToPointer() *ListEvalSuiteLeaderboardRunsServiceTier {
 	return &e
+}
+
+// ListEvalSuiteLeaderboardRunsServiceTierValues returns every known ListEvalSuiteLeaderboardRunsServiceTier value in schema order.
+func ListEvalSuiteLeaderboardRunsServiceTierValues() []ListEvalSuiteLeaderboardRunsServiceTier {
+	return []ListEvalSuiteLeaderboardRunsServiceTier{
+		ListEvalSuiteLeaderboardRunsServiceTierAuto,
+		ListEvalSuiteLeaderboardRunsServiceTierDefault,
+		ListEvalSuiteLeaderboardRunsServiceTierFlex,
+		ListEvalSuiteLeaderboardRunsServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

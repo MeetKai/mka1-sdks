@@ -214,10 +214,12 @@ export const ListScopedApiKeysAuthApiKeysResponse429ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListScopedApiKeysAuthApiKeysResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListScopedApiKeysAuthApiKeysResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -255,10 +257,12 @@ export const ListScopedApiKeysAuthApiKeysResponse410ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListScopedApiKeysAuthApiKeysResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListScopedApiKeysAuthApiKeysResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -296,10 +300,12 @@ export const ListScopedApiKeysAuthApiKeysResponse409ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListScopedApiKeysAuthApiKeysResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListScopedApiKeysAuthApiKeysResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -337,10 +343,12 @@ export const ListScopedApiKeysAuthApiKeysResponse404ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListScopedApiKeysAuthApiKeysResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListScopedApiKeysAuthApiKeysResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -379,10 +387,12 @@ export const ListScopedApiKeysAuthApiKeysResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListScopedApiKeysAuthApiKeysResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListScopedApiKeysAuthApiKeysResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -421,10 +431,12 @@ export const ListScopedApiKeysAuthApiKeysResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ListScopedApiKeysAuthApiKeysResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ListScopedApiKeysAuthApiKeysResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -460,10 +472,12 @@ export const ListScopedApiKeysResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ListScopedApiKeysResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ListScopedApiKeysResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

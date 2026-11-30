@@ -14,6 +14,15 @@ func (e StatusIncidentImpact) ToPointer() *StatusIncidentImpact {
 	return &e
 }
 
+// StatusIncidentImpactValues returns every known StatusIncidentImpact value in schema order.
+func StatusIncidentImpactValues() []StatusIncidentImpact {
+	return []StatusIncidentImpact{
+		StatusIncidentImpactDegradedPerformance,
+		StatusIncidentImpactPartialOutage,
+		StatusIncidentImpactMajorOutage,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatusIncidentImpact) IsExact() bool {
 	if e != nil {

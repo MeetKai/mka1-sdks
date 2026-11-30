@@ -19,6 +19,15 @@ func (e ComputeScalingReplicasDecision) ToPointer() *ComputeScalingReplicasDecis
 	return &e
 }
 
+// ComputeScalingReplicasDecisionValues returns every known ComputeScalingReplicasDecision value in schema order.
+func ComputeScalingReplicasDecisionValues() []ComputeScalingReplicasDecision {
+	return []ComputeScalingReplicasDecision{
+		ComputeScalingReplicasDecisionCreate,
+		ComputeScalingReplicasDecisionManual,
+		ComputeScalingReplicasDecisionAutoscaler,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeScalingReplicasDecision) IsExact() bool {
 	if e != nil {

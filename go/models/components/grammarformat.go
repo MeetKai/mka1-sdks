@@ -17,6 +17,14 @@ func (e Syntax) ToPointer() *Syntax {
 	return &e
 }
 
+// SyntaxValues returns every known Syntax value in schema order.
+func SyntaxValues() []Syntax {
+	return []Syntax{
+		SyntaxLark,
+		SyntaxRegex,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Syntax) IsExact() bool {
 	if e != nil {

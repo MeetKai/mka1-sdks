@@ -20,6 +20,14 @@ const (
 func (e Stream) ToPointer() *Stream {
 	return &e
 }
+
+// StreamValues returns every known Stream value in schema order.
+func StreamValues() []Stream {
+	return []Stream{
+		StreamStdout,
+		StreamStderr,
+	}
+}
 func (e *Stream) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -45,6 +53,14 @@ const (
 
 func (e GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder) ToPointer() *GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder {
 	return &e
+}
+
+// GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrderValues returns every known GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder value in schema order.
+func GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrderValues() []GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder {
+	return []GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder{
+		GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrderAsc,
+		GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrderDesc,
+	}
 }
 func (e *GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder) UnmarshalJSON(data []byte) error {
 	var v string

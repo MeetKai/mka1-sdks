@@ -35,6 +35,20 @@ func (e GetOrgBudgetsScope) ToPointer() *GetOrgBudgetsScope {
 	return &e
 }
 
+// GetOrgBudgetsScopeValues returns every known GetOrgBudgetsScope value in schema order.
+func GetOrgBudgetsScopeValues() []GetOrgBudgetsScope {
+	return []GetOrgBudgetsScope{
+		GetOrgBudgetsScopeOrg,
+		GetOrgBudgetsScopeApikey,
+		GetOrgBudgetsScopeUser,
+		GetOrgBudgetsScopeTeam,
+		GetOrgBudgetsScopeExternalUser,
+		GetOrgBudgetsScopeUserDefault,
+		GetOrgBudgetsScopeTeamDefault,
+		GetOrgBudgetsScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetOrgBudgetsScope) IsExact() bool {
 	if e != nil {
@@ -55,6 +69,14 @@ const (
 
 func (e GetOrgBudgetsOwner) ToPointer() *GetOrgBudgetsOwner {
 	return &e
+}
+
+// GetOrgBudgetsOwnerValues returns every known GetOrgBudgetsOwner value in schema order.
+func GetOrgBudgetsOwnerValues() []GetOrgBudgetsOwner {
+	return []GetOrgBudgetsOwner{
+		GetOrgBudgetsOwnerCluster,
+		GetOrgBudgetsOwnerOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -80,6 +102,15 @@ func (e GetOrgBudgetsPeriod) ToPointer() *GetOrgBudgetsPeriod {
 	return &e
 }
 
+// GetOrgBudgetsPeriodValues returns every known GetOrgBudgetsPeriod value in schema order.
+func GetOrgBudgetsPeriodValues() []GetOrgBudgetsPeriod {
+	return []GetOrgBudgetsPeriod{
+		GetOrgBudgetsPeriodDaily,
+		GetOrgBudgetsPeriodWeekly,
+		GetOrgBudgetsPeriodMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetOrgBudgetsPeriod) IsExact() bool {
 	if e != nil {
@@ -100,6 +131,14 @@ const (
 
 func (e GetOrgBudgetsAction) ToPointer() *GetOrgBudgetsAction {
 	return &e
+}
+
+// GetOrgBudgetsActionValues returns every known GetOrgBudgetsAction value in schema order.
+func GetOrgBudgetsActionValues() []GetOrgBudgetsAction {
+	return []GetOrgBudgetsAction{
+		GetOrgBudgetsActionAlert,
+		GetOrgBudgetsActionBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -141,6 +180,14 @@ const (
 
 func (e GetOrgBudgetsStatus) ToPointer() *GetOrgBudgetsStatus {
 	return &e
+}
+
+// GetOrgBudgetsStatusValues returns every known GetOrgBudgetsStatus value in schema order.
+func GetOrgBudgetsStatusValues() []GetOrgBudgetsStatus {
+	return []GetOrgBudgetsStatus{
+		GetOrgBudgetsStatusOk,
+		GetOrgBudgetsStatusBlocked,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

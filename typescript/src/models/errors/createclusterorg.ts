@@ -242,10 +242,12 @@ export const CreateClusterOrgAuthClusterResponse503ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterOrgAuthClusterResponse503ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterOrgAuthClusterResponse503ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -283,10 +285,12 @@ export const CreateClusterOrgAuthClusterResponse429ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterOrgAuthClusterResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterOrgAuthClusterResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -324,10 +328,12 @@ export const CreateClusterOrgAuthClusterResponse410ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterOrgAuthClusterResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterOrgAuthClusterResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -365,10 +371,12 @@ export const CreateClusterOrgAuthClusterResponse409ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterOrgAuthClusterResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterOrgAuthClusterResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -406,10 +414,12 @@ export const CreateClusterOrgAuthClusterResponse404ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterOrgAuthClusterResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterOrgAuthClusterResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -448,10 +458,12 @@ export const CreateClusterOrgAuthClusterResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterOrgAuthClusterResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterOrgAuthClusterResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -490,10 +502,12 @@ export const CreateClusterOrgAuthClusterResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateClusterOrgAuthClusterResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateClusterOrgAuthClusterResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -529,10 +543,12 @@ export const CreateClusterOrgResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateClusterOrgResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateClusterOrgResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

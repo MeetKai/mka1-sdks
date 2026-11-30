@@ -37,6 +37,13 @@ func (e DeleteOpenAPIToolSetObject) ToPointer() *DeleteOpenAPIToolSetObject {
 	return &e
 }
 
+// DeleteOpenAPIToolSetObjectValues returns every known DeleteOpenAPIToolSetObject value in schema order.
+func DeleteOpenAPIToolSetObjectValues() []DeleteOpenAPIToolSetObject {
+	return []DeleteOpenAPIToolSetObject{
+		DeleteOpenAPIToolSetObjectAgentOpenapiToolSetDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteOpenAPIToolSetObject) IsExact() bool {
 	if e != nil {

@@ -20,6 +20,14 @@ const (
 func (e FilterType3) ToPointer() *FilterType3 {
 	return &e
 }
+
+// FilterType3Values returns every known FilterType3 value in schema order.
+func FilterType3Values() []FilterType3 {
+	return []FilterType3{
+		FilterType3And,
+		FilterType3Or,
+	}
+}
 func (e *FilterType3) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +54,14 @@ const (
 
 func (e FilterType5) ToPointer() *FilterType5 {
 	return &e
+}
+
+// FilterType5Values returns every known FilterType5 value in schema order.
+func FilterType5Values() []FilterType5 {
+	return []FilterType5{
+		FilterType5And,
+		FilterType5Or,
+	}
 }
 func (e *FilterType5) UnmarshalJSON(data []byte) error {
 	var v string
@@ -79,6 +95,20 @@ const (
 
 func (e FilterType6) ToPointer() *FilterType6 {
 	return &e
+}
+
+// FilterType6Values returns every known FilterType6 value in schema order.
+func FilterType6Values() []FilterType6 {
+	return []FilterType6{
+		FilterType6Eq,
+		FilterType6Ne,
+		FilterType6Gt,
+		FilterType6Gte,
+		FilterType6Lt,
+		FilterType6Lte,
+		FilterType6In,
+		FilterType6Nin,
+	}
 }
 func (e *FilterType6) UnmarshalJSON(data []byte) error {
 	var v string
@@ -572,6 +602,20 @@ const (
 
 func (e FilterType4) ToPointer() *FilterType4 {
 	return &e
+}
+
+// FilterType4Values returns every known FilterType4 value in schema order.
+func FilterType4Values() []FilterType4 {
+	return []FilterType4{
+		FilterType4Eq,
+		FilterType4Ne,
+		FilterType4Gt,
+		FilterType4Gte,
+		FilterType4Lt,
+		FilterType4Lte,
+		FilterType4In,
+		FilterType4Nin,
+	}
 }
 func (e *FilterType4) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1237,6 +1281,20 @@ const (
 
 func (e FilterType2) ToPointer() *FilterType2 {
 	return &e
+}
+
+// FilterType2Values returns every known FilterType2 value in schema order.
+func FilterType2Values() []FilterType2 {
+	return []FilterType2{
+		FilterType2Eq,
+		FilterType2Ne,
+		FilterType2Gt,
+		FilterType2Gte,
+		FilterType2Lt,
+		FilterType2Lte,
+		FilterType2In,
+		FilterType2Nin,
+	}
 }
 func (e *FilterType2) UnmarshalJSON(data []byte) error {
 	var v string

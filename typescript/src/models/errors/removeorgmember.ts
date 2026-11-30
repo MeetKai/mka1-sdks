@@ -206,10 +206,12 @@ export const RemoveOrgMemberAuthOrgsResponse429ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RemoveOrgMemberAuthOrgsResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RemoveOrgMemberAuthOrgsResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -247,10 +249,12 @@ export const RemoveOrgMemberAuthOrgsResponse410ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RemoveOrgMemberAuthOrgsResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RemoveOrgMemberAuthOrgsResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -288,10 +292,12 @@ export const RemoveOrgMemberAuthOrgsResponse409ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RemoveOrgMemberAuthOrgsResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RemoveOrgMemberAuthOrgsResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -329,10 +335,12 @@ export const RemoveOrgMemberAuthOrgsResponse404ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RemoveOrgMemberAuthOrgsResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RemoveOrgMemberAuthOrgsResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -371,10 +379,12 @@ export const RemoveOrgMemberAuthOrgsResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new RemoveOrgMemberAuthOrgsResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new RemoveOrgMemberAuthOrgsResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -413,10 +423,12 @@ export const RemoveOrgMemberAuthOrgsResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new RemoveOrgMemberAuthOrgsResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new RemoveOrgMemberAuthOrgsResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -452,10 +464,12 @@ export const RemoveOrgMemberResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new RemoveOrgMemberResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new RemoveOrgMemberResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

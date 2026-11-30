@@ -12,6 +12,13 @@ func (e AgentsOpenAPIToolDefinitionType) ToPointer() *AgentsOpenAPIToolDefinitio
 	return &e
 }
 
+// AgentsOpenAPIToolDefinitionTypeValues returns every known AgentsOpenAPIToolDefinitionType value in schema order.
+func AgentsOpenAPIToolDefinitionTypeValues() []AgentsOpenAPIToolDefinitionType {
+	return []AgentsOpenAPIToolDefinitionType{
+		AgentsOpenAPIToolDefinitionTypeOpenapi,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentsOpenAPIToolDefinitionType) IsExact() bool {
 	if e != nil {

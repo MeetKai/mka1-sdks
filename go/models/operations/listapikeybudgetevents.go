@@ -29,6 +29,14 @@ func (e ListAPIKeyBudgetEventsType) ToPointer() *ListAPIKeyBudgetEventsType {
 	return &e
 }
 
+// ListAPIKeyBudgetEventsTypeValues returns every known ListAPIKeyBudgetEventsType value in schema order.
+func ListAPIKeyBudgetEventsTypeValues() []ListAPIKeyBudgetEventsType {
+	return []ListAPIKeyBudgetEventsType{
+		ListAPIKeyBudgetEventsTypeThresholdAlert,
+		ListAPIKeyBudgetEventsTypeBlocked,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListAPIKeyBudgetEventsType) IsExact() bool {
 	if e != nil {

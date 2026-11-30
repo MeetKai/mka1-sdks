@@ -12,6 +12,13 @@ func (e OpenAPIToolSetListObject) ToPointer() *OpenAPIToolSetListObject {
 	return &e
 }
 
+// OpenAPIToolSetListObjectValues returns every known OpenAPIToolSetListObject value in schema order.
+func OpenAPIToolSetListObjectValues() []OpenAPIToolSetListObject {
+	return []OpenAPIToolSetListObject{
+		OpenAPIToolSetListObjectList,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAPIToolSetListObject) IsExact() bool {
 	if e != nil {

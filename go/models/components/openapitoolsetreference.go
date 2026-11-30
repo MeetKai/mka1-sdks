@@ -16,6 +16,13 @@ func (e OpenAPIToolSetReferenceType) ToPointer() *OpenAPIToolSetReferenceType {
 	return &e
 }
 
+// OpenAPIToolSetReferenceTypeValues returns every known OpenAPIToolSetReferenceType value in schema order.
+func OpenAPIToolSetReferenceTypeValues() []OpenAPIToolSetReferenceType {
+	return []OpenAPIToolSetReferenceType{
+		OpenAPIToolSetReferenceTypeOpenapiToolSetReference,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAPIToolSetReferenceType) IsExact() bool {
 	if e != nil {

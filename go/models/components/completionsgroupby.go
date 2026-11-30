@@ -19,6 +19,16 @@ const (
 func (e CompletionsGroupBy) ToPointer() *CompletionsGroupBy {
 	return &e
 }
+
+// CompletionsGroupByValues returns every known CompletionsGroupBy value in schema order.
+func CompletionsGroupByValues() []CompletionsGroupBy {
+	return []CompletionsGroupBy{
+		CompletionsGroupByUserID,
+		CompletionsGroupByAPIKeyID,
+		CompletionsGroupByOrgID,
+		CompletionsGroupByModel,
+	}
+}
 func (e *CompletionsGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

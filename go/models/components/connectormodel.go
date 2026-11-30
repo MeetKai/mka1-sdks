@@ -18,6 +18,14 @@ func (e AuthKind) ToPointer() *AuthKind {
 	return &e
 }
 
+// AuthKindValues returns every known AuthKind value in schema order.
+func AuthKindValues() []AuthKind {
+	return []AuthKind{
+		AuthKindOauth,
+		AuthKindAPIKey,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuthKind) IsExact() bool {
 	if e != nil {

@@ -19,6 +19,14 @@ const (
 func (e DeleteExternalUserDefaultBudgetQueryParamOwner) ToPointer() *DeleteExternalUserDefaultBudgetQueryParamOwner {
 	return &e
 }
+
+// DeleteExternalUserDefaultBudgetQueryParamOwnerValues returns every known DeleteExternalUserDefaultBudgetQueryParamOwner value in schema order.
+func DeleteExternalUserDefaultBudgetQueryParamOwnerValues() []DeleteExternalUserDefaultBudgetQueryParamOwner {
+	return []DeleteExternalUserDefaultBudgetQueryParamOwner{
+		DeleteExternalUserDefaultBudgetQueryParamOwnerCluster,
+		DeleteExternalUserDefaultBudgetQueryParamOwnerOrg,
+	}
+}
 func (e *DeleteExternalUserDefaultBudgetQueryParamOwner) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -71,6 +79,20 @@ func (e DeleteExternalUserDefaultBudgetScope) ToPointer() *DeleteExternalUserDef
 	return &e
 }
 
+// DeleteExternalUserDefaultBudgetScopeValues returns every known DeleteExternalUserDefaultBudgetScope value in schema order.
+func DeleteExternalUserDefaultBudgetScopeValues() []DeleteExternalUserDefaultBudgetScope {
+	return []DeleteExternalUserDefaultBudgetScope{
+		DeleteExternalUserDefaultBudgetScopeOrg,
+		DeleteExternalUserDefaultBudgetScopeApikey,
+		DeleteExternalUserDefaultBudgetScopeUser,
+		DeleteExternalUserDefaultBudgetScopeTeam,
+		DeleteExternalUserDefaultBudgetScopeExternalUser,
+		DeleteExternalUserDefaultBudgetScopeUserDefault,
+		DeleteExternalUserDefaultBudgetScopeTeamDefault,
+		DeleteExternalUserDefaultBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteExternalUserDefaultBudgetScope) IsExact() bool {
 	if e != nil {
@@ -91,6 +113,14 @@ const (
 
 func (e DeleteExternalUserDefaultBudgetOwnerResponse) ToPointer() *DeleteExternalUserDefaultBudgetOwnerResponse {
 	return &e
+}
+
+// DeleteExternalUserDefaultBudgetOwnerResponseValues returns every known DeleteExternalUserDefaultBudgetOwnerResponse value in schema order.
+func DeleteExternalUserDefaultBudgetOwnerResponseValues() []DeleteExternalUserDefaultBudgetOwnerResponse {
+	return []DeleteExternalUserDefaultBudgetOwnerResponse{
+		DeleteExternalUserDefaultBudgetOwnerResponseCluster,
+		DeleteExternalUserDefaultBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

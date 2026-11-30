@@ -12,6 +12,13 @@ func (e AgentCompactionContextManagementType) ToPointer() *AgentCompactionContex
 	return &e
 }
 
+// AgentCompactionContextManagementTypeValues returns every known AgentCompactionContextManagementType value in schema order.
+func AgentCompactionContextManagementTypeValues() []AgentCompactionContextManagementType {
+	return []AgentCompactionContextManagementType{
+		AgentCompactionContextManagementTypeCompaction,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentCompactionContextManagementType) IsExact() bool {
 	if e != nil {

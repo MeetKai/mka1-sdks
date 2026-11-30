@@ -20,6 +20,14 @@ const (
 func (e ListResponsesOrder) ToPointer() *ListResponsesOrder {
 	return &e
 }
+
+// ListResponsesOrderValues returns every known ListResponsesOrder value in schema order.
+func ListResponsesOrderValues() []ListResponsesOrder {
+	return []ListResponsesOrder{
+		ListResponsesOrderAsc,
+		ListResponsesOrderDesc,
+	}
+}
 func (e *ListResponsesOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

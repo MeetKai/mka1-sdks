@@ -19,6 +19,14 @@ const (
 func (e ListMemoryEntriesOrder) ToPointer() *ListMemoryEntriesOrder {
 	return &e
 }
+
+// ListMemoryEntriesOrderValues returns every known ListMemoryEntriesOrder value in schema order.
+func ListMemoryEntriesOrderValues() []ListMemoryEntriesOrder {
+	return []ListMemoryEntriesOrder{
+		ListMemoryEntriesOrderAsc,
+		ListMemoryEntriesOrderDesc,
+	}
+}
 func (e *ListMemoryEntriesOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

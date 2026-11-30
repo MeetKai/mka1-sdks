@@ -17,6 +17,14 @@ const (
 func (e ComputeLogSourceParameter) ToPointer() *ComputeLogSourceParameter {
 	return &e
 }
+
+// ComputeLogSourceParameterValues returns every known ComputeLogSourceParameter value in schema order.
+func ComputeLogSourceParameterValues() []ComputeLogSourceParameter {
+	return []ComputeLogSourceParameter{
+		ComputeLogSourceParameterSystem,
+		ComputeLogSourceParameterUser,
+	}
+}
 func (e *ComputeLogSourceParameter) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -20,6 +20,17 @@ func (e HostedToolDefinitionType) ToPointer() *HostedToolDefinitionType {
 	return &e
 }
 
+// HostedToolDefinitionTypeValues returns every known HostedToolDefinitionType value in schema order.
+func HostedToolDefinitionTypeValues() []HostedToolDefinitionType {
+	return []HostedToolDefinitionType{
+		HostedToolDefinitionTypeFileSearch,
+		HostedToolDefinitionTypeWebSearchPreview,
+		HostedToolDefinitionTypeComputerUsePreview,
+		HostedToolDefinitionTypeCodeInterpreter,
+		HostedToolDefinitionTypeImageGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HostedToolDefinitionType) IsExact() bool {
 	if e != nil {

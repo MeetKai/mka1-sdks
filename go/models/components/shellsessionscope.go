@@ -15,6 +15,15 @@ func (e ShellSessionScope) ToPointer() *ShellSessionScope {
 	return &e
 }
 
+// ShellSessionScopeValues returns every known ShellSessionScope value in schema order.
+func ShellSessionScopeValues() []ShellSessionScope {
+	return []ShellSessionScope{
+		ShellSessionScopeConversation,
+		ShellSessionScopeRequest,
+		ShellSessionScopeUser,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ShellSessionScope) IsExact() bool {
 	if e != nil {

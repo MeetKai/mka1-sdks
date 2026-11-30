@@ -17,6 +17,14 @@ func (e HardwareClass) ToPointer() *HardwareClass {
 	return &e
 }
 
+// HardwareClassValues returns every known HardwareClass value in schema order.
+func HardwareClassValues() []HardwareClass {
+	return []HardwareClass{
+		HardwareClassGpu,
+		HardwareClassCPU,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HardwareClass) IsExact() bool {
 	if e != nil {
@@ -58,6 +66,14 @@ const (
 
 func (e Vendor) ToPointer() *Vendor {
 	return &e
+}
+
+// VendorValues returns every known Vendor value in schema order.
+func VendorValues() []Vendor {
+	return []Vendor{
+		VendorNvidia,
+		VendorAmd,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

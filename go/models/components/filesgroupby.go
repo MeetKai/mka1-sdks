@@ -18,6 +18,15 @@ const (
 func (e FilesGroupBy) ToPointer() *FilesGroupBy {
 	return &e
 }
+
+// FilesGroupByValues returns every known FilesGroupBy value in schema order.
+func FilesGroupByValues() []FilesGroupBy {
+	return []FilesGroupBy{
+		FilesGroupByUserID,
+		FilesGroupByAPIKeyID,
+		FilesGroupByOrgID,
+	}
+}
 func (e *FilesGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

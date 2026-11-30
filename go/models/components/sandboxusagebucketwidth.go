@@ -18,6 +18,15 @@ const (
 func (e SandboxUsageBucketWidth) ToPointer() *SandboxUsageBucketWidth {
 	return &e
 }
+
+// SandboxUsageBucketWidthValues returns every known SandboxUsageBucketWidth value in schema order.
+func SandboxUsageBucketWidthValues() []SandboxUsageBucketWidth {
+	return []SandboxUsageBucketWidth{
+		SandboxUsageBucketWidthOnem,
+		SandboxUsageBucketWidthOneh,
+		SandboxUsageBucketWidthOned,
+	}
+}
 func (e *SandboxUsageBucketWidth) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

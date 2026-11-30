@@ -281,10 +281,12 @@ export const UpdateOrganizationAuthOrgsResponse500ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponse500ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponse500ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -322,10 +324,12 @@ export const UpdateOrganizationAuthOrgsResponse429ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -363,10 +367,12 @@ export const UpdateOrganizationAuthOrgsResponse413ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponse413ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponse413ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -404,10 +410,12 @@ export const UpdateOrganizationAuthOrgsResponse410ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -445,10 +453,12 @@ export const UpdateOrganizationAuthOrgsResponse409ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -486,10 +496,12 @@ export const UpdateOrganizationAuthOrgsResponse404ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -528,10 +540,12 @@ export const UpdateOrganizationAuthOrgsResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateOrganizationAuthOrgsResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateOrganizationAuthOrgsResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -570,10 +584,12 @@ export const UpdateOrganizationAuthOrgsResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new UpdateOrganizationAuthOrgsResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new UpdateOrganizationAuthOrgsResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -657,10 +673,12 @@ export const UpdateOrganizationResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new UpdateOrganizationResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new UpdateOrganizationResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

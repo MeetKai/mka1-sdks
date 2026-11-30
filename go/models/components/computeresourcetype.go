@@ -13,6 +13,14 @@ func (e ComputeResourceType) ToPointer() *ComputeResourceType {
 	return &e
 }
 
+// ComputeResourceTypeValues returns every known ComputeResourceType value in schema order.
+func ComputeResourceTypeValues() []ComputeResourceType {
+	return []ComputeResourceType{
+		ComputeResourceTypeJob,
+		ComputeResourceTypeService,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeResourceType) IsExact() bool {
 	if e != nil {

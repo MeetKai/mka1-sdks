@@ -14,6 +14,14 @@ func (e ClusterDefaultRuleSummaryOutputTiming) ToPointer() *ClusterDefaultRuleSu
 	return &e
 }
 
+// ClusterDefaultRuleSummaryOutputTimingValues returns every known ClusterDefaultRuleSummaryOutputTiming value in schema order.
+func ClusterDefaultRuleSummaryOutputTimingValues() []ClusterDefaultRuleSummaryOutputTiming {
+	return []ClusterDefaultRuleSummaryOutputTiming{
+		ClusterDefaultRuleSummaryOutputTimingFinal,
+		ClusterDefaultRuleSummaryOutputTimingStreaming,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ClusterDefaultRuleSummaryOutputTiming) IsExact() bool {
 	if e != nil {

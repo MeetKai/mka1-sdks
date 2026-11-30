@@ -20,6 +20,17 @@ func (e OpenAPIOperationMethod) ToPointer() *OpenAPIOperationMethod {
 	return &e
 }
 
+// OpenAPIOperationMethodValues returns every known OpenAPIOperationMethod value in schema order.
+func OpenAPIOperationMethodValues() []OpenAPIOperationMethod {
+	return []OpenAPIOperationMethod{
+		OpenAPIOperationMethodGet,
+		OpenAPIOperationMethodPost,
+		OpenAPIOperationMethodPut,
+		OpenAPIOperationMethodPatch,
+		OpenAPIOperationMethodDelete,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAPIOperationMethod) IsExact() bool {
 	if e != nil {

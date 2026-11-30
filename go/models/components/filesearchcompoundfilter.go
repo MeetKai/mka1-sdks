@@ -20,6 +20,14 @@ func (e FileSearchCompoundFilterType) ToPointer() *FileSearchCompoundFilterType 
 	return &e
 }
 
+// FileSearchCompoundFilterTypeValues returns every known FileSearchCompoundFilterType value in schema order.
+func FileSearchCompoundFilterTypeValues() []FileSearchCompoundFilterType {
+	return []FileSearchCompoundFilterType{
+		FileSearchCompoundFilterTypeAnd,
+		FileSearchCompoundFilterTypeOr,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FileSearchCompoundFilterType) IsExact() bool {
 	if e != nil {

@@ -22,6 +22,15 @@ func (e MethodType) ToPointer() *MethodType {
 	return &e
 }
 
+// MethodTypeValues returns every known MethodType value in schema order.
+func MethodTypeValues() []MethodType {
+	return []MethodType{
+		MethodTypeSupervised,
+		MethodTypeDpo,
+		MethodTypeReinforcement,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MethodType) IsExact() bool {
 	if e != nil {
@@ -216,6 +225,15 @@ const (
 
 func (e GradersReasoningEffort) ToPointer() *GradersReasoningEffort {
 	return &e
+}
+
+// GradersReasoningEffortValues returns every known GradersReasoningEffort value in schema order.
+func GradersReasoningEffortValues() []GradersReasoningEffort {
+	return []GradersReasoningEffort{
+		GradersReasoningEffortLow,
+		GradersReasoningEffortMedium,
+		GradersReasoningEffortHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -413,6 +431,23 @@ func (e GradersEvaluationMetric) ToPointer() *GradersEvaluationMetric {
 	return &e
 }
 
+// GradersEvaluationMetricValues returns every known GradersEvaluationMetric value in schema order.
+func GradersEvaluationMetricValues() []GradersEvaluationMetric {
+	return []GradersEvaluationMetric{
+		GradersEvaluationMetricCosine,
+		GradersEvaluationMetricFuzzyMatch,
+		GradersEvaluationMetricBleu,
+		GradersEvaluationMetricGleu,
+		GradersEvaluationMetricMeteor,
+		GradersEvaluationMetricRouge1,
+		GradersEvaluationMetricRouge2,
+		GradersEvaluationMetricRouge3,
+		GradersEvaluationMetricRouge4,
+		GradersEvaluationMetricRouge5,
+		GradersEvaluationMetricRougeL,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GradersEvaluationMetric) IsExact() bool {
 	if e != nil {
@@ -490,6 +525,16 @@ const (
 
 func (e GradersOperation) ToPointer() *GradersOperation {
 	return &e
+}
+
+// GradersOperationValues returns every known GradersOperation value in schema order.
+func GradersOperationValues() []GradersOperation {
+	return []GradersOperation{
+		GradersOperationEq,
+		GradersOperationNe,
+		GradersOperationLike,
+		GradersOperationIlike,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -938,6 +983,15 @@ func (e MethodReasoningEffort) ToPointer() *MethodReasoningEffort {
 	return &e
 }
 
+// MethodReasoningEffortValues returns every known MethodReasoningEffort value in schema order.
+func MethodReasoningEffortValues() []MethodReasoningEffort {
+	return []MethodReasoningEffort{
+		MethodReasoningEffortLow,
+		MethodReasoningEffortMedium,
+		MethodReasoningEffortHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MethodReasoningEffort) IsExact() bool {
 	if e != nil {
@@ -1133,6 +1187,23 @@ func (e EvaluationMetric) ToPointer() *EvaluationMetric {
 	return &e
 }
 
+// EvaluationMetricValues returns every known EvaluationMetric value in schema order.
+func EvaluationMetricValues() []EvaluationMetric {
+	return []EvaluationMetric{
+		EvaluationMetricCosine,
+		EvaluationMetricFuzzyMatch,
+		EvaluationMetricBleu,
+		EvaluationMetricGleu,
+		EvaluationMetricMeteor,
+		EvaluationMetricRouge1,
+		EvaluationMetricRouge2,
+		EvaluationMetricRouge3,
+		EvaluationMetricRouge4,
+		EvaluationMetricRouge5,
+		EvaluationMetricRougeL,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvaluationMetric) IsExact() bool {
 	if e != nil {
@@ -1210,6 +1281,16 @@ const (
 
 func (e Operation) ToPointer() *Operation {
 	return &e
+}
+
+// OperationValues returns every known Operation value in schema order.
+func OperationValues() []Operation {
+	return []Operation{
+		OperationEq,
+		OperationNe,
+		OperationLike,
+		OperationIlike,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

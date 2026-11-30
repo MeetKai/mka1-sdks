@@ -20,6 +20,14 @@ const (
 func (e ImportAgentRunRequestStatus) ToPointer() *ImportAgentRunRequestStatus {
 	return &e
 }
+
+// ImportAgentRunRequestStatusValues returns every known ImportAgentRunRequestStatus value in schema order.
+func ImportAgentRunRequestStatusValues() []ImportAgentRunRequestStatus {
+	return []ImportAgentRunRequestStatus{
+		ImportAgentRunRequestStatusCompleted,
+		ImportAgentRunRequestStatusFailed,
+	}
+}
 func (e *ImportAgentRunRequestStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

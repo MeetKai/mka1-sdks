@@ -13,6 +13,14 @@ func (e SandboxRuntimeProfile) ToPointer() *SandboxRuntimeProfile {
 	return &e
 }
 
+// SandboxRuntimeProfileValues returns every known SandboxRuntimeProfile value in schema order.
+func SandboxRuntimeProfileValues() []SandboxRuntimeProfile {
+	return []SandboxRuntimeProfile{
+		SandboxRuntimeProfileStandard,
+		SandboxRuntimeProfileEvalPython,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SandboxRuntimeProfile) IsExact() bool {
 	if e != nil {

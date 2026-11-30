@@ -19,6 +19,16 @@ const (
 func (e EmbeddingsGroupBy) ToPointer() *EmbeddingsGroupBy {
 	return &e
 }
+
+// EmbeddingsGroupByValues returns every known EmbeddingsGroupBy value in schema order.
+func EmbeddingsGroupByValues() []EmbeddingsGroupBy {
+	return []EmbeddingsGroupBy{
+		EmbeddingsGroupByUserID,
+		EmbeddingsGroupByAPIKeyID,
+		EmbeddingsGroupByOrgID,
+		EmbeddingsGroupByModel,
+	}
+}
 func (e *EmbeddingsGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

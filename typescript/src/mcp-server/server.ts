@@ -241,6 +241,7 @@ import { tool$guardrailsUpdateClusterDefaultGuardrails } from "./tools/guardrail
 import { tool$guardrailsUpdateClusterDefaultGuardrailsOrg } from "./tools/guardrailsUpdateClusterDefaultGuardrailsOrg.js";
 import { tool$guardrailsUpdateGuardrails } from "./tools/guardrailsUpdateGuardrails.js";
 import { tool$guardrailsUpdateGuardrailsResourcePolicy } from "./tools/guardrailsUpdateGuardrailsResourcePolicy.js";
+import { tool$llmAudioTranscribe } from "./tools/llmAudioTranscribe.js";
 import { tool$llmAuditGetRequestTrace } from "./tools/llmAuditGetRequestTrace.js";
 import { tool$llmBatchesCancel } from "./tools/llmBatchesCancel.js";
 import { tool$llmBatchesCreate } from "./tools/llmBatchesCreate.js";
@@ -601,7 +602,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.55.110",
+    version: "0.55.111",
   });
 
   const client = new SDKCore({
@@ -820,6 +821,7 @@ export function createMCPServer(deps: {
   tool(tool$auditGetExport);
   tool(tool$auditDownloadExport);
   tool(tool$llmAuditGetRequestTrace);
+  tool(tool$llmAudioTranscribe);
   tool(tool$llmBatchesCreate);
   tool(tool$llmBatchesList);
   tool(tool$llmBatchesGet);

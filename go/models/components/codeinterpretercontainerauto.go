@@ -22,6 +22,18 @@ func (e CodeInterpreterContainerAutoMemoryLimit) ToPointer() *CodeInterpreterCon
 	return &e
 }
 
+// CodeInterpreterContainerAutoMemoryLimitValues returns every known CodeInterpreterContainerAutoMemoryLimit value in schema order.
+func CodeInterpreterContainerAutoMemoryLimitValues() []CodeInterpreterContainerAutoMemoryLimit {
+	return []CodeInterpreterContainerAutoMemoryLimit{
+		CodeInterpreterContainerAutoMemoryLimitFiveHundredAndTwelvem,
+		CodeInterpreterContainerAutoMemoryLimitOneg,
+		CodeInterpreterContainerAutoMemoryLimitTwog,
+		CodeInterpreterContainerAutoMemoryLimitFourg,
+		CodeInterpreterContainerAutoMemoryLimitSixteeng,
+		CodeInterpreterContainerAutoMemoryLimitSixtyFourg,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CodeInterpreterContainerAutoMemoryLimit) IsExact() bool {
 	if e != nil {

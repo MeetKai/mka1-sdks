@@ -18,6 +18,14 @@ func (e PromptInjectionGuardrailOutputTiming) ToPointer() *PromptInjectionGuardr
 	return &e
 }
 
+// PromptInjectionGuardrailOutputTimingValues returns every known PromptInjectionGuardrailOutputTiming value in schema order.
+func PromptInjectionGuardrailOutputTimingValues() []PromptInjectionGuardrailOutputTiming {
+	return []PromptInjectionGuardrailOutputTiming{
+		PromptInjectionGuardrailOutputTimingFinal,
+		PromptInjectionGuardrailOutputTimingStreaming,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PromptInjectionGuardrailOutputTiming) IsExact() bool {
 	if e != nil {

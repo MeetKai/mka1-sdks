@@ -20,6 +20,14 @@ const (
 func (e EvalDatasetSource) ToPointer() *EvalDatasetSource {
 	return &e
 }
+
+// EvalDatasetSourceValues returns every known EvalDatasetSource value in schema order.
+func EvalDatasetSourceValues() []EvalDatasetSource {
+	return []EvalDatasetSource{
+		EvalDatasetSourceFile,
+		EvalDatasetSourceHuggingface,
+	}
+}
 func (e *EvalDatasetSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

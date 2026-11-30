@@ -20,6 +20,16 @@ func (e InputImageDetail) ToPointer() *InputImageDetail {
 	return &e
 }
 
+// InputImageDetailValues returns every known InputImageDetail value in schema order.
+func InputImageDetailValues() []InputImageDetail {
+	return []InputImageDetail{
+		InputImageDetailHigh,
+		InputImageDetailLow,
+		InputImageDetailAuto,
+		InputImageDetailOriginal,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InputImageDetail) IsExact() bool {
 	if e != nil {

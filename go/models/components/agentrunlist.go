@@ -12,6 +12,13 @@ func (e AgentRunListObject) ToPointer() *AgentRunListObject {
 	return &e
 }
 
+// AgentRunListObjectValues returns every known AgentRunListObject value in schema order.
+func AgentRunListObjectValues() []AgentRunListObject {
+	return []AgentRunListObject{
+		AgentRunListObjectList,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentRunListObject) IsExact() bool {
 	if e != nil {

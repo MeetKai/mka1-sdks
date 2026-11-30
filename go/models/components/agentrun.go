@@ -17,6 +17,13 @@ func (e AgentRunObject) ToPointer() *AgentRunObject {
 	return &e
 }
 
+// AgentRunObjectValues returns every known AgentRunObject value in schema order.
+func AgentRunObjectValues() []AgentRunObject {
+	return []AgentRunObject{
+		AgentRunObjectAgentRun,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentRunObject) IsExact() bool {
 	if e != nil {
@@ -43,6 +50,19 @@ const (
 
 func (e AgentRunStatus) ToPointer() *AgentRunStatus {
 	return &e
+}
+
+// AgentRunStatusValues returns every known AgentRunStatus value in schema order.
+func AgentRunStatusValues() []AgentRunStatus {
+	return []AgentRunStatus{
+		AgentRunStatusWaiting,
+		AgentRunStatusQueued,
+		AgentRunStatusSubmitting,
+		AgentRunStatusCompleted,
+		AgentRunStatusFailed,
+		AgentRunStatusCancelled,
+		AgentRunStatusIncomplete,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

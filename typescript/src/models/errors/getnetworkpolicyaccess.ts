@@ -216,11 +216,12 @@ export const GetNetworkPolicyAccessAuthTeamsResponse429ResponseBody$inboundSchem
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetNetworkPolicyAccessAuthTeamsResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetNetworkPolicyAccessAuthTeamsResponse429ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -257,11 +258,12 @@ export const GetNetworkPolicyAccessAuthTeamsResponse410ResponseBody$inboundSchem
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetNetworkPolicyAccessAuthTeamsResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetNetworkPolicyAccessAuthTeamsResponse410ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -298,11 +300,12 @@ export const GetNetworkPolicyAccessAuthTeamsResponse409ResponseBody$inboundSchem
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetNetworkPolicyAccessAuthTeamsResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetNetworkPolicyAccessAuthTeamsResponse409ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -339,11 +342,12 @@ export const GetNetworkPolicyAccessAuthTeamsResponse404ResponseBody$inboundSchem
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetNetworkPolicyAccessAuthTeamsResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetNetworkPolicyAccessAuthTeamsResponse404ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -381,10 +385,12 @@ export const GetNetworkPolicyAccessAuthTeamsResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetNetworkPolicyAccessAuthTeamsResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetNetworkPolicyAccessAuthTeamsResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -424,10 +430,12 @@ export const GetNetworkPolicyAccessAuthTeamsResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetNetworkPolicyAccessAuthTeamsResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetNetworkPolicyAccessAuthTeamsResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -464,10 +472,12 @@ export const GetNetworkPolicyAccessResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetNetworkPolicyAccessResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetNetworkPolicyAccessResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

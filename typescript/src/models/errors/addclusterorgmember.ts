@@ -216,10 +216,12 @@ export const AddClusterOrgMemberAuthClusterResponse429ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddClusterOrgMemberAuthClusterResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddClusterOrgMemberAuthClusterResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -257,10 +259,12 @@ export const AddClusterOrgMemberAuthClusterResponse410ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddClusterOrgMemberAuthClusterResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddClusterOrgMemberAuthClusterResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -298,10 +302,12 @@ export const AddClusterOrgMemberAuthClusterResponse409ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddClusterOrgMemberAuthClusterResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddClusterOrgMemberAuthClusterResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -339,10 +345,12 @@ export const AddClusterOrgMemberAuthClusterResponse404ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddClusterOrgMemberAuthClusterResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddClusterOrgMemberAuthClusterResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -381,10 +389,12 @@ export const AddClusterOrgMemberAuthClusterResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new AddClusterOrgMemberAuthClusterResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new AddClusterOrgMemberAuthClusterResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -421,10 +431,12 @@ export const AddClusterOrgMemberAuthClusterResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new AddClusterOrgMemberAuthClusterResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new AddClusterOrgMemberAuthClusterResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -461,10 +473,12 @@ export const AddClusterOrgMemberResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new AddClusterOrgMemberResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new AddClusterOrgMemberResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

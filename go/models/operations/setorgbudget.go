@@ -21,6 +21,14 @@ const (
 func (e SetOrgBudgetOwnerRequest) ToPointer() *SetOrgBudgetOwnerRequest {
 	return &e
 }
+
+// SetOrgBudgetOwnerRequestValues returns every known SetOrgBudgetOwnerRequest value in schema order.
+func SetOrgBudgetOwnerRequestValues() []SetOrgBudgetOwnerRequest {
+	return []SetOrgBudgetOwnerRequest{
+		SetOrgBudgetOwnerRequestCluster,
+		SetOrgBudgetOwnerRequestOrg,
+	}
+}
 func (e *SetOrgBudgetOwnerRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,15 @@ const (
 
 func (e SetOrgBudgetPeriodRequest) ToPointer() *SetOrgBudgetPeriodRequest {
 	return &e
+}
+
+// SetOrgBudgetPeriodRequestValues returns every known SetOrgBudgetPeriodRequest value in schema order.
+func SetOrgBudgetPeriodRequestValues() []SetOrgBudgetPeriodRequest {
+	return []SetOrgBudgetPeriodRequest{
+		SetOrgBudgetPeriodRequestDaily,
+		SetOrgBudgetPeriodRequestWeekly,
+		SetOrgBudgetPeriodRequestMonthly,
+	}
 }
 func (e *SetOrgBudgetPeriodRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -75,6 +92,14 @@ const (
 
 func (e SetOrgBudgetActionRequest) ToPointer() *SetOrgBudgetActionRequest {
 	return &e
+}
+
+// SetOrgBudgetActionRequestValues returns every known SetOrgBudgetActionRequest value in schema order.
+func SetOrgBudgetActionRequestValues() []SetOrgBudgetActionRequest {
+	return []SetOrgBudgetActionRequest{
+		SetOrgBudgetActionRequestAlert,
+		SetOrgBudgetActionRequestBlock,
+	}
 }
 func (e *SetOrgBudgetActionRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -211,6 +236,20 @@ func (e SetOrgBudgetScope) ToPointer() *SetOrgBudgetScope {
 	return &e
 }
 
+// SetOrgBudgetScopeValues returns every known SetOrgBudgetScope value in schema order.
+func SetOrgBudgetScopeValues() []SetOrgBudgetScope {
+	return []SetOrgBudgetScope{
+		SetOrgBudgetScopeOrg,
+		SetOrgBudgetScopeApikey,
+		SetOrgBudgetScopeUser,
+		SetOrgBudgetScopeTeam,
+		SetOrgBudgetScopeExternalUser,
+		SetOrgBudgetScopeUserDefault,
+		SetOrgBudgetScopeTeamDefault,
+		SetOrgBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetOrgBudgetScope) IsExact() bool {
 	if e != nil {
@@ -231,6 +270,14 @@ const (
 
 func (e SetOrgBudgetOwnerResponse) ToPointer() *SetOrgBudgetOwnerResponse {
 	return &e
+}
+
+// SetOrgBudgetOwnerResponseValues returns every known SetOrgBudgetOwnerResponse value in schema order.
+func SetOrgBudgetOwnerResponseValues() []SetOrgBudgetOwnerResponse {
+	return []SetOrgBudgetOwnerResponse{
+		SetOrgBudgetOwnerResponseCluster,
+		SetOrgBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -256,6 +303,15 @@ func (e SetOrgBudgetPeriodResponse) ToPointer() *SetOrgBudgetPeriodResponse {
 	return &e
 }
 
+// SetOrgBudgetPeriodResponseValues returns every known SetOrgBudgetPeriodResponse value in schema order.
+func SetOrgBudgetPeriodResponseValues() []SetOrgBudgetPeriodResponse {
+	return []SetOrgBudgetPeriodResponse{
+		SetOrgBudgetPeriodResponseDaily,
+		SetOrgBudgetPeriodResponseWeekly,
+		SetOrgBudgetPeriodResponseMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetOrgBudgetPeriodResponse) IsExact() bool {
 	if e != nil {
@@ -276,6 +332,14 @@ const (
 
 func (e SetOrgBudgetActionResponse) ToPointer() *SetOrgBudgetActionResponse {
 	return &e
+}
+
+// SetOrgBudgetActionResponseValues returns every known SetOrgBudgetActionResponse value in schema order.
+func SetOrgBudgetActionResponseValues() []SetOrgBudgetActionResponse {
+	return []SetOrgBudgetActionResponse{
+		SetOrgBudgetActionResponseAlert,
+		SetOrgBudgetActionResponseBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -317,6 +381,14 @@ const (
 
 func (e SetOrgBudgetStatus) ToPointer() *SetOrgBudgetStatus {
 	return &e
+}
+
+// SetOrgBudgetStatusValues returns every known SetOrgBudgetStatus value in schema order.
+func SetOrgBudgetStatusValues() []SetOrgBudgetStatus {
+	return []SetOrgBudgetStatus{
+		SetOrgBudgetStatusOk,
+		SetOrgBudgetStatusBlocked,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -19,6 +19,14 @@ const (
 func (e ListOpenAPIToolSetsOrder) ToPointer() *ListOpenAPIToolSetsOrder {
 	return &e
 }
+
+// ListOpenAPIToolSetsOrderValues returns every known ListOpenAPIToolSetsOrder value in schema order.
+func ListOpenAPIToolSetsOrderValues() []ListOpenAPIToolSetsOrder {
+	return []ListOpenAPIToolSetsOrder{
+		ListOpenAPIToolSetsOrderAsc,
+		ListOpenAPIToolSetsOrderDesc,
+	}
+}
 func (e *ListOpenAPIToolSetsOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -40,6 +40,35 @@ const (
 func (e TextToSpeechStreamingRequestLanguage) ToPointer() *TextToSpeechStreamingRequestLanguage {
 	return &e
 }
+
+// TextToSpeechStreamingRequestLanguageValues returns every known TextToSpeechStreamingRequestLanguage value in schema order.
+func TextToSpeechStreamingRequestLanguageValues() []TextToSpeechStreamingRequestLanguage {
+	return []TextToSpeechStreamingRequestLanguage{
+		TextToSpeechStreamingRequestLanguageAuto,
+		TextToSpeechStreamingRequestLanguageEn,
+		TextToSpeechStreamingRequestLanguageZh,
+		TextToSpeechStreamingRequestLanguageHi,
+		TextToSpeechStreamingRequestLanguageEs,
+		TextToSpeechStreamingRequestLanguageAr,
+		TextToSpeechStreamingRequestLanguageBn,
+		TextToSpeechStreamingRequestLanguagePt,
+		TextToSpeechStreamingRequestLanguageRu,
+		TextToSpeechStreamingRequestLanguageJa,
+		TextToSpeechStreamingRequestLanguagePa,
+		TextToSpeechStreamingRequestLanguageDe,
+		TextToSpeechStreamingRequestLanguageKo,
+		TextToSpeechStreamingRequestLanguageFr,
+		TextToSpeechStreamingRequestLanguageTr,
+		TextToSpeechStreamingRequestLanguageIt,
+		TextToSpeechStreamingRequestLanguageTh,
+		TextToSpeechStreamingRequestLanguagePl,
+		TextToSpeechStreamingRequestLanguageNl,
+		TextToSpeechStreamingRequestLanguageID,
+		TextToSpeechStreamingRequestLanguageVi,
+		TextToSpeechStreamingRequestLanguageUr,
+		TextToSpeechStreamingRequestLanguageUk,
+	}
+}
 func (e *TextToSpeechStreamingRequestLanguage) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -108,6 +137,14 @@ const (
 
 func (e TextToSpeechStreamingRequestFormat) ToPointer() *TextToSpeechStreamingRequestFormat {
 	return &e
+}
+
+// TextToSpeechStreamingRequestFormatValues returns every known TextToSpeechStreamingRequestFormat value in schema order.
+func TextToSpeechStreamingRequestFormatValues() []TextToSpeechStreamingRequestFormat {
+	return []TextToSpeechStreamingRequestFormat{
+		TextToSpeechStreamingRequestFormatMp3,
+		TextToSpeechStreamingRequestFormatPcm,
+	}
 }
 func (e *TextToSpeechStreamingRequestFormat) UnmarshalJSON(data []byte) error {
 	var v string

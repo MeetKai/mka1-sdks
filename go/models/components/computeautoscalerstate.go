@@ -21,6 +21,17 @@ func (e ComputeAutoscalerStateStatus) ToPointer() *ComputeAutoscalerStateStatus 
 	return &e
 }
 
+// ComputeAutoscalerStateStatusValues returns every known ComputeAutoscalerStateStatus value in schema order.
+func ComputeAutoscalerStateStatusValues() []ComputeAutoscalerStateStatus {
+	return []ComputeAutoscalerStateStatus{
+		ComputeAutoscalerStateStatusDisabled,
+		ComputeAutoscalerStateStatusActive,
+		ComputeAutoscalerStateStatusCoolingDown,
+		ComputeAutoscalerStateStatusBlocked,
+		ComputeAutoscalerStateStatusUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeAutoscalerStateStatus) IsExact() bool {
 	if e != nil {

@@ -21,6 +21,14 @@ const (
 func (e ConversationsListOrder) ToPointer() *ConversationsListOrder {
 	return &e
 }
+
+// ConversationsListOrderValues returns every known ConversationsListOrder value in schema order.
+func ConversationsListOrderValues() []ConversationsListOrder {
+	return []ConversationsListOrder{
+		ConversationsListOrderAsc,
+		ConversationsListOrderDesc,
+	}
+}
 func (e *ConversationsListOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

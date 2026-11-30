@@ -20,6 +20,15 @@ func (e OutputAudioItemWithIDStatus) ToPointer() *OutputAudioItemWithIDStatus {
 	return &e
 }
 
+// OutputAudioItemWithIDStatusValues returns every known OutputAudioItemWithIDStatus value in schema order.
+func OutputAudioItemWithIDStatusValues() []OutputAudioItemWithIDStatus {
+	return []OutputAudioItemWithIDStatus{
+		OutputAudioItemWithIDStatusInProgress,
+		OutputAudioItemWithIDStatusCompleted,
+		OutputAudioItemWithIDStatusIncomplete,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OutputAudioItemWithIDStatus) IsExact() bool {
 	if e != nil {

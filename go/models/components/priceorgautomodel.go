@@ -39,6 +39,34 @@ func (e PriceOrgAutoModelFallbackLanguage) ToPointer() *PriceOrgAutoModelFallbac
 	return &e
 }
 
+// PriceOrgAutoModelFallbackLanguageValues returns every known PriceOrgAutoModelFallbackLanguage value in schema order.
+func PriceOrgAutoModelFallbackLanguageValues() []PriceOrgAutoModelFallbackLanguage {
+	return []PriceOrgAutoModelFallbackLanguage{
+		PriceOrgAutoModelFallbackLanguageEn,
+		PriceOrgAutoModelFallbackLanguageZh,
+		PriceOrgAutoModelFallbackLanguageHi,
+		PriceOrgAutoModelFallbackLanguageEs,
+		PriceOrgAutoModelFallbackLanguageAr,
+		PriceOrgAutoModelFallbackLanguageBn,
+		PriceOrgAutoModelFallbackLanguagePt,
+		PriceOrgAutoModelFallbackLanguageRu,
+		PriceOrgAutoModelFallbackLanguageJa,
+		PriceOrgAutoModelFallbackLanguagePa,
+		PriceOrgAutoModelFallbackLanguageDe,
+		PriceOrgAutoModelFallbackLanguageKo,
+		PriceOrgAutoModelFallbackLanguageFr,
+		PriceOrgAutoModelFallbackLanguageTr,
+		PriceOrgAutoModelFallbackLanguageIt,
+		PriceOrgAutoModelFallbackLanguageTh,
+		PriceOrgAutoModelFallbackLanguagePl,
+		PriceOrgAutoModelFallbackLanguageNl,
+		PriceOrgAutoModelFallbackLanguageID,
+		PriceOrgAutoModelFallbackLanguageVi,
+		PriceOrgAutoModelFallbackLanguageUr,
+		PriceOrgAutoModelFallbackLanguageUk,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *PriceOrgAutoModelFallbackLanguage) IsExact() bool {
 	if e != nil {

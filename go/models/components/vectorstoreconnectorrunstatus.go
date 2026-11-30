@@ -14,6 +14,15 @@ func (e VectorStoreConnectorRunStatus) ToPointer() *VectorStoreConnectorRunStatu
 	return &e
 }
 
+// VectorStoreConnectorRunStatusValues returns every known VectorStoreConnectorRunStatus value in schema order.
+func VectorStoreConnectorRunStatusValues() []VectorStoreConnectorRunStatus {
+	return []VectorStoreConnectorRunStatus{
+		VectorStoreConnectorRunStatusRunning,
+		VectorStoreConnectorRunStatusCompleted,
+		VectorStoreConnectorRunStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStoreConnectorRunStatus) IsExact() bool {
 	if e != nil {

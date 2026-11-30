@@ -171,6 +171,14 @@ func (e AppendAgentEvalTrialsTruncation) ToPointer() *AppendAgentEvalTrialsTrunc
 	return &e
 }
 
+// AppendAgentEvalTrialsTruncationValues returns every known AppendAgentEvalTrialsTruncation value in schema order.
+func AppendAgentEvalTrialsTruncationValues() []AppendAgentEvalTrialsTruncation {
+	return []AppendAgentEvalTrialsTruncation{
+		AppendAgentEvalTrialsTruncationAuto,
+		AppendAgentEvalTrialsTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AppendAgentEvalTrialsTruncation) IsExact() bool {
 	if e != nil {
@@ -193,6 +201,16 @@ const (
 
 func (e AppendAgentEvalTrialsServiceTier) ToPointer() *AppendAgentEvalTrialsServiceTier {
 	return &e
+}
+
+// AppendAgentEvalTrialsServiceTierValues returns every known AppendAgentEvalTrialsServiceTier value in schema order.
+func AppendAgentEvalTrialsServiceTierValues() []AppendAgentEvalTrialsServiceTier {
+	return []AppendAgentEvalTrialsServiceTier{
+		AppendAgentEvalTrialsServiceTierAuto,
+		AppendAgentEvalTrialsServiceTierDefault,
+		AppendAgentEvalTrialsServiceTierFlex,
+		AppendAgentEvalTrialsServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

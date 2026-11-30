@@ -37,6 +37,13 @@ func (e DeleteFunctionToolObject) ToPointer() *DeleteFunctionToolObject {
 	return &e
 }
 
+// DeleteFunctionToolObjectValues returns every known DeleteFunctionToolObject value in schema order.
+func DeleteFunctionToolObjectValues() []DeleteFunctionToolObject {
+	return []DeleteFunctionToolObject{
+		DeleteFunctionToolObjectAgentFunctionToolDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteFunctionToolObject) IsExact() bool {
 	if e != nil {

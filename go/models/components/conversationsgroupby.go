@@ -18,6 +18,15 @@ const (
 func (e ConversationsGroupBy) ToPointer() *ConversationsGroupBy {
 	return &e
 }
+
+// ConversationsGroupByValues returns every known ConversationsGroupBy value in schema order.
+func ConversationsGroupByValues() []ConversationsGroupBy {
+	return []ConversationsGroupBy{
+		ConversationsGroupByUserID,
+		ConversationsGroupByAPIKeyID,
+		ConversationsGroupByOrgID,
+	}
+}
 func (e *ConversationsGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -17,6 +17,14 @@ const (
 func (e ComputeOrder) ToPointer() *ComputeOrder {
 	return &e
 }
+
+// ComputeOrderValues returns every known ComputeOrder value in schema order.
+func ComputeOrderValues() []ComputeOrder {
+	return []ComputeOrder{
+		ComputeOrderAsc,
+		ComputeOrderDesc,
+	}
+}
 func (e *ComputeOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

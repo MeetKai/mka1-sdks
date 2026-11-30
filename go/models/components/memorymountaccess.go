@@ -13,6 +13,14 @@ func (e MemoryMountAccess) ToPointer() *MemoryMountAccess {
 	return &e
 }
 
+// MemoryMountAccessValues returns every known MemoryMountAccess value in schema order.
+func MemoryMountAccessValues() []MemoryMountAccess {
+	return []MemoryMountAccess{
+		MemoryMountAccessReadOnly,
+		MemoryMountAccessReadWrite,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MemoryMountAccess) IsExact() bool {
 	if e != nil {

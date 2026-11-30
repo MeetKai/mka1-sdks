@@ -14,6 +14,7 @@ from meetkai_mka1.files import Files
 from meetkai_mka1.finetuning import FineTuning
 from meetkai_mka1.httprequests import HTTPRequests
 from meetkai_mka1.images import Images
+from meetkai_mka1.llm_audio import LlmAudio
 from meetkai_mka1.llm_audit import LlmAudit
 from meetkai_mka1.llm_usage import LlmUsage
 from meetkai_mka1.mcpvault import McpVault
@@ -30,6 +31,7 @@ from typing import Optional
 
 class LlmSDK(BaseSDK):
     audit: LlmAudit
+    audio: LlmAudio
     batches: Batches
     chat: Chat
     conversations: Conversations
@@ -62,6 +64,7 @@ class LlmSDK(BaseSDK):
 
     def _init_sdks(self):
         self.audit = LlmAudit(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.audio = LlmAudio(self.sdk_configuration, parent_ref=self.parent_ref)
         self.batches = Batches(self.sdk_configuration, parent_ref=self.parent_ref)
         self.chat = Chat(self.sdk_configuration, parent_ref=self.parent_ref)
         self.conversations = Conversations(

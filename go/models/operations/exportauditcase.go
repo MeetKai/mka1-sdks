@@ -21,6 +21,16 @@ const (
 func (e ExportAuditCaseFormat) ToPointer() *ExportAuditCaseFormat {
 	return &e
 }
+
+// ExportAuditCaseFormatValues returns every known ExportAuditCaseFormat value in schema order.
+func ExportAuditCaseFormatValues() []ExportAuditCaseFormat {
+	return []ExportAuditCaseFormat{
+		ExportAuditCaseFormatJSON,
+		ExportAuditCaseFormatCsv,
+		ExportAuditCaseFormatNdjson,
+		ExportAuditCaseFormatHTML,
+	}
+}
 func (e *ExportAuditCaseFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

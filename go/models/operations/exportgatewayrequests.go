@@ -21,6 +21,14 @@ const (
 func (e ExportGatewayRequestsFormat) ToPointer() *ExportGatewayRequestsFormat {
 	return &e
 }
+
+// ExportGatewayRequestsFormatValues returns every known ExportGatewayRequestsFormat value in schema order.
+func ExportGatewayRequestsFormatValues() []ExportGatewayRequestsFormat {
+	return []ExportGatewayRequestsFormat{
+		ExportGatewayRequestsFormatJSON,
+		ExportGatewayRequestsFormatCsv,
+	}
+}
 func (e *ExportGatewayRequestsFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,13 @@ const (
 func (e ExportGatewayRequestsScope) ToPointer() *ExportGatewayRequestsScope {
 	return &e
 }
+
+// ExportGatewayRequestsScopeValues returns every known ExportGatewayRequestsScope value in schema order.
+func ExportGatewayRequestsScopeValues() []ExportGatewayRequestsScope {
+	return []ExportGatewayRequestsScope{
+		ExportGatewayRequestsScopeCluster,
+	}
+}
 func (e *ExportGatewayRequestsScope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -72,6 +87,15 @@ const (
 
 func (e ExportGatewayRequestsOrder) ToPointer() *ExportGatewayRequestsOrder {
 	return &e
+}
+
+// ExportGatewayRequestsOrderValues returns every known ExportGatewayRequestsOrder value in schema order.
+func ExportGatewayRequestsOrderValues() []ExportGatewayRequestsOrder {
+	return []ExportGatewayRequestsOrder{
+		ExportGatewayRequestsOrderNewest,
+		ExportGatewayRequestsOrderOldest,
+		ExportGatewayRequestsOrderSlowest,
+	}
 }
 func (e *ExportGatewayRequestsOrder) UnmarshalJSON(data []byte) error {
 	var v string

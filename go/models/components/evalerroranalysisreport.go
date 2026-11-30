@@ -14,6 +14,15 @@ func (e EvalErrorAnalysisReportSeverity) ToPointer() *EvalErrorAnalysisReportSev
 	return &e
 }
 
+// EvalErrorAnalysisReportSeverityValues returns every known EvalErrorAnalysisReportSeverity value in schema order.
+func EvalErrorAnalysisReportSeverityValues() []EvalErrorAnalysisReportSeverity {
+	return []EvalErrorAnalysisReportSeverity{
+		EvalErrorAnalysisReportSeverityMinor,
+		EvalErrorAnalysisReportSeverityMajor,
+		EvalErrorAnalysisReportSeveritySevere,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisReportSeverity) IsExact() bool {
 	if e != nil {
@@ -154,6 +163,19 @@ func (e ActionType) ToPointer() *ActionType {
 	return &e
 }
 
+// ActionTypeValues returns every known ActionType value in schema order.
+func ActionTypeValues() []ActionType {
+	return []ActionType{
+		ActionTypeTextFrontend,
+		ActionTypeServingConfig,
+		ActionTypeDecoding,
+		ActionTypeTrainingData,
+		ActionTypeModelArchitecture,
+		ActionTypeJudgeOrMetric,
+		ActionTypeBenchmarkFix,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ActionType) IsExact() bool {
 	if e != nil {
@@ -177,6 +199,15 @@ func (e Confidence) ToPointer() *Confidence {
 	return &e
 }
 
+// ConfidenceValues returns every known Confidence value in schema order.
+func ConfidenceValues() []Confidence {
+	return []Confidence{
+		ConfidenceLow,
+		ConfidenceMedium,
+		ConfidenceHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Confidence) IsExact() bool {
 	if e != nil {
@@ -198,6 +229,15 @@ const (
 
 func (e EvalErrorAnalysisReportEffort) ToPointer() *EvalErrorAnalysisReportEffort {
 	return &e
+}
+
+// EvalErrorAnalysisReportEffortValues returns every known EvalErrorAnalysisReportEffort value in schema order.
+func EvalErrorAnalysisReportEffortValues() []EvalErrorAnalysisReportEffort {
+	return []EvalErrorAnalysisReportEffort{
+		EvalErrorAnalysisReportEffortHours,
+		EvalErrorAnalysisReportEffortDays,
+		EvalErrorAnalysisReportEffortWeeks,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

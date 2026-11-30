@@ -21,6 +21,16 @@ const (
 func (e Policy) ToPointer() *Policy {
 	return &e
 }
+
+// PolicyValues returns every known Policy value in schema order.
+func PolicyValues() []Policy {
+	return []Policy{
+		PolicyBalanced,
+		PolicyPrice,
+		PolicyQuality,
+		PolicySpeed,
+	}
+}
 func (e *Policy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -71,6 +81,34 @@ const (
 
 func (e PutOrgAutoModelRequestFallbackLanguage2) ToPointer() *PutOrgAutoModelRequestFallbackLanguage2 {
 	return &e
+}
+
+// PutOrgAutoModelRequestFallbackLanguage2Values returns every known PutOrgAutoModelRequestFallbackLanguage2 value in schema order.
+func PutOrgAutoModelRequestFallbackLanguage2Values() []PutOrgAutoModelRequestFallbackLanguage2 {
+	return []PutOrgAutoModelRequestFallbackLanguage2{
+		PutOrgAutoModelRequestFallbackLanguage2En,
+		PutOrgAutoModelRequestFallbackLanguage2Zh,
+		PutOrgAutoModelRequestFallbackLanguage2Hi,
+		PutOrgAutoModelRequestFallbackLanguage2Es,
+		PutOrgAutoModelRequestFallbackLanguage2Ar,
+		PutOrgAutoModelRequestFallbackLanguage2Bn,
+		PutOrgAutoModelRequestFallbackLanguage2Pt,
+		PutOrgAutoModelRequestFallbackLanguage2Ru,
+		PutOrgAutoModelRequestFallbackLanguage2Ja,
+		PutOrgAutoModelRequestFallbackLanguage2Pa,
+		PutOrgAutoModelRequestFallbackLanguage2De,
+		PutOrgAutoModelRequestFallbackLanguage2Ko,
+		PutOrgAutoModelRequestFallbackLanguage2Fr,
+		PutOrgAutoModelRequestFallbackLanguage2Tr,
+		PutOrgAutoModelRequestFallbackLanguage2It,
+		PutOrgAutoModelRequestFallbackLanguage2Th,
+		PutOrgAutoModelRequestFallbackLanguage2Pl,
+		PutOrgAutoModelRequestFallbackLanguage2Nl,
+		PutOrgAutoModelRequestFallbackLanguage2ID,
+		PutOrgAutoModelRequestFallbackLanguage2Vi,
+		PutOrgAutoModelRequestFallbackLanguage2Ur,
+		PutOrgAutoModelRequestFallbackLanguage2Uk,
+	}
 }
 func (e *PutOrgAutoModelRequestFallbackLanguage2) UnmarshalJSON(data []byte) error {
 	var v string
@@ -210,6 +248,34 @@ const (
 
 func (e PutOrgAutoModelRequestFallbackLanguage1) ToPointer() *PutOrgAutoModelRequestFallbackLanguage1 {
 	return &e
+}
+
+// PutOrgAutoModelRequestFallbackLanguage1Values returns every known PutOrgAutoModelRequestFallbackLanguage1 value in schema order.
+func PutOrgAutoModelRequestFallbackLanguage1Values() []PutOrgAutoModelRequestFallbackLanguage1 {
+	return []PutOrgAutoModelRequestFallbackLanguage1{
+		PutOrgAutoModelRequestFallbackLanguage1En,
+		PutOrgAutoModelRequestFallbackLanguage1Zh,
+		PutOrgAutoModelRequestFallbackLanguage1Hi,
+		PutOrgAutoModelRequestFallbackLanguage1Es,
+		PutOrgAutoModelRequestFallbackLanguage1Ar,
+		PutOrgAutoModelRequestFallbackLanguage1Bn,
+		PutOrgAutoModelRequestFallbackLanguage1Pt,
+		PutOrgAutoModelRequestFallbackLanguage1Ru,
+		PutOrgAutoModelRequestFallbackLanguage1Ja,
+		PutOrgAutoModelRequestFallbackLanguage1Pa,
+		PutOrgAutoModelRequestFallbackLanguage1De,
+		PutOrgAutoModelRequestFallbackLanguage1Ko,
+		PutOrgAutoModelRequestFallbackLanguage1Fr,
+		PutOrgAutoModelRequestFallbackLanguage1Tr,
+		PutOrgAutoModelRequestFallbackLanguage1It,
+		PutOrgAutoModelRequestFallbackLanguage1Th,
+		PutOrgAutoModelRequestFallbackLanguage1Pl,
+		PutOrgAutoModelRequestFallbackLanguage1Nl,
+		PutOrgAutoModelRequestFallbackLanguage1ID,
+		PutOrgAutoModelRequestFallbackLanguage1Vi,
+		PutOrgAutoModelRequestFallbackLanguage1Ur,
+		PutOrgAutoModelRequestFallbackLanguage1Uk,
+	}
 }
 func (e *PutOrgAutoModelRequestFallbackLanguage1) UnmarshalJSON(data []byte) error {
 	var v string

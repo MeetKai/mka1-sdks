@@ -37,6 +37,14 @@ func (e ListUserBudgetEventsType) ToPointer() *ListUserBudgetEventsType {
 	return &e
 }
 
+// ListUserBudgetEventsTypeValues returns every known ListUserBudgetEventsType value in schema order.
+func ListUserBudgetEventsTypeValues() []ListUserBudgetEventsType {
+	return []ListUserBudgetEventsType{
+		ListUserBudgetEventsTypeThresholdAlert,
+		ListUserBudgetEventsTypeBlocked,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListUserBudgetEventsType) IsExact() bool {
 	if e != nil {

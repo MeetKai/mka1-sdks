@@ -175,6 +175,14 @@ func (e CreateScopedAPIKeyUserType) ToPointer() *CreateScopedAPIKeyUserType {
 	return &e
 }
 
+// CreateScopedAPIKeyUserTypeValues returns every known CreateScopedAPIKeyUserType value in schema order.
+func CreateScopedAPIKeyUserTypeValues() []CreateScopedAPIKeyUserType {
+	return []CreateScopedAPIKeyUserType{
+		CreateScopedAPIKeyUserTypeUser,
+		CreateScopedAPIKeyUserTypeServiceAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateScopedAPIKeyUserType) IsExact() bool {
 	if e != nil {

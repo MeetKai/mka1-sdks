@@ -20,6 +20,16 @@ func (e IneligibleReason) ToPointer() *IneligibleReason {
 	return &e
 }
 
+// IneligibleReasonValues returns every known IneligibleReason value in schema order.
+func IneligibleReasonValues() []IneligibleReason {
+	return []IneligibleReason{
+		IneligibleReasonInactive,
+		IneligibleReasonAPIFormatChanged,
+		IneligibleReasonNoResult,
+		IneligibleReasonFailedSamples,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *IneligibleReason) IsExact() bool {
 	if e != nil {

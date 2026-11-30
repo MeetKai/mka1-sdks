@@ -17,6 +17,14 @@ func (e WebSearchPreviewToolDefinitionType) ToPointer() *WebSearchPreviewToolDef
 	return &e
 }
 
+// WebSearchPreviewToolDefinitionTypeValues returns every known WebSearchPreviewToolDefinitionType value in schema order.
+func WebSearchPreviewToolDefinitionTypeValues() []WebSearchPreviewToolDefinitionType {
+	return []WebSearchPreviewToolDefinitionType{
+		WebSearchPreviewToolDefinitionTypeWebSearchPreview,
+		WebSearchPreviewToolDefinitionTypeWebSearchPreview20250311,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *WebSearchPreviewToolDefinitionType) IsExact() bool {
 	if e != nil {
@@ -38,6 +46,15 @@ const (
 
 func (e WebSearchPreviewToolDefinitionSearchContextSize) ToPointer() *WebSearchPreviewToolDefinitionSearchContextSize {
 	return &e
+}
+
+// WebSearchPreviewToolDefinitionSearchContextSizeValues returns every known WebSearchPreviewToolDefinitionSearchContextSize value in schema order.
+func WebSearchPreviewToolDefinitionSearchContextSizeValues() []WebSearchPreviewToolDefinitionSearchContextSize {
+	return []WebSearchPreviewToolDefinitionSearchContextSize{
+		WebSearchPreviewToolDefinitionSearchContextSizeLow,
+		WebSearchPreviewToolDefinitionSearchContextSizeMedium,
+		WebSearchPreviewToolDefinitionSearchContextSizeHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

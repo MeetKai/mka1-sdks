@@ -15,6 +15,15 @@ func (e CatalogHealthStatus) ToPointer() *CatalogHealthStatus {
 	return &e
 }
 
+// CatalogHealthStatusValues returns every known CatalogHealthStatus value in schema order.
+func CatalogHealthStatusValues() []CatalogHealthStatus {
+	return []CatalogHealthStatus{
+		CatalogHealthStatusAvailable,
+		CatalogHealthStatusUnavailable,
+		CatalogHealthStatusUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CatalogHealthStatus) IsExact() bool {
 	if e != nil {

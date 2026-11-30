@@ -57,6 +57,13 @@ func (e WakeResponseObject) ToPointer() *WakeResponseObject {
 	return &e
 }
 
+// WakeResponseObjectValues returns every known WakeResponseObject value in schema order.
+func WakeResponseObjectValues() []WakeResponseObject {
+	return []WakeResponseObject{
+		WakeResponseObjectResponseSleepWake,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *WakeResponseObject) IsExact() bool {
 	if e != nil {

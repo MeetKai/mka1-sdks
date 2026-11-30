@@ -18,6 +18,13 @@ const (
 func (e CreateTelegramAgentConnectorRequestProvider) ToPointer() *CreateTelegramAgentConnectorRequestProvider {
 	return &e
 }
+
+// CreateTelegramAgentConnectorRequestProviderValues returns every known CreateTelegramAgentConnectorRequestProvider value in schema order.
+func CreateTelegramAgentConnectorRequestProviderValues() []CreateTelegramAgentConnectorRequestProvider {
+	return []CreateTelegramAgentConnectorRequestProvider{
+		CreateTelegramAgentConnectorRequestProviderTelegram,
+	}
+}
 func (e *CreateTelegramAgentConnectorRequestProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -63,6 +70,13 @@ const (
 
 func (e CreateTelegramAgentConnectorRequestMode) ToPointer() *CreateTelegramAgentConnectorRequestMode {
 	return &e
+}
+
+// CreateTelegramAgentConnectorRequestModeValues returns every known CreateTelegramAgentConnectorRequestMode value in schema order.
+func CreateTelegramAgentConnectorRequestModeValues() []CreateTelegramAgentConnectorRequestMode {
+	return []CreateTelegramAgentConnectorRequestMode{
+		CreateTelegramAgentConnectorRequestModeAllowlist,
+	}
 }
 func (e *CreateTelegramAgentConnectorRequestMode) UnmarshalJSON(data []byte) error {
 	var v string

@@ -40,6 +40,16 @@ func (e RejectOwnerKeyRecoveryConflictStatus) ToPointer() *RejectOwnerKeyRecover
 	return &e
 }
 
+// RejectOwnerKeyRecoveryConflictStatusValues returns every known RejectOwnerKeyRecoveryConflictStatus value in schema order.
+func RejectOwnerKeyRecoveryConflictStatusValues() []RejectOwnerKeyRecoveryConflictStatus {
+	return []RejectOwnerKeyRecoveryConflictStatus{
+		RejectOwnerKeyRecoveryConflictStatusPending,
+		RejectOwnerKeyRecoveryConflictStatusApproved,
+		RejectOwnerKeyRecoveryConflictStatusRejected,
+		RejectOwnerKeyRecoveryConflictStatusExpired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RejectOwnerKeyRecoveryConflictStatus) IsExact() bool {
 	if e != nil {
@@ -239,6 +249,16 @@ const (
 
 func (e RejectOwnerKeyRecoveryStatus) ToPointer() *RejectOwnerKeyRecoveryStatus {
 	return &e
+}
+
+// RejectOwnerKeyRecoveryStatusValues returns every known RejectOwnerKeyRecoveryStatus value in schema order.
+func RejectOwnerKeyRecoveryStatusValues() []RejectOwnerKeyRecoveryStatus {
+	return []RejectOwnerKeyRecoveryStatus{
+		RejectOwnerKeyRecoveryStatusPending,
+		RejectOwnerKeyRecoveryStatusApproved,
+		RejectOwnerKeyRecoveryStatusRejected,
+		RejectOwnerKeyRecoveryStatusExpired,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

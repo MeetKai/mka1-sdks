@@ -20,6 +20,14 @@ const (
 func (e UpdateAgentRequestConcurrencyOverflow) ToPointer() *UpdateAgentRequestConcurrencyOverflow {
 	return &e
 }
+
+// UpdateAgentRequestConcurrencyOverflowValues returns every known UpdateAgentRequestConcurrencyOverflow value in schema order.
+func UpdateAgentRequestConcurrencyOverflowValues() []UpdateAgentRequestConcurrencyOverflow {
+	return []UpdateAgentRequestConcurrencyOverflow{
+		UpdateAgentRequestConcurrencyOverflowReject,
+		UpdateAgentRequestConcurrencyOverflowQueue,
+	}
+}
 func (e *UpdateAgentRequestConcurrencyOverflow) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

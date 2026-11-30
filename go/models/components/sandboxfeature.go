@@ -14,6 +14,15 @@ func (e SandboxFeature) ToPointer() *SandboxFeature {
 	return &e
 }
 
+// SandboxFeatureValues returns every known SandboxFeature value in schema order.
+func SandboxFeatureValues() []SandboxFeature {
+	return []SandboxFeature{
+		SandboxFeaturePython,
+		SandboxFeatureGit,
+		SandboxFeatureClaudeCode,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SandboxFeature) IsExact() bool {
 	if e != nil {

@@ -1,25 +1,25 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: c8fffefb8de77f6f009ea265416c290c
+  docChecksum: 18240e6308f6a1f7f2d8b0b3dc695f37
   docVersion: 1.1.0
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 0.11.235
-  configChecksum: 797c1dbaea8362266375d272e1347c1a
+  speakeasyVersion: 1.813.1
+  generationVersion: 2.969.4
+  releaseVersion: 0.11.236
+  configChecksum: 1749b6765501eed05f6a042d50447e71
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 3215b55e-65d9-4f0c-bb96-02501fd2d4bb
-  pristine_commit_hash: c8962eb1c40f7eba73c9095fab0c46434900cb38
-  pristine_tree_hash: dd8aba5e84f4e789f7615ca721fbc6ef44f96a56
+  generation_id: dedb1669-d8cc-463c-98a7-d0432f5f009b
+  pristine_commit_hash: c0ef442180a84b46f18015eea96f2947f737259d
+  pristine_tree_hash: af0fc99844a8e438359857e0668184fb67fcf757
 features:
   csharp:
     additionalDependencies: 0.1.0
-    additionalProperties: 0.0.2
+    additionalProperties: 0.0.3
     constsAndDefaults: 0.0.3
-    core: 3.15.31
+    core: 3.15.33
     deprecations: 2.81.2
     flattening: 2.81.3
     globalSecurity: 2.83.11
@@ -91,6 +91,10 @@ trackedFiles:
     id: 29d7299c7845
     last_write_checksum: sha1:b2e39733b0b7aed12fe2bdb4088243f471d636d6
     pristine_git_object: 9c6727f79e40edf27bfc2833a20e2518cfdfab50
+  src/MeetKai/MKA1/Audio.cs:
+    id: 92efde2636cd
+    last_write_checksum: sha1:20f6d9a2bc7636437d98fada67ebbe306ae4a62f
+    pristine_git_object: 8445de58c3ddfc22e34e35dd057ef52ccfdba518
   src/MeetKai/MKA1/Audit.cs:
     id: f3e2475682f4
     last_write_checksum: sha1:fc2890f9f530c482c7fc912b7a01bb3a3603c86a
@@ -249,8 +253,8 @@ trackedFiles:
     pristine_git_object: a161a258fa24831f0f4bc1da7d5f53f0636eadd9
   src/MeetKai/MKA1/Llm.cs:
     id: 95f4c8f3b51e
-    last_write_checksum: sha1:7cba07fda4d11d2478b1d5e70815672872e3f38b
-    pristine_git_object: aa9c310f6008a531ebb9901964d40f4179b41baa
+    last_write_checksum: sha1:23ac3e721d03a4c202d3dee69352144004acbe9a
+    pristine_git_object: 9d4de56f4250a78e2f949001a4851ed3726f7ba5
   src/MeetKai/MKA1/LlmAudit.cs:
     id: 69201382c260
     last_write_checksum: sha1:1cf3c09512c37bb3bab125554f19e6862f65503b
@@ -265,8 +269,8 @@ trackedFiles:
     pristine_git_object: c199dffa085870f2147de1b1bc0141dd1a9c1c60
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:62deaa842568ee0c8aaf2018c58c453513c1e15c
-    pristine_git_object: dad1da3213ada689e56ccd6997cf7447a52341da
+    last_write_checksum: sha1:c58526bd22fab31ff9bea8de8e91c894516aeb86
+    pristine_git_object: 519924f3447ba39122fcfb6a33a0828b7765181e
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
@@ -321,8 +325,8 @@ trackedFiles:
     pristine_git_object: 274c2d55a9af93d843a49158da805a8c7487968a
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:9b8bbb00ff7eab8cac8ceae8f9a62eaa308d0cd5
-    pristine_git_object: 12e84137abf2014c480ff9a2c018ff061622e748
+    last_write_checksum: sha1:0eebd5404614a9b674242a5c56dca7c8e8f4b001
+    pristine_git_object: 2656a75e88f263be921705e274adc7578bc91df8
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
@@ -5513,8 +5517,8 @@ trackedFiles:
     pristine_git_object: 27a35bc100aebe638f87828b4f4c427562f089a7
   src/MeetKai/MKA1/Types/Components/ResponsesCreateRequest.cs:
     id: 0cf4a03fee22
-    last_write_checksum: sha1:13903fc2d45af92dbb000c2ccf7a240ae9580378
-    pristine_git_object: 5d6b25794700fb93a645d6ee7a3e2e725d1249fa
+    last_write_checksum: sha1:2231a156fdf9d7082a1ebf9d6c57166a138d2528
+    pristine_git_object: b403d54cde7732fac75636f223da4da3343335ed
   src/MeetKai/MKA1/Types/Components/ResponsesCreateRequestConversation.cs:
     id: fb777bcafa16
     last_write_checksum: sha1:956a452e6c064e20c4f8cf3aa4fbd100806d50e1
@@ -6201,8 +6205,8 @@ trackedFiles:
     pristine_git_object: 892fd16b3908045aa03d1d61258febceedacbfb9
   src/MeetKai/MKA1/Types/Components/TextConfiguration.cs:
     id: 159f127eb7c5
-    last_write_checksum: sha1:ee1e04211e4fb955d3cf16e60d8f5175b427c5e3
-    pristine_git_object: f5d1099f2af982f67a7c7e468982111b80da254c
+    last_write_checksum: sha1:0523b097459ee4cfcb2166f1050a3f59caea6a28
+    pristine_git_object: 037f61a28baffd7b7599d8dc42bc434273dd4496
   src/MeetKai/MKA1/Types/Components/TextConfigurationVerbosity.cs:
     id: 39bb3fa6bb11
     last_write_checksum: sha1:0ee8b6e95815e556f6b8723d61bfba630632ca8b
@@ -9827,6 +9831,22 @@ trackedFiles:
     id: d2726d435109
     last_write_checksum: sha1:f56ef7b8ee2d0590c61da18e64f2739bd4333a17
     pristine_git_object: 9cab3dfff130fd6bf5033ec2e5ddc9202a50f9fe
+  src/MeetKai/MKA1/Types/Requests/CreateAudioTranscriptionFile.cs:
+    id: 6ea5a675b976
+    last_write_checksum: sha1:a2c2e9023f1b71ad6bebd6de454fd5721378b78a
+    pristine_git_object: 3a7a7628737e7b7d0ff45fe518193800294b8baf
+  src/MeetKai/MKA1/Types/Requests/CreateAudioTranscriptionRequest.cs:
+    id: ea67fa5d671d
+    last_write_checksum: sha1:f5c2975976eebec504fda04f7ee6a8dc724cc93d
+    pristine_git_object: 5b069c8b265e292848d5cbdc3cb12edf7bbd35cd
+  src/MeetKai/MKA1/Types/Requests/CreateAudioTranscriptionRequestBody.cs:
+    id: 4cd424ce87eb
+    last_write_checksum: sha1:b31642e3d6c4c377e1a319d01409b261a552a471
+    pristine_git_object: 094121dedf4ff33c83731283e80ccb84e964f0d7
+  src/MeetKai/MKA1/Types/Requests/CreateAudioTranscriptionResponse.cs:
+    id: c80664f1d5ca
+    last_write_checksum: sha1:0865f55249cd6db898b763a111d9c7c55c200325
+    pristine_git_object: f2fe54ec0ec25dfb935d4c0b37ebd864807df010
   src/MeetKai/MKA1/Types/Requests/CreateBatchRequest.cs:
     id: 494147505d7f
     last_write_checksum: sha1:d9e2efa90a1375506b5f12ea060a5458f1a3852f
@@ -15307,6 +15327,10 @@ trackedFiles:
     id: 9e4428f8f6ff
     last_write_checksum: sha1:37c6798af126aedfc7285b1d107856356de37d93
     pristine_git_object: bec54d26051c8d4ed0ea1b80a7d926c32aae879f
+  src/MeetKai/MKA1/Types/Requests/ResponseFormat.cs:
+    id: 1a17021cba70
+    last_write_checksum: sha1:ef7dad7bce2838102d8eec7ebe9c076331ebeed0
+    pristine_git_object: f17893bf06fc26e1c18bc15e2820fd86337235fb
   src/MeetKai/MKA1/Types/Requests/RestoreAgentRequest.cs:
     id: d6db39502ed0
     last_write_checksum: sha1:bc8d43e4489bf43acdacef847176da0bc36a36bb
@@ -17285,16 +17309,16 @@ trackedFiles:
     pristine_git_object: 1b5ed6b5959c92446c242170d7cbc5f16e201621
   src/MeetKai/MKA1/Utils/AnyDeserializer.cs:
     id: aad4c1e0f039
-    last_write_checksum: sha1:8fee6b2168065e157242387f48b1f1dbe1557be0
-    pristine_git_object: b68c90a43fee6f96ef36de2997a98d59f21e3359
+    last_write_checksum: sha1:016133e36efef4a426c60e583eeb5d126e4f3959
+    pristine_git_object: 383a95b810da187d9c1fb7de982b002b6406951d
   src/MeetKai/MKA1/Utils/BigIntStrConverter.cs:
     id: c56f5e24df98
     last_write_checksum: sha1:cc659821cedf6a54de630762cb71e5e51096e2bb
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:e37e7c97b45dcec1c3424c54d26849cc3c8d9b50
-    pristine_git_object: 1d06780506da8950d2cacd44eec2a9895b314c63
+    last_write_checksum: sha1:fb594d72550575d144cc0522dee25e2046e7d37d
+    pristine_git_object: c64723cb6448f421576e577a7a373951508e33ad
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -17329,8 +17353,8 @@ trackedFiles:
     pristine_git_object: bd4fc67ac8ee39adc5509cc4975203ac09c80df7
   src/MeetKai/MKA1/Utils/RequestBodySerializer.cs:
     id: 37c366c2a01c
-    last_write_checksum: sha1:88eaa117185f0117410e6411b529f403b68a0893
-    pristine_git_object: 78a4424f3822c7b6d4221ab8b744e4425beaae47
+    last_write_checksum: sha1:1ea4754f9811a763c3ef0416163f25fce6aeed64
+    pristine_git_object: 763c40207cd0299a9ed050dd8dac3cb53b67e565
   src/MeetKai/MKA1/Utils/ResponseBodyDeserializer.cs:
     id: 50e058be8cb3
     last_write_checksum: sha1:92021c56cbb412800782e190f5b13e32cd06b481
@@ -17385,8 +17409,8 @@ trackedFiles:
     pristine_git_object: eccc908b917c8e8f11ed68a7fa01f533d8463589
   src/MeetKai/MKA1/Utils/Utilities.cs:
     id: 939403889f8d
-    last_write_checksum: sha1:e5ceea1fdd09c514c62e7aad195f3e1ab81f4468
-    pristine_git_object: 71c6e8829a392a56d075beb7e25dbc04550dd34d
+    last_write_checksum: sha1:9c27548f0a345df8f31cf06f877e08836a4f12a6
+    pristine_git_object: a8702d9fa608f59461ed8b51b9810906e747665d
   src/MeetKai/MKA1/VectorStores.cs:
     id: 67d09ae3ba90
     last_write_checksum: sha1:c038efca738e1aff1836c52e684379e99e46af93
@@ -25443,5 +25467,14 @@ examples:
       responses:
         "200":
           application/json: {"object": "http_request.result", "status": 733488, "ok": false, "content_type": "<value>", "body": "<value>", "body_bytes": 885846, "body_omitted": false}
+  createAudioTranscription:
+    speakeasy-default-create-audio-transcription:
+      requestBody:
+        multipart/form-data: {"file": "x-file: example.file", "model": "CX-9", "response_format": "json", "stream": false}
+      responses:
+        "200":
+          application/json: {"text": "Hello, this is a sample transcription of the audio file.", "language": "en", "confidence": 0.95, "speakers": [{"speaker": "Speaker-1", "text": "Hello, this is a sample transcription of the audio file.", "confidence": 0.95, "offset_ms": 0, "duration_ms": 2100}]}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Sandbox.Create()`: \n  *  `request.body.NetworkPolicy` **Changed** (Breaking ⚠️)\n  *  `response.session.NetworkPolicy` **Changed** (Breaking ⚠️)\n* `Sdk.Sandbox.List()`:  `response.[].NetworkPolicy` **Changed** (Breaking ⚠️)\n* `Sdk.Sandbox.Get()`:  `response.networkPolicy` **Changed** (Breaking ⚠️)\n* `Sdk.Sandbox.Terminate()`:  `response.session.NetworkPolicy` **Changed** (Breaking ⚠️)\n* `Sdk.Sandbox.NetworkPolicies.Effective()`:  `response.publicInternet` **Added**\n"
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Llm.Audio.Transcribe()`: **Added**

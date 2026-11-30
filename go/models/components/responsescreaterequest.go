@@ -218,6 +218,19 @@ const (
 func (e Include) ToPointer() *Include {
 	return &e
 }
+
+// IncludeValues returns every known Include value in schema order.
+func IncludeValues() []Include {
+	return []Include{
+		IncludeWebSearchCallActionSources,
+		IncludeCodeInterpreterCallOutputs,
+		IncludeComputerCallOutputOutputImageURL,
+		IncludeFileSearchCallResults,
+		IncludeMessageInputImageImageURL,
+		IncludeMessageOutputTextLogprobs,
+		IncludeReasoningEncryptedContent,
+	}
+}
 func (e *Include) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1008,6 +1021,14 @@ const (
 func (e ResponsesCreateRequestTruncation) ToPointer() *ResponsesCreateRequestTruncation {
 	return &e
 }
+
+// ResponsesCreateRequestTruncationValues returns every known ResponsesCreateRequestTruncation value in schema order.
+func ResponsesCreateRequestTruncationValues() []ResponsesCreateRequestTruncation {
+	return []ResponsesCreateRequestTruncation{
+		ResponsesCreateRequestTruncationAuto,
+		ResponsesCreateRequestTruncationDisabled,
+	}
+}
 func (e *ResponsesCreateRequestTruncation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1036,6 +1057,16 @@ const (
 
 func (e ResponsesCreateRequestServiceTier) ToPointer() *ResponsesCreateRequestServiceTier {
 	return &e
+}
+
+// ResponsesCreateRequestServiceTierValues returns every known ResponsesCreateRequestServiceTier value in schema order.
+func ResponsesCreateRequestServiceTierValues() []ResponsesCreateRequestServiceTier {
+	return []ResponsesCreateRequestServiceTier{
+		ResponsesCreateRequestServiceTierAuto,
+		ResponsesCreateRequestServiceTierDefault,
+		ResponsesCreateRequestServiceTierFlex,
+		ResponsesCreateRequestServiceTierPriority,
+	}
 }
 func (e *ResponsesCreateRequestServiceTier) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1067,6 +1098,14 @@ const (
 func (e ResponsesCreateRequestModality) ToPointer() *ResponsesCreateRequestModality {
 	return &e
 }
+
+// ResponsesCreateRequestModalityValues returns every known ResponsesCreateRequestModality value in schema order.
+func ResponsesCreateRequestModalityValues() []ResponsesCreateRequestModality {
+	return []ResponsesCreateRequestModality{
+		ResponsesCreateRequestModalityText,
+		ResponsesCreateRequestModalityAudio,
+	}
+}
 func (e *ResponsesCreateRequestModality) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1096,6 +1135,17 @@ const (
 
 func (e ResponsesCreateRequestFormat) ToPointer() *ResponsesCreateRequestFormat {
 	return &e
+}
+
+// ResponsesCreateRequestFormatValues returns every known ResponsesCreateRequestFormat value in schema order.
+func ResponsesCreateRequestFormatValues() []ResponsesCreateRequestFormat {
+	return []ResponsesCreateRequestFormat{
+		ResponsesCreateRequestFormatWav,
+		ResponsesCreateRequestFormatMp3,
+		ResponsesCreateRequestFormatFlac,
+		ResponsesCreateRequestFormatOpus,
+		ResponsesCreateRequestFormatPcm16,
+	}
 }
 func (e *ResponsesCreateRequestFormat) UnmarshalJSON(data []byte) error {
 	var v string

@@ -76,6 +76,14 @@ func (e AddTeamMemberRole) ToPointer() *AddTeamMemberRole {
 	return &e
 }
 
+// AddTeamMemberRoleValues returns every known AddTeamMemberRole value in schema order.
+func AddTeamMemberRoleValues() []AddTeamMemberRole {
+	return []AddTeamMemberRole{
+		AddTeamMemberRoleMember,
+		AddTeamMemberRoleAdmin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AddTeamMemberRole) IsExact() bool {
 	if e != nil {

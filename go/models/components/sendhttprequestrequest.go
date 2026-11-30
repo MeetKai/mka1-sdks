@@ -22,6 +22,17 @@ const (
 func (e SendHTTPRequestRequestMethod) ToPointer() *SendHTTPRequestRequestMethod {
 	return &e
 }
+
+// SendHTTPRequestRequestMethodValues returns every known SendHTTPRequestRequestMethod value in schema order.
+func SendHTTPRequestRequestMethodValues() []SendHTTPRequestRequestMethod {
+	return []SendHTTPRequestRequestMethod{
+		SendHTTPRequestRequestMethodGet,
+		SendHTTPRequestRequestMethodPost,
+		SendHTTPRequestRequestMethodPut,
+		SendHTTPRequestRequestMethodPatch,
+		SendHTTPRequestRequestMethodDelete,
+	}
+}
 func (e *SendHTTPRequestRequestMethod) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

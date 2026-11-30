@@ -216,11 +216,12 @@ export const ListOwnerKeyRecoveriesAuthClusterResponse429ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOwnerKeyRecoveriesAuthClusterResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOwnerKeyRecoveriesAuthClusterResponse429ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -258,11 +259,12 @@ export const ListOwnerKeyRecoveriesAuthClusterResponse410ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOwnerKeyRecoveriesAuthClusterResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOwnerKeyRecoveriesAuthClusterResponse410ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -300,11 +302,12 @@ export const ListOwnerKeyRecoveriesAuthClusterResponse409ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOwnerKeyRecoveriesAuthClusterResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOwnerKeyRecoveriesAuthClusterResponse409ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -342,11 +345,12 @@ export const ListOwnerKeyRecoveriesAuthClusterResponse404ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOwnerKeyRecoveriesAuthClusterResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOwnerKeyRecoveriesAuthClusterResponse404ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -385,10 +389,12 @@ export const ListOwnerKeyRecoveriesAuthClusterResponseResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOwnerKeyRecoveriesAuthClusterResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOwnerKeyRecoveriesAuthClusterResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -428,10 +434,12 @@ export const ListOwnerKeyRecoveriesAuthClusterResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOwnerKeyRecoveriesAuthClusterResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOwnerKeyRecoveriesAuthClusterResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -468,10 +476,12 @@ export const ListOwnerKeyRecoveriesResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ListOwnerKeyRecoveriesResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ListOwnerKeyRecoveriesResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

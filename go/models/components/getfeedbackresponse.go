@@ -19,6 +19,14 @@ func (e GetFeedbackResponseRating) ToPointer() *GetFeedbackResponseRating {
 	return &e
 }
 
+// GetFeedbackResponseRatingValues returns every known GetFeedbackResponseRating value in schema order.
+func GetFeedbackResponseRatingValues() []GetFeedbackResponseRating {
+	return []GetFeedbackResponseRating{
+		GetFeedbackResponseRatingThumbsUp,
+		GetFeedbackResponseRatingThumbsDown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetFeedbackResponseRating) IsExact() bool {
 	if e != nil {

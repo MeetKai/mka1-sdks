@@ -20,6 +20,14 @@ const (
 func (e ListVectorStoreFilesOrder) ToPointer() *ListVectorStoreFilesOrder {
 	return &e
 }
+
+// ListVectorStoreFilesOrderValues returns every known ListVectorStoreFilesOrder value in schema order.
+func ListVectorStoreFilesOrderValues() []ListVectorStoreFilesOrder {
+	return []ListVectorStoreFilesOrder{
+		ListVectorStoreFilesOrderAsc,
+		ListVectorStoreFilesOrderDesc,
+	}
+}
 func (e *ListVectorStoreFilesOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +56,16 @@ const (
 
 func (e ListVectorStoreFilesFilter) ToPointer() *ListVectorStoreFilesFilter {
 	return &e
+}
+
+// ListVectorStoreFilesFilterValues returns every known ListVectorStoreFilesFilter value in schema order.
+func ListVectorStoreFilesFilterValues() []ListVectorStoreFilesFilter {
+	return []ListVectorStoreFilesFilter{
+		ListVectorStoreFilesFilterInProgress,
+		ListVectorStoreFilesFilterCompleted,
+		ListVectorStoreFilesFilterFailed,
+		ListVectorStoreFilesFilterCancelled,
+	}
 }
 func (e *ListVectorStoreFilesFilter) UnmarshalJSON(data []byte) error {
 	var v string

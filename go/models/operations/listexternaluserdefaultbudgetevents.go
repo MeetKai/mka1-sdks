@@ -29,6 +29,14 @@ func (e ListExternalUserDefaultBudgetEventsType) ToPointer() *ListExternalUserDe
 	return &e
 }
 
+// ListExternalUserDefaultBudgetEventsTypeValues returns every known ListExternalUserDefaultBudgetEventsType value in schema order.
+func ListExternalUserDefaultBudgetEventsTypeValues() []ListExternalUserDefaultBudgetEventsType {
+	return []ListExternalUserDefaultBudgetEventsType{
+		ListExternalUserDefaultBudgetEventsTypeThresholdAlert,
+		ListExternalUserDefaultBudgetEventsTypeBlocked,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListExternalUserDefaultBudgetEventsType) IsExact() bool {
 	if e != nil {

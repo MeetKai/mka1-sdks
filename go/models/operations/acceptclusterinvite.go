@@ -193,6 +193,14 @@ func (e AcceptClusterInviteUserType) ToPointer() *AcceptClusterInviteUserType {
 	return &e
 }
 
+// AcceptClusterInviteUserTypeValues returns every known AcceptClusterInviteUserType value in schema order.
+func AcceptClusterInviteUserTypeValues() []AcceptClusterInviteUserType {
+	return []AcceptClusterInviteUserType{
+		AcceptClusterInviteUserTypeUser,
+		AcceptClusterInviteUserTypeServiceAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AcceptClusterInviteUserType) IsExact() bool {
 	if e != nil {

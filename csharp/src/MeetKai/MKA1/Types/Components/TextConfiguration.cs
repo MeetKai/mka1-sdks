@@ -16,7 +16,7 @@ namespace MeetKai.MKA1.Types.Components
     public class TextConfiguration
     {
         [JsonProperty("format", NullValueHandling = NullValueHandling.Include)]
-        public ResponseFormat Format { get; set; } = default!;
+        public Types.Components.ResponseFormat Format { get; set; } = default!;
 
         public TextResponseFormat? GetFormatText()
         {

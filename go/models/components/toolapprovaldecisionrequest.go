@@ -18,6 +18,14 @@ const (
 func (e ToolApprovalDecisionRequestDecision) ToPointer() *ToolApprovalDecisionRequestDecision {
 	return &e
 }
+
+// ToolApprovalDecisionRequestDecisionValues returns every known ToolApprovalDecisionRequestDecision value in schema order.
+func ToolApprovalDecisionRequestDecisionValues() []ToolApprovalDecisionRequestDecision {
+	return []ToolApprovalDecisionRequestDecision{
+		ToolApprovalDecisionRequestDecisionApprove,
+		ToolApprovalDecisionRequestDecisionDeny,
+	}
+}
 func (e *ToolApprovalDecisionRequestDecision) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

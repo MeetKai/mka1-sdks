@@ -16,6 +16,16 @@ func (e ToolApprovalStatus) ToPointer() *ToolApprovalStatus {
 	return &e
 }
 
+// ToolApprovalStatusValues returns every known ToolApprovalStatus value in schema order.
+func ToolApprovalStatusValues() []ToolApprovalStatus {
+	return []ToolApprovalStatus{
+		ToolApprovalStatusPending,
+		ToolApprovalStatusApproved,
+		ToolApprovalStatusDenied,
+		ToolApprovalStatusExpired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolApprovalStatus) IsExact() bool {
 	if e != nil {

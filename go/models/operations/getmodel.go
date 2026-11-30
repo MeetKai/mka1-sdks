@@ -44,6 +44,19 @@ func (e GetModelModelType) ToPointer() *GetModelModelType {
 	return &e
 }
 
+// GetModelModelTypeValues returns every known GetModelModelType value in schema order.
+func GetModelModelTypeValues() []GetModelModelType {
+	return []GetModelModelType{
+		GetModelModelTypeLlm,
+		GetModelModelTypeEmbeddings,
+		GetModelModelTypeImages,
+		GetModelModelTypeSpeechToText,
+		GetModelModelTypeTextToSpeech,
+		GetModelModelTypeRerank,
+		GetModelModelTypeDecisions,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetModelModelType) IsExact() bool {
 	if e != nil {
@@ -138,6 +151,14 @@ func (e GetModelWeights) ToPointer() *GetModelWeights {
 	return &e
 }
 
+// GetModelWeightsValues returns every known GetModelWeights value in schema order.
+func GetModelWeightsValues() []GetModelWeights {
+	return []GetModelWeights{
+		GetModelWeightsOpen,
+		GetModelWeightsClosed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetModelWeights) IsExact() bool {
 	if e != nil {
@@ -206,6 +227,15 @@ const (
 
 func (e GetModelStatus) ToPointer() *GetModelStatus {
 	return &e
+}
+
+// GetModelStatusValues returns every known GetModelStatus value in schema order.
+func GetModelStatusValues() []GetModelStatus {
+	return []GetModelStatus{
+		GetModelStatusActive,
+		GetModelStatusDeprecated,
+		GetModelStatusRetired,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

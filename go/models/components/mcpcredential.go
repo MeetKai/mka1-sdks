@@ -22,6 +22,17 @@ func (e AuthType) ToPointer() *AuthType {
 	return &e
 }
 
+// AuthTypeValues returns every known AuthType value in schema order.
+func AuthTypeValues() []AuthType {
+	return []AuthType{
+		AuthTypeBearer,
+		AuthTypeAuthorization,
+		AuthTypeHeaders,
+		AuthTypeNone,
+		AuthTypeOauth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuthType) IsExact() bool {
 	if e != nil {
@@ -43,6 +54,14 @@ const (
 
 func (e McpCredentialStatus) ToPointer() *McpCredentialStatus {
 	return &e
+}
+
+// McpCredentialStatusValues returns every known McpCredentialStatus value in schema order.
+func McpCredentialStatusValues() []McpCredentialStatus {
+	return []McpCredentialStatus{
+		McpCredentialStatusActive,
+		McpCredentialStatusNeedsReauthorization,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

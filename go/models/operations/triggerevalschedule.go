@@ -163,6 +163,14 @@ func (e TriggerEvalScheduleTruncation) ToPointer() *TriggerEvalScheduleTruncatio
 	return &e
 }
 
+// TriggerEvalScheduleTruncationValues returns every known TriggerEvalScheduleTruncation value in schema order.
+func TriggerEvalScheduleTruncationValues() []TriggerEvalScheduleTruncation {
+	return []TriggerEvalScheduleTruncation{
+		TriggerEvalScheduleTruncationAuto,
+		TriggerEvalScheduleTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TriggerEvalScheduleTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e TriggerEvalScheduleServiceTier) ToPointer() *TriggerEvalScheduleServiceTier {
 	return &e
+}
+
+// TriggerEvalScheduleServiceTierValues returns every known TriggerEvalScheduleServiceTier value in schema order.
+func TriggerEvalScheduleServiceTierValues() []TriggerEvalScheduleServiceTier {
+	return []TriggerEvalScheduleServiceTier{
+		TriggerEvalScheduleServiceTierAuto,
+		TriggerEvalScheduleServiceTierDefault,
+		TriggerEvalScheduleServiceTierFlex,
+		TriggerEvalScheduleServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

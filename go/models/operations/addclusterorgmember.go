@@ -38,6 +38,14 @@ const (
 func (e AddClusterOrgMemberRole) ToPointer() *AddClusterOrgMemberRole {
 	return &e
 }
+
+// AddClusterOrgMemberRoleValues returns every known AddClusterOrgMemberRole value in schema order.
+func AddClusterOrgMemberRoleValues() []AddClusterOrgMemberRole {
+	return []AddClusterOrgMemberRole{
+		AddClusterOrgMemberRoleMember,
+		AddClusterOrgMemberRoleAdmin,
+	}
+}
 func (e *AddClusterOrgMemberRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

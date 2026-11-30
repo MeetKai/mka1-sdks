@@ -172,6 +172,14 @@ const (
 func (e OpenAIChatCompletionRequestParamsTypeEnum) ToPointer() *OpenAIChatCompletionRequestParamsTypeEnum {
 	return &e
 }
+
+// OpenAIChatCompletionRequestParamsTypeEnumValues returns every known OpenAIChatCompletionRequestParamsTypeEnum value in schema order.
+func OpenAIChatCompletionRequestParamsTypeEnumValues() []OpenAIChatCompletionRequestParamsTypeEnum {
+	return []OpenAIChatCompletionRequestParamsTypeEnum{
+		OpenAIChatCompletionRequestParamsTypeEnumText,
+		OpenAIChatCompletionRequestParamsTypeEnumJSONObject,
+	}
+}
 func (e *OpenAIChatCompletionRequestParamsTypeEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -381,6 +389,18 @@ const (
 
 func (e OpenAIChatCompletionRequestParamsReasoningEffort) ToPointer() *OpenAIChatCompletionRequestParamsReasoningEffort {
 	return &e
+}
+
+// OpenAIChatCompletionRequestParamsReasoningEffortValues returns every known OpenAIChatCompletionRequestParamsReasoningEffort value in schema order.
+func OpenAIChatCompletionRequestParamsReasoningEffortValues() []OpenAIChatCompletionRequestParamsReasoningEffort {
+	return []OpenAIChatCompletionRequestParamsReasoningEffort{
+		OpenAIChatCompletionRequestParamsReasoningEffortNone,
+		OpenAIChatCompletionRequestParamsReasoningEffortMinimal,
+		OpenAIChatCompletionRequestParamsReasoningEffortLow,
+		OpenAIChatCompletionRequestParamsReasoningEffortMedium,
+		OpenAIChatCompletionRequestParamsReasoningEffortHigh,
+		OpenAIChatCompletionRequestParamsReasoningEffortXhigh,
+	}
 }
 func (e *OpenAIChatCompletionRequestParamsReasoningEffort) UnmarshalJSON(data []byte) error {
 	var v string

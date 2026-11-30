@@ -16,6 +16,17 @@ func (e RunInfoStatus) ToPointer() *RunInfoStatus {
 	return &e
 }
 
+// RunInfoStatusValues returns every known RunInfoStatus value in schema order.
+func RunInfoStatusValues() []RunInfoStatus {
+	return []RunInfoStatus{
+		RunInfoStatusRunning,
+		RunInfoStatusScheduled,
+		RunInfoStatusFinished,
+		RunInfoStatusFailed,
+		RunInfoStatusKilled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RunInfoStatus) IsExact() bool {
 	if e != nil {

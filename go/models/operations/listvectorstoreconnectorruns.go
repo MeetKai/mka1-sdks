@@ -19,6 +19,14 @@ const (
 func (e ListVectorStoreConnectorRunsOrder) ToPointer() *ListVectorStoreConnectorRunsOrder {
 	return &e
 }
+
+// ListVectorStoreConnectorRunsOrderValues returns every known ListVectorStoreConnectorRunsOrder value in schema order.
+func ListVectorStoreConnectorRunsOrderValues() []ListVectorStoreConnectorRunsOrder {
+	return []ListVectorStoreConnectorRunsOrder{
+		ListVectorStoreConnectorRunsOrderAsc,
+		ListVectorStoreConnectorRunsOrderDesc,
+	}
+}
 func (e *ListVectorStoreConnectorRunsOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,14 @@ const (
 func (e DeleteExternalUserBudgetQueryParamOwner) ToPointer() *DeleteExternalUserBudgetQueryParamOwner {
 	return &e
 }
+
+// DeleteExternalUserBudgetQueryParamOwnerValues returns every known DeleteExternalUserBudgetQueryParamOwner value in schema order.
+func DeleteExternalUserBudgetQueryParamOwnerValues() []DeleteExternalUserBudgetQueryParamOwner {
+	return []DeleteExternalUserBudgetQueryParamOwner{
+		DeleteExternalUserBudgetQueryParamOwnerCluster,
+		DeleteExternalUserBudgetQueryParamOwnerOrg,
+	}
+}
 func (e *DeleteExternalUserBudgetQueryParamOwner) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -79,6 +87,20 @@ func (e DeleteExternalUserBudgetScope) ToPointer() *DeleteExternalUserBudgetScop
 	return &e
 }
 
+// DeleteExternalUserBudgetScopeValues returns every known DeleteExternalUserBudgetScope value in schema order.
+func DeleteExternalUserBudgetScopeValues() []DeleteExternalUserBudgetScope {
+	return []DeleteExternalUserBudgetScope{
+		DeleteExternalUserBudgetScopeOrg,
+		DeleteExternalUserBudgetScopeApikey,
+		DeleteExternalUserBudgetScopeUser,
+		DeleteExternalUserBudgetScopeTeam,
+		DeleteExternalUserBudgetScopeExternalUser,
+		DeleteExternalUserBudgetScopeUserDefault,
+		DeleteExternalUserBudgetScopeTeamDefault,
+		DeleteExternalUserBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteExternalUserBudgetScope) IsExact() bool {
 	if e != nil {
@@ -99,6 +121,14 @@ const (
 
 func (e DeleteExternalUserBudgetOwnerResponse) ToPointer() *DeleteExternalUserBudgetOwnerResponse {
 	return &e
+}
+
+// DeleteExternalUserBudgetOwnerResponseValues returns every known DeleteExternalUserBudgetOwnerResponse value in schema order.
+func DeleteExternalUserBudgetOwnerResponseValues() []DeleteExternalUserBudgetOwnerResponse {
+	return []DeleteExternalUserBudgetOwnerResponse{
+		DeleteExternalUserBudgetOwnerResponseCluster,
+		DeleteExternalUserBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

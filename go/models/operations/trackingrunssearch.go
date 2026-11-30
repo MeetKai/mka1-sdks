@@ -20,6 +20,15 @@ const (
 func (e RunViewType) ToPointer() *RunViewType {
 	return &e
 }
+
+// RunViewTypeValues returns every known RunViewType value in schema order.
+func RunViewTypeValues() []RunViewType {
+	return []RunViewType{
+		RunViewTypeActiveOnly,
+		RunViewTypeDeletedOnly,
+		RunViewTypeAll,
+	}
+}
 func (e *RunViewType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

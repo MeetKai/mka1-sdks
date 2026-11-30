@@ -24,6 +24,18 @@ func (e FileSearchComparisonFilterType) ToPointer() *FileSearchComparisonFilterT
 	return &e
 }
 
+// FileSearchComparisonFilterTypeValues returns every known FileSearchComparisonFilterType value in schema order.
+func FileSearchComparisonFilterTypeValues() []FileSearchComparisonFilterType {
+	return []FileSearchComparisonFilterType{
+		FileSearchComparisonFilterTypeEq,
+		FileSearchComparisonFilterTypeNe,
+		FileSearchComparisonFilterTypeGt,
+		FileSearchComparisonFilterTypeGte,
+		FileSearchComparisonFilterTypeLt,
+		FileSearchComparisonFilterTypeLte,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FileSearchComparisonFilterType) IsExact() bool {
 	if e != nil {

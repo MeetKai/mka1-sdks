@@ -655,6 +655,14 @@ const (
 func (e LivekitTokenRequestTruncation) ToPointer() *LivekitTokenRequestTruncation {
 	return &e
 }
+
+// LivekitTokenRequestTruncationValues returns every known LivekitTokenRequestTruncation value in schema order.
+func LivekitTokenRequestTruncationValues() []LivekitTokenRequestTruncation {
+	return []LivekitTokenRequestTruncation{
+		LivekitTokenRequestTruncationAuto,
+		LivekitTokenRequestTruncationDisabled,
+	}
+}
 func (e *LivekitTokenRequestTruncation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -683,6 +691,16 @@ const (
 
 func (e LivekitTokenRequestServiceTier) ToPointer() *LivekitTokenRequestServiceTier {
 	return &e
+}
+
+// LivekitTokenRequestServiceTierValues returns every known LivekitTokenRequestServiceTier value in schema order.
+func LivekitTokenRequestServiceTierValues() []LivekitTokenRequestServiceTier {
+	return []LivekitTokenRequestServiceTier{
+		LivekitTokenRequestServiceTierAuto,
+		LivekitTokenRequestServiceTierDefault,
+		LivekitTokenRequestServiceTierFlex,
+		LivekitTokenRequestServiceTierPriority,
+	}
 }
 func (e *LivekitTokenRequestServiceTier) UnmarshalJSON(data []byte) error {
 	var v string
@@ -926,6 +944,34 @@ const (
 
 func (e LivekitTokenRequestLanguage) ToPointer() *LivekitTokenRequestLanguage {
 	return &e
+}
+
+// LivekitTokenRequestLanguageValues returns every known LivekitTokenRequestLanguage value in schema order.
+func LivekitTokenRequestLanguageValues() []LivekitTokenRequestLanguage {
+	return []LivekitTokenRequestLanguage{
+		LivekitTokenRequestLanguageEn,
+		LivekitTokenRequestLanguageZh,
+		LivekitTokenRequestLanguageHi,
+		LivekitTokenRequestLanguageEs,
+		LivekitTokenRequestLanguageAr,
+		LivekitTokenRequestLanguageBn,
+		LivekitTokenRequestLanguagePt,
+		LivekitTokenRequestLanguageRu,
+		LivekitTokenRequestLanguageJa,
+		LivekitTokenRequestLanguagePa,
+		LivekitTokenRequestLanguageDe,
+		LivekitTokenRequestLanguageKo,
+		LivekitTokenRequestLanguageFr,
+		LivekitTokenRequestLanguageTr,
+		LivekitTokenRequestLanguageIt,
+		LivekitTokenRequestLanguageTh,
+		LivekitTokenRequestLanguagePl,
+		LivekitTokenRequestLanguageNl,
+		LivekitTokenRequestLanguageID,
+		LivekitTokenRequestLanguageVi,
+		LivekitTokenRequestLanguageUr,
+		LivekitTokenRequestLanguageUk,
+	}
 }
 func (e *LivekitTokenRequestLanguage) UnmarshalJSON(data []byte) error {
 	var v string

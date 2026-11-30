@@ -14,6 +14,15 @@ func (e EvalErrorAnalysisTagTier) ToPointer() *EvalErrorAnalysisTagTier {
 	return &e
 }
 
+// EvalErrorAnalysisTagTierValues returns every known EvalErrorAnalysisTagTier value in schema order.
+func EvalErrorAnalysisTagTierValues() []EvalErrorAnalysisTagTier {
+	return []EvalErrorAnalysisTagTier{
+		EvalErrorAnalysisTagTierA,
+		EvalErrorAnalysisTagTierB,
+		EvalErrorAnalysisTagTierMinus,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisTagTier) IsExact() bool {
 	if e != nil {
@@ -39,6 +48,17 @@ func (e EvalErrorAnalysisTagVerdict) ToPointer() *EvalErrorAnalysisTagVerdict {
 	return &e
 }
 
+// EvalErrorAnalysisTagVerdictValues returns every known EvalErrorAnalysisTagVerdict value in schema order.
+func EvalErrorAnalysisTagVerdictValues() []EvalErrorAnalysisTagVerdict {
+	return []EvalErrorAnalysisTagVerdict{
+		EvalErrorAnalysisTagVerdictModelError,
+		EvalErrorAnalysisTagVerdictJudgeError,
+		EvalErrorAnalysisTagVerdictReferenceIssue,
+		EvalErrorAnalysisTagVerdictMixed,
+		EvalErrorAnalysisTagVerdictUntagged,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisTagVerdict) IsExact() bool {
 	if e != nil {
@@ -60,6 +80,15 @@ const (
 
 func (e EvalErrorAnalysisTagSeverity) ToPointer() *EvalErrorAnalysisTagSeverity {
 	return &e
+}
+
+// EvalErrorAnalysisTagSeverityValues returns every known EvalErrorAnalysisTagSeverity value in schema order.
+func EvalErrorAnalysisTagSeverityValues() []EvalErrorAnalysisTagSeverity {
+	return []EvalErrorAnalysisTagSeverity{
+		EvalErrorAnalysisTagSeverityMinor,
+		EvalErrorAnalysisTagSeverityMajor,
+		EvalErrorAnalysisTagSeveritySevere,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

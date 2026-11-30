@@ -20,6 +20,15 @@ const (
 func (e MemoryLimitMib) ToPointer() *MemoryLimitMib {
 	return &e
 }
+
+// MemoryLimitMibValues returns every known MemoryLimitMib value in schema order.
+func MemoryLimitMibValues() []MemoryLimitMib {
+	return []MemoryLimitMib{
+		MemoryLimitMibFiveHundredAndTwelve,
+		MemoryLimitMibOneThousandAndTwentyFour,
+		MemoryLimitMibTwoThousandAndFortyEight,
+	}
+}
 func (e *MemoryLimitMib) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {

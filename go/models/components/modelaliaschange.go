@@ -25,6 +25,21 @@ func (e Reason) ToPointer() *Reason {
 	return &e
 }
 
+// ReasonValues returns every known Reason value in schema order.
+func ReasonValues() []Reason {
+	return []Reason{
+		ReasonCreated,
+		ReasonRunCompleted,
+		ReasonResultsChanged,
+		ReasonConfigUpdated,
+		ReasonPinned,
+		ReasonUnpinned,
+		ReasonManual,
+		ReasonReconcile,
+		ReasonDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Reason) IsExact() bool {
 	if e != nil {

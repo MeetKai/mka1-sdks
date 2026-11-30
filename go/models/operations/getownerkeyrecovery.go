@@ -40,6 +40,16 @@ func (e GetOwnerKeyRecoveryStatus) ToPointer() *GetOwnerKeyRecoveryStatus {
 	return &e
 }
 
+// GetOwnerKeyRecoveryStatusValues returns every known GetOwnerKeyRecoveryStatus value in schema order.
+func GetOwnerKeyRecoveryStatusValues() []GetOwnerKeyRecoveryStatus {
+	return []GetOwnerKeyRecoveryStatus{
+		GetOwnerKeyRecoveryStatusPending,
+		GetOwnerKeyRecoveryStatusApproved,
+		GetOwnerKeyRecoveryStatusRejected,
+		GetOwnerKeyRecoveryStatusExpired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetOwnerKeyRecoveryStatus) IsExact() bool {
 	if e != nil {

@@ -21,6 +21,14 @@ func (e AnalyticsQueryResponseMetric) ToPointer() *AnalyticsQueryResponseMetric 
 	return &e
 }
 
+// AnalyticsQueryResponseMetricValues returns every known AnalyticsQueryResponseMetric value in schema order.
+func AnalyticsQueryResponseMetricValues() []AnalyticsQueryResponseMetric {
+	return []AnalyticsQueryResponseMetric{
+		AnalyticsQueryResponseMetricCount,
+		AnalyticsQueryResponseMetricUniqueVisitors,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AnalyticsQueryResponseMetric) IsExact() bool {
 	if e != nil {

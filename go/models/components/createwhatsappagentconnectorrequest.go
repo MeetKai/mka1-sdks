@@ -18,6 +18,13 @@ const (
 func (e CreateWhatsAppAgentConnectorRequestProvider) ToPointer() *CreateWhatsAppAgentConnectorRequestProvider {
 	return &e
 }
+
+// CreateWhatsAppAgentConnectorRequestProviderValues returns every known CreateWhatsAppAgentConnectorRequestProvider value in schema order.
+func CreateWhatsAppAgentConnectorRequestProviderValues() []CreateWhatsAppAgentConnectorRequestProvider {
+	return []CreateWhatsAppAgentConnectorRequestProvider{
+		CreateWhatsAppAgentConnectorRequestProviderWhatsapp,
+	}
+}
 func (e *CreateWhatsAppAgentConnectorRequestProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -111,6 +118,13 @@ const (
 
 func (e CreateWhatsAppAgentConnectorRequestMode) ToPointer() *CreateWhatsAppAgentConnectorRequestMode {
 	return &e
+}
+
+// CreateWhatsAppAgentConnectorRequestModeValues returns every known CreateWhatsAppAgentConnectorRequestMode value in schema order.
+func CreateWhatsAppAgentConnectorRequestModeValues() []CreateWhatsAppAgentConnectorRequestMode {
+	return []CreateWhatsAppAgentConnectorRequestMode{
+		CreateWhatsAppAgentConnectorRequestModeAllowlist,
+	}
 }
 func (e *CreateWhatsAppAgentConnectorRequestMode) UnmarshalJSON(data []byte) error {
 	var v string

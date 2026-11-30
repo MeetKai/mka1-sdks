@@ -18,6 +18,14 @@ func (e TenantResourcePolicyCPUCores) ToPointer() *TenantResourcePolicyCPUCores 
 	return &e
 }
 
+// TenantResourcePolicyCPUCoresValues returns every known TenantResourcePolicyCPUCores value in schema order.
+func TenantResourcePolicyCPUCoresValues() []TenantResourcePolicyCPUCores {
+	return []TenantResourcePolicyCPUCores{
+		TenantResourcePolicyCPUCoresOne,
+		TenantResourcePolicyCPUCoresTwo,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TenantResourcePolicyCPUCores) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,15 @@ const (
 
 func (e TenantResourcePolicyMemoryMib) ToPointer() *TenantResourcePolicyMemoryMib {
 	return &e
+}
+
+// TenantResourcePolicyMemoryMibValues returns every known TenantResourcePolicyMemoryMib value in schema order.
+func TenantResourcePolicyMemoryMibValues() []TenantResourcePolicyMemoryMib {
+	return []TenantResourcePolicyMemoryMib{
+		TenantResourcePolicyMemoryMibFiveHundredAndTwelve,
+		TenantResourcePolicyMemoryMibOneThousandAndTwentyFour,
+		TenantResourcePolicyMemoryMibTwoThousandAndFortyEight,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

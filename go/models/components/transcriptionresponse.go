@@ -18,6 +18,14 @@ func (e LanguageSource) ToPointer() *LanguageSource {
 	return &e
 }
 
+// LanguageSourceValues returns every known LanguageSource value in schema order.
+func LanguageSourceValues() []LanguageSource {
+	return []LanguageSource{
+		LanguageSourceDetected,
+		LanguageSourceRequested,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LanguageSource) IsExact() bool {
 	if e != nil {

@@ -26,6 +26,23 @@ const (
 func (e EvalTaskType) ToPointer() *EvalTaskType {
 	return &e
 }
+
+// EvalTaskTypeValues returns every known EvalTaskType value in schema order.
+func EvalTaskTypeValues() []EvalTaskType {
+	return []EvalTaskType{
+		EvalTaskTypeClassification,
+		EvalTaskTypeMultipleChoice,
+		EvalTaskTypeQa,
+		EvalTaskTypeSummarization,
+		EvalTaskTypeSemanticSimilarity,
+		EvalTaskTypeLlmJudge,
+		EvalTaskTypeNumeric,
+		EvalTaskTypeMath,
+		EvalTaskTypeCustom,
+		EvalTaskTypeTranscription,
+		EvalTaskTypeEmbedding,
+	}
+}
 func (e *EvalTaskType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

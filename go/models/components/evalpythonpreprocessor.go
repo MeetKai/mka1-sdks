@@ -19,6 +19,14 @@ const (
 func (e Contract) ToPointer() *Contract {
 	return &e
 }
+
+// ContractValues returns every known Contract value in schema order.
+func ContractValues() []Contract {
+	return []Contract{
+		ContractRow,
+		ContractBatch,
+	}
+}
 func (e *Contract) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

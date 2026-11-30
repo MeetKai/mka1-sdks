@@ -20,6 +20,16 @@ func (e VectorStoreFileBatchStatus) ToPointer() *VectorStoreFileBatchStatus {
 	return &e
 }
 
+// VectorStoreFileBatchStatusValues returns every known VectorStoreFileBatchStatus value in schema order.
+func VectorStoreFileBatchStatusValues() []VectorStoreFileBatchStatus {
+	return []VectorStoreFileBatchStatus{
+		VectorStoreFileBatchStatusInProgress,
+		VectorStoreFileBatchStatusCompleted,
+		VectorStoreFileBatchStatusCancelled,
+		VectorStoreFileBatchStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStoreFileBatchStatus) IsExact() bool {
 	if e != nil {

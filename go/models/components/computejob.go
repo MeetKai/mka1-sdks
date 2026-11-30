@@ -18,6 +18,14 @@ func (e ComputeJobPricingModel) ToPointer() *ComputeJobPricingModel {
 	return &e
 }
 
+// ComputeJobPricingModelValues returns every known ComputeJobPricingModel value in schema order.
+func ComputeJobPricingModelValues() []ComputeJobPricingModel {
+	return []ComputeJobPricingModel{
+		ComputeJobPricingModelInstanceMinutes,
+		ComputeJobPricingModelInstanceSeconds,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeJobPricingModel) IsExact() bool {
 	if e != nil {

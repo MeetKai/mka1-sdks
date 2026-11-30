@@ -20,6 +20,15 @@ const (
 func (e Interconnect) ToPointer() *Interconnect {
 	return &e
 }
+
+// InterconnectValues returns every known Interconnect value in schema order.
+func InterconnectValues() []Interconnect {
+	return []Interconnect{
+		InterconnectPcie,
+		InterconnectNvlink,
+		InterconnectInfinityFabric,
+	}
+}
 func (e *Interconnect) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

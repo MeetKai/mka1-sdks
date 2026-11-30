@@ -143,6 +143,15 @@ func (e OutputMessageWithIDStatus) ToPointer() *OutputMessageWithIDStatus {
 	return &e
 }
 
+// OutputMessageWithIDStatusValues returns every known OutputMessageWithIDStatus value in schema order.
+func OutputMessageWithIDStatusValues() []OutputMessageWithIDStatus {
+	return []OutputMessageWithIDStatus{
+		OutputMessageWithIDStatusInProgress,
+		OutputMessageWithIDStatusCompleted,
+		OutputMessageWithIDStatusIncomplete,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OutputMessageWithIDStatus) IsExact() bool {
 	if e != nil {
@@ -164,6 +173,14 @@ const (
 
 func (e OutputMessageWithIDPhase) ToPointer() *OutputMessageWithIDPhase {
 	return &e
+}
+
+// OutputMessageWithIDPhaseValues returns every known OutputMessageWithIDPhase value in schema order.
+func OutputMessageWithIDPhaseValues() []OutputMessageWithIDPhase {
+	return []OutputMessageWithIDPhase{
+		OutputMessageWithIDPhaseCommentary,
+		OutputMessageWithIDPhaseFinalAnswer,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

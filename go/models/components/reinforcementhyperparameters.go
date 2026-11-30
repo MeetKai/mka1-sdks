@@ -755,6 +755,16 @@ func (e ReinforcementHyperparametersReasoningEffort) ToPointer() *ReinforcementH
 	return &e
 }
 
+// ReinforcementHyperparametersReasoningEffortValues returns every known ReinforcementHyperparametersReasoningEffort value in schema order.
+func ReinforcementHyperparametersReasoningEffortValues() []ReinforcementHyperparametersReasoningEffort {
+	return []ReinforcementHyperparametersReasoningEffort{
+		ReinforcementHyperparametersReasoningEffortDefault,
+		ReinforcementHyperparametersReasoningEffortLow,
+		ReinforcementHyperparametersReasoningEffortMedium,
+		ReinforcementHyperparametersReasoningEffortHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ReinforcementHyperparametersReasoningEffort) IsExact() bool {
 	if e != nil {

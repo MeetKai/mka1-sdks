@@ -40,6 +40,35 @@ const (
 func (e TextToSpeechRequestLanguage) ToPointer() *TextToSpeechRequestLanguage {
 	return &e
 }
+
+// TextToSpeechRequestLanguageValues returns every known TextToSpeechRequestLanguage value in schema order.
+func TextToSpeechRequestLanguageValues() []TextToSpeechRequestLanguage {
+	return []TextToSpeechRequestLanguage{
+		TextToSpeechRequestLanguageAuto,
+		TextToSpeechRequestLanguageEn,
+		TextToSpeechRequestLanguageZh,
+		TextToSpeechRequestLanguageHi,
+		TextToSpeechRequestLanguageEs,
+		TextToSpeechRequestLanguageAr,
+		TextToSpeechRequestLanguageBn,
+		TextToSpeechRequestLanguagePt,
+		TextToSpeechRequestLanguageRu,
+		TextToSpeechRequestLanguageJa,
+		TextToSpeechRequestLanguagePa,
+		TextToSpeechRequestLanguageDe,
+		TextToSpeechRequestLanguageKo,
+		TextToSpeechRequestLanguageFr,
+		TextToSpeechRequestLanguageTr,
+		TextToSpeechRequestLanguageIt,
+		TextToSpeechRequestLanguageTh,
+		TextToSpeechRequestLanguagePl,
+		TextToSpeechRequestLanguageNl,
+		TextToSpeechRequestLanguageID,
+		TextToSpeechRequestLanguageVi,
+		TextToSpeechRequestLanguageUr,
+		TextToSpeechRequestLanguageUk,
+	}
+}
 func (e *TextToSpeechRequestLanguage) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

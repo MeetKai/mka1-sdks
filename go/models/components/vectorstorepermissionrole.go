@@ -15,6 +15,15 @@ func (e VectorStorePermissionRole) ToPointer() *VectorStorePermissionRole {
 	return &e
 }
 
+// VectorStorePermissionRoleValues returns every known VectorStorePermissionRole value in schema order.
+func VectorStorePermissionRoleValues() []VectorStorePermissionRole {
+	return []VectorStorePermissionRole{
+		VectorStorePermissionRoleOwner,
+		VectorStorePermissionRoleWriter,
+		VectorStorePermissionRoleReader,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStorePermissionRole) IsExact() bool {
 	if e != nil {

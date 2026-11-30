@@ -160,10 +160,12 @@ export const GetJwtFromKeyAuthApiKeyResponse500ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetJwtFromKeyAuthApiKeyResponse500ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetJwtFromKeyAuthApiKeyResponse500ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -202,10 +204,12 @@ export const GetJwtFromKeyAuthApiKeyResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetJwtFromKeyAuthApiKeyResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetJwtFromKeyAuthApiKeyResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -244,10 +248,12 @@ export const GetJwtFromKeyAuthApiKeyResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetJwtFromKeyAuthApiKeyResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetJwtFromKeyAuthApiKeyResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -330,10 +336,12 @@ export const GetJwtFromKeyResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetJwtFromKeyResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetJwtFromKeyResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

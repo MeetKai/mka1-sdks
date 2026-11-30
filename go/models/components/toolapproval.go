@@ -19,6 +19,14 @@ func (e ToolApprovalKind) ToPointer() *ToolApprovalKind {
 	return &e
 }
 
+// ToolApprovalKindValues returns every known ToolApprovalKind value in schema order.
+func ToolApprovalKindValues() []ToolApprovalKind {
+	return []ToolApprovalKind{
+		ToolApprovalKindMcpApprovalRequest,
+		ToolApprovalKindToolApprovalRequest,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolApprovalKind) IsExact() bool {
 	if e != nil {

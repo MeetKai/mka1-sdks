@@ -16,6 +16,17 @@ func (e CostsUsageGroupBy) ToPointer() *CostsUsageGroupBy {
 	return &e
 }
 
+// CostsUsageGroupByValues returns every known CostsUsageGroupBy value in schema order.
+func CostsUsageGroupByValues() []CostsUsageGroupBy {
+	return []CostsUsageGroupBy{
+		CostsUsageGroupByModel,
+		CostsUsageGroupByAPIKeyID,
+		CostsUsageGroupByTeamID,
+		CostsUsageGroupByExternalUserID,
+		CostsUsageGroupByOrgID,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CostsUsageGroupBy) IsExact() bool {
 	if e != nil {

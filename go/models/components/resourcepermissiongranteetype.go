@@ -14,6 +14,14 @@ func (e ResourcePermissionGranteeType) ToPointer() *ResourcePermissionGranteeTyp
 	return &e
 }
 
+// ResourcePermissionGranteeTypeValues returns every known ResourcePermissionGranteeType value in schema order.
+func ResourcePermissionGranteeTypeValues() []ResourcePermissionGranteeType {
+	return []ResourcePermissionGranteeType{
+		ResourcePermissionGranteeTypeUser,
+		ResourcePermissionGranteeTypeTeam,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResourcePermissionGranteeType) IsExact() bool {
 	if e != nil {

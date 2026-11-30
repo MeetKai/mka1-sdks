@@ -25,6 +25,19 @@ const (
 func (e GetResponseInclude) ToPointer() *GetResponseInclude {
 	return &e
 }
+
+// GetResponseIncludeValues returns every known GetResponseInclude value in schema order.
+func GetResponseIncludeValues() []GetResponseInclude {
+	return []GetResponseInclude{
+		GetResponseIncludeWebSearchCallActionSources,
+		GetResponseIncludeCodeInterpreterCallOutputs,
+		GetResponseIncludeComputerCallOutputOutputImageURL,
+		GetResponseIncludeFileSearchCallResults,
+		GetResponseIncludeMessageInputImageImageURL,
+		GetResponseIncludeMessageOutputTextLogprobs,
+		GetResponseIncludeReasoningEncryptedContent,
+	}
+}
 func (e *GetResponseInclude) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

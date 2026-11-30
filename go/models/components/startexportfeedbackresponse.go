@@ -25,6 +25,21 @@ func (e StartExportFeedbackResponseStatus) ToPointer() *StartExportFeedbackRespo
 	return &e
 }
 
+// StartExportFeedbackResponseStatusValues returns every known StartExportFeedbackResponseStatus value in schema order.
+func StartExportFeedbackResponseStatusValues() []StartExportFeedbackResponseStatus {
+	return []StartExportFeedbackResponseStatus{
+		StartExportFeedbackResponseStatusUnknown,
+		StartExportFeedbackResponseStatusNotFound,
+		StartExportFeedbackResponseStatusRunning,
+		StartExportFeedbackResponseStatusCompleted,
+		StartExportFeedbackResponseStatusFailed,
+		StartExportFeedbackResponseStatusCancelled,
+		StartExportFeedbackResponseStatusTerminated,
+		StartExportFeedbackResponseStatusContinuedAsNew,
+		StartExportFeedbackResponseStatusTimedOut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StartExportFeedbackResponseStatus) IsExact() bool {
 	if e != nil {
@@ -50,6 +65,18 @@ const (
 
 func (e StartExportFeedbackResponseStage) ToPointer() *StartExportFeedbackResponseStage {
 	return &e
+}
+
+// StartExportFeedbackResponseStageValues returns every known StartExportFeedbackResponseStage value in schema order.
+func StartExportFeedbackResponseStageValues() []StartExportFeedbackResponseStage {
+	return []StartExportFeedbackResponseStage{
+		StartExportFeedbackResponseStageStarting,
+		StartExportFeedbackResponseStageFetching,
+		StartExportFeedbackResponseStageConverting,
+		StartExportFeedbackResponseStageUploading,
+		StartExportFeedbackResponseStageCompleted,
+		StartExportFeedbackResponseStageFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

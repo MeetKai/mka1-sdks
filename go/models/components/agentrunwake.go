@@ -12,6 +12,13 @@ func (e AgentRunWakeObject) ToPointer() *AgentRunWakeObject {
 	return &e
 }
 
+// AgentRunWakeObjectValues returns every known AgentRunWakeObject value in schema order.
+func AgentRunWakeObjectValues() []AgentRunWakeObject {
+	return []AgentRunWakeObject{
+		AgentRunWakeObjectAgentRunWake,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentRunWakeObject) IsExact() bool {
 	if e != nil {

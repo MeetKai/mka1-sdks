@@ -15,6 +15,16 @@ func (e FeatureFlagValueType) ToPointer() *FeatureFlagValueType {
 	return &e
 }
 
+// FeatureFlagValueTypeValues returns every known FeatureFlagValueType value in schema order.
+func FeatureFlagValueTypeValues() []FeatureFlagValueType {
+	return []FeatureFlagValueType{
+		FeatureFlagValueTypeBoolean,
+		FeatureFlagValueTypeString,
+		FeatureFlagValueTypeNumber,
+		FeatureFlagValueTypeJSON,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FeatureFlagValueType) IsExact() bool {
 	if e != nil {

@@ -14,6 +14,14 @@ func (e AgentsSandboxSessionScope) ToPointer() *AgentsSandboxSessionScope {
 	return &e
 }
 
+// AgentsSandboxSessionScopeValues returns every known AgentsSandboxSessionScope value in schema order.
+func AgentsSandboxSessionScopeValues() []AgentsSandboxSessionScope {
+	return []AgentsSandboxSessionScope{
+		AgentsSandboxSessionScopeConversation,
+		AgentsSandboxSessionScopeRequest,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentsSandboxSessionScope) IsExact() bool {
 	if e != nil {

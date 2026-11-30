@@ -24,6 +24,18 @@ func (e ComparisonFilterType) ToPointer() *ComparisonFilterType {
 	return &e
 }
 
+// ComparisonFilterTypeValues returns every known ComparisonFilterType value in schema order.
+func ComparisonFilterTypeValues() []ComparisonFilterType {
+	return []ComparisonFilterType{
+		ComparisonFilterTypeEq,
+		ComparisonFilterTypeNe,
+		ComparisonFilterTypeGt,
+		ComparisonFilterTypeGte,
+		ComparisonFilterTypeLt,
+		ComparisonFilterTypeLte,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComparisonFilterType) IsExact() bool {
 	if e != nil {

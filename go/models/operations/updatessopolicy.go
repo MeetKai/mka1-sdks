@@ -30,6 +30,14 @@ const (
 func (e UpdateSsoPolicyRoleRequest) ToPointer() *UpdateSsoPolicyRoleRequest {
 	return &e
 }
+
+// UpdateSsoPolicyRoleRequestValues returns every known UpdateSsoPolicyRoleRequest value in schema order.
+func UpdateSsoPolicyRoleRequestValues() []UpdateSsoPolicyRoleRequest {
+	return []UpdateSsoPolicyRoleRequest{
+		UpdateSsoPolicyRoleRequestMember,
+		UpdateSsoPolicyRoleRequestAdmin,
+	}
+}
 func (e *UpdateSsoPolicyRoleRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -129,6 +137,14 @@ const (
 
 func (e UpdateSsoPolicyRoleResponse) ToPointer() *UpdateSsoPolicyRoleResponse {
 	return &e
+}
+
+// UpdateSsoPolicyRoleResponseValues returns every known UpdateSsoPolicyRoleResponse value in schema order.
+func UpdateSsoPolicyRoleResponseValues() []UpdateSsoPolicyRoleResponse {
+	return []UpdateSsoPolicyRoleResponse{
+		UpdateSsoPolicyRoleResponseMember,
+		UpdateSsoPolicyRoleResponseAdmin,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

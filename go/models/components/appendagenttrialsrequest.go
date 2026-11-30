@@ -20,6 +20,14 @@ const (
 func (e AppendAgentTrialsRequestStatus) ToPointer() *AppendAgentTrialsRequestStatus {
 	return &e
 }
+
+// AppendAgentTrialsRequestStatusValues returns every known AppendAgentTrialsRequestStatus value in schema order.
+func AppendAgentTrialsRequestStatusValues() []AppendAgentTrialsRequestStatus {
+	return []AppendAgentTrialsRequestStatus{
+		AppendAgentTrialsRequestStatusCompleted,
+		AppendAgentTrialsRequestStatusFailed,
+	}
+}
 func (e *AppendAgentTrialsRequestStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -17,6 +17,14 @@ const (
 func (e VectorStoresGroupBy) ToPointer() *VectorStoresGroupBy {
 	return &e
 }
+
+// VectorStoresGroupByValues returns every known VectorStoresGroupBy value in schema order.
+func VectorStoresGroupByValues() []VectorStoresGroupBy {
+	return []VectorStoresGroupBy{
+		VectorStoresGroupByUserID,
+		VectorStoresGroupByAPIKeyID,
+	}
+}
 func (e *VectorStoresGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

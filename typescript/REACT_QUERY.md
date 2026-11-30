@@ -112,10 +112,10 @@ Query.
 [use-mutation]: https://tanstack.com/query/v5/docs/framework/react/reference/useMutation
 
 ```tsx
-import { useLlmBatchesCreateMutation } from "@meetkai/mka1/react-query/llmBatchesCreate.js";
+import { useLlmAudioTranscribeMutation } from "@meetkai/mka1/react-query/llmAudioTranscribe.js";
 
 export function Example() {
-  const { mutate, status } = useLlmBatchesCreateMutation();
+  const { mutate, status } = useLlmAudioTranscribeMutation();
 
   return (
     <form
@@ -125,14 +125,10 @@ export function Example() {
         // Read form data here...
 
         mutate({
-          createBatchRequest: {
-            inputFileId: "file_abc123",
-            endpoint: "/v1/chat/completions",
-            completionWindow: "24h",
-            metadata: {
-              "description": "evaluation job",
-            },
-            maxConcurrency: 4,
+          requestBody: {
+            file: await openAsBlob("example.file"),
+            model: "auto",
+            language: "en",
           },
         });
       }}
@@ -150,10 +146,10 @@ Since the underlying SDK handles request timeouts and retries, there are a few
 more options provided by the mutation hooks to control these behaviors.
 
 ```tsx
-import { useLlmBatchesCreateMutation } from "@meetkai/mka1/react-query/llmBatchesCreate.js";
+import { useLlmAudioTranscribeMutation } from "@meetkai/mka1/react-query/llmAudioTranscribe.js";
 
 export function ExampleWithOptions() {
-  const { mutate, status } = useLlmBatchesCreateMutation({
+  const { mutate, status } = useLlmAudioTranscribeMutation({
     // TanStack Query options:
     networkMode: "online",
     gcTime: 5 * 60 * 1000, // 5 minutes

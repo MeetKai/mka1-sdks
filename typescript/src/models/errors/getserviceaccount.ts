@@ -216,9 +216,11 @@ export const GetServiceAccountAuthServiceAccountsResponse429ResponseBody$inbound
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new GetServiceAccountAuthServiceAccountsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -257,9 +259,11 @@ export const GetServiceAccountAuthServiceAccountsResponse410ResponseBody$inbound
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new GetServiceAccountAuthServiceAccountsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -298,9 +302,11 @@ export const GetServiceAccountAuthServiceAccountsResponse409ResponseBody$inbound
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new GetServiceAccountAuthServiceAccountsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -339,9 +345,11 @@ export const GetServiceAccountAuthServiceAccountsResponse404ResponseBody$inbound
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new GetServiceAccountAuthServiceAccountsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -381,11 +389,12 @@ export const GetServiceAccountAuthServiceAccountsResponseResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetServiceAccountAuthServiceAccountsResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetServiceAccountAuthServiceAccountsResponseResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -425,10 +434,12 @@ export const GetServiceAccountAuthServiceAccountsResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetServiceAccountAuthServiceAccountsResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetServiceAccountAuthServiceAccountsResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -465,10 +476,12 @@ export const GetServiceAccountResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetServiceAccountResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetServiceAccountResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

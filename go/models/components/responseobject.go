@@ -145,6 +145,16 @@ func (e ResponseObjectServiceTier) ToPointer() *ResponseObjectServiceTier {
 	return &e
 }
 
+// ResponseObjectServiceTierValues returns every known ResponseObjectServiceTier value in schema order.
+func ResponseObjectServiceTierValues() []ResponseObjectServiceTier {
+	return []ResponseObjectServiceTier{
+		ResponseObjectServiceTierAuto,
+		ResponseObjectServiceTierDefault,
+		ResponseObjectServiceTierFlex,
+		ResponseObjectServiceTierPriority,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseObjectServiceTier) IsExact() bool {
 	if e != nil {
@@ -167,6 +177,14 @@ func (e ResponseObjectType) ToPointer() *ResponseObjectType {
 	return &e
 }
 
+// ResponseObjectTypeValues returns every known ResponseObjectType value in schema order.
+func ResponseObjectTypeValues() []ResponseObjectType {
+	return []ResponseObjectType{
+		ResponseObjectTypeAnd,
+		ResponseObjectTypeOr,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseObjectType) IsExact() bool {
 	if e != nil {
@@ -187,6 +205,14 @@ const (
 
 func (e FilterType1) ToPointer() *FilterType1 {
 	return &e
+}
+
+// FilterType1Values returns every known FilterType1 value in schema order.
+func FilterType1Values() []FilterType1 {
+	return []FilterType1{
+		FilterType1And,
+		FilterType1Or,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1459,6 +1485,14 @@ const (
 
 func (e ResponseObjectTruncation) ToPointer() *ResponseObjectTruncation {
 	return &e
+}
+
+// ResponseObjectTruncationValues returns every known ResponseObjectTruncation value in schema order.
+func ResponseObjectTruncationValues() []ResponseObjectTruncation {
+	return []ResponseObjectTruncation{
+		ResponseObjectTruncationAuto,
+		ResponseObjectTruncationDisabled,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

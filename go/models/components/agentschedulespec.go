@@ -19,6 +19,13 @@ const (
 func (e TypeCron) ToPointer() *TypeCron {
 	return &e
 }
+
+// TypeCronValues returns every known TypeCron value in schema order.
+func TypeCronValues() []TypeCron {
+	return []TypeCron{
+		TypeCronCron,
+	}
+}
 func (e *TypeCron) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -79,6 +86,13 @@ const (
 
 func (e TypeInterval) ToPointer() *TypeInterval {
 	return &e
+}
+
+// TypeIntervalValues returns every known TypeInterval value in schema order.
+func TypeIntervalValues() []TypeInterval {
+	return []TypeInterval{
+		TypeIntervalInterval,
+	}
 }
 func (e *TypeInterval) UnmarshalJSON(data []byte) error {
 	var v string
@@ -148,6 +162,13 @@ const (
 
 func (e TypeOnce) ToPointer() *TypeOnce {
 	return &e
+}
+
+// TypeOnceValues returns every known TypeOnce value in schema order.
+func TypeOnceValues() []TypeOnce {
+	return []TypeOnce{
+		TypeOnceOnce,
+	}
 }
 func (e *TypeOnce) UnmarshalJSON(data []byte) error {
 	var v string

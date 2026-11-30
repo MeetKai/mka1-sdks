@@ -15,6 +15,16 @@ func (e SupportCaseSeverity) ToPointer() *SupportCaseSeverity {
 	return &e
 }
 
+// SupportCaseSeverityValues returns every known SupportCaseSeverity value in schema order.
+func SupportCaseSeverityValues() []SupportCaseSeverity {
+	return []SupportCaseSeverity{
+		SupportCaseSeverityLow,
+		SupportCaseSeverityNormal,
+		SupportCaseSeverityHigh,
+		SupportCaseSeverityUrgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SupportCaseSeverity) IsExact() bool {
 	if e != nil {

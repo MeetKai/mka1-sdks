@@ -21,6 +21,14 @@ const (
 func (e ListGenerationsAPIV1DatasetsGenerationsGetOrder) ToPointer() *ListGenerationsAPIV1DatasetsGenerationsGetOrder {
 	return &e
 }
+
+// ListGenerationsAPIV1DatasetsGenerationsGetOrderValues returns every known ListGenerationsAPIV1DatasetsGenerationsGetOrder value in schema order.
+func ListGenerationsAPIV1DatasetsGenerationsGetOrderValues() []ListGenerationsAPIV1DatasetsGenerationsGetOrder {
+	return []ListGenerationsAPIV1DatasetsGenerationsGetOrder{
+		ListGenerationsAPIV1DatasetsGenerationsGetOrderAsc,
+		ListGenerationsAPIV1DatasetsGenerationsGetOrderDesc,
+	}
+}
 func (e *ListGenerationsAPIV1DatasetsGenerationsGetOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

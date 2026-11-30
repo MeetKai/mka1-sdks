@@ -226,9 +226,11 @@ export const UpdateServiceAccountAuthServiceAccountsResponse429ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new UpdateServiceAccountAuthServiceAccountsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -267,9 +269,11 @@ export const UpdateServiceAccountAuthServiceAccountsResponse410ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new UpdateServiceAccountAuthServiceAccountsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -308,9 +312,11 @@ export const UpdateServiceAccountAuthServiceAccountsResponse409ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new UpdateServiceAccountAuthServiceAccountsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -349,9 +355,11 @@ export const UpdateServiceAccountAuthServiceAccountsResponse404ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new UpdateServiceAccountAuthServiceAccountsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -391,9 +399,11 @@ export const UpdateServiceAccountAuthServiceAccountsResponseResponseBody$inbound
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new UpdateServiceAccountAuthServiceAccountsResponseResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -434,10 +444,12 @@ export const UpdateServiceAccountAuthServiceAccountsResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new UpdateServiceAccountAuthServiceAccountsResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new UpdateServiceAccountAuthServiceAccountsResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -474,10 +486,12 @@ export const UpdateServiceAccountResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new UpdateServiceAccountResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new UpdateServiceAccountResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

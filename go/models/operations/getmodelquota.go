@@ -58,6 +58,17 @@ func (e GetModelQuotaScope) ToPointer() *GetModelQuotaScope {
 	return &e
 }
 
+// GetModelQuotaScopeValues returns every known GetModelQuotaScope value in schema order.
+func GetModelQuotaScopeValues() []GetModelQuotaScope {
+	return []GetModelQuotaScope{
+		GetModelQuotaScopeGlobal,
+		GetModelQuotaScopeOrg,
+		GetModelQuotaScopeUser,
+		GetModelQuotaScopeAPIKey,
+		GetModelQuotaScopeExternalUser,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetModelQuotaScope) IsExact() bool {
 	if e != nil {

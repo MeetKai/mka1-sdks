@@ -17,6 +17,14 @@ func (e EvalErrorAnalysisUsageCallStage) ToPointer() *EvalErrorAnalysisUsageCall
 	return &e
 }
 
+// EvalErrorAnalysisUsageCallStageValues returns every known EvalErrorAnalysisUsageCallStage value in schema order.
+func EvalErrorAnalysisUsageCallStageValues() []EvalErrorAnalysisUsageCallStage {
+	return []EvalErrorAnalysisUsageCallStage{
+		EvalErrorAnalysisUsageCallStageTag,
+		EvalErrorAnalysisUsageCallStageReport,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisUsageCallStage) IsExact() bool {
 	if e != nil {

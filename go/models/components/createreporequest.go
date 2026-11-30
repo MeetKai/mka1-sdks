@@ -21,6 +21,16 @@ const (
 func (e CreateRepoRequestKind) ToPointer() *CreateRepoRequestKind {
 	return &e
 }
+
+// CreateRepoRequestKindValues returns every known CreateRepoRequestKind value in schema order.
+func CreateRepoRequestKindValues() []CreateRepoRequestKind {
+	return []CreateRepoRequestKind{
+		CreateRepoRequestKindRepo,
+		CreateRepoRequestKindModel,
+		CreateRepoRequestKindDataset,
+		CreateRepoRequestKindImage,
+	}
+}
 func (e *CreateRepoRequestKind) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -20,6 +20,15 @@ func (e NetworkAccess) ToPointer() *NetworkAccess {
 	return &e
 }
 
+// NetworkAccessValues returns every known NetworkAccess value in schema order.
+func NetworkAccessValues() []NetworkAccess {
+	return []NetworkAccess{
+		NetworkAccessNone,
+		NetworkAccessPackageManagers,
+		NetworkAccessFull,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *NetworkAccess) IsExact() bool {
 	if e != nil {

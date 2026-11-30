@@ -19,6 +19,16 @@ const (
 func (e RerankGroupBy) ToPointer() *RerankGroupBy {
 	return &e
 }
+
+// RerankGroupByValues returns every known RerankGroupBy value in schema order.
+func RerankGroupByValues() []RerankGroupBy {
+	return []RerankGroupBy{
+		RerankGroupByUserID,
+		RerankGroupByAPIKeyID,
+		RerankGroupByOrgID,
+		RerankGroupByModel,
+	}
+}
 func (e *RerankGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -19,6 +19,15 @@ func (e Level) ToPointer() *Level {
 	return &e
 }
 
+// LevelValues returns every known Level value in schema order.
+func LevelValues() []Level {
+	return []Level{
+		LevelInfo,
+		LevelWarn,
+		LevelError,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Level) IsExact() bool {
 	if e != nil {
@@ -39,6 +48,14 @@ const (
 
 func (e FineTuningEventType) ToPointer() *FineTuningEventType {
 	return &e
+}
+
+// FineTuningEventTypeValues returns every known FineTuningEventType value in schema order.
+func FineTuningEventTypeValues() []FineTuningEventType {
+	return []FineTuningEventType{
+		FineTuningEventTypeMessage,
+		FineTuningEventTypeMetrics,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

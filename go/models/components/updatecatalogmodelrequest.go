@@ -27,6 +27,20 @@ const (
 func (e UpdateCatalogModelRequestAPIFormat) ToPointer() *UpdateCatalogModelRequestAPIFormat {
 	return &e
 }
+
+// UpdateCatalogModelRequestAPIFormatValues returns every known UpdateCatalogModelRequestAPIFormat value in schema order.
+func UpdateCatalogModelRequestAPIFormatValues() []UpdateCatalogModelRequestAPIFormat {
+	return []UpdateCatalogModelRequestAPIFormat{
+		UpdateCatalogModelRequestAPIFormatResponses,
+		UpdateCatalogModelRequestAPIFormatCompletions,
+		UpdateCatalogModelRequestAPIFormatEmbeddings,
+		UpdateCatalogModelRequestAPIFormatImages,
+		UpdateCatalogModelRequestAPIFormatTranscriptions,
+		UpdateCatalogModelRequestAPIFormatTts,
+		UpdateCatalogModelRequestAPIFormatRerank,
+		UpdateCatalogModelRequestAPIFormatDecisions,
+	}
+}
 func (e *UpdateCatalogModelRequestAPIFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -70,6 +84,20 @@ const (
 
 func (e UpdateCatalogModelRequestAPIProviderType) ToPointer() *UpdateCatalogModelRequestAPIProviderType {
 	return &e
+}
+
+// UpdateCatalogModelRequestAPIProviderTypeValues returns every known UpdateCatalogModelRequestAPIProviderType value in schema order.
+func UpdateCatalogModelRequestAPIProviderTypeValues() []UpdateCatalogModelRequestAPIProviderType {
+	return []UpdateCatalogModelRequestAPIProviderType{
+		UpdateCatalogModelRequestAPIProviderTypeGroq,
+		UpdateCatalogModelRequestAPIProviderTypeMeetkai,
+		UpdateCatalogModelRequestAPIProviderTypeMeetkaiGateway,
+		UpdateCatalogModelRequestAPIProviderTypeOpenai,
+		UpdateCatalogModelRequestAPIProviderTypeOpenrouter,
+		UpdateCatalogModelRequestAPIProviderTypeCohere,
+		UpdateCatalogModelRequestAPIProviderTypeSystemone,
+		UpdateCatalogModelRequestAPIProviderTypeCloudflare,
+	}
 }
 func (e *UpdateCatalogModelRequestAPIProviderType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -933,6 +961,16 @@ const (
 func (e UpdateCatalogModelRequestInput) ToPointer() *UpdateCatalogModelRequestInput {
 	return &e
 }
+
+// UpdateCatalogModelRequestInputValues returns every known UpdateCatalogModelRequestInput value in schema order.
+func UpdateCatalogModelRequestInputValues() []UpdateCatalogModelRequestInput {
+	return []UpdateCatalogModelRequestInput{
+		UpdateCatalogModelRequestInputText,
+		UpdateCatalogModelRequestInputImage,
+		UpdateCatalogModelRequestInputAudio,
+		UpdateCatalogModelRequestInputVideo,
+	}
+}
 func (e *UpdateCatalogModelRequestInput) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -964,6 +1002,16 @@ const (
 
 func (e UpdateCatalogModelRequestOutput) ToPointer() *UpdateCatalogModelRequestOutput {
 	return &e
+}
+
+// UpdateCatalogModelRequestOutputValues returns every known UpdateCatalogModelRequestOutput value in schema order.
+func UpdateCatalogModelRequestOutputValues() []UpdateCatalogModelRequestOutput {
+	return []UpdateCatalogModelRequestOutput{
+		UpdateCatalogModelRequestOutputText,
+		UpdateCatalogModelRequestOutputImage,
+		UpdateCatalogModelRequestOutputAudio,
+		UpdateCatalogModelRequestOutputVideo,
+	}
 }
 func (e *UpdateCatalogModelRequestOutput) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1157,6 +1205,17 @@ const (
 func (e UpdateCatalogModelRequestScope) ToPointer() *UpdateCatalogModelRequestScope {
 	return &e
 }
+
+// UpdateCatalogModelRequestScopeValues returns every known UpdateCatalogModelRequestScope value in schema order.
+func UpdateCatalogModelRequestScopeValues() []UpdateCatalogModelRequestScope {
+	return []UpdateCatalogModelRequestScope{
+		UpdateCatalogModelRequestScopeGlobal,
+		UpdateCatalogModelRequestScopeOrg,
+		UpdateCatalogModelRequestScopeUser,
+		UpdateCatalogModelRequestScopeAPIKey,
+		UpdateCatalogModelRequestScopeExternalUser,
+	}
+}
 func (e *UpdateCatalogModelRequestScope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1340,6 +1399,16 @@ const (
 
 func (e UpdateCatalogModelRequestModality) ToPointer() *UpdateCatalogModelRequestModality {
 	return &e
+}
+
+// UpdateCatalogModelRequestModalityValues returns every known UpdateCatalogModelRequestModality value in schema order.
+func UpdateCatalogModelRequestModalityValues() []UpdateCatalogModelRequestModality {
+	return []UpdateCatalogModelRequestModality{
+		UpdateCatalogModelRequestModalityText,
+		UpdateCatalogModelRequestModalityImage,
+		UpdateCatalogModelRequestModalityAudio,
+		UpdateCatalogModelRequestModalityVideo,
+	}
 }
 func (e *UpdateCatalogModelRequestModality) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1694,6 +1763,16 @@ const (
 func (e UpdateCatalogModelRequestQuestionType) ToPointer() *UpdateCatalogModelRequestQuestionType {
 	return &e
 }
+
+// UpdateCatalogModelRequestQuestionTypeValues returns every known UpdateCatalogModelRequestQuestionType value in schema order.
+func UpdateCatalogModelRequestQuestionTypeValues() []UpdateCatalogModelRequestQuestionType {
+	return []UpdateCatalogModelRequestQuestionType{
+		UpdateCatalogModelRequestQuestionTypeNoul,
+		UpdateCatalogModelRequestQuestionTypeChoice,
+		UpdateCatalogModelRequestQuestionTypeScore,
+		UpdateCatalogModelRequestQuestionTypeBox,
+	}
+}
 func (e *UpdateCatalogModelRequestQuestionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1824,6 +1903,14 @@ const (
 func (e UpdateCatalogModelRequestMethod2) ToPointer() *UpdateCatalogModelRequestMethod2 {
 	return &e
 }
+
+// UpdateCatalogModelRequestMethod2Values returns every known UpdateCatalogModelRequestMethod2 value in schema order.
+func UpdateCatalogModelRequestMethod2Values() []UpdateCatalogModelRequestMethod2 {
+	return []UpdateCatalogModelRequestMethod2{
+		UpdateCatalogModelRequestMethod2Get,
+		UpdateCatalogModelRequestMethod2Head,
+	}
+}
 func (e *UpdateCatalogModelRequestMethod2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1912,6 +1999,14 @@ const (
 
 func (e UpdateCatalogModelRequestMethod1) ToPointer() *UpdateCatalogModelRequestMethod1 {
 	return &e
+}
+
+// UpdateCatalogModelRequestMethod1Values returns every known UpdateCatalogModelRequestMethod1 value in schema order.
+func UpdateCatalogModelRequestMethod1Values() []UpdateCatalogModelRequestMethod1 {
+	return []UpdateCatalogModelRequestMethod1{
+		UpdateCatalogModelRequestMethod1Get,
+		UpdateCatalogModelRequestMethod1Head,
+	}
 }
 func (e *UpdateCatalogModelRequestMethod1) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2126,6 +2221,14 @@ const (
 
 func (e UpdateCatalogModelRequestWeights) ToPointer() *UpdateCatalogModelRequestWeights {
 	return &e
+}
+
+// UpdateCatalogModelRequestWeightsValues returns every known UpdateCatalogModelRequestWeights value in schema order.
+func UpdateCatalogModelRequestWeightsValues() []UpdateCatalogModelRequestWeights {
+	return []UpdateCatalogModelRequestWeights{
+		UpdateCatalogModelRequestWeightsOpen,
+		UpdateCatalogModelRequestWeightsClosed,
+	}
 }
 func (e *UpdateCatalogModelRequestWeights) UnmarshalJSON(data []byte) error {
 	var v string

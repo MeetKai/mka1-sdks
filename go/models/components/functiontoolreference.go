@@ -16,6 +16,13 @@ func (e FunctionToolReferenceType) ToPointer() *FunctionToolReferenceType {
 	return &e
 }
 
+// FunctionToolReferenceTypeValues returns every known FunctionToolReferenceType value in schema order.
+func FunctionToolReferenceTypeValues() []FunctionToolReferenceType {
+	return []FunctionToolReferenceType{
+		FunctionToolReferenceTypeFunctionReference,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FunctionToolReferenceType) IsExact() bool {
 	if e != nil {

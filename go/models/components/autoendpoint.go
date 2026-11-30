@@ -18,6 +18,19 @@ func (e AutoEndpoint) ToPointer() *AutoEndpoint {
 	return &e
 }
 
+// AutoEndpointValues returns every known AutoEndpoint value in schema order.
+func AutoEndpointValues() []AutoEndpoint {
+	return []AutoEndpoint{
+		AutoEndpointResponses,
+		AutoEndpointCompletions,
+		AutoEndpointEmbeddings,
+		AutoEndpointImages,
+		AutoEndpointTranscriptions,
+		AutoEndpointTts,
+		AutoEndpointRerank,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AutoEndpoint) IsExact() bool {
 	if e != nil {

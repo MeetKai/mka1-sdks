@@ -14,6 +14,15 @@ func (e EvalErrorAnalysisSampleRefTier) ToPointer() *EvalErrorAnalysisSampleRefT
 	return &e
 }
 
+// EvalErrorAnalysisSampleRefTierValues returns every known EvalErrorAnalysisSampleRefTier value in schema order.
+func EvalErrorAnalysisSampleRefTierValues() []EvalErrorAnalysisSampleRefTier {
+	return []EvalErrorAnalysisSampleRefTier{
+		EvalErrorAnalysisSampleRefTierA,
+		EvalErrorAnalysisSampleRefTierB,
+		EvalErrorAnalysisSampleRefTierMinus,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisSampleRefTier) IsExact() bool {
 	if e != nil {

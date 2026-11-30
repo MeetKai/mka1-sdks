@@ -20,6 +20,14 @@ const (
 func (e ListPromptVersionsOrder) ToPointer() *ListPromptVersionsOrder {
 	return &e
 }
+
+// ListPromptVersionsOrderValues returns every known ListPromptVersionsOrder value in schema order.
+func ListPromptVersionsOrderValues() []ListPromptVersionsOrder {
+	return []ListPromptVersionsOrder{
+		ListPromptVersionsOrderAsc,
+		ListPromptVersionsOrderDesc,
+	}
+}
 func (e *ListPromptVersionsOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

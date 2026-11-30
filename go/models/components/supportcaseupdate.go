@@ -18,6 +18,14 @@ func (e SupportCaseUpdateKind) ToPointer() *SupportCaseUpdateKind {
 	return &e
 }
 
+// SupportCaseUpdateKindValues returns every known SupportCaseUpdateKind value in schema order.
+func SupportCaseUpdateKindValues() []SupportCaseUpdateKind {
+	return []SupportCaseUpdateKind{
+		SupportCaseUpdateKindCustomer,
+		SupportCaseUpdateKindSupport,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SupportCaseUpdateKind) IsExact() bool {
 	if e != nil {

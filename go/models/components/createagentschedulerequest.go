@@ -145,6 +145,13 @@ const (
 func (e CreateAgentScheduleRequestDeliverTo) ToPointer() *CreateAgentScheduleRequestDeliverTo {
 	return &e
 }
+
+// CreateAgentScheduleRequestDeliverToValues returns every known CreateAgentScheduleRequestDeliverTo value in schema order.
+func CreateAgentScheduleRequestDeliverToValues() []CreateAgentScheduleRequestDeliverTo {
+	return []CreateAgentScheduleRequestDeliverTo{
+		CreateAgentScheduleRequestDeliverToChat,
+	}
+}
 func (e *CreateAgentScheduleRequestDeliverTo) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

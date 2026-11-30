@@ -39,6 +39,34 @@ func (e BalancedOrgAutoModelFallbackLanguage) ToPointer() *BalancedOrgAutoModelF
 	return &e
 }
 
+// BalancedOrgAutoModelFallbackLanguageValues returns every known BalancedOrgAutoModelFallbackLanguage value in schema order.
+func BalancedOrgAutoModelFallbackLanguageValues() []BalancedOrgAutoModelFallbackLanguage {
+	return []BalancedOrgAutoModelFallbackLanguage{
+		BalancedOrgAutoModelFallbackLanguageEn,
+		BalancedOrgAutoModelFallbackLanguageZh,
+		BalancedOrgAutoModelFallbackLanguageHi,
+		BalancedOrgAutoModelFallbackLanguageEs,
+		BalancedOrgAutoModelFallbackLanguageAr,
+		BalancedOrgAutoModelFallbackLanguageBn,
+		BalancedOrgAutoModelFallbackLanguagePt,
+		BalancedOrgAutoModelFallbackLanguageRu,
+		BalancedOrgAutoModelFallbackLanguageJa,
+		BalancedOrgAutoModelFallbackLanguagePa,
+		BalancedOrgAutoModelFallbackLanguageDe,
+		BalancedOrgAutoModelFallbackLanguageKo,
+		BalancedOrgAutoModelFallbackLanguageFr,
+		BalancedOrgAutoModelFallbackLanguageTr,
+		BalancedOrgAutoModelFallbackLanguageIt,
+		BalancedOrgAutoModelFallbackLanguageTh,
+		BalancedOrgAutoModelFallbackLanguagePl,
+		BalancedOrgAutoModelFallbackLanguageNl,
+		BalancedOrgAutoModelFallbackLanguageID,
+		BalancedOrgAutoModelFallbackLanguageVi,
+		BalancedOrgAutoModelFallbackLanguageUr,
+		BalancedOrgAutoModelFallbackLanguageUk,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BalancedOrgAutoModelFallbackLanguage) IsExact() bool {
 	if e != nil {

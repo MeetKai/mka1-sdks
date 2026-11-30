@@ -18,6 +18,14 @@ func (e GroundednessConfigAction) ToPointer() *GroundednessConfigAction {
 	return &e
 }
 
+// GroundednessConfigActionValues returns every known GroundednessConfigAction value in schema order.
+func GroundednessConfigActionValues() []GroundednessConfigAction {
+	return []GroundednessConfigAction{
+		GroundednessConfigActionFlag,
+		GroundednessConfigActionBlock,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GroundednessConfigAction) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,14 @@ const (
 
 func (e GroundednessConfigOnError) ToPointer() *GroundednessConfigOnError {
 	return &e
+}
+
+// GroundednessConfigOnErrorValues returns every known GroundednessConfigOnError value in schema order.
+func GroundednessConfigOnErrorValues() []GroundednessConfigOnError {
+	return []GroundednessConfigOnError{
+		GroundednessConfigOnErrorFailClosed,
+		GroundednessConfigOnErrorFailOpen,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

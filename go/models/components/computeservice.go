@@ -18,6 +18,14 @@ func (e ComputeServicePricingModel) ToPointer() *ComputeServicePricingModel {
 	return &e
 }
 
+// ComputeServicePricingModelValues returns every known ComputeServicePricingModel value in schema order.
+func ComputeServicePricingModelValues() []ComputeServicePricingModel {
+	return []ComputeServicePricingModel{
+		ComputeServicePricingModelInstanceMinutes,
+		ComputeServicePricingModelInstanceSeconds,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeServicePricingModel) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,15 @@ const (
 
 func (e Health) ToPointer() *Health {
 	return &e
+}
+
+// HealthValues returns every known Health value in schema order.
+func HealthValues() []Health {
+	return []Health{
+		HealthHealthy,
+		HealthWarming,
+		HealthDegraded,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -264,9 +264,11 @@ export const ApproveOwnerKeyRecoveryAuthClusterResponse429ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ApproveOwnerKeyRecoveryAuthClusterResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -305,9 +307,11 @@ export const ApproveOwnerKeyRecoveryAuthClusterResponse410ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ApproveOwnerKeyRecoveryAuthClusterResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -526,9 +530,11 @@ export const ApproveOwnerKeyRecoveryAuthClusterResponse409ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ApproveOwnerKeyRecoveryAuthClusterResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -571,9 +577,11 @@ export const ApproveOwnerKeyRecoveryAuthClusterResponse404ResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ApproveOwnerKeyRecoveryAuthClusterResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -613,11 +621,12 @@ export const ApproveOwnerKeyRecoveryAuthClusterResponseResponseBody$inboundSchem
       body$: z.string(),
     })
       .transform((v) => {
-        return new ApproveOwnerKeyRecoveryAuthClusterResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new ApproveOwnerKeyRecoveryAuthClusterResponseResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -656,10 +665,12 @@ export const ApproveOwnerKeyRecoveryAuthClusterResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ApproveOwnerKeyRecoveryAuthClusterResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ApproveOwnerKeyRecoveryAuthClusterResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -696,10 +707,12 @@ export const ApproveOwnerKeyRecoveryResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ApproveOwnerKeyRecoveryResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ApproveOwnerKeyRecoveryResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

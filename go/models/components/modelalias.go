@@ -24,6 +24,20 @@ func (e ModelAliasAPIFormat) ToPointer() *ModelAliasAPIFormat {
 	return &e
 }
 
+// ModelAliasAPIFormatValues returns every known ModelAliasAPIFormat value in schema order.
+func ModelAliasAPIFormatValues() []ModelAliasAPIFormat {
+	return []ModelAliasAPIFormat{
+		ModelAliasAPIFormatResponses,
+		ModelAliasAPIFormatCompletions,
+		ModelAliasAPIFormatEmbeddings,
+		ModelAliasAPIFormatImages,
+		ModelAliasAPIFormatTranscriptions,
+		ModelAliasAPIFormatTts,
+		ModelAliasAPIFormatRerank,
+		ModelAliasAPIFormatDecisions,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ModelAliasAPIFormat) IsExact() bool {
 	if e != nil {
@@ -47,6 +61,16 @@ const (
 
 func (e State) ToPointer() *State {
 	return &e
+}
+
+// StateValues returns every known State value in schema order.
+func StateValues() []State {
+	return []State{
+		StateOk,
+		StateWaitingForResults,
+		StateMetricMissing,
+		StateSuiteMissing,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

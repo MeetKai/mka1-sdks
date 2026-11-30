@@ -128,9 +128,11 @@ export const SetMemberModelAccessAuthModelAccessResponse404ResponseBody$inboundS
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new SetMemberModelAccessAuthModelAccessResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -169,11 +171,12 @@ export const SetMemberModelAccessAuthModelAccessResponseResponseBody$inboundSche
       body$: z.string(),
     })
       .transform((v) => {
-        return new SetMemberModelAccessAuthModelAccessResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new SetMemberModelAccessAuthModelAccessResponseResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -210,10 +213,12 @@ export const SetMemberModelAccessAuthModelAccessResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new SetMemberModelAccessAuthModelAccessResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new SetMemberModelAccessAuthModelAccessResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -250,10 +255,12 @@ export const SetMemberModelAccessResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new SetMemberModelAccessResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new SetMemberModelAccessResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

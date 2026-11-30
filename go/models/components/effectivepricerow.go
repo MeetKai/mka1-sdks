@@ -141,6 +141,16 @@ func (e EffectivePriceRowSource) ToPointer() *EffectivePriceRowSource {
 	return &e
 }
 
+// EffectivePriceRowSourceValues returns every known EffectivePriceRowSource value in schema order.
+func EffectivePriceRowSourceValues() []EffectivePriceRowSource {
+	return []EffectivePriceRowSource{
+		EffectivePriceRowSourceOrgOverride,
+		EffectivePriceRowSourceClusterDefault,
+		EffectivePriceRowSourceUnpriced,
+		EffectivePriceRowSourceAuto,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EffectivePriceRowSource) IsExact() bool {
 	if e != nil {

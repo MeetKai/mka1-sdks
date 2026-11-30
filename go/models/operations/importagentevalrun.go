@@ -163,6 +163,14 @@ func (e ImportAgentEvalRunTruncation) ToPointer() *ImportAgentEvalRunTruncation 
 	return &e
 }
 
+// ImportAgentEvalRunTruncationValues returns every known ImportAgentEvalRunTruncation value in schema order.
+func ImportAgentEvalRunTruncationValues() []ImportAgentEvalRunTruncation {
+	return []ImportAgentEvalRunTruncation{
+		ImportAgentEvalRunTruncationAuto,
+		ImportAgentEvalRunTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ImportAgentEvalRunTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e ImportAgentEvalRunServiceTier) ToPointer() *ImportAgentEvalRunServiceTier {
 	return &e
+}
+
+// ImportAgentEvalRunServiceTierValues returns every known ImportAgentEvalRunServiceTier value in schema order.
+func ImportAgentEvalRunServiceTierValues() []ImportAgentEvalRunServiceTier {
+	return []ImportAgentEvalRunServiceTier{
+		ImportAgentEvalRunServiceTierAuto,
+		ImportAgentEvalRunServiceTierDefault,
+		ImportAgentEvalRunServiceTierFlex,
+		ImportAgentEvalRunServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

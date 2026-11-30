@@ -18,6 +18,15 @@ func (e ShellCallStatus) ToPointer() *ShellCallStatus {
 	return &e
 }
 
+// ShellCallStatusValues returns every known ShellCallStatus value in schema order.
+func ShellCallStatusValues() []ShellCallStatus {
+	return []ShellCallStatus{
+		ShellCallStatusInProgress,
+		ShellCallStatusCompleted,
+		ShellCallStatusIncomplete,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ShellCallStatus) IsExact() bool {
 	if e != nil {

@@ -18,6 +18,8 @@ namespace MeetKai.MKA1
     {
         public ILlmAudit Audit { get; }
 
+        public IAudio Audio { get; }
+
         public IBatches Batches { get; }
 
         public IChat Chat { get; }
@@ -76,6 +78,12 @@ namespace MeetKai.MKA1
         /// <see cref="ILlmAudit"/>
         /// </summary>
         public ILlmAudit Audit { get; private set; }
+
+        /// <summary>
+        /// Audio SubSDK.
+        /// <see cref="IAudio"/>
+        /// </summary>
+        public IAudio Audio { get; private set; }
 
         /// <summary>
         /// Batches SubSDK.
@@ -213,6 +221,7 @@ namespace MeetKai.MKA1
         {
             SDKConfiguration = config;
             Audit = new LlmAudit(SDKConfiguration);
+            Audio = new Audio(SDKConfiguration);
             Batches = new Batches(SDKConfiguration);
             Chat = new Chat(SDKConfiguration);
             Conversations = new Conversations(SDKConfiguration);

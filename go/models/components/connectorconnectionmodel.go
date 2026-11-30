@@ -19,6 +19,14 @@ func (e ConnectorConnectionModelStatus) ToPointer() *ConnectorConnectionModelSta
 	return &e
 }
 
+// ConnectorConnectionModelStatusValues returns every known ConnectorConnectionModelStatus value in schema order.
+func ConnectorConnectionModelStatusValues() []ConnectorConnectionModelStatus {
+	return []ConnectorConnectionModelStatus{
+		ConnectorConnectionModelStatusConnected,
+		ConnectorConnectionModelStatusNeedsLogin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConnectorConnectionModelStatus) IsExact() bool {
 	if e != nil {

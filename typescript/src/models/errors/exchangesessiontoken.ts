@@ -300,10 +300,12 @@ export const ExchangeSessionTokenSessionResponse500ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeSessionTokenSessionResponse500ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeSessionTokenSessionResponse500ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -411,10 +413,12 @@ export const ExchangeSessionTokenSessionResponse429ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeSessionTokenSessionResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeSessionTokenSessionResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -522,10 +526,12 @@ export const ExchangeSessionTokenSessionResponse413ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeSessionTokenSessionResponse413ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeSessionTokenSessionResponse413ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -628,10 +634,12 @@ export const ExchangeSessionTokenSessionResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeSessionTokenSessionResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeSessionTokenSessionResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -728,10 +736,12 @@ export const ExchangeSessionTokenSessionResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ExchangeSessionTokenSessionResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ExchangeSessionTokenSessionResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -821,10 +831,12 @@ export const ExchangeSessionTokenResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ExchangeSessionTokenResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ExchangeSessionTokenResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

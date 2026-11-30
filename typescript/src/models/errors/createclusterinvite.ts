@@ -216,10 +216,12 @@ export const CreateClusterInviteAuthClusterResponse429ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterInviteAuthClusterResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterInviteAuthClusterResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -257,10 +259,12 @@ export const CreateClusterInviteAuthClusterResponse410ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterInviteAuthClusterResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterInviteAuthClusterResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -298,10 +302,12 @@ export const CreateClusterInviteAuthClusterResponse409ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterInviteAuthClusterResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterInviteAuthClusterResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -339,10 +345,12 @@ export const CreateClusterInviteAuthClusterResponse404ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterInviteAuthClusterResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterInviteAuthClusterResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -381,10 +389,12 @@ export const CreateClusterInviteAuthClusterResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateClusterInviteAuthClusterResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateClusterInviteAuthClusterResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -421,10 +431,12 @@ export const CreateClusterInviteAuthClusterResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new CreateClusterInviteAuthClusterResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new CreateClusterInviteAuthClusterResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -461,10 +473,12 @@ export const CreateClusterInviteResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateClusterInviteResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateClusterInviteResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

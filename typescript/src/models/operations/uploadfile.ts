@@ -10,7 +10,7 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export type FileT = {
+export type UploadFileFile = {
   fileName: string;
   content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
 };
@@ -35,7 +35,7 @@ export type UploadFileRequestBody = {
   /**
    * The file to upload. Multipart file parts must include a nonblank filename; the lowercase WHATWG placeholder filename "blob" is treated as missing.
    */
-  file: FileT | Blob;
+  file: UploadFileFile | Blob;
   /**
    * The intended purpose of the file
    */
@@ -51,29 +51,32 @@ export type UploadFileRequest = {
 };
 
 /** @internal */
-export const FileT$inboundSchema: z.ZodType<FileT, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      fileName: z.string(),
-      content: z.union([
-        z.instanceof(ReadableStream<Uint8Array>),
-        z.instanceof(Blob),
-        z.instanceof(ArrayBuffer),
-        z.instanceof(Uint8Array),
-      ]),
-    })
-  );
+export const UploadFileFile$inboundSchema: z.ZodType<
+  UploadFileFile,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    fileName: z.string(),
+    content: z.union([
+      z.instanceof(ReadableStream<Uint8Array>),
+      z.instanceof(Blob),
+      z.instanceof(ArrayBuffer),
+      z.instanceof(Uint8Array),
+    ]),
+  })
+);
 /** @internal */
-export type FileT$Outbound = {
+export type UploadFileFile$Outbound = {
   fileName: string;
   content: ReadableStream<Uint8Array> | Blob | ArrayBuffer | Uint8Array;
 };
 
 /** @internal */
-export const FileT$outboundSchema: z.ZodType<
-  FileT$Outbound,
+export const UploadFileFile$outboundSchema: z.ZodType<
+  UploadFileFile$Outbound,
   z.ZodTypeDef,
-  FileT
+  UploadFileFile
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     fileName: z.string(),
@@ -86,16 +89,16 @@ export const FileT$outboundSchema: z.ZodType<
   })
 );
 
-export function fileToJSON(fileT: FileT): string {
-  return JSON.stringify(FileT$outboundSchema.parse(fileT));
+export function uploadFileFileToJSON(uploadFileFile: UploadFileFile): string {
+  return JSON.stringify(UploadFileFile$outboundSchema.parse(uploadFileFile));
 }
-export function fileFromJSON(
+export function uploadFileFileFromJSON(
   jsonString: string,
-): SafeParseResult<FileT, SDKValidationError> {
+): SafeParseResult<UploadFileFile, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => FileT$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FileT' from JSON`,
+    (x) => UploadFileFile$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UploadFileFile' from JSON`,
   );
 }
 
@@ -113,13 +116,13 @@ export const UploadFileRequestBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    file: z.lazy(() => FileT$inboundSchema),
+    file: z.lazy(() => UploadFileFile$inboundSchema),
     purpose: Purpose$inboundSchema,
   })
 );
 /** @internal */
 export type UploadFileRequestBody$Outbound = {
-  file: FileT$Outbound | Blob;
+  file: UploadFileFile$Outbound | Blob;
   purpose: string;
 };
 
@@ -130,7 +133,7 @@ export const UploadFileRequestBody$outboundSchema: z.ZodType<
   UploadFileRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    file: z.lazy(() => FileT$outboundSchema).or(blobLikeSchema),
+    file: z.lazy(() => UploadFileFile$outboundSchema).or(blobLikeSchema),
     purpose: Purpose$outboundSchema,
   })
 );

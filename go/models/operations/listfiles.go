@@ -19,6 +19,14 @@ const (
 func (e ListFilesOrder) ToPointer() *ListFilesOrder {
 	return &e
 }
+
+// ListFilesOrderValues returns every known ListFilesOrder value in schema order.
+func ListFilesOrderValues() []ListFilesOrder {
+	return []ListFilesOrder{
+		ListFilesOrderAsc,
+		ListFilesOrderDesc,
+	}
+}
 func (e *ListFilesOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +56,18 @@ const (
 
 func (e ListFilesPurpose) ToPointer() *ListFilesPurpose {
 	return &e
+}
+
+// ListFilesPurposeValues returns every known ListFilesPurpose value in schema order.
+func ListFilesPurposeValues() []ListFilesPurpose {
+	return []ListFilesPurpose{
+		ListFilesPurposeAssistants,
+		ListFilesPurposeBatch,
+		ListFilesPurposeFineTune,
+		ListFilesPurposeVision,
+		ListFilesPurposeUserData,
+		ListFilesPurposeEvals,
+	}
 }
 func (e *ListFilesPurpose) UnmarshalJSON(data []byte) error {
 	var v string

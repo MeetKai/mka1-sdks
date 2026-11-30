@@ -22,6 +22,17 @@ func (e CodingHarnessStopReason) ToPointer() *CodingHarnessStopReason {
 	return &e
 }
 
+// CodingHarnessStopReasonValues returns every known CodingHarnessStopReason value in schema order.
+func CodingHarnessStopReasonValues() []CodingHarnessStopReason {
+	return []CodingHarnessStopReason{
+		CodingHarnessStopReasonUserSuspend,
+		CodingHarnessStopReasonIdleExpired,
+		CodingHarnessStopReasonAbsoluteExpired,
+		CodingHarnessStopReasonRunnerDrain,
+		CodingHarnessStopReasonRunnerRecovery,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CodingHarnessStopReason) IsExact() bool {
 	if e != nil {

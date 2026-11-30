@@ -26,6 +26,21 @@ func (e GetExportStatusResponseStatus) ToPointer() *GetExportStatusResponseStatu
 	return &e
 }
 
+// GetExportStatusResponseStatusValues returns every known GetExportStatusResponseStatus value in schema order.
+func GetExportStatusResponseStatusValues() []GetExportStatusResponseStatus {
+	return []GetExportStatusResponseStatus{
+		GetExportStatusResponseStatusUnknown,
+		GetExportStatusResponseStatusNotFound,
+		GetExportStatusResponseStatusRunning,
+		GetExportStatusResponseStatusCompleted,
+		GetExportStatusResponseStatusFailed,
+		GetExportStatusResponseStatusCancelled,
+		GetExportStatusResponseStatusTerminated,
+		GetExportStatusResponseStatusContinuedAsNew,
+		GetExportStatusResponseStatusTimedOut,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetExportStatusResponseStatus) IsExact() bool {
 	if e != nil {
@@ -51,6 +66,18 @@ const (
 
 func (e GetExportStatusResponseStage) ToPointer() *GetExportStatusResponseStage {
 	return &e
+}
+
+// GetExportStatusResponseStageValues returns every known GetExportStatusResponseStage value in schema order.
+func GetExportStatusResponseStageValues() []GetExportStatusResponseStage {
+	return []GetExportStatusResponseStage{
+		GetExportStatusResponseStageStarting,
+		GetExportStatusResponseStageFetching,
+		GetExportStatusResponseStageConverting,
+		GetExportStatusResponseStageUploading,
+		GetExportStatusResponseStageCompleted,
+		GetExportStatusResponseStageFailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

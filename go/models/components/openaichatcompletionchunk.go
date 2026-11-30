@@ -249,6 +249,14 @@ func (e OpenAIChatCompletionChunkFormat) ToPointer() *OpenAIChatCompletionChunkF
 	return &e
 }
 
+// OpenAIChatCompletionChunkFormatValues returns every known OpenAIChatCompletionChunkFormat value in schema order.
+func OpenAIChatCompletionChunkFormatValues() []OpenAIChatCompletionChunkFormat {
+	return []OpenAIChatCompletionChunkFormat{
+		OpenAIChatCompletionChunkFormatWav,
+		OpenAIChatCompletionChunkFormatMp3,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAIChatCompletionChunkFormat) IsExact() bool {
 	if e != nil {
@@ -335,6 +343,15 @@ const (
 
 func (e OpenAIChatCompletionChunkDetail) ToPointer() *OpenAIChatCompletionChunkDetail {
 	return &e
+}
+
+// OpenAIChatCompletionChunkDetailValues returns every known OpenAIChatCompletionChunkDetail value in schema order.
+func OpenAIChatCompletionChunkDetailValues() []OpenAIChatCompletionChunkDetail {
+	return []OpenAIChatCompletionChunkDetail{
+		OpenAIChatCompletionChunkDetailAuto,
+		OpenAIChatCompletionChunkDetailLow,
+		OpenAIChatCompletionChunkDetailHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -889,6 +906,16 @@ const (
 
 func (e OpenAIChatCompletionChunkFinishReasonEnum) ToPointer() *OpenAIChatCompletionChunkFinishReasonEnum {
 	return &e
+}
+
+// OpenAIChatCompletionChunkFinishReasonEnumValues returns every known OpenAIChatCompletionChunkFinishReasonEnum value in schema order.
+func OpenAIChatCompletionChunkFinishReasonEnumValues() []OpenAIChatCompletionChunkFinishReasonEnum {
+	return []OpenAIChatCompletionChunkFinishReasonEnum{
+		OpenAIChatCompletionChunkFinishReasonEnumStop,
+		OpenAIChatCompletionChunkFinishReasonEnumLength,
+		OpenAIChatCompletionChunkFinishReasonEnumToolCalls,
+		OpenAIChatCompletionChunkFinishReasonEnumContentFilter,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -17,6 +17,14 @@ func (e McpDeletedObject) ToPointer() *McpDeletedObject {
 	return &e
 }
 
+// McpDeletedObjectValues returns every known McpDeletedObject value in schema order.
+func McpDeletedObjectValues() []McpDeletedObject {
+	return []McpDeletedObject{
+		McpDeletedObjectMcpServerDeleted,
+		McpDeletedObjectMcpCredentialDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *McpDeletedObject) IsExact() bool {
 	if e != nil {

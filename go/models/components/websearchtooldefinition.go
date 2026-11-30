@@ -17,6 +17,14 @@ func (e WebSearchToolDefinitionType) ToPointer() *WebSearchToolDefinitionType {
 	return &e
 }
 
+// WebSearchToolDefinitionTypeValues returns every known WebSearchToolDefinitionType value in schema order.
+func WebSearchToolDefinitionTypeValues() []WebSearchToolDefinitionType {
+	return []WebSearchToolDefinitionType{
+		WebSearchToolDefinitionTypeWebSearch,
+		WebSearchToolDefinitionTypeWebSearch20250826,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *WebSearchToolDefinitionType) IsExact() bool {
 	if e != nil {
@@ -38,6 +46,15 @@ const (
 
 func (e WebSearchToolDefinitionSearchContextSize) ToPointer() *WebSearchToolDefinitionSearchContextSize {
 	return &e
+}
+
+// WebSearchToolDefinitionSearchContextSizeValues returns every known WebSearchToolDefinitionSearchContextSize value in schema order.
+func WebSearchToolDefinitionSearchContextSizeValues() []WebSearchToolDefinitionSearchContextSize {
+	return []WebSearchToolDefinitionSearchContextSize{
+		WebSearchToolDefinitionSearchContextSizeLow,
+		WebSearchToolDefinitionSearchContextSizeMedium,
+		WebSearchToolDefinitionSearchContextSizeHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

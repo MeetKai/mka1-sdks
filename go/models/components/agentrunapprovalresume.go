@@ -16,6 +16,13 @@ func (e AgentRunApprovalResumeObject) ToPointer() *AgentRunApprovalResumeObject 
 	return &e
 }
 
+// AgentRunApprovalResumeObjectValues returns every known AgentRunApprovalResumeObject value in schema order.
+func AgentRunApprovalResumeObjectValues() []AgentRunApprovalResumeObject {
+	return []AgentRunApprovalResumeObject{
+		AgentRunApprovalResumeObjectAgentRunApprovalResume,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentRunApprovalResumeObject) IsExact() bool {
 	if e != nil {
@@ -37,6 +44,14 @@ const (
 
 func (e AgentRunApprovalResumeStatus) ToPointer() *AgentRunApprovalResumeStatus {
 	return &e
+}
+
+// AgentRunApprovalResumeStatusValues returns every known AgentRunApprovalResumeStatus value in schema order.
+func AgentRunApprovalResumeStatusValues() []AgentRunApprovalResumeStatus {
+	return []AgentRunApprovalResumeStatus{
+		AgentRunApprovalResumeStatusWaiting,
+		AgentRunApprovalResumeStatusResumed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

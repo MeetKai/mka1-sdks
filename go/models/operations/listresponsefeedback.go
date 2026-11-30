@@ -20,6 +20,14 @@ const (
 func (e ListResponseFeedbackOrder) ToPointer() *ListResponseFeedbackOrder {
 	return &e
 }
+
+// ListResponseFeedbackOrderValues returns every known ListResponseFeedbackOrder value in schema order.
+func ListResponseFeedbackOrderValues() []ListResponseFeedbackOrder {
+	return []ListResponseFeedbackOrder{
+		ListResponseFeedbackOrderAsc,
+		ListResponseFeedbackOrderDesc,
+	}
+}
 func (e *ListResponseFeedbackOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +54,14 @@ const (
 
 func (e ListResponseFeedbackRating) ToPointer() *ListResponseFeedbackRating {
 	return &e
+}
+
+// ListResponseFeedbackRatingValues returns every known ListResponseFeedbackRating value in schema order.
+func ListResponseFeedbackRatingValues() []ListResponseFeedbackRating {
+	return []ListResponseFeedbackRating{
+		ListResponseFeedbackRatingThumbsUp,
+		ListResponseFeedbackRatingThumbsDown,
+	}
 }
 func (e *ListResponseFeedbackRating) UnmarshalJSON(data []byte) error {
 	var v string

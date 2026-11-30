@@ -32,6 +32,15 @@ func (e ListClusterOrgsStatus) ToPointer() *ListClusterOrgsStatus {
 	return &e
 }
 
+// ListClusterOrgsStatusValues returns every known ListClusterOrgsStatus value in schema order.
+func ListClusterOrgsStatusValues() []ListClusterOrgsStatus {
+	return []ListClusterOrgsStatus{
+		ListClusterOrgsStatusActive,
+		ListClusterOrgsStatusSuspended,
+		ListClusterOrgsStatusDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListClusterOrgsStatus) IsExact() bool {
 	if e != nil {

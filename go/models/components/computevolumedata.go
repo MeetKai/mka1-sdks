@@ -13,6 +13,14 @@ func (e ComputeVolumeDataType) ToPointer() *ComputeVolumeDataType {
 	return &e
 }
 
+// ComputeVolumeDataTypeValues returns every known ComputeVolumeDataType value in schema order.
+func ComputeVolumeDataTypeValues() []ComputeVolumeDataType {
+	return []ComputeVolumeDataType{
+		ComputeVolumeDataTypeHuggingface,
+		ComputeVolumeDataTypeGit,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeVolumeDataType) IsExact() bool {
 	if e != nil {

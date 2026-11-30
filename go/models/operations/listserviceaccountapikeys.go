@@ -47,6 +47,14 @@ func (e ListServiceAccountAPIKeysUserType) ToPointer() *ListServiceAccountAPIKey
 	return &e
 }
 
+// ListServiceAccountAPIKeysUserTypeValues returns every known ListServiceAccountAPIKeysUserType value in schema order.
+func ListServiceAccountAPIKeysUserTypeValues() []ListServiceAccountAPIKeysUserType {
+	return []ListServiceAccountAPIKeysUserType{
+		ListServiceAccountAPIKeysUserTypeUser,
+		ListServiceAccountAPIKeysUserTypeServiceAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListServiceAccountAPIKeysUserType) IsExact() bool {
 	if e != nil {

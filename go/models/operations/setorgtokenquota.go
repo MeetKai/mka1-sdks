@@ -44,6 +44,15 @@ const (
 func (e SetOrgTokenQuotaPeriodRequest) ToPointer() *SetOrgTokenQuotaPeriodRequest {
 	return &e
 }
+
+// SetOrgTokenQuotaPeriodRequestValues returns every known SetOrgTokenQuotaPeriodRequest value in schema order.
+func SetOrgTokenQuotaPeriodRequestValues() []SetOrgTokenQuotaPeriodRequest {
+	return []SetOrgTokenQuotaPeriodRequest{
+		SetOrgTokenQuotaPeriodRequestMinute,
+		SetOrgTokenQuotaPeriodRequestDay,
+		SetOrgTokenQuotaPeriodRequestMonth,
+	}
+}
 func (e *SetOrgTokenQuotaPeriodRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -226,6 +235,15 @@ const (
 
 func (e SetOrgTokenQuotaPeriodResponse) ToPointer() *SetOrgTokenQuotaPeriodResponse {
 	return &e
+}
+
+// SetOrgTokenQuotaPeriodResponseValues returns every known SetOrgTokenQuotaPeriodResponse value in schema order.
+func SetOrgTokenQuotaPeriodResponseValues() []SetOrgTokenQuotaPeriodResponse {
+	return []SetOrgTokenQuotaPeriodResponse{
+		SetOrgTokenQuotaPeriodResponseMinute,
+		SetOrgTokenQuotaPeriodResponseDay,
+		SetOrgTokenQuotaPeriodResponseMonth,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

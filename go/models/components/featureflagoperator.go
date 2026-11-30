@@ -23,6 +23,24 @@ func (e FeatureFlagOperator) ToPointer() *FeatureFlagOperator {
 	return &e
 }
 
+// FeatureFlagOperatorValues returns every known FeatureFlagOperator value in schema order.
+func FeatureFlagOperatorValues() []FeatureFlagOperator {
+	return []FeatureFlagOperator{
+		FeatureFlagOperatorEq,
+		FeatureFlagOperatorNeq,
+		FeatureFlagOperatorIn,
+		FeatureFlagOperatorNotIn,
+		FeatureFlagOperatorContains,
+		FeatureFlagOperatorNotContains,
+		FeatureFlagOperatorGt,
+		FeatureFlagOperatorGte,
+		FeatureFlagOperatorLt,
+		FeatureFlagOperatorLte,
+		FeatureFlagOperatorExists,
+		FeatureFlagOperatorNotExists,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FeatureFlagOperator) IsExact() bool {
 	if e != nil {

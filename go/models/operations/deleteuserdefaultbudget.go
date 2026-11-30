@@ -19,6 +19,14 @@ const (
 func (e DeleteUserDefaultBudgetQueryParamOwner) ToPointer() *DeleteUserDefaultBudgetQueryParamOwner {
 	return &e
 }
+
+// DeleteUserDefaultBudgetQueryParamOwnerValues returns every known DeleteUserDefaultBudgetQueryParamOwner value in schema order.
+func DeleteUserDefaultBudgetQueryParamOwnerValues() []DeleteUserDefaultBudgetQueryParamOwner {
+	return []DeleteUserDefaultBudgetQueryParamOwner{
+		DeleteUserDefaultBudgetQueryParamOwnerCluster,
+		DeleteUserDefaultBudgetQueryParamOwnerOrg,
+	}
+}
 func (e *DeleteUserDefaultBudgetQueryParamOwner) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -71,6 +79,20 @@ func (e DeleteUserDefaultBudgetScope) ToPointer() *DeleteUserDefaultBudgetScope 
 	return &e
 }
 
+// DeleteUserDefaultBudgetScopeValues returns every known DeleteUserDefaultBudgetScope value in schema order.
+func DeleteUserDefaultBudgetScopeValues() []DeleteUserDefaultBudgetScope {
+	return []DeleteUserDefaultBudgetScope{
+		DeleteUserDefaultBudgetScopeOrg,
+		DeleteUserDefaultBudgetScopeApikey,
+		DeleteUserDefaultBudgetScopeUser,
+		DeleteUserDefaultBudgetScopeTeam,
+		DeleteUserDefaultBudgetScopeExternalUser,
+		DeleteUserDefaultBudgetScopeUserDefault,
+		DeleteUserDefaultBudgetScopeTeamDefault,
+		DeleteUserDefaultBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteUserDefaultBudgetScope) IsExact() bool {
 	if e != nil {
@@ -91,6 +113,14 @@ const (
 
 func (e DeleteUserDefaultBudgetOwnerResponse) ToPointer() *DeleteUserDefaultBudgetOwnerResponse {
 	return &e
+}
+
+// DeleteUserDefaultBudgetOwnerResponseValues returns every known DeleteUserDefaultBudgetOwnerResponse value in schema order.
+func DeleteUserDefaultBudgetOwnerResponseValues() []DeleteUserDefaultBudgetOwnerResponse {
+	return []DeleteUserDefaultBudgetOwnerResponse{
+		DeleteUserDefaultBudgetOwnerResponseCluster,
+		DeleteUserDefaultBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

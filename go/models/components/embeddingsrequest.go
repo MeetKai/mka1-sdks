@@ -117,6 +117,14 @@ const (
 func (e EncodingFormat) ToPointer() *EncodingFormat {
 	return &e
 }
+
+// EncodingFormatValues returns every known EncodingFormat value in schema order.
+func EncodingFormatValues() []EncodingFormat {
+	return []EncodingFormat{
+		EncodingFormatFloat,
+		EncodingFormatBase64,
+	}
+}
 func (e *EncodingFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

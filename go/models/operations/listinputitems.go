@@ -24,6 +24,19 @@ const (
 func (e ListInputItemsInclude) ToPointer() *ListInputItemsInclude {
 	return &e
 }
+
+// ListInputItemsIncludeValues returns every known ListInputItemsInclude value in schema order.
+func ListInputItemsIncludeValues() []ListInputItemsInclude {
+	return []ListInputItemsInclude{
+		ListInputItemsIncludeWebSearchCallActionSources,
+		ListInputItemsIncludeCodeInterpreterCallOutputs,
+		ListInputItemsIncludeComputerCallOutputOutputImageURL,
+		ListInputItemsIncludeFileSearchCallResults,
+		ListInputItemsIncludeMessageInputImageImageURL,
+		ListInputItemsIncludeMessageOutputTextLogprobs,
+		ListInputItemsIncludeReasoningEncryptedContent,
+	}
+}
 func (e *ListInputItemsInclude) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -60,6 +73,14 @@ const (
 
 func (e ListInputItemsOrder) ToPointer() *ListInputItemsOrder {
 	return &e
+}
+
+// ListInputItemsOrderValues returns every known ListInputItemsOrder value in schema order.
+func ListInputItemsOrderValues() []ListInputItemsOrder {
+	return []ListInputItemsOrder{
+		ListInputItemsOrderAsc,
+		ListInputItemsOrderDesc,
+	}
 }
 func (e *ListInputItemsOrder) UnmarshalJSON(data []byte) error {
 	var v string

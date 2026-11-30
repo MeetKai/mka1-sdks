@@ -14,6 +14,15 @@ func (e EvalErrorAnalysisKind) ToPointer() *EvalErrorAnalysisKind {
 	return &e
 }
 
+// EvalErrorAnalysisKindValues returns every known EvalErrorAnalysisKind value in schema order.
+func EvalErrorAnalysisKindValues() []EvalErrorAnalysisKind {
+	return []EvalErrorAnalysisKind{
+		EvalErrorAnalysisKindTts,
+		EvalErrorAnalysisKindAsr,
+		EvalErrorAnalysisKindText,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisKind) IsExact() bool {
 	if e != nil {

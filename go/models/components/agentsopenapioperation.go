@@ -20,6 +20,17 @@ func (e AgentsOpenAPIOperationMethod) ToPointer() *AgentsOpenAPIOperationMethod 
 	return &e
 }
 
+// AgentsOpenAPIOperationMethodValues returns every known AgentsOpenAPIOperationMethod value in schema order.
+func AgentsOpenAPIOperationMethodValues() []AgentsOpenAPIOperationMethod {
+	return []AgentsOpenAPIOperationMethod{
+		AgentsOpenAPIOperationMethodGet,
+		AgentsOpenAPIOperationMethodPost,
+		AgentsOpenAPIOperationMethodPut,
+		AgentsOpenAPIOperationMethodPatch,
+		AgentsOpenAPIOperationMethodDelete,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentsOpenAPIOperationMethod) IsExact() bool {
 	if e != nil {
@@ -41,6 +52,15 @@ const (
 
 func (e AgentsOpenAPIOperationIn) ToPointer() *AgentsOpenAPIOperationIn {
 	return &e
+}
+
+// AgentsOpenAPIOperationInValues returns every known AgentsOpenAPIOperationIn value in schema order.
+func AgentsOpenAPIOperationInValues() []AgentsOpenAPIOperationIn {
+	return []AgentsOpenAPIOperationIn{
+		AgentsOpenAPIOperationInPath,
+		AgentsOpenAPIOperationInQuery,
+		AgentsOpenAPIOperationInHeader,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -49,6 +49,14 @@ func (e GetSsoPolicyRole) ToPointer() *GetSsoPolicyRole {
 	return &e
 }
 
+// GetSsoPolicyRoleValues returns every known GetSsoPolicyRole value in schema order.
+func GetSsoPolicyRoleValues() []GetSsoPolicyRole {
+	return []GetSsoPolicyRole{
+		GetSsoPolicyRoleMember,
+		GetSsoPolicyRoleAdmin,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetSsoPolicyRole) IsExact() bool {
 	if e != nil {

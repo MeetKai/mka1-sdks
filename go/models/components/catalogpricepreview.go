@@ -140,6 +140,15 @@ func (e CatalogPricePreviewSource) ToPointer() *CatalogPricePreviewSource {
 	return &e
 }
 
+// CatalogPricePreviewSourceValues returns every known CatalogPricePreviewSource value in schema order.
+func CatalogPricePreviewSourceValues() []CatalogPricePreviewSource {
+	return []CatalogPricePreviewSource{
+		CatalogPricePreviewSourceOrgOverride,
+		CatalogPricePreviewSourceClusterDefault,
+		CatalogPricePreviewSourceUnpriced,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CatalogPricePreviewSource) IsExact() bool {
 	if e != nil {

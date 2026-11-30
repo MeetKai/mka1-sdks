@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: c8fffefb8de77f6f009ea265416c290c
+  docChecksum: 18240e6308f6a1f7f2d8b0b3dc695f37
   docVersion: 1.1.0
-  speakeasyVersion: 1.811.0
-  generationVersion: 2.968.1
-  releaseVersion: 0.12.207
-  configChecksum: bcb3a89b19053315d891ba6539dc08ff
+  speakeasyVersion: 1.813.1
+  generationVersion: 2.969.4
+  releaseVersion: 0.12.208
+  configChecksum: 3702f82f649045da9af74ed5037027f3
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: e9758aa8-f437-480f-8876-dd65d1f5211d
-  pristine_commit_hash: 90230b508f7c9c12f4ca7590767a76e2fd9fc4da
-  pristine_tree_hash: 4eb896ac2facd086933b57f56ce45ddee3d7c616
+  generation_id: 6fa970c7-6143-4d22-bd7f-4ad6b7bbf9c3
+  pristine_commit_hash: 9ba477382efc98d9939069ed8335a637e4b5bd4f
+  pristine_tree_hash: 9ff1b0f899c8fd400faf63d194c6a8fc5f8a37f3
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 1cd64e897c517fd831199f97c78d8312c88f5abb
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:677515e9afb6c9dcf7b9b9e15cb242d0aae7555c
-    pristine_git_object: 57aa5ac5fbce35fe4bf87ab29491bf55551a79ca
+    last_write_checksum: sha1:820bc4ffe9ba85726ff10109615bc1d9e69dec22
+    pristine_git_object: 174cf3fb2cf024b9b784562da36b80073a81338d
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:84ee21c2ac81c71871a37934da257bab83fb5d4b
-    pristine_git_object: f252c01db7cab2b7326aaa4dc412adb5922e9f8a
+    last_write_checksum: sha1:e42b4556ad43cb2a5aafac9d15240c23c93c50b9
+    pristine_git_object: b15123f37fb60b708d6e4ce07493b75e4af9fa04
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:a653a460d712dc71a5e4ed29686d3dae3f15b614
@@ -597,8 +597,8 @@ trackedFiles:
     pristine_git_object: 7588f0be094555898365a90a25fb583dc4b468a7
   src/meetkai_mka1/images.py:
     id: 32df307e3522
-    last_write_checksum: sha1:7edcdc03456f3ec9332fb1f5f205a779920da585
-    pristine_git_object: 71d224f89c208ceb019e1e7030dbc6c9d7aefd11
+    last_write_checksum: sha1:17499a9fd875f9597da231e952075ca95327f6c4
+    pristine_git_object: 09c03e8657eaac239b341765c14ef4b4face7300
   src/meetkai_mka1/incidents.py:
     id: c453d708748a
     last_write_checksum: sha1:3f9e7dfd448ec9a93bf3ab59c35fc3f08b99d987
@@ -607,14 +607,18 @@ trackedFiles:
     id: 99c9ba3d51d5
     last_write_checksum: sha1:bae366edae83bb9bc52a039dc6beb9f2d1d0b3ab
     pristine_git_object: 260a4ac791097149cf439fb05ad84a5085c27b12
+  src/meetkai_mka1/llm_audio.py:
+    id: 80694de3c30e
+    last_write_checksum: sha1:e2d1051d5adba48a03080feee190b732ccf7a314
+    pristine_git_object: af1b1f151d6929cf2c7195a1e09f848871cfd5b9
   src/meetkai_mka1/llm_audit.py:
     id: 607188abf38f
     last_write_checksum: sha1:f4e2908dc7b08290694684b7439455da2b5c9f17
     pristine_git_object: c570aa5b33856b7c4b798b1295e833ade5db69b1
   src/meetkai_mka1/llm_sdk.py:
     id: 3969b65269b2
-    last_write_checksum: sha1:155e4a2ed7d68065cd2df38df157227206b345d7
-    pristine_git_object: 2bea49b816595b986bc0a5ea492e2211f1e050dc
+    last_write_checksum: sha1:8c5770534b9a3669b510f6916ae7e47a156bae86
+    pristine_git_object: 11d7c6893bc087eeea66d23cda41a11959324a71
   src/meetkai_mka1/llm_usage.py:
     id: 68baa8e20903
     last_write_checksum: sha1:0d7ba36c4dbcaf647266aab832f3bf040afd7570
@@ -637,8 +641,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:3416c1693a6aea90c87d87d32f14baa23914d312
-    pristine_git_object: abffcb87d64b202d1c85d6063ad9b41758ef3ee7
+    last_write_checksum: sha1:7ab70a0627b879fc65f91734947f8eddfbb1109a
+    pristine_git_object: c7421194e118831da64960dc0e9ccad43a5b1c09
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1771,6 +1775,10 @@ trackedFiles:
     id: f8076643b2a6
     last_write_checksum: sha1:436b218efc8d108a03700875536677a9e33a36bb
     pristine_git_object: a4771a8f5d862f44ec9bc7441c9606c70b974234
+  src/meetkai_mka1/models/createaudiotranscriptionop.py:
+    id: 828a57e4da16
+    last_write_checksum: sha1:f4e433fc070e5a5f538276121490fdb8b3628667
+    pristine_git_object: 063b1c6aadefa0dc080c480b29699fc6a74aab1c
   src/meetkai_mka1/models/createbatchop.py:
     id: 0b5c32f72eeb
     last_write_checksum: sha1:2846154cb39d79a086d8e2d7e0e5e8867781596c
@@ -3825,8 +3833,8 @@ trackedFiles:
     pristine_git_object: a560a07167ccd4bb43250dcc6b0f996cbf0d5d51
   src/meetkai_mka1/models/imagegenerationrequest.py:
     id: eb4b82ab67dc
-    last_write_checksum: sha1:c24c069fb25cbffe21d24735dcf58136bb90af5a
-    pristine_git_object: e13a6808bb10c21d9fe4894e7aa5531b00bc179f
+    last_write_checksum: sha1:0d4f7654eed4f40ef8d9fcc068c5b4d969c1f408
+    pristine_git_object: 5a854de424323d0174063a4c2d885476a8a94bb3
   src/meetkai_mka1/models/imagegenerationresponse.py:
     id: 03a17f32ed4f
     last_write_checksum: sha1:9a11221dd65f89d3b50dfb77694d0f161f81cdf9
@@ -15123,5 +15131,14 @@ examples:
       responses:
         "200":
           application/json: {"object": "http_request.result", "status": 733488, "ok": false, "content_type": "<value>", "body": "<value>", "body_bytes": 885846, "body_omitted": false}
+  createAudioTranscription:
+    speakeasy-default-create-audio-transcription:
+      requestBody:
+        multipart/form-data: {"file": "x-file: example.file", "model": "CX-9", "response_format": "json", "stream": false}
+      responses:
+        "200":
+          application/json: {"text": "Hello, this is a sample transcription of the audio file.", "language": "en", "confidence": 0.95, "speakers": [{"speaker": "Speaker-1", "text": "Hello, this is a sample transcription of the audio file.", "confidence": 0.95, "offset_ms": 0, "duration_ms": 2100}]}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.sandbox.create()`: \n  *  `request.network_policy` **Changed** (Breaking ⚠️)\n  *  `response.session.network_policy` **Changed** (Breaking ⚠️)\n* `sdk.sandbox.list()`:  `response.[].network_policy` **Changed** (Breaking ⚠️)\n* `sdk.sandbox.get()`:  `response.network_policy` **Changed** (Breaking ⚠️)\n* `sdk.sandbox.terminate()`:  `response.session.network_policy` **Changed** (Breaking ⚠️)\n* `sdk.sandbox.network_policies.effective()`:  `response.public_internet` **Added**\n"
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.llm.audio.transcribe()`: **Added**

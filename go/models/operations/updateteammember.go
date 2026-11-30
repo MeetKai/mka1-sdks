@@ -19,6 +19,14 @@ const (
 func (e UpdateTeamMemberRoleRequest) ToPointer() *UpdateTeamMemberRoleRequest {
 	return &e
 }
+
+// UpdateTeamMemberRoleRequestValues returns every known UpdateTeamMemberRoleRequest value in schema order.
+func UpdateTeamMemberRoleRequestValues() []UpdateTeamMemberRoleRequest {
+	return []UpdateTeamMemberRoleRequest{
+		UpdateTeamMemberRoleRequestMember,
+		UpdateTeamMemberRoleRequestAdmin,
+	}
+}
 func (e *UpdateTeamMemberRoleRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -99,6 +107,14 @@ const (
 
 func (e UpdateTeamMemberMemberRole) ToPointer() *UpdateTeamMemberMemberRole {
 	return &e
+}
+
+// UpdateTeamMemberMemberRoleValues returns every known UpdateTeamMemberMemberRole value in schema order.
+func UpdateTeamMemberMemberRoleValues() []UpdateTeamMemberMemberRole {
+	return []UpdateTeamMemberMemberRole{
+		UpdateTeamMemberMemberRoleMember,
+		UpdateTeamMemberMemberRoleAdmin,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

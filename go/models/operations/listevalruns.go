@@ -25,6 +25,19 @@ const (
 func (e ListEvalRunsStatus) ToPointer() *ListEvalRunsStatus {
 	return &e
 }
+
+// ListEvalRunsStatusValues returns every known ListEvalRunsStatus value in schema order.
+func ListEvalRunsStatusValues() []ListEvalRunsStatus {
+	return []ListEvalRunsStatus{
+		ListEvalRunsStatusQueued,
+		ListEvalRunsStatusInProgress,
+		ListEvalRunsStatusFinalizing,
+		ListEvalRunsStatusCompleted,
+		ListEvalRunsStatusFailed,
+		ListEvalRunsStatusCancelling,
+		ListEvalRunsStatusCancelled,
+	}
+}
 func (e *ListEvalRunsStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -255,6 +268,14 @@ func (e ListEvalRunsTruncation) ToPointer() *ListEvalRunsTruncation {
 	return &e
 }
 
+// ListEvalRunsTruncationValues returns every known ListEvalRunsTruncation value in schema order.
+func ListEvalRunsTruncationValues() []ListEvalRunsTruncation {
+	return []ListEvalRunsTruncation{
+		ListEvalRunsTruncationAuto,
+		ListEvalRunsTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListEvalRunsTruncation) IsExact() bool {
 	if e != nil {
@@ -277,6 +298,16 @@ const (
 
 func (e ListEvalRunsServiceTier) ToPointer() *ListEvalRunsServiceTier {
 	return &e
+}
+
+// ListEvalRunsServiceTierValues returns every known ListEvalRunsServiceTier value in schema order.
+func ListEvalRunsServiceTierValues() []ListEvalRunsServiceTier {
+	return []ListEvalRunsServiceTier{
+		ListEvalRunsServiceTierAuto,
+		ListEvalRunsServiceTierDefault,
+		ListEvalRunsServiceTierFlex,
+		ListEvalRunsServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

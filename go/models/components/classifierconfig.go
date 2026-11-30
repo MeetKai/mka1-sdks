@@ -18,6 +18,14 @@ func (e ClassifierConfigOnError) ToPointer() *ClassifierConfigOnError {
 	return &e
 }
 
+// ClassifierConfigOnErrorValues returns every known ClassifierConfigOnError value in schema order.
+func ClassifierConfigOnErrorValues() []ClassifierConfigOnError {
+	return []ClassifierConfigOnError{
+		ClassifierConfigOnErrorFailClosed,
+		ClassifierConfigOnErrorFailOpen,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ClassifierConfigOnError) IsExact() bool {
 	if e != nil {

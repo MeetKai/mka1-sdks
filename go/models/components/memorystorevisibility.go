@@ -13,6 +13,14 @@ func (e MemoryStoreVisibility) ToPointer() *MemoryStoreVisibility {
 	return &e
 }
 
+// MemoryStoreVisibilityValues returns every known MemoryStoreVisibility value in schema order.
+func MemoryStoreVisibilityValues() []MemoryStoreVisibility {
+	return []MemoryStoreVisibility{
+		MemoryStoreVisibilityPrivate,
+		MemoryStoreVisibilityWorkspace,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MemoryStoreVisibility) IsExact() bool {
 	if e != nil {

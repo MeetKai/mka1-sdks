@@ -19,6 +19,16 @@ const (
 func (e DecisionsGroupBy) ToPointer() *DecisionsGroupBy {
 	return &e
 }
+
+// DecisionsGroupByValues returns every known DecisionsGroupBy value in schema order.
+func DecisionsGroupByValues() []DecisionsGroupBy {
+	return []DecisionsGroupBy{
+		DecisionsGroupByUserID,
+		DecisionsGroupByAPIKeyID,
+		DecisionsGroupByOrgID,
+		DecisionsGroupByModel,
+	}
+}
 func (e *DecisionsGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

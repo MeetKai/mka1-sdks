@@ -19,6 +19,14 @@ func (e GuardrailsResourcePolicyResourceType) ToPointer() *GuardrailsResourcePol
 	return &e
 }
 
+// GuardrailsResourcePolicyResourceTypeValues returns every known GuardrailsResourcePolicyResourceType value in schema order.
+func GuardrailsResourcePolicyResourceTypeValues() []GuardrailsResourcePolicyResourceType {
+	return []GuardrailsResourcePolicyResourceType{
+		GuardrailsResourcePolicyResourceTypeAgent,
+		GuardrailsResourcePolicyResourceTypeModel,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GuardrailsResourcePolicyResourceType) IsExact() bool {
 	if e != nil {

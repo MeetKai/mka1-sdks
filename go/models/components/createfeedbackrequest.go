@@ -18,6 +18,14 @@ const (
 func (e CreateFeedbackRequestRating) ToPointer() *CreateFeedbackRequestRating {
 	return &e
 }
+
+// CreateFeedbackRequestRatingValues returns every known CreateFeedbackRequestRating value in schema order.
+func CreateFeedbackRequestRatingValues() []CreateFeedbackRequestRating {
+	return []CreateFeedbackRequestRating{
+		CreateFeedbackRequestRatingThumbsUp,
+		CreateFeedbackRequestRatingThumbsDown,
+	}
+}
 func (e *CreateFeedbackRequestRating) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -17,6 +17,18 @@ func (e JobStatus) ToPointer() *JobStatus {
 	return &e
 }
 
+// JobStatusValues returns every known JobStatus value in schema order.
+func JobStatusValues() []JobStatus {
+	return []JobStatus{
+		JobStatusValidatingFiles,
+		JobStatusQueued,
+		JobStatusRunning,
+		JobStatusSucceeded,
+		JobStatusFailed,
+		JobStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *JobStatus) IsExact() bool {
 	if e != nil {

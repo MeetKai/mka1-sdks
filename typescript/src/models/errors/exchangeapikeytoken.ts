@@ -216,10 +216,12 @@ export const ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -257,10 +259,12 @@ export const ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -298,10 +302,12 @@ export const ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -339,10 +345,12 @@ export const ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -381,10 +389,12 @@ export const ExchangeApiKeyTokenAuthApiKeysResponseResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ExchangeApiKeyTokenAuthApiKeysResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ExchangeApiKeyTokenAuthApiKeysResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -421,10 +431,12 @@ export const ExchangeApiKeyTokenAuthApiKeysResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new ExchangeApiKeyTokenAuthApiKeysResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new ExchangeApiKeyTokenAuthApiKeysResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -461,10 +473,12 @@ export const ExchangeApiKeyTokenResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ExchangeApiKeyTokenResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ExchangeApiKeyTokenResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

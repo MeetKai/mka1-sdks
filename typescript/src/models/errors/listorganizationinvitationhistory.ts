@@ -227,9 +227,11 @@ export const ListOrganizationInvitationHistoryAuthOrgsResponse429ResponseBody$in
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListOrganizationInvitationHistoryAuthOrgsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -270,9 +272,11 @@ export const ListOrganizationInvitationHistoryAuthOrgsResponse410ResponseBody$in
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListOrganizationInvitationHistoryAuthOrgsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -313,9 +317,11 @@ export const ListOrganizationInvitationHistoryAuthOrgsResponse409ResponseBody$in
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListOrganizationInvitationHistoryAuthOrgsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -356,9 +362,11 @@ export const ListOrganizationInvitationHistoryAuthOrgsResponse404ResponseBody$in
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListOrganizationInvitationHistoryAuthOrgsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -400,9 +408,11 @@ export const ListOrganizationInvitationHistoryAuthOrgsResponseResponseBody$inbou
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListOrganizationInvitationHistoryAuthOrgsResponseResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -443,10 +453,12 @@ export const ListOrganizationInvitationHistoryAuthOrgsResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOrganizationInvitationHistoryAuthOrgsResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOrganizationInvitationHistoryAuthOrgsResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -484,10 +496,12 @@ export const ListOrganizationInvitationHistoryResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListOrganizationInvitationHistoryResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListOrganizationInvitationHistoryResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );

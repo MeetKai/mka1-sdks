@@ -14,6 +14,15 @@ func (e RegistrySource) ToPointer() *RegistrySource {
 	return &e
 }
 
+// RegistrySourceValues returns every known RegistrySource value in schema order.
+func RegistrySourceValues() []RegistrySource {
+	return []RegistrySource{
+		RegistrySourceByo,
+		RegistrySourceServing,
+		RegistrySourceCluster,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RegistrySource) IsExact() bool {
 	if e != nil {

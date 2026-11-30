@@ -511,6 +511,10 @@ func main() {
 * [UpdateGuardrailsResourcePolicy](docs/sdks/guardrails/README.md#updateguardrailsresourcepolicy) - Set a resource guardrails policy
 * [DeleteGuardrailsResourcePolicy](docs/sdks/guardrails/README.md#deleteguardrailsresourcepolicy) - Remove a resource guardrails policy
 
+### [Llm.Audio](docs/sdks/audio/README.md)
+
+* [Transcribe](docs/sdks/audio/README.md#transcribe) - OpenAI-compatible audio transcription
+
 ### [Llm.Audit](docs/sdks/llmaudit/README.md)
 
 * [GetRequestTrace](docs/sdks/llmaudit/README.md#getrequesttrace) - Get a request trace

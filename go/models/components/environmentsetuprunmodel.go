@@ -18,6 +18,15 @@ func (e EnvironmentSetupRunModelStatus) ToPointer() *EnvironmentSetupRunModelSta
 	return &e
 }
 
+// EnvironmentSetupRunModelStatusValues returns every known EnvironmentSetupRunModelStatus value in schema order.
+func EnvironmentSetupRunModelStatusValues() []EnvironmentSetupRunModelStatus {
+	return []EnvironmentSetupRunModelStatus{
+		EnvironmentSetupRunModelStatusSucceeded,
+		EnvironmentSetupRunModelStatusFailed,
+		EnvironmentSetupRunModelStatusRunning,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EnvironmentSetupRunModelStatus) IsExact() bool {
 	if e != nil {

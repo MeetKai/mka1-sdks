@@ -12,6 +12,13 @@ func (e AgentScheduleListObject) ToPointer() *AgentScheduleListObject {
 	return &e
 }
 
+// AgentScheduleListObjectValues returns every known AgentScheduleListObject value in schema order.
+func AgentScheduleListObjectValues() []AgentScheduleListObject {
+	return []AgentScheduleListObject{
+		AgentScheduleListObjectList,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentScheduleListObject) IsExact() bool {
 	if e != nil {

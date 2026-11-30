@@ -37,6 +37,13 @@ func (e DeleteAgentObject) ToPointer() *DeleteAgentObject {
 	return &e
 }
 
+// DeleteAgentObjectValues returns every known DeleteAgentObject value in schema order.
+func DeleteAgentObjectValues() []DeleteAgentObject {
+	return []DeleteAgentObject{
+		DeleteAgentObjectAgentDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteAgentObject) IsExact() bool {
 	if e != nil {

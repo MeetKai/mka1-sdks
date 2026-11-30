@@ -47,6 +47,14 @@ func (e ListScopedAPIKeysUserType) ToPointer() *ListScopedAPIKeysUserType {
 	return &e
 }
 
+// ListScopedAPIKeysUserTypeValues returns every known ListScopedAPIKeysUserType value in schema order.
+func ListScopedAPIKeysUserTypeValues() []ListScopedAPIKeysUserType {
+	return []ListScopedAPIKeysUserType{
+		ListScopedAPIKeysUserTypeUser,
+		ListScopedAPIKeysUserTypeServiceAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ListScopedAPIKeysUserType) IsExact() bool {
 	if e != nil {

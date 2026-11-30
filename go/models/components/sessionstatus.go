@@ -20,6 +20,21 @@ func (e SessionStatus) ToPointer() *SessionStatus {
 	return &e
 }
 
+// SessionStatusValues returns every known SessionStatus value in schema order.
+func SessionStatusValues() []SessionStatus {
+	return []SessionStatus{
+		SessionStatusQueued,
+		SessionStatusPending,
+		SessionStatusProvisioning,
+		SessionStatusRunning,
+		SessionStatusIdle,
+		SessionStatusStopping,
+		SessionStatusStopped,
+		SessionStatusFailed,
+		SessionStatusTerminated,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SessionStatus) IsExact() bool {
 	if e != nil {

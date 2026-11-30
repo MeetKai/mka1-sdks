@@ -226,9 +226,11 @@ export const CreateServiceAccountAuthServiceAccountsResponse429ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new CreateServiceAccountAuthServiceAccountsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -267,9 +269,11 @@ export const CreateServiceAccountAuthServiceAccountsResponse410ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new CreateServiceAccountAuthServiceAccountsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -308,9 +312,11 @@ export const CreateServiceAccountAuthServiceAccountsResponse409ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new CreateServiceAccountAuthServiceAccountsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -349,9 +355,11 @@ export const CreateServiceAccountAuthServiceAccountsResponse404ResponseBody$inbo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new CreateServiceAccountAuthServiceAccountsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -391,9 +399,11 @@ export const CreateServiceAccountAuthServiceAccountsResponseResponseBody$inbound
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new CreateServiceAccountAuthServiceAccountsResponseResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -434,10 +444,12 @@ export const CreateServiceAccountAuthServiceAccountsResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new CreateServiceAccountAuthServiceAccountsResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new CreateServiceAccountAuthServiceAccountsResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -474,10 +486,12 @@ export const CreateServiceAccountResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateServiceAccountResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateServiceAccountResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

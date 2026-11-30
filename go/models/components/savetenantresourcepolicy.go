@@ -18,6 +18,14 @@ const (
 func (e SaveTenantResourcePolicyCPUCores) ToPointer() *SaveTenantResourcePolicyCPUCores {
 	return &e
 }
+
+// SaveTenantResourcePolicyCPUCoresValues returns every known SaveTenantResourcePolicyCPUCores value in schema order.
+func SaveTenantResourcePolicyCPUCoresValues() []SaveTenantResourcePolicyCPUCores {
+	return []SaveTenantResourcePolicyCPUCores{
+		SaveTenantResourcePolicyCPUCoresOne,
+		SaveTenantResourcePolicyCPUCoresTwo,
+	}
+}
 func (e *SaveTenantResourcePolicyCPUCores) UnmarshalJSON(data []byte) error {
 	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +52,15 @@ const (
 
 func (e SaveTenantResourcePolicyMemoryMib) ToPointer() *SaveTenantResourcePolicyMemoryMib {
 	return &e
+}
+
+// SaveTenantResourcePolicyMemoryMibValues returns every known SaveTenantResourcePolicyMemoryMib value in schema order.
+func SaveTenantResourcePolicyMemoryMibValues() []SaveTenantResourcePolicyMemoryMib {
+	return []SaveTenantResourcePolicyMemoryMib{
+		SaveTenantResourcePolicyMemoryMibFiveHundredAndTwelve,
+		SaveTenantResourcePolicyMemoryMibOneThousandAndTwentyFour,
+		SaveTenantResourcePolicyMemoryMibTwoThousandAndFortyEight,
+	}
 }
 func (e *SaveTenantResourcePolicyMemoryMib) UnmarshalJSON(data []byte) error {
 	var v int64

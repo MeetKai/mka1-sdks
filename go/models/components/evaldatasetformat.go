@@ -17,6 +17,14 @@ const (
 func (e EvalDatasetFormat) ToPointer() *EvalDatasetFormat {
 	return &e
 }
+
+// EvalDatasetFormatValues returns every known EvalDatasetFormat value in schema order.
+func EvalDatasetFormatValues() []EvalDatasetFormat {
+	return []EvalDatasetFormat{
+		EvalDatasetFormatJsonl,
+		EvalDatasetFormatCsv,
+	}
+}
 func (e *EvalDatasetFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

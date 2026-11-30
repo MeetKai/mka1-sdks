@@ -21,6 +21,22 @@ func (e ComputeResourceState) ToPointer() *ComputeResourceState {
 	return &e
 }
 
+// ComputeResourceStateValues returns every known ComputeResourceState value in schema order.
+func ComputeResourceStateValues() []ComputeResourceState {
+	return []ComputeResourceState{
+		ComputeResourceStateRequested,
+		ComputeResourceStateAllocating,
+		ComputeResourceStateProvisioning,
+		ComputeResourceStateRunning,
+		ComputeResourceStateReady,
+		ComputeResourceStateFinalizing,
+		ComputeResourceStateTerminating,
+		ComputeResourceStateSucceeded,
+		ComputeResourceStateFailed,
+		ComputeResourceStateTerminated,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeResourceState) IsExact() bool {
 	if e != nil {

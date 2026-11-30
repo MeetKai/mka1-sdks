@@ -16,6 +16,17 @@ func (e GuardrailMode) ToPointer() *GuardrailMode {
 	return &e
 }
 
+// GuardrailModeValues returns every known GuardrailMode value in schema order.
+func GuardrailModeValues() []GuardrailMode {
+	return []GuardrailMode{
+		GuardrailModeBanWords,
+		GuardrailModePromptInjection,
+		GuardrailModeLeakage,
+		GuardrailModeClassifier,
+		GuardrailModeGroundedness,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GuardrailMode) IsExact() bool {
 	if e != nil {

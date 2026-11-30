@@ -28,6 +28,20 @@ const (
 func (e AnalyticsEventSearchRequestOp) ToPointer() *AnalyticsEventSearchRequestOp {
 	return &e
 }
+
+// AnalyticsEventSearchRequestOpValues returns every known AnalyticsEventSearchRequestOp value in schema order.
+func AnalyticsEventSearchRequestOpValues() []AnalyticsEventSearchRequestOp {
+	return []AnalyticsEventSearchRequestOp{
+		AnalyticsEventSearchRequestOpEq,
+		AnalyticsEventSearchRequestOpNeq,
+		AnalyticsEventSearchRequestOpGt,
+		AnalyticsEventSearchRequestOpGte,
+		AnalyticsEventSearchRequestOpLt,
+		AnalyticsEventSearchRequestOpLte,
+		AnalyticsEventSearchRequestOpExists,
+		AnalyticsEventSearchRequestOpNotExists,
+	}
+}
 func (e *AnalyticsEventSearchRequestOp) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

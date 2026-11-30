@@ -21,6 +21,14 @@ const (
 func (e ExportMisuseFindingsFormat) ToPointer() *ExportMisuseFindingsFormat {
 	return &e
 }
+
+// ExportMisuseFindingsFormatValues returns every known ExportMisuseFindingsFormat value in schema order.
+func ExportMisuseFindingsFormatValues() []ExportMisuseFindingsFormat {
+	return []ExportMisuseFindingsFormat{
+		ExportMisuseFindingsFormatJSON,
+		ExportMisuseFindingsFormatCsv,
+	}
+}
 func (e *ExportMisuseFindingsFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +54,13 @@ const (
 
 func (e ExportMisuseFindingsScope) ToPointer() *ExportMisuseFindingsScope {
 	return &e
+}
+
+// ExportMisuseFindingsScopeValues returns every known ExportMisuseFindingsScope value in schema order.
+func ExportMisuseFindingsScopeValues() []ExportMisuseFindingsScope {
+	return []ExportMisuseFindingsScope{
+		ExportMisuseFindingsScopeCluster,
+	}
 }
 func (e *ExportMisuseFindingsScope) UnmarshalJSON(data []byte) error {
 	var v string

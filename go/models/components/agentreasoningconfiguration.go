@@ -14,6 +14,15 @@ func (e AgentReasoningConfigurationEffort) ToPointer() *AgentReasoningConfigurat
 	return &e
 }
 
+// AgentReasoningConfigurationEffortValues returns every known AgentReasoningConfigurationEffort value in schema order.
+func AgentReasoningConfigurationEffortValues() []AgentReasoningConfigurationEffort {
+	return []AgentReasoningConfigurationEffort{
+		AgentReasoningConfigurationEffortLow,
+		AgentReasoningConfigurationEffortMedium,
+		AgentReasoningConfigurationEffortHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentReasoningConfigurationEffort) IsExact() bool {
 	if e != nil {

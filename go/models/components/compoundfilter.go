@@ -19,6 +19,14 @@ const (
 func (e CompoundFilterType) ToPointer() *CompoundFilterType {
 	return &e
 }
+
+// CompoundFilterTypeValues returns every known CompoundFilterType value in schema order.
+func CompoundFilterTypeValues() []CompoundFilterType {
+	return []CompoundFilterType{
+		CompoundFilterTypeAnd,
+		CompoundFilterTypeOr,
+	}
+}
 func (e *CompoundFilterType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

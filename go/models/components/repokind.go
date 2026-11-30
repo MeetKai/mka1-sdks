@@ -22,6 +22,16 @@ func (e RepoKind) ToPointer() *RepoKind {
 	return &e
 }
 
+// RepoKindValues returns every known RepoKind value in schema order.
+func RepoKindValues() []RepoKind {
+	return []RepoKind{
+		RepoKindRepo,
+		RepoKindModel,
+		RepoKindDataset,
+		RepoKindImage,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RepoKind) IsExact() bool {
 	if e != nil {

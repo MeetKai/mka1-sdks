@@ -128,11 +128,12 @@ export const GetTeamModelAccessAuthModelAccessResponse404ResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetTeamModelAccessAuthModelAccessResponse404ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetTeamModelAccessAuthModelAccessResponse404ResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -170,10 +171,12 @@ export const GetTeamModelAccessAuthModelAccessResponseResponseBody$inboundSchema
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetTeamModelAccessAuthModelAccessResponseResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetTeamModelAccessAuthModelAccessResponseResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -211,10 +214,12 @@ export const GetTeamModelAccessAuthModelAccessResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetTeamModelAccessAuthModelAccessResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetTeamModelAccessAuthModelAccessResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -251,10 +256,12 @@ export const GetTeamModelAccessResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetTeamModelAccessResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetTeamModelAccessResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

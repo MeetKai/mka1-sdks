@@ -18,6 +18,14 @@ func (e ComputeLogSource) ToPointer() *ComputeLogSource {
 	return &e
 }
 
+// ComputeLogSourceValues returns every known ComputeLogSource value in schema order.
+func ComputeLogSourceValues() []ComputeLogSource {
+	return []ComputeLogSource{
+		ComputeLogSourceSystem,
+		ComputeLogSourceUser,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeLogSource) IsExact() bool {
 	if e != nil {
@@ -39,6 +47,14 @@ const (
 
 func (e Stream) ToPointer() *Stream {
 	return &e
+}
+
+// StreamValues returns every known Stream value in schema order.
+func StreamValues() []Stream {
+	return []Stream{
+		StreamStdout,
+		StreamStderr,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

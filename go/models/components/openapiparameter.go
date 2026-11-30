@@ -19,6 +19,15 @@ func (e OpenAPIParameterIn) ToPointer() *OpenAPIParameterIn {
 	return &e
 }
 
+// OpenAPIParameterInValues returns every known OpenAPIParameterIn value in schema order.
+func OpenAPIParameterInValues() []OpenAPIParameterIn {
+	return []OpenAPIParameterIn{
+		OpenAPIParameterInPath,
+		OpenAPIParameterInQuery,
+		OpenAPIParameterInHeader,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAPIParameterIn) IsExact() bool {
 	if e != nil {

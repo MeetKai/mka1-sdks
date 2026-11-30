@@ -21,6 +21,14 @@ const (
 func (e SetExternalUserDefaultBudgetOwnerRequest) ToPointer() *SetExternalUserDefaultBudgetOwnerRequest {
 	return &e
 }
+
+// SetExternalUserDefaultBudgetOwnerRequestValues returns every known SetExternalUserDefaultBudgetOwnerRequest value in schema order.
+func SetExternalUserDefaultBudgetOwnerRequestValues() []SetExternalUserDefaultBudgetOwnerRequest {
+	return []SetExternalUserDefaultBudgetOwnerRequest{
+		SetExternalUserDefaultBudgetOwnerRequestCluster,
+		SetExternalUserDefaultBudgetOwnerRequestOrg,
+	}
+}
 func (e *SetExternalUserDefaultBudgetOwnerRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,15 @@ const (
 
 func (e SetExternalUserDefaultBudgetPeriodRequest) ToPointer() *SetExternalUserDefaultBudgetPeriodRequest {
 	return &e
+}
+
+// SetExternalUserDefaultBudgetPeriodRequestValues returns every known SetExternalUserDefaultBudgetPeriodRequest value in schema order.
+func SetExternalUserDefaultBudgetPeriodRequestValues() []SetExternalUserDefaultBudgetPeriodRequest {
+	return []SetExternalUserDefaultBudgetPeriodRequest{
+		SetExternalUserDefaultBudgetPeriodRequestDaily,
+		SetExternalUserDefaultBudgetPeriodRequestWeekly,
+		SetExternalUserDefaultBudgetPeriodRequestMonthly,
+	}
 }
 func (e *SetExternalUserDefaultBudgetPeriodRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -75,6 +92,14 @@ const (
 
 func (e SetExternalUserDefaultBudgetActionRequest) ToPointer() *SetExternalUserDefaultBudgetActionRequest {
 	return &e
+}
+
+// SetExternalUserDefaultBudgetActionRequestValues returns every known SetExternalUserDefaultBudgetActionRequest value in schema order.
+func SetExternalUserDefaultBudgetActionRequestValues() []SetExternalUserDefaultBudgetActionRequest {
+	return []SetExternalUserDefaultBudgetActionRequest{
+		SetExternalUserDefaultBudgetActionRequestAlert,
+		SetExternalUserDefaultBudgetActionRequestBlock,
+	}
 }
 func (e *SetExternalUserDefaultBudgetActionRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -211,6 +236,20 @@ func (e SetExternalUserDefaultBudgetScope) ToPointer() *SetExternalUserDefaultBu
 	return &e
 }
 
+// SetExternalUserDefaultBudgetScopeValues returns every known SetExternalUserDefaultBudgetScope value in schema order.
+func SetExternalUserDefaultBudgetScopeValues() []SetExternalUserDefaultBudgetScope {
+	return []SetExternalUserDefaultBudgetScope{
+		SetExternalUserDefaultBudgetScopeOrg,
+		SetExternalUserDefaultBudgetScopeApikey,
+		SetExternalUserDefaultBudgetScopeUser,
+		SetExternalUserDefaultBudgetScopeTeam,
+		SetExternalUserDefaultBudgetScopeExternalUser,
+		SetExternalUserDefaultBudgetScopeUserDefault,
+		SetExternalUserDefaultBudgetScopeTeamDefault,
+		SetExternalUserDefaultBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetExternalUserDefaultBudgetScope) IsExact() bool {
 	if e != nil {
@@ -231,6 +270,14 @@ const (
 
 func (e SetExternalUserDefaultBudgetOwnerResponse) ToPointer() *SetExternalUserDefaultBudgetOwnerResponse {
 	return &e
+}
+
+// SetExternalUserDefaultBudgetOwnerResponseValues returns every known SetExternalUserDefaultBudgetOwnerResponse value in schema order.
+func SetExternalUserDefaultBudgetOwnerResponseValues() []SetExternalUserDefaultBudgetOwnerResponse {
+	return []SetExternalUserDefaultBudgetOwnerResponse{
+		SetExternalUserDefaultBudgetOwnerResponseCluster,
+		SetExternalUserDefaultBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -256,6 +303,15 @@ func (e SetExternalUserDefaultBudgetPeriodResponse) ToPointer() *SetExternalUser
 	return &e
 }
 
+// SetExternalUserDefaultBudgetPeriodResponseValues returns every known SetExternalUserDefaultBudgetPeriodResponse value in schema order.
+func SetExternalUserDefaultBudgetPeriodResponseValues() []SetExternalUserDefaultBudgetPeriodResponse {
+	return []SetExternalUserDefaultBudgetPeriodResponse{
+		SetExternalUserDefaultBudgetPeriodResponseDaily,
+		SetExternalUserDefaultBudgetPeriodResponseWeekly,
+		SetExternalUserDefaultBudgetPeriodResponseMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetExternalUserDefaultBudgetPeriodResponse) IsExact() bool {
 	if e != nil {
@@ -276,6 +332,14 @@ const (
 
 func (e SetExternalUserDefaultBudgetActionResponse) ToPointer() *SetExternalUserDefaultBudgetActionResponse {
 	return &e
+}
+
+// SetExternalUserDefaultBudgetActionResponseValues returns every known SetExternalUserDefaultBudgetActionResponse value in schema order.
+func SetExternalUserDefaultBudgetActionResponseValues() []SetExternalUserDefaultBudgetActionResponse {
+	return []SetExternalUserDefaultBudgetActionResponse{
+		SetExternalUserDefaultBudgetActionResponseAlert,
+		SetExternalUserDefaultBudgetActionResponseBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

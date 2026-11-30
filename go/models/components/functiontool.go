@@ -17,6 +17,13 @@ func (e FunctionToolObject) ToPointer() *FunctionToolObject {
 	return &e
 }
 
+// FunctionToolObjectValues returns every known FunctionToolObject value in schema order.
+func FunctionToolObjectValues() []FunctionToolObject {
+	return []FunctionToolObject{
+		FunctionToolObjectAgentFunctionTool,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FunctionToolObject) IsExact() bool {
 	if e != nil {

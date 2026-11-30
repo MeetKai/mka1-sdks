@@ -18,6 +18,14 @@ const (
 func (e GrantableVectorStorePermissionRole) ToPointer() *GrantableVectorStorePermissionRole {
 	return &e
 }
+
+// GrantableVectorStorePermissionRoleValues returns every known GrantableVectorStorePermissionRole value in schema order.
+func GrantableVectorStorePermissionRoleValues() []GrantableVectorStorePermissionRole {
+	return []GrantableVectorStorePermissionRole{
+		GrantableVectorStorePermissionRoleWriter,
+		GrantableVectorStorePermissionRoleReader,
+	}
+}
 func (e *GrantableVectorStorePermissionRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

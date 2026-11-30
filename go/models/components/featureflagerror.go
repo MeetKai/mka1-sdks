@@ -19,6 +19,20 @@ func (e ErrorEnum) ToPointer() *ErrorEnum {
 	return &e
 }
 
+// ErrorEnumValues returns every known ErrorEnum value in schema order.
+func ErrorEnumValues() []ErrorEnum {
+	return []ErrorEnum{
+		ErrorEnumBadRequest,
+		ErrorEnumAuthenticationRequired,
+		ErrorEnumForbidden,
+		ErrorEnumNotFound,
+		ErrorEnumConflict,
+		ErrorEnumPreconditionFailed,
+		ErrorEnumMethodNotAllowed,
+		ErrorEnumInternal,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ErrorEnum) IsExact() bool {
 	if e != nil {

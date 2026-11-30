@@ -38,6 +38,14 @@ const (
 func (e AddOrgMemberRole) ToPointer() *AddOrgMemberRole {
 	return &e
 }
+
+// AddOrgMemberRoleValues returns every known AddOrgMemberRole value in schema order.
+func AddOrgMemberRoleValues() []AddOrgMemberRole {
+	return []AddOrgMemberRole{
+		AddOrgMemberRoleMember,
+		AddOrgMemberRoleAdmin,
+	}
+}
 func (e *AddOrgMemberRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

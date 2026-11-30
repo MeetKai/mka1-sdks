@@ -21,6 +21,14 @@ const (
 func (e UpdateResponseFeedbackRating) ToPointer() *UpdateResponseFeedbackRating {
 	return &e
 }
+
+// UpdateResponseFeedbackRatingValues returns every known UpdateResponseFeedbackRating value in schema order.
+func UpdateResponseFeedbackRatingValues() []UpdateResponseFeedbackRating {
+	return []UpdateResponseFeedbackRating{
+		UpdateResponseFeedbackRatingThumbsUp,
+		UpdateResponseFeedbackRatingThumbsDown,
+	}
+}
 func (e *UpdateResponseFeedbackRating) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

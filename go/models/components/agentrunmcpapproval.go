@@ -16,6 +16,13 @@ func (e AgentRunMcpApprovalObject) ToPointer() *AgentRunMcpApprovalObject {
 	return &e
 }
 
+// AgentRunMcpApprovalObjectValues returns every known AgentRunMcpApprovalObject value in schema order.
+func AgentRunMcpApprovalObjectValues() []AgentRunMcpApprovalObject {
+	return []AgentRunMcpApprovalObject{
+		AgentRunMcpApprovalObjectAgentRunMcpApproval,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentRunMcpApprovalObject) IsExact() bool {
 	if e != nil {

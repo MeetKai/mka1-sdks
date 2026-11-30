@@ -12,6 +12,13 @@ func (e ManagedServiceName) ToPointer() *ManagedServiceName {
 	return &e
 }
 
+// ManagedServiceNameValues returns every known ManagedServiceName value in schema order.
+func ManagedServiceNameValues() []ManagedServiceName {
+	return []ManagedServiceName{
+		ManagedServiceNameCodingHarness,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ManagedServiceName) IsExact() bool {
 	if e != nil {

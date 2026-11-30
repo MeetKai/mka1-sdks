@@ -14,6 +14,14 @@ func (e VectorStoreConnectorType) ToPointer() *VectorStoreConnectorType {
 	return &e
 }
 
+// VectorStoreConnectorTypeValues returns every known VectorStoreConnectorType value in schema order.
+func VectorStoreConnectorTypeValues() []VectorStoreConnectorType {
+	return []VectorStoreConnectorType{
+		VectorStoreConnectorTypeS3,
+		VectorStoreConnectorTypeSharepoint,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStoreConnectorType) IsExact() bool {
 	if e != nil {

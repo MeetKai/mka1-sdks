@@ -17,6 +17,14 @@ func (e AllowedToolsMode) ToPointer() *AllowedToolsMode {
 	return &e
 }
 
+// AllowedToolsModeValues returns every known AllowedToolsMode value in schema order.
+func AllowedToolsModeValues() []AllowedToolsMode {
+	return []AllowedToolsMode{
+		AllowedToolsModeAuto,
+		AllowedToolsModeRequired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AllowedToolsMode) IsExact() bool {
 	if e != nil {

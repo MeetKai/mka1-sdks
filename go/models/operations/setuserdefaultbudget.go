@@ -21,6 +21,14 @@ const (
 func (e SetUserDefaultBudgetOwnerRequest) ToPointer() *SetUserDefaultBudgetOwnerRequest {
 	return &e
 }
+
+// SetUserDefaultBudgetOwnerRequestValues returns every known SetUserDefaultBudgetOwnerRequest value in schema order.
+func SetUserDefaultBudgetOwnerRequestValues() []SetUserDefaultBudgetOwnerRequest {
+	return []SetUserDefaultBudgetOwnerRequest{
+		SetUserDefaultBudgetOwnerRequestCluster,
+		SetUserDefaultBudgetOwnerRequestOrg,
+	}
+}
 func (e *SetUserDefaultBudgetOwnerRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,15 @@ const (
 
 func (e SetUserDefaultBudgetPeriodRequest) ToPointer() *SetUserDefaultBudgetPeriodRequest {
 	return &e
+}
+
+// SetUserDefaultBudgetPeriodRequestValues returns every known SetUserDefaultBudgetPeriodRequest value in schema order.
+func SetUserDefaultBudgetPeriodRequestValues() []SetUserDefaultBudgetPeriodRequest {
+	return []SetUserDefaultBudgetPeriodRequest{
+		SetUserDefaultBudgetPeriodRequestDaily,
+		SetUserDefaultBudgetPeriodRequestWeekly,
+		SetUserDefaultBudgetPeriodRequestMonthly,
+	}
 }
 func (e *SetUserDefaultBudgetPeriodRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -75,6 +92,14 @@ const (
 
 func (e SetUserDefaultBudgetActionRequest) ToPointer() *SetUserDefaultBudgetActionRequest {
 	return &e
+}
+
+// SetUserDefaultBudgetActionRequestValues returns every known SetUserDefaultBudgetActionRequest value in schema order.
+func SetUserDefaultBudgetActionRequestValues() []SetUserDefaultBudgetActionRequest {
+	return []SetUserDefaultBudgetActionRequest{
+		SetUserDefaultBudgetActionRequestAlert,
+		SetUserDefaultBudgetActionRequestBlock,
+	}
 }
 func (e *SetUserDefaultBudgetActionRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -211,6 +236,20 @@ func (e SetUserDefaultBudgetScope) ToPointer() *SetUserDefaultBudgetScope {
 	return &e
 }
 
+// SetUserDefaultBudgetScopeValues returns every known SetUserDefaultBudgetScope value in schema order.
+func SetUserDefaultBudgetScopeValues() []SetUserDefaultBudgetScope {
+	return []SetUserDefaultBudgetScope{
+		SetUserDefaultBudgetScopeOrg,
+		SetUserDefaultBudgetScopeApikey,
+		SetUserDefaultBudgetScopeUser,
+		SetUserDefaultBudgetScopeTeam,
+		SetUserDefaultBudgetScopeExternalUser,
+		SetUserDefaultBudgetScopeUserDefault,
+		SetUserDefaultBudgetScopeTeamDefault,
+		SetUserDefaultBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetUserDefaultBudgetScope) IsExact() bool {
 	if e != nil {
@@ -231,6 +270,14 @@ const (
 
 func (e SetUserDefaultBudgetOwnerResponse) ToPointer() *SetUserDefaultBudgetOwnerResponse {
 	return &e
+}
+
+// SetUserDefaultBudgetOwnerResponseValues returns every known SetUserDefaultBudgetOwnerResponse value in schema order.
+func SetUserDefaultBudgetOwnerResponseValues() []SetUserDefaultBudgetOwnerResponse {
+	return []SetUserDefaultBudgetOwnerResponse{
+		SetUserDefaultBudgetOwnerResponseCluster,
+		SetUserDefaultBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -256,6 +303,15 @@ func (e SetUserDefaultBudgetPeriodResponse) ToPointer() *SetUserDefaultBudgetPer
 	return &e
 }
 
+// SetUserDefaultBudgetPeriodResponseValues returns every known SetUserDefaultBudgetPeriodResponse value in schema order.
+func SetUserDefaultBudgetPeriodResponseValues() []SetUserDefaultBudgetPeriodResponse {
+	return []SetUserDefaultBudgetPeriodResponse{
+		SetUserDefaultBudgetPeriodResponseDaily,
+		SetUserDefaultBudgetPeriodResponseWeekly,
+		SetUserDefaultBudgetPeriodResponseMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetUserDefaultBudgetPeriodResponse) IsExact() bool {
 	if e != nil {
@@ -276,6 +332,14 @@ const (
 
 func (e SetUserDefaultBudgetActionResponse) ToPointer() *SetUserDefaultBudgetActionResponse {
 	return &e
+}
+
+// SetUserDefaultBudgetActionResponseValues returns every known SetUserDefaultBudgetActionResponse value in schema order.
+func SetUserDefaultBudgetActionResponseValues() []SetUserDefaultBudgetActionResponse {
+	return []SetUserDefaultBudgetActionResponse{
+		SetUserDefaultBudgetActionResponseAlert,
+		SetUserDefaultBudgetActionResponseBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

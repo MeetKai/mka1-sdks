@@ -20,6 +20,14 @@ const (
 func (e ListVectorStoreFilesInBatchOrder) ToPointer() *ListVectorStoreFilesInBatchOrder {
 	return &e
 }
+
+// ListVectorStoreFilesInBatchOrderValues returns every known ListVectorStoreFilesInBatchOrder value in schema order.
+func ListVectorStoreFilesInBatchOrderValues() []ListVectorStoreFilesInBatchOrder {
+	return []ListVectorStoreFilesInBatchOrder{
+		ListVectorStoreFilesInBatchOrderAsc,
+		ListVectorStoreFilesInBatchOrderDesc,
+	}
+}
 func (e *ListVectorStoreFilesInBatchOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -48,6 +56,16 @@ const (
 
 func (e ListVectorStoreFilesInBatchFilter) ToPointer() *ListVectorStoreFilesInBatchFilter {
 	return &e
+}
+
+// ListVectorStoreFilesInBatchFilterValues returns every known ListVectorStoreFilesInBatchFilter value in schema order.
+func ListVectorStoreFilesInBatchFilterValues() []ListVectorStoreFilesInBatchFilter {
+	return []ListVectorStoreFilesInBatchFilter{
+		ListVectorStoreFilesInBatchFilterInProgress,
+		ListVectorStoreFilesInBatchFilterCompleted,
+		ListVectorStoreFilesInBatchFilterFailed,
+		ListVectorStoreFilesInBatchFilterCancelled,
+	}
 }
 func (e *ListVectorStoreFilesInBatchFilter) UnmarshalJSON(data []byte) error {
 	var v string

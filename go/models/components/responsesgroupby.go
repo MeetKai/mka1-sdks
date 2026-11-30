@@ -20,6 +20,17 @@ const (
 func (e ResponsesGroupBy) ToPointer() *ResponsesGroupBy {
 	return &e
 }
+
+// ResponsesGroupByValues returns every known ResponsesGroupBy value in schema order.
+func ResponsesGroupByValues() []ResponsesGroupBy {
+	return []ResponsesGroupBy{
+		ResponsesGroupByUserID,
+		ResponsesGroupByAPIKeyID,
+		ResponsesGroupByOrgID,
+		ResponsesGroupByModel,
+		ResponsesGroupByBackground,
+	}
+}
 func (e *ResponsesGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

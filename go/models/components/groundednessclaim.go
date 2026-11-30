@@ -20,6 +20,16 @@ func (e GroundednessClaimVerdict) ToPointer() *GroundednessClaimVerdict {
 	return &e
 }
 
+// GroundednessClaimVerdictValues returns every known GroundednessClaimVerdict value in schema order.
+func GroundednessClaimVerdictValues() []GroundednessClaimVerdict {
+	return []GroundednessClaimVerdict{
+		GroundednessClaimVerdictSupported,
+		GroundednessClaimVerdictUncertain,
+		GroundednessClaimVerdictUnsupported,
+		GroundednessClaimVerdictContradicted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GroundednessClaimVerdict) IsExact() bool {
 	if e != nil {

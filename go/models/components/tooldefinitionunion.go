@@ -20,6 +20,13 @@ func (e TypeShell) ToPointer() *TypeShell {
 	return &e
 }
 
+// TypeShellValues returns every known TypeShell value in schema order.
+func TypeShellValues() []TypeShell {
+	return []TypeShell{
+		TypeShellShell,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeShell) IsExact() bool {
 	if e != nil {
@@ -39,6 +46,13 @@ const (
 
 func (e TypeContainerReference) ToPointer() *TypeContainerReference {
 	return &e
+}
+
+// TypeContainerReferenceValues returns every known TypeContainerReference value in schema order.
+func TypeContainerReferenceValues() []TypeContainerReference {
+	return []TypeContainerReference{
+		TypeContainerReferenceContainerReference,
+	}
 }
 func (e *TypeContainerReference) UnmarshalJSON(data []byte) error {
 	var v string
@@ -63,6 +77,14 @@ const (
 
 func (e ToolDefinitionAccess2) ToPointer() *ToolDefinitionAccess2 {
 	return &e
+}
+
+// ToolDefinitionAccess2Values returns every known ToolDefinitionAccess2 value in schema order.
+func ToolDefinitionAccess2Values() []ToolDefinitionAccess2 {
+	return []ToolDefinitionAccess2{
+		ToolDefinitionAccess2ReadOnly,
+		ToolDefinitionAccess2ReadWrite,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -197,6 +219,13 @@ const (
 func (e TypeContainerAuto) ToPointer() *TypeContainerAuto {
 	return &e
 }
+
+// TypeContainerAutoValues returns every known TypeContainerAuto value in schema order.
+func TypeContainerAutoValues() []TypeContainerAuto {
+	return []TypeContainerAuto{
+		TypeContainerAutoContainerAuto,
+	}
+}
 func (e *TypeContainerAuto) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -220,6 +249,14 @@ const (
 
 func (e ToolDefinitionAccess1) ToPointer() *ToolDefinitionAccess1 {
 	return &e
+}
+
+// ToolDefinitionAccess1Values returns every known ToolDefinitionAccess1 value in schema order.
+func ToolDefinitionAccess1Values() []ToolDefinitionAccess1 {
+	return []ToolDefinitionAccess1{
+		ToolDefinitionAccess1ReadOnly,
+		ToolDefinitionAccess1ReadWrite,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -526,6 +563,13 @@ func (e TypeAgent) ToPointer() *TypeAgent {
 	return &e
 }
 
+// TypeAgentValues returns every known TypeAgent value in schema order.
+func TypeAgentValues() []TypeAgent {
+	return []TypeAgent{
+		TypeAgentAgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeAgent) IsExact() bool {
 	if e != nil {
@@ -594,6 +638,13 @@ func (e TypeBrowser) ToPointer() *TypeBrowser {
 	return &e
 }
 
+// TypeBrowserValues returns every known TypeBrowser value in schema order.
+func TypeBrowserValues() []TypeBrowser {
+	return []TypeBrowser{
+		TypeBrowserBrowser,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeBrowser) IsExact() bool {
 	if e != nil {
@@ -636,6 +687,13 @@ const (
 
 func (e TypeSchedule) ToPointer() *TypeSchedule {
 	return &e
+}
+
+// TypeScheduleValues returns every known TypeSchedule value in schema order.
+func TypeScheduleValues() []TypeSchedule {
+	return []TypeSchedule{
+		TypeScheduleSchedule,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -682,6 +740,13 @@ func (e TypeApproval) ToPointer() *TypeApproval {
 	return &e
 }
 
+// TypeApprovalValues returns every known TypeApproval value in schema order.
+func TypeApprovalValues() []TypeApproval {
+	return []TypeApproval{
+		TypeApprovalApproval,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeApproval) IsExact() bool {
 	if e != nil {
@@ -724,6 +789,13 @@ const (
 
 func (e TypeSleep) ToPointer() *TypeSleep {
 	return &e
+}
+
+// TypeSleepValues returns every known TypeSleep value in schema order.
+func TypeSleepValues() []TypeSleep {
+	return []TypeSleep{
+		TypeSleepSleep,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -769,6 +841,13 @@ func (e TypeCodeInterpreter) ToPointer() *TypeCodeInterpreter {
 	return &e
 }
 
+// TypeCodeInterpreterValues returns every known TypeCodeInterpreter value in schema order.
+func TypeCodeInterpreterValues() []TypeCodeInterpreter {
+	return []TypeCodeInterpreter{
+		TypeCodeInterpreterCodeInterpreter,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeCodeInterpreter) IsExact() bool {
 	if e != nil {
@@ -788,6 +867,13 @@ const (
 
 func (e ContainerType) ToPointer() *ContainerType {
 	return &e
+}
+
+// ContainerTypeValues returns every known ContainerType value in schema order.
+func ContainerTypeValues() []ContainerType {
+	return []ContainerType{
+		ContainerTypeAuto,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -811,6 +897,15 @@ const (
 
 func (e ToolDefinitionMemoryLimit) ToPointer() *ToolDefinitionMemoryLimit {
 	return &e
+}
+
+// ToolDefinitionMemoryLimitValues returns every known ToolDefinitionMemoryLimit value in schema order.
+func ToolDefinitionMemoryLimitValues() []ToolDefinitionMemoryLimit {
+	return []ToolDefinitionMemoryLimit{
+		ToolDefinitionMemoryLimitFiveHundredAndTwelvem,
+		ToolDefinitionMemoryLimitOneg,
+		ToolDefinitionMemoryLimitTwog,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1036,6 +1131,16 @@ func (e ToolDefinitionType2) ToPointer() *ToolDefinitionType2 {
 	return &e
 }
 
+// ToolDefinitionType2Values returns every known ToolDefinitionType2 value in schema order.
+func ToolDefinitionType2Values() []ToolDefinitionType2 {
+	return []ToolDefinitionType2{
+		ToolDefinitionType2FileSearch,
+		ToolDefinitionType2CodeInterpreter,
+		ToolDefinitionType2ImageGeneration,
+		ToolDefinitionType2ComputerUsePreview,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolDefinitionType2) IsExact() bool {
 	if e != nil {
@@ -1080,6 +1185,13 @@ const (
 
 func (e TypeFileSearch) ToPointer() *TypeFileSearch {
 	return &e
+}
+
+// TypeFileSearchValues returns every known TypeFileSearch value in schema order.
+func TypeFileSearchValues() []TypeFileSearch {
+	return []TypeFileSearch{
+		TypeFileSearchFileSearch,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1501,6 +1613,13 @@ func (e TypeMcp2) ToPointer() *TypeMcp2 {
 	return &e
 }
 
+// TypeMcp2Values returns every known TypeMcp2 value in schema order.
+func TypeMcp2Values() []TypeMcp2 {
+	return []TypeMcp2{
+		TypeMcp2Mcp,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeMcp2) IsExact() bool {
 	if e != nil {
@@ -1554,6 +1673,14 @@ const (
 
 func (e RequireApprovalEnum2) ToPointer() *RequireApprovalEnum2 {
 	return &e
+}
+
+// RequireApprovalEnum2Values returns every known RequireApprovalEnum2 value in schema order.
+func RequireApprovalEnum2Values() []RequireApprovalEnum2 {
+	return []RequireApprovalEnum2{
+		RequireApprovalEnum2Always,
+		RequireApprovalEnum2Never,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -1918,6 +2045,13 @@ func (e TypeMcp1) ToPointer() *TypeMcp1 {
 	return &e
 }
 
+// TypeMcp1Values returns every known TypeMcp1 value in schema order.
+func TypeMcp1Values() []TypeMcp1 {
+	return []TypeMcp1{
+		TypeMcp1Mcp,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TypeMcp1) IsExact() bool {
 	if e != nil {
@@ -1971,6 +2105,14 @@ const (
 
 func (e RequireApprovalEnum1) ToPointer() *RequireApprovalEnum1 {
 	return &e
+}
+
+// RequireApprovalEnum1Values returns every known RequireApprovalEnum1 value in schema order.
+func RequireApprovalEnum1Values() []RequireApprovalEnum1 {
+	return []RequireApprovalEnum1{
+		RequireApprovalEnum1Always,
+		RequireApprovalEnum1Never,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -2457,6 +2599,13 @@ func (e ToolDefinitionTypeFunction) ToPointer() *ToolDefinitionTypeFunction {
 	return &e
 }
 
+// ToolDefinitionTypeFunctionValues returns every known ToolDefinitionTypeFunction value in schema order.
+func ToolDefinitionTypeFunctionValues() []ToolDefinitionTypeFunction {
+	return []ToolDefinitionTypeFunction{
+		ToolDefinitionTypeFunctionFunction,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolDefinitionTypeFunction) IsExact() bool {
 	if e != nil {
@@ -2543,6 +2692,16 @@ func (e ToolDefinitionType1) ToPointer() *ToolDefinitionType1 {
 	return &e
 }
 
+// ToolDefinitionType1Values returns every known ToolDefinitionType1 value in schema order.
+func ToolDefinitionType1Values() []ToolDefinitionType1 {
+	return []ToolDefinitionType1{
+		ToolDefinitionType1WebSearch,
+		ToolDefinitionType1WebSearch20250826,
+		ToolDefinitionType1WebSearchPreview,
+		ToolDefinitionType1WebSearchPreview20250311,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolDefinitionType1) IsExact() bool {
 	if e != nil {
@@ -2566,6 +2725,15 @@ func (e ToolDefinitionSearchContextSize) ToPointer() *ToolDefinitionSearchContex
 	return &e
 }
 
+// ToolDefinitionSearchContextSizeValues returns every known ToolDefinitionSearchContextSize value in schema order.
+func ToolDefinitionSearchContextSizeValues() []ToolDefinitionSearchContextSize {
+	return []ToolDefinitionSearchContextSize{
+		ToolDefinitionSearchContextSizeLow,
+		ToolDefinitionSearchContextSizeMedium,
+		ToolDefinitionSearchContextSizeHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolDefinitionSearchContextSize) IsExact() bool {
 	if e != nil {
@@ -2585,6 +2753,13 @@ const (
 
 func (e TypeApproximate) ToPointer() *TypeApproximate {
 	return &e
+}
+
+// TypeApproximateValues returns every known TypeApproximate value in schema order.
+func TypeApproximateValues() []TypeApproximate {
+	return []TypeApproximate{
+		TypeApproximateApproximate,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

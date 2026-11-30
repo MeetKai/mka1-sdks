@@ -23,6 +23,24 @@ func (e SandboxUsageOperation) ToPointer() *SandboxUsageOperation {
 	return &e
 }
 
+// SandboxUsageOperationValues returns every known SandboxUsageOperation value in schema order.
+func SandboxUsageOperationValues() []SandboxUsageOperation {
+	return []SandboxUsageOperation{
+		SandboxUsageOperationSessionStart,
+		SandboxUsageOperationSessionStop,
+		SandboxUsageOperationSessionTerminate,
+		SandboxUsageOperationTurn,
+		SandboxUsageOperationRepoTask,
+		SandboxUsageOperationCommand,
+		SandboxUsageOperationCode,
+		SandboxUsageOperationWorkspaceManifest,
+		SandboxUsageOperationWorkspaceDownload,
+		SandboxUsageOperationWorkspaceArchiveDownload,
+		SandboxUsageOperationWorkspaceUpload,
+		SandboxUsageOperationWorkspaceArchiveUpload,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SandboxUsageOperation) IsExact() bool {
 	if e != nil {

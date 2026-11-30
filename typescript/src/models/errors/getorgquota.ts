@@ -203,10 +203,12 @@ export const GetOrgQuotaAuthOrgsResponse429ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new GetOrgQuotaAuthOrgsResponse429ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new GetOrgQuotaAuthOrgsResponse429ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -241,10 +243,12 @@ export const GetOrgQuotaAuthOrgsResponse410ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new GetOrgQuotaAuthOrgsResponse410ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new GetOrgQuotaAuthOrgsResponse410ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -279,10 +283,12 @@ export const GetOrgQuotaAuthOrgsResponse409ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new GetOrgQuotaAuthOrgsResponse409ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new GetOrgQuotaAuthOrgsResponse409ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -317,10 +323,12 @@ export const GetOrgQuotaAuthOrgsResponse404ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new GetOrgQuotaAuthOrgsResponse404ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new GetOrgQuotaAuthOrgsResponse404ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -358,10 +366,12 @@ export const GetOrgQuotaAuthOrgsResponseResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetOrgQuotaAuthOrgsResponseResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetOrgQuotaAuthOrgsResponseResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -399,10 +409,12 @@ export const GetOrgQuotaAuthOrgsResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetOrgQuotaAuthOrgsResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetOrgQuotaAuthOrgsResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -438,10 +450,12 @@ export const GetOrgQuotaResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetOrgQuotaResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetOrgQuotaResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

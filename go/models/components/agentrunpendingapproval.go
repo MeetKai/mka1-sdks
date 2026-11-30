@@ -14,6 +14,14 @@ func (e AgentRunPendingApprovalKind) ToPointer() *AgentRunPendingApprovalKind {
 	return &e
 }
 
+// AgentRunPendingApprovalKindValues returns every known AgentRunPendingApprovalKind value in schema order.
+func AgentRunPendingApprovalKindValues() []AgentRunPendingApprovalKind {
+	return []AgentRunPendingApprovalKind{
+		AgentRunPendingApprovalKindMcpApprovalRequest,
+		AgentRunPendingApprovalKindToolApprovalRequest,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentRunPendingApprovalKind) IsExact() bool {
 	if e != nil {

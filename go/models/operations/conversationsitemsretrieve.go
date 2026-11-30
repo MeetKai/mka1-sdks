@@ -54,6 +54,16 @@ func (e ConversationsItemsRetrieveRole) ToPointer() *ConversationsItemsRetrieveR
 	return &e
 }
 
+// ConversationsItemsRetrieveRoleValues returns every known ConversationsItemsRetrieveRole value in schema order.
+func ConversationsItemsRetrieveRoleValues() []ConversationsItemsRetrieveRole {
+	return []ConversationsItemsRetrieveRole{
+		ConversationsItemsRetrieveRoleUser,
+		ConversationsItemsRetrieveRoleAssistant,
+		ConversationsItemsRetrieveRoleSystem,
+		ConversationsItemsRetrieveRoleDeveloper,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConversationsItemsRetrieveRole) IsExact() bool {
 	if e != nil {

@@ -14,6 +14,14 @@ func (e VectorStorePermissionGranteeType) ToPointer() *VectorStorePermissionGran
 	return &e
 }
 
+// VectorStorePermissionGranteeTypeValues returns every known VectorStorePermissionGranteeType value in schema order.
+func VectorStorePermissionGranteeTypeValues() []VectorStorePermissionGranteeType {
+	return []VectorStorePermissionGranteeType{
+		VectorStorePermissionGranteeTypeUser,
+		VectorStorePermissionGranteeTypeTeam,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStorePermissionGranteeType) IsExact() bool {
 	if e != nil {

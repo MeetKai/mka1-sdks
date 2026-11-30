@@ -21,6 +21,17 @@ func (e AuditExportStatus) ToPointer() *AuditExportStatus {
 	return &e
 }
 
+// AuditExportStatusValues returns every known AuditExportStatus value in schema order.
+func AuditExportStatusValues() []AuditExportStatus {
+	return []AuditExportStatus{
+		AuditExportStatusPending,
+		AuditExportStatusRunning,
+		AuditExportStatusCompleted,
+		AuditExportStatusFailed,
+		AuditExportStatusExpired,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuditExportStatus) IsExact() bool {
 	if e != nil {
@@ -41,6 +52,14 @@ const (
 
 func (e AuditExportFormat) ToPointer() *AuditExportFormat {
 	return &e
+}
+
+// AuditExportFormatValues returns every known AuditExportFormat value in schema order.
+func AuditExportFormatValues() []AuditExportFormat {
+	return []AuditExportFormat{
+		AuditExportFormatJSON,
+		AuditExportFormatCsv,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

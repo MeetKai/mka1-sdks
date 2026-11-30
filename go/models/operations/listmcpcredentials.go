@@ -20,6 +20,14 @@ const (
 func (e ListMcpCredentialsOrder) ToPointer() *ListMcpCredentialsOrder {
 	return &e
 }
+
+// ListMcpCredentialsOrderValues returns every known ListMcpCredentialsOrder value in schema order.
+func ListMcpCredentialsOrderValues() []ListMcpCredentialsOrder {
+	return []ListMcpCredentialsOrder{
+		ListMcpCredentialsOrderAsc,
+		ListMcpCredentialsOrderDesc,
+	}
+}
 func (e *ListMcpCredentialsOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

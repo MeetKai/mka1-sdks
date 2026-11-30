@@ -14,6 +14,15 @@ func (e CatalogActivationState) ToPointer() *CatalogActivationState {
 	return &e
 }
 
+// CatalogActivationStateValues returns every known CatalogActivationState value in schema order.
+func CatalogActivationStateValues() []CatalogActivationState {
+	return []CatalogActivationState{
+		CatalogActivationStateActive,
+		CatalogActivationStateAvailable,
+		CatalogActivationStateAvailableNameBlocked,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CatalogActivationState) IsExact() bool {
 	if e != nil {

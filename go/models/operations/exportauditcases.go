@@ -21,6 +21,14 @@ const (
 func (e ExportAuditCasesFormat) ToPointer() *ExportAuditCasesFormat {
 	return &e
 }
+
+// ExportAuditCasesFormatValues returns every known ExportAuditCasesFormat value in schema order.
+func ExportAuditCasesFormatValues() []ExportAuditCasesFormat {
+	return []ExportAuditCasesFormat{
+		ExportAuditCasesFormatJSON,
+		ExportAuditCasesFormatCsv,
+	}
+}
 func (e *ExportAuditCasesFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,13 @@ const (
 func (e ExportAuditCasesScope) ToPointer() *ExportAuditCasesScope {
 	return &e
 }
+
+// ExportAuditCasesScopeValues returns every known ExportAuditCasesScope value in schema order.
+func ExportAuditCasesScopeValues() []ExportAuditCasesScope {
+	return []ExportAuditCasesScope{
+		ExportAuditCasesScopeCluster,
+	}
+}
 func (e *ExportAuditCasesScope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -71,6 +86,14 @@ const (
 
 func (e ExportAuditCasesOrder) ToPointer() *ExportAuditCasesOrder {
 	return &e
+}
+
+// ExportAuditCasesOrderValues returns every known ExportAuditCasesOrder value in schema order.
+func ExportAuditCasesOrderValues() []ExportAuditCasesOrder {
+	return []ExportAuditCasesOrder{
+		ExportAuditCasesOrderNewest,
+		ExportAuditCasesOrderOldest,
+	}
 }
 func (e *ExportAuditCasesOrder) UnmarshalJSON(data []byte) error {
 	var v string
@@ -98,6 +121,14 @@ const (
 
 func (e ReviewRequired) ToPointer() *ReviewRequired {
 	return &e
+}
+
+// ReviewRequiredValues returns every known ReviewRequired value in schema order.
+func ReviewRequiredValues() []ReviewRequired {
+	return []ReviewRequired{
+		ReviewRequiredTrue,
+		ReviewRequiredFalse,
+	}
 }
 func (e *ReviewRequired) UnmarshalJSON(data []byte) error {
 	var v string

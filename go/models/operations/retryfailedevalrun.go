@@ -163,6 +163,14 @@ func (e RetryFailedEvalRunTruncation) ToPointer() *RetryFailedEvalRunTruncation 
 	return &e
 }
 
+// RetryFailedEvalRunTruncationValues returns every known RetryFailedEvalRunTruncation value in schema order.
+func RetryFailedEvalRunTruncationValues() []RetryFailedEvalRunTruncation {
+	return []RetryFailedEvalRunTruncation{
+		RetryFailedEvalRunTruncationAuto,
+		RetryFailedEvalRunTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RetryFailedEvalRunTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e RetryFailedEvalRunServiceTier) ToPointer() *RetryFailedEvalRunServiceTier {
 	return &e
+}
+
+// RetryFailedEvalRunServiceTierValues returns every known RetryFailedEvalRunServiceTier value in schema order.
+func RetryFailedEvalRunServiceTierValues() []RetryFailedEvalRunServiceTier {
+	return []RetryFailedEvalRunServiceTier{
+		RetryFailedEvalRunServiceTierAuto,
+		RetryFailedEvalRunServiceTierDefault,
+		RetryFailedEvalRunServiceTierFlex,
+		RetryFailedEvalRunServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

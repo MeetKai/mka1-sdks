@@ -22,6 +22,18 @@ func (e ReasoningConfigurationEffort) ToPointer() *ReasoningConfigurationEffort 
 	return &e
 }
 
+// ReasoningConfigurationEffortValues returns every known ReasoningConfigurationEffort value in schema order.
+func ReasoningConfigurationEffortValues() []ReasoningConfigurationEffort {
+	return []ReasoningConfigurationEffort{
+		ReasoningConfigurationEffortNone,
+		ReasoningConfigurationEffortMinimal,
+		ReasoningConfigurationEffortLow,
+		ReasoningConfigurationEffortMedium,
+		ReasoningConfigurationEffortHigh,
+		ReasoningConfigurationEffortXhigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ReasoningConfigurationEffort) IsExact() bool {
 	if e != nil {
@@ -43,6 +55,15 @@ const (
 
 func (e SummaryEnum) ToPointer() *SummaryEnum {
 	return &e
+}
+
+// SummaryEnumValues returns every known SummaryEnum value in schema order.
+func SummaryEnumValues() []SummaryEnum {
+	return []SummaryEnum{
+		SummaryEnumAuto,
+		SummaryEnumConcise,
+		SummaryEnumDetailed,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

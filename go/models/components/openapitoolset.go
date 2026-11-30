@@ -17,6 +17,13 @@ func (e OpenAPIToolSetObject) ToPointer() *OpenAPIToolSetObject {
 	return &e
 }
 
+// OpenAPIToolSetObjectValues returns every known OpenAPIToolSetObject value in schema order.
+func OpenAPIToolSetObjectValues() []OpenAPIToolSetObject {
+	return []OpenAPIToolSetObject{
+		OpenAPIToolSetObjectAgentOpenapiToolSet,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAPIToolSetObject) IsExact() bool {
 	if e != nil {
@@ -73,6 +80,15 @@ const (
 
 func (e OpenAPIToolSetType) ToPointer() *OpenAPIToolSetType {
 	return &e
+}
+
+// OpenAPIToolSetTypeValues returns every known OpenAPIToolSetType value in schema order.
+func OpenAPIToolSetTypeValues() []OpenAPIToolSetType {
+	return []OpenAPIToolSetType{
+		OpenAPIToolSetTypeHTTPBearer,
+		OpenAPIToolSetTypeHTTPBasic,
+		OpenAPIToolSetTypeAPIKeyHeader,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

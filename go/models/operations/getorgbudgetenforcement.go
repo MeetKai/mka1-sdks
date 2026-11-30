@@ -29,6 +29,14 @@ func (e GetOrgBudgetEnforcementOnCheckFailure) ToPointer() *GetOrgBudgetEnforcem
 	return &e
 }
 
+// GetOrgBudgetEnforcementOnCheckFailureValues returns every known GetOrgBudgetEnforcementOnCheckFailure value in schema order.
+func GetOrgBudgetEnforcementOnCheckFailureValues() []GetOrgBudgetEnforcementOnCheckFailure {
+	return []GetOrgBudgetEnforcementOnCheckFailure{
+		GetOrgBudgetEnforcementOnCheckFailureAllow,
+		GetOrgBudgetEnforcementOnCheckFailureBlock,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetOrgBudgetEnforcementOnCheckFailure) IsExact() bool {
 	if e != nil {
@@ -49,6 +57,14 @@ const (
 
 func (e GetOrgBudgetEnforcementClusterDefault) ToPointer() *GetOrgBudgetEnforcementClusterDefault {
 	return &e
+}
+
+// GetOrgBudgetEnforcementClusterDefaultValues returns every known GetOrgBudgetEnforcementClusterDefault value in schema order.
+func GetOrgBudgetEnforcementClusterDefaultValues() []GetOrgBudgetEnforcementClusterDefault {
+	return []GetOrgBudgetEnforcementClusterDefault{
+		GetOrgBudgetEnforcementClusterDefaultAllow,
+		GetOrgBudgetEnforcementClusterDefaultBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -72,6 +88,14 @@ const (
 
 func (e GetOrgBudgetEnforcementEffective) ToPointer() *GetOrgBudgetEnforcementEffective {
 	return &e
+}
+
+// GetOrgBudgetEnforcementEffectiveValues returns every known GetOrgBudgetEnforcementEffective value in schema order.
+func GetOrgBudgetEnforcementEffectiveValues() []GetOrgBudgetEnforcementEffective {
+	return []GetOrgBudgetEnforcementEffective{
+		GetOrgBudgetEnforcementEffectiveAllow,
+		GetOrgBudgetEnforcementEffectiveBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

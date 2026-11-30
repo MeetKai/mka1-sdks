@@ -21,6 +21,14 @@ const (
 func (e ExportCompletionFeedbackOrder) ToPointer() *ExportCompletionFeedbackOrder {
 	return &e
 }
+
+// ExportCompletionFeedbackOrderValues returns every known ExportCompletionFeedbackOrder value in schema order.
+func ExportCompletionFeedbackOrderValues() []ExportCompletionFeedbackOrder {
+	return []ExportCompletionFeedbackOrder{
+		ExportCompletionFeedbackOrderAsc,
+		ExportCompletionFeedbackOrderDesc,
+	}
+}
 func (e *ExportCompletionFeedbackOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,14 @@ const (
 
 func (e ExportCompletionFeedbackRating) ToPointer() *ExportCompletionFeedbackRating {
 	return &e
+}
+
+// ExportCompletionFeedbackRatingValues returns every known ExportCompletionFeedbackRating value in schema order.
+func ExportCompletionFeedbackRatingValues() []ExportCompletionFeedbackRating {
+	return []ExportCompletionFeedbackRating{
+		ExportCompletionFeedbackRatingThumbsUp,
+		ExportCompletionFeedbackRatingThumbsDown,
+	}
 }
 func (e *ExportCompletionFeedbackRating) UnmarshalJSON(data []byte) error {
 	var v string

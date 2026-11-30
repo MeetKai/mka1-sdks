@@ -21,6 +21,17 @@ func (e CodeInterpreterToolCallWithIDStatus) ToPointer() *CodeInterpreterToolCal
 	return &e
 }
 
+// CodeInterpreterToolCallWithIDStatusValues returns every known CodeInterpreterToolCallWithIDStatus value in schema order.
+func CodeInterpreterToolCallWithIDStatusValues() []CodeInterpreterToolCallWithIDStatus {
+	return []CodeInterpreterToolCallWithIDStatus{
+		CodeInterpreterToolCallWithIDStatusInProgress,
+		CodeInterpreterToolCallWithIDStatusCompleted,
+		CodeInterpreterToolCallWithIDStatusIncomplete,
+		CodeInterpreterToolCallWithIDStatusInterpreting,
+		CodeInterpreterToolCallWithIDStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CodeInterpreterToolCallWithIDStatus) IsExact() bool {
 	if e != nil {

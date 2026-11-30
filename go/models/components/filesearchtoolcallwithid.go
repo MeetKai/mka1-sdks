@@ -21,6 +21,17 @@ func (e FileSearchToolCallWithIDStatus) ToPointer() *FileSearchToolCallWithIDSta
 	return &e
 }
 
+// FileSearchToolCallWithIDStatusValues returns every known FileSearchToolCallWithIDStatus value in schema order.
+func FileSearchToolCallWithIDStatusValues() []FileSearchToolCallWithIDStatus {
+	return []FileSearchToolCallWithIDStatus{
+		FileSearchToolCallWithIDStatusInProgress,
+		FileSearchToolCallWithIDStatusSearching,
+		FileSearchToolCallWithIDStatusCompleted,
+		FileSearchToolCallWithIDStatusIncomplete,
+		FileSearchToolCallWithIDStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *FileSearchToolCallWithIDStatus) IsExact() bool {
 	if e != nil {

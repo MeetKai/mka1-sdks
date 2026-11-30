@@ -21,6 +21,15 @@ const (
 func (e CodeInterpreterToolRequestMemoryLimit) ToPointer() *CodeInterpreterToolRequestMemoryLimit {
 	return &e
 }
+
+// CodeInterpreterToolRequestMemoryLimitValues returns every known CodeInterpreterToolRequestMemoryLimit value in schema order.
+func CodeInterpreterToolRequestMemoryLimitValues() []CodeInterpreterToolRequestMemoryLimit {
+	return []CodeInterpreterToolRequestMemoryLimit{
+		CodeInterpreterToolRequestMemoryLimitFiveHundredAndTwelvem,
+		CodeInterpreterToolRequestMemoryLimitOneg,
+		CodeInterpreterToolRequestMemoryLimitTwog,
+	}
+}
 func (e *CodeInterpreterToolRequestMemoryLimit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

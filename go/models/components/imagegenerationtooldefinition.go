@@ -18,6 +18,15 @@ func (e Background) ToPointer() *Background {
 	return &e
 }
 
+// BackgroundValues returns every known Background value in schema order.
+func BackgroundValues() []Background {
+	return []Background{
+		BackgroundTransparent,
+		BackgroundOpaque,
+		BackgroundAuto,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Background) IsExact() bool {
 	if e != nil {
@@ -38,6 +47,14 @@ const (
 
 func (e InputFidelity) ToPointer() *InputFidelity {
 	return &e
+}
+
+// InputFidelityValues returns every known InputFidelity value in schema order.
+func InputFidelityValues() []InputFidelity {
+	return []InputFidelity{
+		InputFidelityHigh,
+		InputFidelityLow,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -63,6 +80,15 @@ func (e Moderation) ToPointer() *Moderation {
 	return &e
 }
 
+// ModerationValues returns every known Moderation value in schema order.
+func ModerationValues() []Moderation {
+	return []Moderation{
+		ModerationAuto,
+		ModerationLow,
+		ModerationNone,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Moderation) IsExact() bool {
 	if e != nil {
@@ -84,6 +110,15 @@ const (
 
 func (e ImageGenerationToolDefinitionOutputFormat) ToPointer() *ImageGenerationToolDefinitionOutputFormat {
 	return &e
+}
+
+// ImageGenerationToolDefinitionOutputFormatValues returns every known ImageGenerationToolDefinitionOutputFormat value in schema order.
+func ImageGenerationToolDefinitionOutputFormatValues() []ImageGenerationToolDefinitionOutputFormat {
+	return []ImageGenerationToolDefinitionOutputFormat{
+		ImageGenerationToolDefinitionOutputFormatPng,
+		ImageGenerationToolDefinitionOutputFormatWebp,
+		ImageGenerationToolDefinitionOutputFormatJpeg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -110,6 +145,16 @@ func (e ImageGenerationToolDefinitionQuality) ToPointer() *ImageGenerationToolDe
 	return &e
 }
 
+// ImageGenerationToolDefinitionQualityValues returns every known ImageGenerationToolDefinitionQuality value in schema order.
+func ImageGenerationToolDefinitionQualityValues() []ImageGenerationToolDefinitionQuality {
+	return []ImageGenerationToolDefinitionQuality{
+		ImageGenerationToolDefinitionQualityLow,
+		ImageGenerationToolDefinitionQualityMedium,
+		ImageGenerationToolDefinitionQualityHigh,
+		ImageGenerationToolDefinitionQualityAuto,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ImageGenerationToolDefinitionQuality) IsExact() bool {
 	if e != nil {
@@ -132,6 +177,16 @@ const (
 
 func (e ImageGenerationToolDefinitionSize) ToPointer() *ImageGenerationToolDefinitionSize {
 	return &e
+}
+
+// ImageGenerationToolDefinitionSizeValues returns every known ImageGenerationToolDefinitionSize value in schema order.
+func ImageGenerationToolDefinitionSizeValues() []ImageGenerationToolDefinitionSize {
+	return []ImageGenerationToolDefinitionSize{
+		ImageGenerationToolDefinitionSizeOneThousandAndTwentyFourx1024,
+		ImageGenerationToolDefinitionSizeOneThousandAndTwentyFourx1536,
+		ImageGenerationToolDefinitionSizeOneThousandFiveHundredAndThirtySixx1024,
+		ImageGenerationToolDefinitionSizeAuto,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

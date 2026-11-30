@@ -256,6 +256,7 @@ export * from "./guardrailsUpdateClusterDefaultGuardrails.js";
 export * from "./guardrailsUpdateClusterDefaultGuardrailsOrg.js";
 export * from "./guardrailsUpdateGuardrails.js";
 export * from "./guardrailsUpdateGuardrailsResourcePolicy.js";
+export * from "./llmAudioTranscribe.js";
 export * from "./llmAuditGetRequestTrace.js";
 export * from "./llmBatchesCancel.js";
 export * from "./llmBatchesCreate.js";

@@ -22,6 +22,23 @@ func (e ComputeInstanceState) ToPointer() *ComputeInstanceState {
 	return &e
 }
 
+// ComputeInstanceStateValues returns every known ComputeInstanceState value in schema order.
+func ComputeInstanceStateValues() []ComputeInstanceState {
+	return []ComputeInstanceState{
+		ComputeInstanceStateRequested,
+		ComputeInstanceStateStarting,
+		ComputeInstanceStateRunning,
+		ComputeInstanceStateReady,
+		ComputeInstanceStateBusy,
+		ComputeInstanceStateStopping,
+		ComputeInstanceStateStopped,
+		ComputeInstanceStateSucceeded,
+		ComputeInstanceStateFailed,
+		ComputeInstanceStateLost,
+		ComputeInstanceStateUnknown,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeInstanceState) IsExact() bool {
 	if e != nil {

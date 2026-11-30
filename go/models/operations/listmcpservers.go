@@ -19,6 +19,14 @@ const (
 func (e ListMcpServersOrder) ToPointer() *ListMcpServersOrder {
 	return &e
 }
+
+// ListMcpServersOrderValues returns every known ListMcpServersOrder value in schema order.
+func ListMcpServersOrderValues() []ListMcpServersOrder {
+	return []ListMcpServersOrder{
+		ListMcpServersOrderAsc,
+		ListMcpServersOrderDesc,
+	}
+}
 func (e *ListMcpServersOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

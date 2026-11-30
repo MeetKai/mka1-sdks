@@ -203,10 +203,12 @@ export const DeleteTeamAuthTeamsResponse429ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new DeleteTeamAuthTeamsResponse429ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new DeleteTeamAuthTeamsResponse429ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -241,10 +243,12 @@ export const DeleteTeamAuthTeamsResponse410ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new DeleteTeamAuthTeamsResponse410ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new DeleteTeamAuthTeamsResponse410ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -279,10 +283,12 @@ export const DeleteTeamAuthTeamsResponse409ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new DeleteTeamAuthTeamsResponse409ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new DeleteTeamAuthTeamsResponse409ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -317,10 +323,12 @@ export const DeleteTeamAuthTeamsResponse404ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new DeleteTeamAuthTeamsResponse404ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new DeleteTeamAuthTeamsResponse404ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -358,10 +366,12 @@ export const DeleteTeamAuthTeamsResponseResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new DeleteTeamAuthTeamsResponseResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new DeleteTeamAuthTeamsResponseResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -399,10 +409,12 @@ export const DeleteTeamAuthTeamsResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new DeleteTeamAuthTeamsResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new DeleteTeamAuthTeamsResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -438,10 +450,12 @@ export const DeleteTeamResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new DeleteTeamResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new DeleteTeamResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

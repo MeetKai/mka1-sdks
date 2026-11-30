@@ -236,9 +236,11 @@ export const ListServiceAccountApiKeysAuthServiceAccountsResponse429ResponseBody
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListServiceAccountApiKeysAuthServiceAccountsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -279,9 +281,11 @@ export const ListServiceAccountApiKeysAuthServiceAccountsResponse410ResponseBody
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListServiceAccountApiKeysAuthServiceAccountsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -322,9 +326,11 @@ export const ListServiceAccountApiKeysAuthServiceAccountsResponse409ResponseBody
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListServiceAccountApiKeysAuthServiceAccountsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -365,9 +371,11 @@ export const ListServiceAccountApiKeysAuthServiceAccountsResponse404ResponseBody
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListServiceAccountApiKeysAuthServiceAccountsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -409,9 +417,11 @@ export const ListServiceAccountApiKeysAuthServiceAccountsResponseResponseBody$in
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new ListServiceAccountApiKeysAuthServiceAccountsResponseResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -454,11 +464,12 @@ export const ListServiceAccountApiKeysAuthServiceAccountsResponseBody$inboundSch
       body$: z.string(),
     })
       .transform((v) => {
-        return new ListServiceAccountApiKeysAuthServiceAccountsResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
-        });
+        const { request$, response$, body$, ...data } = v;
+
+        return new ListServiceAccountApiKeysAuthServiceAccountsResponseBody(
+          data,
+          { request: request$, response: response$, body: body$ },
+        );
       })
   );
 
@@ -495,10 +506,12 @@ export const ListServiceAccountApiKeysResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new ListServiceAccountApiKeysResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new ListServiceAccountApiKeysResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

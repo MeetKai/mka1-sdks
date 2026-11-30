@@ -15,6 +15,16 @@ func (e ManagedServiceStatus) ToPointer() *ManagedServiceStatus {
 	return &e
 }
 
+// ManagedServiceStatusValues returns every known ManagedServiceStatus value in schema order.
+func ManagedServiceStatusValues() []ManagedServiceStatus {
+	return []ManagedServiceStatus{
+		ManagedServiceStatusStarting,
+		ManagedServiceStatusReady,
+		ManagedServiceStatusUnhealthy,
+		ManagedServiceStatusStopped,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ManagedServiceStatus) IsExact() bool {
 	if e != nil {

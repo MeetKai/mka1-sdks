@@ -21,6 +21,17 @@ const (
 func (e HostedToolShorthandDefinitionType) ToPointer() *HostedToolShorthandDefinitionType {
 	return &e
 }
+
+// HostedToolShorthandDefinitionTypeValues returns every known HostedToolShorthandDefinitionType value in schema order.
+func HostedToolShorthandDefinitionTypeValues() []HostedToolShorthandDefinitionType {
+	return []HostedToolShorthandDefinitionType{
+		HostedToolShorthandDefinitionTypeFileSearch,
+		HostedToolShorthandDefinitionTypeWebSearchPreview,
+		HostedToolShorthandDefinitionTypeComputerUsePreview,
+		HostedToolShorthandDefinitionTypeCodeInterpreter,
+		HostedToolShorthandDefinitionTypeImageGeneration,
+	}
+}
 func (e *HostedToolShorthandDefinitionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -18,6 +18,14 @@ const (
 func (e OutboundNetworkPolicyType) ToPointer() *OutboundNetworkPolicyType {
 	return &e
 }
+
+// OutboundNetworkPolicyTypeValues returns every known OutboundNetworkPolicyType value in schema order.
+func OutboundNetworkPolicyTypeValues() []OutboundNetworkPolicyType {
+	return []OutboundNetworkPolicyType{
+		OutboundNetworkPolicyTypeAllowlist,
+		OutboundNetworkPolicyTypePublicInternet,
+	}
+}
 func (e *OutboundNetworkPolicyType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

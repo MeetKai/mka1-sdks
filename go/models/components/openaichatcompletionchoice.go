@@ -248,6 +248,14 @@ func (e OpenAIChatCompletionChoiceFormat) ToPointer() *OpenAIChatCompletionChoic
 	return &e
 }
 
+// OpenAIChatCompletionChoiceFormatValues returns every known OpenAIChatCompletionChoiceFormat value in schema order.
+func OpenAIChatCompletionChoiceFormatValues() []OpenAIChatCompletionChoiceFormat {
+	return []OpenAIChatCompletionChoiceFormat{
+		OpenAIChatCompletionChoiceFormatWav,
+		OpenAIChatCompletionChoiceFormatMp3,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OpenAIChatCompletionChoiceFormat) IsExact() bool {
 	if e != nil {
@@ -334,6 +342,15 @@ const (
 
 func (e OpenAIChatCompletionChoiceDetail) ToPointer() *OpenAIChatCompletionChoiceDetail {
 	return &e
+}
+
+// OpenAIChatCompletionChoiceDetailValues returns every known OpenAIChatCompletionChoiceDetail value in schema order.
+func OpenAIChatCompletionChoiceDetailValues() []OpenAIChatCompletionChoiceDetail {
+	return []OpenAIChatCompletionChoiceDetail{
+		OpenAIChatCompletionChoiceDetailAuto,
+		OpenAIChatCompletionChoiceDetailLow,
+		OpenAIChatCompletionChoiceDetailHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -885,6 +902,16 @@ const (
 
 func (e OpenAIChatCompletionChoiceFinishReasonEnum) ToPointer() *OpenAIChatCompletionChoiceFinishReasonEnum {
 	return &e
+}
+
+// OpenAIChatCompletionChoiceFinishReasonEnumValues returns every known OpenAIChatCompletionChoiceFinishReasonEnum value in schema order.
+func OpenAIChatCompletionChoiceFinishReasonEnumValues() []OpenAIChatCompletionChoiceFinishReasonEnum {
+	return []OpenAIChatCompletionChoiceFinishReasonEnum{
+		OpenAIChatCompletionChoiceFinishReasonEnumStop,
+		OpenAIChatCompletionChoiceFinishReasonEnumLength,
+		OpenAIChatCompletionChoiceFinishReasonEnumToolCalls,
+		OpenAIChatCompletionChoiceFinishReasonEnumContentFilter,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

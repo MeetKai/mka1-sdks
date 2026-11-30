@@ -18,6 +18,14 @@ func (e InputAudioFormat) ToPointer() *InputAudioFormat {
 	return &e
 }
 
+// InputAudioFormatValues returns every known InputAudioFormat value in schema order.
+func InputAudioFormatValues() []InputAudioFormat {
+	return []InputAudioFormat{
+		InputAudioFormatMp3,
+		InputAudioFormatWav,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *InputAudioFormat) IsExact() bool {
 	if e != nil {

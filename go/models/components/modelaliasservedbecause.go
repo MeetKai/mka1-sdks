@@ -14,6 +14,15 @@ func (e ModelAliasServedBecause) ToPointer() *ModelAliasServedBecause {
 	return &e
 }
 
+// ModelAliasServedBecauseValues returns every known ModelAliasServedBecause value in schema order.
+func ModelAliasServedBecauseValues() []ModelAliasServedBecause {
+	return []ModelAliasServedBecause{
+		ModelAliasServedBecausePinned,
+		ModelAliasServedBecauseBenchmark,
+		ModelAliasServedBecauseDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ModelAliasServedBecause) IsExact() bool {
 	if e != nil {

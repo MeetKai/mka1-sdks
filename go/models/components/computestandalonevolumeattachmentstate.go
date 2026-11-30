@@ -17,6 +17,18 @@ func (e ComputeStandaloneVolumeAttachmentState) ToPointer() *ComputeStandaloneVo
 	return &e
 }
 
+// ComputeStandaloneVolumeAttachmentStateValues returns every known ComputeStandaloneVolumeAttachmentState value in schema order.
+func ComputeStandaloneVolumeAttachmentStateValues() []ComputeStandaloneVolumeAttachmentState {
+	return []ComputeStandaloneVolumeAttachmentState{
+		ComputeStandaloneVolumeAttachmentStateReserved,
+		ComputeStandaloneVolumeAttachmentStateAttaching,
+		ComputeStandaloneVolumeAttachmentStateAttached,
+		ComputeStandaloneVolumeAttachmentStateReleasing,
+		ComputeStandaloneVolumeAttachmentStateReleased,
+		ComputeStandaloneVolumeAttachmentStateFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeStandaloneVolumeAttachmentState) IsExact() bool {
 	if e != nil {

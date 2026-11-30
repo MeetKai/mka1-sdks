@@ -19,6 +19,14 @@ const (
 func (e ListAgentSchedulesOrder) ToPointer() *ListAgentSchedulesOrder {
 	return &e
 }
+
+// ListAgentSchedulesOrderValues returns every known ListAgentSchedulesOrder value in schema order.
+func ListAgentSchedulesOrderValues() []ListAgentSchedulesOrder {
+	return []ListAgentSchedulesOrder{
+		ListAgentSchedulesOrderAsc,
+		ListAgentSchedulesOrderDesc,
+	}
+}
 func (e *ListAgentSchedulesOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -44,6 +52,13 @@ const (
 
 func (e DeliverTo) ToPointer() *DeliverTo {
 	return &e
+}
+
+// DeliverToValues returns every known DeliverTo value in schema order.
+func DeliverToValues() []DeliverTo {
+	return []DeliverTo{
+		DeliverToChat,
+	}
 }
 func (e *DeliverTo) UnmarshalJSON(data []byte) error {
 	var v string

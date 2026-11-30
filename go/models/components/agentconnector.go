@@ -17,6 +17,13 @@ func (e AgentConnectorObject) ToPointer() *AgentConnectorObject {
 	return &e
 }
 
+// AgentConnectorObjectValues returns every known AgentConnectorObject value in schema order.
+func AgentConnectorObjectValues() []AgentConnectorObject {
+	return []AgentConnectorObject{
+		AgentConnectorObjectAgentConnector,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentConnectorObject) IsExact() bool {
 	if e != nil {
@@ -38,6 +45,15 @@ const (
 
 func (e AgentConnectorProvider) ToPointer() *AgentConnectorProvider {
 	return &e
+}
+
+// AgentConnectorProviderValues returns every known AgentConnectorProvider value in schema order.
+func AgentConnectorProviderValues() []AgentConnectorProvider {
+	return []AgentConnectorProvider{
+		AgentConnectorProviderTelegram,
+		AgentConnectorProviderWhatsapp,
+		AgentConnectorProviderWeb,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -14,6 +14,15 @@ func (e SupportCaseStatus) ToPointer() *SupportCaseStatus {
 	return &e
 }
 
+// SupportCaseStatusValues returns every known SupportCaseStatus value in schema order.
+func SupportCaseStatusValues() []SupportCaseStatus {
+	return []SupportCaseStatus{
+		SupportCaseStatusOpen,
+		SupportCaseStatusWaitingOnCustomer,
+		SupportCaseStatusResolved,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SupportCaseStatus) IsExact() bool {
 	if e != nil {

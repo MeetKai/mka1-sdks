@@ -18,6 +18,13 @@ const (
 func (e CreateWebAgentConnectorRequestProvider) ToPointer() *CreateWebAgentConnectorRequestProvider {
 	return &e
 }
+
+// CreateWebAgentConnectorRequestProviderValues returns every known CreateWebAgentConnectorRequestProvider value in schema order.
+func CreateWebAgentConnectorRequestProviderValues() []CreateWebAgentConnectorRequestProvider {
+	return []CreateWebAgentConnectorRequestProvider{
+		CreateWebAgentConnectorRequestProviderWeb,
+	}
+}
 func (e *CreateWebAgentConnectorRequestProvider) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

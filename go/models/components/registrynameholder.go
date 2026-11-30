@@ -15,6 +15,16 @@ func (e RegistryNameHolder) ToPointer() *RegistryNameHolder {
 	return &e
 }
 
+// RegistryNameHolderValues returns every known RegistryNameHolder value in schema order.
+func RegistryNameHolderValues() []RegistryNameHolder {
+	return []RegistryNameHolder{
+		RegistryNameHolderByo,
+		RegistryNameHolderServing,
+		RegistryNameHolderCluster,
+		RegistryNameHolderAlias,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RegistryNameHolder) IsExact() bool {
 	if e != nil {

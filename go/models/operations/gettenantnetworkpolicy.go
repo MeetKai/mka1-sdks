@@ -20,6 +20,14 @@ const (
 func (e GetTenantNetworkPolicyScope) ToPointer() *GetTenantNetworkPolicyScope {
 	return &e
 }
+
+// GetTenantNetworkPolicyScopeValues returns every known GetTenantNetworkPolicyScope value in schema order.
+func GetTenantNetworkPolicyScopeValues() []GetTenantNetworkPolicyScope {
+	return []GetTenantNetworkPolicyScope{
+		GetTenantNetworkPolicyScopeOrganization,
+		GetTenantNetworkPolicyScopeTeam,
+	}
+}
 func (e *GetTenantNetworkPolicyScope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

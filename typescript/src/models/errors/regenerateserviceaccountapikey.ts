@@ -239,9 +239,11 @@ export const RegenerateServiceAccountApiKeyAuthServiceAccountsResponse429Respons
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RegenerateServiceAccountApiKeyAuthServiceAccountsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -282,9 +284,11 @@ export const RegenerateServiceAccountApiKeyAuthServiceAccountsResponse410Respons
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RegenerateServiceAccountApiKeyAuthServiceAccountsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -325,9 +329,11 @@ export const RegenerateServiceAccountApiKeyAuthServiceAccountsResponse409Respons
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RegenerateServiceAccountApiKeyAuthServiceAccountsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -368,9 +374,11 @@ export const RegenerateServiceAccountApiKeyAuthServiceAccountsResponse404Respons
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RegenerateServiceAccountApiKeyAuthServiceAccountsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -412,9 +420,11 @@ export const RegenerateServiceAccountApiKeyAuthServiceAccountsResponseResponseBo
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RegenerateServiceAccountApiKeyAuthServiceAccountsResponseResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -457,9 +467,11 @@ export const RegenerateServiceAccountApiKeyAuthServiceAccountsResponseBody$inbou
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new RegenerateServiceAccountApiKeyAuthServiceAccountsResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -495,10 +507,12 @@ export const RegenerateServiceAccountApiKeyResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new RegenerateServiceAccountApiKeyResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new RegenerateServiceAccountApiKeyResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );

@@ -13,6 +13,14 @@ func (e MCPRequireApproval) ToPointer() *MCPRequireApproval {
 	return &e
 }
 
+// MCPRequireApprovalValues returns every known MCPRequireApproval value in schema order.
+func MCPRequireApprovalValues() []MCPRequireApproval {
+	return []MCPRequireApproval{
+		MCPRequireApprovalAlways,
+		MCPRequireApprovalNever,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *MCPRequireApproval) IsExact() bool {
 	if e != nil {

@@ -19,6 +19,14 @@ const (
 func (e ListSkillVersionsOrder) ToPointer() *ListSkillVersionsOrder {
 	return &e
 }
+
+// ListSkillVersionsOrderValues returns every known ListSkillVersionsOrder value in schema order.
+func ListSkillVersionsOrderValues() []ListSkillVersionsOrder {
+	return []ListSkillVersionsOrder{
+		ListSkillVersionsOrderAsc,
+		ListSkillVersionsOrderDesc,
+	}
+}
 func (e *ListSkillVersionsOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

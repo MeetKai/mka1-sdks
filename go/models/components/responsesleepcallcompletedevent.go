@@ -18,6 +18,15 @@ func (e ResponseSleepCallCompletedEventStatus) ToPointer() *ResponseSleepCallCom
 	return &e
 }
 
+// ResponseSleepCallCompletedEventStatusValues returns every known ResponseSleepCallCompletedEventStatus value in schema order.
+func ResponseSleepCallCompletedEventStatusValues() []ResponseSleepCallCompletedEventStatus {
+	return []ResponseSleepCallCompletedEventStatus{
+		ResponseSleepCallCompletedEventStatusWoke,
+		ResponseSleepCallCompletedEventStatusInterrupted,
+		ResponseSleepCallCompletedEventStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseSleepCallCompletedEventStatus) IsExact() bool {
 	if e != nil {

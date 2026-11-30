@@ -19,6 +19,14 @@ const (
 func (e OnCheckFailureRequest) ToPointer() *OnCheckFailureRequest {
 	return &e
 }
+
+// OnCheckFailureRequestValues returns every known OnCheckFailureRequest value in schema order.
+func OnCheckFailureRequestValues() []OnCheckFailureRequest {
+	return []OnCheckFailureRequest{
+		OnCheckFailureRequestAllow,
+		OnCheckFailureRequestBlock,
+	}
+}
 func (e *OnCheckFailureRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -76,6 +84,14 @@ func (e SetOrgBudgetEnforcementOnCheckFailureResponse) ToPointer() *SetOrgBudget
 	return &e
 }
 
+// SetOrgBudgetEnforcementOnCheckFailureResponseValues returns every known SetOrgBudgetEnforcementOnCheckFailureResponse value in schema order.
+func SetOrgBudgetEnforcementOnCheckFailureResponseValues() []SetOrgBudgetEnforcementOnCheckFailureResponse {
+	return []SetOrgBudgetEnforcementOnCheckFailureResponse{
+		SetOrgBudgetEnforcementOnCheckFailureResponseAllow,
+		SetOrgBudgetEnforcementOnCheckFailureResponseBlock,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetOrgBudgetEnforcementOnCheckFailureResponse) IsExact() bool {
 	if e != nil {
@@ -96,6 +112,14 @@ const (
 
 func (e SetOrgBudgetEnforcementClusterDefault) ToPointer() *SetOrgBudgetEnforcementClusterDefault {
 	return &e
+}
+
+// SetOrgBudgetEnforcementClusterDefaultValues returns every known SetOrgBudgetEnforcementClusterDefault value in schema order.
+func SetOrgBudgetEnforcementClusterDefaultValues() []SetOrgBudgetEnforcementClusterDefault {
+	return []SetOrgBudgetEnforcementClusterDefault{
+		SetOrgBudgetEnforcementClusterDefaultAllow,
+		SetOrgBudgetEnforcementClusterDefaultBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -119,6 +143,14 @@ const (
 
 func (e SetOrgBudgetEnforcementEffective) ToPointer() *SetOrgBudgetEnforcementEffective {
 	return &e
+}
+
+// SetOrgBudgetEnforcementEffectiveValues returns every known SetOrgBudgetEnforcementEffective value in schema order.
+func SetOrgBudgetEnforcementEffectiveValues() []SetOrgBudgetEnforcementEffective {
+	return []SetOrgBudgetEnforcementEffective{
+		SetOrgBudgetEnforcementEffectiveAllow,
+		SetOrgBudgetEnforcementEffectiveBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -14,6 +14,15 @@ func (e ClusterInviteSeedTokenQuotaPeriod) ToPointer() *ClusterInviteSeedTokenQu
 	return &e
 }
 
+// ClusterInviteSeedTokenQuotaPeriodValues returns every known ClusterInviteSeedTokenQuotaPeriod value in schema order.
+func ClusterInviteSeedTokenQuotaPeriodValues() []ClusterInviteSeedTokenQuotaPeriod {
+	return []ClusterInviteSeedTokenQuotaPeriod{
+		ClusterInviteSeedTokenQuotaPeriodMinute,
+		ClusterInviteSeedTokenQuotaPeriodDay,
+		ClusterInviteSeedTokenQuotaPeriodMonth,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ClusterInviteSeedTokenQuotaPeriod) IsExact() bool {
 	if e != nil {

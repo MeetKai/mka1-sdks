@@ -18,6 +18,14 @@ const (
 func (e UpdateGuardrailsResourcePolicyRequestResourceType) ToPointer() *UpdateGuardrailsResourcePolicyRequestResourceType {
 	return &e
 }
+
+// UpdateGuardrailsResourcePolicyRequestResourceTypeValues returns every known UpdateGuardrailsResourcePolicyRequestResourceType value in schema order.
+func UpdateGuardrailsResourcePolicyRequestResourceTypeValues() []UpdateGuardrailsResourcePolicyRequestResourceType {
+	return []UpdateGuardrailsResourcePolicyRequestResourceType{
+		UpdateGuardrailsResourcePolicyRequestResourceTypeAgent,
+		UpdateGuardrailsResourcePolicyRequestResourceTypeModel,
+	}
+}
 func (e *UpdateGuardrailsResourcePolicyRequestResourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

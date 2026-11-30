@@ -16,6 +16,16 @@ func (e StatusComponentStatus) ToPointer() *StatusComponentStatus {
 	return &e
 }
 
+// StatusComponentStatusValues returns every known StatusComponentStatus value in schema order.
+func StatusComponentStatusValues() []StatusComponentStatus {
+	return []StatusComponentStatus{
+		StatusComponentStatusOperational,
+		StatusComponentStatusDegradedPerformance,
+		StatusComponentStatusPartialOutage,
+		StatusComponentStatusMajorOutage,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *StatusComponentStatus) IsExact() bool {
 	if e != nil {

@@ -20,6 +20,17 @@ func (e HostedToolChoiceType) ToPointer() *HostedToolChoiceType {
 	return &e
 }
 
+// HostedToolChoiceTypeValues returns every known HostedToolChoiceType value in schema order.
+func HostedToolChoiceTypeValues() []HostedToolChoiceType {
+	return []HostedToolChoiceType{
+		HostedToolChoiceTypeFileSearch,
+		HostedToolChoiceTypeWebSearchPreview,
+		HostedToolChoiceTypeComputerUsePreview,
+		HostedToolChoiceTypeCodeInterpreter,
+		HostedToolChoiceTypeImageGeneration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *HostedToolChoiceType) IsExact() bool {
 	if e != nil {

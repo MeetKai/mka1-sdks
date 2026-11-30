@@ -18,6 +18,19 @@ func (e GenerationState) ToPointer() *GenerationState {
 	return &e
 }
 
+// GenerationStateValues returns every known GenerationState value in schema order.
+func GenerationStateValues() []GenerationState {
+	return []GenerationState{
+		GenerationStatePending,
+		GenerationStateRunning,
+		GenerationStatePublishing,
+		GenerationStateSucceeded,
+		GenerationStateFailed,
+		GenerationStateCancelling,
+		GenerationStateCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GenerationState) IsExact() bool {
 	if e != nil {

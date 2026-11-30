@@ -17,6 +17,13 @@ func (e AgentObject) ToPointer() *AgentObject {
 	return &e
 }
 
+// AgentObjectValues returns every known AgentObject value in schema order.
+func AgentObjectValues() []AgentObject {
+	return []AgentObject{
+		AgentObjectAgent,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentObject) IsExact() bool {
 	if e != nil {
@@ -37,6 +44,14 @@ const (
 
 func (e AgentConcurrencyOverflow) ToPointer() *AgentConcurrencyOverflow {
 	return &e
+}
+
+// AgentConcurrencyOverflowValues returns every known AgentConcurrencyOverflow value in schema order.
+func AgentConcurrencyOverflowValues() []AgentConcurrencyOverflow {
+	return []AgentConcurrencyOverflow{
+		AgentConcurrencyOverflowReject,
+		AgentConcurrencyOverflowQueue,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

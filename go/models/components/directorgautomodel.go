@@ -39,6 +39,34 @@ func (e DirectOrgAutoModelFallbackLanguage) ToPointer() *DirectOrgAutoModelFallb
 	return &e
 }
 
+// DirectOrgAutoModelFallbackLanguageValues returns every known DirectOrgAutoModelFallbackLanguage value in schema order.
+func DirectOrgAutoModelFallbackLanguageValues() []DirectOrgAutoModelFallbackLanguage {
+	return []DirectOrgAutoModelFallbackLanguage{
+		DirectOrgAutoModelFallbackLanguageEn,
+		DirectOrgAutoModelFallbackLanguageZh,
+		DirectOrgAutoModelFallbackLanguageHi,
+		DirectOrgAutoModelFallbackLanguageEs,
+		DirectOrgAutoModelFallbackLanguageAr,
+		DirectOrgAutoModelFallbackLanguageBn,
+		DirectOrgAutoModelFallbackLanguagePt,
+		DirectOrgAutoModelFallbackLanguageRu,
+		DirectOrgAutoModelFallbackLanguageJa,
+		DirectOrgAutoModelFallbackLanguagePa,
+		DirectOrgAutoModelFallbackLanguageDe,
+		DirectOrgAutoModelFallbackLanguageKo,
+		DirectOrgAutoModelFallbackLanguageFr,
+		DirectOrgAutoModelFallbackLanguageTr,
+		DirectOrgAutoModelFallbackLanguageIt,
+		DirectOrgAutoModelFallbackLanguageTh,
+		DirectOrgAutoModelFallbackLanguagePl,
+		DirectOrgAutoModelFallbackLanguageNl,
+		DirectOrgAutoModelFallbackLanguageID,
+		DirectOrgAutoModelFallbackLanguageVi,
+		DirectOrgAutoModelFallbackLanguageUr,
+		DirectOrgAutoModelFallbackLanguageUk,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DirectOrgAutoModelFallbackLanguage) IsExact() bool {
 	if e != nil {

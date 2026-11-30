@@ -12,6 +12,13 @@ func (e AgentConnectorDeletedObject) ToPointer() *AgentConnectorDeletedObject {
 	return &e
 }
 
+// AgentConnectorDeletedObjectValues returns every known AgentConnectorDeletedObject value in schema order.
+func AgentConnectorDeletedObjectValues() []AgentConnectorDeletedObject {
+	return []AgentConnectorDeletedObject{
+		AgentConnectorDeletedObjectAgentConnectorDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentConnectorDeletedObject) IsExact() bool {
 	if e != nil {

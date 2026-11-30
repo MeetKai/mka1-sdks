@@ -59,6 +59,7 @@ export * from "./createagent.js";
 export * from "./createagentconnector.js";
 export * from "./createagentrun.js";
 export * from "./createagentschedule.js";
+export * from "./createaudiotranscription.js";
 export * from "./createbatch.js";
 export * from "./createchatcompletion.js";
 export * from "./createchatcompletionstream.js";

@@ -43,6 +43,20 @@ func (e GetExternalUserBudgetsScope) ToPointer() *GetExternalUserBudgetsScope {
 	return &e
 }
 
+// GetExternalUserBudgetsScopeValues returns every known GetExternalUserBudgetsScope value in schema order.
+func GetExternalUserBudgetsScopeValues() []GetExternalUserBudgetsScope {
+	return []GetExternalUserBudgetsScope{
+		GetExternalUserBudgetsScopeOrg,
+		GetExternalUserBudgetsScopeApikey,
+		GetExternalUserBudgetsScopeUser,
+		GetExternalUserBudgetsScopeTeam,
+		GetExternalUserBudgetsScopeExternalUser,
+		GetExternalUserBudgetsScopeUserDefault,
+		GetExternalUserBudgetsScopeTeamDefault,
+		GetExternalUserBudgetsScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetExternalUserBudgetsScope) IsExact() bool {
 	if e != nil {
@@ -63,6 +77,14 @@ const (
 
 func (e GetExternalUserBudgetsOwner) ToPointer() *GetExternalUserBudgetsOwner {
 	return &e
+}
+
+// GetExternalUserBudgetsOwnerValues returns every known GetExternalUserBudgetsOwner value in schema order.
+func GetExternalUserBudgetsOwnerValues() []GetExternalUserBudgetsOwner {
+	return []GetExternalUserBudgetsOwner{
+		GetExternalUserBudgetsOwnerCluster,
+		GetExternalUserBudgetsOwnerOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -88,6 +110,15 @@ func (e GetExternalUserBudgetsPeriod) ToPointer() *GetExternalUserBudgetsPeriod 
 	return &e
 }
 
+// GetExternalUserBudgetsPeriodValues returns every known GetExternalUserBudgetsPeriod value in schema order.
+func GetExternalUserBudgetsPeriodValues() []GetExternalUserBudgetsPeriod {
+	return []GetExternalUserBudgetsPeriod{
+		GetExternalUserBudgetsPeriodDaily,
+		GetExternalUserBudgetsPeriodWeekly,
+		GetExternalUserBudgetsPeriodMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetExternalUserBudgetsPeriod) IsExact() bool {
 	if e != nil {
@@ -108,6 +139,14 @@ const (
 
 func (e GetExternalUserBudgetsAction) ToPointer() *GetExternalUserBudgetsAction {
 	return &e
+}
+
+// GetExternalUserBudgetsActionValues returns every known GetExternalUserBudgetsAction value in schema order.
+func GetExternalUserBudgetsActionValues() []GetExternalUserBudgetsAction {
+	return []GetExternalUserBudgetsAction{
+		GetExternalUserBudgetsActionAlert,
+		GetExternalUserBudgetsActionBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -149,6 +188,14 @@ const (
 
 func (e GetExternalUserBudgetsStatus) ToPointer() *GetExternalUserBudgetsStatus {
 	return &e
+}
+
+// GetExternalUserBudgetsStatusValues returns every known GetExternalUserBudgetsStatus value in schema order.
+func GetExternalUserBudgetsStatusValues() []GetExternalUserBudgetsStatus {
+	return []GetExternalUserBudgetsStatus{
+		GetExternalUserBudgetsStatusOk,
+		GetExternalUserBudgetsStatusBlocked,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

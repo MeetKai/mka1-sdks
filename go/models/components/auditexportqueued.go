@@ -14,6 +14,14 @@ func (e AuditExportQueuedStatus) ToPointer() *AuditExportQueuedStatus {
 	return &e
 }
 
+// AuditExportQueuedStatusValues returns every known AuditExportQueuedStatus value in schema order.
+func AuditExportQueuedStatusValues() []AuditExportQueuedStatus {
+	return []AuditExportQueuedStatus{
+		AuditExportQueuedStatusPending,
+		AuditExportQueuedStatusRunning,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AuditExportQueuedStatus) IsExact() bool {
 	if e != nil {

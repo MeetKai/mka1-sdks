@@ -20,6 +20,15 @@ const (
 func (e ViewType) ToPointer() *ViewType {
 	return &e
 }
+
+// ViewTypeValues returns every known ViewType value in schema order.
+func ViewTypeValues() []ViewType {
+	return []ViewType{
+		ViewTypeActiveOnly,
+		ViewTypeDeletedOnly,
+		ViewTypeAll,
+	}
+}
 func (e *ViewType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

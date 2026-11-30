@@ -115,6 +115,14 @@ const (
 func (e EvalGenerationRequestConfigTruncation) ToPointer() *EvalGenerationRequestConfigTruncation {
 	return &e
 }
+
+// EvalGenerationRequestConfigTruncationValues returns every known EvalGenerationRequestConfigTruncation value in schema order.
+func EvalGenerationRequestConfigTruncationValues() []EvalGenerationRequestConfigTruncation {
+	return []EvalGenerationRequestConfigTruncation{
+		EvalGenerationRequestConfigTruncationAuto,
+		EvalGenerationRequestConfigTruncationDisabled,
+	}
+}
 func (e *EvalGenerationRequestConfigTruncation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -142,6 +150,16 @@ const (
 
 func (e EvalGenerationRequestConfigServiceTier) ToPointer() *EvalGenerationRequestConfigServiceTier {
 	return &e
+}
+
+// EvalGenerationRequestConfigServiceTierValues returns every known EvalGenerationRequestConfigServiceTier value in schema order.
+func EvalGenerationRequestConfigServiceTierValues() []EvalGenerationRequestConfigServiceTier {
+	return []EvalGenerationRequestConfigServiceTier{
+		EvalGenerationRequestConfigServiceTierAuto,
+		EvalGenerationRequestConfigServiceTierDefault,
+		EvalGenerationRequestConfigServiceTierFlex,
+		EvalGenerationRequestConfigServiceTierPriority,
+	}
 }
 func (e *EvalGenerationRequestConfigServiceTier) UnmarshalJSON(data []byte) error {
 	var v string

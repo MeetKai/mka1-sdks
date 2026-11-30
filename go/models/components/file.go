@@ -24,6 +24,18 @@ func (e Purpose) ToPointer() *Purpose {
 	return &e
 }
 
+// PurposeValues returns every known Purpose value in schema order.
+func PurposeValues() []Purpose {
+	return []Purpose{
+		PurposeAssistants,
+		PurposeBatch,
+		PurposeFineTune,
+		PurposeVision,
+		PurposeUserData,
+		PurposeEvals,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Purpose) IsExact() bool {
 	if e != nil {
@@ -46,6 +58,15 @@ const (
 
 func (e FileStatus) ToPointer() *FileStatus {
 	return &e
+}
+
+// FileStatusValues returns every known FileStatus value in schema order.
+func FileStatusValues() []FileStatus {
+	return []FileStatus{
+		FileStatusUploaded,
+		FileStatusProcessed,
+		FileStatusError,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

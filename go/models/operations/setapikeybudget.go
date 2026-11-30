@@ -21,6 +21,14 @@ const (
 func (e SetAPIKeyBudgetOwnerRequest) ToPointer() *SetAPIKeyBudgetOwnerRequest {
 	return &e
 }
+
+// SetAPIKeyBudgetOwnerRequestValues returns every known SetAPIKeyBudgetOwnerRequest value in schema order.
+func SetAPIKeyBudgetOwnerRequestValues() []SetAPIKeyBudgetOwnerRequest {
+	return []SetAPIKeyBudgetOwnerRequest{
+		SetAPIKeyBudgetOwnerRequestCluster,
+		SetAPIKeyBudgetOwnerRequestOrg,
+	}
+}
 func (e *SetAPIKeyBudgetOwnerRequest) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -47,6 +55,15 @@ const (
 
 func (e SetAPIKeyBudgetPeriodRequest) ToPointer() *SetAPIKeyBudgetPeriodRequest {
 	return &e
+}
+
+// SetAPIKeyBudgetPeriodRequestValues returns every known SetAPIKeyBudgetPeriodRequest value in schema order.
+func SetAPIKeyBudgetPeriodRequestValues() []SetAPIKeyBudgetPeriodRequest {
+	return []SetAPIKeyBudgetPeriodRequest{
+		SetAPIKeyBudgetPeriodRequestDaily,
+		SetAPIKeyBudgetPeriodRequestWeekly,
+		SetAPIKeyBudgetPeriodRequestMonthly,
+	}
 }
 func (e *SetAPIKeyBudgetPeriodRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -75,6 +92,14 @@ const (
 
 func (e SetAPIKeyBudgetActionRequest) ToPointer() *SetAPIKeyBudgetActionRequest {
 	return &e
+}
+
+// SetAPIKeyBudgetActionRequestValues returns every known SetAPIKeyBudgetActionRequest value in schema order.
+func SetAPIKeyBudgetActionRequestValues() []SetAPIKeyBudgetActionRequest {
+	return []SetAPIKeyBudgetActionRequest{
+		SetAPIKeyBudgetActionRequestAlert,
+		SetAPIKeyBudgetActionRequestBlock,
+	}
 }
 func (e *SetAPIKeyBudgetActionRequest) UnmarshalJSON(data []byte) error {
 	var v string
@@ -211,6 +236,20 @@ func (e SetAPIKeyBudgetScope) ToPointer() *SetAPIKeyBudgetScope {
 	return &e
 }
 
+// SetAPIKeyBudgetScopeValues returns every known SetAPIKeyBudgetScope value in schema order.
+func SetAPIKeyBudgetScopeValues() []SetAPIKeyBudgetScope {
+	return []SetAPIKeyBudgetScope{
+		SetAPIKeyBudgetScopeOrg,
+		SetAPIKeyBudgetScopeApikey,
+		SetAPIKeyBudgetScopeUser,
+		SetAPIKeyBudgetScopeTeam,
+		SetAPIKeyBudgetScopeExternalUser,
+		SetAPIKeyBudgetScopeUserDefault,
+		SetAPIKeyBudgetScopeTeamDefault,
+		SetAPIKeyBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetAPIKeyBudgetScope) IsExact() bool {
 	if e != nil {
@@ -231,6 +270,14 @@ const (
 
 func (e SetAPIKeyBudgetOwnerResponse) ToPointer() *SetAPIKeyBudgetOwnerResponse {
 	return &e
+}
+
+// SetAPIKeyBudgetOwnerResponseValues returns every known SetAPIKeyBudgetOwnerResponse value in schema order.
+func SetAPIKeyBudgetOwnerResponseValues() []SetAPIKeyBudgetOwnerResponse {
+	return []SetAPIKeyBudgetOwnerResponse{
+		SetAPIKeyBudgetOwnerResponseCluster,
+		SetAPIKeyBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -256,6 +303,15 @@ func (e SetAPIKeyBudgetPeriodResponse) ToPointer() *SetAPIKeyBudgetPeriodRespons
 	return &e
 }
 
+// SetAPIKeyBudgetPeriodResponseValues returns every known SetAPIKeyBudgetPeriodResponse value in schema order.
+func SetAPIKeyBudgetPeriodResponseValues() []SetAPIKeyBudgetPeriodResponse {
+	return []SetAPIKeyBudgetPeriodResponse{
+		SetAPIKeyBudgetPeriodResponseDaily,
+		SetAPIKeyBudgetPeriodResponseWeekly,
+		SetAPIKeyBudgetPeriodResponseMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetAPIKeyBudgetPeriodResponse) IsExact() bool {
 	if e != nil {
@@ -276,6 +332,14 @@ const (
 
 func (e SetAPIKeyBudgetActionResponse) ToPointer() *SetAPIKeyBudgetActionResponse {
 	return &e
+}
+
+// SetAPIKeyBudgetActionResponseValues returns every known SetAPIKeyBudgetActionResponse value in schema order.
+func SetAPIKeyBudgetActionResponseValues() []SetAPIKeyBudgetActionResponse {
+	return []SetAPIKeyBudgetActionResponse{
+		SetAPIKeyBudgetActionResponseAlert,
+		SetAPIKeyBudgetActionResponseBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -317,6 +381,14 @@ const (
 
 func (e SetAPIKeyBudgetStatus) ToPointer() *SetAPIKeyBudgetStatus {
 	return &e
+}
+
+// SetAPIKeyBudgetStatusValues returns every known SetAPIKeyBudgetStatus value in schema order.
+func SetAPIKeyBudgetStatusValues() []SetAPIKeyBudgetStatus {
+	return []SetAPIKeyBudgetStatus{
+		SetAPIKeyBudgetStatusOk,
+		SetAPIKeyBudgetStatusBlocked,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

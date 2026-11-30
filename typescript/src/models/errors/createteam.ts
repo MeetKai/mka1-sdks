@@ -203,10 +203,12 @@ export const CreateTeamAuthTeamsResponse429ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new CreateTeamAuthTeamsResponse429ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new CreateTeamAuthTeamsResponse429ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -241,10 +243,12 @@ export const CreateTeamAuthTeamsResponse410ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new CreateTeamAuthTeamsResponse410ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new CreateTeamAuthTeamsResponse410ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -279,10 +283,12 @@ export const CreateTeamAuthTeamsResponse409ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new CreateTeamAuthTeamsResponse409ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new CreateTeamAuthTeamsResponse409ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -317,10 +323,12 @@ export const CreateTeamAuthTeamsResponse404ResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new CreateTeamAuthTeamsResponse404ResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new CreateTeamAuthTeamsResponse404ResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -358,10 +366,12 @@ export const CreateTeamAuthTeamsResponseResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateTeamAuthTeamsResponseResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateTeamAuthTeamsResponseResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -399,10 +409,12 @@ export const CreateTeamAuthTeamsResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateTeamAuthTeamsResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateTeamAuthTeamsResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -438,10 +450,12 @@ export const CreateTeamResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new CreateTeamResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new CreateTeamResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

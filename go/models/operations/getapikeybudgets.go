@@ -35,6 +35,20 @@ func (e GetAPIKeyBudgetsScope) ToPointer() *GetAPIKeyBudgetsScope {
 	return &e
 }
 
+// GetAPIKeyBudgetsScopeValues returns every known GetAPIKeyBudgetsScope value in schema order.
+func GetAPIKeyBudgetsScopeValues() []GetAPIKeyBudgetsScope {
+	return []GetAPIKeyBudgetsScope{
+		GetAPIKeyBudgetsScopeOrg,
+		GetAPIKeyBudgetsScopeApikey,
+		GetAPIKeyBudgetsScopeUser,
+		GetAPIKeyBudgetsScopeTeam,
+		GetAPIKeyBudgetsScopeExternalUser,
+		GetAPIKeyBudgetsScopeUserDefault,
+		GetAPIKeyBudgetsScopeTeamDefault,
+		GetAPIKeyBudgetsScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetAPIKeyBudgetsScope) IsExact() bool {
 	if e != nil {
@@ -55,6 +69,14 @@ const (
 
 func (e GetAPIKeyBudgetsOwner) ToPointer() *GetAPIKeyBudgetsOwner {
 	return &e
+}
+
+// GetAPIKeyBudgetsOwnerValues returns every known GetAPIKeyBudgetsOwner value in schema order.
+func GetAPIKeyBudgetsOwnerValues() []GetAPIKeyBudgetsOwner {
+	return []GetAPIKeyBudgetsOwner{
+		GetAPIKeyBudgetsOwnerCluster,
+		GetAPIKeyBudgetsOwnerOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -80,6 +102,15 @@ func (e GetAPIKeyBudgetsPeriod) ToPointer() *GetAPIKeyBudgetsPeriod {
 	return &e
 }
 
+// GetAPIKeyBudgetsPeriodValues returns every known GetAPIKeyBudgetsPeriod value in schema order.
+func GetAPIKeyBudgetsPeriodValues() []GetAPIKeyBudgetsPeriod {
+	return []GetAPIKeyBudgetsPeriod{
+		GetAPIKeyBudgetsPeriodDaily,
+		GetAPIKeyBudgetsPeriodWeekly,
+		GetAPIKeyBudgetsPeriodMonthly,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetAPIKeyBudgetsPeriod) IsExact() bool {
 	if e != nil {
@@ -100,6 +131,14 @@ const (
 
 func (e GetAPIKeyBudgetsAction) ToPointer() *GetAPIKeyBudgetsAction {
 	return &e
+}
+
+// GetAPIKeyBudgetsActionValues returns every known GetAPIKeyBudgetsAction value in schema order.
+func GetAPIKeyBudgetsActionValues() []GetAPIKeyBudgetsAction {
+	return []GetAPIKeyBudgetsAction{
+		GetAPIKeyBudgetsActionAlert,
+		GetAPIKeyBudgetsActionBlock,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
@@ -141,6 +180,14 @@ const (
 
 func (e GetAPIKeyBudgetsStatus) ToPointer() *GetAPIKeyBudgetsStatus {
 	return &e
+}
+
+// GetAPIKeyBudgetsStatusValues returns every known GetAPIKeyBudgetsStatus value in schema order.
+func GetAPIKeyBudgetsStatusValues() []GetAPIKeyBudgetsStatus {
+	return []GetAPIKeyBudgetsStatus{
+		GetAPIKeyBudgetsStatusOk,
+		GetAPIKeyBudgetsStatusBlocked,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

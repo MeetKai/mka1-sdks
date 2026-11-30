@@ -44,6 +44,18 @@ const (
 func (e UploadFilePurpose) ToPointer() *UploadFilePurpose {
 	return &e
 }
+
+// UploadFilePurposeValues returns every known UploadFilePurpose value in schema order.
+func UploadFilePurposeValues() []UploadFilePurpose {
+	return []UploadFilePurpose{
+		UploadFilePurposeAssistants,
+		UploadFilePurposeBatch,
+		UploadFilePurposeFineTune,
+		UploadFilePurposeVision,
+		UploadFilePurposeUserData,
+		UploadFilePurposeEvals,
+	}
+}
 func (e *UploadFilePurpose) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

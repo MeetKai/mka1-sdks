@@ -17,6 +17,14 @@ const (
 func (e EvalPythonGraderModelAccess) ToPointer() *EvalPythonGraderModelAccess {
 	return &e
 }
+
+// EvalPythonGraderModelAccessValues returns every known EvalPythonGraderModelAccess value in schema order.
+func EvalPythonGraderModelAccessValues() []EvalPythonGraderModelAccess {
+	return []EvalPythonGraderModelAccess{
+		EvalPythonGraderModelAccessNone,
+		EvalPythonGraderModelAccessMka1,
+	}
+}
 func (e *EvalPythonGraderModelAccess) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -125,6 +125,13 @@ func (e Granularity) ToPointer() *Granularity {
 	return &e
 }
 
+// GranularityValues returns every known Granularity value in schema order.
+func GranularityValues() []Granularity {
+	return []Granularity{
+		GranularityMinute,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Granularity) IsExact() bool {
 	if e != nil {
@@ -182,6 +189,13 @@ func (e VolumeAllocation) ToPointer() *VolumeAllocation {
 	return &e
 }
 
+// VolumeAllocationValues returns every known VolumeAllocation value in schema order.
+func VolumeAllocationValues() []VolumeAllocation {
+	return []VolumeAllocation{
+		VolumeAllocationUniformProration,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VolumeAllocation) IsExact() bool {
 	if e != nil {
@@ -202,6 +216,13 @@ const (
 
 func (e VolumeLedgerGranularity) ToPointer() *VolumeLedgerGranularity {
 	return &e
+}
+
+// VolumeLedgerGranularityValues returns every known VolumeLedgerGranularity value in schema order.
+func VolumeLedgerGranularityValues() []VolumeLedgerGranularity {
+	return []VolumeLedgerGranularity{
+		VolumeLedgerGranularityHour,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

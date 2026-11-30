@@ -22,6 +22,14 @@ const (
 func (e AnalyticsQueryRequestMetric) ToPointer() *AnalyticsQueryRequestMetric {
 	return &e
 }
+
+// AnalyticsQueryRequestMetricValues returns every known AnalyticsQueryRequestMetric value in schema order.
+func AnalyticsQueryRequestMetricValues() []AnalyticsQueryRequestMetric {
+	return []AnalyticsQueryRequestMetric{
+		AnalyticsQueryRequestMetricCount,
+		AnalyticsQueryRequestMetricUniqueVisitors,
+	}
+}
 func (e *AnalyticsQueryRequestMetric) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -49,6 +57,15 @@ const (
 
 func (e Bucket) ToPointer() *Bucket {
 	return &e
+}
+
+// BucketValues returns every known Bucket value in schema order.
+func BucketValues() []Bucket {
+	return []Bucket{
+		BucketHour,
+		BucketDay,
+		BucketWeek,
+	}
 }
 func (e *Bucket) UnmarshalJSON(data []byte) error {
 	var v string
@@ -84,6 +101,20 @@ const (
 
 func (e AnalyticsQueryRequestOp) ToPointer() *AnalyticsQueryRequestOp {
 	return &e
+}
+
+// AnalyticsQueryRequestOpValues returns every known AnalyticsQueryRequestOp value in schema order.
+func AnalyticsQueryRequestOpValues() []AnalyticsQueryRequestOp {
+	return []AnalyticsQueryRequestOp{
+		AnalyticsQueryRequestOpEq,
+		AnalyticsQueryRequestOpNeq,
+		AnalyticsQueryRequestOpGt,
+		AnalyticsQueryRequestOpGte,
+		AnalyticsQueryRequestOpLt,
+		AnalyticsQueryRequestOpLte,
+		AnalyticsQueryRequestOpExists,
+		AnalyticsQueryRequestOpNotExists,
+	}
 }
 func (e *AnalyticsQueryRequestOp) UnmarshalJSON(data []byte) error {
 	var v string

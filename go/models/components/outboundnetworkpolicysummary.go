@@ -17,6 +17,14 @@ func (e OutboundNetworkPolicySummaryType) ToPointer() *OutboundNetworkPolicySumm
 	return &e
 }
 
+// OutboundNetworkPolicySummaryTypeValues returns every known OutboundNetworkPolicySummaryType value in schema order.
+func OutboundNetworkPolicySummaryTypeValues() []OutboundNetworkPolicySummaryType {
+	return []OutboundNetworkPolicySummaryType{
+		OutboundNetworkPolicySummaryTypeAllowlist,
+		OutboundNetworkPolicySummaryTypePublicInternet,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *OutboundNetworkPolicySummaryType) IsExact() bool {
 	if e != nil {

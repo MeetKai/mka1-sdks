@@ -140,6 +140,14 @@ func (e UpdateScopedAPIKeyUserType) ToPointer() *UpdateScopedAPIKeyUserType {
 	return &e
 }
 
+// UpdateScopedAPIKeyUserTypeValues returns every known UpdateScopedAPIKeyUserType value in schema order.
+func UpdateScopedAPIKeyUserTypeValues() []UpdateScopedAPIKeyUserType {
+	return []UpdateScopedAPIKeyUserType{
+		UpdateScopedAPIKeyUserTypeUser,
+		UpdateScopedAPIKeyUserTypeServiceAccount,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpdateScopedAPIKeyUserType) IsExact() bool {
 	if e != nil {

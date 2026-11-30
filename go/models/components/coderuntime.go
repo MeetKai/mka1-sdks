@@ -19,6 +19,20 @@ func (e CodeRuntime) ToPointer() *CodeRuntime {
 	return &e
 }
 
+// CodeRuntimeValues returns every known CodeRuntime value in schema order.
+func CodeRuntimeValues() []CodeRuntime {
+	return []CodeRuntime{
+		CodeRuntimePython,
+		CodeRuntimePython3,
+		CodeRuntimeJavascript,
+		CodeRuntimeNode,
+		CodeRuntimeGo,
+		CodeRuntimeBash,
+		CodeRuntimeShell,
+		CodeRuntimeSh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CodeRuntime) IsExact() bool {
 	if e != nil {

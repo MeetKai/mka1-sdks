@@ -39,6 +39,15 @@ func (e Dory) ToPointer() *Dory {
 	return &e
 }
 
+// DoryValues returns every known Dory value in schema order.
+func DoryValues() []Dory {
+	return []Dory{
+		DoryOk,
+		DoryFailed,
+		DoryUnconfigured,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Dory) IsExact() bool {
 	if e != nil {
@@ -60,6 +69,15 @@ const (
 
 func (e Billing) ToPointer() *Billing {
 	return &e
+}
+
+// BillingValues returns every known Billing value in schema order.
+func BillingValues() []Billing {
+	return []Billing{
+		BillingOk,
+		BillingFailed,
+		BillingUnconfigured,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

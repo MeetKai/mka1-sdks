@@ -18,6 +18,15 @@ const (
 func (e ClassifyGroupBy) ToPointer() *ClassifyGroupBy {
 	return &e
 }
+
+// ClassifyGroupByValues returns every known ClassifyGroupBy value in schema order.
+func ClassifyGroupByValues() []ClassifyGroupBy {
+	return []ClassifyGroupBy{
+		ClassifyGroupByUserID,
+		ClassifyGroupByAPIKeyID,
+		ClassifyGroupByModel,
+	}
+}
 func (e *ClassifyGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

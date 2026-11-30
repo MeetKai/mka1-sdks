@@ -24,6 +24,19 @@ const (
 func (e ListEvalSamplesStatus) ToPointer() *ListEvalSamplesStatus {
 	return &e
 }
+
+// ListEvalSamplesStatusValues returns every known ListEvalSamplesStatus value in schema order.
+func ListEvalSamplesStatusValues() []ListEvalSamplesStatus {
+	return []ListEvalSamplesStatus{
+		ListEvalSamplesStatusQueued,
+		ListEvalSamplesStatusGenerating,
+		ListEvalSamplesStatusReadyToScore,
+		ListEvalSamplesStatusScoring,
+		ListEvalSamplesStatusRunning,
+		ListEvalSamplesStatusCompleted,
+		ListEvalSamplesStatusFailed,
+	}
+}
 func (e *ListEvalSamplesStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

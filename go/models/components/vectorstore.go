@@ -23,6 +23,15 @@ func (e VectorStoreRetrievalMode) ToPointer() *VectorStoreRetrievalMode {
 	return &e
 }
 
+// VectorStoreRetrievalModeValues returns every known VectorStoreRetrievalMode value in schema order.
+func VectorStoreRetrievalModeValues() []VectorStoreRetrievalMode {
+	return []VectorStoreRetrievalMode{
+		VectorStoreRetrievalModeVector,
+		VectorStoreRetrievalModeHybrid,
+		VectorStoreRetrievalModeGraph,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *VectorStoreRetrievalMode) IsExact() bool {
 	if e != nil {
@@ -45,6 +54,15 @@ const (
 
 func (e VectorStoreStatus) ToPointer() *VectorStoreStatus {
 	return &e
+}
+
+// VectorStoreStatusValues returns every known VectorStoreStatus value in schema order.
+func VectorStoreStatusValues() []VectorStoreStatus {
+	return []VectorStoreStatus{
+		VectorStoreStatusExpired,
+		VectorStoreStatusInProgress,
+		VectorStoreStatusCompleted,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

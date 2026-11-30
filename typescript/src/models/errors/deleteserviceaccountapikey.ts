@@ -236,9 +236,11 @@ export const DeleteServiceAccountApiKeyAuthServiceAccountsResponse429ResponseBod
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new DeleteServiceAccountApiKeyAuthServiceAccountsResponse429ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -279,9 +281,11 @@ export const DeleteServiceAccountApiKeyAuthServiceAccountsResponse410ResponseBod
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new DeleteServiceAccountApiKeyAuthServiceAccountsResponse410ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -322,9 +326,11 @@ export const DeleteServiceAccountApiKeyAuthServiceAccountsResponse409ResponseBod
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new DeleteServiceAccountApiKeyAuthServiceAccountsResponse409ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -365,9 +371,11 @@ export const DeleteServiceAccountApiKeyAuthServiceAccountsResponse404ResponseBod
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new DeleteServiceAccountApiKeyAuthServiceAccountsResponse404ResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -409,9 +417,11 @@ export const DeleteServiceAccountApiKeyAuthServiceAccountsResponseResponseBody$i
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new DeleteServiceAccountApiKeyAuthServiceAccountsResponseResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -454,9 +464,11 @@ export const DeleteServiceAccountApiKeyAuthServiceAccountsResponseBody$inboundSc
       body$: z.string(),
     })
       .transform((v) => {
+        const { request$, response$, body$, ...data } = v;
+
         return new DeleteServiceAccountApiKeyAuthServiceAccountsResponseBody(
-          v,
-          { request: v.request$, response: v.response$, body: v.body$ },
+          data,
+          { request: request$, response: response$, body: body$ },
         );
       })
   );
@@ -494,10 +506,12 @@ export const DeleteServiceAccountApiKeyResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new DeleteServiceAccountApiKeyResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new DeleteServiceAccountApiKeyResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

@@ -17,6 +17,14 @@ const (
 func (e EvalPythonGraderExecution) ToPointer() *EvalPythonGraderExecution {
 	return &e
 }
+
+// EvalPythonGraderExecutionValues returns every known EvalPythonGraderExecution value in schema order.
+func EvalPythonGraderExecutionValues() []EvalPythonGraderExecution {
+	return []EvalPythonGraderExecution{
+		EvalPythonGraderExecutionPerSample,
+		EvalPythonGraderExecutionAggregate,
+	}
+}
 func (e *EvalPythonGraderExecution) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

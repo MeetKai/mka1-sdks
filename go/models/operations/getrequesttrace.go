@@ -146,6 +146,14 @@ func (e Kind) ToPointer() *Kind {
 	return &e
 }
 
+// KindValues returns every known Kind value in schema order.
+func KindValues() []Kind {
+	return []Kind{
+		KindModel,
+		KindTool,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Kind) IsExact() bool {
 	if e != nil {

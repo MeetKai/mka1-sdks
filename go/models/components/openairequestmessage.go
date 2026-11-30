@@ -23,6 +23,17 @@ const (
 func (e OpenAIRequestMessageRole) ToPointer() *OpenAIRequestMessageRole {
 	return &e
 }
+
+// OpenAIRequestMessageRoleValues returns every known OpenAIRequestMessageRole value in schema order.
+func OpenAIRequestMessageRoleValues() []OpenAIRequestMessageRole {
+	return []OpenAIRequestMessageRole{
+		OpenAIRequestMessageRoleSystem,
+		OpenAIRequestMessageRoleUser,
+		OpenAIRequestMessageRoleAssistant,
+		OpenAIRequestMessageRoleTool,
+		OpenAIRequestMessageRoleDeveloper,
+	}
+}
 func (e *OpenAIRequestMessageRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -256,6 +267,14 @@ const (
 func (e OpenAIRequestMessageFormat) ToPointer() *OpenAIRequestMessageFormat {
 	return &e
 }
+
+// OpenAIRequestMessageFormatValues returns every known OpenAIRequestMessageFormat value in schema order.
+func OpenAIRequestMessageFormatValues() []OpenAIRequestMessageFormat {
+	return []OpenAIRequestMessageFormat{
+		OpenAIRequestMessageFormatWav,
+		OpenAIRequestMessageFormatMp3,
+	}
+}
 func (e *OpenAIRequestMessageFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -347,6 +366,15 @@ const (
 
 func (e OpenAIRequestMessageDetail) ToPointer() *OpenAIRequestMessageDetail {
 	return &e
+}
+
+// OpenAIRequestMessageDetailValues returns every known OpenAIRequestMessageDetail value in schema order.
+func OpenAIRequestMessageDetailValues() []OpenAIRequestMessageDetail {
+	return []OpenAIRequestMessageDetail{
+		OpenAIRequestMessageDetailAuto,
+		OpenAIRequestMessageDetailLow,
+		OpenAIRequestMessageDetailHigh,
+	}
 }
 func (e *OpenAIRequestMessageDetail) UnmarshalJSON(data []byte) error {
 	var v string

@@ -12,6 +12,13 @@ func (e WhatsAppWebhookSetupObject) ToPointer() *WhatsAppWebhookSetupObject {
 	return &e
 }
 
+// WhatsAppWebhookSetupObjectValues returns every known WhatsAppWebhookSetupObject value in schema order.
+func WhatsAppWebhookSetupObjectValues() []WhatsAppWebhookSetupObject {
+	return []WhatsAppWebhookSetupObject{
+		WhatsAppWebhookSetupObjectAgentConnectorWhatsappWebhookSetup,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *WhatsAppWebhookSetupObject) IsExact() bool {
 	if e != nil {

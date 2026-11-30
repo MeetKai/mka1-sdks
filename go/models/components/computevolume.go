@@ -17,6 +17,18 @@ func (e ComputeVolumeStatus) ToPointer() *ComputeVolumeStatus {
 	return &e
 }
 
+// ComputeVolumeStatusValues returns every known ComputeVolumeStatus value in schema order.
+func ComputeVolumeStatusValues() []ComputeVolumeStatus {
+	return []ComputeVolumeStatus{
+		ComputeVolumeStatusProvisioning,
+		ComputeVolumeStatusLoading,
+		ComputeVolumeStatusReady,
+		ComputeVolumeStatusDeleting,
+		ComputeVolumeStatusDeleted,
+		ComputeVolumeStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ComputeVolumeStatus) IsExact() bool {
 	if e != nil {

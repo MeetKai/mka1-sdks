@@ -98,6 +98,16 @@ func (e UpdateOrganizationBillingProfileStatus) ToPointer() *UpdateOrganizationB
 	return &e
 }
 
+// UpdateOrganizationBillingProfileStatusValues returns every known UpdateOrganizationBillingProfileStatus value in schema order.
+func UpdateOrganizationBillingProfileStatusValues() []UpdateOrganizationBillingProfileStatus {
+	return []UpdateOrganizationBillingProfileStatus{
+		UpdateOrganizationBillingProfileStatusDisabled,
+		UpdateOrganizationBillingProfileStatusSetupRequired,
+		UpdateOrganizationBillingProfileStatusActive,
+		UpdateOrganizationBillingProfileStatusPastDue,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *UpdateOrganizationBillingProfileStatus) IsExact() bool {
 	if e != nil {

@@ -9,6 +9,7 @@ import (
 
 type Llm struct {
 	Audit         *LlmAudit
+	Audio         *Audio
 	Batches       *Batches
 	Chat          *Chat
 	Conversations *Conversations
@@ -43,6 +44,7 @@ func newLlm(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks)
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
 		Audit:            newLlmAudit(rootSDK, sdkConfig, hooks),
+		Audio:            newAudio(rootSDK, sdkConfig, hooks),
 		Batches:          newBatches(rootSDK, sdkConfig, hooks),
 		Chat:             newChat(rootSDK, sdkConfig, hooks),
 		Conversations:    newConversations(rootSDK, sdkConfig, hooks),

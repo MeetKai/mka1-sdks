@@ -18,6 +18,19 @@ func (e EvalSampleStatus) ToPointer() *EvalSampleStatus {
 	return &e
 }
 
+// EvalSampleStatusValues returns every known EvalSampleStatus value in schema order.
+func EvalSampleStatusValues() []EvalSampleStatus {
+	return []EvalSampleStatus{
+		EvalSampleStatusQueued,
+		EvalSampleStatusGenerating,
+		EvalSampleStatusReadyToScore,
+		EvalSampleStatusScoring,
+		EvalSampleStatusRunning,
+		EvalSampleStatusCompleted,
+		EvalSampleStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalSampleStatus) IsExact() bool {
 	if e != nil {

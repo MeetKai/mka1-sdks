@@ -24,6 +24,20 @@ func (e BatchObjectStatus) ToPointer() *BatchObjectStatus {
 	return &e
 }
 
+// BatchObjectStatusValues returns every known BatchObjectStatus value in schema order.
+func BatchObjectStatusValues() []BatchObjectStatus {
+	return []BatchObjectStatus{
+		BatchObjectStatusValidating,
+		BatchObjectStatusFailed,
+		BatchObjectStatusInProgress,
+		BatchObjectStatusFinalizing,
+		BatchObjectStatusCompleted,
+		BatchObjectStatusExpired,
+		BatchObjectStatusCancelling,
+		BatchObjectStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BatchObjectStatus) IsExact() bool {
 	if e != nil {

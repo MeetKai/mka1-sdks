@@ -14,6 +14,14 @@ func (e ToolPolicyAction) ToPointer() *ToolPolicyAction {
 	return &e
 }
 
+// ToolPolicyActionValues returns every known ToolPolicyAction value in schema order.
+func ToolPolicyActionValues() []ToolPolicyAction {
+	return []ToolPolicyAction{
+		ToolPolicyActionDeny,
+		ToolPolicyActionRequireApproval,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ToolPolicyAction) IsExact() bool {
 	if e != nil {

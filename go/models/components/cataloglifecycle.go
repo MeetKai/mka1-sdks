@@ -20,6 +20,15 @@ const (
 func (e CatalogLifecycleStatus) ToPointer() *CatalogLifecycleStatus {
 	return &e
 }
+
+// CatalogLifecycleStatusValues returns every known CatalogLifecycleStatus value in schema order.
+func CatalogLifecycleStatusValues() []CatalogLifecycleStatus {
+	return []CatalogLifecycleStatus{
+		CatalogLifecycleStatusActive,
+		CatalogLifecycleStatusDeprecated,
+		CatalogLifecycleStatusRetired,
+	}
+}
 func (e *CatalogLifecycleStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

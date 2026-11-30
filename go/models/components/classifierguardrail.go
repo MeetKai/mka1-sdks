@@ -18,6 +18,14 @@ func (e ClassifierGuardrailOutputTiming) ToPointer() *ClassifierGuardrailOutputT
 	return &e
 }
 
+// ClassifierGuardrailOutputTimingValues returns every known ClassifierGuardrailOutputTiming value in schema order.
+func ClassifierGuardrailOutputTimingValues() []ClassifierGuardrailOutputTiming {
+	return []ClassifierGuardrailOutputTiming{
+		ClassifierGuardrailOutputTimingFinal,
+		ClassifierGuardrailOutputTimingStreaming,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ClassifierGuardrailOutputTiming) IsExact() bool {
 	if e != nil {

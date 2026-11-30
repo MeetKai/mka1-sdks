@@ -30,6 +30,14 @@ const (
 func (e InviteClusterOrgMembersRole) ToPointer() *InviteClusterOrgMembersRole {
 	return &e
 }
+
+// InviteClusterOrgMembersRoleValues returns every known InviteClusterOrgMembersRole value in schema order.
+func InviteClusterOrgMembersRoleValues() []InviteClusterOrgMembersRole {
+	return []InviteClusterOrgMembersRole{
+		InviteClusterOrgMembersRoleMember,
+		InviteClusterOrgMembersRoleAdmin,
+	}
+}
 func (e *InviteClusterOrgMembersRole) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -154,6 +162,17 @@ const (
 
 func (e InviteClusterOrgMembersStatus) ToPointer() *InviteClusterOrgMembersStatus {
 	return &e
+}
+
+// InviteClusterOrgMembersStatusValues returns every known InviteClusterOrgMembersStatus value in schema order.
+func InviteClusterOrgMembersStatusValues() []InviteClusterOrgMembersStatus {
+	return []InviteClusterOrgMembersStatus{
+		InviteClusterOrgMembersStatusSent,
+		InviteClusterOrgMembersStatusEmailFailed,
+		InviteClusterOrgMembersStatusAlreadyInvited,
+		InviteClusterOrgMembersStatusAlreadyMember,
+		InviteClusterOrgMembersStatusError,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

@@ -18,6 +18,15 @@ const (
 func (e BucketWidth) ToPointer() *BucketWidth {
 	return &e
 }
+
+// BucketWidthValues returns every known BucketWidth value in schema order.
+func BucketWidthValues() []BucketWidth {
+	return []BucketWidth{
+		BucketWidthOnem,
+		BucketWidthOneh,
+		BucketWidthOned,
+	}
+}
 func (e *BucketWidth) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

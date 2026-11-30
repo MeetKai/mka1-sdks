@@ -19,6 +19,14 @@ const (
 func (e IncludeArchived) ToPointer() *IncludeArchived {
 	return &e
 }
+
+// IncludeArchivedValues returns every known IncludeArchived value in schema order.
+func IncludeArchivedValues() []IncludeArchived {
+	return []IncludeArchived{
+		IncludeArchivedTrue,
+		IncludeArchivedFalse,
+	}
+}
 func (e *IncludeArchived) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -45,6 +53,14 @@ const (
 
 func (e Ownership) ToPointer() *Ownership {
 	return &e
+}
+
+// OwnershipValues returns every known Ownership value in schema order.
+func OwnershipValues() []Ownership {
+	return []Ownership{
+		OwnershipTeam,
+		OwnershipOrganization,
+	}
 }
 func (e *Ownership) UnmarshalJSON(data []byte) error {
 	var v string

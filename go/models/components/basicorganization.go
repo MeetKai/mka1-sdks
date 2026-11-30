@@ -14,6 +14,15 @@ func (e BasicOrganizationStatus) ToPointer() *BasicOrganizationStatus {
 	return &e
 }
 
+// BasicOrganizationStatusValues returns every known BasicOrganizationStatus value in schema order.
+func BasicOrganizationStatusValues() []BasicOrganizationStatus {
+	return []BasicOrganizationStatus{
+		BasicOrganizationStatusActive,
+		BasicOrganizationStatusSuspended,
+		BasicOrganizationStatusDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BasicOrganizationStatus) IsExact() bool {
 	if e != nil {

@@ -22,6 +22,17 @@ const (
 func (e TrackingRunsUpdateStatus) ToPointer() *TrackingRunsUpdateStatus {
 	return &e
 }
+
+// TrackingRunsUpdateStatusValues returns every known TrackingRunsUpdateStatus value in schema order.
+func TrackingRunsUpdateStatusValues() []TrackingRunsUpdateStatus {
+	return []TrackingRunsUpdateStatus{
+		TrackingRunsUpdateStatusRunning,
+		TrackingRunsUpdateStatusScheduled,
+		TrackingRunsUpdateStatusFinished,
+		TrackingRunsUpdateStatusFailed,
+		TrackingRunsUpdateStatusKilled,
+	}
+}
 func (e *TrackingRunsUpdateStatus) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

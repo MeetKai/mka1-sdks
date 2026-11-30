@@ -20,6 +20,17 @@ const (
 func (e MCPAuthType) ToPointer() *MCPAuthType {
 	return &e
 }
+
+// MCPAuthTypeValues returns every known MCPAuthType value in schema order.
+func MCPAuthTypeValues() []MCPAuthType {
+	return []MCPAuthType{
+		MCPAuthTypeBearer,
+		MCPAuthTypeAuthorization,
+		MCPAuthTypeHeaders,
+		MCPAuthTypeNone,
+		MCPAuthTypeOauth,
+	}
+}
 func (e *MCPAuthType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -20,6 +20,15 @@ func (e SessionRepositoryModelStatus) ToPointer() *SessionRepositoryModelStatus 
 	return &e
 }
 
+// SessionRepositoryModelStatusValues returns every known SessionRepositoryModelStatus value in schema order.
+func SessionRepositoryModelStatusValues() []SessionRepositoryModelStatus {
+	return []SessionRepositoryModelStatus{
+		SessionRepositoryModelStatusCloning,
+		SessionRepositoryModelStatusReady,
+		SessionRepositoryModelStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SessionRepositoryModelStatus) IsExact() bool {
 	if e != nil {

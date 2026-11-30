@@ -14,6 +14,15 @@ func (e EvalScheduleOverlapPolicy) ToPointer() *EvalScheduleOverlapPolicy {
 	return &e
 }
 
+// EvalScheduleOverlapPolicyValues returns every known EvalScheduleOverlapPolicy value in schema order.
+func EvalScheduleOverlapPolicyValues() []EvalScheduleOverlapPolicy {
+	return []EvalScheduleOverlapPolicy{
+		EvalScheduleOverlapPolicySkip,
+		EvalScheduleOverlapPolicyBufferOne,
+		EvalScheduleOverlapPolicyAllowAll,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalScheduleOverlapPolicy) IsExact() bool {
 	if e != nil {

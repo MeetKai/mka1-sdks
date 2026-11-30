@@ -19,6 +19,14 @@ const (
 func (e DeleteUserBudgetQueryParamOwner) ToPointer() *DeleteUserBudgetQueryParamOwner {
 	return &e
 }
+
+// DeleteUserBudgetQueryParamOwnerValues returns every known DeleteUserBudgetQueryParamOwner value in schema order.
+func DeleteUserBudgetQueryParamOwnerValues() []DeleteUserBudgetQueryParamOwner {
+	return []DeleteUserBudgetQueryParamOwner{
+		DeleteUserBudgetQueryParamOwnerCluster,
+		DeleteUserBudgetQueryParamOwnerOrg,
+	}
+}
 func (e *DeleteUserBudgetQueryParamOwner) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -79,6 +87,20 @@ func (e DeleteUserBudgetScope) ToPointer() *DeleteUserBudgetScope {
 	return &e
 }
 
+// DeleteUserBudgetScopeValues returns every known DeleteUserBudgetScope value in schema order.
+func DeleteUserBudgetScopeValues() []DeleteUserBudgetScope {
+	return []DeleteUserBudgetScope{
+		DeleteUserBudgetScopeOrg,
+		DeleteUserBudgetScopeApikey,
+		DeleteUserBudgetScopeUser,
+		DeleteUserBudgetScopeTeam,
+		DeleteUserBudgetScopeExternalUser,
+		DeleteUserBudgetScopeUserDefault,
+		DeleteUserBudgetScopeTeamDefault,
+		DeleteUserBudgetScopeExternalUserDefault,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *DeleteUserBudgetScope) IsExact() bool {
 	if e != nil {
@@ -99,6 +121,14 @@ const (
 
 func (e DeleteUserBudgetOwnerResponse) ToPointer() *DeleteUserBudgetOwnerResponse {
 	return &e
+}
+
+// DeleteUserBudgetOwnerResponseValues returns every known DeleteUserBudgetOwnerResponse value in schema order.
+func DeleteUserBudgetOwnerResponseValues() []DeleteUserBudgetOwnerResponse {
+	return []DeleteUserBudgetOwnerResponse{
+		DeleteUserBudgetOwnerResponseCluster,
+		DeleteUserBudgetOwnerResponseOrg,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

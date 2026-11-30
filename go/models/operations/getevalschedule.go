@@ -163,6 +163,14 @@ func (e GetEvalScheduleTruncation) ToPointer() *GetEvalScheduleTruncation {
 	return &e
 }
 
+// GetEvalScheduleTruncationValues returns every known GetEvalScheduleTruncation value in schema order.
+func GetEvalScheduleTruncationValues() []GetEvalScheduleTruncation {
+	return []GetEvalScheduleTruncation{
+		GetEvalScheduleTruncationAuto,
+		GetEvalScheduleTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GetEvalScheduleTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e GetEvalScheduleServiceTier) ToPointer() *GetEvalScheduleServiceTier {
 	return &e
+}
+
+// GetEvalScheduleServiceTierValues returns every known GetEvalScheduleServiceTier value in schema order.
+func GetEvalScheduleServiceTierValues() []GetEvalScheduleServiceTier {
+	return []GetEvalScheduleServiceTier{
+		GetEvalScheduleServiceTierAuto,
+		GetEvalScheduleServiceTierDefault,
+		GetEvalScheduleServiceTierFlex,
+		GetEvalScheduleServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

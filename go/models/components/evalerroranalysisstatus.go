@@ -15,6 +15,16 @@ func (e EvalErrorAnalysisStatus) ToPointer() *EvalErrorAnalysisStatus {
 	return &e
 }
 
+// EvalErrorAnalysisStatusValues returns every known EvalErrorAnalysisStatus value in schema order.
+func EvalErrorAnalysisStatusValues() []EvalErrorAnalysisStatus {
+	return []EvalErrorAnalysisStatus{
+		EvalErrorAnalysisStatusQueued,
+		EvalErrorAnalysisStatusRunning,
+		EvalErrorAnalysisStatusDone,
+		EvalErrorAnalysisStatusFailed,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalErrorAnalysisStatus) IsExact() bool {
 	if e != nil {

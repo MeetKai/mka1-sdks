@@ -20,6 +20,17 @@ func (e Button) ToPointer() *Button {
 	return &e
 }
 
+// ButtonValues returns every known Button value in schema order.
+func ButtonValues() []Button {
+	return []Button{
+		ButtonLeft,
+		ButtonRight,
+		ButtonWheel,
+		ButtonBack,
+		ButtonForward,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *Button) IsExact() bool {
 	if e != nil {

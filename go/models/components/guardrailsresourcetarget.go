@@ -18,6 +18,14 @@ const (
 func (e GuardrailsResourceTargetResourceType) ToPointer() *GuardrailsResourceTargetResourceType {
 	return &e
 }
+
+// GuardrailsResourceTargetResourceTypeValues returns every known GuardrailsResourceTargetResourceType value in schema order.
+func GuardrailsResourceTargetResourceTypeValues() []GuardrailsResourceTargetResourceType {
+	return []GuardrailsResourceTargetResourceType{
+		GuardrailsResourceTargetResourceTypeAgent,
+		GuardrailsResourceTargetResourceTypeModel,
+	}
+}
 func (e *GuardrailsResourceTargetResourceType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

@@ -139,6 +139,15 @@ const (
 func (e CreateVectorStoreRequestRetrievalMode) ToPointer() *CreateVectorStoreRequestRetrievalMode {
 	return &e
 }
+
+// CreateVectorStoreRequestRetrievalModeValues returns every known CreateVectorStoreRequestRetrievalMode value in schema order.
+func CreateVectorStoreRequestRetrievalModeValues() []CreateVectorStoreRequestRetrievalMode {
+	return []CreateVectorStoreRequestRetrievalMode{
+		CreateVectorStoreRequestRetrievalModeVector,
+		CreateVectorStoreRequestRetrievalModeHybrid,
+		CreateVectorStoreRequestRetrievalModeGraph,
+	}
+}
 func (e *CreateVectorStoreRequestRetrievalMode) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

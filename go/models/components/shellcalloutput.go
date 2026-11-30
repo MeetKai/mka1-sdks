@@ -18,6 +18,14 @@ func (e ShellCallOutputType) ToPointer() *ShellCallOutputType {
 	return &e
 }
 
+// ShellCallOutputTypeValues returns every known ShellCallOutputType value in schema order.
+func ShellCallOutputTypeValues() []ShellCallOutputType {
+	return []ShellCallOutputType{
+		ShellCallOutputTypeExit,
+		ShellCallOutputTypeTimeout,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ShellCallOutputType) IsExact() bool {
 	if e != nil {

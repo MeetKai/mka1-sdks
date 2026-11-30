@@ -219,10 +219,12 @@ export const GetFileContentLlmFilesResponse500ResponseBody$inboundSchema:
       body$: z.string(),
     })
       .transform((v) => {
-        return new GetFileContentLlmFilesResponse500ResponseBody(v, {
-          request: v.request$,
-          response: v.response$,
-          body: v.body$,
+        const { request$, response$, body$, ...data } = v;
+
+        return new GetFileContentLlmFilesResponse500ResponseBody(data, {
+          request: request$,
+          response: response$,
+          body: body$,
         });
       })
   );
@@ -310,10 +312,12 @@ export const GetFileContentLlmFilesResponseResponseBody$inboundSchema:
         body$: z.string(),
       })
         .transform((v) => {
-          return new GetFileContentLlmFilesResponseResponseBody(v, {
-            request: v.request$,
-            response: v.response$,
-            body: v.body$,
+          const { request$, response$, body$, ...data } = v;
+
+          return new GetFileContentLlmFilesResponseResponseBody(data, {
+            request: request$,
+            response: response$,
+            body: body$,
           });
         })
     );
@@ -400,10 +404,12 @@ export const GetFileContentLlmFilesResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetFileContentLlmFilesResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetFileContentLlmFilesResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -493,10 +499,12 @@ export const GetFileContentResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetFileContentResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetFileContentResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

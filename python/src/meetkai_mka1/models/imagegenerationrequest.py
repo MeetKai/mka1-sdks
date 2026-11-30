@@ -24,7 +24,7 @@ ImageGenerationRequestQuality = Literal[
 r"""The quality tier of the generated image. Higher tiers may incur higher latency or cost. 'auto' lets the gateway pick a sensible value per model. 'standard' and 'hd' are accepted as legacy aliases."""
 
 
-ResponseFormatEnum = Literal[
+ImageGenerationRequestResponseFormat = Literal[
     "url",
     "b64_json",
 ]
@@ -70,7 +70,7 @@ class ImageGenerationRequestTypedDict(TypedDict):
     r"""The number of images to generate. Must be between 1 and 10. Defaults to 1."""
     quality: NotRequired[ImageGenerationRequestQuality]
     r"""The quality tier of the generated image. Higher tiers may incur higher latency or cost. 'auto' lets the gateway pick a sensible value per model. 'standard' and 'hd' are accepted as legacy aliases."""
-    response_format: NotRequired[ResponseFormatEnum]
+    response_format: NotRequired[ImageGenerationRequestResponseFormat]
     r"""The format in which the generated images are returned. 'url' returns a URL to the image, 'b64_json' returns the image as a base64-encoded JSON string. Defaults to 'url'."""
     size: NotRequired[ImageGenerationRequestSize]
     r"""The size of the generated image. 'auto' defers to the model's default."""
@@ -97,7 +97,7 @@ class ImageGenerationRequest(BaseModel):
     quality: Optional[ImageGenerationRequestQuality] = "auto"
     r"""The quality tier of the generated image. Higher tiers may incur higher latency or cost. 'auto' lets the gateway pick a sensible value per model. 'standard' and 'hd' are accepted as legacy aliases."""
 
-    response_format: Optional[ResponseFormatEnum] = "url"
+    response_format: Optional[ImageGenerationRequestResponseFormat] = "url"
     r"""The format in which the generated images are returned. 'url' returns a URL to the image, 'b64_json' returns the image as a base64-encoded JSON string. Defaults to 'url'."""
 
     size: Optional[ImageGenerationRequestSize] = "1024x1024"

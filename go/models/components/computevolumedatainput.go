@@ -17,6 +17,14 @@ const (
 func (e ComputeVolumeDataInputType) ToPointer() *ComputeVolumeDataInputType {
 	return &e
 }
+
+// ComputeVolumeDataInputTypeValues returns every known ComputeVolumeDataInputType value in schema order.
+func ComputeVolumeDataInputTypeValues() []ComputeVolumeDataInputType {
+	return []ComputeVolumeDataInputType{
+		ComputeVolumeDataInputTypeHuggingface,
+		ComputeVolumeDataInputTypeGit,
+	}
+}
 func (e *ComputeVolumeDataInputType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

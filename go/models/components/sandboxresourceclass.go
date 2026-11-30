@@ -17,6 +17,13 @@ func (e SandboxResourceClass) ToPointer() *SandboxResourceClass {
 	return &e
 }
 
+// SandboxResourceClassValues returns every known SandboxResourceClass value in schema order.
+func SandboxResourceClassValues() []SandboxResourceClass {
+	return []SandboxResourceClass{
+		SandboxResourceClassMedium,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SandboxResourceClass) IsExact() bool {
 	if e != nil {

@@ -20,6 +20,14 @@ const (
 func (e ListCompletionFeedbackOrder) ToPointer() *ListCompletionFeedbackOrder {
 	return &e
 }
+
+// ListCompletionFeedbackOrderValues returns every known ListCompletionFeedbackOrder value in schema order.
+func ListCompletionFeedbackOrderValues() []ListCompletionFeedbackOrder {
+	return []ListCompletionFeedbackOrder{
+		ListCompletionFeedbackOrderAsc,
+		ListCompletionFeedbackOrderDesc,
+	}
+}
 func (e *ListCompletionFeedbackOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -46,6 +54,14 @@ const (
 
 func (e ListCompletionFeedbackRating) ToPointer() *ListCompletionFeedbackRating {
 	return &e
+}
+
+// ListCompletionFeedbackRatingValues returns every known ListCompletionFeedbackRating value in schema order.
+func ListCompletionFeedbackRatingValues() []ListCompletionFeedbackRating {
+	return []ListCompletionFeedbackRating{
+		ListCompletionFeedbackRatingThumbsUp,
+		ListCompletionFeedbackRatingThumbsDown,
+	}
 }
 func (e *ListCompletionFeedbackRating) UnmarshalJSON(data []byte) error {
 	var v string

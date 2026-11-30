@@ -19,6 +19,19 @@ func (e GuardrailInputSource) ToPointer() *GuardrailInputSource {
 	return &e
 }
 
+// GuardrailInputSourceValues returns every known GuardrailInputSource value in schema order.
+func GuardrailInputSourceValues() []GuardrailInputSource {
+	return []GuardrailInputSource{
+		GuardrailInputSourceUser,
+		GuardrailInputSourceSystem,
+		GuardrailInputSourceAssistant,
+		GuardrailInputSourceTool,
+		GuardrailInputSourceRetrieval,
+		GuardrailInputSourceImage,
+		GuardrailInputSourceAudio,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *GuardrailInputSource) IsExact() bool {
 	if e != nil {

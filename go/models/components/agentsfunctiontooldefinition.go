@@ -16,6 +16,13 @@ func (e AgentsFunctionToolDefinitionType) ToPointer() *AgentsFunctionToolDefinit
 	return &e
 }
 
+// AgentsFunctionToolDefinitionTypeValues returns every known AgentsFunctionToolDefinitionType value in schema order.
+func AgentsFunctionToolDefinitionTypeValues() []AgentsFunctionToolDefinitionType {
+	return []AgentsFunctionToolDefinitionType{
+		AgentsFunctionToolDefinitionTypeFunction,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentsFunctionToolDefinitionType) IsExact() bool {
 	if e != nil {

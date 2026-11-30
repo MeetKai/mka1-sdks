@@ -71,10 +71,12 @@ export const GetPendingInvitationSessionResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetPendingInvitationSessionResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetPendingInvitationSessionResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
@@ -110,10 +112,12 @@ export const GetPendingInvitationResponseBody$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new GetPendingInvitationResponseBody(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new GetPendingInvitationResponseBody(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

@@ -18,6 +18,14 @@ func (e BanWordsGuardrailOutputTiming) ToPointer() *BanWordsGuardrailOutputTimin
 	return &e
 }
 
+// BanWordsGuardrailOutputTimingValues returns every known BanWordsGuardrailOutputTiming value in schema order.
+func BanWordsGuardrailOutputTimingValues() []BanWordsGuardrailOutputTiming {
+	return []BanWordsGuardrailOutputTiming{
+		BanWordsGuardrailOutputTimingFinal,
+		BanWordsGuardrailOutputTimingStreaming,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *BanWordsGuardrailOutputTiming) IsExact() bool {
 	if e != nil {

@@ -17,6 +17,13 @@ func (e AgentScheduleObject) ToPointer() *AgentScheduleObject {
 	return &e
 }
 
+// AgentScheduleObjectValues returns every known AgentScheduleObject value in schema order.
+func AgentScheduleObjectValues() []AgentScheduleObject {
+	return []AgentScheduleObject{
+		AgentScheduleObjectAgentSchedule,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentScheduleObject) IsExact() bool {
 	if e != nil {
@@ -41,6 +48,16 @@ func (e AgentScheduleStatus) ToPointer() *AgentScheduleStatus {
 	return &e
 }
 
+// AgentScheduleStatusValues returns every known AgentScheduleStatus value in schema order.
+func AgentScheduleStatusValues() []AgentScheduleStatus {
+	return []AgentScheduleStatus{
+		AgentScheduleStatusActive,
+		AgentScheduleStatusPaused,
+		AgentScheduleStatusCompleted,
+		AgentScheduleStatusDeleted,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentScheduleStatus) IsExact() bool {
 	if e != nil {
@@ -61,6 +78,13 @@ const (
 
 func (e AgentScheduleDeliverTo) ToPointer() *AgentScheduleDeliverTo {
 	return &e
+}
+
+// AgentScheduleDeliverToValues returns every known AgentScheduleDeliverTo value in schema order.
+func AgentScheduleDeliverToValues() []AgentScheduleDeliverTo {
+	return []AgentScheduleDeliverTo{
+		AgentScheduleDeliverToChat,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

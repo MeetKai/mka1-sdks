@@ -163,6 +163,14 @@ func (e CreateEvalRunTruncation) ToPointer() *CreateEvalRunTruncation {
 	return &e
 }
 
+// CreateEvalRunTruncationValues returns every known CreateEvalRunTruncation value in schema order.
+func CreateEvalRunTruncationValues() []CreateEvalRunTruncation {
+	return []CreateEvalRunTruncation{
+		CreateEvalRunTruncationAuto,
+		CreateEvalRunTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CreateEvalRunTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e CreateEvalRunServiceTier) ToPointer() *CreateEvalRunServiceTier {
 	return &e
+}
+
+// CreateEvalRunServiceTierValues returns every known CreateEvalRunServiceTier value in schema order.
+func CreateEvalRunServiceTierValues() []CreateEvalRunServiceTier {
+	return []CreateEvalRunServiceTier{
+		CreateEvalRunServiceTierAuto,
+		CreateEvalRunServiceTierDefault,
+		CreateEvalRunServiceTierFlex,
+		CreateEvalRunServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

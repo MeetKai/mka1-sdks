@@ -19,6 +19,14 @@ const (
 func (e ListFunctionToolsOrder) ToPointer() *ListFunctionToolsOrder {
 	return &e
 }
+
+// ListFunctionToolsOrderValues returns every known ListFunctionToolsOrder value in schema order.
+func ListFunctionToolsOrderValues() []ListFunctionToolsOrder {
+	return []ListFunctionToolsOrder{
+		ListFunctionToolsOrderAsc,
+		ListFunctionToolsOrderDesc,
+	}
+}
 func (e *ListFunctionToolsOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

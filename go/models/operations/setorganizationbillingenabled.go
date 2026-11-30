@@ -58,6 +58,16 @@ func (e SetOrganizationBillingEnabledStatus) ToPointer() *SetOrganizationBilling
 	return &e
 }
 
+// SetOrganizationBillingEnabledStatusValues returns every known SetOrganizationBillingEnabledStatus value in schema order.
+func SetOrganizationBillingEnabledStatusValues() []SetOrganizationBillingEnabledStatus {
+	return []SetOrganizationBillingEnabledStatus{
+		SetOrganizationBillingEnabledStatusDisabled,
+		SetOrganizationBillingEnabledStatusSetupRequired,
+		SetOrganizationBillingEnabledStatusActive,
+		SetOrganizationBillingEnabledStatusPastDue,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SetOrganizationBillingEnabledStatus) IsExact() bool {
 	if e != nil {

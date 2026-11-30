@@ -15,6 +15,16 @@ func (e SandboxProvider) ToPointer() *SandboxProvider {
 	return &e
 }
 
+// SandboxProviderValues returns every known SandboxProvider value in schema order.
+func SandboxProviderValues() []SandboxProvider {
+	return []SandboxProvider{
+		SandboxProviderInMemory,
+		SandboxProviderRunnerProcess,
+		SandboxProviderRunnerDocker,
+		SandboxProviderRunnerFirecracker,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SandboxProvider) IsExact() bool {
 	if e != nil {

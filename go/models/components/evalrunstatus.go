@@ -18,6 +18,19 @@ func (e EvalRunStatus) ToPointer() *EvalRunStatus {
 	return &e
 }
 
+// EvalRunStatusValues returns every known EvalRunStatus value in schema order.
+func EvalRunStatusValues() []EvalRunStatus {
+	return []EvalRunStatus{
+		EvalRunStatusQueued,
+		EvalRunStatusInProgress,
+		EvalRunStatusFinalizing,
+		EvalRunStatusCompleted,
+		EvalRunStatusFailed,
+		EvalRunStatusCancelling,
+		EvalRunStatusCancelled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *EvalRunStatus) IsExact() bool {
 	if e != nil {

@@ -15,6 +15,15 @@ func (e ResourcePermissionRole) ToPointer() *ResourcePermissionRole {
 	return &e
 }
 
+// ResourcePermissionRoleValues returns every known ResourcePermissionRole value in schema order.
+func ResourcePermissionRoleValues() []ResourcePermissionRole {
+	return []ResourcePermissionRole{
+		ResourcePermissionRoleOwner,
+		ResourcePermissionRoleWriter,
+		ResourcePermissionRoleReader,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResourcePermissionRole) IsExact() bool {
 	if e != nil {

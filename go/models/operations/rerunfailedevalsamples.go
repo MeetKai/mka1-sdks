@@ -163,6 +163,14 @@ func (e RerunFailedEvalSamplesTruncation) ToPointer() *RerunFailedEvalSamplesTru
 	return &e
 }
 
+// RerunFailedEvalSamplesTruncationValues returns every known RerunFailedEvalSamplesTruncation value in schema order.
+func RerunFailedEvalSamplesTruncationValues() []RerunFailedEvalSamplesTruncation {
+	return []RerunFailedEvalSamplesTruncation{
+		RerunFailedEvalSamplesTruncationAuto,
+		RerunFailedEvalSamplesTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *RerunFailedEvalSamplesTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e RerunFailedEvalSamplesServiceTier) ToPointer() *RerunFailedEvalSamplesServiceTier {
 	return &e
+}
+
+// RerunFailedEvalSamplesServiceTierValues returns every known RerunFailedEvalSamplesServiceTier value in schema order.
+func RerunFailedEvalSamplesServiceTierValues() []RerunFailedEvalSamplesServiceTier {
+	return []RerunFailedEvalSamplesServiceTier{
+		RerunFailedEvalSamplesServiceTierAuto,
+		RerunFailedEvalSamplesServiceTierDefault,
+		RerunFailedEvalSamplesServiceTierFlex,
+		RerunFailedEvalSamplesServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

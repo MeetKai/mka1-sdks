@@ -18,6 +18,14 @@ const (
 func (e Aggregation) ToPointer() *Aggregation {
 	return &e
 }
+
+// AggregationValues returns every known Aggregation value in schema order.
+func AggregationValues() []Aggregation {
+	return []Aggregation{
+		AggregationMean,
+		AggregationNone,
+	}
+}
 func (e *Aggregation) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

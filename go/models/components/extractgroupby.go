@@ -18,6 +18,15 @@ const (
 func (e ExtractGroupBy) ToPointer() *ExtractGroupBy {
 	return &e
 }
+
+// ExtractGroupByValues returns every known ExtractGroupBy value in schema order.
+func ExtractGroupByValues() []ExtractGroupBy {
+	return []ExtractGroupBy{
+		ExtractGroupByUserID,
+		ExtractGroupByAPIKeyID,
+		ExtractGroupByModel,
+	}
+}
 func (e *ExtractGroupBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

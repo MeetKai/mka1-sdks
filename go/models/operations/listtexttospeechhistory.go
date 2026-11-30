@@ -20,6 +20,14 @@ const (
 func (e ListTextToSpeechHistoryOrder) ToPointer() *ListTextToSpeechHistoryOrder {
 	return &e
 }
+
+// ListTextToSpeechHistoryOrderValues returns every known ListTextToSpeechHistoryOrder value in schema order.
+func ListTextToSpeechHistoryOrderValues() []ListTextToSpeechHistoryOrder {
+	return []ListTextToSpeechHistoryOrder{
+		ListTextToSpeechHistoryOrderAsc,
+		ListTextToSpeechHistoryOrderDesc,
+	}
+}
 func (e *ListTextToSpeechHistoryOrder) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

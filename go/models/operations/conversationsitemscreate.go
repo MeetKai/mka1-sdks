@@ -54,6 +54,16 @@ func (e ConversationsItemsCreateRole) ToPointer() *ConversationsItemsCreateRole 
 	return &e
 }
 
+// ConversationsItemsCreateRoleValues returns every known ConversationsItemsCreateRole value in schema order.
+func ConversationsItemsCreateRoleValues() []ConversationsItemsCreateRole {
+	return []ConversationsItemsCreateRole{
+		ConversationsItemsCreateRoleUser,
+		ConversationsItemsCreateRoleAssistant,
+		ConversationsItemsCreateRoleSystem,
+		ConversationsItemsCreateRoleDeveloper,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ConversationsItemsCreateRole) IsExact() bool {
 	if e != nil {

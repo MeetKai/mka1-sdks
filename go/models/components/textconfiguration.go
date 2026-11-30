@@ -18,6 +18,15 @@ func (e TextConfigurationVerbosity) ToPointer() *TextConfigurationVerbosity {
 	return &e
 }
 
+// TextConfigurationVerbosityValues returns every known TextConfigurationVerbosity value in schema order.
+func TextConfigurationVerbosityValues() []TextConfigurationVerbosity {
+	return []TextConfigurationVerbosity{
+		TextConfigurationVerbosityLow,
+		TextConfigurationVerbosityMedium,
+		TextConfigurationVerbosityHigh,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *TextConfigurationVerbosity) IsExact() bool {
 	if e != nil {

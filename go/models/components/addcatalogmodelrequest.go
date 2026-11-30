@@ -26,6 +26,20 @@ const (
 func (e AddCatalogModelRequestAPIFormat) ToPointer() *AddCatalogModelRequestAPIFormat {
 	return &e
 }
+
+// AddCatalogModelRequestAPIFormatValues returns every known AddCatalogModelRequestAPIFormat value in schema order.
+func AddCatalogModelRequestAPIFormatValues() []AddCatalogModelRequestAPIFormat {
+	return []AddCatalogModelRequestAPIFormat{
+		AddCatalogModelRequestAPIFormatResponses,
+		AddCatalogModelRequestAPIFormatCompletions,
+		AddCatalogModelRequestAPIFormatEmbeddings,
+		AddCatalogModelRequestAPIFormatImages,
+		AddCatalogModelRequestAPIFormatTranscriptions,
+		AddCatalogModelRequestAPIFormatTts,
+		AddCatalogModelRequestAPIFormatRerank,
+		AddCatalogModelRequestAPIFormatDecisions,
+	}
+}
 func (e *AddCatalogModelRequestAPIFormat) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -69,6 +83,20 @@ const (
 
 func (e AddCatalogModelRequestAPIProviderType) ToPointer() *AddCatalogModelRequestAPIProviderType {
 	return &e
+}
+
+// AddCatalogModelRequestAPIProviderTypeValues returns every known AddCatalogModelRequestAPIProviderType value in schema order.
+func AddCatalogModelRequestAPIProviderTypeValues() []AddCatalogModelRequestAPIProviderType {
+	return []AddCatalogModelRequestAPIProviderType{
+		AddCatalogModelRequestAPIProviderTypeGroq,
+		AddCatalogModelRequestAPIProviderTypeMeetkai,
+		AddCatalogModelRequestAPIProviderTypeMeetkaiGateway,
+		AddCatalogModelRequestAPIProviderTypeOpenai,
+		AddCatalogModelRequestAPIProviderTypeOpenrouter,
+		AddCatalogModelRequestAPIProviderTypeCohere,
+		AddCatalogModelRequestAPIProviderTypeSystemone,
+		AddCatalogModelRequestAPIProviderTypeCloudflare,
+	}
 }
 func (e *AddCatalogModelRequestAPIProviderType) UnmarshalJSON(data []byte) error {
 	var v string
@@ -932,6 +960,16 @@ const (
 func (e AddCatalogModelRequestInput) ToPointer() *AddCatalogModelRequestInput {
 	return &e
 }
+
+// AddCatalogModelRequestInputValues returns every known AddCatalogModelRequestInput value in schema order.
+func AddCatalogModelRequestInputValues() []AddCatalogModelRequestInput {
+	return []AddCatalogModelRequestInput{
+		AddCatalogModelRequestInputText,
+		AddCatalogModelRequestInputImage,
+		AddCatalogModelRequestInputAudio,
+		AddCatalogModelRequestInputVideo,
+	}
+}
 func (e *AddCatalogModelRequestInput) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -963,6 +1001,16 @@ const (
 
 func (e AddCatalogModelRequestOutput) ToPointer() *AddCatalogModelRequestOutput {
 	return &e
+}
+
+// AddCatalogModelRequestOutputValues returns every known AddCatalogModelRequestOutput value in schema order.
+func AddCatalogModelRequestOutputValues() []AddCatalogModelRequestOutput {
+	return []AddCatalogModelRequestOutput{
+		AddCatalogModelRequestOutputText,
+		AddCatalogModelRequestOutputImage,
+		AddCatalogModelRequestOutputAudio,
+		AddCatalogModelRequestOutputVideo,
+	}
 }
 func (e *AddCatalogModelRequestOutput) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1156,6 +1204,17 @@ const (
 func (e AddCatalogModelRequestScope) ToPointer() *AddCatalogModelRequestScope {
 	return &e
 }
+
+// AddCatalogModelRequestScopeValues returns every known AddCatalogModelRequestScope value in schema order.
+func AddCatalogModelRequestScopeValues() []AddCatalogModelRequestScope {
+	return []AddCatalogModelRequestScope{
+		AddCatalogModelRequestScopeGlobal,
+		AddCatalogModelRequestScopeOrg,
+		AddCatalogModelRequestScopeUser,
+		AddCatalogModelRequestScopeAPIKey,
+		AddCatalogModelRequestScopeExternalUser,
+	}
+}
 func (e *AddCatalogModelRequestScope) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1339,6 +1398,16 @@ const (
 
 func (e AddCatalogModelRequestModality) ToPointer() *AddCatalogModelRequestModality {
 	return &e
+}
+
+// AddCatalogModelRequestModalityValues returns every known AddCatalogModelRequestModality value in schema order.
+func AddCatalogModelRequestModalityValues() []AddCatalogModelRequestModality {
+	return []AddCatalogModelRequestModality{
+		AddCatalogModelRequestModalityText,
+		AddCatalogModelRequestModalityImage,
+		AddCatalogModelRequestModalityAudio,
+		AddCatalogModelRequestModalityVideo,
+	}
 }
 func (e *AddCatalogModelRequestModality) UnmarshalJSON(data []byte) error {
 	var v string
@@ -1693,6 +1762,16 @@ const (
 func (e AddCatalogModelRequestQuestionType) ToPointer() *AddCatalogModelRequestQuestionType {
 	return &e
 }
+
+// AddCatalogModelRequestQuestionTypeValues returns every known AddCatalogModelRequestQuestionType value in schema order.
+func AddCatalogModelRequestQuestionTypeValues() []AddCatalogModelRequestQuestionType {
+	return []AddCatalogModelRequestQuestionType{
+		AddCatalogModelRequestQuestionTypeNoul,
+		AddCatalogModelRequestQuestionTypeChoice,
+		AddCatalogModelRequestQuestionTypeScore,
+		AddCatalogModelRequestQuestionTypeBox,
+	}
+}
 func (e *AddCatalogModelRequestQuestionType) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1823,6 +1902,14 @@ const (
 func (e AddCatalogModelRequestMethod2) ToPointer() *AddCatalogModelRequestMethod2 {
 	return &e
 }
+
+// AddCatalogModelRequestMethod2Values returns every known AddCatalogModelRequestMethod2 value in schema order.
+func AddCatalogModelRequestMethod2Values() []AddCatalogModelRequestMethod2 {
+	return []AddCatalogModelRequestMethod2{
+		AddCatalogModelRequestMethod2Get,
+		AddCatalogModelRequestMethod2Head,
+	}
+}
 func (e *AddCatalogModelRequestMethod2) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
@@ -1911,6 +1998,14 @@ const (
 
 func (e AddCatalogModelRequestMethod1) ToPointer() *AddCatalogModelRequestMethod1 {
 	return &e
+}
+
+// AddCatalogModelRequestMethod1Values returns every known AddCatalogModelRequestMethod1 value in schema order.
+func AddCatalogModelRequestMethod1Values() []AddCatalogModelRequestMethod1 {
+	return []AddCatalogModelRequestMethod1{
+		AddCatalogModelRequestMethod1Get,
+		AddCatalogModelRequestMethod1Head,
+	}
 }
 func (e *AddCatalogModelRequestMethod1) UnmarshalJSON(data []byte) error {
 	var v string
@@ -2125,6 +2220,14 @@ const (
 
 func (e AddCatalogModelRequestWeights) ToPointer() *AddCatalogModelRequestWeights {
 	return &e
+}
+
+// AddCatalogModelRequestWeightsValues returns every known AddCatalogModelRequestWeights value in schema order.
+func AddCatalogModelRequestWeightsValues() []AddCatalogModelRequestWeights {
+	return []AddCatalogModelRequestWeights{
+		AddCatalogModelRequestWeightsOpen,
+		AddCatalogModelRequestWeightsClosed,
+	}
 }
 func (e *AddCatalogModelRequestWeights) UnmarshalJSON(data []byte) error {
 	var v string

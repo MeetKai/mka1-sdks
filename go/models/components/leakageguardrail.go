@@ -18,6 +18,14 @@ func (e LeakageGuardrailOutputTiming) ToPointer() *LeakageGuardrailOutputTiming 
 	return &e
 }
 
+// LeakageGuardrailOutputTimingValues returns every known LeakageGuardrailOutputTiming value in schema order.
+func LeakageGuardrailOutputTimingValues() []LeakageGuardrailOutputTiming {
+	return []LeakageGuardrailOutputTiming{
+		LeakageGuardrailOutputTimingFinal,
+		LeakageGuardrailOutputTimingStreaming,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *LeakageGuardrailOutputTiming) IsExact() bool {
 	if e != nil {

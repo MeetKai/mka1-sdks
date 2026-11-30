@@ -39,6 +39,34 @@ func (e QualityOrgAutoModelFallbackLanguage) ToPointer() *QualityOrgAutoModelFal
 	return &e
 }
 
+// QualityOrgAutoModelFallbackLanguageValues returns every known QualityOrgAutoModelFallbackLanguage value in schema order.
+func QualityOrgAutoModelFallbackLanguageValues() []QualityOrgAutoModelFallbackLanguage {
+	return []QualityOrgAutoModelFallbackLanguage{
+		QualityOrgAutoModelFallbackLanguageEn,
+		QualityOrgAutoModelFallbackLanguageZh,
+		QualityOrgAutoModelFallbackLanguageHi,
+		QualityOrgAutoModelFallbackLanguageEs,
+		QualityOrgAutoModelFallbackLanguageAr,
+		QualityOrgAutoModelFallbackLanguageBn,
+		QualityOrgAutoModelFallbackLanguagePt,
+		QualityOrgAutoModelFallbackLanguageRu,
+		QualityOrgAutoModelFallbackLanguageJa,
+		QualityOrgAutoModelFallbackLanguagePa,
+		QualityOrgAutoModelFallbackLanguageDe,
+		QualityOrgAutoModelFallbackLanguageKo,
+		QualityOrgAutoModelFallbackLanguageFr,
+		QualityOrgAutoModelFallbackLanguageTr,
+		QualityOrgAutoModelFallbackLanguageIt,
+		QualityOrgAutoModelFallbackLanguageTh,
+		QualityOrgAutoModelFallbackLanguagePl,
+		QualityOrgAutoModelFallbackLanguageNl,
+		QualityOrgAutoModelFallbackLanguageID,
+		QualityOrgAutoModelFallbackLanguageVi,
+		QualityOrgAutoModelFallbackLanguageUr,
+		QualityOrgAutoModelFallbackLanguageUk,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *QualityOrgAutoModelFallbackLanguage) IsExact() bool {
 	if e != nil {

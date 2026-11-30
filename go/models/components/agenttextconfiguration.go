@@ -17,6 +17,14 @@ func (e AgentTextConfigurationType) ToPointer() *AgentTextConfigurationType {
 	return &e
 }
 
+// AgentTextConfigurationTypeValues returns every known AgentTextConfigurationType value in schema order.
+func AgentTextConfigurationTypeValues() []AgentTextConfigurationType {
+	return []AgentTextConfigurationType{
+		AgentTextConfigurationTypeText,
+		AgentTextConfigurationTypeJSONObject,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *AgentTextConfigurationType) IsExact() bool {
 	if e != nil {
@@ -49,6 +57,15 @@ const (
 
 func (e AgentTextConfigurationVerbosity) ToPointer() *AgentTextConfigurationVerbosity {
 	return &e
+}
+
+// AgentTextConfigurationVerbosityValues returns every known AgentTextConfigurationVerbosity value in schema order.
+func AgentTextConfigurationVerbosityValues() []AgentTextConfigurationVerbosity {
+	return []AgentTextConfigurationVerbosity{
+		AgentTextConfigurationVerbosityLow,
+		AgentTextConfigurationVerbosityMedium,
+		AgentTextConfigurationVerbosityHigh,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

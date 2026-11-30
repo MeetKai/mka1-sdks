@@ -18,6 +18,15 @@ func (e ResponseScheduleCallInProgressEventAction) ToPointer() *ResponseSchedule
 	return &e
 }
 
+// ResponseScheduleCallInProgressEventActionValues returns every known ResponseScheduleCallInProgressEventAction value in schema order.
+func ResponseScheduleCallInProgressEventActionValues() []ResponseScheduleCallInProgressEventAction {
+	return []ResponseScheduleCallInProgressEventAction{
+		ResponseScheduleCallInProgressEventActionCreate,
+		ResponseScheduleCallInProgressEventActionList,
+		ResponseScheduleCallInProgressEventActionCancel,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *ResponseScheduleCallInProgressEventAction) IsExact() bool {
 	if e != nil {

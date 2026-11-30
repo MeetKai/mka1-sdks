@@ -163,6 +163,14 @@ func (e CancelEvalRunTruncation) ToPointer() *CancelEvalRunTruncation {
 	return &e
 }
 
+// CancelEvalRunTruncationValues returns every known CancelEvalRunTruncation value in schema order.
+func CancelEvalRunTruncationValues() []CancelEvalRunTruncation {
+	return []CancelEvalRunTruncation{
+		CancelEvalRunTruncationAuto,
+		CancelEvalRunTruncationDisabled,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *CancelEvalRunTruncation) IsExact() bool {
 	if e != nil {
@@ -185,6 +193,16 @@ const (
 
 func (e CancelEvalRunServiceTier) ToPointer() *CancelEvalRunServiceTier {
 	return &e
+}
+
+// CancelEvalRunServiceTierValues returns every known CancelEvalRunServiceTier value in schema order.
+func CancelEvalRunServiceTierValues() []CancelEvalRunServiceTier {
+	return []CancelEvalRunServiceTier{
+		CancelEvalRunServiceTierAuto,
+		CancelEvalRunServiceTierDefault,
+		CancelEvalRunServiceTierFlex,
+		CancelEvalRunServiceTierPriority,
+	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.

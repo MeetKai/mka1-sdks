@@ -18,6 +18,15 @@ const (
 func (e EvalPythonGraderContract) ToPointer() *EvalPythonGraderContract {
 	return &e
 }
+
+// EvalPythonGraderContractValues returns every known EvalPythonGraderContract value in schema order.
+func EvalPythonGraderContractValues() []EvalPythonGraderContract {
+	return []EvalPythonGraderContract{
+		EvalPythonGraderContractSample,
+		EvalPythonGraderContractBatch,
+		EvalPythonGraderContractModelBacked,
+	}
+}
 func (e *EvalPythonGraderContract) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {

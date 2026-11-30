@@ -39,6 +39,34 @@ func (e SpeedOrgAutoModelFallbackLanguage) ToPointer() *SpeedOrgAutoModelFallbac
 	return &e
 }
 
+// SpeedOrgAutoModelFallbackLanguageValues returns every known SpeedOrgAutoModelFallbackLanguage value in schema order.
+func SpeedOrgAutoModelFallbackLanguageValues() []SpeedOrgAutoModelFallbackLanguage {
+	return []SpeedOrgAutoModelFallbackLanguage{
+		SpeedOrgAutoModelFallbackLanguageEn,
+		SpeedOrgAutoModelFallbackLanguageZh,
+		SpeedOrgAutoModelFallbackLanguageHi,
+		SpeedOrgAutoModelFallbackLanguageEs,
+		SpeedOrgAutoModelFallbackLanguageAr,
+		SpeedOrgAutoModelFallbackLanguageBn,
+		SpeedOrgAutoModelFallbackLanguagePt,
+		SpeedOrgAutoModelFallbackLanguageRu,
+		SpeedOrgAutoModelFallbackLanguageJa,
+		SpeedOrgAutoModelFallbackLanguagePa,
+		SpeedOrgAutoModelFallbackLanguageDe,
+		SpeedOrgAutoModelFallbackLanguageKo,
+		SpeedOrgAutoModelFallbackLanguageFr,
+		SpeedOrgAutoModelFallbackLanguageTr,
+		SpeedOrgAutoModelFallbackLanguageIt,
+		SpeedOrgAutoModelFallbackLanguageTh,
+		SpeedOrgAutoModelFallbackLanguagePl,
+		SpeedOrgAutoModelFallbackLanguageNl,
+		SpeedOrgAutoModelFallbackLanguageID,
+		SpeedOrgAutoModelFallbackLanguageVi,
+		SpeedOrgAutoModelFallbackLanguageUr,
+		SpeedOrgAutoModelFallbackLanguageUk,
+	}
+}
+
 // IsExact returns true if the value matches a known enum value, false otherwise.
 func (e *SpeedOrgAutoModelFallbackLanguage) IsExact() bool {
 	if e != nil {
