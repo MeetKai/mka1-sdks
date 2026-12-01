@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.240 — 2026-12-01
+### Other changes
+* `Sdk.Llm.HttpRequests.Send()`: `request.body` Changed
+
 ## v0.11.239 — 2026-12-01
 ### Other changes
 * `Sdk.Auth.Teams.AttachGroup()`: Added

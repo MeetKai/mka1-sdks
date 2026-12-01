@@ -23,7 +23,7 @@ export type HttpRequestResult = {
    */
   contentType: string | null;
   /**
-   * The answer's body when it is UTF-8 text (JSON, text/* or XML), with any value of the vault credential it echoes masked. Null when there is none, or when body_omitted is true.
+   * The answer's body when it is UTF-8 text (JSON, text/* or XML), with any value of the vault credential or stored secret it echoes masked. Null when there is none, or when body_omitted is true.
    */
   body: string | null;
   /**

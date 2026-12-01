@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.55.115 — 2026-12-01
+### Other changes
+* `sdk.llm.httpRequests.send()`: `request.sendHttpRequestRequest` Changed
+
 ## v0.55.114 — 2026-12-01
 ### Other changes
 * `sdk.auth.teams.attachGroup()`: Added

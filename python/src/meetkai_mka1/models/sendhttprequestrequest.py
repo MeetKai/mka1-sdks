@@ -24,14 +24,14 @@ r"""HTTP method of the request."""
 
 
 class SendHTTPRequestRequestTypedDict(TypedDict):
-    r"""One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential."""
+    r"""One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential or stored secret."""
 
     method: SendHTTPRequestRequestMethod
     r"""HTTP method of the request."""
     url: str
-    r"""Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url."""
+    r"""Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain."""
     headers: NotRequired[Dict[str, str]]
-    r"""Request headers. A vault credential's headers replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault exists so they need not be."""
+    r"""Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be."""
     body: NotRequired[str]
     r"""Request body, sent exactly as given. Not allowed with GET."""
     content_type: NotRequired[str]
@@ -42,19 +42,25 @@ class SendHTTPRequestRequestTypedDict(TypedDict):
     r"""Gateway-managed credential vault server whose credential authenticates the request. Its server_url must have the same origin as url."""
     mcp_credential_id: NotRequired[str]
     r"""Credential of mcp_server_id to use, owned by the caller. Defaults to the server's newest active credential."""
+    secret_id: NotRequired[str]
+    r"""Stored secret (/api/v1/llm/secrets) whose value authenticates the request, owned by the caller: an API key that needs no vault server. Its domain must be the host of url. Cannot be combined with mcp_server_id."""
+    secret_header: NotRequired[str]
+    r"""Header the secret's value is sent in. Defaults to Authorization. Requires secret_id."""
+    secret_prefix: NotRequired[str]
+    r"""Text sent before the secret's value in its header, exactly as given, an empty one included. Left out, it is \"Bearer \" when the header is Authorization and nothing for any other header, so store a key without its scheme: a stored value whose first word is followed by whitespace, as one with its scheme is, is refused there unless secret_prefix is given, an empty one to send it as stored. Requires secret_id."""
 
 
 class SendHTTPRequestRequest(BaseModel):
-    r"""One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential."""
+    r"""One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential or stored secret."""
 
     method: SendHTTPRequestRequestMethod
     r"""HTTP method of the request."""
 
     url: str
-    r"""Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url."""
+    r"""Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain."""
 
     headers: Optional[Dict[str, str]] = None
-    r"""Request headers. A vault credential's headers replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault exists so they need not be."""
+    r"""Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be."""
 
     body: Optional[str] = None
     r"""Request body, sent exactly as given. Not allowed with GET."""
@@ -71,6 +77,15 @@ class SendHTTPRequestRequest(BaseModel):
     mcp_credential_id: Optional[str] = None
     r"""Credential of mcp_server_id to use, owned by the caller. Defaults to the server's newest active credential."""
 
+    secret_id: Optional[str] = None
+    r"""Stored secret (/api/v1/llm/secrets) whose value authenticates the request, owned by the caller: an API key that needs no vault server. Its domain must be the host of url. Cannot be combined with mcp_server_id."""
+
+    secret_header: Optional[str] = None
+    r"""Header the secret's value is sent in. Defaults to Authorization. Requires secret_id."""
+
+    secret_prefix: Optional[str] = None
+    r"""Text sent before the secret's value in its header, exactly as given, an empty one included. Left out, it is \"Bearer \" when the header is Authorization and nothing for any other header, so store a key without its scheme: a stored value whose first word is followed by whitespace, as one with its scheme is, is refused there unless secret_prefix is given, an empty one to send it as stored. Requires secret_id."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -84,6 +99,9 @@ class SendHTTPRequestRequest(BaseModel):
                 "timeout_seconds",
                 "mcp_server_id",
                 "mcp_credential_id",
+                "secret_id",
+                "secret_header",
+                "secret_prefix",
             ]
         )
         exclude_none = current_exclude_none()

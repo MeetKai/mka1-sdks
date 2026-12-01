@@ -55,13 +55,13 @@ func (e *SendHTTPRequestRequestMethod) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// SendHTTPRequestRequest - One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential.
+// SendHTTPRequestRequest - One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential or stored secret.
 type SendHTTPRequestRequest struct {
 	// HTTP method of the request.
 	Method SendHTTPRequestRequestMethod `json:"method"`
-	// Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url.
+	// Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain.
 	URL string `json:"url"`
-	// Request headers. A vault credential's headers replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault exists so they need not be.
+	// Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be.
 	Headers map[string]string `json:"headers,omitzero"`
 	// Request body, sent exactly as given. Not allowed with GET.
 	Body *string `json:"body,omitzero"`
@@ -73,6 +73,12 @@ type SendHTTPRequestRequest struct {
 	McpServerID *string `json:"mcp_server_id,omitzero"`
 	// Credential of mcp_server_id to use, owned by the caller. Defaults to the server's newest active credential.
 	McpCredentialID *string `json:"mcp_credential_id,omitzero"`
+	// Stored secret (/api/v1/llm/secrets) whose value authenticates the request, owned by the caller: an API key that needs no vault server. Its domain must be the host of url. Cannot be combined with mcp_server_id.
+	SecretID *string `json:"secret_id,omitzero"`
+	// Header the secret's value is sent in. Defaults to Authorization. Requires secret_id.
+	SecretHeader *string `json:"secret_header,omitzero"`
+	// Text sent before the secret's value in its header, exactly as given, an empty one included. Left out, it is "Bearer " when the header is Authorization and nothing for any other header, so store a key without its scheme: a stored value whose first word is followed by whitespace, as one with its scheme is, is refused there unless secret_prefix is given, an empty one to send it as stored. Requires secret_id.
+	SecretPrefix *string `json:"secret_prefix,omitzero"`
 }
 
 func (s SendHTTPRequestRequest) MarshalJSON() ([]byte, error) {
@@ -140,4 +146,25 @@ func (s *SendHTTPRequestRequest) GetMcpCredentialID() *string {
 		return nil
 	}
 	return s.McpCredentialID
+}
+
+func (s *SendHTTPRequestRequest) GetSecretID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SecretID
+}
+
+func (s *SendHTTPRequestRequest) GetSecretHeader() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SecretHeader
+}
+
+func (s *SendHTTPRequestRequest) GetSecretPrefix() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SecretPrefix
 }

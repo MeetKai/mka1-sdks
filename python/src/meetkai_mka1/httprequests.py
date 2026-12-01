@@ -21,6 +21,9 @@ class HTTPRequests(BaseSDK):
         timeout_seconds: Optional[int] = 30,
         mcp_server_id: Optional[str] = None,
         mcp_credential_id: Optional[str] = None,
+        secret_id: Optional[str] = None,
+        secret_header: Optional[str] = None,
+        secret_prefix: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -28,19 +31,22 @@ class HTTPRequests(BaseSDK):
     ) -> models.HTTPRequestResult:
         r"""Send HTTP request
 
-        Sends one HTTP request for the caller and returns the server's status and body. The request goes to public addresses only, under the team's network policy, with no redirects followed, and can authenticate with the caller's own credential from the MCP credential vault, which is only ever sent to the origin it was stored for. An organization tool policy that denies or holds `openapi` tools refuses the request. Any status the server answers with is a 200 here; an error means the request could not be made, or its answer could not be passed on.
+        Sends one HTTP request for the caller and returns the server's status and body. The request goes to public addresses only, under the team's network policy, with no redirects followed. It can authenticate with the caller's own credential from the MCP credential vault, which is only ever sent to the origin it was stored for, or with one of the caller's stored secrets, which is only ever sent over HTTPS to the host it was stored for. An organization tool policy that denies or holds `openapi` tools refuses the request. Any status the server answers with is a 200 here; an error means the request could not be made, or its answer could not be passed on.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param method: HTTP method of the request.
-        :param url: Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url.
+        :param url: Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param headers: Request headers. A vault credential's headers replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault exists so they need not be.
+        :param headers: Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be.
         :param body: Request body, sent exactly as given. Not allowed with GET.
         :param content_type: Content-Type of body. Defaults to application/json when there is a body.
         :param timeout_seconds: How long the server has to answer in full, body included.
         :param mcp_server_id: Gateway-managed credential vault server whose credential authenticates the request. Its server_url must have the same origin as url.
         :param mcp_credential_id: Credential of mcp_server_id to use, owned by the caller. Defaults to the server's newest active credential.
+        :param secret_id: Stored secret (/api/v1/llm/secrets) whose value authenticates the request, owned by the caller: an API key that needs no vault server. Its domain must be the host of url. Cannot be combined with mcp_server_id.
+        :param secret_header: Header the secret's value is sent in. Defaults to Authorization. Requires secret_id.
+        :param secret_prefix: Text sent before the secret's value in its header, exactly as given, an empty one included. Left out, it is \"Bearer \" when the header is Authorization and nothing for any other header, so store a key without its scheme: a stored value whose first word is followed by whitespace, as one with its scheme is, is refused there unless secret_prefix is given, an empty one to send it as stored. Requires secret_id.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -67,6 +73,9 @@ class HTTPRequests(BaseSDK):
                 timeout_seconds=timeout_seconds,
                 mcp_server_id=mcp_server_id,
                 mcp_credential_id=mcp_credential_id,
+                secret_id=secret_id,
+                secret_header=secret_header,
+                secret_prefix=secret_prefix,
             ),
         )
 
@@ -147,6 +156,9 @@ class HTTPRequests(BaseSDK):
         timeout_seconds: Optional[int] = 30,
         mcp_server_id: Optional[str] = None,
         mcp_credential_id: Optional[str] = None,
+        secret_id: Optional[str] = None,
+        secret_header: Optional[str] = None,
+        secret_prefix: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -154,19 +166,22 @@ class HTTPRequests(BaseSDK):
     ) -> models.HTTPRequestResult:
         r"""Send HTTP request
 
-        Sends one HTTP request for the caller and returns the server's status and body. The request goes to public addresses only, under the team's network policy, with no redirects followed, and can authenticate with the caller's own credential from the MCP credential vault, which is only ever sent to the origin it was stored for. An organization tool policy that denies or holds `openapi` tools refuses the request. Any status the server answers with is a 200 here; an error means the request could not be made, or its answer could not be passed on.
+        Sends one HTTP request for the caller and returns the server's status and body. The request goes to public addresses only, under the team's network policy, with no redirects followed. It can authenticate with the caller's own credential from the MCP credential vault, which is only ever sent to the origin it was stored for, or with one of the caller's stored secrets, which is only ever sent over HTTPS to the host it was stored for. An organization tool policy that denies or holds `openapi` tools refuses the request. Any status the server answers with is a 200 here; an error means the request could not be made, or its answer could not be passed on.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param method: HTTP method of the request.
-        :param url: Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url.
+        :param url: Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param headers: Request headers. A vault credential's headers replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault exists so they need not be.
+        :param headers: Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be.
         :param body: Request body, sent exactly as given. Not allowed with GET.
         :param content_type: Content-Type of body. Defaults to application/json when there is a body.
         :param timeout_seconds: How long the server has to answer in full, body included.
         :param mcp_server_id: Gateway-managed credential vault server whose credential authenticates the request. Its server_url must have the same origin as url.
         :param mcp_credential_id: Credential of mcp_server_id to use, owned by the caller. Defaults to the server's newest active credential.
+        :param secret_id: Stored secret (/api/v1/llm/secrets) whose value authenticates the request, owned by the caller: an API key that needs no vault server. Its domain must be the host of url. Cannot be combined with mcp_server_id.
+        :param secret_header: Header the secret's value is sent in. Defaults to Authorization. Requires secret_id.
+        :param secret_prefix: Text sent before the secret's value in its header, exactly as given, an empty one included. Left out, it is \"Bearer \" when the header is Authorization and nothing for any other header, so store a key without its scheme: a stored value whose first word is followed by whitespace, as one with its scheme is, is refused there unless secret_prefix is given, an empty one to send it as stored. Requires secret_id.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -193,6 +208,9 @@ class HTTPRequests(BaseSDK):
                 timeout_seconds=timeout_seconds,
                 mcp_server_id=mcp_server_id,
                 mcp_credential_id=mcp_credential_id,
+                secret_id=secret_id,
+                secret_header=secret_header,
+                secret_prefix=secret_prefix,
             ),
         )
 

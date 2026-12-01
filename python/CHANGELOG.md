@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.212 — 2026-12-01
+### Other changes
+* `sdk.llm.http_requests.send()`: `request` Changed
+
 ## v0.12.211 — 2026-12-01
 ### Other changes
 * `sdk.auth.teams.attach_group()`: Added

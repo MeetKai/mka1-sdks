@@ -25,7 +25,7 @@ class HTTPRequestResultTypedDict(TypedDict):
     content_type: Nullable[str]
     r"""Media type of the answer's body, without parameters. Null when the server named none."""
     body: Nullable[str]
-    r"""The answer's body when it is UTF-8 text (JSON, text/* or XML), with any value of the vault credential it echoes masked. Null when there is none, or when body_omitted is true."""
+    r"""The answer's body when it is UTF-8 text (JSON, text/* or XML), with any value of the vault credential or stored secret it echoes masked. Null when there is none, or when body_omitted is true."""
     body_bytes: int
     r"""Size of the answer's body as received."""
     body_omitted: bool
@@ -44,7 +44,7 @@ class HTTPRequestResult(BaseModel):
     r"""Media type of the answer's body, without parameters. Null when the server named none."""
 
     body: Nullable[str]
-    r"""The answer's body when it is UTF-8 text (JSON, text/* or XML), with any value of the vault credential it echoes masked. Null when there is none, or when body_omitted is true."""
+    r"""The answer's body when it is UTF-8 text (JSON, text/* or XML), with any value of the vault credential or stored secret it echoes masked. Null when there is none, or when body_omitted is true."""
 
     body_bytes: int
     r"""Size of the answer's body as received."""

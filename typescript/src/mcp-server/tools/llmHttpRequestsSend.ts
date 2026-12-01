@@ -14,7 +14,7 @@ export const tool$llmHttpRequestsSend: ToolDefinition<typeof args> = {
   name: "llm-http-requests-send",
   description: `Send HTTP request
 
-Sends one HTTP request for the caller and returns the server's status and body. The request goes to public addresses only, under the team's network policy, with no redirects followed, and can authenticate with the caller's own credential from the MCP credential vault, which is only ever sent to the origin it was stored for. An organization tool policy that denies or holds \`openapi\` tools refuses the request. Any status the server answers with is a 200 here; an error means the request could not be made, or its answer could not be passed on.`,
+Sends one HTTP request for the caller and returns the server's status and body. The request goes to public addresses only, under the team's network policy, with no redirects followed. It can authenticate with the caller's own credential from the MCP credential vault, which is only ever sent to the origin it was stored for, or with one of the caller's stored secrets, which is only ever sent over HTTPS to the host it was stored for. An organization tool policy that denies or holds \`openapi\` tools refuses the request. Any status the server answers with is a 200 here; an error means the request could not be made, or its answer could not be passed on.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmHttpRequestsSend(

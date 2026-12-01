@@ -27,7 +27,7 @@ export type SendHttpRequestRequestMethod = ClosedEnum<
 >;
 
 /**
- * One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential.
+ * One HTTP request for the gateway to send: to a public address only, with no redirects followed, optionally authenticated with the caller's own vault credential or stored secret.
  */
 export type SendHttpRequestRequest = {
   /**
@@ -35,11 +35,11 @@ export type SendHttpRequestRequest = {
    */
   method: SendHttpRequestRequestMethod;
   /**
-   * Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url.
+   * Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain.
    */
   url: string;
   /**
-   * Request headers. A vault credential's headers replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault exists so they need not be.
+   * Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be.
    */
   headers?: { [k: string]: string } | undefined;
   /**
@@ -62,6 +62,18 @@ export type SendHttpRequestRequest = {
    * Credential of mcp_server_id to use, owned by the caller. Defaults to the server's newest active credential.
    */
   mcpCredentialId?: string | undefined;
+  /**
+   * Stored secret (/api/v1/llm/secrets) whose value authenticates the request, owned by the caller: an API key that needs no vault server. Its domain must be the host of url. Cannot be combined with mcp_server_id.
+   */
+  secretId?: string | undefined;
+  /**
+   * Header the secret's value is sent in. Defaults to Authorization. Requires secret_id.
+   */
+  secretHeader?: string | undefined;
+  /**
+   * Text sent before the secret's value in its header, exactly as given, an empty one included. Left out, it is "Bearer " when the header is Authorization and nothing for any other header, so store a key without its scheme: a stored value whose first word is followed by whitespace, as one with its scheme is, is refused there unless secret_prefix is given, an empty one to send it as stored. Requires secret_id.
+   */
+  secretPrefix?: string | undefined;
 };
 
 /** @internal */
@@ -90,12 +102,18 @@ export const SendHttpRequestRequest$inboundSchema: z.ZodType<
     timeout_seconds: z.number().int().default(30),
     mcp_server_id: z.string().optional(),
     mcp_credential_id: z.string().optional(),
+    secret_id: z.string().optional(),
+    secret_header: z.string().optional(),
+    secret_prefix: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "content_type": "contentType",
       "timeout_seconds": "timeoutSeconds",
       "mcp_server_id": "mcpServerId",
       "mcp_credential_id": "mcpCredentialId",
+      "secret_id": "secretId",
+      "secret_header": "secretHeader",
+      "secret_prefix": "secretPrefix",
     });
   })
 );
@@ -109,6 +127,9 @@ export type SendHttpRequestRequest$Outbound = {
   timeout_seconds: number;
   mcp_server_id?: string | undefined;
   mcp_credential_id?: string | undefined;
+  secret_id?: string | undefined;
+  secret_header?: string | undefined;
+  secret_prefix?: string | undefined;
 };
 
 /** @internal */
@@ -126,12 +147,18 @@ export const SendHttpRequestRequest$outboundSchema: z.ZodType<
     timeoutSeconds: z.number().int().default(30),
     mcpServerId: z.string().optional(),
     mcpCredentialId: z.string().optional(),
+    secretId: z.string().optional(),
+    secretHeader: z.string().optional(),
+    secretPrefix: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       contentType: "content_type",
       timeoutSeconds: "timeout_seconds",
       mcpServerId: "mcp_server_id",
       mcpCredentialId: "mcp_credential_id",
+      secretId: "secret_id",
+      secretHeader: "secret_header",
+      secretPrefix: "secret_prefix",
     });
   })
 );

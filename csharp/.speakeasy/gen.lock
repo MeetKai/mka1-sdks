@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: f5a5f05ef7c1100808c673b5b015651e
+  docChecksum: ca9f18b683fd11051b55c0363c863f16
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.11.239
-  configChecksum: 8058671cf0ced7c1f55c9a0e013b562a
+  releaseVersion: 0.11.240
+  configChecksum: a48cf841f148b01640aae5866a0f360d
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 931ae470-e283-4dcf-8702-3bfa2ae53253
-  pristine_commit_hash: 446ebb40513ae796ca9a4512f285e42589781d14
-  pristine_tree_hash: 734c8a9114d3b8811a4d929d360135b628700a57
+  generation_id: 5fe80882-e059-4e66-8456-641d6517acc6
+  pristine_commit_hash: 25e9d4ec6c3edf971081184de206a1c6f649298d
+  pristine_tree_hash: a0f3ff61f8c2b1494dd163ba7fde175750d17c6a
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -241,8 +241,8 @@ trackedFiles:
     pristine_git_object: aba7f7203880d8592a56411369f2984ade4c30ee
   src/MeetKai/MKA1/HttpRequests.cs:
     id: d30c2fd0e13f
-    last_write_checksum: sha1:6b99f03d788c5cc6fb386a4b63310ed927a33d10
-    pristine_git_object: 8ab47dd72a58d12d7c552efffc69cdc8d9457317
+    last_write_checksum: sha1:280c0d2b9f0b8dccf87f664df6f47b5d209d2e18
+    pristine_git_object: 8a796d50fdebda985d1aee9903366f47908cfce1
   src/MeetKai/MKA1/Images.cs:
     id: 0c71a0afbc60
     last_write_checksum: sha1:26800c676e953161fb4a34204d77302c3d4fd2e1
@@ -273,8 +273,8 @@ trackedFiles:
     pristine_git_object: c199dffa085870f2147de1b1bc0141dd1a9c1c60
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:8471c9139750c07d0eb1b48b1fb33112865970d6
-    pristine_git_object: 3774f9d5efed46e45183b98c2eb370fbf3600510
+    last_write_checksum: sha1:10c27f3cb3644b3bc2fbe308ef249e91df7dc8bb
+    pristine_git_object: 0f97069beb3f29984f4311f0ca3f2ae8bab69b2a
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
@@ -329,8 +329,8 @@ trackedFiles:
     pristine_git_object: 274c2d55a9af93d843a49158da805a8c7487968a
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:786225f2c2886dd23f66ad7fef24999fca9221bf
-    pristine_git_object: ad832c76c86f7611800675ec6ebe9a9bef6d7e10
+    last_write_checksum: sha1:1b7a0e805e598c7728428d48f4f2020ebea6ef13
+    pristine_git_object: 4a017bcc829b8fe54170d5970aac48a259817391
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
@@ -3697,8 +3697,8 @@ trackedFiles:
     pristine_git_object: 29f665a097cd0db18947144bea70efb1eed15256
   src/MeetKai/MKA1/Types/Components/HttpRequestResult.cs:
     id: a9f785c6782c
-    last_write_checksum: sha1:c0d5c734167e4cc7a99f9f49153819868e39ebb6
-    pristine_git_object: fab442d3d61d732243155174f946141225cd7e0b
+    last_write_checksum: sha1:f311388eb942daef5d1dec3f45ca9e1c3825f289
+    pristine_git_object: 544117e668843d1d3bbcd64c4f1998155a778715
   src/MeetKai/MKA1/Types/Components/ImageGenerationCall.cs:
     id: 48472d273e80
     last_write_checksum: sha1:abece38ce564c16f8bbd75db5590129f8035bac4
@@ -5901,8 +5901,8 @@ trackedFiles:
     pristine_git_object: 5de6c2b2133a5a21a10dd666f3dbbb42f02a2c88
   src/MeetKai/MKA1/Types/Components/SendHttpRequestRequest.cs:
     id: 7e326a00a5a1
-    last_write_checksum: sha1:322c2380a1747c6777a8c876ae7650b77dd25fb8
-    pristine_git_object: db626667fa5d4e06083a825f5ba2947f09bfafda
+    last_write_checksum: sha1:c5f677a607d4c8c7adc587ac962bd5ed38fe3a1c
+    pristine_git_object: 25cf481871bb53d84a4a25dab492be846184cef1
   src/MeetKai/MKA1/Types/Components/SendHttpRequestRequestMethod.cs:
     id: 660bebcb7a54
     last_write_checksum: sha1:ca91b02bbb443eedf3ec56aa97dedace5e06e495
@@ -18277,8 +18277,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:07571ff000b07af539358d6eff930de95861f269
-    pristine_git_object: 429daa9caa053b9b933c38202fd65b180a81d3de
+    last_write_checksum: sha1:848a4e7a1c71e3ff249d868b6d072311d653fde1
+    pristine_git_object: 9c121f8e613ab00ff9d922c428a9a86853a343ce
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -26851,14 +26851,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Csharp SDK Changes:
-  * `Sdk.Auth.Teams.AttachGroup()`: **Added**
-  * `Sdk.Auth.Teams.ListGroups()`: **Added**
-  * `Sdk.Auth.Teams.DetachGroup()`: **Added**
-  * `Sdk.Auth.Groups.Create()`: **Added**
-  * `Sdk.Auth.Groups.List()`: **Added**
-  * `Sdk.Auth.Groups.Get()`: **Added**
-  * `Sdk.Auth.Groups.Update()`: **Added**
-  * `Sdk.Auth.Groups.Delete()`: **Added**
-  * `Sdk.Auth.Groups.AddUser()`: **Added**
-  * `Sdk.Auth.Groups.ListUsers()`: **Added**
-  * `Sdk.Auth.Groups.RemoveUser()`: **Added**
+  * `Sdk.Llm.HttpRequests.Send()`:  `request.body` **Changed**
