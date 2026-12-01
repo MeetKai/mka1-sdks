@@ -1,0 +1,10 @@
+# RecalibrateQualityMonitorRequest
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `Mode`                                                                                          | [*components.QualityMonitorBaselineMode](../../models/components/qualitymonitorbaselinemode.md) | :heavy_minus_sign:                                                                              | N/A                                                                                             |
+| `FixedBaseline`                                                                                 | map[string]`float64`                                                                            | :heavy_minus_sign:                                                                              | N/A                                                                                             |
+| `FixedBaselineScore`                                                                            | `*float64`                                                                                      | :heavy_minus_sign:                                                                              | N/A                                                                                             |

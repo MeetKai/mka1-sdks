@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.11.241 — 2026-12-01
+### Other changes
+* `Sdk.Llm.Evals.ListQualityMonitorEvaluators()`: Added
+* `Sdk.Llm.Evals.ListAllQualityDriftAlerts()`: Added
+* `Sdk.Llm.Evals.ListQualityMonitors()`: Added
+* `Sdk.Llm.Evals.CreateQualityMonitor()`: Added
+* `Sdk.Llm.Evals.GetQualityMonitor()`: Added
+* `Sdk.Llm.Evals.UpdateQualityMonitor()`: Added
+* `Sdk.Llm.Evals.DeleteQualityMonitor()`: Added
+* `Sdk.Llm.Evals.EvaluateQualityMonitor()`: Added
+* `Sdk.Llm.Evals.RecalibrateQualityMonitor()`: Added
+* `Sdk.Llm.Evals.ListQualityMonitorSamples()`: Added
+* `Sdk.Llm.Evals.ListQualityMonitorAlerts()`: Added
+* `Sdk.Llm.Evals.UpdateQualityDriftAlert()`: Added
+
 ## v0.11.240 — 2026-12-01
 ### Other changes
 * `Sdk.Llm.HttpRequests.Send()`: `request.body` Changed

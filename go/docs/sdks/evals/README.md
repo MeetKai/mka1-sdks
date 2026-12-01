@@ -9,6 +9,18 @@
 * [GetErrorAnalysis](#geterroranalysis) - Get an error analysis
 * [DeleteErrorAnalysis](#deleteerroranalysis) - Delete an error analysis
 * [ListErrorAnalyzers](#listerroranalyzers) - List the analyzer models an error analysis may use
+* [ListQualityMonitorEvaluators](#listqualitymonitorevaluators) - List built-in reference-free quality monitor evaluators
+* [ListAllQualityDriftAlerts](#listallqualitydriftalerts) - List quality drift alerts across visible monitors
+* [ListQualityMonitors](#listqualitymonitors) - List production quality monitors
+* [CreateQualityMonitor](#createqualitymonitor) - Create a production quality monitor
+* [GetQualityMonitor](#getqualitymonitor) - Get a production quality monitor
+* [UpdateQualityMonitor](#updatequalitymonitor) - Update a production quality monitor
+* [DeleteQualityMonitor](#deletequalitymonitor) - Delete a production quality monitor
+* [EvaluateQualityMonitor](#evaluatequalitymonitor) - Score pending samples and evaluate drift immediately
+* [RecalibrateQualityMonitor](#recalibratequalitymonitor) - Recalibrate a quality monitor baseline
+* [ListQualityMonitorSamples](#listqualitymonitorsamples) - List sampled interactions for a quality monitor
+* [ListQualityMonitorAlerts](#listqualitymonitoralerts) - List drift alerts for a quality monitor
+* [UpdateQualityDriftAlert](#updatequalitydriftalert) - Acknowledge or resolve a quality drift alert
 * [GetRedTeamCatalog](#getredteamcatalog) - List red-teaming risk categories and languages
 * [CreateRedTeamSuite](#createredteamsuite) - Create a tenant red-teaming suite for a saved agent
 * [CreateSuite](#createsuite) - Create an eval suite
@@ -310,6 +322,668 @@ func main() {
 ### Response
 
 **[*operations.ListEvalErrorAnalyzersResponse](../../models/operations/listevalerroranalyzersresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListQualityMonitorEvaluators
+
+Returns the catalog of built-in reference-free evaluators available for live traffic quality monitoring.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listQualityMonitorEvaluators" method="get" path="/api/v1/llm/evals/monitors/evaluators" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.ListQualityMonitorEvaluators(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorEvaluatorCatalog != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.ListQualityMonitorEvaluatorsResponse](../../models/operations/listqualitymonitorevaluatorsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListAllQualityDriftAlerts
+
+Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAllQualityDriftAlerts" method="get" path="/api/v1/llm/evals/monitors/alerts" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.ListAllQualityDriftAlerts(ctx, mka1.Pointer[int64](20), nil, nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityDriftAlertList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                 | Type                                                                                      | Required                                                                                  | Description                                                                               |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `ctx`                                                                                     | [context.Context](https://pkg.go.dev/context#Context)                                     | :heavy_check_mark:                                                                        | The context to use for the request.                                                       |
+| `limit`                                                                                   | `*int64`                                                                                  | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `after`                                                                                   | `*string`                                                                                 | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `status`                                                                                  | [*components.QualityDriftAlertStatus](../../models/components/qualitydriftalertstatus.md) | :heavy_minus_sign:                                                                        | N/A                                                                                       |
+| `xOnBehalfOf`                                                                             | `*string`                                                                                 | :heavy_minus_sign:                                                                        | Optional external end-user identifier forwarded by the API gateway.                       |
+| `opts`                                                                                    | [][operations.Option](../../models/operations/option.md)                                  | :heavy_minus_sign:                                                                        | The options for this request.                                                             |
+
+### Response
+
+**[*operations.ListAllQualityDriftAlertsResponse](../../models/operations/listallqualitydriftalertsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListQualityMonitors
+
+Lists opt-in live-traffic quality monitors visible to the caller with current drift status and daily budget utilization.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listQualityMonitors" method="get" path="/api/v1/llm/evals/monitors" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.ListQualityMonitors(ctx, operations.ListQualityMonitorsRequest{})
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `request`                                                                                      | [operations.ListQualityMonitorsRequest](../../models/operations/listqualitymonitorsrequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.ListQualityMonitorsResponse](../../models/operations/listqualitymonitorsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## CreateQualityMonitor
+
+Creates an opt-in live-traffic quality monitor with sampling, privacy, cost, baseline, drift threshold, and notification controls. Requests with `store: false` are never sampled. Organization-wide monitors (`scope: "org"`) require organization admin privileges.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createQualityMonitor" method="post" path="/api/v1/llm/evals/monitors" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.CreateQualityMonitor(ctx, components.CreateQualityMonitorRequest{
+        Name: "Support agent live quality",
+        TargetAgentID: optionalnullable.From(mka1.Pointer("agt_123456")),
+        APISurfaces: []components.QualityMonitorAPISurface{
+            components.QualityMonitorAPISurfaceResponses,
+        },
+        Evaluators: []components.QualityMonitorEvaluatorSpec{
+            components.CreateQualityMonitorEvaluatorSpecBuiltin(
+                components.QualityMonitorBuiltinEvaluatorSpec{
+                    ID: components.BuiltinQualityEvaluatorIDHelpfulnessRelevance,
+                },
+            ),
+        },
+        SampleRate: mka1.Pointer[float64](0.1),
+        PayloadRetention: components.QualityMonitorPayloadRetentionScoresOnly.ToPointer(),
+        BaselineMode: components.QualityMonitorBaselineModeAuto.ToPointer(),
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `body`                                                                                           | [components.CreateQualityMonitorRequest](../../models/components/createqualitymonitorrequest.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.CreateQualityMonitorResponse](../../models/operations/createqualitymonitorresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## GetQualityMonitor
+
+Returns a quality monitor with its calibrated baselines, current metric states, recent drift alerts, and score time series.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getQualityMonitor" method="get" path="/api/v1/llm/evals/monitors/{monitor_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.GetQualityMonitor(ctx, "qmon_aa87e2b1112a455b8deabed7", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorDetail != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `monitorID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | qmon_aa87e2b1112a455b8deabed7                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.GetQualityMonitorResponse](../../models/operations/getqualitymonitorresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## UpdateQualityMonitor
+
+Updates sampling, evaluator, privacy, cost, baseline, threshold, or notification settings for a quality monitor.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateQualityMonitor" method="patch" path="/api/v1/llm/evals/monitors/{monitor_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.UpdateQualityMonitor(ctx, "qmon_aa87e2b1112a455b8deabed7", components.UpdateQualityMonitorRequest{
+        MaxSamplesPerDay: mka1.Pointer[int64](300),
+        MaxDrop: mka1.Pointer[float64](0.12),
+        Enabled: mka1.Pointer(true),
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      | Example                                                                                          |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |                                                                                                  |
+| `monitorID`                                                                                      | `string`                                                                                         | :heavy_check_mark:                                                                               | N/A                                                                                              | qmon_aa87e2b1112a455b8deabed7                                                                    |
+| `body`                                                                                           | [components.UpdateQualityMonitorRequest](../../models/components/updatequalitymonitorrequest.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |                                                                                                  |
+| `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |                                                                                                  |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |                                                                                                  |
+
+### Response
+
+**[*operations.UpdateQualityMonitorResponse](../../models/operations/updatequalitymonitorresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## DeleteQualityMonitor
+
+Soft-deletes a quality monitor, clears stored sample previews, skips pending samples, and stops live sampling as caches expire.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteQualityMonitor" method="delete" path="/api/v1/llm/evals/monitors/{monitor_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.DeleteQualityMonitor(ctx, "qmon_aa87e2b1112a455b8deabed7", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorDeletedObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `monitorID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | qmon_aa87e2b1112a455b8deabed7                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.DeleteQualityMonitorResponse](../../models/operations/deletequalitymonitorresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## EvaluateQualityMonitor
+
+Runs one bounded immediate scoring (up to 10 pending samples) and drift-evaluation pass for an active monitor instead of waiting for the background worker tick.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="evaluateQualityMonitor" method="post" path="/api/v1/llm/evals/monitors/{monitor_id}/evaluate" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.EvaluateQualityMonitor(ctx, "qmon_aa87e2b1112a455b8deabed7", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.EvaluateQualityMonitorResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `monitorID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | qmon_aa87e2b1112a455b8deabed7                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.EvaluateQualityMonitorResponse](../../models/operations/evaluatequalitymonitorresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## RecalibrateQualityMonitor
+
+Resets the monitor baseline to either a new fixed score or a fresh auto-calibration from subsequent scored samples, resolving active and acknowledged drift alerts.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="recalibrateQualityMonitor" method="post" path="/api/v1/llm/evals/monitors/{monitor_id}/recalibrate" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.RecalibrateQualityMonitor(ctx, "qmon_aa87e2b1112a455b8deabed7", components.RecalibrateQualityMonitorRequest{
+        Mode: components.QualityMonitorBaselineModeAuto.ToPointer(),
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |                                                                                                            |
+| `monitorID`                                                                                                | `string`                                                                                                   | :heavy_check_mark:                                                                                         | N/A                                                                                                        | qmon_aa87e2b1112a455b8deabed7                                                                              |
+| `body`                                                                                                     | [components.RecalibrateQualityMonitorRequest](../../models/components/recalibratequalitymonitorrequest.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |                                                                                                            |
+| `xOnBehalfOf`                                                                                              | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional external end-user identifier forwarded by the API gateway.                                        |                                                                                                            |
+| `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |                                                                                                            |
+
+### Response
+
+**[*operations.RecalibrateQualityMonitorResponse](../../models/operations/recalibratequalitymonitorresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListQualityMonitorSamples
+
+Lists sampled live interactions and their scores. When `payload_retention` is `scores_only`, input and output previews are always null.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listQualityMonitorSamples" method="get" path="/api/v1/llm/evals/monitors/{monitor_id}/samples" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.ListQualityMonitorSamples(ctx, operations.ListQualityMonitorSamplesRequest{
+        MonitorID: "qmon_aa87e2b1112a455b8deabed7",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityMonitorSampleList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                  | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |
+| `request`                                                                                                  | [operations.ListQualityMonitorSamplesRequest](../../models/operations/listqualitymonitorsamplesrequest.md) | :heavy_check_mark:                                                                                         | The request object to use for the request.                                                                 |
+| `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
+
+### Response
+
+**[*operations.ListQualityMonitorSamplesResponse](../../models/operations/listqualitymonitorsamplesresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListQualityMonitorAlerts
+
+Lists tenant-visible drift alerts raised for one quality monitor, newest first.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listQualityMonitorAlerts" method="get" path="/api/v1/llm/evals/monitors/{monitor_id}/alerts" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.ListQualityMonitorAlerts(ctx, operations.ListQualityMonitorAlertsRequest{
+        MonitorID: "qmon_aa87e2b1112a455b8deabed7",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityDriftAlertList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.ListQualityMonitorAlertsRequest](../../models/operations/listqualitymonitoralertsrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.ListQualityMonitorAlertsResponse](../../models/operations/listqualitymonitoralertsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## UpdateQualityDriftAlert
+
+Marks an active drift alert as acknowledged or resolved.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateQualityDriftAlert" method="patch" path="/api/v1/llm/evals/monitors/{monitor_id}/alerts/{alert_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.UpdateQualityDriftAlert(ctx, "qmon_aa87e2b1112a455b8deabed7", "qalert_aa87e2b1112a455b8deabed7", components.UpdateQualityDriftAlertRequest{
+        Status: components.UpdateQualityDriftAlertRequestStatusAcknowledged,
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.QualityDriftAlertObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            | Example                                                                                                |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |                                                                                                        |
+| `monitorID`                                                                                            | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    | qmon_aa87e2b1112a455b8deabed7                                                                          |
+| `alertID`                                                                                              | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    | qalert_aa87e2b1112a455b8deabed7                                                                        |
+| `body`                                                                                                 | [components.UpdateQualityDriftAlertRequest](../../models/components/updatequalitydriftalertrequest.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |                                                                                                        |
+| `xOnBehalfOf`                                                                                          | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                    |                                                                                                        |
+| `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |                                                                                                        |
+
+### Response
+
+**[*operations.UpdateQualityDriftAlertResponse](../../models/operations/updatequalitydriftalertresponse.md), error**
 
 ### Errors
 

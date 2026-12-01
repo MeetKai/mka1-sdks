@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.12.213 — 2026-12-01
+### Other changes
+* `sdk.llm.evals.list_quality_monitor_evaluators()`: Added
+* `sdk.llm.evals.list_all_quality_drift_alerts()`: Added
+* `sdk.llm.evals.list_quality_monitors()`: Added
+* `sdk.llm.evals.create_quality_monitor()`: Added
+* `sdk.llm.evals.get_quality_monitor()`: Added
+* `sdk.llm.evals.update_quality_monitor()`: Added
+* `sdk.llm.evals.delete_quality_monitor()`: Added
+* `sdk.llm.evals.evaluate_quality_monitor()`: Added
+* `sdk.llm.evals.recalibrate_quality_monitor()`: Added
+* `sdk.llm.evals.list_quality_monitor_samples()`: Added
+* `sdk.llm.evals.list_quality_monitor_alerts()`: Added
+* `sdk.llm.evals.update_quality_drift_alert()`: Added
+
 ## v0.12.212 — 2026-12-01
 ### Other changes
 * `sdk.llm.http_requests.send()`: `request` Changed

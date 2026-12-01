@@ -5,6 +5,7 @@
 import { llmEvalsAppendAgentTrials } from "../funcs/llmEvalsAppendAgentTrials.js";
 import { llmEvalsCancelRun } from "../funcs/llmEvalsCancelRun.js";
 import { llmEvalsCreateErrorAnalysis } from "../funcs/llmEvalsCreateErrorAnalysis.js";
+import { llmEvalsCreateQualityMonitor } from "../funcs/llmEvalsCreateQualityMonitor.js";
 import { llmEvalsCreateRedTeamSuite } from "../funcs/llmEvalsCreateRedTeamSuite.js";
 import { llmEvalsCreateRun } from "../funcs/llmEvalsCreateRun.js";
 import { llmEvalsCreateSchedule } from "../funcs/llmEvalsCreateSchedule.js";
@@ -12,12 +13,15 @@ import { llmEvalsCreateSuite } from "../funcs/llmEvalsCreateSuite.js";
 import { llmEvalsCreateSuiteShare } from "../funcs/llmEvalsCreateSuiteShare.js";
 import { llmEvalsCreateSuiteVersion } from "../funcs/llmEvalsCreateSuiteVersion.js";
 import { llmEvalsDeleteErrorAnalysis } from "../funcs/llmEvalsDeleteErrorAnalysis.js";
+import { llmEvalsDeleteQualityMonitor } from "../funcs/llmEvalsDeleteQualityMonitor.js";
 import { llmEvalsDeleteRun } from "../funcs/llmEvalsDeleteRun.js";
 import { llmEvalsDeleteSchedule } from "../funcs/llmEvalsDeleteSchedule.js";
 import { llmEvalsDeleteSuite } from "../funcs/llmEvalsDeleteSuite.js";
 import { llmEvalsDeleteSuiteShare } from "../funcs/llmEvalsDeleteSuiteShare.js";
+import { llmEvalsEvaluateQualityMonitor } from "../funcs/llmEvalsEvaluateQualityMonitor.js";
 import { llmEvalsGetArtifacts } from "../funcs/llmEvalsGetArtifacts.js";
 import { llmEvalsGetErrorAnalysis } from "../funcs/llmEvalsGetErrorAnalysis.js";
+import { llmEvalsGetQualityMonitor } from "../funcs/llmEvalsGetQualityMonitor.js";
 import { llmEvalsGetRedTeamCatalog } from "../funcs/llmEvalsGetRedTeamCatalog.js";
 import { llmEvalsGetRun } from "../funcs/llmEvalsGetRun.js";
 import { llmEvalsGetRunOverview } from "../funcs/llmEvalsGetRunOverview.js";
@@ -29,8 +33,13 @@ import { llmEvalsGetSuiteLeaderboard } from "../funcs/llmEvalsGetSuiteLeaderboar
 import { llmEvalsGetSuiteVersion } from "../funcs/llmEvalsGetSuiteVersion.js";
 import { llmEvalsImportAgentRun } from "../funcs/llmEvalsImportAgentRun.js";
 import { llmEvalsImportHistoricalResults } from "../funcs/llmEvalsImportHistoricalResults.js";
+import { llmEvalsListAllQualityDriftAlerts } from "../funcs/llmEvalsListAllQualityDriftAlerts.js";
 import { llmEvalsListErrorAnalyses } from "../funcs/llmEvalsListErrorAnalyses.js";
 import { llmEvalsListErrorAnalyzers } from "../funcs/llmEvalsListErrorAnalyzers.js";
+import { llmEvalsListQualityMonitorAlerts } from "../funcs/llmEvalsListQualityMonitorAlerts.js";
+import { llmEvalsListQualityMonitorEvaluators } from "../funcs/llmEvalsListQualityMonitorEvaluators.js";
+import { llmEvalsListQualityMonitors } from "../funcs/llmEvalsListQualityMonitors.js";
+import { llmEvalsListQualityMonitorSamples } from "../funcs/llmEvalsListQualityMonitorSamples.js";
 import { llmEvalsListRuns } from "../funcs/llmEvalsListRuns.js";
 import { llmEvalsListSamples } from "../funcs/llmEvalsListSamples.js";
 import { llmEvalsListScheduleRuns } from "../funcs/llmEvalsListScheduleRuns.js";
@@ -40,9 +49,12 @@ import { llmEvalsListSuites } from "../funcs/llmEvalsListSuites.js";
 import { llmEvalsListSuiteShares } from "../funcs/llmEvalsListSuiteShares.js";
 import { llmEvalsListSuiteVersions } from "../funcs/llmEvalsListSuiteVersions.js";
 import { llmEvalsMeasureSuiteTokens } from "../funcs/llmEvalsMeasureSuiteTokens.js";
+import { llmEvalsRecalibrateQualityMonitor } from "../funcs/llmEvalsRecalibrateQualityMonitor.js";
 import { llmEvalsRerunFailedSamples } from "../funcs/llmEvalsRerunFailedSamples.js";
 import { llmEvalsRetryFailedRun } from "../funcs/llmEvalsRetryFailedRun.js";
 import { llmEvalsTriggerSchedule } from "../funcs/llmEvalsTriggerSchedule.js";
+import { llmEvalsUpdateQualityDriftAlert } from "../funcs/llmEvalsUpdateQualityDriftAlert.js";
+import { llmEvalsUpdateQualityMonitor } from "../funcs/llmEvalsUpdateQualityMonitor.js";
 import { llmEvalsUpdateSchedule } from "../funcs/llmEvalsUpdateSchedule.js";
 import { llmEvalsUploadSampleTrajectory } from "../funcs/llmEvalsUploadSampleTrajectory.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -130,6 +142,210 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.EvalErrorAnalyzerList> {
     return unwrapAsync(llmEvalsListErrorAnalyzers(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List built-in reference-free quality monitor evaluators
+   *
+   * @remarks
+   * Returns the catalog of built-in reference-free evaluators available for live traffic quality monitoring.
+   */
+  async listQualityMonitorEvaluators(
+    request: operations.ListQualityMonitorEvaluatorsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorEvaluatorCatalog> {
+    return unwrapAsync(llmEvalsListQualityMonitorEvaluators(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List quality drift alerts across visible monitors
+   *
+   * @remarks
+   * Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.
+   */
+  async listAllQualityDriftAlerts(
+    request: operations.ListAllQualityDriftAlertsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityDriftAlertList> {
+    return unwrapAsync(llmEvalsListAllQualityDriftAlerts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List production quality monitors
+   *
+   * @remarks
+   * Lists opt-in live-traffic quality monitors visible to the caller with current drift status and daily budget utilization.
+   */
+  async listQualityMonitors(
+    request: operations.ListQualityMonitorsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorList> {
+    return unwrapAsync(llmEvalsListQualityMonitors(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a production quality monitor
+   *
+   * @remarks
+   * Creates an opt-in live-traffic quality monitor with sampling, privacy, cost, baseline, drift threshold, and notification controls. Requests with `store: false` are never sampled. Organization-wide monitors (`scope: "org"`) require organization admin privileges.
+   */
+  async createQualityMonitor(
+    request: operations.CreateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorObject> {
+    return unwrapAsync(llmEvalsCreateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a production quality monitor
+   *
+   * @remarks
+   * Returns a quality monitor with its calibrated baselines, current metric states, recent drift alerts, and score time series.
+   */
+  async getQualityMonitor(
+    request: operations.GetQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorDetail> {
+    return unwrapAsync(llmEvalsGetQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a production quality monitor
+   *
+   * @remarks
+   * Updates sampling, evaluator, privacy, cost, baseline, threshold, or notification settings for a quality monitor.
+   */
+  async updateQualityMonitor(
+    request: operations.UpdateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorObject> {
+    return unwrapAsync(llmEvalsUpdateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a production quality monitor
+   *
+   * @remarks
+   * Soft-deletes a quality monitor, clears stored sample previews, skips pending samples, and stops live sampling as caches expire.
+   */
+  async deleteQualityMonitor(
+    request: operations.DeleteQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorDeletedObject> {
+    return unwrapAsync(llmEvalsDeleteQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Score pending samples and evaluate drift immediately
+   *
+   * @remarks
+   * Runs one bounded immediate scoring (up to 10 pending samples) and drift-evaluation pass for an active monitor instead of waiting for the background worker tick.
+   */
+  async evaluateQualityMonitor(
+    request: operations.EvaluateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.EvaluateQualityMonitorResponse> {
+    return unwrapAsync(llmEvalsEvaluateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Recalibrate a quality monitor baseline
+   *
+   * @remarks
+   * Resets the monitor baseline to either a new fixed score or a fresh auto-calibration from subsequent scored samples, resolving active and acknowledged drift alerts.
+   */
+  async recalibrateQualityMonitor(
+    request: operations.RecalibrateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorObject> {
+    return unwrapAsync(llmEvalsRecalibrateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List sampled interactions for a quality monitor
+   *
+   * @remarks
+   * Lists sampled live interactions and their scores. When `payload_retention` is `scores_only`, input and output previews are always null.
+   */
+  async listQualityMonitorSamples(
+    request: operations.ListQualityMonitorSamplesRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorSampleList> {
+    return unwrapAsync(llmEvalsListQualityMonitorSamples(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List drift alerts for a quality monitor
+   *
+   * @remarks
+   * Lists tenant-visible drift alerts raised for one quality monitor, newest first.
+   */
+  async listQualityMonitorAlerts(
+    request: operations.ListQualityMonitorAlertsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityDriftAlertList> {
+    return unwrapAsync(llmEvalsListQualityMonitorAlerts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Acknowledge or resolve a quality drift alert
+   *
+   * @remarks
+   * Marks an active drift alert as acknowledged or resolved.
+   */
+  async updateQualityDriftAlert(
+    request: operations.UpdateQualityDriftAlertRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityDriftAlertObject> {
+    return unwrapAsync(llmEvalsUpdateQualityDriftAlert(
       this,
       request,
       options,

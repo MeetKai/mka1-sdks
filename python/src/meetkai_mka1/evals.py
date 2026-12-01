@@ -1113,6 +1113,2974 @@ class Evals(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def list_quality_monitor_evaluators(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorEvaluatorCatalog:
+        r"""List built-in reference-free quality monitor evaluators
+
+        Returns the catalog of built-in reference-free evaluators available for live traffic quality monitoring.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorEvaluatorsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/evaluators",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitorEvaluators",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models_.QualityMonitorEvaluatorCatalog, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_quality_monitor_evaluators_async(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorEvaluatorCatalog:
+        r"""List built-in reference-free quality monitor evaluators
+
+        Returns the catalog of built-in reference-free evaluators available for live traffic quality monitoring.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorEvaluatorsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/evaluators",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitorEvaluators",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models_.QualityMonitorEvaluatorCatalog, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_all_quality_drift_alerts(
+        self,
+        *,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityDriftAlertStatus] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityDriftAlertList:
+        r"""List quality drift alerts across visible monitors
+
+        Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param limit:
+        :param after:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListAllQualityDriftAlertsRequest(
+            limit=limit,
+            after=after,
+            status=status,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/alerts",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listAllQualityDriftAlerts",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityDriftAlertList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_all_quality_drift_alerts_async(
+        self,
+        *,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityDriftAlertStatus] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityDriftAlertList:
+        r"""List quality drift alerts across visible monitors
+
+        Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param limit:
+        :param after:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListAllQualityDriftAlertsRequest(
+            limit=limit,
+            after=after,
+            status=status,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/alerts",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listAllQualityDriftAlerts",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityDriftAlertList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_quality_monitors(
+        self,
+        *,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityMonitorStatus] = None,
+        target_agent_id: Optional[str] = None,
+        target_model: Optional[str] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorList:
+        r"""List production quality monitors
+
+        Lists opt-in live-traffic quality monitors visible to the caller with current drift status and daily budget utilization.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param limit:
+        :param after:
+        :param status:
+        :param target_agent_id:
+        :param target_model:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorsRequest(
+            limit=limit,
+            after=after,
+            status=status,
+            target_agent_id=target_agent_id,
+            target_model=target_model,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/monitors",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitors",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_quality_monitors_async(
+        self,
+        *,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityMonitorStatus] = None,
+        target_agent_id: Optional[str] = None,
+        target_model: Optional[str] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorList:
+        r"""List production quality monitors
+
+        Lists opt-in live-traffic quality monitors visible to the caller with current drift status and daily budget utilization.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param limit:
+        :param after:
+        :param status:
+        :param target_agent_id:
+        :param target_model:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorsRequest(
+            limit=limit,
+            after=after,
+            status=status,
+            target_agent_id=target_agent_id,
+            target_model=target_model,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/monitors",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitors",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_quality_monitor(
+        self,
+        *,
+        name: str,
+        evaluators: Union[
+            Iterable[models_.QualityMonitorEvaluatorSpec],
+            Iterable[models_.QualityMonitorEvaluatorSpecTypedDict],
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        description: Optional[str] = None,
+        scope: Optional[models_.QualityMonitorScope] = None,
+        target_agent_id: OptionalNullable[str] = UNSET,
+        target_model: OptionalNullable[str] = UNSET,
+        api_surfaces: Optional[Iterable[models_.QualityMonitorAPISurface]] = None,
+        judge_model: OptionalNullable[str] = UNSET,
+        sample_rate: Optional[float] = 0.05,
+        max_samples_per_day: Optional[int] = 200,
+        max_daily_cost_usd: OptionalNullable[float] = UNSET,
+        max_judge_tokens_per_day: OptionalNullable[int] = UNSET,
+        max_input_chars: Optional[int] = 4000,
+        max_output_chars: Optional[int] = 4000,
+        redact_secrets: Optional[bool] = True,
+        payload_retention: Optional[models_.QualityMonitorPayloadRetention] = None,
+        retention_days: Optional[int] = 30,
+        baseline_mode: Optional[models_.QualityMonitorBaselineMode] = None,
+        baseline_min_samples: Optional[int] = 20,
+        fixed_baseline: Optional[Mapping[str, float]] = None,
+        fixed_baseline_score: Optional[float] = None,
+        window_minutes: Optional[int] = 1440,
+        min_samples: Optional[int] = 10,
+        max_drop: Optional[float] = 0.15,
+        min_score: OptionalNullable[float] = UNSET,
+        cooldown_minutes: Optional[int] = 60,
+        notify_on_drift: Optional[bool] = True,
+        enabled: Optional[bool] = True,
+        metadata: Optional[Mapping[str, str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorObject:
+        r"""Create a production quality monitor
+
+        Creates an opt-in live-traffic quality monitor with sampling, privacy, cost, baseline, drift threshold, and notification controls. Requests with `store: false` are never sampled. Organization-wide monitors (`scope: \"org\"`) require organization admin privileges.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param name:
+        :param evaluators:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param description:
+        :param scope:
+        :param target_agent_id:
+        :param target_model:
+        :param api_surfaces:
+        :param judge_model:
+        :param sample_rate:
+        :param max_samples_per_day:
+        :param max_daily_cost_usd:
+        :param max_judge_tokens_per_day:
+        :param max_input_chars:
+        :param max_output_chars:
+        :param redact_secrets:
+        :param payload_retention:
+        :param retention_days:
+        :param baseline_mode:
+        :param baseline_min_samples:
+        :param fixed_baseline:
+        :param fixed_baseline_score:
+        :param window_minutes:
+        :param min_samples:
+        :param max_drop:
+        :param min_score:
+        :param cooldown_minutes:
+        :param notify_on_drift:
+        :param enabled:
+        :param metadata:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.CreateQualityMonitorRequestRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.CreateQualityMonitorRequest(
+                name=name,
+                description=description,
+                scope=scope,
+                target_agent_id=target_agent_id,
+                target_model=target_model,
+                api_surfaces=utils.unmarshal(
+                    api_surfaces, Optional[List[models_.QualityMonitorAPISurface]]
+                ),
+                evaluators=utils.get_pydantic_model(
+                    evaluators, List[models_.QualityMonitorEvaluatorSpec]
+                ),
+                judge_model=judge_model,
+                sample_rate=sample_rate,
+                max_samples_per_day=max_samples_per_day,
+                max_daily_cost_usd=max_daily_cost_usd,
+                max_judge_tokens_per_day=max_judge_tokens_per_day,
+                max_input_chars=max_input_chars,
+                max_output_chars=max_output_chars,
+                redact_secrets=redact_secrets,
+                payload_retention=payload_retention,
+                retention_days=retention_days,
+                baseline_mode=baseline_mode,
+                baseline_min_samples=baseline_min_samples,
+                fixed_baseline=utils.unmarshal(
+                    fixed_baseline, Optional[Dict[str, float]]
+                ),
+                fixed_baseline_score=fixed_baseline_score,
+                window_minutes=window_minutes,
+                min_samples=min_samples,
+                max_drop=max_drop,
+                min_score=min_score,
+                cooldown_minutes=cooldown_minutes,
+                notify_on_drift=notify_on_drift,
+                enabled=enabled,
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/llm/evals/monitors",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.CreateQualityMonitorRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_quality_monitor_async(
+        self,
+        *,
+        name: str,
+        evaluators: Union[
+            Iterable[models_.QualityMonitorEvaluatorSpec],
+            Iterable[models_.QualityMonitorEvaluatorSpecTypedDict],
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        description: Optional[str] = None,
+        scope: Optional[models_.QualityMonitorScope] = None,
+        target_agent_id: OptionalNullable[str] = UNSET,
+        target_model: OptionalNullable[str] = UNSET,
+        api_surfaces: Optional[Iterable[models_.QualityMonitorAPISurface]] = None,
+        judge_model: OptionalNullable[str] = UNSET,
+        sample_rate: Optional[float] = 0.05,
+        max_samples_per_day: Optional[int] = 200,
+        max_daily_cost_usd: OptionalNullable[float] = UNSET,
+        max_judge_tokens_per_day: OptionalNullable[int] = UNSET,
+        max_input_chars: Optional[int] = 4000,
+        max_output_chars: Optional[int] = 4000,
+        redact_secrets: Optional[bool] = True,
+        payload_retention: Optional[models_.QualityMonitorPayloadRetention] = None,
+        retention_days: Optional[int] = 30,
+        baseline_mode: Optional[models_.QualityMonitorBaselineMode] = None,
+        baseline_min_samples: Optional[int] = 20,
+        fixed_baseline: Optional[Mapping[str, float]] = None,
+        fixed_baseline_score: Optional[float] = None,
+        window_minutes: Optional[int] = 1440,
+        min_samples: Optional[int] = 10,
+        max_drop: Optional[float] = 0.15,
+        min_score: OptionalNullable[float] = UNSET,
+        cooldown_minutes: Optional[int] = 60,
+        notify_on_drift: Optional[bool] = True,
+        enabled: Optional[bool] = True,
+        metadata: Optional[Mapping[str, str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorObject:
+        r"""Create a production quality monitor
+
+        Creates an opt-in live-traffic quality monitor with sampling, privacy, cost, baseline, drift threshold, and notification controls. Requests with `store: false` are never sampled. Organization-wide monitors (`scope: \"org\"`) require organization admin privileges.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param name:
+        :param evaluators:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param description:
+        :param scope:
+        :param target_agent_id:
+        :param target_model:
+        :param api_surfaces:
+        :param judge_model:
+        :param sample_rate:
+        :param max_samples_per_day:
+        :param max_daily_cost_usd:
+        :param max_judge_tokens_per_day:
+        :param max_input_chars:
+        :param max_output_chars:
+        :param redact_secrets:
+        :param payload_retention:
+        :param retention_days:
+        :param baseline_mode:
+        :param baseline_min_samples:
+        :param fixed_baseline:
+        :param fixed_baseline_score:
+        :param window_minutes:
+        :param min_samples:
+        :param max_drop:
+        :param min_score:
+        :param cooldown_minutes:
+        :param notify_on_drift:
+        :param enabled:
+        :param metadata:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.CreateQualityMonitorRequestRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.CreateQualityMonitorRequest(
+                name=name,
+                description=description,
+                scope=scope,
+                target_agent_id=target_agent_id,
+                target_model=target_model,
+                api_surfaces=utils.unmarshal(
+                    api_surfaces, Optional[List[models_.QualityMonitorAPISurface]]
+                ),
+                evaluators=utils.get_pydantic_model(
+                    evaluators, List[models_.QualityMonitorEvaluatorSpec]
+                ),
+                judge_model=judge_model,
+                sample_rate=sample_rate,
+                max_samples_per_day=max_samples_per_day,
+                max_daily_cost_usd=max_daily_cost_usd,
+                max_judge_tokens_per_day=max_judge_tokens_per_day,
+                max_input_chars=max_input_chars,
+                max_output_chars=max_output_chars,
+                redact_secrets=redact_secrets,
+                payload_retention=payload_retention,
+                retention_days=retention_days,
+                baseline_mode=baseline_mode,
+                baseline_min_samples=baseline_min_samples,
+                fixed_baseline=utils.unmarshal(
+                    fixed_baseline, Optional[Dict[str, float]]
+                ),
+                fixed_baseline_score=fixed_baseline_score,
+                window_minutes=window_minutes,
+                min_samples=min_samples,
+                max_drop=max_drop,
+                min_score=min_score,
+                cooldown_minutes=cooldown_minutes,
+                notify_on_drift=notify_on_drift,
+                enabled=enabled,
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/llm/evals/monitors",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.CreateQualityMonitorRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def get_quality_monitor(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorDetail:
+        r"""Get a production quality monitor
+
+        Returns a quality monitor with its calibrated baselines, current metric states, recent drift alerts, and score time series.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.GetQualityMonitorRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/{monitor_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorDetail, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_quality_monitor_async(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorDetail:
+        r"""Get a production quality monitor
+
+        Returns a quality monitor with its calibrated baselines, current metric states, recent drift alerts, and score time series.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.GetQualityMonitorRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/{monitor_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorDetail, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_quality_monitor(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
+        target_agent_id: OptionalNullable[str] = UNSET,
+        target_model: OptionalNullable[str] = UNSET,
+        api_surfaces: Optional[Iterable[models_.QualityMonitorAPISurface]] = None,
+        evaluators: Optional[
+            Union[
+                Iterable[models_.QualityMonitorEvaluatorSpec],
+                Iterable[models_.QualityMonitorEvaluatorSpecTypedDict],
+            ]
+        ] = None,
+        judge_model: OptionalNullable[str] = UNSET,
+        sample_rate: Optional[float] = None,
+        max_samples_per_day: Optional[int] = None,
+        max_daily_cost_usd: OptionalNullable[float] = UNSET,
+        max_judge_tokens_per_day: OptionalNullable[int] = UNSET,
+        max_input_chars: Optional[int] = None,
+        max_output_chars: Optional[int] = None,
+        redact_secrets: Optional[bool] = None,
+        payload_retention: Optional[models_.QualityMonitorPayloadRetention] = None,
+        retention_days: Optional[int] = None,
+        baseline_mode: Optional[models_.QualityMonitorBaselineMode] = None,
+        baseline_min_samples: Optional[int] = None,
+        fixed_baseline: Optional[Mapping[str, float]] = None,
+        fixed_baseline_score: Optional[float] = None,
+        window_minutes: Optional[int] = None,
+        min_samples: Optional[int] = None,
+        max_drop: Optional[float] = None,
+        min_score: OptionalNullable[float] = UNSET,
+        cooldown_minutes: Optional[int] = None,
+        notify_on_drift: Optional[bool] = None,
+        enabled: Optional[bool] = None,
+        metadata: Optional[Mapping[str, str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorObject:
+        r"""Update a production quality monitor
+
+        Updates sampling, evaluator, privacy, cost, baseline, threshold, or notification settings for a quality monitor.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name:
+        :param description:
+        :param target_agent_id:
+        :param target_model:
+        :param api_surfaces:
+        :param evaluators:
+        :param judge_model:
+        :param sample_rate:
+        :param max_samples_per_day:
+        :param max_daily_cost_usd:
+        :param max_judge_tokens_per_day:
+        :param max_input_chars:
+        :param max_output_chars:
+        :param redact_secrets:
+        :param payload_retention:
+        :param retention_days:
+        :param baseline_mode:
+        :param baseline_min_samples:
+        :param fixed_baseline:
+        :param fixed_baseline_score:
+        :param window_minutes:
+        :param min_samples:
+        :param max_drop:
+        :param min_score:
+        :param cooldown_minutes:
+        :param notify_on_drift:
+        :param enabled:
+        :param metadata:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.UpdateQualityMonitorRequestRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.UpdateQualityMonitorRequest(
+                name=name,
+                description=description,
+                target_agent_id=target_agent_id,
+                target_model=target_model,
+                api_surfaces=utils.unmarshal(
+                    api_surfaces, Optional[List[models_.QualityMonitorAPISurface]]
+                ),
+                evaluators=utils.get_pydantic_model(
+                    evaluators, Optional[List[models_.QualityMonitorEvaluatorSpec]]
+                ),
+                judge_model=judge_model,
+                sample_rate=sample_rate,
+                max_samples_per_day=max_samples_per_day,
+                max_daily_cost_usd=max_daily_cost_usd,
+                max_judge_tokens_per_day=max_judge_tokens_per_day,
+                max_input_chars=max_input_chars,
+                max_output_chars=max_output_chars,
+                redact_secrets=redact_secrets,
+                payload_retention=payload_retention,
+                retention_days=retention_days,
+                baseline_mode=baseline_mode,
+                baseline_min_samples=baseline_min_samples,
+                fixed_baseline=utils.unmarshal(
+                    fixed_baseline, Optional[Dict[str, float]]
+                ),
+                fixed_baseline_score=fixed_baseline_score,
+                window_minutes=window_minutes,
+                min_samples=min_samples,
+                max_drop=max_drop,
+                min_score=min_score,
+                cooldown_minutes=cooldown_minutes,
+                notify_on_drift=notify_on_drift,
+                enabled=enabled,
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/api/v1/llm/evals/monitors/{monitor_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.UpdateQualityMonitorRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_quality_monitor_async(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
+        target_agent_id: OptionalNullable[str] = UNSET,
+        target_model: OptionalNullable[str] = UNSET,
+        api_surfaces: Optional[Iterable[models_.QualityMonitorAPISurface]] = None,
+        evaluators: Optional[
+            Union[
+                Iterable[models_.QualityMonitorEvaluatorSpec],
+                Iterable[models_.QualityMonitorEvaluatorSpecTypedDict],
+            ]
+        ] = None,
+        judge_model: OptionalNullable[str] = UNSET,
+        sample_rate: Optional[float] = None,
+        max_samples_per_day: Optional[int] = None,
+        max_daily_cost_usd: OptionalNullable[float] = UNSET,
+        max_judge_tokens_per_day: OptionalNullable[int] = UNSET,
+        max_input_chars: Optional[int] = None,
+        max_output_chars: Optional[int] = None,
+        redact_secrets: Optional[bool] = None,
+        payload_retention: Optional[models_.QualityMonitorPayloadRetention] = None,
+        retention_days: Optional[int] = None,
+        baseline_mode: Optional[models_.QualityMonitorBaselineMode] = None,
+        baseline_min_samples: Optional[int] = None,
+        fixed_baseline: Optional[Mapping[str, float]] = None,
+        fixed_baseline_score: Optional[float] = None,
+        window_minutes: Optional[int] = None,
+        min_samples: Optional[int] = None,
+        max_drop: Optional[float] = None,
+        min_score: OptionalNullable[float] = UNSET,
+        cooldown_minutes: Optional[int] = None,
+        notify_on_drift: Optional[bool] = None,
+        enabled: Optional[bool] = None,
+        metadata: Optional[Mapping[str, str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorObject:
+        r"""Update a production quality monitor
+
+        Updates sampling, evaluator, privacy, cost, baseline, threshold, or notification settings for a quality monitor.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name:
+        :param description:
+        :param target_agent_id:
+        :param target_model:
+        :param api_surfaces:
+        :param evaluators:
+        :param judge_model:
+        :param sample_rate:
+        :param max_samples_per_day:
+        :param max_daily_cost_usd:
+        :param max_judge_tokens_per_day:
+        :param max_input_chars:
+        :param max_output_chars:
+        :param redact_secrets:
+        :param payload_retention:
+        :param retention_days:
+        :param baseline_mode:
+        :param baseline_min_samples:
+        :param fixed_baseline:
+        :param fixed_baseline_score:
+        :param window_minutes:
+        :param min_samples:
+        :param max_drop:
+        :param min_score:
+        :param cooldown_minutes:
+        :param notify_on_drift:
+        :param enabled:
+        :param metadata:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.UpdateQualityMonitorRequestRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.UpdateQualityMonitorRequest(
+                name=name,
+                description=description,
+                target_agent_id=target_agent_id,
+                target_model=target_model,
+                api_surfaces=utils.unmarshal(
+                    api_surfaces, Optional[List[models_.QualityMonitorAPISurface]]
+                ),
+                evaluators=utils.get_pydantic_model(
+                    evaluators, Optional[List[models_.QualityMonitorEvaluatorSpec]]
+                ),
+                judge_model=judge_model,
+                sample_rate=sample_rate,
+                max_samples_per_day=max_samples_per_day,
+                max_daily_cost_usd=max_daily_cost_usd,
+                max_judge_tokens_per_day=max_judge_tokens_per_day,
+                max_input_chars=max_input_chars,
+                max_output_chars=max_output_chars,
+                redact_secrets=redact_secrets,
+                payload_retention=payload_retention,
+                retention_days=retention_days,
+                baseline_mode=baseline_mode,
+                baseline_min_samples=baseline_min_samples,
+                fixed_baseline=utils.unmarshal(
+                    fixed_baseline, Optional[Dict[str, float]]
+                ),
+                fixed_baseline_score=fixed_baseline_score,
+                window_minutes=window_minutes,
+                min_samples=min_samples,
+                max_drop=max_drop,
+                min_score=min_score,
+                cooldown_minutes=cooldown_minutes,
+                notify_on_drift=notify_on_drift,
+                enabled=enabled,
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/api/v1/llm/evals/monitors/{monitor_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.UpdateQualityMonitorRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def delete_quality_monitor(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorDeletedObject:
+        r"""Delete a production quality monitor
+
+        Soft-deletes a quality monitor, clears stored sample previews, skips pending samples, and stops live sampling as caches expire.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.DeleteQualityMonitorRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/v1/llm/evals/monitors/{monitor_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models_.QualityMonitorDeletedObject, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def delete_quality_monitor_async(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorDeletedObject:
+        r"""Delete a production quality monitor
+
+        Soft-deletes a quality monitor, clears stored sample previews, skips pending samples, and stops live sampling as caches expire.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.DeleteQualityMonitorRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/v1/llm/evals/monitors/{monitor_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models_.QualityMonitorDeletedObject, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def evaluate_quality_monitor(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.EvaluateQualityMonitorResponse:
+        r"""Score pending samples and evaluate drift immediately
+
+        Runs one bounded immediate scoring (up to 10 pending samples) and drift-evaluation pass for an active monitor instead of waiting for the background worker tick.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.EvaluateQualityMonitorRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/evaluate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="evaluateQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models_.EvaluateQualityMonitorResponse, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def evaluate_quality_monitor_async(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.EvaluateQualityMonitorResponse:
+        r"""Score pending samples and evaluate drift immediately
+
+        Runs one bounded immediate scoring (up to 10 pending samples) and drift-evaluation pass for an active monitor instead of waiting for the background worker tick.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.EvaluateQualityMonitorRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/evaluate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="evaluateQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models_.EvaluateQualityMonitorResponse, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def recalibrate_quality_monitor(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        mode: Optional[models_.QualityMonitorBaselineMode] = None,
+        fixed_baseline: Optional[Mapping[str, float]] = None,
+        fixed_baseline_score: Optional[float] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorObject:
+        r"""Recalibrate a quality monitor baseline
+
+        Resets the monitor baseline to either a new fixed score or a fresh auto-calibration from subsequent scored samples, resolving active and acknowledged drift alerts.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param mode:
+        :param fixed_baseline:
+        :param fixed_baseline_score:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.RecalibrateQualityMonitorRequestRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.RecalibrateQualityMonitorRequest(
+                mode=mode,
+                fixed_baseline=utils.unmarshal(
+                    fixed_baseline, Optional[Dict[str, float]]
+                ),
+                fixed_baseline_score=fixed_baseline_score,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/recalibrate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models_.RecalibrateQualityMonitorRequest,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="recalibrateQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def recalibrate_quality_monitor_async(
+        self,
+        *,
+        monitor_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        mode: Optional[models_.QualityMonitorBaselineMode] = None,
+        fixed_baseline: Optional[Mapping[str, float]] = None,
+        fixed_baseline_score: Optional[float] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorObject:
+        r"""Recalibrate a quality monitor baseline
+
+        Resets the monitor baseline to either a new fixed score or a fresh auto-calibration from subsequent scored samples, resolving active and acknowledged drift alerts.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param mode:
+        :param fixed_baseline:
+        :param fixed_baseline_score:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.RecalibrateQualityMonitorRequestRequest(
+            monitor_id=monitor_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.RecalibrateQualityMonitorRequest(
+                mode=mode,
+                fixed_baseline=utils.unmarshal(
+                    fixed_baseline, Optional[Dict[str, float]]
+                ),
+                fixed_baseline_score=fixed_baseline_score,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/recalibrate",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models_.RecalibrateQualityMonitorRequest,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="recalibrateQualityMonitor",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_quality_monitor_samples(
+        self,
+        *,
+        monitor_id: str,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityMonitorSampleStatus] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorSampleList:
+        r"""List sampled interactions for a quality monitor
+
+        Lists sampled live interactions and their scores. When `payload_retention` is `scores_only`, input and output previews are always null.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param limit:
+        :param after:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorSamplesRequest(
+            monitor_id=monitor_id,
+            limit=limit,
+            after=after,
+            status=status,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/samples",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitorSamples",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorSampleList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_quality_monitor_samples_async(
+        self,
+        *,
+        monitor_id: str,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityMonitorSampleStatus] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityMonitorSampleList:
+        r"""List sampled interactions for a quality monitor
+
+        Lists sampled live interactions and their scores. When `payload_retention` is `scores_only`, input and output previews are always null.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param limit:
+        :param after:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorSamplesRequest(
+            monitor_id=monitor_id,
+            limit=limit,
+            after=after,
+            status=status,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/samples",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitorSamples",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityMonitorSampleList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_quality_monitor_alerts(
+        self,
+        *,
+        monitor_id: str,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityDriftAlertStatus] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityDriftAlertList:
+        r"""List drift alerts for a quality monitor
+
+        Lists tenant-visible drift alerts raised for one quality monitor, newest first.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param limit:
+        :param after:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorAlertsRequest(
+            monitor_id=monitor_id,
+            limit=limit,
+            after=after,
+            status=status,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/alerts",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitorAlerts",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityDriftAlertList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_quality_monitor_alerts_async(
+        self,
+        *,
+        monitor_id: str,
+        limit: Optional[int] = 20,
+        after: Optional[str] = None,
+        status: Optional[models_.QualityDriftAlertStatus] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityDriftAlertList:
+        r"""List drift alerts for a quality monitor
+
+        Lists tenant-visible drift alerts raised for one quality monitor, newest first.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param limit:
+        :param after:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.ListQualityMonitorAlertsRequest(
+            monitor_id=monitor_id,
+            limit=limit,
+            after=after,
+            status=status,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/alerts",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listQualityMonitorAlerts",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityDriftAlertList, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_quality_drift_alert(
+        self,
+        *,
+        monitor_id: str,
+        alert_id: str,
+        status: models_.UpdateQualityDriftAlertRequestStatus,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityDriftAlertObject:
+        r"""Acknowledge or resolve a quality drift alert
+
+        Marks an active drift alert as acknowledged or resolved.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param alert_id:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.UpdateQualityDriftAlertRequestRequest(
+            monitor_id=monitor_id,
+            alert_id=alert_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.UpdateQualityDriftAlertRequest(
+                status=status,
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/alerts/{alert_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models_.UpdateQualityDriftAlertRequest,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateQualityDriftAlert",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityDriftAlertObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_quality_drift_alert_async(
+        self,
+        *,
+        monitor_id: str,
+        alert_id: str,
+        status: models_.UpdateQualityDriftAlertRequestStatus,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.QualityDriftAlertObject:
+        r"""Acknowledge or resolve a quality drift alert
+
+        Marks an active drift alert as acknowledged or resolved.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param monitor_id:
+        :param alert_id:
+        :param status:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.UpdateQualityDriftAlertRequestRequest(
+            monitor_id=monitor_id,
+            alert_id=alert_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.UpdateQualityDriftAlertRequest(
+                status=status,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/api/v1/llm/evals/monitors/{monitor_id}/alerts/{alert_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models_.UpdateQualityDriftAlertRequest,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateQualityDriftAlert",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.QualityDriftAlertObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def get_red_team_catalog(
         self,
         *,

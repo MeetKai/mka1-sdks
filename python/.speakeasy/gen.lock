@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: ca9f18b683fd11051b55c0363c863f16
+  docChecksum: 04dc329b63888418c5f15b471bc02d83
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.12.212
-  configChecksum: 24eb863fef2566a01da08c28f11848e0
+  releaseVersion: 0.12.213
+  configChecksum: 82c8f947df315e630eed40c3077696dc
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: e8ee4a97-fdd4-43c2-837f-fe1757292d18
-  pristine_commit_hash: a7771d94bdb2bb1d7def9ddd3db40070af0ea4dc
-  pristine_tree_hash: 6a0a90b6032cc1793875a57d6ec2c36be624f17a
+  generation_id: c10bb4af-b785-4f88-936a-2d568306c644
+  pristine_commit_hash: f2ccde39720c77f0696d512edcbe0f4ce8d1cdee
+  pristine_tree_hash: 45b5121c0e11357b7fdc288e54685f1f7fe76e8b
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 1cd64e897c517fd831199f97c78d8312c88f5abb
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:c5a32d35fc9e7228859efd1febe47c6bd935bc18
-    pristine_git_object: 967bf5046ffa33de3ed821cee3a250a58c912dfc
+    last_write_checksum: sha1:9574bce146b14711f6d7fa076dc5727b11d20916
+    pristine_git_object: b643498e86f46b75bc0242a3493ff1a835556f42
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:def5f65e7c77b4078814a0fabfaa84e1fb612803
-    pristine_git_object: 821a49d9decb119534772254d3d0c9b8fad0d838
+    last_write_checksum: sha1:78ed322ee0cca3f30b200ad518fc13453d6628e2
+    pristine_git_object: 780c2acd47fb4af9da408cd648d3b8299c42d617
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:a653a460d712dc71a5e4ed29686d3dae3f15b614
@@ -605,8 +605,8 @@ trackedFiles:
     pristine_git_object: 2b76d3512b7cca4023bcfb80858b4e2464d083ba
   src/meetkai_mka1/evals.py:
     id: 59fe6374fc0b
-    last_write_checksum: sha1:be3e5b358f89b9a9f3dbe514c12f7c493c9bdda7
-    pristine_git_object: 19379c828ecbd05289fbc86bdacb20880a437587
+    last_write_checksum: sha1:79dec2f0a8d29d5de8dc382864e53f8154147737
+    pristine_git_object: 5be39467b916c03c88da6b8f0b4b533260cbefd5
   src/meetkai_mka1/events.py:
     id: 257e377bc9a0
     last_write_checksum: sha1:920a2eafd2f2bf398025922c0ad43d8fae1835ef
@@ -713,8 +713,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:563b113d0bd9bcf0afbc48d18de56f6cb90c8911
-    pristine_git_object: de4a3d74bd5cd600d37c470a54734117eac28388
+    last_write_checksum: sha1:7861da302c9d9ad2736ab5ac0459bd2b9baf2242
+    pristine_git_object: fa636e3cc35a31a57a20714a1324ab24153c43ff
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1131,6 +1131,10 @@ trackedFiles:
     id: 9db0e1717b9f
     last_write_checksum: sha1:2e8d18796d9e640ffbfe41c8d842c721cdacf9ca
     pristine_git_object: 0f2af538668779686b9ae47bfa0d4ca580b16c0a
+  src/meetkai_mka1/models/builtinqualityevaluatorid.py:
+    id: 11aa6e0bbc3f
+    last_write_checksum: sha1:b35b6c71cc837356d860ab31950b930613283492
+    pristine_git_object: cf132b851003b7eb80d8f44051feaa02f7cef69d
   src/meetkai_mka1/models/cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop.py:
     id: 3cd99a2f050f
     last_write_checksum: sha1:9f8d081749e84c2a78d3b1f84364ff1421a482cf
@@ -2091,6 +2095,14 @@ trackedFiles:
     id: 6f5ba5eb71d4
     last_write_checksum: sha1:71b7a2f7476a512d047f61fe059b34dcfe0c074b
     pristine_git_object: 052b02c40b2fd7341751ebc8e1f1203ca6e2300d
+  src/meetkai_mka1/models/createqualitymonitorop.py:
+    id: 4edb40c5eb1f
+    last_write_checksum: sha1:7d3c65b01da0e7647c5e6f7a83b08ddb88ef2337
+    pristine_git_object: d2aced3ded69d7aa48edceb4921fdcdd633e7891
+  src/meetkai_mka1/models/createqualitymonitorrequest.py:
+    id: f838d4e30036
+    last_write_checksum: sha1:c8dcc1d76b37f17dc8f5fa9a94e23335157ef526
+    pristine_git_object: ffbe905d438a28ef95c42cb7f0880da9d21a90bf
   src/meetkai_mka1/models/createredteamscheduleoptions.py:
     id: 73802e5509bb
     last_write_checksum: sha1:5fd1e467abc657defc1efd168b6a58210d10489d
@@ -2491,6 +2503,10 @@ trackedFiles:
     id: 23cf4ef0f11e
     last_write_checksum: sha1:5cce1542a0d2ee06a3fa1f1b04a7807224874e12
     pristine_git_object: 964495359ae641cc9a84023b25ee5c6d205c8b71
+  src/meetkai_mka1/models/deletequalitymonitorop.py:
+    id: 273101401d17
+    last_write_checksum: sha1:b884c01a63a419e9b2a340fb6b0893017589e1e8
+    pristine_git_object: 8c2448cd70f563edd9580fed7cc4fbec8b546066
   src/meetkai_mka1/models/deleterepoop.py:
     id: 265ded435ae7
     last_write_checksum: sha1:73b05fc65170263dd29783b5ec33d4e56acc5de3
@@ -2947,6 +2963,14 @@ trackedFiles:
     id: 716d64e548ab
     last_write_checksum: sha1:38699a7e58374a167cbecd8a9c6a66d6cb2f7940
     pristine_git_object: 251fbfd3b4e996a1b7bf01da12f67b94bad70600
+  src/meetkai_mka1/models/evaluatequalitymonitorop.py:
+    id: 0af7fb48c21b
+    last_write_checksum: sha1:f739060fc8bc1f18d1187cfbe4cbf92e9ff8521f
+    pristine_git_object: d9ed609efee3ad3155e43e34ce45f1f6381fad96
+  src/meetkai_mka1/models/evaluatequalitymonitorresponse.py:
+    id: d3a06d3e4e03
+    last_write_checksum: sha1:024ba9fec8dc16dd5514d7f843422aab1f96c524
+    pristine_git_object: 3797df00f98c344ba6df309f58897c7ea0c9c913
   src/meetkai_mka1/models/event.py:
     id: 0730f8587137
     last_write_checksum: sha1:569930c849dce295dbbf2e313a52483554cde52e
@@ -3667,6 +3691,10 @@ trackedFiles:
     id: d170c4dead8b
     last_write_checksum: sha1:389d9a0c0dc3860da2a83908f08d9ac823d13cbf
     pristine_git_object: f69e4e63dbac09d2d01be1ec4cebd340fbec5936
+  src/meetkai_mka1/models/getqualitymonitorop.py:
+    id: 3302e546b79e
+    last_write_checksum: sha1:6d8e50f313fca44881d003abf1cd70b14738c126
+    pristine_git_object: 850305ae974b059f69e64d667e1b2f6b6c6a0842
   src/meetkai_mka1/models/getrepoop.py:
     id: c426ba52d68f
     last_write_checksum: sha1:4e9b321b1c297eb0b0c2b5861fd173beaf7e5137
@@ -4159,6 +4187,10 @@ trackedFiles:
     id: 6d4a9a93a2ae
     last_write_checksum: sha1:497831036b9726098b032101b54f5bcb303cf279
     pristine_git_object: 775dbe94c3d9a2fff46250ffc440a170a8bf918a
+  src/meetkai_mka1/models/listallqualitydriftalertsop.py:
+    id: 1a91f9c374ba
+    last_write_checksum: sha1:a51c70d2d76960dac5518d12ac0d9f78f546d9bf
+    pristine_git_object: c4220630a57fc6419d1a7ebc5bacc6979d7aa8e3
   src/meetkai_mka1/models/listapikeybudgeteventsop.py:
     id: 174779b5e61f
     last_write_checksum: sha1:70b386c5d79d12ef6fc5296658748577368822b5
@@ -4463,6 +4495,22 @@ trackedFiles:
     id: ab2c53240738
     last_write_checksum: sha1:0fd408f3ad90462252f733c6124ca660e56ec27e
     pristine_git_object: c1efa273a1d38fa012b88af5790be83e9e4e48af
+  src/meetkai_mka1/models/listqualitymonitoralertsop.py:
+    id: 67175d915eb4
+    last_write_checksum: sha1:dbf7fe9c232f7402fbee140fbb79e687959362b4
+    pristine_git_object: 1aea8b1a7f8446cb050d1c63b4a789153a3d654c
+  src/meetkai_mka1/models/listqualitymonitorevaluatorsop.py:
+    id: 45ba69aae313
+    last_write_checksum: sha1:123c8194f6ae343a577e92d09a732421fe5f41f8
+    pristine_git_object: 69d9634f4147fee8e7bf8035df6678b1c6f6f54e
+  src/meetkai_mka1/models/listqualitymonitorsamplesop.py:
+    id: cd110cf3048f
+    last_write_checksum: sha1:e00a6bffd0f96228cef4272a12a6155215b3d093
+    pristine_git_object: eceb5da22954a57250576cd142414d7ff953725f
+  src/meetkai_mka1/models/listqualitymonitorsop.py:
+    id: 0a1ee37d34e0
+    last_write_checksum: sha1:b932fae1c7f2591914c0161d2b05066c7656ef25
+    pristine_git_object: a62fd67660f1c7771fd03a58d15d3439f2779c77
   src/meetkai_mka1/models/listreposop.py:
     id: 456f78adebcb
     last_write_checksum: sha1:620bc0ee2f66deefa3588c59c74c671b920cf38d
@@ -5135,6 +5183,110 @@ trackedFiles:
     id: 031d20445ba3
     last_write_checksum: sha1:0baa5ab611c09761008b90a7f3bd2279adc35a33
     pristine_git_object: 734e40ad6acd5c5d4a46a3803af3c1405f544725
+  src/meetkai_mka1/models/qualitydriftalertlist.py:
+    id: 90c5097acbb1
+    last_write_checksum: sha1:8036b3f2094021ff0e1e91c995526618ab0305c9
+    pristine_git_object: 6a46825f68a9aef57fa0d3a7be7f82ecf422f62d
+  src/meetkai_mka1/models/qualitydriftalertobject.py:
+    id: cddbb7faa0c9
+    last_write_checksum: sha1:57aa43c560c358a7b0dcb4c9110a9daf7cf65941
+    pristine_git_object: 4aa4ab81a2493ecc494505939fc0ace81b6b9701
+  src/meetkai_mka1/models/qualitydriftalertstatus.py:
+    id: fca6a2c55933
+    last_write_checksum: sha1:7af74988b5bb4f11d8f336f36d68bca550822a3d
+    pristine_git_object: 692c17f57d38807a11ce3b289eaaef23030d087c
+  src/meetkai_mka1/models/qualitydriftbreachreason.py:
+    id: 6f013bf36bb3
+    last_write_checksum: sha1:baf0913e269d3c2ca948ddc74a300e2ced10bc4e
+    pristine_git_object: f01fe0ddeb50ee01202cebe1742f7e6e690bc625
+  src/meetkai_mka1/models/qualitymonitorapisurface.py:
+    id: 3aa746880139
+    last_write_checksum: sha1:637d79d60b02078341508f35bea6ae69ab5c45e9
+    pristine_git_object: 053741e189680b36e763f34dadca5e892aa29d0c
+  src/meetkai_mka1/models/qualitymonitorbaselineentry.py:
+    id: ac51b3be4176
+    last_write_checksum: sha1:75cb76392ec3cd35304a6c0cbcecb5b83d00fdbc
+    pristine_git_object: 46325593237cc729907aa5b240ab38cfa58e7a1e
+  src/meetkai_mka1/models/qualitymonitorbaselinemode.py:
+    id: 03b2c998f9b1
+    last_write_checksum: sha1:2a738a9bc8806d6f49a2b58b110db58966004890
+    pristine_git_object: c04ef628fde952d79a0dfe3d8ad5a03282754d66
+  src/meetkai_mka1/models/qualitymonitorbuiltinevaluatorspec.py:
+    id: 54864eb90970
+    last_write_checksum: sha1:efa288a499bc5b08864f6c412d768f505f01df6f
+    pristine_git_object: e437c6a68aed7d908c3243468052e9ad6da0b674
+  src/meetkai_mka1/models/qualitymonitorcustomevaluatorspec.py:
+    id: cee5ef42a307
+    last_write_checksum: sha1:243fd35aa261f6a5f6ca06cd98fca2e853516bab
+    pristine_git_object: 1e565c156f61d3b3b3d1783ff9c3b5c840e6a0df
+  src/meetkai_mka1/models/qualitymonitordailyusage.py:
+    id: 02ca606be27f
+    last_write_checksum: sha1:8d224ca2755d50b5c7c6529a5bd9b83ac9f2b8e1
+    pristine_git_object: 672eae5d62a8a614f20ea2662a07a99a464efbee
+  src/meetkai_mka1/models/qualitymonitordeletedobject.py:
+    id: c41c8ac140db
+    last_write_checksum: sha1:3f5a3781cf1e52acea38e8e612581961cb144319
+    pristine_git_object: 931fa4d29c45c463809459b8c24ad10c5da5c753
+  src/meetkai_mka1/models/qualitymonitordetail.py:
+    id: e79a551cc704
+    last_write_checksum: sha1:8172695b4feeb357529c40a16fcdbfc6bc105f4e
+    pristine_git_object: 38eaf70ead0863c7baad72ca235d009d02d781d5
+  src/meetkai_mka1/models/qualitymonitorevaluatorcatalog.py:
+    id: 28e67dac467e
+    last_write_checksum: sha1:e0ef6014c1ac4340d77fcd4cbda0cd74e909125e
+    pristine_git_object: 7382191d23a792fc53b90f9f4a666d9765d8da10
+  src/meetkai_mka1/models/qualitymonitorevaluatorcatalogitem.py:
+    id: 9654c265720f
+    last_write_checksum: sha1:9b130ea36b96ae219988fb8ece02b025b1da0166
+    pristine_git_object: 664c670772bb84c94a7a847b353fb09e459afa43
+  src/meetkai_mka1/models/qualitymonitorevaluatorspec.py:
+    id: 8c0c3ff1fc9d
+    last_write_checksum: sha1:c2c0a7543cb4668431ff20f95ffd5a3dbe9de93b
+    pristine_git_object: 54fa6c07296dec229ac1efad344580e77d4c2377
+  src/meetkai_mka1/models/qualitymonitorlist.py:
+    id: d061b579a8fc
+    last_write_checksum: sha1:dffe66cd15f36fb63f2e63599fdf75598695bd5a
+    pristine_git_object: 7750832f5c3b1ebf20ce9254d9da00a9b45cf52e
+  src/meetkai_mka1/models/qualitymonitormetricstate.py:
+    id: 1da7e9699efc
+    last_write_checksum: sha1:eb527e4dff4a341c8d883c128dfce6e72d8a656d
+    pristine_git_object: d41d04b67010be380a68e28a17377c03b87f0c45
+  src/meetkai_mka1/models/qualitymonitormetricstatus.py:
+    id: c318e479a9df
+    last_write_checksum: sha1:d8e5df84e1613c14444be85a25376f9c7b8cd166
+    pristine_git_object: ca93005fd75c11d668580e81e4c08db2c84d4d5a
+  src/meetkai_mka1/models/qualitymonitorobject.py:
+    id: 7546f18ae7fa
+    last_write_checksum: sha1:c0a240514158dc3f2780b07c14f8003222740826
+    pristine_git_object: 52e5f52fc303861faf3d3d6c0652d7404775f1dd
+  src/meetkai_mka1/models/qualitymonitorpayloadretention.py:
+    id: 02ac17008c77
+    last_write_checksum: sha1:12c3ad7ca924c38e16769f3749a3c293a1e275a1
+    pristine_git_object: 2192020426469d1ab5f6417901392a5f434f188b
+  src/meetkai_mka1/models/qualitymonitorsamplelist.py:
+    id: f5a5253b3f47
+    last_write_checksum: sha1:483c14c8b9f0c3ad9bfdc71ee00796995075f635
+    pristine_git_object: 8646549b3a4eb75b545dd8e891d7e7d38a2a2333
+  src/meetkai_mka1/models/qualitymonitorsampleobject.py:
+    id: da3c6c1e0e39
+    last_write_checksum: sha1:b7e135352926c75f5081d24ef4a4721f197e4c9b
+    pristine_git_object: 69b1db059942a2d88c3f2dc811606ef2eb47858b
+  src/meetkai_mka1/models/qualitymonitorsamplestatus.py:
+    id: 3b7c3e896440
+    last_write_checksum: sha1:365096cacde5bedf9805ad947da38ea8f53d515b
+    pristine_git_object: 9253a32bbb00e7396fa40861f87d8fb7c5058a31
+  src/meetkai_mka1/models/qualitymonitorscope.py:
+    id: b3396a863584
+    last_write_checksum: sha1:75ed61991cfb1734f29f17997407d0e59a984a38
+    pristine_git_object: 7715b76f165163c34375af8b386df3b7111fab62
+  src/meetkai_mka1/models/qualitymonitorseriespoint.py:
+    id: 6052f0bbb636
+    last_write_checksum: sha1:3f69eccf2bc5c1b80430099111d6948fe59f15a6
+    pristine_git_object: e3cad266ded3b80c6ce2edbebd6f3e4a9f33ffde
+  src/meetkai_mka1/models/qualitymonitorstatus.py:
+    id: 676383ebfa1c
+    last_write_checksum: sha1:dd4bfed1d9cf0e1cfd1970760fb3373d1d5b1add
+    pristine_git_object: 1f16817d9152842576348afe16663dc5ba2bf5b6
   src/meetkai_mka1/models/qualityorgautomodel.py:
     id: 718ee1a6c6ce
     last_write_checksum: sha1:0f992d7b7972a90058cb3a1953c17deafd0cd6da
@@ -5171,6 +5323,14 @@ trackedFiles:
     id: eec7fce86473
     last_write_checksum: sha1:0fb1d230ac30a84ec426c591d162193071ed86c8
     pristine_git_object: 1fb8167d0835a589985fd95df1e9fc8f0a123b95
+  src/meetkai_mka1/models/recalibratequalitymonitorop.py:
+    id: 68e08fd9c9bd
+    last_write_checksum: sha1:eba94c4025628a7f99eb485fa6e3b91b6c4171b4
+    pristine_git_object: 20004ab155950534fc094127f54fa25143ece738
+  src/meetkai_mka1/models/recalibratequalitymonitorrequest.py:
+    id: 095c65641344
+    last_write_checksum: sha1:9ff8378641db50967c7e7be91f614ef26ca964fb
+    pristine_git_object: 751715968b4ccb11da96dc1c35006d10643c226a
   src/meetkai_mka1/models/recomputemodelaliasop.py:
     id: 7b31670884af
     last_write_checksum: sha1:12054ec3d1470b5be00b68f01a60ae89c5f6c61f
@@ -6687,6 +6847,22 @@ trackedFiles:
     id: 1670fc244721
     last_write_checksum: sha1:be0698b95af64ac6a3244e790b5e9f6e59ae6a11
     pristine_git_object: 8ed01eda723d3facf4ad4e0aa600e6ed24342be4
+  src/meetkai_mka1/models/updatequalitydriftalertop.py:
+    id: 688d31cc2d62
+    last_write_checksum: sha1:182a0ee1d4e0dce9a5c13285c1a4942357850349
+    pristine_git_object: dfdba98f4afde70f9b6ddc59dc50fd3216f37e86
+  src/meetkai_mka1/models/updatequalitydriftalertrequest.py:
+    id: d043d8652a03
+    last_write_checksum: sha1:14ff13eda61f43a4c3626b03a737c2883292bd22
+    pristine_git_object: 6afae79b33c84c88fd403e42147546c1da1de1ce
+  src/meetkai_mka1/models/updatequalitymonitorop.py:
+    id: 1d1773b98327
+    last_write_checksum: sha1:d8663b8bc7b82e6d8e829a42f839207d2c7937c3
+    pristine_git_object: 688c345ab1ad782d3e4e591da32b2c336f611d66
+  src/meetkai_mka1/models/updatequalitymonitorrequest.py:
+    id: 87d3dd5a45c3
+    last_write_checksum: sha1:611be6fc121aa82df73365af9503127473381693
+    pristine_git_object: 60e0fbb7d1aa7513a2ed90debb5f14c5b814bfe0
   src/meetkai_mka1/models/updateresponsefeedbackop.py:
     id: 1cef6238c010
     last_write_checksum: sha1:93fccbb41c1666839f10725977232bb544a3fac4
@@ -15720,7 +15896,121 @@ examples:
           application/json: {"message": "<value>"}
         "429":
           application/json: {"message": "<value>"}
+  listQualityMonitorEvaluators:
+    speakeasy-default-list-quality-monitor-evaluators:
+      responses:
+        "200":
+          application/json: {"object": "eval.quality_monitor.evaluator_catalog", "evaluators": [{"id": "helpfulness_relevance", "version": "<value>", "kind": "builtin", "name": "<value>", "description": "cruel anenst after mmm blaring needily frightfully indeed modulo", "requires_context": false}]}
+  listAllQualityDriftAlerts:
+    speakeasy-default-list-all-quality-drift-alerts:
+      parameters:
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "first_id": "<id>", "last_id": "<id>", "has_more": true}
+  listQualityMonitors:
+    speakeasy-default-list-quality-monitors:
+      parameters:
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "first_id": null, "last_id": "<id>", "has_more": false}
+  createQualityMonitor:
+    speakeasy-default-create-quality-monitor:
+      requestBody:
+        application/json: {"name": "<value>", "evaluators": [{"kind": "builtin", "id": "instruction_following", "version": "v1"}], "sample_rate": 0.05, "max_samples_per_day": 200, "max_input_chars": 4000, "max_output_chars": 4000, "redact_secrets": true, "retention_days": 30, "baseline_min_samples": 20, "window_minutes": 1440, "min_samples": 10, "max_drop": 0.15, "cooldown_minutes": 60, "notify_on_drift": true, "enabled": true}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "inspect dicker hmph produce consequently yahoo", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [{"kind": "custom_rubric", "id": "<id>", "version": "v1", "name": "<value>", "rubric": "<value>"}], "judge_model": "<value>", "sample_rate": 8585, "max_samples_per_day": 788776, "max_daily_cost_usd": 462.23, "max_judge_tokens_per_day": 826403, "max_input_chars": 790430, "max_output_chars": 415681, "redact_secrets": false, "payload_retention": "redacted_preview", "retention_days": 414881, "baseline_mode": "auto", "baseline_min_samples": 514926, "baseline_state": {}, "window_minutes": 335335, "min_samples": 957086, "max_drop": 8584.88, "min_score": null, "cooldown_minutes": 94496, "notify_on_drift": true, "enabled": true, "status": "paused_identity_revoked", "status_reason": "<value>", "metric_state": {"key": {"status": "calibrating", "current_score": 4313.18, "sample_count": 995772, "last_alert_at": 314968, "last_evaluated_at": 139812}}, "active_alerts_count": 190227, "daily_usage": {"date": "2024-10-08", "samples_today": 804191, "max_samples_per_day": 544715, "judge_tokens_today": 381002, "max_judge_tokens_per_day": null, "estimated_cost_usd_today": 4729.61, "max_daily_cost_usd": null, "cap_reached": false}, "last_sampled_at": 277829, "last_evaluated_at": null, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "created_at": 377759, "updated_at": 936353}
+  getQualityMonitor:
+    speakeasy-default-get-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "nautical gurn annual redact powerless unlike cautiously curse fooey unto", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [{"kind": "custom_rubric", "id": "<id>", "version": "v1", "name": "<value>", "rubric": "<value>"}], "judge_model": "<value>", "sample_rate": 3727.94, "max_samples_per_day": 104233, "max_daily_cost_usd": 2142.82, "max_judge_tokens_per_day": 223968, "max_input_chars": 179399, "max_output_chars": 979495, "redact_secrets": true, "payload_retention": "scores_only", "retention_days": 73038, "baseline_mode": "fixed", "baseline_min_samples": 519431, "baseline_state": {}, "window_minutes": 30217, "min_samples": 146577, "max_drop": 9460.46, "min_score": null, "cooldown_minutes": 839426, "notify_on_drift": false, "enabled": false, "status": "drifted", "status_reason": "<value>", "metric_state": {}, "active_alerts_count": 571134, "daily_usage": {"date": "2024-03-13", "samples_today": 345586, "max_samples_per_day": 20711, "judge_tokens_today": 680439, "max_judge_tokens_per_day": 468777, "estimated_cost_usd_today": 4762.93, "max_daily_cost_usd": 1202.94, "cap_reached": true}, "last_sampled_at": 434497, "last_evaluated_at": 369812, "metadata": {"key": "<value>"}, "created_at": 580495, "updated_at": 290495, "recent_alerts": [], "series": [{"bucket_start": 970376, "bucket_end": 780212, "sample_count": 906308, "scores": {"key": 238.55}}]}
+  updateQualityMonitor:
+    speakeasy-default-update-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "glow always instead categorise how ugh eek wholly up excitedly", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [{"kind": "custom_rubric", "id": "<id>", "version": "v1", "name": "<value>", "rubric": "<value>"}], "judge_model": "<value>", "sample_rate": 9477.02, "max_samples_per_day": 40786, "max_daily_cost_usd": 2765.04, "max_judge_tokens_per_day": 626498, "max_input_chars": 227729, "max_output_chars": 283934, "redact_secrets": true, "payload_retention": "scores_only", "retention_days": 336460, "baseline_mode": "fixed", "baseline_min_samples": 688817, "baseline_state": {}, "window_minutes": 73017, "min_samples": 296334, "max_drop": 7181.3, "min_score": 2924.13, "cooldown_minutes": 549303, "notify_on_drift": true, "enabled": false, "status": "paused_identity_revoked", "status_reason": "<value>", "metric_state": {}, "active_alerts_count": 497363, "daily_usage": {"date": "2024-01-12", "samples_today": 591764, "max_samples_per_day": 749752, "judge_tokens_today": 826726, "max_judge_tokens_per_day": 79225, "estimated_cost_usd_today": 7104.83, "max_daily_cost_usd": 2843.52, "cap_reached": false}, "last_sampled_at": 111892, "last_evaluated_at": 736278, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "created_at": 541457, "updated_at": 97457}
+  deleteQualityMonitor:
+    speakeasy-default-delete-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor.deleted", "deleted": true}
+  evaluateQualityMonitor:
+    speakeasy-default-evaluate-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      responses:
+        "200":
+          application/json: {"object": "eval.quality_monitor.evaluation", "monitor_id": "<id>", "samples_scored": 127262, "samples_failed": 982366, "samples_skipped": 114807, "alerts_triggered": 714608, "alerts_resolved": 442633, "monitor": {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "qua place whereas apud", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [], "judge_model": null, "sample_rate": 1893.14, "max_samples_per_day": 76708, "max_daily_cost_usd": null, "max_judge_tokens_per_day": 412291, "max_input_chars": 883552, "max_output_chars": 660673, "redact_secrets": false, "payload_retention": "redacted_preview", "retention_days": 253791, "baseline_mode": "auto", "baseline_min_samples": 451180, "baseline_state": {}, "window_minutes": 362001, "min_samples": 8798, "max_drop": 3481.1, "min_score": 9382.34, "cooldown_minutes": 859828, "notify_on_drift": true, "enabled": true, "status": "paused", "status_reason": "<value>", "metric_state": {}, "active_alerts_count": 535476, "daily_usage": {"date": "2024-10-10", "samples_today": 743932, "max_samples_per_day": 501079, "judge_tokens_today": 356205, "max_judge_tokens_per_day": 177262, "estimated_cost_usd_today": 7463.53, "max_daily_cost_usd": 4955.97, "cap_reached": false}, "last_sampled_at": 532568, "last_evaluated_at": 847951, "metadata": {"key": "<value>"}, "created_at": 934047, "updated_at": 762914}}
+  recalibrateQualityMonitor:
+    speakeasy-default-recalibrate-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "team", "name": "<value>", "description": "unruly quit as instead anti", "target_agent_id": null, "target_model": "<value>", "api_surfaces": [], "evaluators": [{"kind": "builtin", "id": "instruction_following", "version": "v1"}], "judge_model": "<value>", "sample_rate": 4346.59, "max_samples_per_day": 129951, "max_daily_cost_usd": 5345.52, "max_judge_tokens_per_day": 84162, "max_input_chars": 88499, "max_output_chars": 221388, "redact_secrets": false, "payload_retention": "redacted_preview", "retention_days": 804507, "baseline_mode": "fixed", "baseline_min_samples": 835936, "baseline_state": {}, "window_minutes": 649482, "min_samples": 42652, "max_drop": 5494.81, "min_score": 6077.66, "cooldown_minutes": 795171, "notify_on_drift": false, "enabled": false, "status": "calibrating", "status_reason": null, "metric_state": {"key": {"status": "healthy", "current_score": 5067.38, "sample_count": 927999, "last_alert_at": 814060, "last_evaluated_at": 622243}}, "active_alerts_count": 954645, "daily_usage": {"date": "2024-10-06", "samples_today": 262542, "max_samples_per_day": 358251, "judge_tokens_today": 331098, "max_judge_tokens_per_day": 350376, "estimated_cost_usd_today": 5240.81, "max_daily_cost_usd": 1659.79, "cap_reached": false}, "last_sampled_at": 85183, "last_evaluated_at": 447462, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "created_at": 697284, "updated_at": 10301}
+  listQualityMonitorSamples:
+    speakeasy-default-list-quality-monitor-samples:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [{"id": "<id>", "object": "eval.quality_monitor_sample", "monitor_id": "<id>", "source_type": "response", "source_id": "<id>", "model": "Cruze", "agent_id": "<id>", "status": "failed", "input_preview": "<value>", "output_preview": "<value>", "scores": {"key": 5183.16}, "judge": {}, "judge_model": "<value>", "judge_tokens": 980643, "judge_cost_usd": null, "error": {"key": "<value>", "key1": "<value>"}, "sampled_at": 94759, "scored_at": 134906}], "first_id": null, "last_id": "<id>", "has_more": false}
+  listQualityMonitorAlerts:
+    speakeasy-default-list-quality-monitor-alerts:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "first_id": "<id>", "last_id": "<id>", "has_more": true}
+  updateQualityDriftAlert:
+    speakeasy-default-update-quality-drift-alert:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+          alert_id: "qalert_aa87e2b1112a455b8deabed7"
+      requestBody:
+        application/json: {"status": "acknowledged"}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_drift_alert", "monitor_id": "<id>", "metric_id": "<id>", "evaluator_id": "<id>", "status": "active", "breach_reason": "drop_from_baseline", "baseline_score": 3909.41, "current_score": 9642.57, "delta": null, "threshold": 3945.75, "sample_count": 636957, "window_start": 136469, "window_end": 167565, "sample_ids": ["<value 1>", "<value 2>", "<value 3>"], "triggered_at": 234996, "notified_at": 639086, "acknowledged_at": 134948, "acknowledged_by": "<value>", "resolved_at": 75368, "resolution_reason": "<value>"}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `sdk.llm.http_requests.send()`:  `request` **Changed**
+  * `sdk.llm.evals.list_quality_monitor_evaluators()`: **Added**
+  * `sdk.llm.evals.list_all_quality_drift_alerts()`: **Added**
+  * `sdk.llm.evals.list_quality_monitors()`: **Added**
+  * `sdk.llm.evals.create_quality_monitor()`: **Added**
+  * `sdk.llm.evals.get_quality_monitor()`: **Added**
+  * `sdk.llm.evals.update_quality_monitor()`: **Added**
+  * `sdk.llm.evals.delete_quality_monitor()`: **Added**
+  * `sdk.llm.evals.evaluate_quality_monitor()`: **Added**
+  * `sdk.llm.evals.recalibrate_quality_monitor()`: **Added**
+  * `sdk.llm.evals.list_quality_monitor_samples()`: **Added**
+  * `sdk.llm.evals.list_quality_monitor_alerts()`: **Added**
+  * `sdk.llm.evals.update_quality_drift_alert()`: **Added**

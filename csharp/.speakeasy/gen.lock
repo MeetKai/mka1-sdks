@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: ca9f18b683fd11051b55c0363c863f16
+  docChecksum: 04dc329b63888418c5f15b471bc02d83
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.11.240
-  configChecksum: a48cf841f148b01640aae5866a0f360d
+  releaseVersion: 0.11.241
+  configChecksum: 34878de4b565ad06a516aa12e413ff99
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 5fe80882-e059-4e66-8456-641d6517acc6
-  pristine_commit_hash: 25e9d4ec6c3edf971081184de206a1c6f649298d
-  pristine_tree_hash: a0f3ff61f8c2b1494dd163ba7fde175750d17c6a
+  generation_id: 7e611ffe-0a13-46e8-816f-3a49f0c824e3
+  pristine_commit_hash: 480c1b9d601a9416812c2fcc1700a24ec4fd9313
+  pristine_tree_hash: 5832bf0d88045f90336c4114adbe77edfe6a4653
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -177,8 +177,8 @@ trackedFiles:
     pristine_git_object: 71ac9dacbf80a7f0fc6153ae03f1aefaf398d2e8
   src/MeetKai/MKA1/Evals.cs:
     id: 3212edff9db2
-    last_write_checksum: sha1:50b104b39a8b7527e84dba58d7726bd461af38b4
-    pristine_git_object: b3afcc765a00ac738aeefc0122547d25c119f6a3
+    last_write_checksum: sha1:bb972fabfcccec341cf1e29784efdfb553451209
+    pristine_git_object: f6bf09f87523b3069f30ffcbe383380204684e2e
   src/MeetKai/MKA1/Events.cs:
     id: 49dad1563c72
     last_write_checksum: sha1:2d69023b9086997488b667894934af975305631f
@@ -273,8 +273,8 @@ trackedFiles:
     pristine_git_object: c199dffa085870f2147de1b1bc0141dd1a9c1c60
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:10c27f3cb3644b3bc2fbe308ef249e91df7dc8bb
-    pristine_git_object: 0f97069beb3f29984f4311f0ca3f2ae8bab69b2a
+    last_write_checksum: sha1:bb22a8f914584fc79fd7e3e5d6cc3ecd0138b37a
+    pristine_git_object: 50aabec0a0ad265977ee04d10a194b363e0a2293
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
@@ -329,8 +329,8 @@ trackedFiles:
     pristine_git_object: 274c2d55a9af93d843a49158da805a8c7487968a
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:1b7a0e805e598c7728428d48f4f2020ebea6ef13
-    pristine_git_object: 4a017bcc829b8fe54170d5970aac48a259817391
+    last_write_checksum: sha1:554648be3dc76043ea7bd6757534776a8627b8f3
+    pristine_git_object: c668f07fa512db0548bb694a5aedbbcbc7c23725
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
@@ -1167,6 +1167,10 @@ trackedFiles:
     id: a12e40196964
     last_write_checksum: sha1:5dd97bf2892008bbb99bdd82c68b78d98d5bb2db
     pristine_git_object: 79972587ce1d5378f20bf8867adf8ced342ff08a
+  src/MeetKai/MKA1/Types/Components/BuiltinQualityEvaluatorId.cs:
+    id: d6ad5bf5d542
+    last_write_checksum: sha1:c2e92614ccc34063a27367c876679c1f8faf1df5
+    pristine_git_object: cb1e2a3c77fbcffaa24c61c63323452b3b826875
   src/MeetKai/MKA1/Types/Components/Button.cs:
     id: ac953beedb3e
     last_write_checksum: sha1:87066668265a49a442563deebd9fcce28ae4c49e
@@ -2119,6 +2123,10 @@ trackedFiles:
     id: c550af700aa2
     last_write_checksum: sha1:68d6760588077a03f6b57fccbbb2976fa24f7f0e
     pristine_git_object: b7ae5cb6e9470f6953f0b4248e95f6c383d8cf50
+  src/MeetKai/MKA1/Types/Components/CreateQualityMonitorRequest.cs:
+    id: 2988b7b4dc80
+    last_write_checksum: sha1:e9202531570b0c943e89c8a11c22c57096fbaf06
+    pristine_git_object: b4b586324ed7a045b1ca1564ad41a06a401de311
   src/MeetKai/MKA1/Types/Components/CreateRedTeamScheduleOptions.cs:
     id: 2205bddc348d
     last_write_checksum: sha1:236b2fb012e939216dedbe4903674dee4f291217
@@ -2939,6 +2947,10 @@ trackedFiles:
     id: 07e9d221232c
     last_write_checksum: sha1:46ff5e1b37eb9378996df8651d389b836e7d49aa
     pristine_git_object: ab6cca05e3a7812214b9bb0317390e1dade99435
+  src/MeetKai/MKA1/Types/Components/EvaluateQualityMonitorResponse.cs:
+    id: c0386a592f14
+    last_write_checksum: sha1:65444886b7c7d9c9cdc8b37257310938c99cf976
+    pristine_git_object: d981f3ccf74b75151255093f710b09d882c358ed
   src/MeetKai/MKA1/Types/Components/EvaluationMetric.cs:
     id: 21cc7263eaf1
     last_write_checksum: sha1:5215e3e063128a8103bb8761f1a03d42a3d53448
@@ -4947,6 +4959,110 @@ trackedFiles:
     id: 504814c114a8
     last_write_checksum: sha1:c620ac207e8612746b69d8474d17d4d0cb68045d
     pristine_git_object: 142a69a1eb469ae67f8d7778e060b97245ad5c94
+  src/MeetKai/MKA1/Types/Components/QualityDriftAlertList.cs:
+    id: 7c086eeffe45
+    last_write_checksum: sha1:6850ca6c7a286da40fda3b731042d5252c0a1303
+    pristine_git_object: 0e4bc0cb40fa1ec0879835f532cd36df1178137f
+  src/MeetKai/MKA1/Types/Components/QualityDriftAlertObject.cs:
+    id: 2e374eb975fd
+    last_write_checksum: sha1:25a2e610ab9c8b985af51bcfcb924c0e2fa90c09
+    pristine_git_object: 079a6ed6fb324d8654d6754251519e8c8e5c6d9b
+  src/MeetKai/MKA1/Types/Components/QualityDriftAlertStatus.cs:
+    id: 14c519820fee
+    last_write_checksum: sha1:b3733c00892a943c15925af94d1fa6aa17ff450d
+    pristine_git_object: 82c6258e9482028626a936603ac134939a077983
+  src/MeetKai/MKA1/Types/Components/QualityDriftBreachReason.cs:
+    id: ef57d72f21e2
+    last_write_checksum: sha1:694b31011310348543d8bdbf3717f4ffbd2d0d55
+    pristine_git_object: 08dbb9643ec81bfa7804ac0e66fcf77233b37a74
+  src/MeetKai/MKA1/Types/Components/QualityMonitorApiSurface.cs:
+    id: 4c66e69cee55
+    last_write_checksum: sha1:3184277e00af3448c7a3f74fedea420e6a763209
+    pristine_git_object: e1d634a316767b8756e284deabf353b4cf40ef7c
+  src/MeetKai/MKA1/Types/Components/QualityMonitorBaselineEntry.cs:
+    id: dab7b80383e1
+    last_write_checksum: sha1:1d84752af322ffbeb5feeca0a90fcfab8ca3af65
+    pristine_git_object: f12e682be2254b755086a21d26b4b15c7c68d665
+  src/MeetKai/MKA1/Types/Components/QualityMonitorBaselineMode.cs:
+    id: 0db1be2fb238
+    last_write_checksum: sha1:0439837fd0279bb31cbde5cdf4ef604704d7a0d1
+    pristine_git_object: e32a36a114e69c72d05843d2d98b5e21023697ac
+  src/MeetKai/MKA1/Types/Components/QualityMonitorBuiltinEvaluatorSpec.cs:
+    id: 14f15d8a9c58
+    last_write_checksum: sha1:9c2cee7f0c664c990b79383a2965947e4d0cc48a
+    pristine_git_object: a4be65504120c2a530179d2112d04c199eaf4cfb
+  src/MeetKai/MKA1/Types/Components/QualityMonitorCustomEvaluatorSpec.cs:
+    id: 6e240c92cd7b
+    last_write_checksum: sha1:ec45d3def964bcffef9fd767a1713c7e6ceef662
+    pristine_git_object: 3131d6eccb36d2b1a4bf9eafea50385c97209a43
+  src/MeetKai/MKA1/Types/Components/QualityMonitorDailyUsage.cs:
+    id: 72edf8d4a1a7
+    last_write_checksum: sha1:805becad78b71cb130e04c543b9c86e021baf42c
+    pristine_git_object: e2fd9b0b181c843ae80bfcd3ebdf15f0ad6bac6b
+  src/MeetKai/MKA1/Types/Components/QualityMonitorDeletedObject.cs:
+    id: 79f4928c0fef
+    last_write_checksum: sha1:6c1e93878d8063fe9fde6cd174b2391c77209975
+    pristine_git_object: 04a93cac66dd845fc09328f9719bbcd757105beb
+  src/MeetKai/MKA1/Types/Components/QualityMonitorDetail.cs:
+    id: 27647a3d60c4
+    last_write_checksum: sha1:d21b85448d2f31d19f086bfad6ba72ac4424218f
+    pristine_git_object: 59ddf41a0dd2f8f5cdbb63c762025b685df15ecc
+  src/MeetKai/MKA1/Types/Components/QualityMonitorEvaluatorCatalog.cs:
+    id: ef8aa190bbc7
+    last_write_checksum: sha1:6efd487c5dd5fbbf9a8ee10668e6676f20046ecd
+    pristine_git_object: 96f66d98dd458623ca44ab489beead5995b0c0ce
+  src/MeetKai/MKA1/Types/Components/QualityMonitorEvaluatorCatalogItem.cs:
+    id: 77381345470f
+    last_write_checksum: sha1:fef50dca77e69597af092294ea39f66b856b54cf
+    pristine_git_object: a35cefe9ba776a190cc5671439a6e00fe7ebf6d0
+  src/MeetKai/MKA1/Types/Components/QualityMonitorEvaluatorSpec.cs:
+    id: a3283dd6414f
+    last_write_checksum: sha1:bbda6ab718c262c9956c7a58e8eea719226876ea
+    pristine_git_object: 1f44d673e0bc3085612b1778f51b109db8726876
+  src/MeetKai/MKA1/Types/Components/QualityMonitorList.cs:
+    id: cb729d24d743
+    last_write_checksum: sha1:31fef0971196a98122842d6aa8e7fcc7afb06a4b
+    pristine_git_object: d29dc81f3686b324cdf505e6b3e6f15311bce165
+  src/MeetKai/MKA1/Types/Components/QualityMonitorMetricState.cs:
+    id: 56a08f5caed6
+    last_write_checksum: sha1:926e993898288251863594ae87f60026c51e603b
+    pristine_git_object: 2be28e64a8510d556e9a829b2fe3b8206236841f
+  src/MeetKai/MKA1/Types/Components/QualityMonitorMetricStatus.cs:
+    id: d59853363c6f
+    last_write_checksum: sha1:d1faf51df9365bc2bf7a79ffe0d8422fbb1e7324
+    pristine_git_object: 202447b7487aa6f56b069c9e39fe5d1e31bb482a
+  src/MeetKai/MKA1/Types/Components/QualityMonitorObject.cs:
+    id: 142bfa0679bd
+    last_write_checksum: sha1:f7202844a5e1cf4ce6f2bdb637010027bb801257
+    pristine_git_object: bc04de68bbbdf8fda206d6fba58b440761c18a56
+  src/MeetKai/MKA1/Types/Components/QualityMonitorPayloadRetention.cs:
+    id: 5357b550f77a
+    last_write_checksum: sha1:80a97d7e82a6a0640c68698faa065eb70ce3fe94
+    pristine_git_object: ee1f46be4e6c12af62564eef8f8608477d463c86
+  src/MeetKai/MKA1/Types/Components/QualityMonitorSampleList.cs:
+    id: 86cedf5aa56e
+    last_write_checksum: sha1:5e7c960aef7b1823e454256a53276a4220028460
+    pristine_git_object: 9bd39eb82e4435c483acb2f8ad8883902d1eb565
+  src/MeetKai/MKA1/Types/Components/QualityMonitorSampleObject.cs:
+    id: d1d41e1a6fd1
+    last_write_checksum: sha1:b3d7f6bc4a681b7c953dd04f6e9667bcc8e0c24b
+    pristine_git_object: fec6c0924d5a84cdae8b0c06055d2a5258c0e475
+  src/MeetKai/MKA1/Types/Components/QualityMonitorSampleStatus.cs:
+    id: 0fc735417629
+    last_write_checksum: sha1:390bc6e12015383c5e959faa32c2d17246451c2e
+    pristine_git_object: 170d844c761bf429fb265065a3cd88a47beacf45
+  src/MeetKai/MKA1/Types/Components/QualityMonitorScope.cs:
+    id: 79c16efbaf4b
+    last_write_checksum: sha1:f5efbcadded4fea42349e3c8f743fb8d25b403fe
+    pristine_git_object: dd7032f8576b947a3f9f9c96efdcbdc219a6d41f
+  src/MeetKai/MKA1/Types/Components/QualityMonitorSeriesPoint.cs:
+    id: 1fe34a5cdc62
+    last_write_checksum: sha1:d23ad7a954012235730a24a151e2046031841ae1
+    pristine_git_object: f8feefa4db49eb0825d03283cfb6ce1a3fcb9501
+  src/MeetKai/MKA1/Types/Components/QualityMonitorStatus.cs:
+    id: ec65ab87c665
+    last_write_checksum: sha1:190af40db9131df60b62350cc505777a8b6efbb6
+    pristine_git_object: 84c742c25f14dfe39d9472f7bb95e8ad74de4a11
   src/MeetKai/MKA1/Types/Components/QualityOrgAutoModel.cs:
     id: bd9c7ff0897e
     last_write_checksum: sha1:88ffbb708ebaa5f2fa895480f653be69f9a34bba
@@ -5003,6 +5119,10 @@ trackedFiles:
     id: e60e1260554d
     last_write_checksum: sha1:b3a51a8218f1a1de81f1284164eed9b0667f4a80
     pristine_git_object: 97c7e8bba25d07ec6c00c6f427964e59c13963e3
+  src/MeetKai/MKA1/Types/Components/RecalibrateQualityMonitorRequest.cs:
+    id: ecfab929be73
+    last_write_checksum: sha1:a4c46260579b2068ed6f61488aa6ddf644c57682
+    pristine_git_object: aca93abeff6a2143e97ddd2184a313f146d5ed55
   src/MeetKai/MKA1/Types/Components/RedTeamCatalogResponse.cs:
     id: 93511823a310
     last_write_checksum: sha1:ba920746a917278d6a2d228fdb9f8422767d6559
@@ -6115,6 +6235,10 @@ trackedFiles:
     id: f8b411a5cd0b
     last_write_checksum: sha1:a90de1656c10dded5a54b73f24753bde8a236a57
     pristine_git_object: 0bf98bc8ec765edee435dcb55a9efd7aaf01cfe5
+  src/MeetKai/MKA1/Types/Components/SourceType.cs:
+    id: 040d284d548f
+    last_write_checksum: sha1:dee4168c3aa55bf4e7503db8e1bf08d7a824e5fe
+    pristine_git_object: be88bd0a2bb8f316445f5177e8006189bcc6915a
   src/MeetKai/MKA1/Types/Components/SpeakerSegment.cs:
     id: 98f8b08361b5
     last_write_checksum: sha1:62534c6fb2ea24aaad0440697068c442e51cf13a
@@ -6935,6 +7059,18 @@ trackedFiles:
     id: 5e960bd0769c
     last_write_checksum: sha1:4c3a7366b0a27f697c35b40da57df7dd66e4e0ec
     pristine_git_object: e056e76dbc60e702567d885b90b9bd92f6af2957
+  src/MeetKai/MKA1/Types/Components/UpdateQualityDriftAlertRequest.cs:
+    id: db32d888b034
+    last_write_checksum: sha1:e79f3a379c0144e7a7a50391e840ce73ef51018f
+    pristine_git_object: a3e2802ecb803309d55b12309833777d56bb3439
+  src/MeetKai/MKA1/Types/Components/UpdateQualityDriftAlertRequestStatus.cs:
+    id: 9a130d813a26
+    last_write_checksum: sha1:237192961c0134366b18de85688c52e9b699ab7a
+    pristine_git_object: d40365412a80a296ec2e2484dd7cb543aed8e9b7
+  src/MeetKai/MKA1/Types/Components/UpdateQualityMonitorRequest.cs:
+    id: e218e8499504
+    last_write_checksum: sha1:e14dead916855a775a6f0e1ab52d318f8247835b
+    pristine_git_object: bef959a7f74aebf5f375fae268250720402c4a5b
   src/MeetKai/MKA1/Types/Components/UpdateResponseRequest.cs:
     id: f9de025f474c
     last_write_checksum: sha1:b9e64ee563c9e8dc0f4db0a1b94a2ce4baec77a9
@@ -10967,6 +11103,14 @@ trackedFiles:
     id: 8c913eedf0f3
     last_write_checksum: sha1:ccf988691d8e58ff2acc23015bb48f9e759c5edb
     pristine_git_object: b6401b2bffcb7ff0629b5026997302eaac3a273c
+  src/MeetKai/MKA1/Types/Requests/CreateQualityMonitorRequest.cs:
+    id: c14fd9dd63e3
+    last_write_checksum: sha1:db293ed45569b93375ae339bfd85a7f99261c5f8
+    pristine_git_object: 21dfde3df2b98bd5c8a8c575a892ce3d92cfd912
+  src/MeetKai/MKA1/Types/Requests/CreateQualityMonitorResponse.cs:
+    id: 4edde46a74b4
+    last_write_checksum: sha1:ca49e9e722c3fff18b1ee6e741981bd2164af0b9
+    pristine_git_object: 9f32445e9602544b2fed3284e102ca9fef82d528
   src/MeetKai/MKA1/Types/Requests/CreateRepoRequest.cs:
     id: bd206750c000
     last_write_checksum: sha1:9e8029b87fb842c97bb3003336ad1f67c7b3133d
@@ -11627,6 +11771,14 @@ trackedFiles:
     id: a56a9097171f
     last_write_checksum: sha1:a16071f206941687c4c23b1da0cf785e65023dfb
     pristine_git_object: f544f6bc7a1a7593727ab4d05ecd0bf3dc6ea712
+  src/MeetKai/MKA1/Types/Requests/DeleteQualityMonitorRequest.cs:
+    id: 86e139e17f45
+    last_write_checksum: sha1:a95f5c4a836b1ac42c6657fad25ed583825bf29f
+    pristine_git_object: e3f1a6b7c03e9538faddc468c8d9c3fadef1c502
+  src/MeetKai/MKA1/Types/Requests/DeleteQualityMonitorResponse.cs:
+    id: d91a1c404a15
+    last_write_checksum: sha1:e4ab8c9bdd056d8f4a01f4159e793ffba2e8aee8
+    pristine_git_object: 371ccfb9c932b543b36b07c77993ba96473107cb
   src/MeetKai/MKA1/Types/Requests/DeleteRepoRequest.cs:
     id: 90d5f13cb83c
     last_write_checksum: sha1:c563d2dc03912eb66add5d9db1fc3a2f1efbb93b
@@ -12015,6 +12167,14 @@ trackedFiles:
     id: 647d78409051
     last_write_checksum: sha1:5ef401ae36cbfcb4af4c20fdcc91d588d48ec941
     pristine_git_object: ff614d052ac5a04104bfd17a48fe5b2087366ef3
+  src/MeetKai/MKA1/Types/Requests/EvaluateQualityMonitorRequest.cs:
+    id: a59524088c86
+    last_write_checksum: sha1:bb2243c03caacf1a025bf0bfa1a8b1fbc0a267ad
+    pristine_git_object: 032bee6fd4aca2f65b37025ff558dc5445228ff3
+  src/MeetKai/MKA1/Types/Requests/EvaluateQualityMonitorResponse.cs:
+    id: f5ed1de47bb9
+    last_write_checksum: sha1:fbc33562e510b489db6b26283bbe6d21251b050e
+    pristine_git_object: 565669d0a638c411e8c4bc87076f5e253aa8fe2f
   src/MeetKai/MKA1/Types/Requests/ExchangeApiKeyTokenRequest.cs:
     id: 5e7736710c9e
     last_write_checksum: sha1:daf86a8f6426f6d5674a235781bf15d8158c9eb9
@@ -13419,6 +13579,14 @@ trackedFiles:
     id: 9c317d93d903
     last_write_checksum: sha1:eb646a086417ba8a64e6c2e26e710e1475030524
     pristine_git_object: dfb6b7eaacb8052b927ae70e9c3c90dcbd3f93f6
+  src/MeetKai/MKA1/Types/Requests/GetQualityMonitorRequest.cs:
+    id: ef8808147ae4
+    last_write_checksum: sha1:26047df4d2b0b298511ce6d248152f052ce23dac
+    pristine_git_object: 4edeb8c232cb7a7a99d6019105a3e4779d482967
+  src/MeetKai/MKA1/Types/Requests/GetQualityMonitorResponse.cs:
+    id: 3c520284c20e
+    last_write_checksum: sha1:ebf9d0b09896d3663b8a97ee7e0b4994cf2b67df
+    pristine_git_object: b231fe633db9089ac9c296d4e7979b21e37adf04
   src/MeetKai/MKA1/Types/Requests/GetRepoRequest.cs:
     id: 963a4a9f2a8b
     last_write_checksum: sha1:49719fa73d14594cc60db66fb8097063b1a32616
@@ -14267,6 +14435,14 @@ trackedFiles:
     id: 5ada94844cad
     last_write_checksum: sha1:b546d61b10fb64188a9a6ebdba68d2eb317b8463
     pristine_git_object: 5e4c09eff6c3e577b81e9f6d2c553d5ff8fe18f4
+  src/MeetKai/MKA1/Types/Requests/ListAllQualityDriftAlertsRequest.cs:
+    id: 6853c23af528
+    last_write_checksum: sha1:8f41e99b5ab4762c9338d18b558915cba9dc7b84
+    pristine_git_object: addc776682722dcba6f0b81016342c5e9ab25451
+  src/MeetKai/MKA1/Types/Requests/ListAllQualityDriftAlertsResponse.cs:
+    id: 7225700e6120
+    last_write_checksum: sha1:4017102e8987ee1cbf87f7aa3db9108971e70141
+    pristine_git_object: 8061b570dd3ab42657acb78294fc45a976044921
   src/MeetKai/MKA1/Types/Requests/ListApiKeyBudgetEventsData.cs:
     id: 9fda0ab6dddb
     last_write_checksum: sha1:73b894f36727e83c269fb2c3fad2f307115f6811
@@ -15331,6 +15507,38 @@ trackedFiles:
     id: 3e598b6cfbf7
     last_write_checksum: sha1:d8b3a91900eadd50f8095b6b0f406a38c2d3b909
     pristine_git_object: 689d5f35b4c7063e8acc22b698621bf9292c8730
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorAlertsRequest.cs:
+    id: a3bbf23f9d51
+    last_write_checksum: sha1:66c37111ed0d7662a811d1c4e9bd26d0239d0846
+    pristine_git_object: 9b55717e3030a27797c5ac1cbfc97ab6da2049c6
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorAlertsResponse.cs:
+    id: 0a817d027277
+    last_write_checksum: sha1:547656ad3d0ae4abd16bba6aa0c4f669b4f4d50a
+    pristine_git_object: 1d7bd5ad78b2bc438d5b30d292172813227c4050
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorEvaluatorsRequest.cs:
+    id: 110733ba6887
+    last_write_checksum: sha1:95bc9d9c49cbea0776004256b894fa843f82581b
+    pristine_git_object: a3939be4d08f2fdade37d70ebadd5527c02025ea
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorEvaluatorsResponse.cs:
+    id: 4130de6b84a9
+    last_write_checksum: sha1:a275848c9fd54c3da8c60f054846ab166e4a98d4
+    pristine_git_object: 7ba225fe61f10de6a42bcc07aeb65cf131b6ba6e
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorSamplesRequest.cs:
+    id: ebc03a4234d6
+    last_write_checksum: sha1:fc1d883e6f927870f8323141a6157e8b05dc9b28
+    pristine_git_object: 898bc486e4e01ece0dbd7b0b4c4dad36437afbaa
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorSamplesResponse.cs:
+    id: 0848ae605719
+    last_write_checksum: sha1:d9948ff28398e38e9c3618b49e8dcdc748fc7f46
+    pristine_git_object: 89cdfa70063f8fb70797e8d2bf661cb21cd1c551
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorsRequest.cs:
+    id: d27bb3016a01
+    last_write_checksum: sha1:21e41e5eac3c612bad52ace513c987765f21a427
+    pristine_git_object: 1431bc7fdd25a0cba71bd3110f7d2fc9580f2873
+  src/MeetKai/MKA1/Types/Requests/ListQualityMonitorsResponse.cs:
+    id: d29281b4c94f
+    last_write_checksum: sha1:3c39e3abd025dd38d91b20e39d7d05f0c94cff85
+    pristine_git_object: 0001f1e86e5f4fb1cc7b007ec33911f33ee8336e
   src/MeetKai/MKA1/Types/Requests/ListRepoTagsRequest.cs:
     id: b285e1dbdcf2
     last_write_checksum: sha1:34f4b2ceeaa0bcc502035b18855bd39e083afa24
@@ -15959,6 +16167,14 @@ trackedFiles:
     id: da8aad41859a
     last_write_checksum: sha1:e14c784ba4ba00b0c8f3c482372cc75006acfd2c
     pristine_git_object: 2dde7c6c1e0781106547780ecf616efc07271d8b
+  src/MeetKai/MKA1/Types/Requests/RecalibrateQualityMonitorRequest.cs:
+    id: c5d7a65a347d
+    last_write_checksum: sha1:1702ae1b4911b3aecd32b0c3cc2df28ec20f8c0f
+    pristine_git_object: afbfd400c16ac06c16b346bd65451f258e843b27
+  src/MeetKai/MKA1/Types/Requests/RecalibrateQualityMonitorResponse.cs:
+    id: 8dd150d1aa30
+    last_write_checksum: sha1:d8423aabef61b29fa937e07f8434712a2c7b8208
+    pristine_git_object: 6495f8103b6b4d3d9652fa04469c70665c1c866a
   src/MeetKai/MKA1/Types/Requests/RecomputeModelAliasRequest.cs:
     id: 9abcd723485a
     last_write_checksum: sha1:87af8b83c70a33e2b7b16211d96808e340932245
@@ -17951,6 +18167,22 @@ trackedFiles:
     id: aad45781a9ee
     last_write_checksum: sha1:d0262bbdd418b090826f67d9d85e4487314f2891
     pristine_git_object: 5b8c72705f929dbe578b4baeb6a01059e3bd5fa0
+  src/MeetKai/MKA1/Types/Requests/UpdateQualityDriftAlertRequest.cs:
+    id: 48e30fdeb59b
+    last_write_checksum: sha1:2068e27624046632e1123ccb49d6ec2514410398
+    pristine_git_object: 76b3dbcc075dd1c73182ac2a178c7ac4a18f36e0
+  src/MeetKai/MKA1/Types/Requests/UpdateQualityDriftAlertResponse.cs:
+    id: 119a060932c8
+    last_write_checksum: sha1:8842306d9395a40e83698d62bc65ed8a9b09e770
+    pristine_git_object: 137e2db433bcd1482d8c0d147212845023955f38
+  src/MeetKai/MKA1/Types/Requests/UpdateQualityMonitorRequest.cs:
+    id: a70dddcdfeef
+    last_write_checksum: sha1:90e77217294eee0ff5ce96059e7d2824fca11ac4
+    pristine_git_object: 748f2c335d8994ff57ee2020e37f791788b9c786
+  src/MeetKai/MKA1/Types/Requests/UpdateQualityMonitorResponse.cs:
+    id: 4fc3d606a4b9
+    last_write_checksum: sha1:4fb338fef8b2cf48b564670d57618593b95289c7
+    pristine_git_object: be4c5a262ffe34a8f7ecec3700f850ea323b62a1
   src/MeetKai/MKA1/Types/Requests/UpdateResponseFeedbackRating.cs:
     id: d86eb8e6df3c
     last_write_checksum: sha1:af8c8b45fb2662249c74ac059d82999a5d413478
@@ -18277,8 +18509,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:848a4e7a1c71e3ff249d868b6d072311d653fde1
-    pristine_git_object: 9c121f8e613ab00ff9d922c428a9a86853a343ce
+    last_write_checksum: sha1:3d036c88262f50ee65be687d27d04ad8da046cef
+    pristine_git_object: 3a7085fc242296eb779cbe09d7cc53a1d9ab921b
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -26848,7 +27080,121 @@ examples:
           application/json: {"message": "<value>"}
         "429":
           application/json: {"message": "<value>"}
+  listQualityMonitorEvaluators:
+    speakeasy-default-list-quality-monitor-evaluators:
+      responses:
+        "200":
+          application/json: {"object": "eval.quality_monitor.evaluator_catalog", "evaluators": [{"id": "helpfulness_relevance", "version": "<value>", "kind": "builtin", "name": "<value>", "description": "cruel anenst after mmm blaring needily frightfully indeed modulo", "requires_context": false}]}
+  listAllQualityDriftAlerts:
+    speakeasy-default-list-all-quality-drift-alerts:
+      parameters:
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "first_id": "<id>", "last_id": "<id>", "has_more": true}
+  listQualityMonitors:
+    speakeasy-default-list-quality-monitors:
+      parameters:
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "first_id": null, "last_id": "<id>", "has_more": false}
+  createQualityMonitor:
+    speakeasy-default-create-quality-monitor:
+      requestBody:
+        application/json: {"name": "<value>", "evaluators": [{"kind": "builtin", "id": "instruction_following", "version": "v1"}], "sample_rate": 0.05, "max_samples_per_day": 200, "max_input_chars": 4000, "max_output_chars": 4000, "redact_secrets": true, "retention_days": 30, "baseline_min_samples": 20, "window_minutes": 1440, "min_samples": 10, "max_drop": 0.15, "cooldown_minutes": 60, "notify_on_drift": true, "enabled": true}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "inspect dicker hmph produce consequently yahoo", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [{"kind": "custom_rubric", "id": "<id>", "version": "v1", "name": "<value>", "rubric": "<value>"}], "judge_model": "<value>", "sample_rate": 8585, "max_samples_per_day": 788776, "max_daily_cost_usd": 462.23, "max_judge_tokens_per_day": 826403, "max_input_chars": 790430, "max_output_chars": 415681, "redact_secrets": false, "payload_retention": "redacted_preview", "retention_days": 414881, "baseline_mode": "auto", "baseline_min_samples": 514926, "baseline_state": {}, "window_minutes": 335335, "min_samples": 957086, "max_drop": 8584.88, "min_score": null, "cooldown_minutes": 94496, "notify_on_drift": true, "enabled": true, "status": "paused_identity_revoked", "status_reason": "<value>", "metric_state": {"key": {"status": "calibrating", "current_score": 4313.18, "sample_count": 995772, "last_alert_at": 314968, "last_evaluated_at": 139812}}, "active_alerts_count": 190227, "daily_usage": {"date": "2024-10-08", "samples_today": 804191, "max_samples_per_day": 544715, "judge_tokens_today": 381002, "max_judge_tokens_per_day": null, "estimated_cost_usd_today": 4729.61, "max_daily_cost_usd": null, "cap_reached": false}, "last_sampled_at": 277829, "last_evaluated_at": null, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "created_at": 377759, "updated_at": 936353}
+  getQualityMonitor:
+    speakeasy-default-get-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "nautical gurn annual redact powerless unlike cautiously curse fooey unto", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [{"kind": "custom_rubric", "id": "<id>", "version": "v1", "name": "<value>", "rubric": "<value>"}], "judge_model": "<value>", "sample_rate": 3727.94, "max_samples_per_day": 104233, "max_daily_cost_usd": 2142.82, "max_judge_tokens_per_day": 223968, "max_input_chars": 179399, "max_output_chars": 979495, "redact_secrets": true, "payload_retention": "scores_only", "retention_days": 73038, "baseline_mode": "fixed", "baseline_min_samples": 519431, "baseline_state": {}, "window_minutes": 30217, "min_samples": 146577, "max_drop": 9460.46, "min_score": null, "cooldown_minutes": 839426, "notify_on_drift": false, "enabled": false, "status": "drifted", "status_reason": "<value>", "metric_state": {}, "active_alerts_count": 571134, "daily_usage": {"date": "2024-03-13", "samples_today": 345586, "max_samples_per_day": 20711, "judge_tokens_today": 680439, "max_judge_tokens_per_day": 468777, "estimated_cost_usd_today": 4762.93, "max_daily_cost_usd": 1202.94, "cap_reached": true}, "last_sampled_at": 434497, "last_evaluated_at": 369812, "metadata": {"key": "<value>"}, "created_at": 580495, "updated_at": 290495, "recent_alerts": [], "series": [{"bucket_start": 970376, "bucket_end": 780212, "sample_count": 906308, "scores": {"key": 238.55}}]}
+  updateQualityMonitor:
+    speakeasy-default-update-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "glow always instead categorise how ugh eek wholly up excitedly", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [{"kind": "custom_rubric", "id": "<id>", "version": "v1", "name": "<value>", "rubric": "<value>"}], "judge_model": "<value>", "sample_rate": 9477.02, "max_samples_per_day": 40786, "max_daily_cost_usd": 2765.04, "max_judge_tokens_per_day": 626498, "max_input_chars": 227729, "max_output_chars": 283934, "redact_secrets": true, "payload_retention": "scores_only", "retention_days": 336460, "baseline_mode": "fixed", "baseline_min_samples": 688817, "baseline_state": {}, "window_minutes": 73017, "min_samples": 296334, "max_drop": 7181.3, "min_score": 2924.13, "cooldown_minutes": 549303, "notify_on_drift": true, "enabled": false, "status": "paused_identity_revoked", "status_reason": "<value>", "metric_state": {}, "active_alerts_count": 497363, "daily_usage": {"date": "2024-01-12", "samples_today": 591764, "max_samples_per_day": 749752, "judge_tokens_today": 826726, "max_judge_tokens_per_day": 79225, "estimated_cost_usd_today": 7104.83, "max_daily_cost_usd": 2843.52, "cap_reached": false}, "last_sampled_at": 111892, "last_evaluated_at": 736278, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "created_at": 541457, "updated_at": 97457}
+  deleteQualityMonitor:
+    speakeasy-default-delete-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor.deleted", "deleted": true}
+  evaluateQualityMonitor:
+    speakeasy-default-evaluate-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      responses:
+        "200":
+          application/json: {"object": "eval.quality_monitor.evaluation", "monitor_id": "<id>", "samples_scored": 127262, "samples_failed": 982366, "samples_skipped": 114807, "alerts_triggered": 714608, "alerts_resolved": 442633, "monitor": {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "org", "name": "<value>", "description": "qua place whereas apud", "target_agent_id": "<id>", "target_model": "<value>", "api_surfaces": ["chat_completions"], "evaluators": [], "judge_model": null, "sample_rate": 1893.14, "max_samples_per_day": 76708, "max_daily_cost_usd": null, "max_judge_tokens_per_day": 412291, "max_input_chars": 883552, "max_output_chars": 660673, "redact_secrets": false, "payload_retention": "redacted_preview", "retention_days": 253791, "baseline_mode": "auto", "baseline_min_samples": 451180, "baseline_state": {}, "window_minutes": 362001, "min_samples": 8798, "max_drop": 3481.1, "min_score": 9382.34, "cooldown_minutes": 859828, "notify_on_drift": true, "enabled": true, "status": "paused", "status_reason": "<value>", "metric_state": {}, "active_alerts_count": 535476, "daily_usage": {"date": "2024-10-10", "samples_today": 743932, "max_samples_per_day": 501079, "judge_tokens_today": 356205, "max_judge_tokens_per_day": 177262, "estimated_cost_usd_today": 7463.53, "max_daily_cost_usd": 4955.97, "cap_reached": false}, "last_sampled_at": 532568, "last_evaluated_at": 847951, "metadata": {"key": "<value>"}, "created_at": 934047, "updated_at": 762914}}
+  recalibrateQualityMonitor:
+    speakeasy-default-recalibrate-quality-monitor:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_monitor", "org_id": "<id>", "team_id": "<id>", "scope": "team", "name": "<value>", "description": "unruly quit as instead anti", "target_agent_id": null, "target_model": "<value>", "api_surfaces": [], "evaluators": [{"kind": "builtin", "id": "instruction_following", "version": "v1"}], "judge_model": "<value>", "sample_rate": 4346.59, "max_samples_per_day": 129951, "max_daily_cost_usd": 5345.52, "max_judge_tokens_per_day": 84162, "max_input_chars": 88499, "max_output_chars": 221388, "redact_secrets": false, "payload_retention": "redacted_preview", "retention_days": 804507, "baseline_mode": "fixed", "baseline_min_samples": 835936, "baseline_state": {}, "window_minutes": 649482, "min_samples": 42652, "max_drop": 5494.81, "min_score": 6077.66, "cooldown_minutes": 795171, "notify_on_drift": false, "enabled": false, "status": "calibrating", "status_reason": null, "metric_state": {"key": {"status": "healthy", "current_score": 5067.38, "sample_count": 927999, "last_alert_at": 814060, "last_evaluated_at": 622243}}, "active_alerts_count": 954645, "daily_usage": {"date": "2024-10-06", "samples_today": 262542, "max_samples_per_day": 358251, "judge_tokens_today": 331098, "max_judge_tokens_per_day": 350376, "estimated_cost_usd_today": 5240.81, "max_daily_cost_usd": 1659.79, "cap_reached": false}, "last_sampled_at": 85183, "last_evaluated_at": 447462, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "created_at": 697284, "updated_at": 10301}
+  listQualityMonitorSamples:
+    speakeasy-default-list-quality-monitor-samples:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [{"id": "<id>", "object": "eval.quality_monitor_sample", "monitor_id": "<id>", "source_type": "response", "source_id": "<id>", "model": "Cruze", "agent_id": "<id>", "status": "failed", "input_preview": "<value>", "output_preview": "<value>", "scores": {"key": 5183.16}, "judge": {}, "judge_model": "<value>", "judge_tokens": 980643, "judge_cost_usd": null, "error": {"key": "<value>", "key1": "<value>"}, "sampled_at": 94759, "scored_at": 134906}], "first_id": null, "last_id": "<id>", "has_more": false}
+  listQualityMonitorAlerts:
+    speakeasy-default-list-quality-monitor-alerts:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+        query:
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "first_id": "<id>", "last_id": "<id>", "has_more": true}
+  updateQualityDriftAlert:
+    speakeasy-default-update-quality-drift-alert:
+      parameters:
+        path:
+          monitor_id: "qmon_aa87e2b1112a455b8deabed7"
+          alert_id: "qalert_aa87e2b1112a455b8deabed7"
+      requestBody:
+        application/json: {"status": "acknowledged"}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.quality_drift_alert", "monitor_id": "<id>", "metric_id": "<id>", "evaluator_id": "<id>", "status": "active", "breach_reason": "drop_from_baseline", "baseline_score": 3909.41, "current_score": 9642.57, "delta": null, "threshold": 3945.75, "sample_count": 636957, "window_start": 136469, "window_end": 167565, "sample_ids": ["<value 1>", "<value 2>", "<value 3>"], "triggered_at": 234996, "notified_at": 639086, "acknowledged_at": 134948, "acknowledged_by": "<value>", "resolved_at": 75368, "resolution_reason": "<value>"}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Csharp SDK Changes:
-  * `Sdk.Llm.HttpRequests.Send()`:  `request.body` **Changed**
+  * `Sdk.Llm.Evals.ListQualityMonitorEvaluators()`: **Added**
+  * `Sdk.Llm.Evals.ListAllQualityDriftAlerts()`: **Added**
+  * `Sdk.Llm.Evals.ListQualityMonitors()`: **Added**
+  * `Sdk.Llm.Evals.CreateQualityMonitor()`: **Added**
+  * `Sdk.Llm.Evals.GetQualityMonitor()`: **Added**
+  * `Sdk.Llm.Evals.UpdateQualityMonitor()`: **Added**
+  * `Sdk.Llm.Evals.DeleteQualityMonitor()`: **Added**
+  * `Sdk.Llm.Evals.EvaluateQualityMonitor()`: **Added**
+  * `Sdk.Llm.Evals.RecalibrateQualityMonitor()`: **Added**
+  * `Sdk.Llm.Evals.ListQualityMonitorSamples()`: **Added**
+  * `Sdk.Llm.Evals.ListQualityMonitorAlerts()`: **Added**
+  * `Sdk.Llm.Evals.UpdateQualityDriftAlert()`: **Added**

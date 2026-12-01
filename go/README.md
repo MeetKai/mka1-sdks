@@ -584,6 +584,18 @@ func main() {
 * [GetErrorAnalysis](docs/sdks/evals/README.md#geterroranalysis) - Get an error analysis
 * [DeleteErrorAnalysis](docs/sdks/evals/README.md#deleteerroranalysis) - Delete an error analysis
 * [ListErrorAnalyzers](docs/sdks/evals/README.md#listerroranalyzers) - List the analyzer models an error analysis may use
+* [ListQualityMonitorEvaluators](docs/sdks/evals/README.md#listqualitymonitorevaluators) - List built-in reference-free quality monitor evaluators
+* [ListAllQualityDriftAlerts](docs/sdks/evals/README.md#listallqualitydriftalerts) - List quality drift alerts across visible monitors
+* [ListQualityMonitors](docs/sdks/evals/README.md#listqualitymonitors) - List production quality monitors
+* [CreateQualityMonitor](docs/sdks/evals/README.md#createqualitymonitor) - Create a production quality monitor
+* [GetQualityMonitor](docs/sdks/evals/README.md#getqualitymonitor) - Get a production quality monitor
+* [UpdateQualityMonitor](docs/sdks/evals/README.md#updatequalitymonitor) - Update a production quality monitor
+* [DeleteQualityMonitor](docs/sdks/evals/README.md#deletequalitymonitor) - Delete a production quality monitor
+* [EvaluateQualityMonitor](docs/sdks/evals/README.md#evaluatequalitymonitor) - Score pending samples and evaluate drift immediately
+* [RecalibrateQualityMonitor](docs/sdks/evals/README.md#recalibratequalitymonitor) - Recalibrate a quality monitor baseline
+* [ListQualityMonitorSamples](docs/sdks/evals/README.md#listqualitymonitorsamples) - List sampled interactions for a quality monitor
+* [ListQualityMonitorAlerts](docs/sdks/evals/README.md#listqualitymonitoralerts) - List drift alerts for a quality monitor
+* [UpdateQualityDriftAlert](docs/sdks/evals/README.md#updatequalitydriftalert) - Acknowledge or resolve a quality drift alert
 * [GetRedTeamCatalog](docs/sdks/evals/README.md#getredteamcatalog) - List red-teaming risk categories and languages
 * [CreateRedTeamSuite](docs/sdks/evals/README.md#createredteamsuite) - Create a tenant red-teaming suite for a saved agent
 * [CreateSuite](docs/sdks/evals/README.md#createsuite) - Create an eval suite

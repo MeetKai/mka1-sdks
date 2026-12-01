@@ -619,6 +619,7 @@ if TYPE_CHECKING:
         BrowseVectorStoreConnectorRequestTypedDict,
     )
     from .bucketwidth import BucketWidth
+    from .builtinqualityevaluatorid import BuiltinQualityEvaluatorID
     from .cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop import (
         CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest,
         CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequestTypedDict,
@@ -1562,6 +1563,14 @@ if TYPE_CHECKING:
         CreatePromptVersionRequestBodyTypedDict,
         CreatePromptVersionRequestTypedDict,
     )
+    from .createqualitymonitorop import (
+        CreateQualityMonitorRequestRequest,
+        CreateQualityMonitorRequestRequestTypedDict,
+    )
+    from .createqualitymonitorrequest import (
+        CreateQualityMonitorRequest,
+        CreateQualityMonitorRequestTypedDict,
+    )
     from .createredteamscheduleoptions import (
         CreateRedTeamScheduleOptions,
         CreateRedTeamScheduleOptionsTypedDict,
@@ -2079,6 +2088,10 @@ if TYPE_CHECKING:
         DeletePromptResponse,
         DeletePromptResponseTypedDict,
     )
+    from .deletequalitymonitorop import (
+        DeleteQualityMonitorRequest,
+        DeleteQualityMonitorRequestTypedDict,
+    )
     from .deleterepoop import DeleteRepoRequest, DeleteRepoRequestTypedDict
     from .deleterepotagop import DeleteRepoTagRequest, DeleteRepoTagRequestTypedDict
     from .deleteresponseobject import (
@@ -2567,6 +2580,14 @@ if TYPE_CHECKING:
         EvaluateFeatureFlagsWithTraitsRequestTypedDict,
         EvaluateFeatureFlagsWithTraitsSecurity,
         EvaluateFeatureFlagsWithTraitsSecurityTypedDict,
+    )
+    from .evaluatequalitymonitorop import (
+        EvaluateQualityMonitorRequest,
+        EvaluateQualityMonitorRequestTypedDict,
+    )
+    from .evaluatequalitymonitorresponse import (
+        EvaluateQualityMonitorResponse,
+        EvaluateQualityMonitorResponseTypedDict,
     )
     from .event import Event, EventTypedDict
     from .eventlist import EventList, EventListTypedDict
@@ -3514,6 +3535,10 @@ if TYPE_CHECKING:
         GetPromptVersionRequest,
         GetPromptVersionRequestTypedDict,
     )
+    from .getqualitymonitorop import (
+        GetQualityMonitorRequest,
+        GetQualityMonitorRequestTypedDict,
+    )
     from .getrepoop import GetRepoRequest, GetRepoRequestTypedDict
     from .getrequesttraceop import (
         Gateway,
@@ -4100,6 +4125,10 @@ if TYPE_CHECKING:
         ListAgentVersionsRequest,
         ListAgentVersionsRequestTypedDict,
     )
+    from .listallqualitydriftalertsop import (
+        ListAllQualityDriftAlertsRequest,
+        ListAllQualityDriftAlertsRequestTypedDict,
+    )
     from .listapikeybudgeteventsop import (
         ListAPIKeyBudgetEventsData,
         ListAPIKeyBudgetEventsDataTypedDict,
@@ -4613,6 +4642,22 @@ if TYPE_CHECKING:
         ListPromptVersionsOrder,
         ListPromptVersionsRequest,
         ListPromptVersionsRequestTypedDict,
+    )
+    from .listqualitymonitoralertsop import (
+        ListQualityMonitorAlertsRequest,
+        ListQualityMonitorAlertsRequestTypedDict,
+    )
+    from .listqualitymonitorevaluatorsop import (
+        ListQualityMonitorEvaluatorsRequest,
+        ListQualityMonitorEvaluatorsRequestTypedDict,
+    )
+    from .listqualitymonitorsamplesop import (
+        ListQualityMonitorSamplesRequest,
+        ListQualityMonitorSamplesRequestTypedDict,
+    )
+    from .listqualitymonitorsop import (
+        ListQualityMonitorsRequest,
+        ListQualityMonitorsRequestTypedDict,
     )
     from .listreposop import (
         ListReposRequest,
@@ -5439,6 +5484,82 @@ if TYPE_CHECKING:
         PutSessionRepositoryRequest,
         PutSessionRepositoryRequestTypedDict,
     )
+    from .qualitydriftalertlist import (
+        QualityDriftAlertList,
+        QualityDriftAlertListTypedDict,
+    )
+    from .qualitydriftalertobject import (
+        QualityDriftAlertObject,
+        QualityDriftAlertObjectTypedDict,
+    )
+    from .qualitydriftalertstatus import QualityDriftAlertStatus
+    from .qualitydriftbreachreason import QualityDriftBreachReason
+    from .qualitymonitorapisurface import QualityMonitorAPISurface
+    from .qualitymonitorbaselineentry import (
+        QualityMonitorBaselineEntry,
+        QualityMonitorBaselineEntryTypedDict,
+    )
+    from .qualitymonitorbaselinemode import QualityMonitorBaselineMode
+    from .qualitymonitorbuiltinevaluatorspec import (
+        QualityMonitorBuiltinEvaluatorSpec,
+        QualityMonitorBuiltinEvaluatorSpecTypedDict,
+    )
+    from .qualitymonitorcustomevaluatorspec import (
+        QualityMonitorCustomEvaluatorSpec,
+        QualityMonitorCustomEvaluatorSpecTypedDict,
+    )
+    from .qualitymonitordailyusage import (
+        QualityMonitorDailyUsage,
+        QualityMonitorDailyUsageTypedDict,
+    )
+    from .qualitymonitordeletedobject import (
+        QualityMonitorDeletedObject,
+        QualityMonitorDeletedObjectTypedDict,
+    )
+    from .qualitymonitordetail import (
+        QualityMonitorDetail,
+        QualityMonitorDetailTypedDict,
+    )
+    from .qualitymonitorevaluatorcatalog import (
+        QualityMonitorEvaluatorCatalog,
+        QualityMonitorEvaluatorCatalogTypedDict,
+    )
+    from .qualitymonitorevaluatorcatalogitem import (
+        QualityMonitorEvaluatorCatalogItem,
+        QualityMonitorEvaluatorCatalogItemTypedDict,
+    )
+    from .qualitymonitorevaluatorspec import (
+        QualityMonitorEvaluatorSpec,
+        QualityMonitorEvaluatorSpecTypedDict,
+        UnknownQualityMonitorEvaluatorSpec,
+    )
+    from .qualitymonitorlist import QualityMonitorList, QualityMonitorListTypedDict
+    from .qualitymonitormetricstate import (
+        QualityMonitorMetricState,
+        QualityMonitorMetricStateTypedDict,
+    )
+    from .qualitymonitormetricstatus import QualityMonitorMetricStatus
+    from .qualitymonitorobject import (
+        QualityMonitorObject,
+        QualityMonitorObjectTypedDict,
+    )
+    from .qualitymonitorpayloadretention import QualityMonitorPayloadRetention
+    from .qualitymonitorsamplelist import (
+        QualityMonitorSampleList,
+        QualityMonitorSampleListTypedDict,
+    )
+    from .qualitymonitorsampleobject import (
+        QualityMonitorSampleObject,
+        QualityMonitorSampleObjectTypedDict,
+        SourceType,
+    )
+    from .qualitymonitorsamplestatus import QualityMonitorSampleStatus
+    from .qualitymonitorscope import QualityMonitorScope
+    from .qualitymonitorseriespoint import (
+        QualityMonitorSeriesPoint,
+        QualityMonitorSeriesPointTypedDict,
+    )
+    from .qualitymonitorstatus import QualityMonitorStatus
     from .qualityorgautomodel import (
         QualityOrgAutoModel,
         QualityOrgAutoModelFallbackLanguage,
@@ -5460,6 +5581,14 @@ if TYPE_CHECKING:
     )
     from .reasoningtext import ReasoningText, ReasoningTextTypedDict
     from .reasoningwithid import ReasoningWithID, ReasoningWithIDTypedDict
+    from .recalibratequalitymonitorop import (
+        RecalibrateQualityMonitorRequestRequest,
+        RecalibrateQualityMonitorRequestRequestTypedDict,
+    )
+    from .recalibratequalitymonitorrequest import (
+        RecalibrateQualityMonitorRequest,
+        RecalibrateQualityMonitorRequestTypedDict,
+    )
     from .recomputemodelaliasop import (
         RecomputeModelAliasRequest,
         RecomputeModelAliasRequestTypedDict,
@@ -7450,6 +7579,23 @@ if TYPE_CHECKING:
         UpdatePromptResponse,
         UpdatePromptResponseTypedDict,
     )
+    from .updatequalitydriftalertop import (
+        UpdateQualityDriftAlertRequestRequest,
+        UpdateQualityDriftAlertRequestRequestTypedDict,
+    )
+    from .updatequalitydriftalertrequest import (
+        UpdateQualityDriftAlertRequest,
+        UpdateQualityDriftAlertRequestStatus,
+        UpdateQualityDriftAlertRequestTypedDict,
+    )
+    from .updatequalitymonitorop import (
+        UpdateQualityMonitorRequestRequest,
+        UpdateQualityMonitorRequestRequestTypedDict,
+    )
+    from .updatequalitymonitorrequest import (
+        UpdateQualityMonitorRequest,
+        UpdateQualityMonitorRequestTypedDict,
+    )
     from .updateresponsefeedbackop import (
         UpdateResponseFeedbackRating,
         UpdateResponseFeedbackRequest,
@@ -8350,6 +8496,7 @@ __all__ = [
     "BrowserToolDefinitionTypedDict",
     "Bucket",
     "BucketWidth",
+    "BuiltinQualityEvaluatorID",
     "Button",
     "CancelAgentRunRequest",
     "CancelAgentRunRequestTypedDict",
@@ -9046,6 +9193,10 @@ __all__ = [
     "CreatePromptVersionRequestBody",
     "CreatePromptVersionRequestBodyTypedDict",
     "CreatePromptVersionRequestTypedDict",
+    "CreateQualityMonitorRequest",
+    "CreateQualityMonitorRequestRequest",
+    "CreateQualityMonitorRequestRequestTypedDict",
+    "CreateQualityMonitorRequestTypedDict",
     "CreateRedTeamScheduleOptions",
     "CreateRedTeamScheduleOptionsTypedDict",
     "CreateRedTeamSuiteRequest",
@@ -9374,6 +9525,8 @@ __all__ = [
     "DeletePromptRequestTypedDict",
     "DeletePromptResponse",
     "DeletePromptResponseTypedDict",
+    "DeleteQualityMonitorRequest",
+    "DeleteQualityMonitorRequestTypedDict",
     "DeleteRepoRequest",
     "DeleteRepoRequestTypedDict",
     "DeleteRepoTagRequest",
@@ -9726,6 +9879,10 @@ __all__ = [
     "EvaluateFeatureFlagsWithTraitsRequestTypedDict",
     "EvaluateFeatureFlagsWithTraitsSecurity",
     "EvaluateFeatureFlagsWithTraitsSecurityTypedDict",
+    "EvaluateQualityMonitorRequest",
+    "EvaluateQualityMonitorRequestTypedDict",
+    "EvaluateQualityMonitorResponse",
+    "EvaluateQualityMonitorResponseTypedDict",
     "EvaluationMetric",
     "Event",
     "EventList",
@@ -10453,6 +10610,8 @@ __all__ = [
     "GetPromptResponseTypedDict",
     "GetPromptVersionRequest",
     "GetPromptVersionRequestTypedDict",
+    "GetQualityMonitorRequest",
+    "GetQualityMonitorRequestTypedDict",
     "GetRepoRequest",
     "GetRepoRequestTypedDict",
     "GetRequestTraceKind",
@@ -10956,6 +11115,8 @@ __all__ = [
     "ListAgentsOrder",
     "ListAgentsRequest",
     "ListAgentsRequestTypedDict",
+    "ListAllQualityDriftAlertsRequest",
+    "ListAllQualityDriftAlertsRequestTypedDict",
     "ListBatchesRequest",
     "ListBatchesRequestTypedDict",
     "ListBatchesResponse",
@@ -11331,6 +11492,14 @@ __all__ = [
     "ListPromptsRequestTypedDict",
     "ListPromptsResponse",
     "ListPromptsResponseTypedDict",
+    "ListQualityMonitorAlertsRequest",
+    "ListQualityMonitorAlertsRequestTypedDict",
+    "ListQualityMonitorEvaluatorsRequest",
+    "ListQualityMonitorEvaluatorsRequestTypedDict",
+    "ListQualityMonitorSamplesRequest",
+    "ListQualityMonitorSamplesRequestTypedDict",
+    "ListQualityMonitorsRequest",
+    "ListQualityMonitorsRequestTypedDict",
     "ListRepoTagsRequest",
     "ListRepoTagsRequestTypedDict",
     "ListReposRequest",
@@ -11941,6 +12110,49 @@ __all__ = [
     "PutPricingResponseTypedDict",
     "PutSessionRepositoryRequest",
     "PutSessionRepositoryRequestTypedDict",
+    "QualityDriftAlertList",
+    "QualityDriftAlertListTypedDict",
+    "QualityDriftAlertObject",
+    "QualityDriftAlertObjectTypedDict",
+    "QualityDriftAlertStatus",
+    "QualityDriftBreachReason",
+    "QualityMonitorAPISurface",
+    "QualityMonitorBaselineEntry",
+    "QualityMonitorBaselineEntryTypedDict",
+    "QualityMonitorBaselineMode",
+    "QualityMonitorBuiltinEvaluatorSpec",
+    "QualityMonitorBuiltinEvaluatorSpecTypedDict",
+    "QualityMonitorCustomEvaluatorSpec",
+    "QualityMonitorCustomEvaluatorSpecTypedDict",
+    "QualityMonitorDailyUsage",
+    "QualityMonitorDailyUsageTypedDict",
+    "QualityMonitorDeletedObject",
+    "QualityMonitorDeletedObjectTypedDict",
+    "QualityMonitorDetail",
+    "QualityMonitorDetailTypedDict",
+    "QualityMonitorEvaluatorCatalog",
+    "QualityMonitorEvaluatorCatalogItem",
+    "QualityMonitorEvaluatorCatalogItemTypedDict",
+    "QualityMonitorEvaluatorCatalogTypedDict",
+    "QualityMonitorEvaluatorSpec",
+    "QualityMonitorEvaluatorSpecTypedDict",
+    "QualityMonitorList",
+    "QualityMonitorListTypedDict",
+    "QualityMonitorMetricState",
+    "QualityMonitorMetricStateTypedDict",
+    "QualityMonitorMetricStatus",
+    "QualityMonitorObject",
+    "QualityMonitorObjectTypedDict",
+    "QualityMonitorPayloadRetention",
+    "QualityMonitorSampleList",
+    "QualityMonitorSampleListTypedDict",
+    "QualityMonitorSampleObject",
+    "QualityMonitorSampleObjectTypedDict",
+    "QualityMonitorSampleStatus",
+    "QualityMonitorScope",
+    "QualityMonitorSeriesPoint",
+    "QualityMonitorSeriesPointTypedDict",
+    "QualityMonitorStatus",
     "QualityOrgAutoModel",
     "QualityOrgAutoModelFallbackLanguage",
     "QualityOrgAutoModelTypedDict",
@@ -11969,6 +12181,10 @@ __all__ = [
     "ReasoningTypedDict",
     "ReasoningWithID",
     "ReasoningWithIDTypedDict",
+    "RecalibrateQualityMonitorRequest",
+    "RecalibrateQualityMonitorRequestRequest",
+    "RecalibrateQualityMonitorRequestRequestTypedDict",
+    "RecalibrateQualityMonitorRequestTypedDict",
     "RecomputeModelAliasRequest",
     "RecomputeModelAliasRequestTypedDict",
     "RedTeamCatalogResponse",
@@ -12857,6 +13073,7 @@ __all__ = [
     "SkippedOperationTypedDict",
     "SleepToolDefinition",
     "SleepToolDefinitionTypedDict",
+    "SourceType",
     "Span",
     "SpanTypedDict",
     "SpeakerSegment",
@@ -13260,6 +13477,7 @@ __all__ = [
     "UnknownOutputMessageWithIDContent",
     "UnknownOutputTextAnnotation",
     "UnknownPutOrgAutoModelResponse",
+    "UnknownQualityMonitorEvaluatorSpec",
     "UnknownResponseContentPartAddedEventPart",
     "UnknownResponseContentPartDoneEventPart",
     "UnknownResponseFormat",
@@ -13533,6 +13751,15 @@ __all__ = [
     "UpdatePromptRequestTypedDict",
     "UpdatePromptResponse",
     "UpdatePromptResponseTypedDict",
+    "UpdateQualityDriftAlertRequest",
+    "UpdateQualityDriftAlertRequestRequest",
+    "UpdateQualityDriftAlertRequestRequestTypedDict",
+    "UpdateQualityDriftAlertRequestStatus",
+    "UpdateQualityDriftAlertRequestTypedDict",
+    "UpdateQualityMonitorRequest",
+    "UpdateQualityMonitorRequestRequest",
+    "UpdateQualityMonitorRequestRequestTypedDict",
+    "UpdateQualityMonitorRequestTypedDict",
     "UpdateResponseFeedbackRating",
     "UpdateResponseFeedbackRequest",
     "UpdateResponseFeedbackRequestBody",
@@ -14303,6 +14530,7 @@ _dynamic_imports: dict[str, str] = {
     "BrowseVectorStoreConnectorRequest": ".browsevectorstoreconnectorop",
     "BrowseVectorStoreConnectorRequestTypedDict": ".browsevectorstoreconnectorop",
     "BucketWidth": ".bucketwidth",
+    "BuiltinQualityEvaluatorID": ".builtinqualityevaluatorid",
     "CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest": ".cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop",
     "CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequestTypedDict": ".cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop",
     "CancelAgentRunRequest": ".cancelagentrunop",
@@ -15002,6 +15230,10 @@ _dynamic_imports: dict[str, str] = {
     "CreatePromptVersionRequestBody": ".createpromptversionop",
     "CreatePromptVersionRequestBodyTypedDict": ".createpromptversionop",
     "CreatePromptVersionRequestTypedDict": ".createpromptversionop",
+    "CreateQualityMonitorRequestRequest": ".createqualitymonitorop",
+    "CreateQualityMonitorRequestRequestTypedDict": ".createqualitymonitorop",
+    "CreateQualityMonitorRequest": ".createqualitymonitorrequest",
+    "CreateQualityMonitorRequestTypedDict": ".createqualitymonitorrequest",
     "CreateRedTeamScheduleOptions": ".createredteamscheduleoptions",
     "CreateRedTeamScheduleOptionsTypedDict": ".createredteamscheduleoptions",
     "CategoryEnum": ".createredteamsuiterequest",
@@ -15354,6 +15586,8 @@ _dynamic_imports: dict[str, str] = {
     "DeletePromptRequestTypedDict": ".deletepromptop",
     "DeletePromptResponse": ".deletepromptresponse",
     "DeletePromptResponseTypedDict": ".deletepromptresponse",
+    "DeleteQualityMonitorRequest": ".deletequalitymonitorop",
+    "DeleteQualityMonitorRequestTypedDict": ".deletequalitymonitorop",
     "DeleteRepoRequest": ".deleterepoop",
     "DeleteRepoRequestTypedDict": ".deleterepoop",
     "DeleteRepoTagRequest": ".deleterepotagop",
@@ -15719,6 +15953,10 @@ _dynamic_imports: dict[str, str] = {
     "EvaluateFeatureFlagsWithTraitsRequestTypedDict": ".evaluatefeatureflagswithtraitsop",
     "EvaluateFeatureFlagsWithTraitsSecurity": ".evaluatefeatureflagswithtraitsop",
     "EvaluateFeatureFlagsWithTraitsSecurityTypedDict": ".evaluatefeatureflagswithtraitsop",
+    "EvaluateQualityMonitorRequest": ".evaluatequalitymonitorop",
+    "EvaluateQualityMonitorRequestTypedDict": ".evaluatequalitymonitorop",
+    "EvaluateQualityMonitorResponse": ".evaluatequalitymonitorresponse",
+    "EvaluateQualityMonitorResponseTypedDict": ".evaluatequalitymonitorresponse",
     "Event": ".event",
     "EventTypedDict": ".event",
     "EventList": ".eventlist",
@@ -16466,6 +16704,8 @@ _dynamic_imports: dict[str, str] = {
     "GetPromptResponseTypedDict": ".getpromptresponse",
     "GetPromptVersionRequest": ".getpromptversionop",
     "GetPromptVersionRequestTypedDict": ".getpromptversionop",
+    "GetQualityMonitorRequest": ".getqualitymonitorop",
+    "GetQualityMonitorRequestTypedDict": ".getqualitymonitorop",
     "GetRepoRequest": ".getrepoop",
     "GetRepoRequestTypedDict": ".getrepoop",
     "Gateway": ".getrequesttraceop",
@@ -16914,6 +17154,8 @@ _dynamic_imports: dict[str, str] = {
     "ListAgentVersionsOrder": ".listagentversionsop",
     "ListAgentVersionsRequest": ".listagentversionsop",
     "ListAgentVersionsRequestTypedDict": ".listagentversionsop",
+    "ListAllQualityDriftAlertsRequest": ".listallqualitydriftalertsop",
+    "ListAllQualityDriftAlertsRequestTypedDict": ".listallqualitydriftalertsop",
     "ListAPIKeyBudgetEventsData": ".listapikeybudgeteventsop",
     "ListAPIKeyBudgetEventsDataTypedDict": ".listapikeybudgeteventsop",
     "ListAPIKeyBudgetEventsRequest": ".listapikeybudgeteventsop",
@@ -17294,6 +17536,14 @@ _dynamic_imports: dict[str, str] = {
     "ListPromptVersionsOrder": ".listpromptversionsop",
     "ListPromptVersionsRequest": ".listpromptversionsop",
     "ListPromptVersionsRequestTypedDict": ".listpromptversionsop",
+    "ListQualityMonitorAlertsRequest": ".listqualitymonitoralertsop",
+    "ListQualityMonitorAlertsRequestTypedDict": ".listqualitymonitoralertsop",
+    "ListQualityMonitorEvaluatorsRequest": ".listqualitymonitorevaluatorsop",
+    "ListQualityMonitorEvaluatorsRequestTypedDict": ".listqualitymonitorevaluatorsop",
+    "ListQualityMonitorSamplesRequest": ".listqualitymonitorsamplesop",
+    "ListQualityMonitorSamplesRequestTypedDict": ".listqualitymonitorsamplesop",
+    "ListQualityMonitorsRequest": ".listqualitymonitorsop",
+    "ListQualityMonitorsRequestTypedDict": ".listqualitymonitorsop",
     "ListReposRequest": ".listreposop",
     "ListReposRequestTypedDict": ".listreposop",
     "ListReposResponse": ".listreposop",
@@ -17952,6 +18202,51 @@ _dynamic_imports: dict[str, str] = {
     "PutPricingResponseTypedDict": ".putpricingop",
     "PutSessionRepositoryRequest": ".putsessionrepositoryrequest",
     "PutSessionRepositoryRequestTypedDict": ".putsessionrepositoryrequest",
+    "QualityDriftAlertList": ".qualitydriftalertlist",
+    "QualityDriftAlertListTypedDict": ".qualitydriftalertlist",
+    "QualityDriftAlertObject": ".qualitydriftalertobject",
+    "QualityDriftAlertObjectTypedDict": ".qualitydriftalertobject",
+    "QualityDriftAlertStatus": ".qualitydriftalertstatus",
+    "QualityDriftBreachReason": ".qualitydriftbreachreason",
+    "QualityMonitorAPISurface": ".qualitymonitorapisurface",
+    "QualityMonitorBaselineEntry": ".qualitymonitorbaselineentry",
+    "QualityMonitorBaselineEntryTypedDict": ".qualitymonitorbaselineentry",
+    "QualityMonitorBaselineMode": ".qualitymonitorbaselinemode",
+    "QualityMonitorBuiltinEvaluatorSpec": ".qualitymonitorbuiltinevaluatorspec",
+    "QualityMonitorBuiltinEvaluatorSpecTypedDict": ".qualitymonitorbuiltinevaluatorspec",
+    "QualityMonitorCustomEvaluatorSpec": ".qualitymonitorcustomevaluatorspec",
+    "QualityMonitorCustomEvaluatorSpecTypedDict": ".qualitymonitorcustomevaluatorspec",
+    "QualityMonitorDailyUsage": ".qualitymonitordailyusage",
+    "QualityMonitorDailyUsageTypedDict": ".qualitymonitordailyusage",
+    "QualityMonitorDeletedObject": ".qualitymonitordeletedobject",
+    "QualityMonitorDeletedObjectTypedDict": ".qualitymonitordeletedobject",
+    "QualityMonitorDetail": ".qualitymonitordetail",
+    "QualityMonitorDetailTypedDict": ".qualitymonitordetail",
+    "QualityMonitorEvaluatorCatalog": ".qualitymonitorevaluatorcatalog",
+    "QualityMonitorEvaluatorCatalogTypedDict": ".qualitymonitorevaluatorcatalog",
+    "QualityMonitorEvaluatorCatalogItem": ".qualitymonitorevaluatorcatalogitem",
+    "QualityMonitorEvaluatorCatalogItemTypedDict": ".qualitymonitorevaluatorcatalogitem",
+    "QualityMonitorEvaluatorSpec": ".qualitymonitorevaluatorspec",
+    "QualityMonitorEvaluatorSpecTypedDict": ".qualitymonitorevaluatorspec",
+    "UnknownQualityMonitorEvaluatorSpec": ".qualitymonitorevaluatorspec",
+    "QualityMonitorList": ".qualitymonitorlist",
+    "QualityMonitorListTypedDict": ".qualitymonitorlist",
+    "QualityMonitorMetricState": ".qualitymonitormetricstate",
+    "QualityMonitorMetricStateTypedDict": ".qualitymonitormetricstate",
+    "QualityMonitorMetricStatus": ".qualitymonitormetricstatus",
+    "QualityMonitorObject": ".qualitymonitorobject",
+    "QualityMonitorObjectTypedDict": ".qualitymonitorobject",
+    "QualityMonitorPayloadRetention": ".qualitymonitorpayloadretention",
+    "QualityMonitorSampleList": ".qualitymonitorsamplelist",
+    "QualityMonitorSampleListTypedDict": ".qualitymonitorsamplelist",
+    "QualityMonitorSampleObject": ".qualitymonitorsampleobject",
+    "QualityMonitorSampleObjectTypedDict": ".qualitymonitorsampleobject",
+    "SourceType": ".qualitymonitorsampleobject",
+    "QualityMonitorSampleStatus": ".qualitymonitorsamplestatus",
+    "QualityMonitorScope": ".qualitymonitorscope",
+    "QualityMonitorSeriesPoint": ".qualitymonitorseriespoint",
+    "QualityMonitorSeriesPointTypedDict": ".qualitymonitorseriespoint",
+    "QualityMonitorStatus": ".qualitymonitorstatus",
     "QualityOrgAutoModel": ".qualityorgautomodel",
     "QualityOrgAutoModelFallbackLanguage": ".qualityorgautomodel",
     "QualityOrgAutoModelTypedDict": ".qualityorgautomodel",
@@ -17973,6 +18268,10 @@ _dynamic_imports: dict[str, str] = {
     "ReasoningTextTypedDict": ".reasoningtext",
     "ReasoningWithID": ".reasoningwithid",
     "ReasoningWithIDTypedDict": ".reasoningwithid",
+    "RecalibrateQualityMonitorRequestRequest": ".recalibratequalitymonitorop",
+    "RecalibrateQualityMonitorRequestRequestTypedDict": ".recalibratequalitymonitorop",
+    "RecalibrateQualityMonitorRequest": ".recalibratequalitymonitorrequest",
+    "RecalibrateQualityMonitorRequestTypedDict": ".recalibratequalitymonitorrequest",
     "RecomputeModelAliasRequest": ".recomputemodelaliasop",
     "RecomputeModelAliasRequestTypedDict": ".recomputemodelaliasop",
     "CategoryID": ".redteamcatalogresponse",
@@ -19492,6 +19791,15 @@ _dynamic_imports: dict[str, str] = {
     "UpdatePromptRequestTypedDict": ".updatepromptop",
     "UpdatePromptResponse": ".updatepromptresponse",
     "UpdatePromptResponseTypedDict": ".updatepromptresponse",
+    "UpdateQualityDriftAlertRequestRequest": ".updatequalitydriftalertop",
+    "UpdateQualityDriftAlertRequestRequestTypedDict": ".updatequalitydriftalertop",
+    "UpdateQualityDriftAlertRequest": ".updatequalitydriftalertrequest",
+    "UpdateQualityDriftAlertRequestStatus": ".updatequalitydriftalertrequest",
+    "UpdateQualityDriftAlertRequestTypedDict": ".updatequalitydriftalertrequest",
+    "UpdateQualityMonitorRequestRequest": ".updatequalitymonitorop",
+    "UpdateQualityMonitorRequestRequestTypedDict": ".updatequalitymonitorop",
+    "UpdateQualityMonitorRequest": ".updatequalitymonitorrequest",
+    "UpdateQualityMonitorRequestTypedDict": ".updatequalitymonitorrequest",
     "UpdateResponseFeedbackRating": ".updateresponsefeedbackop",
     "UpdateResponseFeedbackRequest": ".updateresponsefeedbackop",
     "UpdateResponseFeedbackRequestBody": ".updateresponsefeedbackop",

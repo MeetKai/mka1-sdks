@@ -280,6 +280,7 @@ import { tool$llmEmbeddingsListModels } from "./tools/llmEmbeddingsListModels.js
 import { tool$llmEvalsAppendAgentTrials } from "./tools/llmEvalsAppendAgentTrials.js";
 import { tool$llmEvalsCancelRun } from "./tools/llmEvalsCancelRun.js";
 import { tool$llmEvalsCreateErrorAnalysis } from "./tools/llmEvalsCreateErrorAnalysis.js";
+import { tool$llmEvalsCreateQualityMonitor } from "./tools/llmEvalsCreateQualityMonitor.js";
 import { tool$llmEvalsCreateRedTeamSuite } from "./tools/llmEvalsCreateRedTeamSuite.js";
 import { tool$llmEvalsCreateRun } from "./tools/llmEvalsCreateRun.js";
 import { tool$llmEvalsCreateSchedule } from "./tools/llmEvalsCreateSchedule.js";
@@ -287,12 +288,15 @@ import { tool$llmEvalsCreateSuite } from "./tools/llmEvalsCreateSuite.js";
 import { tool$llmEvalsCreateSuiteShare } from "./tools/llmEvalsCreateSuiteShare.js";
 import { tool$llmEvalsCreateSuiteVersion } from "./tools/llmEvalsCreateSuiteVersion.js";
 import { tool$llmEvalsDeleteErrorAnalysis } from "./tools/llmEvalsDeleteErrorAnalysis.js";
+import { tool$llmEvalsDeleteQualityMonitor } from "./tools/llmEvalsDeleteQualityMonitor.js";
 import { tool$llmEvalsDeleteRun } from "./tools/llmEvalsDeleteRun.js";
 import { tool$llmEvalsDeleteSchedule } from "./tools/llmEvalsDeleteSchedule.js";
 import { tool$llmEvalsDeleteSuite } from "./tools/llmEvalsDeleteSuite.js";
 import { tool$llmEvalsDeleteSuiteShare } from "./tools/llmEvalsDeleteSuiteShare.js";
+import { tool$llmEvalsEvaluateQualityMonitor } from "./tools/llmEvalsEvaluateQualityMonitor.js";
 import { tool$llmEvalsGetArtifacts } from "./tools/llmEvalsGetArtifacts.js";
 import { tool$llmEvalsGetErrorAnalysis } from "./tools/llmEvalsGetErrorAnalysis.js";
+import { tool$llmEvalsGetQualityMonitor } from "./tools/llmEvalsGetQualityMonitor.js";
 import { tool$llmEvalsGetRedTeamCatalog } from "./tools/llmEvalsGetRedTeamCatalog.js";
 import { tool$llmEvalsGetRun } from "./tools/llmEvalsGetRun.js";
 import { tool$llmEvalsGetRunOverview } from "./tools/llmEvalsGetRunOverview.js";
@@ -304,8 +308,13 @@ import { tool$llmEvalsGetSuiteLeaderboard } from "./tools/llmEvalsGetSuiteLeader
 import { tool$llmEvalsGetSuiteVersion } from "./tools/llmEvalsGetSuiteVersion.js";
 import { tool$llmEvalsImportAgentRun } from "./tools/llmEvalsImportAgentRun.js";
 import { tool$llmEvalsImportHistoricalResults } from "./tools/llmEvalsImportHistoricalResults.js";
+import { tool$llmEvalsListAllQualityDriftAlerts } from "./tools/llmEvalsListAllQualityDriftAlerts.js";
 import { tool$llmEvalsListErrorAnalyses } from "./tools/llmEvalsListErrorAnalyses.js";
 import { tool$llmEvalsListErrorAnalyzers } from "./tools/llmEvalsListErrorAnalyzers.js";
+import { tool$llmEvalsListQualityMonitorAlerts } from "./tools/llmEvalsListQualityMonitorAlerts.js";
+import { tool$llmEvalsListQualityMonitorEvaluators } from "./tools/llmEvalsListQualityMonitorEvaluators.js";
+import { tool$llmEvalsListQualityMonitors } from "./tools/llmEvalsListQualityMonitors.js";
+import { tool$llmEvalsListQualityMonitorSamples } from "./tools/llmEvalsListQualityMonitorSamples.js";
 import { tool$llmEvalsListRuns } from "./tools/llmEvalsListRuns.js";
 import { tool$llmEvalsListSamples } from "./tools/llmEvalsListSamples.js";
 import { tool$llmEvalsListScheduleRuns } from "./tools/llmEvalsListScheduleRuns.js";
@@ -315,9 +324,12 @@ import { tool$llmEvalsListSuites } from "./tools/llmEvalsListSuites.js";
 import { tool$llmEvalsListSuiteShares } from "./tools/llmEvalsListSuiteShares.js";
 import { tool$llmEvalsListSuiteVersions } from "./tools/llmEvalsListSuiteVersions.js";
 import { tool$llmEvalsMeasureSuiteTokens } from "./tools/llmEvalsMeasureSuiteTokens.js";
+import { tool$llmEvalsRecalibrateQualityMonitor } from "./tools/llmEvalsRecalibrateQualityMonitor.js";
 import { tool$llmEvalsRerunFailedSamples } from "./tools/llmEvalsRerunFailedSamples.js";
 import { tool$llmEvalsRetryFailedRun } from "./tools/llmEvalsRetryFailedRun.js";
 import { tool$llmEvalsTriggerSchedule } from "./tools/llmEvalsTriggerSchedule.js";
+import { tool$llmEvalsUpdateQualityDriftAlert } from "./tools/llmEvalsUpdateQualityDriftAlert.js";
+import { tool$llmEvalsUpdateQualityMonitor } from "./tools/llmEvalsUpdateQualityMonitor.js";
 import { tool$llmEvalsUpdateSchedule } from "./tools/llmEvalsUpdateSchedule.js";
 import { tool$llmEvalsUploadSampleTrajectory } from "./tools/llmEvalsUploadSampleTrajectory.js";
 import { tool$llmExtractCreateSchema } from "./tools/llmExtractCreateSchema.js";
@@ -615,7 +627,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.55.115",
+    version: "0.55.116",
   });
 
   const client = new SDKCore({
@@ -862,6 +874,18 @@ export function createMCPServer(deps: {
   tool(tool$llmEvalsGetErrorAnalysis);
   tool(tool$llmEvalsDeleteErrorAnalysis);
   tool(tool$llmEvalsListErrorAnalyzers);
+  tool(tool$llmEvalsListQualityMonitorEvaluators);
+  tool(tool$llmEvalsListAllQualityDriftAlerts);
+  tool(tool$llmEvalsListQualityMonitors);
+  tool(tool$llmEvalsCreateQualityMonitor);
+  tool(tool$llmEvalsGetQualityMonitor);
+  tool(tool$llmEvalsUpdateQualityMonitor);
+  tool(tool$llmEvalsDeleteQualityMonitor);
+  tool(tool$llmEvalsEvaluateQualityMonitor);
+  tool(tool$llmEvalsRecalibrateQualityMonitor);
+  tool(tool$llmEvalsListQualityMonitorSamples);
+  tool(tool$llmEvalsListQualityMonitorAlerts);
+  tool(tool$llmEvalsUpdateQualityDriftAlert);
   tool(tool$llmEvalsGetRedTeamCatalog);
   tool(tool$llmEvalsCreateRedTeamSuite);
   tool(tool$llmEvalsCreateSuite);

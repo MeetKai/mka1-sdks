@@ -106,6 +106,246 @@ const llmEvalsListErrorAnalyzers =
       ),
     )) as typeof import("../funcs/llmEvalsListErrorAnalyzers.js").llmEvalsListErrorAnalyzers;
 
+let llmEvalsListQualityMonitorEvaluators$module:
+  | Promise<typeof import("../funcs/llmEvalsListQualityMonitorEvaluators.js")>
+  | undefined;
+const llmEvalsListQualityMonitorEvaluators =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsListQualityMonitorEvaluators.js").llmEvalsListQualityMonitorEvaluators
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsListQualityMonitorEvaluators$module ??= import(
+        "../funcs/llmEvalsListQualityMonitorEvaluators.js"
+      ).catch((error: unknown) => {
+        llmEvalsListQualityMonitorEvaluators$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsListQualityMonitorEvaluators(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsListQualityMonitorEvaluators.js").llmEvalsListQualityMonitorEvaluators;
+
+let llmEvalsListAllQualityDriftAlerts$module:
+  | Promise<typeof import("../funcs/llmEvalsListAllQualityDriftAlerts.js")>
+  | undefined;
+const llmEvalsListAllQualityDriftAlerts =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsListAllQualityDriftAlerts.js").llmEvalsListAllQualityDriftAlerts
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsListAllQualityDriftAlerts$module ??= import(
+        "../funcs/llmEvalsListAllQualityDriftAlerts.js"
+      ).catch((error: unknown) => {
+        llmEvalsListAllQualityDriftAlerts$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsListAllQualityDriftAlerts(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsListAllQualityDriftAlerts.js").llmEvalsListAllQualityDriftAlerts;
+
+let llmEvalsListQualityMonitors$module:
+  | Promise<typeof import("../funcs/llmEvalsListQualityMonitors.js")>
+  | undefined;
+const llmEvalsListQualityMonitors =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsListQualityMonitors.js").llmEvalsListQualityMonitors
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsListQualityMonitors$module ??= import(
+        "../funcs/llmEvalsListQualityMonitors.js"
+      ).catch((error: unknown) => {
+        llmEvalsListQualityMonitors$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsListQualityMonitors(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsListQualityMonitors.js").llmEvalsListQualityMonitors;
+
+let llmEvalsCreateQualityMonitor$module:
+  | Promise<typeof import("../funcs/llmEvalsCreateQualityMonitor.js")>
+  | undefined;
+const llmEvalsCreateQualityMonitor =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsCreateQualityMonitor.js").llmEvalsCreateQualityMonitor
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsCreateQualityMonitor$module ??= import(
+        "../funcs/llmEvalsCreateQualityMonitor.js"
+      ).catch((error: unknown) => {
+        llmEvalsCreateQualityMonitor$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsCreateQualityMonitor(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsCreateQualityMonitor.js").llmEvalsCreateQualityMonitor;
+
+let llmEvalsGetQualityMonitor$module:
+  | Promise<typeof import("../funcs/llmEvalsGetQualityMonitor.js")>
+  | undefined;
+const llmEvalsGetQualityMonitor =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsGetQualityMonitor.js").llmEvalsGetQualityMonitor
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsGetQualityMonitor$module ??= import(
+        "../funcs/llmEvalsGetQualityMonitor.js"
+      ).catch((error: unknown) => {
+        llmEvalsGetQualityMonitor$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsGetQualityMonitor(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsGetQualityMonitor.js").llmEvalsGetQualityMonitor;
+
+let llmEvalsUpdateQualityMonitor$module:
+  | Promise<typeof import("../funcs/llmEvalsUpdateQualityMonitor.js")>
+  | undefined;
+const llmEvalsUpdateQualityMonitor =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsUpdateQualityMonitor.js").llmEvalsUpdateQualityMonitor
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsUpdateQualityMonitor$module ??= import(
+        "../funcs/llmEvalsUpdateQualityMonitor.js"
+      ).catch((error: unknown) => {
+        llmEvalsUpdateQualityMonitor$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsUpdateQualityMonitor(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsUpdateQualityMonitor.js").llmEvalsUpdateQualityMonitor;
+
+let llmEvalsDeleteQualityMonitor$module:
+  | Promise<typeof import("../funcs/llmEvalsDeleteQualityMonitor.js")>
+  | undefined;
+const llmEvalsDeleteQualityMonitor =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsDeleteQualityMonitor.js").llmEvalsDeleteQualityMonitor
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsDeleteQualityMonitor$module ??= import(
+        "../funcs/llmEvalsDeleteQualityMonitor.js"
+      ).catch((error: unknown) => {
+        llmEvalsDeleteQualityMonitor$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsDeleteQualityMonitor(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsDeleteQualityMonitor.js").llmEvalsDeleteQualityMonitor;
+
+let llmEvalsEvaluateQualityMonitor$module:
+  | Promise<typeof import("../funcs/llmEvalsEvaluateQualityMonitor.js")>
+  | undefined;
+const llmEvalsEvaluateQualityMonitor =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsEvaluateQualityMonitor.js").llmEvalsEvaluateQualityMonitor
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsEvaluateQualityMonitor$module ??= import(
+        "../funcs/llmEvalsEvaluateQualityMonitor.js"
+      ).catch((error: unknown) => {
+        llmEvalsEvaluateQualityMonitor$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsEvaluateQualityMonitor(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsEvaluateQualityMonitor.js").llmEvalsEvaluateQualityMonitor;
+
+let llmEvalsRecalibrateQualityMonitor$module:
+  | Promise<typeof import("../funcs/llmEvalsRecalibrateQualityMonitor.js")>
+  | undefined;
+const llmEvalsRecalibrateQualityMonitor =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsRecalibrateQualityMonitor.js").llmEvalsRecalibrateQualityMonitor
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsRecalibrateQualityMonitor$module ??= import(
+        "../funcs/llmEvalsRecalibrateQualityMonitor.js"
+      ).catch((error: unknown) => {
+        llmEvalsRecalibrateQualityMonitor$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsRecalibrateQualityMonitor(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsRecalibrateQualityMonitor.js").llmEvalsRecalibrateQualityMonitor;
+
+let llmEvalsListQualityMonitorSamples$module:
+  | Promise<typeof import("../funcs/llmEvalsListQualityMonitorSamples.js")>
+  | undefined;
+const llmEvalsListQualityMonitorSamples =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsListQualityMonitorSamples.js").llmEvalsListQualityMonitorSamples
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsListQualityMonitorSamples$module ??= import(
+        "../funcs/llmEvalsListQualityMonitorSamples.js"
+      ).catch((error: unknown) => {
+        llmEvalsListQualityMonitorSamples$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsListQualityMonitorSamples(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsListQualityMonitorSamples.js").llmEvalsListQualityMonitorSamples;
+
+let llmEvalsListQualityMonitorAlerts$module:
+  | Promise<typeof import("../funcs/llmEvalsListQualityMonitorAlerts.js")>
+  | undefined;
+const llmEvalsListQualityMonitorAlerts =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsListQualityMonitorAlerts.js").llmEvalsListQualityMonitorAlerts
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsListQualityMonitorAlerts$module ??= import(
+        "../funcs/llmEvalsListQualityMonitorAlerts.js"
+      ).catch((error: unknown) => {
+        llmEvalsListQualityMonitorAlerts$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsListQualityMonitorAlerts(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsListQualityMonitorAlerts.js").llmEvalsListQualityMonitorAlerts;
+
+let llmEvalsUpdateQualityDriftAlert$module:
+  | Promise<typeof import("../funcs/llmEvalsUpdateQualityDriftAlert.js")>
+  | undefined;
+const llmEvalsUpdateQualityDriftAlert =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsUpdateQualityDriftAlert.js").llmEvalsUpdateQualityDriftAlert
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsUpdateQualityDriftAlert$module ??= import(
+        "../funcs/llmEvalsUpdateQualityDriftAlert.js"
+      ).catch((error: unknown) => {
+        llmEvalsUpdateQualityDriftAlert$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsUpdateQualityDriftAlert(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsUpdateQualityDriftAlert.js").llmEvalsUpdateQualityDriftAlert;
+
 let llmEvalsGetRedTeamCatalog$module:
   | Promise<typeof import("../funcs/llmEvalsGetRedTeamCatalog.js")>
   | undefined;
@@ -886,6 +1126,210 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.EvalErrorAnalyzerList> {
     return unwrapAsync(llmEvalsListErrorAnalyzers(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List built-in reference-free quality monitor evaluators
+   *
+   * @remarks
+   * Returns the catalog of built-in reference-free evaluators available for live traffic quality monitoring.
+   */
+  async listQualityMonitorEvaluators(
+    request: operations.ListQualityMonitorEvaluatorsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorEvaluatorCatalog> {
+    return unwrapAsync(llmEvalsListQualityMonitorEvaluators(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List quality drift alerts across visible monitors
+   *
+   * @remarks
+   * Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.
+   */
+  async listAllQualityDriftAlerts(
+    request: operations.ListAllQualityDriftAlertsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityDriftAlertList> {
+    return unwrapAsync(llmEvalsListAllQualityDriftAlerts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List production quality monitors
+   *
+   * @remarks
+   * Lists opt-in live-traffic quality monitors visible to the caller with current drift status and daily budget utilization.
+   */
+  async listQualityMonitors(
+    request: operations.ListQualityMonitorsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorList> {
+    return unwrapAsync(llmEvalsListQualityMonitors(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a production quality monitor
+   *
+   * @remarks
+   * Creates an opt-in live-traffic quality monitor with sampling, privacy, cost, baseline, drift threshold, and notification controls. Requests with `store: false` are never sampled. Organization-wide monitors (`scope: "org"`) require organization admin privileges.
+   */
+  async createQualityMonitor(
+    request: operations.CreateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorObject> {
+    return unwrapAsync(llmEvalsCreateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a production quality monitor
+   *
+   * @remarks
+   * Returns a quality monitor with its calibrated baselines, current metric states, recent drift alerts, and score time series.
+   */
+  async getQualityMonitor(
+    request: operations.GetQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorDetail> {
+    return unwrapAsync(llmEvalsGetQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a production quality monitor
+   *
+   * @remarks
+   * Updates sampling, evaluator, privacy, cost, baseline, threshold, or notification settings for a quality monitor.
+   */
+  async updateQualityMonitor(
+    request: operations.UpdateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorObject> {
+    return unwrapAsync(llmEvalsUpdateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a production quality monitor
+   *
+   * @remarks
+   * Soft-deletes a quality monitor, clears stored sample previews, skips pending samples, and stops live sampling as caches expire.
+   */
+  async deleteQualityMonitor(
+    request: operations.DeleteQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorDeletedObject> {
+    return unwrapAsync(llmEvalsDeleteQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Score pending samples and evaluate drift immediately
+   *
+   * @remarks
+   * Runs one bounded immediate scoring (up to 10 pending samples) and drift-evaluation pass for an active monitor instead of waiting for the background worker tick.
+   */
+  async evaluateQualityMonitor(
+    request: operations.EvaluateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.EvaluateQualityMonitorResponse> {
+    return unwrapAsync(llmEvalsEvaluateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Recalibrate a quality monitor baseline
+   *
+   * @remarks
+   * Resets the monitor baseline to either a new fixed score or a fresh auto-calibration from subsequent scored samples, resolving active and acknowledged drift alerts.
+   */
+  async recalibrateQualityMonitor(
+    request: operations.RecalibrateQualityMonitorRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorObject> {
+    return unwrapAsync(llmEvalsRecalibrateQualityMonitor(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List sampled interactions for a quality monitor
+   *
+   * @remarks
+   * Lists sampled live interactions and their scores. When `payload_retention` is `scores_only`, input and output previews are always null.
+   */
+  async listQualityMonitorSamples(
+    request: operations.ListQualityMonitorSamplesRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityMonitorSampleList> {
+    return unwrapAsync(llmEvalsListQualityMonitorSamples(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List drift alerts for a quality monitor
+   *
+   * @remarks
+   * Lists tenant-visible drift alerts raised for one quality monitor, newest first.
+   */
+  async listQualityMonitorAlerts(
+    request: operations.ListQualityMonitorAlertsRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityDriftAlertList> {
+    return unwrapAsync(llmEvalsListQualityMonitorAlerts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Acknowledge or resolve a quality drift alert
+   *
+   * @remarks
+   * Marks an active drift alert as acknowledged or resolved.
+   */
+  async updateQualityDriftAlert(
+    request: operations.UpdateQualityDriftAlertRequest,
+    options?: RequestOptions,
+  ): Promise<components.QualityDriftAlertObject> {
+    return unwrapAsync(llmEvalsUpdateQualityDriftAlert(
       this,
       request,
       options,
