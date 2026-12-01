@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.12.211 — 2026-12-01
+### Other changes
+* `sdk.auth.teams.attach_group()`: Added
+* `sdk.auth.teams.list_groups()`: Added
+* `sdk.auth.teams.detach_group()`: Added
+* `sdk.auth.groups.create()`: Added
+* `sdk.auth.groups.list()`: Added
+* `sdk.auth.groups.get()`: Added
+* `sdk.auth.groups.update()`: Added
+* `sdk.auth.groups.delete()`: Added
+* `sdk.auth.groups.add_user()`: Added
+* `sdk.auth.groups.list_users()`: Added
+* `sdk.auth.groups.remove_user()`: Added
+
 ## v0.12.210 — 2026-12-01
 ### Other changes
 * `sdk.llm.evals.get_red_team_catalog()`: Added

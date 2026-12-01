@@ -22,6 +22,8 @@ namespace MeetKai.MKA1
 
         public IApiKeys ApiKeys { get; }
 
+        public IGroups Groups { get; }
+
         public IServiceAccounts ServiceAccounts { get; }
 
         public ICluster Cluster { get; }
@@ -60,6 +62,12 @@ namespace MeetKai.MKA1
         public IApiKeys ApiKeys { get; private set; }
 
         /// <summary>
+        /// Groups SubSDK.
+        /// <see cref="IGroups"/>
+        /// </summary>
+        public IGroups Groups { get; private set; }
+
+        /// <summary>
         /// ServiceAccounts SubSDK.
         /// <see cref="IServiceAccounts"/>
         /// </summary>
@@ -95,6 +103,7 @@ namespace MeetKai.MKA1
             Orgs = new Orgs(SDKConfiguration);
             Teams = new Teams(SDKConfiguration);
             ApiKeys = new ApiKeys(SDKConfiguration);
+            Groups = new Groups(SDKConfiguration);
             ServiceAccounts = new ServiceAccounts(SDKConfiguration);
             Cluster = new Cluster(SDKConfiguration);
             ModelAccess = new ModelAccess(SDKConfiguration);

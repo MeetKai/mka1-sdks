@@ -14,6 +14,9 @@
 * [ListMembers](#listmembers) - List team members
 * [UpdateMember](#updatemember) - Set a team member role
 * [RemoveMember](#removemember) - Remove a team member
+* [AttachGroup](#attachgroup) - Attach a group to a team
+* [ListGroups](#listgroups) - List the groups attached to a team
+* [DetachGroup](#detachgroup) - Detach a group from a team
 
 ## GetNetworkPolicyAccess
 
@@ -440,7 +443,7 @@ func main() {
 
 ## ListMembers
 
-List team members
+Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
 
 ### Example Usage
 
@@ -624,3 +627,185 @@ func main() {
 | apierrors.RemoveTeamMemberGoneError            | 410                                            | application/json                               |
 | apierrors.RemoveTeamMemberTooManyRequestsError | 429                                            | application/json                               |
 | apierrors.APIError                             | 4XX, 5XX                                       | \*/\*                                          |
+
+## AttachGroup
+
+Organization owner/admin only; API keys and OAuth tokens need write:teams. The group's users become members of the team: they can use its API keys, have it as their session's team and reach everything shared with it. They do not become team admins. The team and the group must both belong to the organization: either one elsewhere answers 404. Attaching a group that is already attached changes nothing and answers 200 with the existing attachment. A team managed through directory sync answers 403 with code SCIM_MANAGED_TEAM.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="attachTeamGroup" method="post" path="/api/v1/authentication/orgs/{orgId}/teams/{teamId}/groups" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Auth.Teams.AttachGroup(ctx, "<id>", "<id>", nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.TwoHundredApplicationJSONObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                       | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                           | [context.Context](https://pkg.go.dev/context#Context)                                           | :heavy_check_mark:                                                                              | The context to use for the request.                                                             |
+| `orgID`                                                                                         | `string`                                                                                        | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `teamID`                                                                                        | `string`                                                                                        | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `xOnBehalfOf`                                                                                   | `*string`                                                                                       | :heavy_minus_sign:                                                                              | Optional external end-user identifier forwarded by the API gateway.                             |
+| `body`                                                                                          | [*operations.AttachTeamGroupRequestBody](../../models/operations/attachteamgrouprequestbody.md) | :heavy_minus_sign:                                                                              | N/A                                                                                             |
+| `opts`                                                                                          | [][operations.Option](../../models/operations/option.md)                                        | :heavy_minus_sign:                                                                              | The options for this request.                                                                   |
+
+### Response
+
+**[*operations.AttachTeamGroupResponse](../../models/operations/attachteamgroupresponse.md), error**
+
+### Errors
+
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| apierrors.AttachTeamGroupBadRequestError      | 400                                           | application/json                              |
+| apierrors.AttachTeamGroupUnauthorizedError    | 401                                           | application/json                              |
+| apierrors.AttachTeamGroupForbiddenError       | 403                                           | application/json                              |
+| apierrors.AttachTeamGroupNotFoundError        | 404                                           | application/json                              |
+| apierrors.AttachTeamGroupConflictError        | 409                                           | application/json                              |
+| apierrors.AttachTeamGroupGoneError            | 410                                           | application/json                              |
+| apierrors.AttachTeamGroupTooManyRequestsError | 429                                           | application/json                              |
+| apierrors.APIError                            | 4XX, 5XX                                      | \*/\*                                         |
+
+## ListGroups
+
+Any organization member; API keys and OAuth tokens need read:teams.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listTeamGroups" method="get" path="/api/v1/authentication/orgs/{orgId}/teams/{teamId}/groups" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Auth.Teams.ListGroups(ctx, "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `orgID`                                                             | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
+| `teamID`                                                            | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.ListTeamGroupsResponse](../../models/operations/listteamgroupsresponse.md), error**
+
+### Errors
+
+| Error Type                                   | Status Code                                  | Content Type                                 |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| apierrors.ListTeamGroupsBadRequestError      | 400                                          | application/json                             |
+| apierrors.ListTeamGroupsUnauthorizedError    | 401                                          | application/json                             |
+| apierrors.ListTeamGroupsForbiddenError       | 403                                          | application/json                             |
+| apierrors.ListTeamGroupsNotFoundError        | 404                                          | application/json                             |
+| apierrors.ListTeamGroupsConflictError        | 409                                          | application/json                             |
+| apierrors.ListTeamGroupsGoneError            | 410                                          | application/json                             |
+| apierrors.ListTeamGroupsTooManyRequestsError | 429                                          | application/json                             |
+| apierrors.APIError                           | 4XX, 5XX                                     | \*/\*                                        |
+
+## DetachGroup
+
+Organization owner/admin only; API keys and OAuth tokens need write:teams. The returned id is the group's. The group itself and its users are unchanged.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="detachTeamGroup" method="delete" path="/api/v1/authentication/orgs/{orgId}/teams/{teamId}/groups/{groupId}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Auth.Teams.DetachGroup(ctx, "<id>", "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `orgID`                                                             | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
+| `teamID`                                                            | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
+| `groupID`                                                           | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.DetachTeamGroupResponse](../../models/operations/detachteamgroupresponse.md), error**
+
+### Errors
+
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| apierrors.DetachTeamGroupBadRequestError      | 400                                           | application/json                              |
+| apierrors.DetachTeamGroupUnauthorizedError    | 401                                           | application/json                              |
+| apierrors.DetachTeamGroupForbiddenError       | 403                                           | application/json                              |
+| apierrors.DetachTeamGroupNotFoundError        | 404                                           | application/json                              |
+| apierrors.DetachTeamGroupConflictError        | 409                                           | application/json                              |
+| apierrors.DetachTeamGroupGoneError            | 410                                           | application/json                              |
+| apierrors.DetachTeamGroupTooManyRequestsError | 429                                           | application/json                              |
+| apierrors.APIError                            | 4XX, 5XX                                      | \*/\*                                         |

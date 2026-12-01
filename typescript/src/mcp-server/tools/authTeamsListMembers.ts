@@ -12,7 +12,9 @@ const args = {
 
 export const tool$authTeamsListMembers: ToolDefinition<typeof args> = {
   name: "auth-teams-list-members",
-  description: `List team members`,
+  description: `List team members
+
+Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await authTeamsListMembers(

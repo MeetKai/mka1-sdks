@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: de6d81f7fbf698d97c3c4ab6742b0611
+  docChecksum: f5a5f05ef7c1100808c673b5b015651e
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.55.113
-  configChecksum: 47ed69cf5b6bbdac9b97903720c01d75
+  releaseVersion: 0.55.114
+  configChecksum: 84d0c507d99e2d407bb61094097d4968
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 7049de99-febc-4bff-aeab-c51b8408b649
-  pristine_commit_hash: ae9df36bc692e0e747aa53d43efde6606e00498c
-  pristine_tree_hash: 54f2747b94f4e631438e4027cc21adc05173448a
+  generation_id: 62188bb9-eaa2-44a9-b7bb-4014c3303074
+  pristine_commit_hash: 5ab9d4516f8e7b4b359d986f21463436a4b37514
+  pristine_tree_hash: f6af348e56fa7e06efc444767749f9702b47dc6f
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -91,12 +91,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:0571c80bda51e5255a39fc4cf49b09292290aaff
-    pristine_git_object: f40acbd1ca3fab0332a1184b75372c06ef4ba67d
+    last_write_checksum: sha1:5d91cc4f491428d9cdf48e90cb180f3b3445f49a
+    pristine_git_object: 13b8a624d1a58a921445f7fb728635818126feac
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:b1a458042e8198e4d4555c08e133ef5689e039b9
-    pristine_git_object: d9f6a7624524d716690a5c45f9bf04bebf05882f
+    last_write_checksum: sha1:9726d5013e89cd15f1798c8869844ab1e68efbfc
+    pristine_git_object: 6d8119faae2066cf6b30e8a07852248736fabbe2
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -449,6 +449,38 @@ trackedFiles:
     id: b2588caf58d7
     last_write_checksum: sha1:8f643f2f5389fcf7206943ba1ea52698c39893cb
     pristine_git_object: e0f30510a42ffa8de22f817b9f1f33af04eeaafe
+  src/funcs/authGroupsAddUser.ts:
+    id: 0ca38f89f48b
+    last_write_checksum: sha1:359ecc875bf5e09feab1cefd418ae64c0c346ba5
+    pristine_git_object: 0305ec87737963a73b601634d814e9b9d213ac19
+  src/funcs/authGroupsCreate.ts:
+    id: 07344b2aa187
+    last_write_checksum: sha1:41b271f2736ff2c42ff8b3fa5d8047da6059d18b
+    pristine_git_object: de0c319092ee6648b119420386120c3ae35b208b
+  src/funcs/authGroupsDelete.ts:
+    id: 3cb33ced23cf
+    last_write_checksum: sha1:8b4335605ca5a42850f073412b968f57ba9fa05f
+    pristine_git_object: f6e06961445cbb2a0dcf096ffa06f126942bbbf0
+  src/funcs/authGroupsGet.ts:
+    id: 928faecd103b
+    last_write_checksum: sha1:d2e4b107b7d64035f004639b9e1e5c2c9e8dfb7d
+    pristine_git_object: 445855d7d50046fdb88ee0a94374e248258a3e90
+  src/funcs/authGroupsList.ts:
+    id: 32e87e1bf0ff
+    last_write_checksum: sha1:5a60f66b400708aba0fda76a032c586da247d376
+    pristine_git_object: 06c80da030338acf6d98c1bd12c2632dca258bac
+  src/funcs/authGroupsListUsers.ts:
+    id: cab766edc0bc
+    last_write_checksum: sha1:83dfed66345d043c7c9d9f30a9859aff69cc0a8e
+    pristine_git_object: 84c2ace1f7ff115611c918d65b3e81d49bba229c
+  src/funcs/authGroupsRemoveUser.ts:
+    id: 56dafa5e0740
+    last_write_checksum: sha1:9ae8453a2930e459259ff8b28a4a1956b3b6e3b6
+    pristine_git_object: 6925b62081d5661b131ec94d4a718fb5b68e1f59
+  src/funcs/authGroupsUpdate.ts:
+    id: bce1767a3e61
+    last_write_checksum: sha1:31a0eb98206d7d249c653c250e49257883c22a3a
+    pristine_git_object: 0a6855bbee5cef4f422e0b48b115e5b192d3c582
   src/funcs/authModelAccessGetMemberModelAccess.ts:
     id: 2cc910ec18f3
     last_write_checksum: sha1:554d6611c07aa24e105e6fb98c8597d7afad9275
@@ -601,6 +633,10 @@ trackedFiles:
     id: e23bca997417
     last_write_checksum: sha1:c65352cdf09eb267463238fbb5a896c21baa2036
     pristine_git_object: b99c73b5ef4656f7f7b8fa8308aaa285a57e8683
+  src/funcs/authTeamsAttachGroup.ts:
+    id: ad3a93fb108c
+    last_write_checksum: sha1:63e543d87dd96f972bbed8659e7a5bb61cabda55
+    pristine_git_object: 39846581282940e8f5d1138c436102e99322530b
   src/funcs/authTeamsCreate.ts:
     id: 847de09eb90d
     last_write_checksum: sha1:3df59e9fa4c90cb02d75792148cc50b14ccf769b
@@ -609,6 +645,10 @@ trackedFiles:
     id: bee4498056f7
     last_write_checksum: sha1:fbab7eea91ec132ee62cd31bf69fa4aa9394c245
     pristine_git_object: c8b81ef4263e5c550f324551e24f58cd7a3c9df1
+  src/funcs/authTeamsDetachGroup.ts:
+    id: e12bd825eee5
+    last_write_checksum: sha1:bea80340a09d622eb907bf32832286f761088162
+    pristine_git_object: 4b1541a1d9af4cb2df530d3076edc3dc9f02ca78
   src/funcs/authTeamsGet.ts:
     id: dc670cb6b65a
     last_write_checksum: sha1:bb668e798aabd2dbc3bc9bed29bb96cb68cc0750
@@ -621,10 +661,14 @@ trackedFiles:
     id: 4b824f60b8e8
     last_write_checksum: sha1:44f259079b282a7605913efae84cb8b542946839
     pristine_git_object: 3c3473fd92ba362aec0e6a8bccdcca86dafbaed4
+  src/funcs/authTeamsListGroups.ts:
+    id: b1351e4c80f8
+    last_write_checksum: sha1:ba98a749e1b1f18498856495b2a31a2b4f2aaefe
+    pristine_git_object: 84331a6afb549ce992bd2bce257908364b7f707b
   src/funcs/authTeamsListMembers.ts:
     id: 21350b51a328
-    last_write_checksum: sha1:eefa54fdd775c699cd9aa0b1b07727c4f1ac55df
-    pristine_git_object: deba5aeaf1eb5ec48459d91b061fe578a5b443a8
+    last_write_checksum: sha1:9b63db7627c6f0c0e0dec2a8a08d3f4f8f5db0fa
+    pristine_git_object: 782671df001dca7b9468c6f1721248f266df89fe
   src/funcs/authTeamsRemoveMember.ts:
     id: 7923f51f350b
     last_write_checksum: sha1:e90fd39c3da724164e61c7591b21d8feab80a708
@@ -2571,8 +2615,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:6ba8ef39fe574ded922d67fa66db1826e5456f06
-    pristine_git_object: a8f5516cd60773ff332578a816afcb6fd8663983
+    last_write_checksum: sha1:a2bbb42e86d2bd2c3cf5dcc842faa07be0ad8e30
+    pristine_git_object: 896c2fae6acaf2f7c4a476800a04427688167ad9
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2647,8 +2691,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:7794a26d04e3b60a1c9b85178275254072ce31a1
-    pristine_git_object: ae32c95b05890e66bd261d9af1643e018a2a275a
+    last_write_checksum: sha1:da6113d3b4822f6f3487b767f5422fdc35a86e28
+    pristine_git_object: 4aaa30bd00016921b2f809bab7a3b08f3cf0dc9e
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2663,8 +2707,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:e8903ffdbbc5066b248ca6fa5a0af6f8b8a4849d
-    pristine_git_object: 720b1fdbac6ec18ed98537d67fa9b5f2cab29caf
+    last_write_checksum: sha1:b0a7add82c402e7fd0c53a21d32ebddb7ec0a626
+    pristine_git_object: d71462adb55e94b1c0e81c383bc5ea279e02b028
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -3005,6 +3049,38 @@ trackedFiles:
     id: 803deadc33c4
     last_write_checksum: sha1:a92beccb449bfd9f6d2edb4cce73ed0f2ed783a6
     pristine_git_object: 3e0d9316f9f93a5e8d0091ed578a9ce12832eba3
+  src/mcp-server/tools/authGroupsAddUser.ts:
+    id: 9f7ab2c6e25b
+    last_write_checksum: sha1:035ddc77b23b35480b7c61238b7ed2164a854997
+    pristine_git_object: 1b2259fbe0f1d9e0037e79e2120b68f91e121261
+  src/mcp-server/tools/authGroupsCreate.ts:
+    id: 9958e06a78ed
+    last_write_checksum: sha1:26454411f0347fdc9b61db9121ec362f656764cc
+    pristine_git_object: 4694fea77e6a9becdf607dc6d2e4bb48eaca1789
+  src/mcp-server/tools/authGroupsDelete.ts:
+    id: 025074becb5e
+    last_write_checksum: sha1:5dc5384bc0d27d05dbba5a2d4c7c5e2ce97c0081
+    pristine_git_object: 0feb3bd84e2054f383920095f98e2a2d4e4dd79e
+  src/mcp-server/tools/authGroupsGet.ts:
+    id: 6767dfd540e5
+    last_write_checksum: sha1:d792ba110012fbc2da0746546b0d1424a058152b
+    pristine_git_object: 72eab817e1f323e522f6f73272fcda90e4dcc202
+  src/mcp-server/tools/authGroupsList.ts:
+    id: bf47889d4886
+    last_write_checksum: sha1:6262ef1ede684e204e2e120a1a9f074ba05e8452
+    pristine_git_object: 1d60d274993d00be28b62b4c0cca99500915c951
+  src/mcp-server/tools/authGroupsListUsers.ts:
+    id: 5dc800815556
+    last_write_checksum: sha1:c10af371d76ceacabf7a6ad361070c5ef6bbb36b
+    pristine_git_object: 1800ec4a4bf2bfd4746e8e3d93104c61f71f93fb
+  src/mcp-server/tools/authGroupsRemoveUser.ts:
+    id: 20cb719af2d5
+    last_write_checksum: sha1:1574f9c85d301d903aefb1f88cb3767905e443e4
+    pristine_git_object: 95440a976f39f7f1f075b3ef094fef819dce08c8
+  src/mcp-server/tools/authGroupsUpdate.ts:
+    id: eeb5f1524f29
+    last_write_checksum: sha1:dc9be4aade687ff1cad3c61eaf2c52cc52b6b47b
+    pristine_git_object: 9d96b5278116ed79ecc9add89443e2e410341b46
   src/mcp-server/tools/authOauthGetClientConfiguration.ts:
     id: 8ece8991723a
     last_write_checksum: sha1:966a7e0bbef41373c6579812b2816c8ed6a84329
@@ -3069,6 +3145,10 @@ trackedFiles:
     id: fe0001cce860
     last_write_checksum: sha1:e3bcf753fa0f3ad1458c39cb5eaf5d607589d0d6
     pristine_git_object: ed317d1785fa11ac4a52288a85880dd283b4b69f
+  src/mcp-server/tools/authTeamsAttachGroup.ts:
+    id: 8787eaa24e8b
+    last_write_checksum: sha1:fc2a54378cadfcd153b8cf3b7e35be64986df26a
+    pristine_git_object: 07a12a4b9f0ee7e94fc2e76a543ed7385ab002d9
   src/mcp-server/tools/authTeamsCreate.ts:
     id: bbb5ff5472ed
     last_write_checksum: sha1:100f86fc5de47a255e5460fdcba2b0091d9f4890
@@ -3077,6 +3157,10 @@ trackedFiles:
     id: 7f6399172ec7
     last_write_checksum: sha1:86cd06571c925c4e76ae47d740b66a46da53900d
     pristine_git_object: 04922b855d4514f51fe5d18f9cbf7b5d62ac9453
+  src/mcp-server/tools/authTeamsDetachGroup.ts:
+    id: a5b2d98dec11
+    last_write_checksum: sha1:164d0411fbbbcc5b496fed5c8ee9f92e1ac61844
+    pristine_git_object: 31c36f6138dd6c2411b62a02d181c6ff4deeda77
   src/mcp-server/tools/authTeamsGet.ts:
     id: 077d0f5625de
     last_write_checksum: sha1:1d7dccfee0eb23cacfb7a9572ed68751088da058
@@ -3085,10 +3169,14 @@ trackedFiles:
     id: 39d4b3d4e5a3
     last_write_checksum: sha1:c8b74e28f1bd5dc1573254b49738e776bd2b91ff
     pristine_git_object: bc3ef34207767037593737813e834106a31deb13
+  src/mcp-server/tools/authTeamsListGroups.ts:
+    id: 6f2abbf0fb00
+    last_write_checksum: sha1:09d7c4da4f369711a1e8f4430e29c2dbcfd7e0fc
+    pristine_git_object: 20655fa62dcd841ffd6798c53f2bd4c3d6528ca2
   src/mcp-server/tools/authTeamsListMembers.ts:
     id: a1c5c4a902bc
-    last_write_checksum: sha1:d957620fa941dd1b6bd2dd0a40a1bc31a7593eeb
-    pristine_git_object: 36db6a5c75b26acb2311a767d7ce0d94ccc8ef78
+    last_write_checksum: sha1:5bc389a6091fd953b9a445846a45133f2175e33b
+    pristine_git_object: bb0c05365620f472f411e57a38b6ce6becab8fc6
   src/mcp-server/tools/authTeamsRemoveMember.ts:
     id: 23fdc2ffbf9e
     last_write_checksum: sha1:f96fee89d9d61abc18212d48ba523066462bc612
@@ -8937,6 +9025,10 @@ trackedFiles:
     id: 8aa8938369f2
     last_write_checksum: sha1:8eca381c2a411c4a648e5ced1b25002f0cafc7e5
     pristine_git_object: 716441d6abd42fe4aa0fc37a17efca3c0b7531ba
+  src/models/errors/addgroupuser.ts:
+    id: f11204fbf269
+    last_write_checksum: sha1:f6d2926713043a3f73d4a484820ba70cf0a96c9e
+    pristine_git_object: a9a8486ceb2afc87507f482fe54cd0c1c91a7f36
   src/models/errors/addorgmember.ts:
     id: 5cad9fc0ddd1
     last_write_checksum: sha1:ba1db6eac4028250948eeffb853cb4e1fe9a8f0c
@@ -8957,6 +9049,10 @@ trackedFiles:
     id: 504b9ad02f02
     last_write_checksum: sha1:bc592258dbf0300ddc177d35b3405c576e471833
     pristine_git_object: d7c4982e998e263a25a8777416a01df50cc18512
+  src/models/errors/attachteamgroup.ts:
+    id: 8da7f5663a06
+    last_write_checksum: sha1:38af69464a9d66fda6b351024b07b61fbb510b5a
+    pristine_git_object: dda6abeb063d410697eda806925d72f6f11ecda0
   src/models/errors/auditapierror.ts:
     id: 586b003e2169
     last_write_checksum: sha1:6d3cc7d57e1e2e4e049e9d95d79fbd22744bef26
@@ -8969,6 +9065,10 @@ trackedFiles:
     id: bac4cdf5fc05
     last_write_checksum: sha1:b1968880999037bcaee8274e60bfc06acb4fabb2
     pristine_git_object: ac202fa0bf8ca5e698f03bed44667cd9678527f2
+  src/models/errors/creategroup.ts:
+    id: cfb2e2a722ed
+    last_write_checksum: sha1:5eb3ef56bba334d312d9b5b3f3903dd7c4c7f9b0
+    pristine_git_object: 206f6eeeb5a1f77d6fd64a6fb80cff99f1226138
   src/models/errors/createorgrole.ts:
     id: f233e4cd273e
     last_write_checksum: sha1:f7c64a5ed2180707b2af1b47160c9d2a205bd74f
@@ -8989,6 +9089,10 @@ trackedFiles:
     id: ff5ebbd87993
     last_write_checksum: sha1:3c979e8648f0e54ed6e320f96df411c6393befe7
     pristine_git_object: b8bb5d2d52163ff6a64c3a068dedfd5eec6adf04
+  src/models/errors/deletegroup.ts:
+    id: b37628a212f4
+    last_write_checksum: sha1:4a4f3ef3e05d62b532c8646de81561112113d522
+    pristine_git_object: 2f8920d3b5170c5afe1bac4fcb2e1a9d1010dd44
   src/models/errors/deleteorgrole.ts:
     id: c87316976433
     last_write_checksum: sha1:bf8222f2a793fcee1995989c9b07100b73005230
@@ -9009,6 +9113,10 @@ trackedFiles:
     id: e383f4b255dd
     last_write_checksum: sha1:c139a1580faaf518f32b483ea9b0cacad744d99b
     pristine_git_object: 9530ad371657b84584ca399ea322c4ff3566e49c
+  src/models/errors/detachteamgroup.ts:
+    id: 3a6de7dc258a
+    last_write_checksum: sha1:b34a7578569e924a2c6b42b5e8a266c8c46c767f
+    pristine_git_object: 45c9ae29cc562729e591f858dca0997a3d5d5fc9
   src/models/errors/errorenvelope.ts:
     id: a8e044a7cb94
     last_write_checksum: sha1:0ecfaa63a7f7be7704e0a3b3689701140185cf07
@@ -9037,6 +9145,10 @@ trackedFiles:
     id: 0475ade82d8e
     last_write_checksum: sha1:9b11bed007077aad134259096e722041b8dab1b0
     pristine_git_object: 501622768aa367e540591ea204f28ed999abd311
+  src/models/errors/getgroup.ts:
+    id: 428c354723ef
+    last_write_checksum: sha1:2d8ec3b49b3970d5c9b4746f640798a0ab3e9b98
+    pristine_git_object: 8e3f0fa7a6e3822d3eda3871c52ac1f054bf4f43
   src/models/errors/getjwtfromkey.ts:
     id: 6b278e33e2e0
     last_write_checksum: sha1:7456d5f8f93e7dd06f8041101e9b79c3df6de65d
@@ -9103,8 +9215,8 @@ trackedFiles:
     pristine_git_object: e34475f7d068ccc95b44b9e42390cf88ea80f2b8
   src/models/errors/index.ts:
     id: c4e22507cb83
-    last_write_checksum: sha1:b15d9f62ded746157ee067dfa7de08f1fa2f150a
-    pristine_git_object: e41e6bacc88cf3d12613695ec73ab4963f807992
+    last_write_checksum: sha1:69d7c743482a938aaafc799f6024d6b6b36b4d51
+    pristine_git_object: ed01d88e2f36947c7963f2abef3f5f0a49563af3
   src/models/errors/inviteclusterorgmembers.ts:
     id: bb74b04b353f
     last_write_checksum: sha1:f16faa4b526491c7829798493595c3142e690d6f
@@ -9121,6 +9233,14 @@ trackedFiles:
     id: 103b21c0019a
     last_write_checksum: sha1:e654497acb13618aed564d81051439e2792a8aac
     pristine_git_object: 608d1678b703f93831cce1b10f8b4d0fe104b07f
+  src/models/errors/listgroups.ts:
+    id: 8394b7ab6bea
+    last_write_checksum: sha1:4d12f7876c998f3a54f7cff3afac9f7af7a8039f
+    pristine_git_object: 1e3a68662fb061bcd45d07d6228d7e9c08359e72
+  src/models/errors/listgroupusers.ts:
+    id: 44c75d75cdda
+    last_write_checksum: sha1:0d5961cf3b1680d2850c38d4861284f87dc2c5f7
+    pristine_git_object: 902d93bcca76a1efc86ad11bae413db7c24ad04f
   src/models/errors/listorganizationinvitationhistory.ts:
     id: 5a50225459f1
     last_write_checksum: sha1:86c4d86217f6cd6a4107f3ecd95d18ced98cb2ef
@@ -9149,6 +9269,10 @@ trackedFiles:
     id: 4ead63f0ec53
     last_write_checksum: sha1:069d2a7fafa756a5633e9216cad1cb42ea1238e1
     pristine_git_object: a7ab4cd0de27fe7631bf4f331e124ccaf0164220
+  src/models/errors/listteamgroups.ts:
+    id: 0498eebcc46f
+    last_write_checksum: sha1:ac925c4a51306df11c4ac46b405191e8a9ee8a6d
+    pristine_git_object: 5e89be324951776ba60d2c9c8e8d7c23d1f4c322
   src/models/errors/listteammembers.ts:
     id: c4797aaed6ca
     last_write_checksum: sha1:c2134f1b602c3bc02faff5b2c02cfc431c551b14
@@ -9169,6 +9293,10 @@ trackedFiles:
     id: a6a4651dfdfa
     last_write_checksum: sha1:ca959012df4b3adcb7d158173e6c96135fdda0dd
     pristine_git_object: cd46a6e9ed99896cc6bd67898bed13c457e3e1cc
+  src/models/errors/removegroupuser.ts:
+    id: 1cd0a0498ca3
+    last_write_checksum: sha1:ae3c0939cb26c2e5d329a41ec386d3c040022f77
+    pristine_git_object: d4421bdfeb6f4c6c48fc6184fce90b2323a666ce
   src/models/errors/removeorgmember.ts:
     id: ee552a09d360
     last_write_checksum: sha1:6938e5dd2c23d784382b89e2e6699d87e5367737
@@ -9229,6 +9357,10 @@ trackedFiles:
     id: 57dc3632424b
     last_write_checksum: sha1:6e7fb267798796438de449abdc59297289c02c09
     pristine_git_object: be8440997944d5fb8732a77ac1753edf04e370b6
+  src/models/errors/updategroup.ts:
+    id: 48f832944f45
+    last_write_checksum: sha1:cba2d72b622562843bc48b3f23b393f71170a812
+    pristine_git_object: b12382ac03ad6c82a8be5e68aaa09e23e5e1a5b7
   src/models/errors/updateorganization.ts:
     id: a2be045488df
     last_write_checksum: sha1:dce4de4671f22dd6df2777481f81cbf3db191217
@@ -9279,8 +9411,8 @@ trackedFiles:
     pristine_git_object: 92c56186ec84dd694ddcec7ef5ca89dcfc87cf44
   src/models/operations/acceptclusterinvite.ts:
     id: 8c138b813c73
-    last_write_checksum: sha1:6cc4b9fdfa0202a1bda35d199eaa14945de94c48
-    pristine_git_object: 9e7dc8dad991e94d5b5adf03894a97ec39c86854
+    last_write_checksum: sha1:00fd62e7ead36f1bf83b9dce6fd89dd34526c701
+    pristine_git_object: d787baca017750e4446ad2e978cb77811c266044
   src/models/operations/activateagentconnector.ts:
     id: 333a2e7d3d81
     last_write_checksum: sha1:c5aae9b35f8e11d41aaaf3cbfbe88694b80e1eb7
@@ -9289,6 +9421,10 @@ trackedFiles:
     id: 6fa50734bf8e
     last_write_checksum: sha1:b51cd0e8f890ed1ddc9ac7d3f8b372274be96c14
     pristine_git_object: 4a90b654ab5694fa89c04495db8833796efd54e1
+  src/models/operations/addgroupuser.ts:
+    id: d6c748fb8cc1
+    last_write_checksum: sha1:8b36da5cefd2b22d8deaf07bdeb064c43111d037
+    pristine_git_object: f23898b4142686a1f42a0e87c14b477baf4c71ca
   src/models/operations/addmodelcatalogorgaccess.ts:
     id: b781e1702f8a
     last_write_checksum: sha1:b3b4402762c5fbf076884691d45b07f9f4351de2
@@ -9361,6 +9497,10 @@ trackedFiles:
     id: 80afbe1845ff
     last_write_checksum: sha1:ead7da0d52af5388583175a406e19e19cdee650f
     pristine_git_object: 104ef71fe558a02da61531f06664ff5caa8a3196
+  src/models/operations/attachteamgroup.ts:
+    id: 7dfae5ba8ec8
+    last_write_checksum: sha1:8a458a3ba9393748e5a242230322dbc93121e73c
+    pristine_git_object: fdc2f74568e4ab21f7f1d19ea3c55e52d367f6e7
   src/models/operations/authorizemcpserveroauth.ts:
     id: 2311a8f3b5c9
     last_write_checksum: sha1:cd00e57f66d9145a2d39ad44d17eeba10ded1acd
@@ -9605,6 +9745,10 @@ trackedFiles:
     id: e35e78d98a8c
     last_write_checksum: sha1:1244eaafadcea745c1d10def51e0aeb949dfc607
     pristine_git_object: 72c696b564051fd47ca2a41b1dc25e18ad024910
+  src/models/operations/creategroup.ts:
+    id: 8e78f888d765
+    last_write_checksum: sha1:ef3d4e68d1d6ec3d6ad8521982389c086b9ce486
+    pristine_git_object: f6592f82d32b6c28516d8d86ff0cc038df345bb2
   src/models/operations/createimage.ts:
     id: b4ae98b1e2bc
     last_write_checksum: sha1:1e46ad3cdedbe06eeace38191ecfc0935c3cce57
@@ -9837,6 +9981,10 @@ trackedFiles:
     id: 69613b394cc6
     last_write_checksum: sha1:2edb278533812250bb4695a60e5b89b97280dc20
     pristine_git_object: 6c8e586e736b16d5b40736f1e3e410aa27875780
+  src/models/operations/deletegroup.ts:
+    id: 4aaa0ac4fe12
+    last_write_checksum: sha1:9d8797d5f710dde374e8a97ff537511cdd4e25c6
+    pristine_git_object: db336462148e297888d6167a5eb76ea65f6923f5
   src/models/operations/deleteguardrails.ts:
     id: 6d97069b5654
     last_write_checksum: sha1:8e971b4b32f49347815ed6b9dd3213c3da6cee97
@@ -9981,6 +10129,10 @@ trackedFiles:
     id: e0ce0037dc17
     last_write_checksum: sha1:0822fd9794667f5bda15e597dce264e8f43fc487
     pristine_git_object: fe59d5c5c9db353bff48718e807a4b71ba37887f
+  src/models/operations/detachteamgroup.ts:
+    id: 9722f3e1c10a
+    last_write_checksum: sha1:19ebc73c1999641b193d8b5678a6b2b32ac3c30f
+    pristine_git_object: 1d8794edfd398c4d2510be77a757a9d2a4c803f1
   src/models/operations/disconnectgithubaccount.ts:
     id: dfdd6ced3b45
     last_write_checksum: sha1:335e5cd38927299e7863604f971cc6ecc21c3b79
@@ -10281,6 +10433,10 @@ trackedFiles:
     id: e828ece3b07d
     last_write_checksum: sha1:6126e145a8514cb668ed68fb571afcd6be0a46ef
     pristine_git_object: 65fd2f9430c9712e6d3311e806df80af7199046e
+  src/models/operations/getgroup.ts:
+    id: 068df19f40ba
+    last_write_checksum: sha1:0c016f02acb41b4e71de8c1d0e490310ffce189a
+    pristine_git_object: 0f8bbd8424d1a8df62c2fe81c44409952eeeb3b6
   src/models/operations/getguardrails.ts:
     id: 6bfb6ed20145
     last_write_checksum: sha1:4b42cfc062951436e9d764eb3295e3047b91857a
@@ -10603,8 +10759,8 @@ trackedFiles:
     pristine_git_object: 16576cdd8d2843cf7e056edfa06c44fc38bb81e5
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:fa2b776cc0e578a5c94c5891b915376d03e848bc
-    pristine_git_object: 48845889fb9202c2bca8054382534731f71c173b
+    last_write_checksum: sha1:a9ebd850c670ee9622f497eb351aad481fae5adb
+    pristine_git_object: ae73ae3d7d374c61565930f2392c1c46145b13fb
   src/models/operations/inviteclusterorgmembers.ts:
     id: fa38bd0dbee8
     last_write_checksum: sha1:d27ebc30bb0f45d27017a7b1401d13f5bd63aa12
@@ -10801,6 +10957,14 @@ trackedFiles:
     id: ee903d293467
     last_write_checksum: sha1:a8cd811f3aca8d4873b9b874e14d20a9be95b5f5
     pristine_git_object: 871b0a1d700653954a1d83501de6ec2adc7afeaf
+  src/models/operations/listgroups.ts:
+    id: cadb8cab22fd
+    last_write_checksum: sha1:2a0905cfe9294f065304eb2fbd342cb9bb5d0655
+    pristine_git_object: 64593665b81d333e1f4d5f39fb8c4442dfa1ee69
+  src/models/operations/listgroupusers.ts:
+    id: 372804c1b14a
+    last_write_checksum: sha1:5f2792af53ddfe5c71156b5b8bb386f78270f84e
+    pristine_git_object: a6ffc814de9e87729f87efd02b6d0c58a6557ff2
   src/models/operations/listguardrailspolicies.ts:
     id: c77efa4e101b
     last_write_checksum: sha1:1bf0fb0c437cdc78715f1fb7ef217ceb9e3632f2
@@ -11017,6 +11181,10 @@ trackedFiles:
     id: 4db75c990e01
     last_write_checksum: sha1:d5c1f0d1cb708ed6b44abccdd1ff85a246fd1d27
     pristine_git_object: a39ef4024216a1e65fa363879b80118134aefb81
+  src/models/operations/listteamgroups.ts:
+    id: 11deadf6f1ac
+    last_write_checksum: sha1:62046a1212c18695a7ae8db72524b9ae6b011b9e
+    pristine_git_object: dc1218c3d5c480ea241b4f3db23a4cad53bb24b0
   src/models/operations/listteammembers.ts:
     id: 6eff85e1f331
     last_write_checksum: sha1:3818539362cdd9f9dc8f0518a867ec20733019e5
@@ -11141,6 +11309,10 @@ trackedFiles:
     id: 22c37487176a
     last_write_checksum: sha1:00ebe072a186a39c4f41be846c4807e5e90e3d9b
     pristine_git_object: 4581cce67528ef60ecbb9cc7535e699de1f35a2e
+  src/models/operations/removegroupuser.ts:
+    id: c4905b20954d
+    last_write_checksum: sha1:dce3fd6c19b0b8fb29020742c233aa5d7591a9f7
+    pristine_git_object: f7ba53070b9bba31ef1f7d1a1b3ee0e9c1d6d995
   src/models/operations/removeorgmember.ts:
     id: 0c8a24508a17
     last_write_checksum: sha1:4045125c934bc575f1cdf57ec80c4c331dc33f35
@@ -11497,6 +11669,10 @@ trackedFiles:
     id: 26e8253a2708
     last_write_checksum: sha1:68f2d983e90a538c0a1fc2422d4eccc822899c42
     pristine_git_object: d5f394370ff02fd2ec4b92abab4f8f96415eae22
+  src/models/operations/updategroup.ts:
+    id: 09698d0d662f
+    last_write_checksum: sha1:0443cc02aec753058c20182392a2f37e94e4f0b1
+    pristine_git_object: 91939d77ecb17cb7298a7ae93fb8f4c80809ca45
   src/models/operations/updateguardrails.ts:
     id: d86f8a2b8b2a
     last_write_checksum: sha1:a4e68ce15d656e7a663004e4faa7d015d34d04e0
@@ -12125,6 +12301,50 @@ trackedFiles:
     id: ac85a17a7033
     last_write_checksum: sha1:a771e56ffb68809f59b3f5628274e096de6c907d
     pristine_git_object: 6addc70b7c1d761701e15d8f147966d45750e8d7
+  src/react-query/authGroupsAddUser.ts:
+    id: 8f1add1f2549
+    last_write_checksum: sha1:e000060a86bf2c425a6a6972f6ca721a1522263e
+    pristine_git_object: da5f05549a90b959375f1e6b7a07cdb0613d61ba
+  src/react-query/authGroupsCreate.ts:
+    id: 2a06b87d5bbd
+    last_write_checksum: sha1:f0dafe26d046c07e8dbb8ee5ea083a1e169daf7a
+    pristine_git_object: be27b79d3bdf7d46630ef22955e0827999750b39
+  src/react-query/authGroupsDelete.ts:
+    id: d475d31fa301
+    last_write_checksum: sha1:58ff6d24d4749e44b58efc8cf282ac8283b1b3fe
+    pristine_git_object: c265464a54eaade169d64cf9cfcd3f579daaac29
+  src/react-query/authGroupsGet.core.ts:
+    id: 7c8dadf929ef
+    last_write_checksum: sha1:0a68c596f51d4e1b27be1b20babd7084cd023a1c
+    pristine_git_object: 21b833ded2333c313997127b66735a27b7b59a8c
+  src/react-query/authGroupsGet.ts:
+    id: c944a769bae5
+    last_write_checksum: sha1:1cca660b059594384231b1ca016a4135d8252445
+    pristine_git_object: dbe613962fca6d0ccd7a54d6bfc64195bec4f14d
+  src/react-query/authGroupsList.core.ts:
+    id: a7fbc716399d
+    last_write_checksum: sha1:734329fdcd4393f171074a07927ba5a20b0ecb32
+    pristine_git_object: 626e55e1f4e32ce99ce0873a926d0fee099784ca
+  src/react-query/authGroupsList.ts:
+    id: d0743572fef1
+    last_write_checksum: sha1:73055d6a3dc4584232aee78eeeb6410be57ced83
+    pristine_git_object: 9a9c3274b6e6a4c5c5cd734b6cd3010f2942597d
+  src/react-query/authGroupsListUsers.core.ts:
+    id: d552f177f32f
+    last_write_checksum: sha1:6a2e530fa1ff9a1149f5600d168c61fe1f60813a
+    pristine_git_object: baa1bcd96374885c321d7280b110215bbd6357fd
+  src/react-query/authGroupsListUsers.ts:
+    id: fcdc369b0cbc
+    last_write_checksum: sha1:802804ef1e47f8414a8d49de6ea6ed59e6651fed
+    pristine_git_object: ffe3efdbda1a0f6d60b46bff1fb34d9269c2fb84
+  src/react-query/authGroupsRemoveUser.ts:
+    id: 96a719160ad6
+    last_write_checksum: sha1:65624dc8471e73196684811db23b5b9de2260fc2
+    pristine_git_object: 79b1155202516e95e66a49dd36a5785843952e40
+  src/react-query/authGroupsUpdate.ts:
+    id: ae9eceb0add7
+    last_write_checksum: sha1:476eb34ade55101c89fcc77ee475a1f70e0e3da8
+    pristine_git_object: 93c5c855ebefc9b97222c9c87da5e3f2275bf297
   src/react-query/authModelAccessGetMemberModelAccess.core.ts:
     id: 7aad84ca4753
     last_write_checksum: sha1:29730a59c90972a1e6b3cf2534e24a28471cb3d9
@@ -12341,6 +12561,10 @@ trackedFiles:
     id: f9c3af81e689
     last_write_checksum: sha1:ef02836740899bfdff7c399aac51a2c03e41aa4d
     pristine_git_object: 489a7441f1f85be144245cd425ea01ca5116fdb8
+  src/react-query/authTeamsAttachGroup.ts:
+    id: 699b8626c299
+    last_write_checksum: sha1:9358878caf7f9ab4e3d093654b32838771be7e78
+    pristine_git_object: 8bc8680aeed879450be10d2eade3e4834ce1d3dc
   src/react-query/authTeamsCreate.ts:
     id: abcf6c62b1cc
     last_write_checksum: sha1:0d4dde2368273d69c6b288f3f22439fd389e7e43
@@ -12349,6 +12573,10 @@ trackedFiles:
     id: 3613eb531f19
     last_write_checksum: sha1:a6d168060dead31c3a87f1037b5ec9b29dfccdad
     pristine_git_object: 834fe461731f009c051fd48dbe03ce4c5ba3f7a9
+  src/react-query/authTeamsDetachGroup.ts:
+    id: 4a753b18cac3
+    last_write_checksum: sha1:62c71f472ae284eaccd8d529289859caf76bbdab
+    pristine_git_object: 8d82e4e92b3223c50c0d70eae974af1f3846b28b
   src/react-query/authTeamsGet.core.ts:
     id: 9a6e0c435bf9
     last_write_checksum: sha1:008c329dd4f4b748992b8bdcf12b2b1d56e1bc4c
@@ -12373,14 +12601,22 @@ trackedFiles:
     id: e271017ebcb9
     last_write_checksum: sha1:33d3d030dfa0f92cbb85cca611223e7077c24e99
     pristine_git_object: e47e398ef75aa70ca01309035033e193c29d8a3b
+  src/react-query/authTeamsListGroups.core.ts:
+    id: 7576c8e75f5d
+    last_write_checksum: sha1:6c8aece3bd5b49966b8ffdc0621f4620ec7f138a
+    pristine_git_object: 4d08a7b6f2bf9cb80d1fc3b6a7038e1a33c7ce9c
+  src/react-query/authTeamsListGroups.ts:
+    id: 89e5824c6d62
+    last_write_checksum: sha1:286b415ebe6e3b42241df6ffafa1206a8565d2db
+    pristine_git_object: 9b85c7bab17d52e6a0988d472b1ac5a32a936d6e
   src/react-query/authTeamsListMembers.core.ts:
     id: 83f428866a56
     last_write_checksum: sha1:dfcafb8da8d4aa622655da8ff84731addb368ba7
     pristine_git_object: 9c7bd5bf246e2c5dab0dac3fa549b599fd14ea1d
   src/react-query/authTeamsListMembers.ts:
     id: 2f3c7f6704b2
-    last_write_checksum: sha1:0737f5388b02aa719262866b510a2791ebbfbf72
-    pristine_git_object: 7393a89d3fb3ef17caac110a3d653214c02d119c
+    last_write_checksum: sha1:2b2fa4f583554eef3f922b3d86f12c2f5b6d4eb9
+    pristine_git_object: c92edd863c6478465cea6e3b1b11761046819a33
   src/react-query/authTeamsRemoveMember.ts:
     id: bfa9406322c6
     last_write_checksum: sha1:c1680d137335c3737d2e59e724af73fd0c3774a6
@@ -13139,8 +13375,8 @@ trackedFiles:
     pristine_git_object: 6e664d3fa1150796438e89c363280d143c903b28
   src/react-query/index.ts:
     id: 9e975471aa65
-    last_write_checksum: sha1:3de6c7e960f979cd48a61b6d67bce2d76056927d
-    pristine_git_object: f7da8e9020228a5fc9d06c0b1ff8d80e53df36fa
+    last_write_checksum: sha1:ca7f14626e48134f100e6f10e8d094da4ba1052a
+    pristine_git_object: 3d483fd24c77461bd6e5712b8e0d4e3e28c65bea
   src/react-query/llmAudioTranscribe.ts:
     id: a6abde21a9cf
     last_write_checksum: sha1:1a7e3e4da591bb5ae7aa3080e93c600dbf2bdd0e
@@ -15287,12 +15523,12 @@ trackedFiles:
     pristine_git_object: 54c534e2f256b5cf7ee454d45a56d60cf58b5d2a
   src/sdk/auth.lazy.ts:
     id: 9a5b6fec2211
-    last_write_checksum: sha1:71a3697096813203e11d7b2ce4184d185dafef62
-    pristine_git_object: d604ed0c893ef50ce81a9c2f3b4303d0dbe92317
+    last_write_checksum: sha1:023aea40250223d9c70fb9739386c76e6a227cdb
+    pristine_git_object: e0f5c1171dc837593cfd3c74972bf12f1188b5cd
   src/sdk/auth.ts:
     id: b29b1fc6bdf5
-    last_write_checksum: sha1:ae347399e5e5a3e8783f253d99c95e56729b3f9f
-    pristine_git_object: 9e5caf3432c2a7cd07f187d04632c805aff5f7bd
+    last_write_checksum: sha1:ab09470ce4737bad76f52f311357fcbf3a7a823c
+    pristine_git_object: 677d17e1fe654b94755a67961d1b86e095833e40
   src/sdk/batches.lazy.ts:
     id: c36f16d920c0
     last_write_checksum: sha1:b79a91e54031213666c4869c5b324acb00ccd5ee
@@ -15525,6 +15761,14 @@ trackedFiles:
     id: 65b56d898c85
     last_write_checksum: sha1:47efbd0e46e659d7a3a250249e8a34bc5f9bddec
     pristine_git_object: b9227e3a95a0c4ad79aec3de3ec244f48a8d163c
+  src/sdk/groups.lazy.ts:
+    id: b02611391744
+    last_write_checksum: sha1:809a28890453bfcc050522063a7cce282d16cfec
+    pristine_git_object: 7e7eaef33453fddf6ae504e5f5c30e87cdc786ea
+  src/sdk/groups.ts:
+    id: aa66f48bbddf
+    last_write_checksum: sha1:1aa841f3cf08aa1c5c1604f0be65fbc72847eb53
+    pristine_git_object: 758fd61f841de9361122d1d42ce64549a4e213e5
   src/sdk/guardrails.lazy.ts:
     id: acaf94d81f82
     last_write_checksum: sha1:93a660ddbfd6d5b44714bd70b5b8829ae22aa905
@@ -15819,12 +16063,12 @@ trackedFiles:
     pristine_git_object: ef69eab29669929cb8954f0e4cbfa61102734bb2
   src/sdk/teams.lazy.ts:
     id: ba27b95b2942
-    last_write_checksum: sha1:0df610036327f1513c75a92742aef6ce02a0630f
-    pristine_git_object: 513c3ad960f8a1229c8b9ed38913e686008f81c1
+    last_write_checksum: sha1:d794299374c129f5e4067bb10a6c03646c31163a
+    pristine_git_object: f259cf476fd3a621ba132e33cc873898658fec2b
   src/sdk/teams.ts:
     id: 9ae565709e8f
-    last_write_checksum: sha1:bee4e73c278e55535db630276c327cc36962cf02
-    pristine_git_object: 12c266881371076aa39d32b13918c9f55242638d
+    last_write_checksum: sha1:d762c348a0bb89a098493094d3e54eac3174c946
+    pristine_git_object: df8c6e77baf96e19e0849418816a782bac9ced1b
   src/sdk/toolpolicy.lazy.ts:
     id: e8611d236db5
     last_write_checksum: sha1:027c55e97f431d365805fada84b3e02018e642c9
@@ -25943,9 +26187,282 @@ examples:
       responses:
         "200":
           application/json: {"object": "eval.red_team.setup", "suite": {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "configuration aside yuck deeply cork improbable", "org_id": "<id>", "team_id": "<id>", "access": "shared", "active_version": 592257, "latest_version": 18002, "metadata": {}, "created_at": 59839, "updated_at": 797500}, "run": {"id": "<id>", "object": "eval.run", "suite_id": "<id>", "suite_version": 587015, "suite_version_id": "<id>", "org_id": "<id>", "team_id": "<id>", "status": "queued", "models": ["<value 1>", "<value 2>", "<value 3>"], "task_ids": ["<value 1>"], "judge_model": "<value>", "embedding_model": "<value>", "generation": {}, "request_counts": {"total": 104704, "completed": 452217, "failed": 839050}, "metrics": {}, "error": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "artifact_file_ids": ["<value 1>"], "metadata": {}, "agent_name": "<value>", "agent_version": "<value>", "agent_effort": "<value>", "cost_usd": 6530.61, "tokens": {"input": null, "output": 141387, "cached": 317251, "reasoning": 432422}, "created_at": 593966, "started_at": 5769, "completed_at": 538062, "cancelled_at": 182062, "failed_at": 483145}, "schedule": {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "prance out middle likewise that", "suite_id": "<id>", "suite_version": 429938, "trigger_mode": "cadence", "trigger_agent_id": null, "cron": null, "interval_seconds": 846528, "timezone": "America/Noronha", "overlap_policy": "allow_all", "enabled": true, "webhook_url": "https://responsible-subexpression.biz/", "webhook_configured": false, "run": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "last_run_id": "<id>", "last_run_at": 218989, "last_run_status": "<value>", "next_run_at": 413517, "stalled": false, "created_at": 829286, "updated_at": 551198}}
+  attachTeamGroup:
+    speakeasy-default-attach-team-group:
+      parameters:
+        path:
+          orgId: "<id>"
+          teamId: "<id>"
+      responses:
+        "200":
+          application/json: {"group": {"id": "<id>", "name": "<value>", "attachedAt": "<value>"}}
+        "201":
+          application/json: {"group": {"id": "<id>", "name": "<value>", "attachedAt": "<value>"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  listTeamGroups:
+    speakeasy-default-list-team-groups:
+      parameters:
+        path:
+          orgId: "<id>"
+          teamId: "<id>"
+      responses:
+        "200":
+          application/json: {"groups": []}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  detachTeamGroup:
+    speakeasy-default-detach-team-group:
+      parameters:
+        path:
+          orgId: "<id>"
+          teamId: "<id>"
+          groupId: "<id>"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "deleted": false}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  createGroup:
+    speakeasy-default-create-group:
+      parameters:
+        path:
+          orgId: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "201":
+          application/json: {"group": {"id": "<id>", "name": "<value>", "organizationId": "<id>", "createdAt": "1706168055170", "updatedAt": "1735684702079"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  listGroups:
+    speakeasy-default-list-groups:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"groups": [{"id": "<id>", "name": "<value>", "organizationId": "<id>", "createdAt": "1709579805424", "updatedAt": "1735655339797"}]}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  getGroup:
+    speakeasy-default-get-group:
+      parameters:
+        path:
+          orgId: "<id>"
+          groupId: "<id>"
+      responses:
+        "200":
+          application/json: {"group": {"id": "<id>", "name": "<value>", "organizationId": "<id>", "createdAt": "1715877567472", "updatedAt": "1735684691965", "teams": [{"id": "<id>", "name": "<value>"}]}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  updateGroup:
+    speakeasy-default-update-group:
+      parameters:
+        path:
+          orgId: "<id>"
+          groupId: "<id>"
+      requestBody:
+        application/json: {"name": "<value>"}
+      responses:
+        "200":
+          application/json: {"group": {"id": "<id>", "name": "<value>", "organizationId": "<id>", "createdAt": "1731633419573", "updatedAt": "1735655050618"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  deleteGroup:
+    speakeasy-default-delete-group:
+      parameters:
+        path:
+          orgId: "<id>"
+          groupId: "<id>"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "deleted": false}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  addGroupUser:
+    speakeasy-default-add-group-user:
+      parameters:
+        path:
+          orgId: "<id>"
+          groupId: "<id>"
+      responses:
+        "200":
+          application/json: {"user": {"id": "<id>", "userId": "<id>", "email": "Claudia_Rosenbaum4@yahoo.com", "name": "<value>", "createdAt": "1719651420504"}}
+        "201":
+          application/json: {"user": {"id": "<id>", "userId": "<id>", "email": "Dock_Reynolds-Hodkiewicz@hotmail.com", "name": "<value>", "createdAt": "1726184349242"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  listGroupUsers:
+    speakeasy-default-list-group-users:
+      parameters:
+        path:
+          orgId: "<id>"
+          groupId: "<id>"
+      responses:
+        "200":
+          application/json: {"users": []}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  removeGroupUser:
+    speakeasy-default-remove-group-user:
+      parameters:
+        path:
+          orgId: "<id>"
+          groupId: "<id>"
+          userId: "<id>"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "deleted": true}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `sdk.llm.evals.getRedTeamCatalog()`: **Added**\n* `sdk.llm.evals.createRedTeamSuite()`: **Added**\n* `sdk.llm.evals.createSuite()`: \n  *  `request.createEvalSuiteRequest.manifest.tasks[]` **Changed**\n* `sdk.llm.evals.createSuiteVersion()`: \n  *  `request.createEvalSuiteVersionRequest.manifest.tasks[]` **Changed**\n* `sdk.llm.evals.listSamples()`:  `response.data[].candidateTrace` **Added**\n* `sdk.llm.evals.createSchedule()`: \n  *  `request.createEvalScheduleRequest.triggerMode` **Added**\n  *  `response` **Changed**\n* `sdk.llm.evals.listSchedules()`:  `response.data[]` **Changed**\n* `sdk.llm.evals.getSchedule()`:  `response` **Changed**\n* `sdk.llm.evals.updateSchedule()`: \n  *  `request.updateEvalScheduleRequest.triggerMode` **Added**\n  *  `response` **Changed**\n* `sdk.llm.evals.triggerSchedule()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `sdk.auth.teams.attachGroup()`: **Added**
+  * `sdk.auth.teams.listGroups()`: **Added**
+  * `sdk.auth.teams.detachGroup()`: **Added**
+  * `sdk.auth.groups.create()`: **Added**
+  * `sdk.auth.groups.list()`: **Added**
+  * `sdk.auth.groups.get()`: **Added**
+  * `sdk.auth.groups.update()`: **Added**
+  * `sdk.auth.groups.delete()`: **Added**
+  * `sdk.auth.groups.addUser()`: **Added**
+  * `sdk.auth.groups.listUsers()`: **Added**
+  * `sdk.auth.groups.removeUser()`: **Added**
 generatedFiles:
   - .gitattributes
   - .npmignore

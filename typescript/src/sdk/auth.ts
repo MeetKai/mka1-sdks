@@ -6,6 +6,7 @@ import { ClientSDK } from "../lib/sdks.js";
 import { ApiKey } from "./apikey.js";
 import { ApiKeys } from "./apikeys.js";
 import { Cluster } from "./cluster.js";
+import { Groups } from "./groups.js";
 import { ModelAccess } from "./modelaccess.js";
 import { Oauth } from "./oauth.js";
 import { Orgs } from "./orgs.js";
@@ -26,6 +27,11 @@ export class Auth extends ClientSDK {
   private _apiKeys?: ApiKeys;
   get apiKeys(): ApiKeys {
     return (this._apiKeys ??= new ApiKeys(this._options));
+  }
+
+  private _groups?: Groups;
+  get groups(): Groups {
+    return (this._groups ??= new Groups(this._options));
   }
 
   private _serviceAccounts?: ServiceAccounts;

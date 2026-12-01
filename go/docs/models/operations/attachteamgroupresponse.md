@@ -1,0 +1,10 @@
+# AttachTeamGroupResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `TwoHundredApplicationJSONObject`                                                                   | [*operations.AttachTeamGroupResponseBody1](../../models/operations/attachteamgroupresponsebody1.md) | :heavy_minus_sign:                                                                                  | The group was already attached to the team                                                          |
+| `TwoHundredAndOneApplicationJSONObject`                                                             | [*operations.AttachTeamGroupResponseBody2](../../models/operations/attachteamgroupresponsebody2.md) | :heavy_minus_sign:                                                                                  | Group attached                                                                                      |

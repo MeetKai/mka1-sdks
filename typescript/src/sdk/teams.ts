@@ -3,11 +3,14 @@
  */
 
 import { authTeamsAddMember } from "../funcs/authTeamsAddMember.js";
+import { authTeamsAttachGroup } from "../funcs/authTeamsAttachGroup.js";
 import { authTeamsCreate } from "../funcs/authTeamsCreate.js";
 import { authTeamsDelete } from "../funcs/authTeamsDelete.js";
+import { authTeamsDetachGroup } from "../funcs/authTeamsDetachGroup.js";
 import { authTeamsGet } from "../funcs/authTeamsGet.js";
 import { authTeamsGetNetworkPolicyAccess } from "../funcs/authTeamsGetNetworkPolicyAccess.js";
 import { authTeamsList } from "../funcs/authTeamsList.js";
+import { authTeamsListGroups } from "../funcs/authTeamsListGroups.js";
 import { authTeamsListMembers } from "../funcs/authTeamsListMembers.js";
 import { authTeamsRemoveMember } from "../funcs/authTeamsRemoveMember.js";
 import { authTeamsUpdate } from "../funcs/authTeamsUpdate.js";
@@ -125,6 +128,9 @@ export class Teams extends ClientSDK {
 
   /**
    * List team members
+   *
+   * @remarks
+   * Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
    */
   async listMembers(
     request: operations.ListTeamMembersRequest,
@@ -162,6 +168,57 @@ export class Teams extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveTeamMemberResponseBody> {
     return unwrapAsync(authTeamsRemoveMember(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Attach a group to a team
+   *
+   * @remarks
+   * Organization owner/admin only; API keys and OAuth tokens need write:teams. The group's users become members of the team: they can use its API keys, have it as their session's team and reach everything shared with it. They do not become team admins. The team and the group must both belong to the organization: either one elsewhere answers 404. Attaching a group that is already attached changes nothing and answers 200 with the existing attachment. A team managed through directory sync answers 403 with code SCIM_MANAGED_TEAM.
+   */
+  async attachGroup(
+    request: operations.AttachTeamGroupRequest,
+    options?: RequestOptions,
+  ): Promise<operations.AttachTeamGroupResponse> {
+    return unwrapAsync(authTeamsAttachGroup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the groups attached to a team
+   *
+   * @remarks
+   * Any organization member; API keys and OAuth tokens need read:teams.
+   */
+  async listGroups(
+    request: operations.ListTeamGroupsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListTeamGroupsResponseBody> {
+    return unwrapAsync(authTeamsListGroups(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Detach a group from a team
+   *
+   * @remarks
+   * Organization owner/admin only; API keys and OAuth tokens need write:teams. The returned id is the group's. The group itself and its users are unchanged.
+   */
+  async detachGroup(
+    request: operations.DetachTeamGroupRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DetachTeamGroupResponseBody> {
+    return unwrapAsync(authTeamsDetachGroup(
       this,
       request,
       options,

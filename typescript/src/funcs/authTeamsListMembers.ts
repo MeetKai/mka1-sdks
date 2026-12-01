@@ -28,6 +28,9 @@ import { Result } from "../types/fp.js";
 /**
  * List team members
  *
+ * @remarks
+ * Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
+ *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
 export function authTeamsListMembers(

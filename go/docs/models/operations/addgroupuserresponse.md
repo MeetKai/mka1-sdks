@@ -1,0 +1,10 @@
+# AddGroupUserResponse
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                    | [components.HTTPMetadata](../../models/components/httpmetadata.md)                            | :heavy_check_mark:                                                                            | N/A                                                                                           |
+| `TwoHundredApplicationJSONObject`                                                             | [*operations.AddGroupUserResponseBody1](../../models/operations/addgroupuserresponsebody1.md) | :heavy_minus_sign:                                                                            | The user was already in the group                                                             |
+| `TwoHundredAndOneApplicationJSONObject`                                                       | [*operations.AddGroupUserResponseBody2](../../models/operations/addgroupuserresponsebody2.md) | :heavy_minus_sign:                                                                            | User added                                                                                    |

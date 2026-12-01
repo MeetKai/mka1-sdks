@@ -284,6 +284,17 @@ func main() {
 * [InviteInfo](docs/sdks/cluster/README.md#inviteinfo) - Read cluster-invite info (public)
 * [AcceptInvite](docs/sdks/cluster/README.md#acceptinvite) - Accept a cluster invitation (public)
 
+### [Auth.Groups](docs/sdks/groups/README.md)
+
+* [Create](docs/sdks/groups/README.md#create) - Create a group
+* [List](docs/sdks/groups/README.md#list) - List groups in an org
+* [Get](docs/sdks/groups/README.md#get) - Get a group
+* [Update](docs/sdks/groups/README.md#update) - Rename a group
+* [Delete](docs/sdks/groups/README.md#delete) - Delete a group
+* [AddUser](docs/sdks/groups/README.md#adduser) - Add a user to a group
+* [ListUsers](docs/sdks/groups/README.md#listusers) - List a group's users
+* [RemoveUser](docs/sdks/groups/README.md#removeuser) - Remove a user from a group
+
 ### [Auth.ModelAccess](docs/sdks/modelaccess/README.md)
 
 * [GetMemberModelAccess](docs/sdks/modelaccess/README.md#getmembermodelaccess) - Get member model access
@@ -345,6 +356,9 @@ func main() {
 * [ListMembers](docs/sdks/teams/README.md#listmembers) - List team members
 * [UpdateMember](docs/sdks/teams/README.md#updatemember) - Set a team member role
 * [RemoveMember](docs/sdks/teams/README.md#removemember) - Remove a team member
+* [AttachGroup](docs/sdks/teams/README.md#attachgroup) - Attach a group to a team
+* [ListGroups](docs/sdks/teams/README.md#listgroups) - List the groups attached to a team
+* [DetachGroup](docs/sdks/teams/README.md#detachgroup) - Detach a group from a team
 
 ### [Billing](docs/sdks/billing/README.md)
 

@@ -96,6 +96,14 @@ import { tool$authClusterRevokeInvite } from "./tools/authClusterRevokeInvite.js
 import { tool$authClusterSuspendOrg } from "./tools/authClusterSuspendOrg.js";
 import { tool$authClusterUnsuspendOrg } from "./tools/authClusterUnsuspendOrg.js";
 import { tool$authClusterUpdateInvite } from "./tools/authClusterUpdateInvite.js";
+import { tool$authGroupsAddUser } from "./tools/authGroupsAddUser.js";
+import { tool$authGroupsCreate } from "./tools/authGroupsCreate.js";
+import { tool$authGroupsDelete } from "./tools/authGroupsDelete.js";
+import { tool$authGroupsGet } from "./tools/authGroupsGet.js";
+import { tool$authGroupsList } from "./tools/authGroupsList.js";
+import { tool$authGroupsListUsers } from "./tools/authGroupsListUsers.js";
+import { tool$authGroupsRemoveUser } from "./tools/authGroupsRemoveUser.js";
+import { tool$authGroupsUpdate } from "./tools/authGroupsUpdate.js";
 import { tool$authOauthGetClientConfiguration } from "./tools/authOauthGetClientConfiguration.js";
 import { tool$authOauthGetContext } from "./tools/authOauthGetContext.js";
 import { tool$authOrgsGetQuota } from "./tools/authOrgsGetQuota.js";
@@ -112,10 +120,13 @@ import { tool$authServiceAccountsRegenerateApiKey } from "./tools/authServiceAcc
 import { tool$authServiceAccountsUpdate } from "./tools/authServiceAccountsUpdate.js";
 import { tool$authServiceAccountsUpdateApiKey } from "./tools/authServiceAccountsUpdateApiKey.js";
 import { tool$authTeamsAddMember } from "./tools/authTeamsAddMember.js";
+import { tool$authTeamsAttachGroup } from "./tools/authTeamsAttachGroup.js";
 import { tool$authTeamsCreate } from "./tools/authTeamsCreate.js";
 import { tool$authTeamsDelete } from "./tools/authTeamsDelete.js";
+import { tool$authTeamsDetachGroup } from "./tools/authTeamsDetachGroup.js";
 import { tool$authTeamsGet } from "./tools/authTeamsGet.js";
 import { tool$authTeamsList } from "./tools/authTeamsList.js";
+import { tool$authTeamsListGroups } from "./tools/authTeamsListGroups.js";
 import { tool$authTeamsListMembers } from "./tools/authTeamsListMembers.js";
 import { tool$authTeamsRemoveMember } from "./tools/authTeamsRemoveMember.js";
 import { tool$authTeamsUpdate } from "./tools/authTeamsUpdate.js";
@@ -604,7 +615,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.55.113",
+    version: "0.55.114",
   });
 
   const client = new SDKCore({
@@ -1087,12 +1098,23 @@ export function createMCPServer(deps: {
   tool(tool$authTeamsListMembers);
   tool(tool$authTeamsUpdateMember);
   tool(tool$authTeamsRemoveMember);
+  tool(tool$authTeamsAttachGroup);
+  tool(tool$authTeamsListGroups);
+  tool(tool$authTeamsDetachGroup);
   tool(tool$authApiKeysCreate);
   tool(tool$authApiKeysList);
   tool(tool$authApiKeysUpdate);
   tool(tool$authApiKeysRegenerate);
   tool(tool$authApiKeysDelete);
   tool(tool$authApiKeysExchangeToken);
+  tool(tool$authGroupsCreate);
+  tool(tool$authGroupsList);
+  tool(tool$authGroupsGet);
+  tool(tool$authGroupsUpdate);
+  tool(tool$authGroupsDelete);
+  tool(tool$authGroupsAddUser);
+  tool(tool$authGroupsListUsers);
+  tool(tool$authGroupsRemoveUser);
   tool(tool$authServiceAccountsCreate);
   tool(tool$authServiceAccountsList);
   tool(tool$authServiceAccountsUpdate);

@@ -60,6 +60,9 @@ export type AuthTeamsListMembersQueryError =
 
 /**
  * List team members
+ *
+ * @remarks
+ * Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
  */
 export function useAuthTeamsListMembers(
   request: operations.ListTeamMembersRequest,
@@ -84,6 +87,9 @@ export function useAuthTeamsListMembers(
 
 /**
  * List team members
+ *
+ * @remarks
+ * Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
  */
 export function useAuthTeamsListMembersSuspense(
   request: operations.ListTeamMembersRequest,

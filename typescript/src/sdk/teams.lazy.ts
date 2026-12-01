@@ -186,6 +186,59 @@ const authTeamsRemoveMember =
       })).then((module) => module.authTeamsRemoveMember(...args).$inspect()),
     )) as typeof import("../funcs/authTeamsRemoveMember.js").authTeamsRemoveMember;
 
+let authTeamsAttachGroup$module:
+  | Promise<typeof import("../funcs/authTeamsAttachGroup.js")>
+  | undefined;
+const authTeamsAttachGroup =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authTeamsAttachGroup.js").authTeamsAttachGroup
+    >
+  ) =>
+    new APIPromise(
+      (authTeamsAttachGroup$module ??= import(
+        "../funcs/authTeamsAttachGroup.js"
+      ).catch((error: unknown) => {
+        authTeamsAttachGroup$module = undefined;
+        throw error;
+      })).then((module) => module.authTeamsAttachGroup(...args).$inspect()),
+    )) as typeof import("../funcs/authTeamsAttachGroup.js").authTeamsAttachGroup;
+
+let authTeamsListGroups$module:
+  | Promise<typeof import("../funcs/authTeamsListGroups.js")>
+  | undefined;
+const authTeamsListGroups =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authTeamsListGroups.js").authTeamsListGroups
+    >
+  ) =>
+    new APIPromise(
+      (authTeamsListGroups$module ??= import("../funcs/authTeamsListGroups.js")
+        .catch((error: unknown) => {
+          authTeamsListGroups$module = undefined;
+          throw error;
+        })).then((module) => module.authTeamsListGroups(...args).$inspect()),
+    )) as typeof import("../funcs/authTeamsListGroups.js").authTeamsListGroups;
+
+let authTeamsDetachGroup$module:
+  | Promise<typeof import("../funcs/authTeamsDetachGroup.js")>
+  | undefined;
+const authTeamsDetachGroup =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authTeamsDetachGroup.js").authTeamsDetachGroup
+    >
+  ) =>
+    new APIPromise(
+      (authTeamsDetachGroup$module ??= import(
+        "../funcs/authTeamsDetachGroup.js"
+      ).catch((error: unknown) => {
+        authTeamsDetachGroup$module = undefined;
+        throw error;
+      })).then((module) => module.authTeamsDetachGroup(...args).$inspect()),
+    )) as typeof import("../funcs/authTeamsDetachGroup.js").authTeamsDetachGroup;
+
 export class Teams extends ClientSDK {
   /**
    * Read current network policy management access
@@ -295,6 +348,9 @@ export class Teams extends ClientSDK {
 
   /**
    * List team members
+   *
+   * @remarks
+   * Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
    */
   async listMembers(
     request: operations.ListTeamMembersRequest,
@@ -332,6 +388,57 @@ export class Teams extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveTeamMemberResponseBody> {
     return unwrapAsync(authTeamsRemoveMember(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Attach a group to a team
+   *
+   * @remarks
+   * Organization owner/admin only; API keys and OAuth tokens need write:teams. The group's users become members of the team: they can use its API keys, have it as their session's team and reach everything shared with it. They do not become team admins. The team and the group must both belong to the organization: either one elsewhere answers 404. Attaching a group that is already attached changes nothing and answers 200 with the existing attachment. A team managed through directory sync answers 403 with code SCIM_MANAGED_TEAM.
+   */
+  async attachGroup(
+    request: operations.AttachTeamGroupRequest,
+    options?: RequestOptions,
+  ): Promise<operations.AttachTeamGroupResponse> {
+    return unwrapAsync(authTeamsAttachGroup(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the groups attached to a team
+   *
+   * @remarks
+   * Any organization member; API keys and OAuth tokens need read:teams.
+   */
+  async listGroups(
+    request: operations.ListTeamGroupsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListTeamGroupsResponseBody> {
+    return unwrapAsync(authTeamsListGroups(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Detach a group from a team
+   *
+   * @remarks
+   * Organization owner/admin only; API keys and OAuth tokens need write:teams. The returned id is the group's. The group itself and its users are unchanged.
+   */
+  async detachGroup(
+    request: operations.DetachTeamGroupRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DetachTeamGroupResponseBody> {
+    return unwrapAsync(authTeamsDetachGroup(
       this,
       request,
       options,

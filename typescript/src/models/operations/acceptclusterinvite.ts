@@ -33,7 +33,7 @@ export type AcceptClusterInviteRequest = {
   requestBody?: AcceptClusterInviteRequestBody | undefined;
 };
 
-export type User = {
+export type AcceptClusterInviteUser = {
   id: string;
   additionalProperties?: { [k: string]: any } | undefined;
 };
@@ -72,7 +72,7 @@ export type AcceptClusterInviteApiKey = {
  */
 export type AcceptClusterInviteResponseBody = {
   message: string;
-  user: User;
+  user: AcceptClusterInviteUser;
   organization: AcceptClusterInviteOrganization;
   apiKey: AcceptClusterInviteApiKey | null;
 };
@@ -205,48 +205,58 @@ export function acceptClusterInviteRequestFromJSON(
 }
 
 /** @internal */
-export const User$inboundSchema: z.ZodType<User, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    collectExtraKeys$(
-      z.object({
-        id: z.string(),
-      }).catchall(z.any()),
-      "additionalProperties",
-      true,
-    )
-  );
+export const AcceptClusterInviteUser$inboundSchema: z.ZodType<
+  AcceptClusterInviteUser,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  collectExtraKeys$(
+    z.object({
+      id: z.string(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  )
+);
 /** @internal */
-export type User$Outbound = {
+export type AcceptClusterInviteUser$Outbound = {
   id: string;
   [additionalProperties: string]: unknown;
 };
 
 /** @internal */
-export const User$outboundSchema: z.ZodType<User$Outbound, z.ZodTypeDef, User> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      id: z.string(),
-      additionalProperties: z.record(z.any()).optional(),
-    }).transform((v) => {
-      return {
-        ...v.additionalProperties,
-        ...remap$(v, {
-          additionalProperties: null,
-        }),
-      };
-    })
-  );
+export const AcceptClusterInviteUser$outboundSchema: z.ZodType<
+  AcceptClusterInviteUser$Outbound,
+  z.ZodTypeDef,
+  AcceptClusterInviteUser
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    additionalProperties: z.record(z.any()).optional(),
+  }).transform((v) => {
+    return {
+      ...v.additionalProperties,
+      ...remap$(v, {
+        additionalProperties: null,
+      }),
+    };
+  })
+);
 
-export function userToJSON(user: User): string {
-  return JSON.stringify(User$outboundSchema.parse(user));
+export function acceptClusterInviteUserToJSON(
+  acceptClusterInviteUser: AcceptClusterInviteUser,
+): string {
+  return JSON.stringify(
+    AcceptClusterInviteUser$outboundSchema.parse(acceptClusterInviteUser),
+  );
 }
-export function userFromJSON(
+export function acceptClusterInviteUserFromJSON(
   jsonString: string,
-): SafeParseResult<User, SDKValidationError> {
+): SafeParseResult<AcceptClusterInviteUser, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => User$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'User' from JSON`,
+    (x) => AcceptClusterInviteUser$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AcceptClusterInviteUser' from JSON`,
   );
 }
 
@@ -410,7 +420,7 @@ export const AcceptClusterInviteResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     message: z.string(),
-    user: z.lazy(() => User$inboundSchema),
+    user: z.lazy(() => AcceptClusterInviteUser$inboundSchema),
     organization: z.lazy(() => AcceptClusterInviteOrganization$inboundSchema),
     apiKey: z.nullable(z.lazy(() => AcceptClusterInviteApiKey$inboundSchema)),
   })
@@ -418,7 +428,7 @@ export const AcceptClusterInviteResponseBody$inboundSchema: z.ZodType<
 /** @internal */
 export type AcceptClusterInviteResponseBody$Outbound = {
   message: string;
-  user: User$Outbound;
+  user: AcceptClusterInviteUser$Outbound;
   organization: AcceptClusterInviteOrganization$Outbound;
   apiKey: AcceptClusterInviteApiKey$Outbound | null;
 };
@@ -431,7 +441,7 @@ export const AcceptClusterInviteResponseBody$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     message: z.string(),
-    user: z.lazy(() => User$outboundSchema),
+    user: z.lazy(() => AcceptClusterInviteUser$outboundSchema),
     organization: z.lazy(() => AcceptClusterInviteOrganization$outboundSchema),
     apiKey: z.nullable(z.lazy(() => AcceptClusterInviteApiKey$outboundSchema)),
   })

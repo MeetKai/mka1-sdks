@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.11.239 — 2026-12-01
+### Other changes
+* `Sdk.Auth.Teams.AttachGroup()`: Added
+* `Sdk.Auth.Teams.ListGroups()`: Added
+* `Sdk.Auth.Teams.DetachGroup()`: Added
+* `Sdk.Auth.Groups.Create()`: Added
+* `Sdk.Auth.Groups.List()`: Added
+* `Sdk.Auth.Groups.Get()`: Added
+* `Sdk.Auth.Groups.Update()`: Added
+* `Sdk.Auth.Groups.Delete()`: Added
+* `Sdk.Auth.Groups.AddUser()`: Added
+* `Sdk.Auth.Groups.ListUsers()`: Added
+* `Sdk.Auth.Groups.RemoveUser()`: Added
+
 ## v0.11.238 — 2026-12-01
 ### Other changes
 * `Sdk.Llm.Evals.GetRedTeamCatalog()`: Added

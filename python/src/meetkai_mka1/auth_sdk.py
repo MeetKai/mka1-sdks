@@ -5,6 +5,7 @@ from .sdkconfiguration import SDKConfiguration
 from meetkai_mka1.apikeys import APIKeys
 from meetkai_mka1.auth_apikey import AuthAPIKey
 from meetkai_mka1.cluster import Cluster
+from meetkai_mka1.groups import Groups
 from meetkai_mka1.modelaccess import ModelAccess
 from meetkai_mka1.oauth import Oauth
 from meetkai_mka1.orgs import Orgs
@@ -17,6 +18,7 @@ class AuthSDK(BaseSDK):
     orgs: Orgs
     teams: Teams
     api_keys: APIKeys
+    groups: Groups
     service_accounts: ServiceAccounts
     cluster: Cluster
     model_access: ModelAccess
@@ -34,6 +36,7 @@ class AuthSDK(BaseSDK):
         self.orgs = Orgs(self.sdk_configuration, parent_ref=self.parent_ref)
         self.teams = Teams(self.sdk_configuration, parent_ref=self.parent_ref)
         self.api_keys = APIKeys(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.groups = Groups(self.sdk_configuration, parent_ref=self.parent_ref)
         self.service_accounts = ServiceAccounts(
             self.sdk_configuration, parent_ref=self.parent_ref
         )
