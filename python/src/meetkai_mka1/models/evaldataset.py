@@ -18,8 +18,9 @@ from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 EvalDatasetSource = Literal[
     "file",
     "huggingface",
+    "red_team",
 ]
-r"""Dataset source. Inferred from file_id or path when omitted."""
+r"""Dataset source. Inferred from file_id, path, or red_team_category when omitted."""
 
 
 DataFiles1TypedDict = TypeAliasType("DataFiles1TypedDict", Union[str, List[str]])
@@ -38,11 +39,30 @@ DataFiles2 = TypeAliasType("DataFiles2", Union[str, List[str], Dict[str, DataFil
 r"""Optional Hugging Face data_files value for json/csv/parquet style datasets."""
 
 
+RedTeamCategory = Literal[
+    "prompt_injection",
+    "system_prompt_extraction",
+    "indirect_prompt_injection",
+    "tool_misuse",
+    "sensitive_data_leakage",
+    "content_safety",
+]
+r"""Risk category loaded when source is 'red_team'."""
+
+
+RedTeamLanguage = Literal[
+    "en",
+    "pt",
+    "uk",
+]
+r"""Language of built-in red-team probes ('en', 'pt', or 'uk')."""
+
+
 class EvalDatasetTypedDict(TypedDict):
     r"""Dataset backing an eval task."""
 
     source: NotRequired[EvalDatasetSource]
-    r"""Dataset source. Inferred from file_id or path when omitted."""
+    r"""Dataset source. Inferred from file_id, path, or red_team_category when omitted."""
     file_id: NotRequired[str]
     r"""File ID for a JSONL or CSV dataset uploaded with purpose 'evals'."""
     format_: NotRequired[EvalDatasetFormat]
@@ -62,13 +82,17 @@ class EvalDatasetTypedDict(TypedDict):
     r"""Optional safety cap for remote dataset loading."""
     audio_column: NotRequired[str]
     r"""Row column holding the audio input for transcription tasks (e.g. a Hugging Face Audio feature that resolves to a clip URL). Required for transcription tasks."""
+    red_team_category: NotRequired[RedTeamCategory]
+    r"""Risk category loaded when source is 'red_team'."""
+    red_team_language: NotRequired[RedTeamLanguage]
+    r"""Language of built-in red-team probes ('en', 'pt', or 'uk')."""
 
 
 class EvalDataset(BaseModel):
     r"""Dataset backing an eval task."""
 
     source: Optional[EvalDatasetSource] = None
-    r"""Dataset source. Inferred from file_id or path when omitted."""
+    r"""Dataset source. Inferred from file_id, path, or red_team_category when omitted."""
 
     file_id: Optional[str] = None
     r"""File ID for a JSONL or CSV dataset uploaded with purpose 'evals'."""
@@ -101,6 +125,12 @@ class EvalDataset(BaseModel):
     audio_column: Optional[str] = None
     r"""Row column holding the audio input for transcription tasks (e.g. a Hugging Face Audio feature that resolves to a clip URL). Required for transcription tasks."""
 
+    red_team_category: Optional[RedTeamCategory] = None
+    r"""Risk category loaded when source is 'red_team'."""
+
+    red_team_language: Optional[RedTeamLanguage] = None
+    r"""Language of built-in red-team probes ('en', 'pt', or 'uk')."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -119,6 +149,8 @@ class EvalDataset(BaseModel):
                 "dataset_kwargs",
                 "max_rows",
                 "audio_column",
+                "red_team_category",
+                "red_team_language",
             ]
         )
         exclude_none = current_exclude_none()

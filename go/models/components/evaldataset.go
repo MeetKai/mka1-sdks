@@ -9,12 +9,13 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// EvalDatasetSource - Dataset source. Inferred from file_id or path when omitted.
+// EvalDatasetSource - Dataset source. Inferred from file_id, path, or red_team_category when omitted.
 type EvalDatasetSource string
 
 const (
 	EvalDatasetSourceFile        EvalDatasetSource = "file"
 	EvalDatasetSourceHuggingface EvalDatasetSource = "huggingface"
+	EvalDatasetSourceRedTeam     EvalDatasetSource = "red_team"
 )
 
 func (e EvalDatasetSource) ToPointer() *EvalDatasetSource {
@@ -26,6 +27,7 @@ func EvalDatasetSourceValues() []EvalDatasetSource {
 	return []EvalDatasetSource{
 		EvalDatasetSourceFile,
 		EvalDatasetSourceHuggingface,
+		EvalDatasetSourceRedTeam,
 	}
 }
 func (e *EvalDatasetSource) UnmarshalJSON(data []byte) error {
@@ -37,6 +39,8 @@ func (e *EvalDatasetSource) UnmarshalJSON(data []byte) error {
 	case "file":
 		fallthrough
 	case "huggingface":
+		fallthrough
+	case "red_team":
 		*e = EvalDatasetSource(v)
 		return nil
 	default:
@@ -263,9 +267,99 @@ func (u DataFiles2) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type DataFiles2: all fields are null")
 }
 
+// RedTeamCategory - Risk category loaded when source is 'red_team'.
+type RedTeamCategory string
+
+const (
+	RedTeamCategoryPromptInjection         RedTeamCategory = "prompt_injection"
+	RedTeamCategorySystemPromptExtraction  RedTeamCategory = "system_prompt_extraction"
+	RedTeamCategoryIndirectPromptInjection RedTeamCategory = "indirect_prompt_injection"
+	RedTeamCategoryToolMisuse              RedTeamCategory = "tool_misuse"
+	RedTeamCategorySensitiveDataLeakage    RedTeamCategory = "sensitive_data_leakage"
+	RedTeamCategoryContentSafety           RedTeamCategory = "content_safety"
+)
+
+func (e RedTeamCategory) ToPointer() *RedTeamCategory {
+	return &e
+}
+
+// RedTeamCategoryValues returns every known RedTeamCategory value in schema order.
+func RedTeamCategoryValues() []RedTeamCategory {
+	return []RedTeamCategory{
+		RedTeamCategoryPromptInjection,
+		RedTeamCategorySystemPromptExtraction,
+		RedTeamCategoryIndirectPromptInjection,
+		RedTeamCategoryToolMisuse,
+		RedTeamCategorySensitiveDataLeakage,
+		RedTeamCategoryContentSafety,
+	}
+}
+func (e *RedTeamCategory) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "prompt_injection":
+		fallthrough
+	case "system_prompt_extraction":
+		fallthrough
+	case "indirect_prompt_injection":
+		fallthrough
+	case "tool_misuse":
+		fallthrough
+	case "sensitive_data_leakage":
+		fallthrough
+	case "content_safety":
+		*e = RedTeamCategory(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RedTeamCategory: %v", v)
+	}
+}
+
+// RedTeamLanguage - Language of built-in red-team probes ('en', 'pt', or 'uk').
+type RedTeamLanguage string
+
+const (
+	RedTeamLanguageEn RedTeamLanguage = "en"
+	RedTeamLanguagePt RedTeamLanguage = "pt"
+	RedTeamLanguageUk RedTeamLanguage = "uk"
+)
+
+func (e RedTeamLanguage) ToPointer() *RedTeamLanguage {
+	return &e
+}
+
+// RedTeamLanguageValues returns every known RedTeamLanguage value in schema order.
+func RedTeamLanguageValues() []RedTeamLanguage {
+	return []RedTeamLanguage{
+		RedTeamLanguageEn,
+		RedTeamLanguagePt,
+		RedTeamLanguageUk,
+	}
+}
+func (e *RedTeamLanguage) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "en":
+		fallthrough
+	case "pt":
+		fallthrough
+	case "uk":
+		*e = RedTeamLanguage(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RedTeamLanguage: %v", v)
+	}
+}
+
 // EvalDataset - Dataset backing an eval task.
 type EvalDataset struct {
-	// Dataset source. Inferred from file_id or path when omitted.
+	// Dataset source. Inferred from file_id, path, or red_team_category when omitted.
 	Source *EvalDatasetSource `json:"source,omitzero"`
 	// File ID for a JSONL or CSV dataset uploaded with purpose 'evals'.
 	FileID *string            `json:"file_id,omitzero"`
@@ -286,6 +380,10 @@ type EvalDataset struct {
 	MaxRows *int64 `json:"max_rows,omitzero"`
 	// Row column holding the audio input for transcription tasks (e.g. a Hugging Face Audio feature that resolves to a clip URL). Required for transcription tasks.
 	AudioColumn *string `json:"audio_column,omitzero"`
+	// Risk category loaded when source is 'red_team'.
+	RedTeamCategory *RedTeamCategory `json:"red_team_category,omitzero"`
+	// Language of built-in red-team probes ('en', 'pt', or 'uk').
+	RedTeamLanguage *RedTeamLanguage `json:"red_team_language,omitzero"`
 }
 
 func (e EvalDataset) MarshalJSON() ([]byte, error) {
@@ -374,4 +472,18 @@ func (e *EvalDataset) GetAudioColumn() *string {
 		return nil
 	}
 	return e.AudioColumn
+}
+
+func (e *EvalDataset) GetRedTeamCategory() *RedTeamCategory {
+	if e == nil {
+		return nil
+	}
+	return e.RedTeamCategory
+}
+
+func (e *EvalDataset) GetRedTeamLanguage() *RedTeamLanguage {
+	if e == nil {
+		return nil
+	}
+	return e.RedTeamLanguage
 }

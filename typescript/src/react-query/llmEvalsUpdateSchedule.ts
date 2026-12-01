@@ -48,7 +48,7 @@ export type LlmEvalsUpdateScheduleMutationError =
  * Update an eval schedule
  *
  * @remarks
- * Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+ * Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
  */
 export function useLlmEvalsUpdateScheduleMutation(
   options?: MutationHookOptions<

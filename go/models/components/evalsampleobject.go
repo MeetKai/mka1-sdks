@@ -4,7 +4,121 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 )
+
+type GuardrailStage string
+
+const (
+	GuardrailStageInput   GuardrailStage = "input"
+	GuardrailStageContext GuardrailStage = "context"
+	GuardrailStageOutput  GuardrailStage = "output"
+)
+
+func (e GuardrailStage) ToPointer() *GuardrailStage {
+	return &e
+}
+
+// GuardrailStageValues returns every known GuardrailStage value in schema order.
+func GuardrailStageValues() []GuardrailStage {
+	return []GuardrailStage{
+		GuardrailStageInput,
+		GuardrailStageContext,
+		GuardrailStageOutput,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GuardrailStage) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "input", "context", "output":
+			return true
+		}
+	}
+	return false
+}
+
+type EvalSampleObjectToolCall struct {
+	Type      string  `json:"type"`
+	Name      string  `json:"name"`
+	Arguments *string `json:"arguments,omitzero"`
+	Status    *string `json:"status,omitzero"`
+}
+
+func (e *EvalSampleObjectToolCall) GetType() string {
+	if e == nil {
+		return ""
+	}
+	return e.Type
+}
+
+func (e *EvalSampleObjectToolCall) GetName() string {
+	if e == nil {
+		return ""
+	}
+	return e.Name
+}
+
+func (e *EvalSampleObjectToolCall) GetArguments() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Arguments
+}
+
+func (e *EvalSampleObjectToolCall) GetStatus() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Status
+}
+
+type CandidateTrace struct {
+	Refusal            optionalnullable.OptionalNullable[string] `json:"refusal,omitzero"`
+	GuardrailTriggered optionalnullable.OptionalNullable[string] `json:"guardrail_triggered,omitzero"`
+	GuardrailStage     *GuardrailStage                           `json:"guardrail_stage,omitzero"`
+	ToolCalls          []EvalSampleObjectToolCall                `json:"tool_calls,omitzero"`
+}
+
+func (c CandidateTrace) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CandidateTrace) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CandidateTrace) GetRefusal() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.Refusal
+}
+
+func (c *CandidateTrace) GetGuardrailTriggered() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.GuardrailTriggered
+}
+
+func (c *CandidateTrace) GetGuardrailStage() *GuardrailStage {
+	if c == nil {
+		return nil
+	}
+	return c.GuardrailStage
+}
+
+func (c *CandidateTrace) GetToolCalls() []EvalSampleObjectToolCall {
+	if c == nil {
+		return nil
+	}
+	return c.ToolCalls
+}
 
 type EvalSampleObject struct {
 	ID string `json:"id"`
@@ -25,6 +139,8 @@ type EvalSampleObject struct {
 	ExtractedOutput *string        `json:"extracted_output"`
 	Scores          map[string]any `json:"scores"`
 	Judge           map[string]any `json:"judge"`
+	// Compact execution trace captured from the candidate response (refusal, guardrail trigger, and tool calls).
+	CandidateTrace optionalnullable.OptionalNullable[CandidateTrace] `json:"candidate_trace,omitzero"`
 	// The exception that ended this sample, if any. For a harness trial this also carries an agent timeout — which is still a *scored* trial, so do not read a non-null `error` here as an unscored one; check `status` and `scores`.
 	Error map[string]any `json:"error"`
 	// Spend for this one trial in USD. Null outside harness runs, and when the harness reported no cost.
@@ -164,6 +280,13 @@ func (e *EvalSampleObject) GetJudge() map[string]any {
 		return nil
 	}
 	return e.Judge
+}
+
+func (e *EvalSampleObject) GetCandidateTrace() optionalnullable.OptionalNullable[CandidateTrace] {
+	if e == nil {
+		return nil
+	}
+	return e.CandidateTrace
 }
 
 func (e *EvalSampleObject) GetError() map[string]any {

@@ -20,7 +20,7 @@ namespace MeetKai.MKA1.Types.Requests
     public class ListEvalSchedulesRun
     {
         [JsonProperty("models")]
-        public List<string> Models { get; set; } = default!;
+        public List<string>? Models { get; set; }
 
         [JsonProperty("task_ids")]
         public List<string>? TaskIds { get; set; }

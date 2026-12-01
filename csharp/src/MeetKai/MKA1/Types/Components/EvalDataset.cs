@@ -20,7 +20,7 @@ namespace MeetKai.MKA1.Types.Components
     public class EvalDataset
     {
         /// <summary>
-        /// Dataset source. Inferred from file_id or path when omitted.
+        /// Dataset source. Inferred from file_id, path, or red_team_category when omitted.
         /// </summary>
         [JsonProperty("source")]
         public EvalDatasetSource? Source { get; set; }
@@ -81,5 +81,17 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("audio_column")]
         public string? AudioColumn { get; set; }
+
+        /// <summary>
+        /// Risk category loaded when source is 'red_team'.
+        /// </summary>
+        [JsonProperty("red_team_category")]
+        public RedTeamCategory? RedTeamCategory { get; set; }
+
+        /// <summary>
+        /// Language of built-in red-team probes ('en', 'pt', or 'uk').
+        /// </summary>
+        [JsonProperty("red_team_language")]
+        public RedTeamLanguage? RedTeamLanguage { get; set; }
     }
 }

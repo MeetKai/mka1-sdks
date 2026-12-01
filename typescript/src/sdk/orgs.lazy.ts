@@ -116,6 +116,110 @@ const authOrgsRemoveMember =
       })).then((module) => module.authOrgsRemoveMember(...args).$inspect()),
     )) as typeof import("../funcs/authOrgsRemoveMember.js").authOrgsRemoveMember;
 
+let authOrgsListRoles$module:
+  | Promise<typeof import("../funcs/authOrgsListRoles.js")>
+  | undefined;
+const authOrgsListRoles =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsListRoles.js").authOrgsListRoles
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsListRoles$module ??= import("../funcs/authOrgsListRoles.js")
+        .catch((error: unknown) => {
+          authOrgsListRoles$module = undefined;
+          throw error;
+        })).then((module) => module.authOrgsListRoles(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsListRoles.js").authOrgsListRoles;
+
+let authOrgsCreateRole$module:
+  | Promise<typeof import("../funcs/authOrgsCreateRole.js")>
+  | undefined;
+const authOrgsCreateRole =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsCreateRole.js").authOrgsCreateRole
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsCreateRole$module ??= import("../funcs/authOrgsCreateRole.js")
+        .catch((error: unknown) => {
+          authOrgsCreateRole$module = undefined;
+          throw error;
+        })).then((module) => module.authOrgsCreateRole(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsCreateRole.js").authOrgsCreateRole;
+
+let authOrgsUpdateRole$module:
+  | Promise<typeof import("../funcs/authOrgsUpdateRole.js")>
+  | undefined;
+const authOrgsUpdateRole =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsUpdateRole.js").authOrgsUpdateRole
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsUpdateRole$module ??= import("../funcs/authOrgsUpdateRole.js")
+        .catch((error: unknown) => {
+          authOrgsUpdateRole$module = undefined;
+          throw error;
+        })).then((module) => module.authOrgsUpdateRole(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsUpdateRole.js").authOrgsUpdateRole;
+
+let authOrgsDeleteRole$module:
+  | Promise<typeof import("../funcs/authOrgsDeleteRole.js")>
+  | undefined;
+const authOrgsDeleteRole =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsDeleteRole.js").authOrgsDeleteRole
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsDeleteRole$module ??= import("../funcs/authOrgsDeleteRole.js")
+        .catch((error: unknown) => {
+          authOrgsDeleteRole$module = undefined;
+          throw error;
+        })).then((module) => module.authOrgsDeleteRole(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsDeleteRole.js").authOrgsDeleteRole;
+
+let authOrgsSetMemberRoles$module:
+  | Promise<typeof import("../funcs/authOrgsSetMemberRoles.js")>
+  | undefined;
+const authOrgsSetMemberRoles =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsSetMemberRoles.js").authOrgsSetMemberRoles
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsSetMemberRoles$module ??= import(
+        "../funcs/authOrgsSetMemberRoles.js"
+      ).catch((error: unknown) => {
+        authOrgsSetMemberRoles$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsSetMemberRoles(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsSetMemberRoles.js").authOrgsSetMemberRoles;
+
+let authOrgsGetMe$module:
+  | Promise<typeof import("../funcs/authOrgsGetMe.js")>
+  | undefined;
+const authOrgsGetMe =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsGetMe.js").authOrgsGetMe
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsGetMe$module ??= import("../funcs/authOrgsGetMe.js").catch(
+        (error: unknown) => {
+          authOrgsGetMe$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.authOrgsGetMe(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsGetMe.js").authOrgsGetMe;
+
 let authOrgsGetSsoPolicy$module:
   | Promise<typeof import("../funcs/authOrgsGetSsoPolicy.js")>
   | undefined;
@@ -321,7 +425,7 @@ export class Orgs extends ClientSDK {
    * List organization members
    *
    * @remarks
-   * Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status.
+   * Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
    */
   async listMembers(
     security: operations.ListOrgMembersSecurity,
@@ -378,7 +482,7 @@ export class Orgs extends ClientSDK {
    * Change an organization member's role
    *
    * @remarks
-   * Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint.
+   * Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
    */
   async updateMember(
     security: operations.UpdateOrgMemberSecurity,
@@ -405,6 +509,120 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RemoveOrgMemberResponseBody> {
     return unwrapAsync(authOrgsRemoveMember(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List an organization's custom roles
+   *
+   * @remarks
+   * Requires a current human organization owner or admin, plus read:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Returns every custom role of the organization (at most 100) and supportedScopes, the scopes custom roles support for now. Clients read that list here and do not keep their own copy. Custom roles are stored and managed only: no API enforces them yet.
+   */
+  async listRoles(
+    security: operations.ListOrgRolesSecurity,
+    request: operations.ListOrgRolesRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListOrgRolesResponseBody> {
+    return unwrapAsync(authOrgsListRoles(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a custom role
+   *
+   * @remarks
+   * Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role is a name and a set of scopes. The name is 1 to 64 characters after Unicode NFKC normalization, has no comma, control or invisible character, is unique in the organization ignoring case, and cannot be owner, admin or member. Every scope must be in supportedScopes; any other scope returns 400 ROLE_SCOPES_UNSUPPORTED. A taken name returns 409 ROLE_NAME_TAKEN, and the 101st role returns 409 ROLE_LIMIT_REACHED.
+   */
+  async createRole(
+    security: operations.CreateOrgRoleSecurity,
+    request: operations.CreateOrgRoleRequest,
+    options?: RequestOptions,
+  ): Promise<operations.CreateOrgRoleResponseBody> {
+    return unwrapAsync(authOrgsCreateRole(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Edit a custom role
+   *
+   * @remarks
+   * Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
+   */
+  async updateRole(
+    security: operations.UpdateOrgRoleSecurity,
+    request: operations.UpdateOrgRoleRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateOrgRoleResponseBody> {
+    return unwrapAsync(authOrgsUpdateRole(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a custom role
+   *
+   * @remarks
+   * Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role of another organization returns 404. A role that a member still holds returns 409 ROLE_IN_USE; remove it from those members first.
+   */
+  async deleteRole(
+    security: operations.DeleteOrgRoleSecurity,
+    request: operations.DeleteOrgRoleRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteOrgRoleResponseBody> {
+    return unwrapAsync(authOrgsDeleteRole(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set a member's custom roles
+   *
+   * @remarks
+   * Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
+   */
+  async setMemberRoles(
+    security: operations.SetOrgMemberRolesSecurity,
+    request: operations.SetOrgMemberRolesRequest,
+    options?: RequestOptions,
+  ): Promise<operations.SetOrgMemberRolesResponseBody> {
+    return unwrapAsync(authOrgsSetMemberRoles(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read the caller's role and scopes in an organization
+   *
+   * @remarks
+   * Requires current human membership of the organization, plus read:org for OAuth tokens and API keys. Service accounts are refused. Returns the caller's organization role, the custom roles held next to it and scopes. For an owner, an admin or a member without a custom role, scopes is what that role may put on an API key. For a member with a custom role it is that role's scopes instead, read live, so an edit to the role shows on the next call. Clients decide what to show from scopes and never from a custom role's name. No API enforces a custom role yet.
+   */
+  async getMe(
+    security: operations.GetOrgMeSecurity,
+    request: operations.GetOrgMeRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetOrgMeResponseBody> {
+    return unwrapAsync(authOrgsGetMe(
       this,
       security,
       request,

@@ -14,7 +14,7 @@ export const tool$llmEvalsTriggerSchedule: ToolDefinition<typeof args> = {
   name: "llm-evals-trigger-schedule",
   description: `Trigger an eval schedule now
 
-Fires the schedule immediately, in addition to its normal cadence.`,
+Fires the schedule immediately, in addition to its normal cadence or per-release trigger.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmEvalsTriggerSchedule(

@@ -52,8 +52,8 @@ func (t *Trials) GetRetried() int64 {
 	return t.Retried
 }
 
-// Tokens - Summed over the run's trials. Each field is null when no trial reported it.
-type Tokens struct {
+// EvalRunOverviewTokens - Summed over the run's trials. Each field is null when no trial reported it.
+type EvalRunOverviewTokens struct {
 	Input  *int64 `json:"input"`
 	Output *int64 `json:"output"`
 	// Share of `input` served from the provider's prompt cache.
@@ -62,32 +62,32 @@ type Tokens struct {
 	Reasoning *int64 `json:"reasoning"`
 }
 
-func (t *Tokens) GetInput() *int64 {
-	if t == nil {
+func (e *EvalRunOverviewTokens) GetInput() *int64 {
+	if e == nil {
 		return nil
 	}
-	return t.Input
+	return e.Input
 }
 
-func (t *Tokens) GetOutput() *int64 {
-	if t == nil {
+func (e *EvalRunOverviewTokens) GetOutput() *int64 {
+	if e == nil {
 		return nil
 	}
-	return t.Output
+	return e.Output
 }
 
-func (t *Tokens) GetCached() *int64 {
-	if t == nil {
+func (e *EvalRunOverviewTokens) GetCached() *int64 {
+	if e == nil {
 		return nil
 	}
-	return t.Cached
+	return e.Cached
 }
 
-func (t *Tokens) GetReasoning() *int64 {
-	if t == nil {
+func (e *EvalRunOverviewTokens) GetReasoning() *int64 {
+	if e == nil {
 		return nil
 	}
-	return t.Reasoning
+	return e.Reasoning
 }
 
 type EvalRunOverview struct {
@@ -106,7 +106,7 @@ type EvalRunOverview struct {
 	Trials    Trials   `json:"trials"`
 	CostUsd   *float64 `json:"cost_usd"`
 	// Summed over the run's trials. Each field is null when no trial reported it.
-	Tokens Tokens `json:"tokens"`
+	Tokens EvalRunOverviewTokens `json:"tokens"`
 }
 
 func (e EvalRunOverview) MarshalJSON() ([]byte, error) {
@@ -201,9 +201,9 @@ func (e *EvalRunOverview) GetCostUsd() *float64 {
 	return e.CostUsd
 }
 
-func (e *EvalRunOverview) GetTokens() Tokens {
+func (e *EvalRunOverview) GetTokens() EvalRunOverviewTokens {
 	if e == nil {
-		return Tokens{}
+		return EvalRunOverviewTokens{}
 	}
 	return e.Tokens
 }

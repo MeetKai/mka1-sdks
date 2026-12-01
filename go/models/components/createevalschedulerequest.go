@@ -12,9 +12,11 @@ type CreateEvalScheduleRequest struct {
 	SuiteID     string  `json:"suite_id"`
 	// Pin a suite version. Omit to resolve the active version on each fire.
 	SuiteVersion *int64 `json:"suite_version,omitzero"`
-	// 5-field cron expression. Provide exactly one of cron or interval_seconds.
+	// When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+	TriggerMode *EvalScheduleTriggerMode `json:"trigger_mode,omitzero"`
+	// 5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set.
 	Cron *string `json:"cron,omitzero"`
-	// Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds.
+	// Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set.
 	IntervalSeconds *int64 `json:"interval_seconds,omitzero"`
 	// IANA timezone applied to cron expressions, for example US/Pacific.
 	Timezone      *string                    `default:"UTC" json:"timezone"`
@@ -66,6 +68,13 @@ func (c *CreateEvalScheduleRequest) GetSuiteVersion() *int64 {
 		return nil
 	}
 	return c.SuiteVersion
+}
+
+func (c *CreateEvalScheduleRequest) GetTriggerMode() *EvalScheduleTriggerMode {
+	if c == nil {
+		return nil
+	}
+	return c.TriggerMode
 }
 
 func (c *CreateEvalScheduleRequest) GetCron() *string {

@@ -328,7 +328,7 @@ class Orgs(BaseSDK):
     ) -> models.ListOrgMembersResponse:
         r"""List organization members
 
-        Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status.
+        Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
 
         :param security:
         :param org_id:
@@ -465,7 +465,7 @@ class Orgs(BaseSDK):
     ) -> models.ListOrgMembersResponse:
         r"""List organization members
 
-        Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status.
+        Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
 
         :param security:
         :param org_id:
@@ -1236,7 +1236,7 @@ class Orgs(BaseSDK):
     ) -> models.UpdateOrgMemberResponse:
         r"""Change an organization member's role
 
-        Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint.
+        Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
 
         :param security:
         :param org_id:
@@ -1378,7 +1378,7 @@ class Orgs(BaseSDK):
     ) -> models.UpdateOrgMemberResponse:
         r"""Change an organization member's role
 
-        Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint.
+        Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
 
         :param security:
         :param org_id:
@@ -1762,6 +1762,1656 @@ class Orgs(BaseSDK):
                 errors.RemoveOrgMemberTooManyRequestsErrorData, http_res
             )
             raise errors.RemoveOrgMemberTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_roles(
+        self,
+        *,
+        security: Union[
+            models.ListOrgRolesSecurity, models.ListOrgRolesSecurityTypedDict
+        ],
+        org_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListOrgRolesResponse:
+        r"""List an organization's custom roles
+
+        Requires a current human organization owner or admin, plus read:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Returns every custom role of the organization (at most 100) and supportedScopes, the scopes custom roles support for now. Clients read that list here and do not keep their own copy. Custom roles are stored and managed only: no API enforces them yet.
+
+        :param security:
+        :param org_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOrgRolesRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/roles",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.ListOrgRolesSecurity),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOrgRoles",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ListOrgRolesResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesBadRequestErrorData, http_res
+            )
+            raise errors.ListOrgRolesBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesUnauthorizedErrorData, http_res
+            )
+            raise errors.ListOrgRolesUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesForbiddenErrorData, http_res
+            )
+            raise errors.ListOrgRolesForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesNotFoundErrorData, http_res
+            )
+            raise errors.ListOrgRolesNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesConflictErrorData, http_res
+            )
+            raise errors.ListOrgRolesConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesGoneErrorData, http_res
+            )
+            raise errors.ListOrgRolesGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesTooManyRequestsErrorData, http_res
+            )
+            raise errors.ListOrgRolesTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_roles_async(
+        self,
+        *,
+        security: Union[
+            models.ListOrgRolesSecurity, models.ListOrgRolesSecurityTypedDict
+        ],
+        org_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListOrgRolesResponse:
+        r"""List an organization's custom roles
+
+        Requires a current human organization owner or admin, plus read:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Returns every custom role of the organization (at most 100) and supportedScopes, the scopes custom roles support for now. Clients read that list here and do not keep their own copy. Custom roles are stored and managed only: no API enforces them yet.
+
+        :param security:
+        :param org_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOrgRolesRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/roles",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.ListOrgRolesSecurity),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOrgRoles",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ListOrgRolesResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesBadRequestErrorData, http_res
+            )
+            raise errors.ListOrgRolesBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesUnauthorizedErrorData, http_res
+            )
+            raise errors.ListOrgRolesUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesForbiddenErrorData, http_res
+            )
+            raise errors.ListOrgRolesForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesNotFoundErrorData, http_res
+            )
+            raise errors.ListOrgRolesNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesConflictErrorData, http_res
+            )
+            raise errors.ListOrgRolesConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesGoneErrorData, http_res
+            )
+            raise errors.ListOrgRolesGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.ListOrgRolesTooManyRequestsErrorData, http_res
+            )
+            raise errors.ListOrgRolesTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_role(
+        self,
+        *,
+        security: Union[
+            models.CreateOrgRoleSecurity, models.CreateOrgRoleSecurityTypedDict
+        ],
+        org_id: str,
+        name: str,
+        scopes: Iterable[str],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CreateOrgRoleResponse:
+        r"""Create a custom role
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role is a name and a set of scopes. The name is 1 to 64 characters after Unicode NFKC normalization, has no comma, control or invisible character, is unique in the organization ignoring case, and cannot be owner, admin or member. Every scope must be in supportedScopes; any other scope returns 400 ROLE_SCOPES_UNSUPPORTED. A taken name returns 409 ROLE_NAME_TAKEN, and the 101st role returns 409 ROLE_LIMIT_REACHED.
+
+        :param security:
+        :param org_id:
+        :param name:
+        :param scopes:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateOrgRoleRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.CreateOrgRoleRequestBody(
+                name=name,
+                scopes=utils.unmarshal(scopes, List[str]),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/authentication/orgs/{orgId}/roles",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.CreateOrgRoleSecurity),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.CreateOrgRoleRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createOrgRole",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(models.CreateOrgRoleResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleBadRequestErrorData, http_res
+            )
+            raise errors.CreateOrgRoleBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleUnauthorizedErrorData, http_res
+            )
+            raise errors.CreateOrgRoleUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleForbiddenErrorData, http_res
+            )
+            raise errors.CreateOrgRoleForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleNotFoundErrorData, http_res
+            )
+            raise errors.CreateOrgRoleNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleConflictErrorData, http_res
+            )
+            raise errors.CreateOrgRoleConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleGoneErrorData, http_res
+            )
+            raise errors.CreateOrgRoleGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleTooManyRequestsErrorData, http_res
+            )
+            raise errors.CreateOrgRoleTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_role_async(
+        self,
+        *,
+        security: Union[
+            models.CreateOrgRoleSecurity, models.CreateOrgRoleSecurityTypedDict
+        ],
+        org_id: str,
+        name: str,
+        scopes: Iterable[str],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CreateOrgRoleResponse:
+        r"""Create a custom role
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role is a name and a set of scopes. The name is 1 to 64 characters after Unicode NFKC normalization, has no comma, control or invisible character, is unique in the organization ignoring case, and cannot be owner, admin or member. Every scope must be in supportedScopes; any other scope returns 400 ROLE_SCOPES_UNSUPPORTED. A taken name returns 409 ROLE_NAME_TAKEN, and the 101st role returns 409 ROLE_LIMIT_REACHED.
+
+        :param security:
+        :param org_id:
+        :param name:
+        :param scopes:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateOrgRoleRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.CreateOrgRoleRequestBody(
+                name=name,
+                scopes=utils.unmarshal(scopes, List[str]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/authentication/orgs/{orgId}/roles",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.CreateOrgRoleSecurity),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.CreateOrgRoleRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createOrgRole",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(models.CreateOrgRoleResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleBadRequestErrorData, http_res
+            )
+            raise errors.CreateOrgRoleBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleUnauthorizedErrorData, http_res
+            )
+            raise errors.CreateOrgRoleUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleForbiddenErrorData, http_res
+            )
+            raise errors.CreateOrgRoleForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleNotFoundErrorData, http_res
+            )
+            raise errors.CreateOrgRoleNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleConflictErrorData, http_res
+            )
+            raise errors.CreateOrgRoleConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleGoneErrorData, http_res
+            )
+            raise errors.CreateOrgRoleGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateOrgRoleTooManyRequestsErrorData, http_res
+            )
+            raise errors.CreateOrgRoleTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_role(
+        self,
+        *,
+        security: Union[
+            models.UpdateOrgRoleSecurity, models.UpdateOrgRoleSecurityTypedDict
+        ],
+        org_id: str,
+        role_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        scopes: Optional[Iterable[str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateOrgRoleResponse:
+        r"""Edit a custom role
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name:
+        :param scopes:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateOrgRoleRequest(
+            org_id=org_id,
+            role_id=role_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.UpdateOrgRoleRequestBody(
+                name=name,
+                scopes=utils.unmarshal(scopes, Optional[List[str]]),
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.UpdateOrgRoleSecurity),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.UpdateOrgRoleRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateOrgRole",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.UpdateOrgRoleResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleBadRequestErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleUnauthorizedErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleForbiddenErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleNotFoundErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleConflictErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleGoneErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleTooManyRequestsErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_role_async(
+        self,
+        *,
+        security: Union[
+            models.UpdateOrgRoleSecurity, models.UpdateOrgRoleSecurityTypedDict
+        ],
+        org_id: str,
+        role_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        scopes: Optional[Iterable[str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateOrgRoleResponse:
+        r"""Edit a custom role
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name:
+        :param scopes:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateOrgRoleRequest(
+            org_id=org_id,
+            role_id=role_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.UpdateOrgRoleRequestBody(
+                name=name,
+                scopes=utils.unmarshal(scopes, Optional[List[str]]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.UpdateOrgRoleSecurity),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.UpdateOrgRoleRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateOrgRole",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.UpdateOrgRoleResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleBadRequestErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleUnauthorizedErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleForbiddenErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleNotFoundErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleConflictErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleGoneErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgRoleTooManyRequestsErrorData, http_res
+            )
+            raise errors.UpdateOrgRoleTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def delete_role(
+        self,
+        *,
+        security: Union[
+            models.DeleteOrgRoleSecurity, models.DeleteOrgRoleSecurityTypedDict
+        ],
+        org_id: str,
+        role_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.DeleteOrgRoleResponse:
+        r"""Delete a custom role
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role of another organization returns 404. A role that a member still holds returns 409 ROLE_IN_USE; remove it from those members first.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteOrgRoleRequest(
+            org_id=org_id,
+            role_id=role_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.DeleteOrgRoleSecurity),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteOrgRole",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.DeleteOrgRoleResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleBadRequestErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleUnauthorizedErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleForbiddenErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleNotFoundErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleConflictErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleGoneErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleTooManyRequestsErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def delete_role_async(
+        self,
+        *,
+        security: Union[
+            models.DeleteOrgRoleSecurity, models.DeleteOrgRoleSecurityTypedDict
+        ],
+        org_id: str,
+        role_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.DeleteOrgRoleResponse:
+        r"""Delete a custom role
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role of another organization returns 404. A role that a member still holds returns 409 ROLE_IN_USE; remove it from those members first.
+
+        :param security:
+        :param org_id:
+        :param role_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteOrgRoleRequest(
+            org_id=org_id,
+            role_id=role_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.DeleteOrgRoleSecurity),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteOrgRole",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.DeleteOrgRoleResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleBadRequestErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleUnauthorizedErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleForbiddenErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleNotFoundErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleConflictErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleGoneErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.DeleteOrgRoleTooManyRequestsErrorData, http_res
+            )
+            raise errors.DeleteOrgRoleTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def set_member_roles(
+        self,
+        *,
+        security: Union[
+            models.SetOrgMemberRolesSecurity, models.SetOrgMemberRolesSecurityTypedDict
+        ],
+        org_id: str,
+        member_id: str,
+        role_ids: Iterable[str],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.SetOrgMemberRolesResponse:
+        r"""Set a member's custom roles
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
+
+        :param security:
+        :param org_id:
+        :param member_id:
+        :param role_ids:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.SetOrgMemberRolesRequest(
+            org_id=org_id,
+            member_id=member_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.SetOrgMemberRolesRequestBody(
+                role_ids=utils.unmarshal(role_ids, List[str]),
+            ),
+        )
+
+        req = self._build_request(
+            method="PUT",
+            path="/api/v1/authentication/orgs/{orgId}/members/{memberId}/roles",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.SetOrgMemberRolesSecurity
+            ),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.SetOrgMemberRolesRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="setOrgMemberRoles",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.SetOrgMemberRolesResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesBadRequestErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesUnauthorizedErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesForbiddenErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesNotFoundErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesConflictErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesGoneErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesTooManyRequestsErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def set_member_roles_async(
+        self,
+        *,
+        security: Union[
+            models.SetOrgMemberRolesSecurity, models.SetOrgMemberRolesSecurityTypedDict
+        ],
+        org_id: str,
+        member_id: str,
+        role_ids: Iterable[str],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.SetOrgMemberRolesResponse:
+        r"""Set a member's custom roles
+
+        Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
+
+        :param security:
+        :param org_id:
+        :param member_id:
+        :param role_ids:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.SetOrgMemberRolesRequest(
+            org_id=org_id,
+            member_id=member_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.SetOrgMemberRolesRequestBody(
+                role_ids=utils.unmarshal(role_ids, List[str]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PUT",
+            path="/api/v1/authentication/orgs/{orgId}/members/{memberId}/roles",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.SetOrgMemberRolesSecurity
+            ),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.SetOrgMemberRolesRequestBody
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="setOrgMemberRoles",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.SetOrgMemberRolesResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesBadRequestErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesUnauthorizedErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesForbiddenErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesNotFoundErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesConflictErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesGoneErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.SetOrgMemberRolesTooManyRequestsErrorData, http_res
+            )
+            raise errors.SetOrgMemberRolesTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def get_me(
+        self,
+        *,
+        security: Union[models.GetOrgMeSecurity, models.GetOrgMeSecurityTypedDict],
+        org_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetOrgMeResponse:
+        r"""Read the caller's role and scopes in an organization
+
+        Requires current human membership of the organization, plus read:org for OAuth tokens and API keys. Service accounts are refused. Returns the caller's organization role, the custom roles held next to it and scopes. For an owner, an admin or a member without a custom role, scopes is what that role may put on an API key. For a member with a custom role it is that role's scopes instead, read live, so an edit to the role shows on the next call. Clients decide what to show from scopes and never from a custom role's name. No API enforces a custom role yet.
+
+        :param security:
+        :param org_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetOrgMeRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/me",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.GetOrgMeSecurity),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getOrgMe",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.GetOrgMeResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeBadRequestErrorData, http_res
+            )
+            raise errors.GetOrgMeBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeUnauthorizedErrorData, http_res
+            )
+            raise errors.GetOrgMeUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeForbiddenErrorData, http_res
+            )
+            raise errors.GetOrgMeForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeNotFoundErrorData, http_res
+            )
+            raise errors.GetOrgMeNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeConflictErrorData, http_res
+            )
+            raise errors.GetOrgMeConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeGoneErrorData, http_res
+            )
+            raise errors.GetOrgMeGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeTooManyRequestsErrorData, http_res
+            )
+            raise errors.GetOrgMeTooManyRequestsError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_me_async(
+        self,
+        *,
+        security: Union[models.GetOrgMeSecurity, models.GetOrgMeSecurityTypedDict],
+        org_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetOrgMeResponse:
+        r"""Read the caller's role and scopes in an organization
+
+        Requires current human membership of the organization, plus read:org for OAuth tokens and API keys. Service accounts are refused. Returns the caller's organization role, the custom roles held next to it and scopes. For an owner, an admin or a member without a custom role, scopes is what that role may put on an API key. For a member with a custom role it is that role's scopes instead, read live, so an edit to the role shows on the next call. Clients decide what to show from scopes and never from a custom role's name. No API enforces a custom role yet.
+
+        :param security:
+        :param org_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetOrgMeRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/me",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(security, models.GetOrgMeSecurity),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getOrgMe",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.GetOrgMeResponse, http_res)
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeBadRequestErrorData, http_res
+            )
+            raise errors.GetOrgMeBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeUnauthorizedErrorData, http_res
+            )
+            raise errors.GetOrgMeUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeForbiddenErrorData, http_res
+            )
+            raise errors.GetOrgMeForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeNotFoundErrorData, http_res
+            )
+            raise errors.GetOrgMeNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeConflictErrorData, http_res
+            )
+            raise errors.GetOrgMeConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeGoneErrorData, http_res
+            )
+            raise errors.GetOrgMeGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgMeTooManyRequestsErrorData, http_res
+            )
+            raise errors.GetOrgMeTooManyRequestsError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)

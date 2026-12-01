@@ -304,6 +304,12 @@ func main() {
 * [InviteMember](docs/sdks/orgs/README.md#invitemember) - Invite an organization member
 * [UpdateMember](docs/sdks/orgs/README.md#updatemember) - Change an organization member's role
 * [RemoveMember](docs/sdks/orgs/README.md#removemember) - Remove an organization member
+* [ListRoles](docs/sdks/orgs/README.md#listroles) - List an organization's custom roles
+* [CreateRole](docs/sdks/orgs/README.md#createrole) - Create a custom role
+* [UpdateRole](docs/sdks/orgs/README.md#updaterole) - Edit a custom role
+* [DeleteRole](docs/sdks/orgs/README.md#deleterole) - Delete a custom role
+* [SetMemberRoles](docs/sdks/orgs/README.md#setmemberroles) - Set a member's custom roles
+* [GetMe](docs/sdks/orgs/README.md#getme) - Read the caller's role and scopes in an organization
 * [GetSsoPolicy](docs/sdks/orgs/README.md#getssopolicy) - Read enterprise SSO role mapping policy
 * [UpdateSsoPolicy](docs/sdks/orgs/README.md#updatessopolicy) - Update enterprise SSO role mapping policy
 * [GetByID](docs/sdks/orgs/README.md#getbyid) - Get basic organization details
@@ -564,6 +570,8 @@ func main() {
 * [GetErrorAnalysis](docs/sdks/evals/README.md#geterroranalysis) - Get an error analysis
 * [DeleteErrorAnalysis](docs/sdks/evals/README.md#deleteerroranalysis) - Delete an error analysis
 * [ListErrorAnalyzers](docs/sdks/evals/README.md#listerroranalyzers) - List the analyzer models an error analysis may use
+* [GetRedTeamCatalog](docs/sdks/evals/README.md#getredteamcatalog) - List red-teaming risk categories and languages
+* [CreateRedTeamSuite](docs/sdks/evals/README.md#createredteamsuite) - Create a tenant red-teaming suite for a saved agent
 * [CreateSuite](docs/sdks/evals/README.md#createsuite) - Create an eval suite
 * [ListSuites](docs/sdks/evals/README.md#listsuites) - List eval suites
 * [GetSuite](docs/sdks/evals/README.md#getsuite) - Get an eval suite

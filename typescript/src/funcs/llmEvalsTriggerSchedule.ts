@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * Trigger an eval schedule now
  *
  * @remarks
- * Fires the schedule immediately, in addition to its normal cadence.
+ * Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

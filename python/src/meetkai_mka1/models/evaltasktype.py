@@ -16,4 +16,5 @@ EvalTaskType = Literal[
     "custom",
     "transcription",
     "embedding",
+    "red_team",
 ]

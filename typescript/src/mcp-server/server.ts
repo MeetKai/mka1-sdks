@@ -269,6 +269,7 @@ import { tool$llmEmbeddingsListModels } from "./tools/llmEmbeddingsListModels.js
 import { tool$llmEvalsAppendAgentTrials } from "./tools/llmEvalsAppendAgentTrials.js";
 import { tool$llmEvalsCancelRun } from "./tools/llmEvalsCancelRun.js";
 import { tool$llmEvalsCreateErrorAnalysis } from "./tools/llmEvalsCreateErrorAnalysis.js";
+import { tool$llmEvalsCreateRedTeamSuite } from "./tools/llmEvalsCreateRedTeamSuite.js";
 import { tool$llmEvalsCreateRun } from "./tools/llmEvalsCreateRun.js";
 import { tool$llmEvalsCreateSchedule } from "./tools/llmEvalsCreateSchedule.js";
 import { tool$llmEvalsCreateSuite } from "./tools/llmEvalsCreateSuite.js";
@@ -281,6 +282,7 @@ import { tool$llmEvalsDeleteSuite } from "./tools/llmEvalsDeleteSuite.js";
 import { tool$llmEvalsDeleteSuiteShare } from "./tools/llmEvalsDeleteSuiteShare.js";
 import { tool$llmEvalsGetArtifacts } from "./tools/llmEvalsGetArtifacts.js";
 import { tool$llmEvalsGetErrorAnalysis } from "./tools/llmEvalsGetErrorAnalysis.js";
+import { tool$llmEvalsGetRedTeamCatalog } from "./tools/llmEvalsGetRedTeamCatalog.js";
 import { tool$llmEvalsGetRun } from "./tools/llmEvalsGetRun.js";
 import { tool$llmEvalsGetRunOverview } from "./tools/llmEvalsGetRunOverview.js";
 import { tool$llmEvalsGetSampleAudio } from "./tools/llmEvalsGetSampleAudio.js";
@@ -602,7 +604,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.55.111",
+    version: "0.55.113",
   });
 
   const client = new SDKCore({
@@ -849,6 +851,8 @@ export function createMCPServer(deps: {
   tool(tool$llmEvalsGetErrorAnalysis);
   tool(tool$llmEvalsDeleteErrorAnalysis);
   tool(tool$llmEvalsListErrorAnalyzers);
+  tool(tool$llmEvalsGetRedTeamCatalog);
+  tool(tool$llmEvalsCreateRedTeamSuite);
   tool(tool$llmEvalsCreateSuite);
   tool(tool$llmEvalsListSuites);
   tool(tool$llmEvalsGetSuite);

@@ -10,6 +10,12 @@
 * [InviteMember](#invitemember) - Invite an organization member
 * [UpdateMember](#updatemember) - Change an organization member's role
 * [RemoveMember](#removemember) - Remove an organization member
+* [ListRoles](#listroles) - List an organization's custom roles
+* [CreateRole](#createrole) - Create a custom role
+* [UpdateRole](#updaterole) - Edit a custom role
+* [DeleteRole](#deleterole) - Delete a custom role
+* [SetMemberRoles](#setmemberroles) - Set a member's custom roles
+* [GetMe](#getme) - Read the caller's role and scopes in an organization
 * [GetSsoPolicy](#getssopolicy) - Read enterprise SSO role mapping policy
 * [UpdateSsoPolicy](#updatessopolicy) - Update enterprise SSO role mapping policy
 * [GetByID](#getbyid) - Get basic organization details
@@ -87,7 +93,7 @@ func main() {
 
 ## ListMembers
 
-Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status.
+Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
 
 ### Example Usage
 
@@ -276,7 +282,7 @@ func main() {
 
 ## UpdateMember
 
-Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint.
+Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
 
 ### Example Usage
 
@@ -400,6 +406,391 @@ func main() {
 | apierrors.RemoveOrgMemberGoneError            | 410                                           | application/json                              |
 | apierrors.RemoveOrgMemberTooManyRequestsError | 429                                           | application/json                              |
 | apierrors.APIError                            | 4XX, 5XX                                      | \*/\*                                         |
+
+## ListRoles
+
+Requires a current human organization owner or admin, plus read:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Returns every custom role of the organization (at most 100) and supportedScopes, the scopes custom roles support for now. Clients read that list here and do not keep their own copy. Custom roles are stored and managed only: no API enforces them yet.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOrgRoles" method="get" path="/api/v1/authentication/orgs/{orgId}/roles" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.ListRoles(ctx, operations.ListOrgRolesSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
+| `security`                                                                         | [operations.ListOrgRolesSecurity](../../models/operations/listorgrolessecurity.md) | :heavy_check_mark:                                                                 | The security requirements to use for the request.                                  |
+| `orgID`                                                                            | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |
+| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+
+### Response
+
+**[*operations.ListOrgRolesResponse](../../models/operations/listorgrolesresponse.md), error**
+
+### Errors
+
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| apierrors.ListOrgRolesBadRequestError      | 400                                        | application/json                           |
+| apierrors.ListOrgRolesUnauthorizedError    | 401                                        | application/json                           |
+| apierrors.ListOrgRolesForbiddenError       | 403                                        | application/json                           |
+| apierrors.ListOrgRolesNotFoundError        | 404                                        | application/json                           |
+| apierrors.ListOrgRolesConflictError        | 409                                        | application/json                           |
+| apierrors.ListOrgRolesGoneError            | 410                                        | application/json                           |
+| apierrors.ListOrgRolesTooManyRequestsError | 429                                        | application/json                           |
+| apierrors.APIError                         | 4XX, 5XX                                   | \*/\*                                      |
+
+## CreateRole
+
+Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role is a name and a set of scopes. The name is 1 to 64 characters after Unicode NFKC normalization, has no comma, control or invisible character, is unique in the organization ignoring case, and cannot be owner, admin or member. Every scope must be in supportedScopes; any other scope returns 400 ROLE_SCOPES_UNSUPPORTED. A taken name returns 409 ROLE_NAME_TAKEN, and the 101st role returns 409 ROLE_LIMIT_REACHED.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createOrgRole" method="post" path="/api/v1/authentication/orgs/{orgId}/roles" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.CreateRole(ctx, operations.CreateOrgRoleSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", operations.CreateOrgRoleRequestBody{
+        Name: "<value>",
+        Scopes: []string{
+            "<value 1>",
+            "<value 2>",
+            "<value 3>",
+        },
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `security`                                                                                 | [operations.CreateOrgRoleSecurity](../../models/operations/createorgrolesecurity.md)       | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
+| `orgID`                                                                                    | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `body`                                                                                     | [operations.CreateOrgRoleRequestBody](../../models/operations/createorgrolerequestbody.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
+| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.CreateOrgRoleResponse](../../models/operations/createorgroleresponse.md), error**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| apierrors.CreateOrgRoleBadRequestError      | 400                                         | application/json                            |
+| apierrors.CreateOrgRoleUnauthorizedError    | 401                                         | application/json                            |
+| apierrors.CreateOrgRoleForbiddenError       | 403                                         | application/json                            |
+| apierrors.CreateOrgRoleNotFoundError        | 404                                         | application/json                            |
+| apierrors.CreateOrgRoleConflictError        | 409                                         | application/json                            |
+| apierrors.CreateOrgRoleGoneError            | 410                                         | application/json                            |
+| apierrors.CreateOrgRoleTooManyRequestsError | 429                                         | application/json                            |
+| apierrors.APIError                          | 4XX, 5XX                                    | \*/\*                                       |
+
+## UpdateRole
+
+Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateOrgRole" method="patch" path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.UpdateRole(ctx, operations.UpdateOrgRoleSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", "<id>", operations.UpdateOrgRoleRequestBody{}, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `security`                                                                                 | [operations.UpdateOrgRoleSecurity](../../models/operations/updateorgrolesecurity.md)       | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
+| `orgID`                                                                                    | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `roleID`                                                                                   | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `body`                                                                                     | [operations.UpdateOrgRoleRequestBody](../../models/operations/updateorgrolerequestbody.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
+| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.UpdateOrgRoleResponse](../../models/operations/updateorgroleresponse.md), error**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| apierrors.UpdateOrgRoleBadRequestError      | 400                                         | application/json                            |
+| apierrors.UpdateOrgRoleUnauthorizedError    | 401                                         | application/json                            |
+| apierrors.UpdateOrgRoleForbiddenError       | 403                                         | application/json                            |
+| apierrors.UpdateOrgRoleNotFoundError        | 404                                         | application/json                            |
+| apierrors.UpdateOrgRoleConflictError        | 409                                         | application/json                            |
+| apierrors.UpdateOrgRoleGoneError            | 410                                         | application/json                            |
+| apierrors.UpdateOrgRoleTooManyRequestsError | 429                                         | application/json                            |
+| apierrors.APIError                          | 4XX, 5XX                                    | \*/\*                                       |
+
+## DeleteRole
+
+Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role of another organization returns 404. A role that a member still holds returns 409 ROLE_IN_USE; remove it from those members first.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteOrgRole" method="delete" path="/api/v1/authentication/orgs/{orgId}/roles/{roleId}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.DeleteRole(ctx, operations.DeleteOrgRoleSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `ctx`                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                | :heavy_check_mark:                                                                   | The context to use for the request.                                                  |
+| `security`                                                                           | [operations.DeleteOrgRoleSecurity](../../models/operations/deleteorgrolesecurity.md) | :heavy_check_mark:                                                                   | The security requirements to use for the request.                                    |
+| `orgID`                                                                              | `string`                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `roleID`                                                                             | `string`                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `xOnBehalfOf`                                                                        | `*string`                                                                            | :heavy_minus_sign:                                                                   | Optional external end-user identifier forwarded by the API gateway.                  |
+| `opts`                                                                               | [][operations.Option](../../models/operations/option.md)                             | :heavy_minus_sign:                                                                   | The options for this request.                                                        |
+
+### Response
+
+**[*operations.DeleteOrgRoleResponse](../../models/operations/deleteorgroleresponse.md), error**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| apierrors.DeleteOrgRoleBadRequestError      | 400                                         | application/json                            |
+| apierrors.DeleteOrgRoleUnauthorizedError    | 401                                         | application/json                            |
+| apierrors.DeleteOrgRoleForbiddenError       | 403                                         | application/json                            |
+| apierrors.DeleteOrgRoleNotFoundError        | 404                                         | application/json                            |
+| apierrors.DeleteOrgRoleConflictError        | 409                                         | application/json                            |
+| apierrors.DeleteOrgRoleGoneError            | 410                                         | application/json                            |
+| apierrors.DeleteOrgRoleTooManyRequestsError | 429                                         | application/json                            |
+| apierrors.APIError                          | 4XX, 5XX                                    | \*/\*                                       |
+
+## SetMemberRoles
+
+Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="setOrgMemberRoles" method="put" path="/api/v1/authentication/orgs/{orgId}/members/{memberId}/roles" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.SetMemberRoles(ctx, operations.SetOrgMemberRolesSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", "<id>", operations.SetOrgMemberRolesRequestBody{
+        RoleIds: []string{
+            "<value 1>",
+            "<value 2>",
+            "<value 3>",
+        },
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `security`                                                                                         | [operations.SetOrgMemberRolesSecurity](../../models/operations/setorgmemberrolessecurity.md)       | :heavy_check_mark:                                                                                 | The security requirements to use for the request.                                                  |
+| `orgID`                                                                                            | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `memberID`                                                                                         | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `body`                                                                                             | [operations.SetOrgMemberRolesRequestBody](../../models/operations/setorgmemberrolesrequestbody.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.SetOrgMemberRolesResponse](../../models/operations/setorgmemberrolesresponse.md), error**
+
+### Errors
+
+| Error Type                                      | Status Code                                     | Content Type                                    |
+| ----------------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| apierrors.SetOrgMemberRolesBadRequestError      | 400                                             | application/json                                |
+| apierrors.SetOrgMemberRolesUnauthorizedError    | 401                                             | application/json                                |
+| apierrors.SetOrgMemberRolesForbiddenError       | 403                                             | application/json                                |
+| apierrors.SetOrgMemberRolesNotFoundError        | 404                                             | application/json                                |
+| apierrors.SetOrgMemberRolesConflictError        | 409                                             | application/json                                |
+| apierrors.SetOrgMemberRolesGoneError            | 410                                             | application/json                                |
+| apierrors.SetOrgMemberRolesTooManyRequestsError | 429                                             | application/json                                |
+| apierrors.APIError                              | 4XX, 5XX                                        | \*/\*                                           |
+
+## GetMe
+
+Requires current human membership of the organization, plus read:org for OAuth tokens and API keys. Service accounts are refused. Returns the caller's organization role, the custom roles held next to it and scopes. For an owner, an admin or a member without a custom role, scopes is what that role may put on an API key. For a member with a custom role it is that role's scopes instead, read live, so an edit to the role shows on the next call. Clients decide what to show from scopes and never from a custom role's name. No API enforces a custom role yet.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getOrgMe" method="get" path="/api/v1/authentication/orgs/{orgId}/me" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.GetMe(ctx, operations.GetOrgMeSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                  | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `ctx`                                                                      | [context.Context](https://pkg.go.dev/context#Context)                      | :heavy_check_mark:                                                         | The context to use for the request.                                        |
+| `security`                                                                 | [operations.GetOrgMeSecurity](../../models/operations/getorgmesecurity.md) | :heavy_check_mark:                                                         | The security requirements to use for the request.                          |
+| `orgID`                                                                    | `string`                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
+| `xOnBehalfOf`                                                              | `*string`                                                                  | :heavy_minus_sign:                                                         | Optional external end-user identifier forwarded by the API gateway.        |
+| `opts`                                                                     | [][operations.Option](../../models/operations/option.md)                   | :heavy_minus_sign:                                                         | The options for this request.                                              |
+
+### Response
+
+**[*operations.GetOrgMeResponse](../../models/operations/getorgmeresponse.md), error**
+
+### Errors
+
+| Error Type                             | Status Code                            | Content Type                           |
+| -------------------------------------- | -------------------------------------- | -------------------------------------- |
+| apierrors.GetOrgMeBadRequestError      | 400                                    | application/json                       |
+| apierrors.GetOrgMeUnauthorizedError    | 401                                    | application/json                       |
+| apierrors.GetOrgMeForbiddenError       | 403                                    | application/json                       |
+| apierrors.GetOrgMeNotFoundError        | 404                                    | application/json                       |
+| apierrors.GetOrgMeConflictError        | 409                                    | application/json                       |
+| apierrors.GetOrgMeGoneError            | 410                                    | application/json                       |
+| apierrors.GetOrgMeTooManyRequestsError | 429                                    | application/json                       |
+| apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
 
 ## GetSsoPolicy
 

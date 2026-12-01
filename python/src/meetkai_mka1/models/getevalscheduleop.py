@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .evalscheduleoverlappolicy import EvalScheduleOverlapPolicy
+from .evalscheduletriggermode import EvalScheduleTriggerMode
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -270,7 +271,7 @@ class GetEvalScheduleGeneration(BaseModel):
 class GetEvalScheduleRunTypedDict(TypedDict):
     r"""Persisted schedule run configuration. Unknown stored fields remain readable without becoming supported execution controls."""
 
-    models: List[str]
+    models: NotRequired[List[str]]
     task_ids: NotRequired[List[str]]
     judge_model: NotRequired[str]
     embedding_model: NotRequired[str]
@@ -290,7 +291,7 @@ class GetEvalScheduleRun(BaseModel):
     )
     __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
 
-    models: List[str]
+    models: Optional[List[str]] = None
 
     task_ids: Optional[List[str]] = None
 
@@ -325,6 +326,7 @@ class GetEvalScheduleRun(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "models",
                 "task_ids",
                 "judge_model",
                 "embedding_model",
@@ -365,6 +367,10 @@ class GetEvalScheduleResponseTypedDict(TypedDict):
     description: Nullable[str]
     suite_id: str
     suite_version: Nullable[int]
+    trigger_mode: EvalScheduleTriggerMode
+    r"""When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'."""
+    trigger_agent_id: Nullable[str]
+    r"""Saved agent ID whose new configuration versions trigger this schedule when trigger_mode is 'on_agent_version' or 'both'."""
     cron: Nullable[str]
     interval_seconds: Nullable[int]
     timezone: str
@@ -382,7 +388,7 @@ class GetEvalScheduleResponseTypedDict(TypedDict):
     next_run_at: Nullable[int]
     r"""Next scheduled fire time from Temporal, when resolvable."""
     stalled: Nullable[bool]
-    r"""True when the schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. Null when Temporal could not be reached. It reads only Temporal's schedule state, so a schedule whose fires fail to start runs stays false; see last_run_status."""
+    r"""True when a cadence-backed schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. False for on_agent_version-only schedules. Null when Temporal could not be reached."""
     created_at: int
     updated_at: int
     object: Literal["eval.schedule"]
@@ -400,6 +406,12 @@ class GetEvalScheduleResponse(BaseModel):
     suite_id: str
 
     suite_version: Nullable[int]
+
+    trigger_mode: EvalScheduleTriggerMode
+    r"""When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'."""
+
+    trigger_agent_id: Nullable[str]
+    r"""Saved agent ID whose new configuration versions trigger this schedule when trigger_mode is 'on_agent_version' or 'both'."""
 
     cron: Nullable[str]
 
@@ -431,7 +443,7 @@ class GetEvalScheduleResponse(BaseModel):
     r"""Next scheduled fire time from Temporal, when resolvable."""
 
     stalled: Nullable[bool]
-    r"""True when the schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. Null when Temporal could not be reached. It reads only Temporal's schedule state, so a schedule whose fires fail to start runs stays false; see last_run_status."""
+    r"""True when a cadence-backed schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. False for on_agent_version-only schedules. Null when Temporal could not be reached."""
 
     created_at: int
 

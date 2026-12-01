@@ -21,6 +21,7 @@ const (
 	EvalTaskTypeCustom             EvalTaskType = "custom"
 	EvalTaskTypeTranscription      EvalTaskType = "transcription"
 	EvalTaskTypeEmbedding          EvalTaskType = "embedding"
+	EvalTaskTypeRedTeam            EvalTaskType = "red_team"
 )
 
 func (e EvalTaskType) ToPointer() *EvalTaskType {
@@ -41,6 +42,7 @@ func EvalTaskTypeValues() []EvalTaskType {
 		EvalTaskTypeCustom,
 		EvalTaskTypeTranscription,
 		EvalTaskTypeEmbedding,
+		EvalTaskTypeRedTeam,
 	}
 }
 func (e *EvalTaskType) UnmarshalJSON(data []byte) error {
@@ -70,6 +72,8 @@ func (e *EvalTaskType) UnmarshalJSON(data []byte) error {
 	case "transcription":
 		fallthrough
 	case "embedding":
+		fallthrough
+	case "red_team":
 		*e = EvalTaskType(v)
 		return nil
 	default:

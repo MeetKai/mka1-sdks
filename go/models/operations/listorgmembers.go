@@ -62,6 +62,25 @@ func (l *ListOrgMembersRequest) GetXOnBehalfOf() *string {
 	return l.XOnBehalfOf
 }
 
+type ListOrgMembersCustomRole struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+func (l *ListOrgMembersCustomRole) GetID() string {
+	if l == nil {
+		return ""
+	}
+	return l.ID
+}
+
+func (l *ListOrgMembersCustomRole) GetName() string {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
 type ListOrgMembersUser struct {
 	ID       string  `json:"id"`
 	Email    string  `json:"email"`
@@ -106,14 +125,16 @@ func (l *ListOrgMembersUser) GetUserType() string {
 }
 
 type ListOrgMembersMember struct {
-	ID             string             `json:"id"`
-	OrganizationID string             `json:"organizationId"`
-	UserID         string             `json:"userId"`
-	Role           string             `json:"role"`
-	CreatedAt      string             `json:"createdAt"`
-	ScimManaged    bool               `json:"scimManaged"`
-	ScimActive     *bool              `json:"scimActive"`
-	User           ListOrgMembersUser `json:"user"`
+	ID             string                     `json:"id"`
+	OrganizationID string                     `json:"organizationId"`
+	UserID         string                     `json:"userId"`
+	Role           string                     `json:"role"`
+	CreatedAt      string                     `json:"createdAt"`
+	ScimManaged    bool                       `json:"scimManaged"`
+	ScimActive     *bool                      `json:"scimActive"`
+	CustomRoles    []ListOrgMembersCustomRole `json:"customRoles"`
+	Scopes         []string                   `json:"scopes"`
+	User           ListOrgMembersUser         `json:"user"`
 }
 
 func (l *ListOrgMembersMember) GetID() string {
@@ -163,6 +184,20 @@ func (l *ListOrgMembersMember) GetScimActive() *bool {
 		return nil
 	}
 	return l.ScimActive
+}
+
+func (l *ListOrgMembersMember) GetCustomRoles() []ListOrgMembersCustomRole {
+	if l == nil {
+		return []ListOrgMembersCustomRole{}
+	}
+	return l.CustomRoles
+}
+
+func (l *ListOrgMembersMember) GetScopes() []string {
+	if l == nil {
+		return []string{}
+	}
+	return l.Scopes
 }
 
 func (l *ListOrgMembersMember) GetUser() ListOrgMembersUser {

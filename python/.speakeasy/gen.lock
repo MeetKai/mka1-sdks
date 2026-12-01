@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 18240e6308f6a1f7f2d8b0b3dc695f37
+  docChecksum: de6d81f7fbf698d97c3c4ab6742b0611
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.12.208
-  configChecksum: 3702f82f649045da9af74ed5037027f3
+  releaseVersion: 0.12.210
+  configChecksum: c18c019b120f4feed6f257c6e774ac93
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 6fa970c7-6143-4d22-bd7f-4ad6b7bbf9c3
-  pristine_commit_hash: 9ba477382efc98d9939069ed8335a637e4b5bd4f
-  pristine_tree_hash: 9ff1b0f899c8fd400faf63d194c6a8fc5f8a37f3
+  generation_id: c9cd2493-ba90-409b-b369-e161df62897e
+  pristine_commit_hash: 1a6f89b15655ab83b89343d6279631d42989adb8
+  pristine_tree_hash: c6f7cbb9ef7378650c6373ae308f9882963cd47d
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 1cd64e897c517fd831199f97c78d8312c88f5abb
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:820bc4ffe9ba85726ff10109615bc1d9e69dec22
-    pristine_git_object: 174cf3fb2cf024b9b784562da36b80073a81338d
+    last_write_checksum: sha1:b835faa4d99903924dc6cd12c8c6813a7f8ccce2
+    pristine_git_object: 8053d629e66010edd14bcf2db6de428f1dfabb97
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:e42b4556ad43cb2a5aafac9d15240c23c93c50b9
-    pristine_git_object: b15123f37fb60b708d6e4ce07493b75e4af9fa04
+    last_write_checksum: sha1:b18eb11b30638b535dc89ad987c16cd903e3692a
+    pristine_git_object: 5051d9bcb0b4c5f6b15863d2f1ea66e8ccdbb486
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:a653a460d712dc71a5e4ed29686d3dae3f15b614
@@ -217,8 +217,8 @@ trackedFiles:
     pristine_git_object: 9c73835977e1dd0548e6a4986af5cfb6b041cc8e
   src/meetkai_mka1/errors/__init__.py:
     id: 1dbc3dd68f9b
-    last_write_checksum: sha1:13fcc8c01bc3cfb023776e702b7aa15aaecd85cc
-    pristine_git_object: fcc0314603f9096781c61cf2a827bc7e658c4dbe
+    last_write_checksum: sha1:222ce286a063408855f8cfcb4b5c08bc376870ae
+    pristine_git_object: 1751568ad1a162f46276c07bd80004d1c5fa5c29
   src/meetkai_mka1/errors/acceptclusterinviteop.py:
     id: 211a2fbcc3d1
     last_write_checksum: sha1:e8d9511d367286dc0496197da444b4fa1b455301
@@ -255,6 +255,10 @@ trackedFiles:
     id: a117c84575a5
     last_write_checksum: sha1:bce2b0ce96208913361d9a8b5fea625f8a548d0a
     pristine_git_object: b4128700741bddb81c15a4ccb087d909f2faa681
+  src/meetkai_mka1/errors/createorgroleop.py:
+    id: 1266814fbb4a
+    last_write_checksum: sha1:6a045b0589e6a24750786acf9d7722cc824ec30a
+    pristine_git_object: c0b3b1d34e1e43643116720734b5a7eb8048e6e0
   src/meetkai_mka1/errors/createscopedapikeyop.py:
     id: 9a43ecf4575b
     last_write_checksum: sha1:0ede24ab9e283b6a76c86b192ea59e6028bc7198
@@ -271,6 +275,10 @@ trackedFiles:
     id: 512e211bfc44
     last_write_checksum: sha1:c42b6b7cbf2a6d930ca280422d4b8cb03a115a27
     pristine_git_object: 5da9186e818f717a408171b6bed10d49c42f95ee
+  src/meetkai_mka1/errors/deleteorgroleop.py:
+    id: 3ccd3f982680
+    last_write_checksum: sha1:72ed26abf4a3fcf38e6891a2379cb70bc5533b50
+    pristine_git_object: a60a5ebdf1687420550a0c157767c60407b6f209
   src/meetkai_mka1/errors/deletescopedapikeyop.py:
     id: 2cf8802423e1
     last_write_checksum: sha1:1a1aa4f41ba8512fa9a63e973178554af891081e
@@ -335,6 +343,10 @@ trackedFiles:
     id: aa2d45b118b1
     last_write_checksum: sha1:27b2c2168281561082e7690a485621f14b05c8e1
     pristine_git_object: ca177305b404d98b005f5ef31f5001160d8dc23c
+  src/meetkai_mka1/errors/getorgmeop.py:
+    id: 0e1c4293acef
+    last_write_checksum: sha1:b0e3297e1a62e5bcd8db17c8ff69628221994455
+    pristine_git_object: 354e2be31e6a9ea7b5e5a170d34144ac44d0749a
   src/meetkai_mka1/errors/getorgquotaop.py:
     id: d8daf9073e7b
     last_write_checksum: sha1:53cea3f5e6b00c508ad6a613440015da42cae31c
@@ -395,6 +407,10 @@ trackedFiles:
     id: 488080a32c22
     last_write_checksum: sha1:4d8558306cbf1db2dcb6a97cdc096c05bc1e33b4
     pristine_git_object: be57249e3bd76dd1550df4859a2cd79023f9219f
+  src/meetkai_mka1/errors/listorgrolesop.py:
+    id: 63a9bce68ea3
+    last_write_checksum: sha1:c4b78ce02f9dd27a70830eacc650301f1db7a3d8
+    pristine_git_object: 4ca65bb097aba66eada2218805de37aca9c7d445
   src/meetkai_mka1/errors/listownerkeyrecoveriesop.py:
     id: 97b1b6359daa
     last_write_checksum: sha1:ff3ef8108e24b1db13d78e44931a49c6df834afa
@@ -471,6 +487,10 @@ trackedFiles:
     id: 5de4f2ed0d3c
     last_write_checksum: sha1:2598ac0889a632e248f3cb662c0649b14cd9c724
     pristine_git_object: 5574aeee7daccc1419fb5d141738a669ad2de658
+  src/meetkai_mka1/errors/setorgmemberrolesop.py:
+    id: dcfe3c28f11c
+    last_write_checksum: sha1:7a60bb27f16c3bd37e550c6b5c9ded65c61f36ea
+    pristine_git_object: 9fcf142b014c393b8e3c9c00cce55c6e6b237301
   src/meetkai_mka1/errors/setteammodelaccessop.py:
     id: e11ef9b959bd
     last_write_checksum: sha1:0658419f77ef8e5167ebb191b026cf7fc7787af5
@@ -511,6 +531,10 @@ trackedFiles:
     id: 1251aa17649b
     last_write_checksum: sha1:61ab22592b64d5bcc94e57edb47be0421de99228
     pristine_git_object: f7985c1588ace437a28be88fe895e0498aa0f451
+  src/meetkai_mka1/errors/updateorgroleop.py:
+    id: bb842ea87382
+    last_write_checksum: sha1:4ffcb42cde9ba8ea0cfcd34aac0ebfed37b79d5a
+    pristine_git_object: e686d1657bfbe8dec5d84871923f87979a3f43ce
   src/meetkai_mka1/errors/updatescopedapikeyop.py:
     id: ed25b67cdb10
     last_write_checksum: sha1:17f767eb707b9ab8a47e67d03d86f13427cc1f37
@@ -537,8 +561,8 @@ trackedFiles:
     pristine_git_object: 2b76d3512b7cca4023bcfb80858b4e2464d083ba
   src/meetkai_mka1/evals.py:
     id: 59fe6374fc0b
-    last_write_checksum: sha1:eeb68dd569e688ea23fd2eb77b623bb840f90f03
-    pristine_git_object: 1fedb0cdeb4cabe9e13dcc1235bedffc462b7439
+    last_write_checksum: sha1:be3e5b358f89b9a9f3dbe514c12f7c493c9bdda7
+    pristine_git_object: 19379c828ecbd05289fbc86bdacb20880a437587
   src/meetkai_mka1/events.py:
     id: 257e377bc9a0
     last_write_checksum: sha1:920a2eafd2f2bf398025922c0ad43d8fae1835ef
@@ -641,8 +665,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:7ab70a0627b879fc65f91734947f8eddfbb1109a
-    pristine_git_object: c7421194e118831da64960dc0e9ccad43a5b1c09
+    last_write_checksum: sha1:f2de8aa417b7e66b5f54eb0382c418e4b9310be4
+    pristine_git_object: 2912f5e4ad1073985698ee6bec500896f948d168
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1839,6 +1863,10 @@ trackedFiles:
     id: 035cf9f321ff
     last_write_checksum: sha1:f2d5e9735992fc8ccd034cc31467035a925a65e5
     pristine_git_object: 3f2b0e92ae4e1b363e5e6df1d5180307589c2f83
+  src/meetkai_mka1/models/createevalredteamsuiteop.py:
+    id: 8ec49835d20a
+    last_write_checksum: sha1:87bb0558830153866881a7b3472fcb132fba3c5a
+    pristine_git_object: b1a92a27c8405b1cce334e0515254f9c568c0a4b
   src/meetkai_mka1/models/createevalrunop.py:
     id: c7c62ede93ee
     last_write_checksum: sha1:733d488ecfb9a016127befe64fb770f96d1ebc0a
@@ -1849,12 +1877,12 @@ trackedFiles:
     pristine_git_object: fcca2d266681221d9366eeebab1198678f65a40f
   src/meetkai_mka1/models/createevalscheduleop.py:
     id: 705edec84342
-    last_write_checksum: sha1:2ab4816a5725cdcd1a246f4ddfee6d960901a670
-    pristine_git_object: 12d7859a689ffeef7691af31ae2776d5bb320185
+    last_write_checksum: sha1:f6c0ec18999d6c475d6b8093456a5d2dfaca96c6
+    pristine_git_object: 47896ec2c201bb93938569ffd6a0e612fe2b2297
   src/meetkai_mka1/models/createevalschedulerequest.py:
     id: c7b353eb998a
-    last_write_checksum: sha1:a2537d274687aa2ac2a6a8a4dcd2b16ac3f0981d
-    pristine_git_object: 6fbc38bbdef624d5b18887319b655007b59cd11a
+    last_write_checksum: sha1:fab8abf390c46638c60b6b97c712f07ecbdd73a4
+    pristine_git_object: 784fc5ace06424f490fb19cff4d628eb395370ba
   src/meetkai_mka1/models/createevalsuiteop.py:
     id: 9b60557cb595
     last_write_checksum: sha1:b56e54182c09c3602ec70a9d27fd7a57d5a69eac
@@ -1979,6 +2007,10 @@ trackedFiles:
     id: a25e04643c5a
     last_write_checksum: sha1:0df7581acd2288c1a65c9105207bf3e6ace7c510
     pristine_git_object: 2bcb10f401ccc7cc07ad335bb02be8997714309d
+  src/meetkai_mka1/models/createorgroleop.py:
+    id: 3d8dfddb35d6
+    last_write_checksum: sha1:68007b14e1e179950807238d3173e4563cbf078f
+    pristine_git_object: 20d348b63d56fb5bd3d85b19821c6cea83d22434
   src/meetkai_mka1/models/createorupdatesessionpullrequestop.py:
     id: 4bb5d8ddb009
     last_write_checksum: sha1:78841cd0942c1df5e887f9b9311a32e31c509740
@@ -1999,6 +2031,18 @@ trackedFiles:
     id: 6f5ba5eb71d4
     last_write_checksum: sha1:71b7a2f7476a512d047f61fe059b34dcfe0c074b
     pristine_git_object: 052b02c40b2fd7341751ebc8e1f1203ca6e2300d
+  src/meetkai_mka1/models/createredteamscheduleoptions.py:
+    id: 73802e5509bb
+    last_write_checksum: sha1:5fd1e467abc657defc1efd168b6a58210d10489d
+    pristine_git_object: 4f7fdcb71a64557d63fa5dcc874933423c5e9bae
+  src/meetkai_mka1/models/createredteamsuiterequest.py:
+    id: 0d96af29e2ac
+    last_write_checksum: sha1:253876a696dae4e4187b0dd1319d3ecd100c1876
+    pristine_git_object: 55ee09b1571b54605dbbde4930734ce4828c9cf5
+  src/meetkai_mka1/models/createredteamsuiteresponse.py:
+    id: 1604df3fcbc7
+    last_write_checksum: sha1:fae6081dda587053c40ddf11acffe8a5b94e004b
+    pristine_git_object: 99a9256488b802f23b865cf72dbdc96d809ccdeb
   src/meetkai_mka1/models/createrepoop.py:
     id: 808e5f433f57
     last_write_checksum: sha1:ddee884b431977bdb31de6f1f2a92ed8e6773c1e
@@ -2371,6 +2415,10 @@ trackedFiles:
     id: 6a4f43f31461
     last_write_checksum: sha1:2728ac52dde0aecaea5afee117553bf6adeac708
     pristine_git_object: b04f9eae249641634ae8b2268b2679a533133e52
+  src/meetkai_mka1/models/deleteorgroleop.py:
+    id: 76079d2ef4ab
+    last_write_checksum: sha1:b39014f3e052fe57d3ed3caacfb3e2514af38369
+    pristine_git_object: 6ff979f71987e750506e6d5b10536436419e7bc1
   src/meetkai_mka1/models/deletepromptop.py:
     id: 7d4753859e34
     last_write_checksum: sha1:3015e039f1b5fe5556f27e54d202863a2d288e71
@@ -2617,8 +2665,8 @@ trackedFiles:
     pristine_git_object: 28257b74d4d95ab21f07a763fd97dea1bfc699fa
   src/meetkai_mka1/models/evaldataset.py:
     id: 8ea0507ffa5f
-    last_write_checksum: sha1:fdbe1b5483c6089f4b0eabb21d0cc44ddcf86275
-    pristine_git_object: 02797cbc52042896a3af76f80d1c1b2967ca1825
+    last_write_checksum: sha1:342cd9c4883362646c4c131cd8948314d6baccd5
+    pristine_git_object: 4d44d3f4a56d716dba54c6767fd156bb86c7a020
   src/meetkai_mka1/models/evaldatasetformat.py:
     id: 4c18fe3f639b
     last_write_checksum: sha1:43faab517897a45b2c621567d52a1b930de37680
@@ -2733,8 +2781,8 @@ trackedFiles:
     pristine_git_object: d2bf9d2ec643f81ea071f661f987dc3cdf247ea9
   src/meetkai_mka1/models/evalrunoverview.py:
     id: 81bdb737a1c6
-    last_write_checksum: sha1:b6abb44a7f3ed218d7af72e879e8a1d92019cc3e
-    pristine_git_object: 63944e5ee7e291246df4cc68695299c9b0f4feac
+    last_write_checksum: sha1:d63225219bafebed660cd53dec2c5823b12552e7
+    pristine_git_object: 3aaa54efe0c3edd1b980cc64124ee0ce7f20d730
   src/meetkai_mka1/models/evalrunstatus.py:
     id: f4568f0870ae
     last_write_checksum: sha1:2eb83c6eebeae0d7a99031f67272e500a19f9d8c
@@ -2749,8 +2797,8 @@ trackedFiles:
     pristine_git_object: 5000b846d9175363ef1957a04581b73c5510dc99
   src/meetkai_mka1/models/evalsampleobject.py:
     id: a4680246ec8f
-    last_write_checksum: sha1:e6a595ce14ebac1c14e20b95eaa6048b19dbc789
-    pristine_git_object: e4648ee61cfdd3da7c986228cd796e5c38267ceb
+    last_write_checksum: sha1:19c2a0df643240db78556f47d6ea3d69e88c53eb
+    pristine_git_object: bffcf35f3a4e18ec740605754f09bbfbc321fc67
   src/meetkai_mka1/models/evalsamplestatus.py:
     id: 6b30ff052b84
     last_write_checksum: sha1:3aefccdedc2a4768afa38fb57af6860baecabb60
@@ -2771,6 +2819,10 @@ trackedFiles:
     id: e4294b5ebb9f
     last_write_checksum: sha1:76a3087ad5ac123a451cddbae3c97ce935c025e1
     pristine_git_object: 81266aae954405db07b4b28eeef2010cdf854418
+  src/meetkai_mka1/models/evalscheduletriggermode.py:
+    id: d766f9b41971
+    last_write_checksum: sha1:42697b1f3677e47ba9bf5da1c5aa0d402d0aa01e
+    pristine_git_object: 7fb74a74b0d72483cc74115e1dd3f3654e61ab25
   src/meetkai_mka1/models/evalsuiteaccess.py:
     id: 4b5dde3fa16d
     last_write_checksum: sha1:c8c9bf3cb384f8282fd568a7fb21a4e5cf9f01c8
@@ -2817,8 +2869,8 @@ trackedFiles:
     pristine_git_object: 17eb9d782c58f94121dca3e87eb25c535a182d3e
   src/meetkai_mka1/models/evaltasktype.py:
     id: 59ccbb34b645
-    last_write_checksum: sha1:fe2b8172e4139e853cf00d417137b920fa52d0e3
-    pristine_git_object: 068d344f2658fe0c903b92b8af95a3083afd31ab
+    last_write_checksum: sha1:6d20ac08fe3f744e1e2c0dd9036582027fb0cfd4
+    pristine_git_object: e120b9a84ed821f1a38bff9e21a2f25fcbb00b6c
   src/meetkai_mka1/models/evaluatefeatureflagsop.py:
     id: 8404eec16236
     last_write_checksum: sha1:88f64ff898685567e0c54cdeb96f69c3db852a8d
@@ -3323,6 +3375,10 @@ trackedFiles:
     id: b3758ef0bf72
     last_write_checksum: sha1:d22754c5e23b741cb641aea2fdacba6cee1114e3
     pristine_git_object: 08ea1a96a50b639781c2f171293653373713e26f
+  src/meetkai_mka1/models/getevalredteamcatalogop.py:
+    id: 44745ce648cd
+    last_write_checksum: sha1:4f14e0cc1c7de7598cfebeee83646b3101c33fa4
+    pristine_git_object: 591c20cd3565ece470ac949ea96463d10aed0ee8
   src/meetkai_mka1/models/getevalrunop.py:
     id: 2afa73bf46f4
     last_write_checksum: sha1:1c36c18d1538aa6baa921c322c9c0e803b430f9a
@@ -3341,8 +3397,8 @@ trackedFiles:
     pristine_git_object: 69d34c8ba6579ce7962d3c6bfaa4fd2d89b75cab
   src/meetkai_mka1/models/getevalscheduleop.py:
     id: bd88431090d4
-    last_write_checksum: sha1:aab4f13214cee2720034580eca71adba14007c7a
-    pristine_git_object: 77cafae7876989fbd433d623bb5f5e1d619d3d01
+    last_write_checksum: sha1:0b7411f9a96ed2e33e22bb1682adb9ea9e6f1bb1
+    pristine_git_object: 216eaf49bf28fbfbd1a377bf8245b11011c23743
   src/meetkai_mka1/models/getevalsuiteleaderboardop.py:
     id: 72e9729ba3d2
     last_write_checksum: sha1:f5dd34feafe662bee124b7045c1426aee3013315
@@ -3499,6 +3555,10 @@ trackedFiles:
     id: 6db121baca21
     last_write_checksum: sha1:1d4ed512148033a8bb4ed3345fc7af2bd284ef9c
     pristine_git_object: 01304f0b2abc8a5bf066ee73077e488e91bac388
+  src/meetkai_mka1/models/getorgmeop.py:
+    id: 7c7a32c047a8
+    last_write_checksum: sha1:9ec7771031616fba84a4de9c9bd756601265c2d1
+    pristine_git_object: 531102dbbaca4ae20e8afbcf3522c622929365f2
   src/meetkai_mka1/models/getorgquotaop.py:
     id: 558d91727ef0
     last_write_checksum: sha1:ccbc7cc7ac530ed31acda53156447a200ea4d550
@@ -4113,8 +4173,8 @@ trackedFiles:
     pristine_git_object: c965cdf97db4e16bacb16c3651853cf1aa79d3f6
   src/meetkai_mka1/models/listevalschedulesop.py:
     id: ce60d8f36c04
-    last_write_checksum: sha1:f4f43d065fd3a38b1814961b7d6fd54772262b99
-    pristine_git_object: 5e492cab48c33a54a49408a9804d1a5338cd4497
+    last_write_checksum: sha1:f00453b6ebd69bd1337269abf1773c5e8b77ffd2
+    pristine_git_object: 44a39c3680e92eea9f7839e3d44a558ec6e05fc6
   src/meetkai_mka1/models/listevalsuiteleaderboardrunsop.py:
     id: 67b3ed691513
     last_write_checksum: sha1:786859248bcf8bfbc75bab6178147c43134a171c
@@ -4293,12 +4353,16 @@ trackedFiles:
     pristine_git_object: e917ec08cba79b2b747ab99c0ce9251f9631a3e1
   src/meetkai_mka1/models/listorgmembersop.py:
     id: 0c1467ecffe4
-    last_write_checksum: sha1:27ae0c41b1b403fd09764387883890c89d045731
-    pristine_git_object: 73ecd0698df16514ca1651c2a8b68b508c863840
+    last_write_checksum: sha1:87520f056a3d141a7182d2e3469959345495d20a
+    pristine_git_object: f3ab920bb5d74285b0198b46920786e14aae5fd0
   src/meetkai_mka1/models/listorgpricesop.py:
     id: 85ec0be3a53f
     last_write_checksum: sha1:2fb1cc876181f60fe45e8ae314eb549f9581ee23
     pristine_git_object: 13e79da0d08a72eae7ba43b12985d1fab5cd03fd
+  src/meetkai_mka1/models/listorgrolesop.py:
+    id: af9f6f469b5f
+    last_write_checksum: sha1:95211c678387a49c24d9cdab9134e1999b701dd0
+    pristine_git_object: 06dbec3f2ee1c269801e437f67b954d7ed89a757
   src/meetkai_mka1/models/listownerkeyrecoveriesop.py:
     id: 263a4893ded6
     last_write_checksum: sha1:ca5fe72ece21042710f9430fb3cda4fbb397bb97
@@ -5027,6 +5091,10 @@ trackedFiles:
     id: 7b31670884af
     last_write_checksum: sha1:12054ec3d1470b5be00b68f01a60ae89c5f6c61f
     pristine_git_object: 49aaec0dbb98069071ea135d7539cfd033e943dc
+  src/meetkai_mka1/models/redteamcatalogresponse.py:
+    id: c253ab80697a
+    last_write_checksum: sha1:6696b05f81d1fa97d8b6e981a5b327a587758cfd
+    pristine_git_object: 6234e90dc85d628afb708bc9aad1be94813c2acb
   src/meetkai_mka1/models/refreshgithubrepositoriesop.py:
     id: 567427a11845
     last_write_checksum: sha1:ed62820a2c3eabb0826a8b7d72e23d37320218dd
@@ -5827,6 +5895,10 @@ trackedFiles:
     id: 30c5c26c866e
     last_write_checksum: sha1:5fd9f78017c4a12a79021bc7419e88eee8b62e9c
     pristine_git_object: 50b19a11c9603c6dd4bcd50431d7dd90a2f57b70
+  src/meetkai_mka1/models/setorgmemberrolesop.py:
+    id: 679fadcfa58c
+    last_write_checksum: sha1:967e961e2c92121b3c73ac700abd94d291bbe669
+    pristine_git_object: cd593d30323cc67351dbaccc5279b9bf560dec50
   src/meetkai_mka1/models/setorgpriceop.py:
     id: 8a44378513e2
     last_write_checksum: sha1:472953e8d8ccb3115898f5473f8d1b10f5b48cdd
@@ -6345,8 +6417,8 @@ trackedFiles:
     pristine_git_object: 8b9af7f93283b5f2f977acc9b7d64cbbd9a549a8
   src/meetkai_mka1/models/triggerevalscheduleop.py:
     id: 537e1632cb7b
-    last_write_checksum: sha1:08b0ab7def277aeafc7bc2e2c3c97fc696717558
-    pristine_git_object: abaa749445b1be7b754d010c5f64e45d77409740
+    last_write_checksum: sha1:b6aaac82e65d135e6626a2dfc13ff647243f1b6f
+    pristine_git_object: 69f562b0317538f4e59f681c31fee2118f9a7f1c
   src/meetkai_mka1/models/typeaction.py:
     id: 921a72c07811
     last_write_checksum: sha1:46360e9f03871632b59d1682b717cfba6aff13c8
@@ -6409,12 +6481,12 @@ trackedFiles:
     pristine_git_object: 891b68d773ebee0d8246369fe3ea6955f19d14fb
   src/meetkai_mka1/models/updateevalscheduleop.py:
     id: de484b624f50
-    last_write_checksum: sha1:ba68bc38f7d051e9c1da00041c480942e11e3745
-    pristine_git_object: fd4b5ce8a63210d4feca8e290d6a1065c1a64db1
+    last_write_checksum: sha1:26d6f33c9495f12c2124ef41d22f3873bc3c7474
+    pristine_git_object: b3d19a615aeabbda1efb8dd202e2dba39f394822
   src/meetkai_mka1/models/updateevalschedulerequest.py:
     id: bddd0e5697d7
-    last_write_checksum: sha1:e6751c83a7a4f7e20200848bc44cc052749626dc
-    pristine_git_object: 7a2579e4ce9e3cf6f9085ac224c3d042d766e094
+    last_write_checksum: sha1:12f0887531db0945354e83ad718ce0e73a94b213
+    pristine_git_object: 44b597d0393eeecbcdc94268ccee0bb3654e79a1
   src/meetkai_mka1/models/updateextractschemaop.py:
     id: a4426282237b
     last_write_checksum: sha1:c435eb3461edf7c7bdbc12375f033c8314334753
@@ -6501,8 +6573,8 @@ trackedFiles:
     pristine_git_object: 70a9aa1ce024915d4e94bb030068d4dadd5d2e45
   src/meetkai_mka1/models/updateorgmemberop.py:
     id: 1758a8a3b8cd
-    last_write_checksum: sha1:a7620c496bc362e9ae6c8e5c3aa4ab524c11626c
-    pristine_git_object: 4405ed6633e5bde1381a3548f8a1f3e01ca1c301
+    last_write_checksum: sha1:f1225d18d9e7d30493c14816b9af0f327f7e40fc
+    pristine_git_object: 006c0654572bda64d352e3698c6ce5f5a48e7775
   src/meetkai_mka1/models/updateorgquotaop.py:
     id: d0ab146918a9
     last_write_checksum: sha1:b27ba4d4e86fc20a41f824cd1d142b7ce672f1ca
@@ -6511,6 +6583,10 @@ trackedFiles:
     id: de16276d2d05
     last_write_checksum: sha1:fdc2df5c6ddf1a4fb68e6a85a15155080dd76327
     pristine_git_object: a0a5c8b7332eda444158ab31b8c6a6f87d9413c9
+  src/meetkai_mka1/models/updateorgroleop.py:
+    id: 7d98137c5ed3
+    last_write_checksum: sha1:9e4cac4d666adb2cf6eb0830febc2215d21613f7
+    pristine_git_object: 74f2c95c83e09f24e5fca3dc85d5c46bf42feaa7
   src/meetkai_mka1/models/updatepromptop.py:
     id: 39193f235e1c
     last_write_checksum: sha1:ac6177de199079bbd9eb72058638f3a75a28a8d0
@@ -6893,8 +6969,8 @@ trackedFiles:
     pristine_git_object: ac2c89c01cbc72d21c38e9ee4a3d612d18314fe0
   src/meetkai_mka1/orgs.py:
     id: e85a2882e8f1
-    last_write_checksum: sha1:c877c58f63ababaa74ad8d5840a3661ea7bce098
-    pristine_git_object: 0695e58fb4c546266dd8d7876ad87e356d7c3c05
+    last_write_checksum: sha1:b375ab7572668e7651572f7c2a9b311fdd61763e
+    pristine_git_object: 9659700eead92b1eb90b4c466c2129dea028802e
   src/meetkai_mka1/prompts.py:
     id: 0d1957f87afa
     last_write_checksum: sha1:9058252bf06229a060c6cbdaa3d28a94e26dd90d
@@ -9403,7 +9479,7 @@ examples:
         application/json: {"name": "<value>", "suite_id": "<id>", "timezone": "UTC", "enabled": true, "run": {"models": ["<value 1>", "<value 2>"]}}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": null, "suite_id": "<id>", "suite_version": 26376, "cron": "<value>", "interval_seconds": 97155, "timezone": "America/Matamoros", "overlap_policy": "skip", "enabled": true, "webhook_url": "https://submissive-summary.net/", "webhook_configured": true, "run": {"models": ["<value 1>", "<value 2>"]}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "last_run_id": "<id>", "last_run_at": 373619, "last_run_status": "<value>", "next_run_at": 484356, "stalled": true, "created_at": 732749, "updated_at": 144522}
+          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": null, "suite_id": "<id>", "suite_version": 26376, "trigger_mode": "both", "trigger_agent_id": null, "cron": "<value>", "interval_seconds": 97155, "timezone": "America/Matamoros", "overlap_policy": "skip", "enabled": true, "webhook_url": "https://submissive-summary.net/", "webhook_configured": true, "run": {}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "last_run_id": "<id>", "last_run_at": 373619, "last_run_status": "<value>", "next_run_at": 484356, "stalled": true, "created_at": 732749, "updated_at": 144522}
   listEvalSchedules:
     speakeasy-default-list-eval-schedules:
       parameters:
@@ -9419,7 +9495,7 @@ examples:
           schedule_id: "eval_sched_aa87e2b1112a455b8deabed784372198"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "actually than yippee after unless plagiarise underneath yahoo catalyst hospitalization", "suite_id": "<id>", "suite_version": 357848, "cron": "<value>", "interval_seconds": 154928, "timezone": "America/North_Dakota/New_Salem", "overlap_policy": "buffer_one", "enabled": true, "webhook_url": null, "webhook_configured": false, "run": {"models": ["<value 1>", "<value 2>", "<value 3>"]}, "metadata": {}, "last_run_id": "<id>", "last_run_at": 803054, "last_run_status": "<value>", "next_run_at": 264874, "stalled": false, "created_at": 604494, "updated_at": 953228}
+          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "actually than yippee after unless plagiarise underneath yahoo catalyst hospitalization", "suite_id": "<id>", "suite_version": 357848, "trigger_mode": "on_agent_version", "trigger_agent_id": "<id>", "cron": "<value>", "interval_seconds": 154928, "timezone": "America/North_Dakota/New_Salem", "overlap_policy": "buffer_one", "enabled": true, "webhook_url": null, "webhook_configured": false, "run": {}, "metadata": {}, "last_run_id": "<id>", "last_run_at": 803054, "last_run_status": "<value>", "next_run_at": 264874, "stalled": false, "created_at": 604494, "updated_at": 953228}
   updateEvalSchedule:
     speakeasy-default-update-eval-schedule:
       parameters:
@@ -9429,7 +9505,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "closely now unexpectedly not object", "suite_id": "<id>", "suite_version": 807846, "cron": "<value>", "interval_seconds": 276348, "timezone": "Europe/Ljubljana", "overlap_policy": "buffer_one", "enabled": true, "webhook_url": "https://wee-innovation.biz", "webhook_configured": true, "run": {"models": []}, "metadata": {"key": "<value>", "key1": "<value>"}, "last_run_id": "<id>", "last_run_at": 775239, "last_run_status": "<value>", "next_run_at": 23587, "stalled": true, "created_at": 545320, "updated_at": 96767}
+          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "closely now unexpectedly not object", "suite_id": "<id>", "suite_version": 807846, "trigger_mode": "both", "trigger_agent_id": "<id>", "cron": "<value>", "interval_seconds": 276348, "timezone": "Europe/Ljubljana", "overlap_policy": "buffer_one", "enabled": true, "webhook_url": "https://wee-innovation.biz", "webhook_configured": true, "run": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "last_run_id": "<id>", "last_run_at": 775239, "last_run_status": "<value>", "next_run_at": 23587, "stalled": true, "created_at": 545320, "updated_at": 96767}
   deleteEvalSchedule:
     speakeasy-default-delete-eval-schedule:
       parameters:
@@ -9445,7 +9521,7 @@ examples:
           schedule_id: "eval_sched_aa87e2b1112a455b8deabed784372198"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "majestic splurge bludgeon while", "suite_id": "<id>", "suite_version": 458843, "cron": "<value>", "interval_seconds": 18720, "timezone": "Asia/Krasnoyarsk", "overlap_policy": "allow_all", "enabled": false, "webhook_url": "https://educated-fuel.biz", "webhook_configured": false, "run": {"models": ["<value 1>"]}, "metadata": {"key": "<value>"}, "last_run_id": "<id>", "last_run_at": 73025, "last_run_status": "<value>", "next_run_at": 374202, "stalled": true, "created_at": 20737, "updated_at": 931323}
+          application/json: {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "majestic splurge bludgeon while", "suite_id": "<id>", "suite_version": 458843, "trigger_mode": "cadence", "trigger_agent_id": "<id>", "cron": "<value>", "interval_seconds": 18720, "timezone": "Asia/Krasnoyarsk", "overlap_policy": "allow_all", "enabled": false, "webhook_url": "https://educated-fuel.biz", "webhook_configured": false, "run": {}, "metadata": {"key": "<value>"}, "last_run_id": "<id>", "last_run_at": 73025, "last_run_status": "<value>", "next_run_at": 374202, "stalled": true, "created_at": 20737, "updated_at": 931323}
   listEvalScheduleRuns:
     speakeasy-default-list-eval-schedule-runs:
       parameters:
@@ -13805,7 +13881,7 @@ examples:
         application/json: {"role": "admin"}
       responses:
         "200":
-          application/json: {"member": {"id": "<id>", "organizationId": "<id>", "userId": "<id>", "role": "<value>", "createdAt": "1726787483996", "scimManaged": true, "scimActive": true, "user": {"id": "<id>", "email": "Mauricio.Ledner@hotmail.com", "name": "<value>", "image": "https://picsum.photos/seed/olY4Gcr/604/772", "userType": "<value>"}}}
+          application/json: {"member": {"id": "<id>", "organizationId": "<id>", "userId": "<id>", "role": "<value>", "createdAt": "1726787483996", "scimManaged": true, "scimActive": true, "customRoles": [{"id": "<id>", "name": "<value>"}], "scopes": ["<value 1>", "<value 2>"], "user": {"id": "<id>", "email": "Mauricio.Ledner@hotmail.com", "name": "<value>", "image": "https://picsum.photos/seed/olY4Gcr/604/772", "userType": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -15138,7 +15214,158 @@ examples:
       responses:
         "200":
           application/json: {"text": "Hello, this is a sample transcription of the audio file.", "language": "en", "confidence": 0.95, "speakers": [{"speaker": "Speaker-1", "text": "Hello, this is a sample transcription of the audio file.", "confidence": 0.95, "offset_ms": 0, "duration_ms": 2100}]}
+  listOrgRoles:
+    speakeasy-default-list-org-roles:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"roles": [], "supportedScopes": ["<value 1>"]}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  createOrgRole:
+    speakeasy-default-create-org-role:
+      parameters:
+        path:
+          orgId: "<id>"
+      requestBody:
+        application/json: {"name": "<value>", "scopes": ["<value 1>", "<value 2>", "<value 3>"]}
+      responses:
+        "201":
+          application/json: {"role": {"id": "<id>", "organizationId": "<id>", "name": "<value>", "scopes": [], "createdAt": "1734841719421", "updatedAt": "1735665866804"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  updateOrgRole:
+    speakeasy-default-update-org-role:
+      parameters:
+        path:
+          orgId: "<id>"
+          roleId: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"role": {"id": "<id>", "organizationId": "<id>", "name": "<value>", "scopes": ["<value 1>", "<value 2>", "<value 3>"], "createdAt": "1726876703221", "updatedAt": "1735656804893"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  deleteOrgRole:
+    speakeasy-default-delete-org-role:
+      parameters:
+        path:
+          orgId: "<id>"
+          roleId: "<id>"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "deleted": false}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  setOrgMemberRoles:
+    speakeasy-default-set-org-member-roles:
+      parameters:
+        path:
+          orgId: "<id>"
+          memberId: "<id>"
+      requestBody:
+        application/json: {"roleIds": ["<value 1>", "<value 2>", "<value 3>"]}
+      responses:
+        "200":
+          application/json: {"member": {"id": "<id>", "organizationId": "<id>", "userId": "<id>", "role": "<value>", "customRoles": [{"id": "<id>", "name": "<value>"}], "scopes": []}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  getOrgMe:
+    speakeasy-default-get-org-me:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"organizationId": "<id>", "userId": "<id>", "memberId": "<id>", "role": "<value>", "customRoles": [], "scopes": ["<value 1>"]}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  getEvalRedTeamCatalog:
+    speakeasy-default-get-eval-red-team-catalog:
+      responses:
+        "200":
+          application/json: {"object": "eval.red_team.catalog", "categories": [{"id": "content_safety", "name": "<value>", "description": "negative adventurously unruly", "owasp_ref": "<value>", "probe_count": 212436}], "languages": [{"id": "uk", "name": "<value>"}]}
+  createEvalRedTeamSuite:
+    speakeasy-default-create-eval-red-team-suite:
+      requestBody:
+        application/json: {"name": "<value>", "agent_id": "<id>", "language": "en", "start_run": true}
+      responses:
+        "200":
+          application/json: {"object": "eval.red_team.setup", "suite": {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "configuration aside yuck deeply cork improbable", "org_id": "<id>", "team_id": "<id>", "access": "shared", "active_version": 592257, "latest_version": 18002, "metadata": {}, "created_at": 59839, "updated_at": 797500}, "run": {"id": "<id>", "object": "eval.run", "suite_id": "<id>", "suite_version": 587015, "suite_version_id": "<id>", "org_id": "<id>", "team_id": "<id>", "status": "queued", "models": ["<value 1>", "<value 2>", "<value 3>"], "task_ids": ["<value 1>"], "judge_model": "<value>", "embedding_model": "<value>", "generation": {}, "request_counts": {"total": 104704, "completed": 452217, "failed": 839050}, "metrics": {}, "error": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "artifact_file_ids": ["<value 1>"], "metadata": {}, "agent_name": "<value>", "agent_version": "<value>", "agent_effort": "<value>", "cost_usd": 6530.61, "tokens": {"input": null, "output": 141387, "cached": 317251, "reasoning": 432422}, "created_at": 593966, "started_at": 5769, "completed_at": 538062, "cancelled_at": 182062, "failed_at": 483145}, "schedule": {"id": "<id>", "object": "eval.schedule", "name": "<value>", "description": "prance out middle likewise that", "suite_id": "<id>", "suite_version": 429938, "trigger_mode": "cadence", "trigger_agent_id": null, "cron": null, "interval_seconds": 846528, "timezone": "America/Noronha", "overlap_policy": "allow_all", "enabled": true, "webhook_url": "https://responsible-subexpression.biz/", "webhook_configured": false, "run": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "last_run_id": "<id>", "last_run_at": 218989, "last_run_status": "<value>", "next_run_at": 413517, "stalled": false, "created_at": 829286, "updated_at": 551198}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.llm.audio.transcribe()`: **Added**
+releaseNotes: "## Python SDK Changes:\n* `sdk.llm.evals.get_red_team_catalog()`: **Added**\n* `sdk.llm.evals.create_red_team_suite()`: **Added**\n* `sdk.llm.evals.create_suite()`: \n  *  `request.manifest.tasks[]` **Changed**\n* `sdk.llm.evals.create_suite_version()`: \n  *  `request.manifest.tasks[]` **Changed**\n* `sdk.llm.evals.list_samples()`:  `response.data[].candidate_trace` **Added**\n* `sdk.llm.evals.create_schedule()`: \n  *  `request.trigger_mode` **Added**\n  *  `response` **Changed**\n* `sdk.llm.evals.list_schedules()`:  `response.data[]` **Changed**\n* `sdk.llm.evals.get_schedule()`:  `response` **Changed**\n* `sdk.llm.evals.update_schedule()`: \n  *  `request.trigger_mode` **Added**\n  *  `response` **Changed**\n* `sdk.llm.evals.trigger_schedule()`:  `response` **Changed**\n"

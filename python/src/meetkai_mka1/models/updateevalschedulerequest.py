@@ -6,6 +6,7 @@ from .evalschedulerunrequestconfig import (
     EvalScheduleRunRequestConfig,
     EvalScheduleRunRequestConfigTypedDict,
 )
+from .evalscheduletriggermode import EvalScheduleTriggerMode
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -25,6 +26,8 @@ class UpdateEvalScheduleRequestTypedDict(TypedDict):
     name: NotRequired[str]
     description: NotRequired[Nullable[str]]
     suite_version: NotRequired[Nullable[int]]
+    trigger_mode: NotRequired[EvalScheduleTriggerMode]
+    r"""When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'."""
     cron: NotRequired[Nullable[str]]
     interval_seconds: NotRequired[Nullable[int]]
     timezone: NotRequired[str]
@@ -42,6 +45,9 @@ class UpdateEvalScheduleRequest(BaseModel):
     description: OptionalNullable[str] = UNSET
 
     suite_version: OptionalNullable[int] = UNSET
+
+    trigger_mode: Optional[EvalScheduleTriggerMode] = None
+    r"""When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'."""
 
     cron: OptionalNullable[str] = UNSET
 
@@ -71,6 +77,7 @@ class UpdateEvalScheduleRequest(BaseModel):
                 "name",
                 "description",
                 "suite_version",
+                "trigger_mode",
                 "cron",
                 "interval_seconds",
                 "timezone",

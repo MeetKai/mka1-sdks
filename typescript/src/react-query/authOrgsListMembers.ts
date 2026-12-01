@@ -62,7 +62,7 @@ export type AuthOrgsListMembersQueryError =
  * List organization members
  *
  * @remarks
- * Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status.
+ * Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
  */
 export function useAuthOrgsListMembers(
   security: operations.ListOrgMembersSecurity,
@@ -88,7 +88,7 @@ export function useAuthOrgsListMembers(
  * List organization members
  *
  * @remarks
- * Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status.
+ * Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
  */
 export function useAuthOrgsListMembersSuspense(
   security: operations.ListOrgMembersSecurity,

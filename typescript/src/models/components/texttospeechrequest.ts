@@ -11,7 +11,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
  */
-export const Language = {
+export const TextToSpeechRequestLanguage = {
   Auto: "auto",
   En: "en",
   Zh: "zh",
@@ -39,7 +39,9 @@ export const Language = {
 /**
  * Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
  */
-export type Language = ClosedEnum<typeof Language>;
+export type TextToSpeechRequestLanguage = ClosedEnum<
+  typeof TextToSpeechRequestLanguage
+>;
 
 /**
  * Request parameters for text-to-speech conversion with language selection.
@@ -56,7 +58,7 @@ export type TextToSpeechRequest = {
   /**
    * Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
    */
-  language?: Language | undefined;
+  language?: TextToSpeechRequestLanguage | undefined;
   /**
    * TTS model identifier. Defaults to 'auto', which selects the default provider. Registry-resolvable ids dispatch to the matching provider.
    */
@@ -68,11 +70,15 @@ export type TextToSpeechRequest = {
 };
 
 /** @internal */
-export const Language$inboundSchema: z.ZodNativeEnum<typeof Language> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Language));
+export const TextToSpeechRequestLanguage$inboundSchema: z.ZodNativeEnum<
+  typeof TextToSpeechRequestLanguage
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(TextToSpeechRequestLanguage)
+);
 /** @internal */
-export const Language$outboundSchema: z.ZodNativeEnum<typeof Language> =
-  Language$inboundSchema;
+export const TextToSpeechRequestLanguage$outboundSchema: z.ZodNativeEnum<
+  typeof TextToSpeechRequestLanguage
+> = TextToSpeechRequestLanguage$inboundSchema;
 
 /** @internal */
 export const TextToSpeechRequest$inboundSchema: z.ZodType<
@@ -83,7 +89,7 @@ export const TextToSpeechRequest$inboundSchema: z.ZodType<
   z.object({
     text: z.string(),
     voice: z.string().optional(),
-    language: Language$inboundSchema.default("auto"),
+    language: TextToSpeechRequestLanguage$inboundSchema.default("auto"),
     model: z.string().default("auto"),
     store: z.boolean().default(false),
   })
@@ -106,7 +112,7 @@ export const TextToSpeechRequest$outboundSchema: z.ZodType<
   z.object({
     text: z.string(),
     voice: z.string().optional(),
-    language: Language$outboundSchema.default("auto"),
+    language: TextToSpeechRequestLanguage$outboundSchema.default("auto"),
     model: z.string().default("auto"),
     store: z.boolean().default(false),
   })

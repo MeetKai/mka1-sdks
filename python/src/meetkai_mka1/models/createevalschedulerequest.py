@@ -6,6 +6,7 @@ from .evalschedulerunrequestconfig import (
     EvalScheduleRunRequestConfig,
     EvalScheduleRunRequestConfigTypedDict,
 )
+from .evalscheduletriggermode import EvalScheduleTriggerMode
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -25,10 +26,12 @@ class CreateEvalScheduleRequestTypedDict(TypedDict):
     description: NotRequired[str]
     suite_version: NotRequired[int]
     r"""Pin a suite version. Omit to resolve the active version on each fire."""
+    trigger_mode: NotRequired[EvalScheduleTriggerMode]
+    r"""When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'."""
     cron: NotRequired[str]
-    r"""5-field cron expression. Provide exactly one of cron or interval_seconds."""
+    r"""5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set."""
     interval_seconds: NotRequired[int]
-    r"""Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds."""
+    r"""Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set."""
     timezone: NotRequired[str]
     r"""IANA timezone applied to cron expressions, for example US/Pacific."""
     overlap_policy: NotRequired[EvalScheduleOverlapPolicy]
@@ -53,11 +56,14 @@ class CreateEvalScheduleRequest(BaseModel):
     suite_version: Optional[int] = None
     r"""Pin a suite version. Omit to resolve the active version on each fire."""
 
+    trigger_mode: Optional[EvalScheduleTriggerMode] = None
+    r"""When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'."""
+
     cron: Optional[str] = None
-    r"""5-field cron expression. Provide exactly one of cron or interval_seconds."""
+    r"""5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set."""
 
     interval_seconds: Optional[int] = None
-    r"""Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds."""
+    r"""Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set."""
 
     timezone: Optional[str] = "UTC"
     r"""IANA timezone applied to cron expressions, for example US/Pacific."""
@@ -84,6 +90,7 @@ class CreateEvalScheduleRequest(BaseModel):
             [
                 "description",
                 "suite_version",
+                "trigger_mode",
                 "cron",
                 "interval_seconds",
                 "timezone",

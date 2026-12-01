@@ -1,0 +1,11 @@
+# CandidateTrace
+
+
+## Fields
+
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `Refusal`                                                                                    | optionalnullable.OptionalNullable[`string`]                                                  | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `GuardrailTriggered`                                                                         | optionalnullable.OptionalNullable[`string`]                                                  | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `GuardrailStage`                                                                             | [*components.GuardrailStage](../../models/components/guardrailstage.md)                      | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `ToolCalls`                                                                                  | [][components.EvalSampleObjectToolCall](../../models/components/evalsampleobjecttoolcall.md) | :heavy_minus_sign:                                                                           | N/A                                                                                          |

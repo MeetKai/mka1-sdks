@@ -23,6 +23,11 @@ export type ListOrgMembersRequest = {
   xOnBehalfOf?: string | undefined;
 };
 
+export type ListOrgMembersCustomRoles = {
+  id: string;
+  name: string;
+};
+
 export type ListOrgMembersUser = {
   id: string;
   email: string;
@@ -39,6 +44,8 @@ export type Members = {
   createdAt: string;
   scimManaged: boolean;
   scimActive: boolean | null;
+  customRoles: Array<ListOrgMembersCustomRoles>;
+  scopes: Array<string>;
   user: ListOrgMembersUser;
 };
 
@@ -157,6 +164,52 @@ export function listOrgMembersRequestFromJSON(
 }
 
 /** @internal */
+export const ListOrgMembersCustomRoles$inboundSchema: z.ZodType<
+  ListOrgMembersCustomRoles,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+  })
+);
+/** @internal */
+export type ListOrgMembersCustomRoles$Outbound = {
+  id: string;
+  name: string;
+};
+
+/** @internal */
+export const ListOrgMembersCustomRoles$outboundSchema: z.ZodType<
+  ListOrgMembersCustomRoles$Outbound,
+  z.ZodTypeDef,
+  ListOrgMembersCustomRoles
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+  })
+);
+
+export function listOrgMembersCustomRolesToJSON(
+  listOrgMembersCustomRoles: ListOrgMembersCustomRoles,
+): string {
+  return JSON.stringify(
+    ListOrgMembersCustomRoles$outboundSchema.parse(listOrgMembersCustomRoles),
+  );
+}
+export function listOrgMembersCustomRolesFromJSON(
+  jsonString: string,
+): SafeParseResult<ListOrgMembersCustomRoles, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListOrgMembersCustomRoles$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListOrgMembersCustomRoles' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListOrgMembersUser$inboundSchema: z.ZodType<
   ListOrgMembersUser,
   z.ZodTypeDef,
@@ -222,6 +275,10 @@ export const Members$inboundSchema: z.ZodType<Members, z.ZodTypeDef, unknown> =
       createdAt: z.string(),
       scimManaged: z.boolean(),
       scimActive: z.nullable(z.boolean()),
+      customRoles: z.array(
+        z.lazy(() => ListOrgMembersCustomRoles$inboundSchema),
+      ),
+      scopes: z.array(z.string()),
       user: z.lazy(() => ListOrgMembersUser$inboundSchema),
     })
   );
@@ -234,6 +291,8 @@ export type Members$Outbound = {
   createdAt: string;
   scimManaged: boolean;
   scimActive: boolean | null;
+  customRoles: Array<ListOrgMembersCustomRoles$Outbound>;
+  scopes: Array<string>;
   user: ListOrgMembersUser$Outbound;
 };
 
@@ -251,6 +310,10 @@ export const Members$outboundSchema: z.ZodType<
     createdAt: z.string(),
     scimManaged: z.boolean(),
     scimActive: z.nullable(z.boolean()),
+    customRoles: z.array(
+      z.lazy(() => ListOrgMembersCustomRoles$outboundSchema),
+    ),
+    scopes: z.array(z.string()),
     user: z.lazy(() => ListOrgMembersUser$outboundSchema),
   })
 );

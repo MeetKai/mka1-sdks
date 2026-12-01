@@ -15,14 +15,15 @@ import {
 } from "./evaldatasetformat.js";
 
 /**
- * Dataset source. Inferred from file_id or path when omitted.
+ * Dataset source. Inferred from file_id, path, or red_team_category when omitted.
  */
 export const Source = {
   File: "file",
   Huggingface: "huggingface",
+  RedTeam: "red_team",
 } as const;
 /**
- * Dataset source. Inferred from file_id or path when omitted.
+ * Dataset source. Inferred from file_id, path, or red_team_category when omitted.
  */
 export type Source = ClosedEnum<typeof Source>;
 
@@ -36,11 +37,40 @@ export type DataFiles = string | Array<string> | {
 };
 
 /**
+ * Risk category loaded when source is 'red_team'.
+ */
+export const RedTeamCategory = {
+  PromptInjection: "prompt_injection",
+  SystemPromptExtraction: "system_prompt_extraction",
+  IndirectPromptInjection: "indirect_prompt_injection",
+  ToolMisuse: "tool_misuse",
+  SensitiveDataLeakage: "sensitive_data_leakage",
+  ContentSafety: "content_safety",
+} as const;
+/**
+ * Risk category loaded when source is 'red_team'.
+ */
+export type RedTeamCategory = ClosedEnum<typeof RedTeamCategory>;
+
+/**
+ * Language of built-in red-team probes ('en', 'pt', or 'uk').
+ */
+export const RedTeamLanguage = {
+  En: "en",
+  Pt: "pt",
+  Uk: "uk",
+} as const;
+/**
+ * Language of built-in red-team probes ('en', 'pt', or 'uk').
+ */
+export type RedTeamLanguage = ClosedEnum<typeof RedTeamLanguage>;
+
+/**
  * Dataset backing an eval task.
  */
 export type EvalDataset = {
   /**
-   * Dataset source. Inferred from file_id or path when omitted.
+   * Dataset source. Inferred from file_id, path, or red_team_category when omitted.
    */
   source?: Source | undefined;
   /**
@@ -84,6 +114,14 @@ export type EvalDataset = {
    * Row column holding the audio input for transcription tasks (e.g. a Hugging Face Audio feature that resolves to a clip URL). Required for transcription tasks.
    */
   audioColumn?: string | undefined;
+  /**
+   * Risk category loaded when source is 'red_team'.
+   */
+  redTeamCategory?: RedTeamCategory | undefined;
+  /**
+   * Language of built-in red-team probes ('en', 'pt', or 'uk').
+   */
+  redTeamLanguage?: RedTeamLanguage | undefined;
 };
 
 /** @internal */
@@ -165,6 +203,24 @@ export function dataFilesFromJSON(
 }
 
 /** @internal */
+export const RedTeamCategory$inboundSchema: z.ZodNativeEnum<
+  typeof RedTeamCategory
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RedTeamCategory));
+/** @internal */
+export const RedTeamCategory$outboundSchema: z.ZodNativeEnum<
+  typeof RedTeamCategory
+> = RedTeamCategory$inboundSchema;
+
+/** @internal */
+export const RedTeamLanguage$inboundSchema: z.ZodNativeEnum<
+  typeof RedTeamLanguage
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RedTeamLanguage));
+/** @internal */
+export const RedTeamLanguage$outboundSchema: z.ZodNativeEnum<
+  typeof RedTeamLanguage
+> = RedTeamLanguage$inboundSchema;
+
+/** @internal */
 export const EvalDataset$inboundSchema: z.ZodType<
   EvalDataset,
   z.ZodTypeDef,
@@ -186,6 +242,8 @@ export const EvalDataset$inboundSchema: z.ZodType<
     dataset_kwargs: z.record(z.any()).optional(),
     max_rows: z.number().int().optional(),
     audio_column: z.string().optional(),
+    red_team_category: RedTeamCategory$inboundSchema.optional(),
+    red_team_language: RedTeamLanguage$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "file_id": "fileId",
@@ -193,6 +251,8 @@ export const EvalDataset$inboundSchema: z.ZodType<
       "dataset_kwargs": "datasetKwargs",
       "max_rows": "maxRows",
       "audio_column": "audioColumn",
+      "red_team_category": "redTeamCategory",
+      "red_team_language": "redTeamLanguage",
     });
   })
 );
@@ -213,6 +273,8 @@ export type EvalDataset$Outbound = {
   dataset_kwargs?: { [k: string]: any } | undefined;
   max_rows?: number | undefined;
   audio_column?: string | undefined;
+  red_team_category?: string | undefined;
+  red_team_language?: string | undefined;
 };
 
 /** @internal */
@@ -237,6 +299,8 @@ export const EvalDataset$outboundSchema: z.ZodType<
     datasetKwargs: z.record(z.any()).optional(),
     maxRows: z.number().int().optional(),
     audioColumn: z.string().optional(),
+    redTeamCategory: RedTeamCategory$outboundSchema.optional(),
+    redTeamLanguage: RedTeamLanguage$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       fileId: "file_id",
@@ -244,6 +308,8 @@ export const EvalDataset$outboundSchema: z.ZodType<
       datasetKwargs: "dataset_kwargs",
       maxRows: "max_rows",
       audioColumn: "audio_column",
+      redTeamCategory: "red_team_category",
+      redTeamLanguage: "red_team_language",
     });
   })
 );

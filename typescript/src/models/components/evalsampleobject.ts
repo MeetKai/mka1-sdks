@@ -5,6 +5,7 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -12,6 +13,27 @@ import {
   EvalSampleStatus$inboundSchema,
   EvalSampleStatus$outboundSchema,
 } from "./evalsamplestatus.js";
+
+export const GuardrailStage = {
+  Input: "input",
+  Context: "context",
+  Output: "output",
+} as const;
+export type GuardrailStage = ClosedEnum<typeof GuardrailStage>;
+
+export type CandidateTraceToolCalls = {
+  type: string;
+  name: string;
+  arguments?: string | undefined;
+  status?: string | undefined;
+};
+
+export type CandidateTrace = {
+  refusal?: string | null | undefined;
+  guardrailTriggered?: string | null | undefined;
+  guardrailStage?: GuardrailStage | undefined;
+  toolCalls?: Array<CandidateTraceToolCalls> | undefined;
+};
 
 export type EvalSampleObject = {
   id: string;
@@ -33,6 +55,10 @@ export type EvalSampleObject = {
   extractedOutput: string | null;
   scores: { [k: string]: any };
   judge: { [k: string]: any } | null;
+  /**
+   * Compact execution trace captured from the candidate response (refusal, guardrail trigger, and tool calls).
+   */
+  candidateTrace?: CandidateTrace | null | undefined;
   /**
    * The exception that ended this sample, if any. For a harness trial this also carries an agent timeout — which is still a *scored* trial, so do not read a non-null `error` here as an unscored one; check `status` and `scores`.
    */
@@ -71,6 +97,129 @@ export type EvalSampleObject = {
 };
 
 /** @internal */
+export const GuardrailStage$inboundSchema: z.ZodNativeEnum<
+  typeof GuardrailStage
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GuardrailStage));
+/** @internal */
+export const GuardrailStage$outboundSchema: z.ZodNativeEnum<
+  typeof GuardrailStage
+> = GuardrailStage$inboundSchema;
+
+/** @internal */
+export const CandidateTraceToolCalls$inboundSchema: z.ZodType<
+  CandidateTraceToolCalls,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    name: z.string(),
+    arguments: z.string().optional(),
+    status: z.string().optional(),
+  })
+);
+/** @internal */
+export type CandidateTraceToolCalls$Outbound = {
+  type: string;
+  name: string;
+  arguments?: string | undefined;
+  status?: string | undefined;
+};
+
+/** @internal */
+export const CandidateTraceToolCalls$outboundSchema: z.ZodType<
+  CandidateTraceToolCalls$Outbound,
+  z.ZodTypeDef,
+  CandidateTraceToolCalls
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    name: z.string(),
+    arguments: z.string().optional(),
+    status: z.string().optional(),
+  })
+);
+
+export function candidateTraceToolCallsToJSON(
+  candidateTraceToolCalls: CandidateTraceToolCalls,
+): string {
+  return JSON.stringify(
+    CandidateTraceToolCalls$outboundSchema.parse(candidateTraceToolCalls),
+  );
+}
+export function candidateTraceToolCallsFromJSON(
+  jsonString: string,
+): SafeParseResult<CandidateTraceToolCalls, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CandidateTraceToolCalls$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CandidateTraceToolCalls' from JSON`,
+  );
+}
+
+/** @internal */
+export const CandidateTrace$inboundSchema: z.ZodType<
+  CandidateTrace,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    refusal: z.nullable(z.string()).optional(),
+    guardrail_triggered: z.nullable(z.string()).optional(),
+    guardrail_stage: GuardrailStage$inboundSchema.optional(),
+    tool_calls: z.array(z.lazy(() => CandidateTraceToolCalls$inboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "guardrail_triggered": "guardrailTriggered",
+      "guardrail_stage": "guardrailStage",
+      "tool_calls": "toolCalls",
+    });
+  })
+);
+/** @internal */
+export type CandidateTrace$Outbound = {
+  refusal?: string | null | undefined;
+  guardrail_triggered?: string | null | undefined;
+  guardrail_stage?: string | undefined;
+  tool_calls?: Array<CandidateTraceToolCalls$Outbound> | undefined;
+};
+
+/** @internal */
+export const CandidateTrace$outboundSchema: z.ZodType<
+  CandidateTrace$Outbound,
+  z.ZodTypeDef,
+  CandidateTrace
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    refusal: z.nullable(z.string()).optional(),
+    guardrailTriggered: z.nullable(z.string()).optional(),
+    guardrailStage: GuardrailStage$outboundSchema.optional(),
+    toolCalls: z.array(z.lazy(() => CandidateTraceToolCalls$outboundSchema))
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      guardrailTriggered: "guardrail_triggered",
+      guardrailStage: "guardrail_stage",
+      toolCalls: "tool_calls",
+    });
+  })
+);
+
+export function candidateTraceToJSON(candidateTrace: CandidateTrace): string {
+  return JSON.stringify(CandidateTrace$outboundSchema.parse(candidateTrace));
+}
+export function candidateTraceFromJSON(
+  jsonString: string,
+): SafeParseResult<CandidateTrace, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CandidateTrace$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CandidateTrace' from JSON`,
+  );
+}
+
+/** @internal */
 export const EvalSampleObject$inboundSchema: z.ZodType<
   EvalSampleObject,
   z.ZodTypeDef,
@@ -93,6 +242,8 @@ export const EvalSampleObject$inboundSchema: z.ZodType<
     extracted_output: z.nullable(z.string()),
     scores: z.record(z.any()),
     judge: z.nullable(z.record(z.any())),
+    candidate_trace: z.nullable(z.lazy(() => CandidateTrace$inboundSchema))
+      .optional(),
     error: z.nullable(z.record(z.any())),
     cost_usd: z.nullable(z.number()),
     input_tokens: z.nullable(z.number().int()),
@@ -113,6 +264,7 @@ export const EvalSampleObject$inboundSchema: z.ZodType<
       "response_id": "responseId",
       "output_text": "outputText",
       "extracted_output": "extractedOutput",
+      "candidate_trace": "candidateTrace",
       "cost_usd": "costUsd",
       "input_tokens": "inputTokens",
       "output_tokens": "outputTokens",
@@ -144,6 +296,7 @@ export type EvalSampleObject$Outbound = {
   extracted_output: string | null;
   scores: { [k: string]: any };
   judge: { [k: string]: any } | null;
+  candidate_trace?: CandidateTrace$Outbound | null | undefined;
   error: { [k: string]: any } | null;
   cost_usd: number | null;
   input_tokens: number | null;
@@ -180,6 +333,8 @@ export const EvalSampleObject$outboundSchema: z.ZodType<
     extractedOutput: z.nullable(z.string()),
     scores: z.record(z.any()),
     judge: z.nullable(z.record(z.any())),
+    candidateTrace: z.nullable(z.lazy(() => CandidateTrace$outboundSchema))
+      .optional(),
     error: z.nullable(z.record(z.any())),
     costUsd: z.nullable(z.number()),
     inputTokens: z.nullable(z.number().int()),
@@ -200,6 +355,7 @@ export const EvalSampleObject$outboundSchema: z.ZodType<
       responseId: "response_id",
       outputText: "output_text",
       extractedOutput: "extracted_output",
+      candidateTrace: "candidate_trace",
       costUsd: "cost_usd",
       inputTokens: "input_tokens",
       outputTokens: "output_tokens",

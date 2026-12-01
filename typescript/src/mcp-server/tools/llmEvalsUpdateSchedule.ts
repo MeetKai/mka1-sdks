@@ -14,7 +14,7 @@ export const tool$llmEvalsUpdateSchedule: ToolDefinition<typeof args> = {
   name: "llm-evals-update-schedule",
   description: `Update an eval schedule
 
-Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.`,
+Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmEvalsUpdateSchedule(

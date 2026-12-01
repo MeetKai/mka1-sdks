@@ -44,7 +44,7 @@ class Trials(BaseModel):
     r"""Trials that were rerun through rerun-failed, counted from the pre-rerun snapshot. 0 when the run was never rerun."""
 
 
-class TokensTypedDict(TypedDict):
+class EvalRunOverviewTokensTypedDict(TypedDict):
     r"""Summed over the run's trials. Each field is null when no trial reported it."""
 
     input: Nullable[int]
@@ -55,7 +55,7 @@ class TokensTypedDict(TypedDict):
     r"""Reasoning tokens inside `output`, over the samples whose provider reported the split."""
 
 
-class Tokens(BaseModel):
+class EvalRunOverviewTokens(BaseModel):
     r"""Summed over the run's trials. Each field is null when no trial reported it."""
 
     input: Nullable[int]
@@ -103,7 +103,7 @@ class EvalRunOverviewTypedDict(TypedDict):
     r"""Mean of `metric` over trials that carry it numerically. Null when none do."""
     trials: TrialsTypedDict
     cost_usd: Nullable[float]
-    tokens: TokensTypedDict
+    tokens: EvalRunOverviewTokensTypedDict
     r"""Summed over the run's trials. Each field is null when no trial reported it."""
     object: Literal["eval.run.overview"]
 
@@ -132,7 +132,7 @@ class EvalRunOverview(BaseModel):
 
     cost_usd: Nullable[float]
 
-    tokens: Tokens
+    tokens: EvalRunOverviewTokens
     r"""Summed over the run's trials. Each field is null when no trial reported it."""
 
     object: Annotated[

@@ -59,6 +59,6 @@ namespace MeetKai.MKA1.Types.Components
         /// Summed over the run's trials. Each field is null when no trial reported it.
         /// </summary>
         [JsonProperty("tokens")]
-        public Tokens Tokens { get; set; } = default!;
+        public EvalRunOverviewTokens Tokens { get; set; } = default!;
     }
 }

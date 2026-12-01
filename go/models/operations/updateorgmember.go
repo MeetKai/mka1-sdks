@@ -109,6 +109,25 @@ func (u *UpdateOrgMemberRequest) GetBody() UpdateOrgMemberRequestBody {
 	return u.Body
 }
 
+type UpdateOrgMemberCustomRole struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+func (u *UpdateOrgMemberCustomRole) GetID() string {
+	if u == nil {
+		return ""
+	}
+	return u.ID
+}
+
+func (u *UpdateOrgMemberCustomRole) GetName() string {
+	if u == nil {
+		return ""
+	}
+	return u.Name
+}
+
 type UpdateOrgMemberUser struct {
 	ID       string  `json:"id"`
 	Email    string  `json:"email"`
@@ -153,14 +172,16 @@ func (u *UpdateOrgMemberUser) GetUserType() string {
 }
 
 type UpdateOrgMemberMember struct {
-	ID             string              `json:"id"`
-	OrganizationID string              `json:"organizationId"`
-	UserID         string              `json:"userId"`
-	Role           string              `json:"role"`
-	CreatedAt      string              `json:"createdAt"`
-	ScimManaged    bool                `json:"scimManaged"`
-	ScimActive     *bool               `json:"scimActive"`
-	User           UpdateOrgMemberUser `json:"user"`
+	ID             string                      `json:"id"`
+	OrganizationID string                      `json:"organizationId"`
+	UserID         string                      `json:"userId"`
+	Role           string                      `json:"role"`
+	CreatedAt      string                      `json:"createdAt"`
+	ScimManaged    bool                        `json:"scimManaged"`
+	ScimActive     *bool                       `json:"scimActive"`
+	CustomRoles    []UpdateOrgMemberCustomRole `json:"customRoles"`
+	Scopes         []string                    `json:"scopes"`
+	User           UpdateOrgMemberUser         `json:"user"`
 }
 
 func (u *UpdateOrgMemberMember) GetID() string {
@@ -210,6 +231,20 @@ func (u *UpdateOrgMemberMember) GetScimActive() *bool {
 		return nil
 	}
 	return u.ScimActive
+}
+
+func (u *UpdateOrgMemberMember) GetCustomRoles() []UpdateOrgMemberCustomRole {
+	if u == nil {
+		return []UpdateOrgMemberCustomRole{}
+	}
+	return u.CustomRoles
+}
+
+func (u *UpdateOrgMemberMember) GetScopes() []string {
+	if u == nil {
+		return []string{}
+	}
+	return u.Scopes
 }
 
 func (u *UpdateOrgMemberMember) GetUser() UpdateOrgMemberUser {

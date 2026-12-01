@@ -32,13 +32,19 @@ namespace MeetKai.MKA1.Types.Components
         public long? SuiteVersion { get; set; }
 
         /// <summary>
-        /// 5-field cron expression. Provide exactly one of cron or interval_seconds.
+        /// When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+        /// </summary>
+        [JsonProperty("trigger_mode")]
+        public EvalScheduleTriggerMode? TriggerMode { get; set; }
+
+        /// <summary>
+        /// 5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set.
         /// </summary>
         [JsonProperty("cron")]
         public string? Cron { get; set; }
 
         /// <summary>
-        /// Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds.
+        /// Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set.
         /// </summary>
         [JsonProperty("interval_seconds")]
         public long? IntervalSeconds { get; set; }

@@ -26,6 +26,7 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("custom")] Custom,
         [JsonProperty("transcription")] Transcription,
         [JsonProperty("embedding")] Embedding,
+        [JsonProperty("red_team")] RedTeam,
     }
 
     public static class EvalTaskTypeExtension

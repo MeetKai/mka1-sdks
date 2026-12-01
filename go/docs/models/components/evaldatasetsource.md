@@ -1,6 +1,6 @@
 # EvalDatasetSource
 
-Dataset source. Inferred from file_id or path when omitted.
+Dataset source. Inferred from file_id, path, or red_team_category when omitted.
 
 ## Example Usage
 
@@ -19,3 +19,4 @@ value := components.EvalDatasetSourceFile
 | ------------------------------ | ------------------------------ |
 | `EvalDatasetSourceFile`        | file                           |
 | `EvalDatasetSourceHuggingface` | huggingface                    |
+| `EvalDatasetSourceRedTeam`     | red_team                       |

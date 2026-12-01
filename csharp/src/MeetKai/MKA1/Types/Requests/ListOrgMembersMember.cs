@@ -12,6 +12,7 @@ namespace MeetKai.MKA1.Types.Requests
     using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System.Collections.Generic;
 
     public class ListOrgMembersMember
     {
@@ -35,6 +36,12 @@ namespace MeetKai.MKA1.Types.Requests
 
         [JsonProperty("scimActive", NullValueHandling = NullValueHandling.Include)]
         public bool? ScimActive { get; set; }
+
+        [JsonProperty("customRoles")]
+        public List<ListOrgMembersCustomRole> CustomRoles { get; set; } = default!;
+
+        [JsonProperty("scopes")]
+        public List<string> Scopes { get; set; } = default!;
 
         [JsonProperty("user")]
         public ListOrgMembersUser User { get; set; } = default!;

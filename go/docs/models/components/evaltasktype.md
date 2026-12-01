@@ -26,3 +26,4 @@ value := components.EvalTaskTypeClassification
 | `EvalTaskTypeCustom`             | custom                           |
 | `EvalTaskTypeTranscription`      | transcription                    |
 | `EvalTaskTypeEmbedding`          | embedding                        |
+| `EvalTaskTypeRedTeam`            | red_team                         |

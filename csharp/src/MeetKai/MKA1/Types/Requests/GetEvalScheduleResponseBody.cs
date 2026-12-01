@@ -38,6 +38,18 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("suite_version", NullValueHandling = NullValueHandling.Include)]
         public long? SuiteVersion { get; set; }
 
+        /// <summary>
+        /// When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+        /// </summary>
+        [JsonProperty("trigger_mode")]
+        public EvalScheduleTriggerMode TriggerMode { get; set; } = default!;
+
+        /// <summary>
+        /// Saved agent ID whose new configuration versions trigger this schedule when trigger_mode is 'on_agent_version' or 'both'.
+        /// </summary>
+        [JsonProperty("trigger_agent_id", NullValueHandling = NullValueHandling.Include)]
+        public string? TriggerAgentId { get; set; }
+
         [JsonProperty("cron", NullValueHandling = NullValueHandling.Include)]
         public string? Cron { get; set; }
 
@@ -87,7 +99,7 @@ namespace MeetKai.MKA1.Types.Requests
         public long? NextRunAt { get; set; }
 
         /// <summary>
-        /// True when the schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. Null when Temporal could not be reached. It reads only Temporal's schedule state, so a schedule whose fires fail to start runs stays false; see last_run_status.
+        /// True when a cadence-backed schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. False for on_agent_version-only schedules. Null when Temporal could not be reached.
         /// </summary>
         [JsonProperty("stalled", NullValueHandling = NullValueHandling.Include)]
         public bool? Stalled { get; set; }

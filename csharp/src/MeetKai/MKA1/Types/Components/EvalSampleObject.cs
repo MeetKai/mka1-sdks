@@ -68,6 +68,12 @@ namespace MeetKai.MKA1.Types.Components
         public Dictionary<string, object>? Judge { get; set; }
 
         /// <summary>
+        /// Compact execution trace captured from the candidate response (refusal, guardrail trigger, and tool calls).
+        /// </summary>
+        [JsonProperty("candidate_trace")]
+        public CandidateTrace? CandidateTrace { get; set; } = null;
+
+        /// <summary>
         /// The exception that ended this sample, if any. For a harness trial this also carries an agent timeout — which is still a *scored* trial, so do not read a non-null `error` here as an unscored one; check `status` and `scores`.
         /// </summary>
         [JsonProperty("error", NullValueHandling = NullValueHandling.Include)]

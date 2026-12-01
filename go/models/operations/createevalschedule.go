@@ -588,7 +588,7 @@ func (c *CreateEvalScheduleGeneration) GetAdditionalProperties() map[string]any 
 
 // CreateEvalScheduleRun - Persisted schedule run configuration. Unknown stored fields remain readable without becoming supported execution controls.
 type CreateEvalScheduleRun struct {
-	Models                      []string                      `json:"models"`
+	Models                      []string                      `json:"models,omitzero"`
 	TaskIds                     []string                      `json:"task_ids,omitzero"`
 	JudgeModel                  *string                       `json:"judge_model,omitzero"`
 	EmbeddingModel              *string                       `json:"embedding_model,omitzero"`
@@ -614,7 +614,7 @@ func (c *CreateEvalScheduleRun) UnmarshalJSON(data []byte) error {
 
 func (c *CreateEvalScheduleRun) GetModels() []string {
 	if c == nil {
-		return []string{}
+		return nil
 	}
 	return c.Models
 }
@@ -693,11 +693,15 @@ func (c *CreateEvalScheduleRun) GetAdditionalProperties() map[string]any {
 type CreateEvalScheduleResponseBody struct {
 	ID string `json:"id"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object          string                               `const:"eval.schedule" json:"object"`
-	Name            string                               `json:"name"`
-	Description     *string                              `json:"description"`
-	SuiteID         string                               `json:"suite_id"`
-	SuiteVersion    *int64                               `json:"suite_version"`
+	object       string  `const:"eval.schedule" json:"object"`
+	Name         string  `json:"name"`
+	Description  *string `json:"description"`
+	SuiteID      string  `json:"suite_id"`
+	SuiteVersion *int64  `json:"suite_version"`
+	// When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+	TriggerMode components.EvalScheduleTriggerMode `json:"trigger_mode"`
+	// Saved agent ID whose new configuration versions trigger this schedule when trigger_mode is 'on_agent_version' or 'both'.
+	TriggerAgentID  *string                              `json:"trigger_agent_id"`
 	Cron            *string                              `json:"cron"`
 	IntervalSeconds *int64                               `json:"interval_seconds"`
 	Timezone        string                               `json:"timezone"`
@@ -714,7 +718,7 @@ type CreateEvalScheduleResponseBody struct {
 	LastRunStatus *string               `json:"last_run_status"`
 	// Next scheduled fire time from Temporal, when resolvable.
 	NextRunAt *int64 `json:"next_run_at"`
-	// True when the schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. Null when Temporal could not be reached. It reads only Temporal's schedule state, so a schedule whose fires fail to start runs stays false; see last_run_status.
+	// True when a cadence-backed schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. False for on_agent_version-only schedules. Null when Temporal could not be reached.
 	Stalled   *bool `json:"stalled"`
 	CreatedAt int64 `json:"created_at"`
 	UpdatedAt int64 `json:"updated_at"`
@@ -768,6 +772,20 @@ func (c *CreateEvalScheduleResponseBody) GetSuiteVersion() *int64 {
 		return nil
 	}
 	return c.SuiteVersion
+}
+
+func (c *CreateEvalScheduleResponseBody) GetTriggerMode() components.EvalScheduleTriggerMode {
+	if c == nil {
+		return components.EvalScheduleTriggerMode("")
+	}
+	return c.TriggerMode
+}
+
+func (c *CreateEvalScheduleResponseBody) GetTriggerAgentID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.TriggerAgentID
 }
 
 func (c *CreateEvalScheduleResponseBody) GetCron() *string {

@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.11.238 — 2026-12-01
+### Other changes
+* `Sdk.Llm.Evals.GetRedTeamCatalog()`: Added
+* `Sdk.Llm.Evals.CreateRedTeamSuite()`: Added
+* `Sdk.Llm.Evals.CreateSuite()`: `request.body.Manifest.Tasks[]` Changed
+* `Sdk.Llm.Evals.CreateSuiteVersion()`: `request.body.Manifest.Tasks[]` Changed
+* `Sdk.Llm.Evals.ListSamples()`: `response.data[].CandidateTrace` Added
+* `Sdk.Llm.Evals.CreateSchedule()`:
+  * `request.body.TriggerMode` Added
+  * `response` Changed
+* `Sdk.Llm.Evals.ListSchedules()`: `response.data[]` Changed
+* `Sdk.Llm.Evals.GetSchedule()`: `response` Changed
+* `Sdk.Llm.Evals.UpdateSchedule()`:
+  * `request.body.TriggerMode` Added
+  * `response` Changed
+* `Sdk.Llm.Evals.TriggerSchedule()`: `response` Changed
+
+## v0.11.237 — 2026-11-30
+### Other changes
+* `Sdk.Auth.Orgs.ListRoles()`: Added
+* `Sdk.Auth.Orgs.CreateRole()`: Added
+* `Sdk.Auth.Orgs.UpdateRole()`: Added
+* `Sdk.Auth.Orgs.DeleteRole()`: Added
+* `Sdk.Auth.Orgs.SetMemberRoles()`: Added
+* `Sdk.Auth.Orgs.GetMe()`: Added
+* `Sdk.Auth.Orgs.ListMembers()`: `response.members[]` Changed
+* `Sdk.Auth.Orgs.UpdateMember()`: `response.member` Changed
+
 ## v0.11.236 — 2026-11-30
 ### Other changes
 * `Sdk.Llm.Audio.Transcribe()`: Added

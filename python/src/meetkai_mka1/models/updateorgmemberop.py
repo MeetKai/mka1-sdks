@@ -18,7 +18,7 @@ from meetkai_mka1.utils import (
 )
 import pydantic
 from pydantic import model_serializer
-from typing import Literal, Optional
+from typing import List, Literal, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -147,6 +147,17 @@ class UpdateOrgMemberRequest(BaseModel):
         return m
 
 
+class UpdateOrgMemberCustomRoleTypedDict(TypedDict):
+    id: str
+    name: str
+
+
+class UpdateOrgMemberCustomRole(BaseModel):
+    id: str
+
+    name: str
+
+
 class UpdateOrgMemberUserTypedDict(TypedDict):
     id: str
     email: str
@@ -196,6 +207,8 @@ class UpdateOrgMemberMemberTypedDict(TypedDict):
     created_at: str
     scim_managed: bool
     scim_active: Nullable[bool]
+    custom_roles: List[UpdateOrgMemberCustomRoleTypedDict]
+    scopes: List[str]
     user: UpdateOrgMemberUserTypedDict
 
 
@@ -213,6 +226,12 @@ class UpdateOrgMemberMember(BaseModel):
     scim_managed: Annotated[bool, pydantic.Field(alias="scimManaged")]
 
     scim_active: Annotated[Nullable[bool], pydantic.Field(alias="scimActive")]
+
+    custom_roles: Annotated[
+        List[UpdateOrgMemberCustomRole], pydantic.Field(alias="customRoles")
+    ]
+
+    scopes: List[str]
 
     user: UpdateOrgMemberUser
 

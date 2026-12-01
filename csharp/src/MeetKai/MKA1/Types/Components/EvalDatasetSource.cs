@@ -14,12 +14,13 @@ namespace MeetKai.MKA1.Types.Components
     using System;
 
     /// <summary>
-    /// Dataset source. Inferred from file_id or path when omitted.
+    /// Dataset source. Inferred from file_id, path, or red_team_category when omitted.
     /// </summary>
     public enum EvalDatasetSource
     {
         [JsonProperty("file")] File,
         [JsonProperty("huggingface")] Huggingface,
+        [JsonProperty("red_team")] RedTeam,
     }
 
     public static class EvalDatasetSourceExtension

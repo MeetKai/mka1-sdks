@@ -132,6 +132,17 @@ class ListOrgMembersRequest(BaseModel):
         return m
 
 
+class ListOrgMembersCustomRoleTypedDict(TypedDict):
+    id: str
+    name: str
+
+
+class ListOrgMembersCustomRole(BaseModel):
+    id: str
+
+    name: str
+
+
 class ListOrgMembersUserTypedDict(TypedDict):
     id: str
     email: str
@@ -181,6 +192,8 @@ class ListOrgMembersMemberTypedDict(TypedDict):
     created_at: str
     scim_managed: bool
     scim_active: Nullable[bool]
+    custom_roles: List[ListOrgMembersCustomRoleTypedDict]
+    scopes: List[str]
     user: ListOrgMembersUserTypedDict
 
 
@@ -198,6 +211,12 @@ class ListOrgMembersMember(BaseModel):
     scim_managed: Annotated[bool, pydantic.Field(alias="scimManaged")]
 
     scim_active: Annotated[Nullable[bool], pydantic.Field(alias="scimActive")]
+
+    custom_roles: Annotated[
+        List[ListOrgMembersCustomRole], pydantic.Field(alias="customRoles")
+    ]
+
+    scopes: List[str]
 
     user: ListOrgMembersUser
 

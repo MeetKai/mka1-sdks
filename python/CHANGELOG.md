@@ -1,5 +1,33 @@
 # Changelog
 
+## v0.12.210 — 2026-12-01
+### Other changes
+* `sdk.llm.evals.get_red_team_catalog()`: Added
+* `sdk.llm.evals.create_red_team_suite()`: Added
+* `sdk.llm.evals.create_suite()`: `request.manifest.tasks[]` Changed
+* `sdk.llm.evals.create_suite_version()`: `request.manifest.tasks[]` Changed
+* `sdk.llm.evals.list_samples()`: `response.data[].candidate_trace` Added
+* `sdk.llm.evals.create_schedule()`:
+  * `request.trigger_mode` Added
+  * `response` Changed
+* `sdk.llm.evals.list_schedules()`: `response.data[]` Changed
+* `sdk.llm.evals.get_schedule()`: `response` Changed
+* `sdk.llm.evals.update_schedule()`:
+  * `request.trigger_mode` Added
+  * `response` Changed
+* `sdk.llm.evals.trigger_schedule()`: `response` Changed
+
+## v0.12.209 — 2026-11-30
+### Other changes
+* `sdk.auth.orgs.list_roles()`: Added
+* `sdk.auth.orgs.create_role()`: Added
+* `sdk.auth.orgs.update_role()`: Added
+* `sdk.auth.orgs.delete_role()`: Added
+* `sdk.auth.orgs.set_member_roles()`: Added
+* `sdk.auth.orgs.get_me()`: Added
+* `sdk.auth.orgs.list_members()`: `response.members[]` Changed
+* `sdk.auth.orgs.update_member()`: `response.member` Changed
+
 ## v0.12.208 — 2026-11-30
 ### Other changes
 * `sdk.llm.audio.transcribe()`: Added

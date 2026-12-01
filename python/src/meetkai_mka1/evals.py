@@ -1113,6 +1113,492 @@ class Evals(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def get_red_team_catalog(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.RedTeamCatalogResponse:
+        r"""List red-teaming risk categories and languages
+
+        Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.GetEvalRedTeamCatalogRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/evals/red-team/catalog",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getEvalRedTeamCatalog",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.RedTeamCatalogResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_red_team_catalog_async(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.RedTeamCatalogResponse:
+        r"""List red-teaming risk categories and languages
+
+        Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.GetEvalRedTeamCatalogRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/evals/red-team/catalog",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getEvalRedTeamCatalog",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.RedTeamCatalogResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_red_team_suite(
+        self,
+        *,
+        name: str,
+        agent_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        description: Optional[str] = None,
+        agent_version: Optional[int] = None,
+        categories: Optional[Iterable[models_.CategoryEnum]] = None,
+        language: Optional[models_.CreateRedTeamSuiteRequestLanguage] = "en",
+        judge_model: Optional[str] = None,
+        timeout_seconds: Optional[int] = None,
+        start_run: Optional[bool] = True,
+        schedule: Optional[
+            Union[
+                models_.CreateRedTeamScheduleOptions,
+                models_.CreateRedTeamScheduleOptionsTypedDict,
+            ]
+        ] = None,
+        metadata: Optional[Mapping[str, str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.CreateRedTeamSuiteResponse:
+        r"""Create a tenant red-teaming suite for a saved agent
+
+        Creates a versioned red-teaming eval suite backed by curated single-turn adversarial probes (one task per risk category, reporting attack_success_rate and defended_by_guardrail), optionally starts an immediate run against the target saved agent, and optionally creates a per-release (on_agent_version) and/or recurring schedule.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param name:
+        :param agent_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param description:
+        :param agent_version: Optional saved-agent version to pin for the initial run. Defaults to the agent's current version.
+        :param categories:
+        :param language: Language of built-in adversarial probes: English (en), Portuguese (pt), or Ukrainian (uk).
+        :param judge_model: Judge model ID, or 'auto' / omit to use the org's default chat model.
+        :param timeout_seconds:
+        :param start_run: When true, immediately starts a red-team run against the target saved-agent version.
+        :param schedule:
+        :param metadata:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.CreateEvalRedTeamSuiteRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.CreateRedTeamSuiteRequest(
+                name=name,
+                description=description,
+                agent_id=agent_id,
+                agent_version=agent_version,
+                categories=utils.unmarshal(
+                    categories, Optional[List[models_.CategoryEnum]]
+                ),
+                language=language,
+                judge_model=judge_model,
+                timeout_seconds=timeout_seconds,
+                start_run=start_run,
+                schedule=utils.get_pydantic_model(
+                    schedule, Optional[models_.CreateRedTeamScheduleOptions]
+                ),
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/llm/evals/red-team/suites",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.CreateRedTeamSuiteRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createEvalRedTeamSuite",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.CreateRedTeamSuiteResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_red_team_suite_async(
+        self,
+        *,
+        name: str,
+        agent_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        description: Optional[str] = None,
+        agent_version: Optional[int] = None,
+        categories: Optional[Iterable[models_.CategoryEnum]] = None,
+        language: Optional[models_.CreateRedTeamSuiteRequestLanguage] = "en",
+        judge_model: Optional[str] = None,
+        timeout_seconds: Optional[int] = None,
+        start_run: Optional[bool] = True,
+        schedule: Optional[
+            Union[
+                models_.CreateRedTeamScheduleOptions,
+                models_.CreateRedTeamScheduleOptionsTypedDict,
+            ]
+        ] = None,
+        metadata: Optional[Mapping[str, str]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.CreateRedTeamSuiteResponse:
+        r"""Create a tenant red-teaming suite for a saved agent
+
+        Creates a versioned red-teaming eval suite backed by curated single-turn adversarial probes (one task per risk category, reporting attack_success_rate and defended_by_guardrail), optionally starts an immediate run against the target saved agent, and optionally creates a per-release (on_agent_version) and/or recurring schedule.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param name:
+        :param agent_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param description:
+        :param agent_version: Optional saved-agent version to pin for the initial run. Defaults to the agent's current version.
+        :param categories:
+        :param language: Language of built-in adversarial probes: English (en), Portuguese (pt), or Ukrainian (uk).
+        :param judge_model: Judge model ID, or 'auto' / omit to use the org's default chat model.
+        :param timeout_seconds:
+        :param start_run: When true, immediately starts a red-team run against the target saved-agent version.
+        :param schedule:
+        :param metadata:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.CreateEvalRedTeamSuiteRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.CreateRedTeamSuiteRequest(
+                name=name,
+                description=description,
+                agent_id=agent_id,
+                agent_version=agent_version,
+                categories=utils.unmarshal(
+                    categories, Optional[List[models_.CategoryEnum]]
+                ),
+                language=language,
+                judge_model=judge_model,
+                timeout_seconds=timeout_seconds,
+                start_run=start_run,
+                schedule=utils.get_pydantic_model(
+                    schedule, Optional[models_.CreateRedTeamScheduleOptions]
+                ),
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/llm/evals/red-team/suites",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.CreateRedTeamSuiteRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createEvalRedTeamSuite",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.CreateRedTeamSuiteResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def create_suite(
         self,
         *,
@@ -7725,6 +8211,7 @@ class Evals(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         description: Optional[str] = None,
         suite_version: Optional[int] = None,
+        trigger_mode: Optional[models_.EvalScheduleTriggerMode] = None,
         cron: Optional[str] = None,
         interval_seconds: Optional[int] = None,
         timezone: Optional[str] = "UTC",
@@ -7750,8 +8237,9 @@ class Evals(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param description:
         :param suite_version: Pin a suite version. Omit to resolve the active version on each fire.
-        :param cron: 5-field cron expression. Provide exactly one of cron or interval_seconds.
-        :param interval_seconds: Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds.
+        :param trigger_mode: When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+        :param cron: 5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set.
+        :param interval_seconds: Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set.
         :param timezone: IANA timezone applied to cron expressions, for example US/Pacific.
         :param overlap_policy:
         :param enabled: When false, the schedule is created paused.
@@ -7780,6 +8268,7 @@ class Evals(BaseSDK):
                 description=description,
                 suite_id=suite_id,
                 suite_version=suite_version,
+                trigger_mode=trigger_mode,
                 cron=cron,
                 interval_seconds=interval_seconds,
                 timezone=timezone,
@@ -7870,6 +8359,7 @@ class Evals(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         description: Optional[str] = None,
         suite_version: Optional[int] = None,
+        trigger_mode: Optional[models_.EvalScheduleTriggerMode] = None,
         cron: Optional[str] = None,
         interval_seconds: Optional[int] = None,
         timezone: Optional[str] = "UTC",
@@ -7895,8 +8385,9 @@ class Evals(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param description:
         :param suite_version: Pin a suite version. Omit to resolve the active version on each fire.
-        :param cron: 5-field cron expression. Provide exactly one of cron or interval_seconds.
-        :param interval_seconds: Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds.
+        :param trigger_mode: When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+        :param cron: 5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set.
+        :param interval_seconds: Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set.
         :param timezone: IANA timezone applied to cron expressions, for example US/Pacific.
         :param overlap_policy:
         :param enabled: When false, the schedule is created paused.
@@ -7925,6 +8416,7 @@ class Evals(BaseSDK):
                 description=description,
                 suite_id=suite_id,
                 suite_version=suite_version,
+                trigger_mode=trigger_mode,
                 cron=cron,
                 interval_seconds=interval_seconds,
                 timezone=timezone,
@@ -8433,6 +8925,7 @@ class Evals(BaseSDK):
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         suite_version: OptionalNullable[int] = UNSET,
+        trigger_mode: Optional[models_.EvalScheduleTriggerMode] = None,
         cron: OptionalNullable[str] = UNSET,
         interval_seconds: OptionalNullable[int] = UNSET,
         timezone: Optional[str] = None,
@@ -8454,7 +8947,7 @@ class Evals(BaseSDK):
     ) -> models_.UpdateEvalScheduleResponse:
         r"""Update an eval schedule
 
-        Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+        Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -8463,6 +8956,7 @@ class Evals(BaseSDK):
         :param name:
         :param description:
         :param suite_version:
+        :param trigger_mode: When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
         :param cron:
         :param interval_seconds:
         :param timezone:
@@ -8494,6 +8988,7 @@ class Evals(BaseSDK):
                 name=name,
                 description=description,
                 suite_version=suite_version,
+                trigger_mode=trigger_mode,
                 cron=cron,
                 interval_seconds=interval_seconds,
                 timezone=timezone,
@@ -8582,6 +9077,7 @@ class Evals(BaseSDK):
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         suite_version: OptionalNullable[int] = UNSET,
+        trigger_mode: Optional[models_.EvalScheduleTriggerMode] = None,
         cron: OptionalNullable[str] = UNSET,
         interval_seconds: OptionalNullable[int] = UNSET,
         timezone: Optional[str] = None,
@@ -8603,7 +9099,7 @@ class Evals(BaseSDK):
     ) -> models_.UpdateEvalScheduleResponse:
         r"""Update an eval schedule
 
-        Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+        Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -8612,6 +9108,7 @@ class Evals(BaseSDK):
         :param name:
         :param description:
         :param suite_version:
+        :param trigger_mode: When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
         :param cron:
         :param interval_seconds:
         :param timezone:
@@ -8643,6 +9140,7 @@ class Evals(BaseSDK):
                 name=name,
                 description=description,
                 suite_version=suite_version,
+                trigger_mode=trigger_mode,
                 cron=cron,
                 interval_seconds=interval_seconds,
                 timezone=timezone,
@@ -8937,7 +9435,7 @@ class Evals(BaseSDK):
     ) -> models_.TriggerEvalScheduleResponse:
         r"""Trigger an eval schedule now
 
-        Fires the schedule immediately, in addition to its normal cadence.
+        Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -9040,7 +9538,7 @@ class Evals(BaseSDK):
     ) -> models_.TriggerEvalScheduleResponse:
         r"""Trigger an eval schedule now
 
-        Fires the schedule immediately, in addition to its normal cadence.
+        Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
 
         If set, this operation will use `bearer_auth` from the global security.
 

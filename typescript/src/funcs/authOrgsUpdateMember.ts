@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Change an organization member's role
  *
  * @remarks
- * Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint.
+ * Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
  */
 export function authOrgsUpdateMember(
   client: SDKCore,

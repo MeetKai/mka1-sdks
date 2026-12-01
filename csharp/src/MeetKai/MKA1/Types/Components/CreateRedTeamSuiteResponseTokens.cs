@@ -13,10 +13,13 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
 
     /// <summary>
-    /// Summed over the run's trials. Each field is null when no trial reported it.
+    /// Token totals for the run, summed over its samples when it finalized. Each is null when nothing reported that figure, which is a different fact from zero and must not render as free.
     /// </summary>
-    public class Tokens
+    public class CreateRedTeamSuiteResponseTokens
     {
+        /// <summary>
+        /// Prompt tokens over the run's samples, `cached` included.
+        /// </summary>
         [JsonProperty("input", NullValueHandling = NullValueHandling.Include)]
         public long? Input { get; set; }
 
@@ -24,13 +27,13 @@ namespace MeetKai.MKA1.Types.Components
         public long? Output { get; set; }
 
         /// <summary>
-        /// Share of `input` served from the provider's prompt cache.
+        /// The share of `input` the provider served from its prompt cache. Can exceed `input` on an older harness import, where the two numbers came from different accountings — treat the pair as inconsistent rather than deriving a hit rate from it.
         /// </summary>
         [JsonProperty("cached", NullValueHandling = NullValueHandling.Include)]
         public long? Cached { get; set; }
 
         /// <summary>
-        /// Reasoning tokens inside `output`, over the samples whose provider reported the split.
+        /// Reasoning tokens inside `output`, summed over the samples whose provider reported the split. Null when none did; the per-task figures in `metrics.by_task` estimate the split from the stored text in that case.
         /// </summary>
         [JsonProperty("reasoning", NullValueHandling = NullValueHandling.Include)]
         public long? Reasoning { get; set; }

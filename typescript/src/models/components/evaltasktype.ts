@@ -18,6 +18,7 @@ export const EvalTaskType = {
   Custom: "custom",
   Transcription: "transcription",
   Embedding: "embedding",
+  RedTeam: "red_team",
 } as const;
 export type EvalTaskType = ClosedEnum<typeof EvalTaskType>;
 

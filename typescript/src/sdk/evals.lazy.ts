@@ -106,6 +106,46 @@ const llmEvalsListErrorAnalyzers =
       ),
     )) as typeof import("../funcs/llmEvalsListErrorAnalyzers.js").llmEvalsListErrorAnalyzers;
 
+let llmEvalsGetRedTeamCatalog$module:
+  | Promise<typeof import("../funcs/llmEvalsGetRedTeamCatalog.js")>
+  | undefined;
+const llmEvalsGetRedTeamCatalog =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsGetRedTeamCatalog.js").llmEvalsGetRedTeamCatalog
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsGetRedTeamCatalog$module ??= import(
+        "../funcs/llmEvalsGetRedTeamCatalog.js"
+      ).catch((error: unknown) => {
+        llmEvalsGetRedTeamCatalog$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsGetRedTeamCatalog(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsGetRedTeamCatalog.js").llmEvalsGetRedTeamCatalog;
+
+let llmEvalsCreateRedTeamSuite$module:
+  | Promise<typeof import("../funcs/llmEvalsCreateRedTeamSuite.js")>
+  | undefined;
+const llmEvalsCreateRedTeamSuite =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsCreateRedTeamSuite.js").llmEvalsCreateRedTeamSuite
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsCreateRedTeamSuite$module ??= import(
+        "../funcs/llmEvalsCreateRedTeamSuite.js"
+      ).catch((error: unknown) => {
+        llmEvalsCreateRedTeamSuite$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsCreateRedTeamSuite(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsCreateRedTeamSuite.js").llmEvalsCreateRedTeamSuite;
+
 let llmEvalsCreateSuite$module:
   | Promise<typeof import("../funcs/llmEvalsCreateSuite.js")>
   | undefined;
@@ -853,6 +893,40 @@ export class Evals extends ClientSDK {
   }
 
   /**
+   * List red-teaming risk categories and languages
+   *
+   * @remarks
+   * Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
+   */
+  async getRedTeamCatalog(
+    request: operations.GetEvalRedTeamCatalogRequest,
+    options?: RequestOptions,
+  ): Promise<components.RedTeamCatalogResponse> {
+    return unwrapAsync(llmEvalsGetRedTeamCatalog(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a tenant red-teaming suite for a saved agent
+   *
+   * @remarks
+   * Creates a versioned red-teaming eval suite backed by curated single-turn adversarial probes (one task per risk category, reporting attack_success_rate and defended_by_guardrail), optionally starts an immediate run against the target saved agent, and optionally creates a per-release (on_agent_version) and/or recurring schedule.
+   */
+  async createRedTeamSuite(
+    request: operations.CreateEvalRedTeamSuiteRequest,
+    options?: RequestOptions,
+  ): Promise<components.CreateRedTeamSuiteResponse> {
+    return unwrapAsync(llmEvalsCreateRedTeamSuite(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create an eval suite
    *
    * @remarks
@@ -1400,7 +1474,7 @@ export class Evals extends ClientSDK {
    * Update an eval schedule
    *
    * @remarks
-   * Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+   * Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
    */
   async updateSchedule(
     request: operations.UpdateEvalScheduleRequest,
@@ -1434,7 +1508,7 @@ export class Evals extends ClientSDK {
    * Trigger an eval schedule now
    *
    * @remarks
-   * Fires the schedule immediately, in addition to its normal cadence.
+   * Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
    */
   async triggerSchedule(
     request: operations.TriggerEvalScheduleRequest,

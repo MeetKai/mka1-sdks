@@ -25,6 +25,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("suite_version")]
         public long? SuiteVersion { get; set; } = null;
 
+        /// <summary>
+        /// When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+        /// </summary>
+        [JsonProperty("trigger_mode")]
+        public EvalScheduleTriggerMode? TriggerMode { get; set; }
+
         [JsonProperty("cron")]
         public string? Cron { get; set; } = null;
 

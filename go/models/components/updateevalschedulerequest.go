@@ -8,9 +8,11 @@ import (
 )
 
 type UpdateEvalScheduleRequest struct {
-	Name            *string                                   `json:"name,omitzero"`
-	Description     optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
-	SuiteVersion    optionalnullable.OptionalNullable[int64]  `json:"suite_version,omitzero"`
+	Name         *string                                   `json:"name,omitzero"`
+	Description  optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
+	SuiteVersion optionalnullable.OptionalNullable[int64]  `json:"suite_version,omitzero"`
+	// When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+	TriggerMode     *EvalScheduleTriggerMode                  `json:"trigger_mode,omitzero"`
 	Cron            optionalnullable.OptionalNullable[string] `json:"cron,omitzero"`
 	IntervalSeconds optionalnullable.OptionalNullable[int64]  `json:"interval_seconds,omitzero"`
 	Timezone        *string                                   `json:"timezone,omitzero"`
@@ -52,6 +54,13 @@ func (u *UpdateEvalScheduleRequest) GetSuiteVersion() optionalnullable.OptionalN
 		return nil
 	}
 	return u.SuiteVersion
+}
+
+func (u *UpdateEvalScheduleRequest) GetTriggerMode() *EvalScheduleTriggerMode {
+	if u == nil {
+		return nil
+	}
+	return u.TriggerMode
 }
 
 func (u *UpdateEvalScheduleRequest) GetCron() optionalnullable.OptionalNullable[string] {

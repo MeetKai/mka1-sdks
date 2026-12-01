@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * Update an eval schedule
  *
  * @remarks
- * Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+ * Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

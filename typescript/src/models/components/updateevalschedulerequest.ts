@@ -18,11 +18,20 @@ import {
   EvalScheduleRunRequestConfig$Outbound,
   EvalScheduleRunRequestConfig$outboundSchema,
 } from "./evalschedulerunrequestconfig.js";
+import {
+  EvalScheduleTriggerMode,
+  EvalScheduleTriggerMode$inboundSchema,
+  EvalScheduleTriggerMode$outboundSchema,
+} from "./evalscheduletriggermode.js";
 
 export type UpdateEvalScheduleRequest = {
   name?: string | undefined;
   description?: string | null | undefined;
   suiteVersion?: number | null | undefined;
+  /**
+   * When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+   */
+  triggerMode?: EvalScheduleTriggerMode | undefined;
   cron?: string | null | undefined;
   intervalSeconds?: number | null | undefined;
   timezone?: string | undefined;
@@ -44,6 +53,7 @@ export const UpdateEvalScheduleRequest$inboundSchema: z.ZodType<
     name: z.string().optional(),
     description: z.nullable(z.string()).optional(),
     suite_version: z.nullable(z.number().int()).optional(),
+    trigger_mode: EvalScheduleTriggerMode$inboundSchema.optional(),
     cron: z.nullable(z.string()).optional(),
     interval_seconds: z.nullable(z.number().int()).optional(),
     timezone: z.string().optional(),
@@ -56,6 +66,7 @@ export const UpdateEvalScheduleRequest$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "suite_version": "suiteVersion",
+      "trigger_mode": "triggerMode",
       "interval_seconds": "intervalSeconds",
       "overlap_policy": "overlapPolicy",
       "webhook_url": "webhookUrl",
@@ -68,6 +79,7 @@ export type UpdateEvalScheduleRequest$Outbound = {
   name?: string | undefined;
   description?: string | null | undefined;
   suite_version?: number | null | undefined;
+  trigger_mode?: string | undefined;
   cron?: string | null | undefined;
   interval_seconds?: number | null | undefined;
   timezone?: string | undefined;
@@ -89,6 +101,7 @@ export const UpdateEvalScheduleRequest$outboundSchema: z.ZodType<
     name: z.string().optional(),
     description: z.nullable(z.string()).optional(),
     suiteVersion: z.nullable(z.number().int()).optional(),
+    triggerMode: EvalScheduleTriggerMode$outboundSchema.optional(),
     cron: z.nullable(z.string()).optional(),
     intervalSeconds: z.nullable(z.number().int()).optional(),
     timezone: z.string().optional(),
@@ -101,6 +114,7 @@ export const UpdateEvalScheduleRequest$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       suiteVersion: "suite_version",
+      triggerMode: "trigger_mode",
       intervalSeconds: "interval_seconds",
       overlapPolicy: "overlap_policy",
       webhookUrl: "webhook_url",

@@ -86,7 +86,7 @@ export type CreateEvalScheduleGeneration = {
  * Persisted schedule run configuration. Unknown stored fields remain readable without becoming supported execution controls.
  */
 export type Run = {
-  models: Array<string>;
+  models?: Array<string> | undefined;
   taskIds?: Array<string> | undefined;
   judgeModel?: string | undefined;
   embeddingModel?: string | undefined;
@@ -109,6 +109,14 @@ export type CreateEvalScheduleResponseBody = {
   description: string | null;
   suiteId: string;
   suiteVersion: number | null;
+  /**
+   * When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+   */
+  triggerMode: components.EvalScheduleTriggerMode;
+  /**
+   * Saved agent ID whose new configuration versions trigger this schedule when trigger_mode is 'on_agent_version' or 'both'.
+   */
+  triggerAgentId: string | null;
   cron: string | null;
   intervalSeconds: number | null;
   timezone: string;
@@ -132,7 +140,7 @@ export type CreateEvalScheduleResponseBody = {
    */
   nextRunAt: number | null;
   /**
-   * True when the schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. Null when Temporal could not be reached. It reads only Temporal's schedule state, so a schedule whose fires fail to start runs stays false; see last_run_status.
+   * True when a cadence-backed schedule is enabled but Temporal will not fire it: its Temporal schedule is missing, paused, or has no next fire time. False for on_agent_version-only schedules. Null when Temporal could not be reached.
    */
   stalled: boolean | null;
   createdAt: number;
@@ -478,7 +486,7 @@ export const Run$inboundSchema: z.ZodType<Run, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     collectExtraKeys$(
       z.object({
-        models: z.array(z.string()),
+        models: z.array(z.string()).optional(),
         task_ids: z.array(z.string()).optional(),
         judge_model: z.string().optional(),
         embedding_model: z.string().optional(),
@@ -506,7 +514,7 @@ export const Run$inboundSchema: z.ZodType<Run, z.ZodTypeDef, unknown> =
   );
 /** @internal */
 export type Run$Outbound = {
-  models: Array<string>;
+  models?: Array<string> | undefined;
   task_ids?: Array<string> | undefined;
   judge_model?: string | undefined;
   embedding_model?: string | undefined;
@@ -523,7 +531,7 @@ export type Run$Outbound = {
 export const Run$outboundSchema: z.ZodType<Run$Outbound, z.ZodTypeDef, Run> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      models: z.array(z.string()),
+      models: z.array(z.string()).optional(),
       taskIds: z.array(z.string()).optional(),
       judgeModel: z.string().optional(),
       embeddingModel: z.string().optional(),
@@ -578,6 +586,8 @@ export const CreateEvalScheduleResponseBody$inboundSchema: z.ZodType<
     description: z.nullable(z.string()),
     suite_id: z.string(),
     suite_version: z.nullable(z.number().int()),
+    trigger_mode: components.EvalScheduleTriggerMode$inboundSchema,
+    trigger_agent_id: z.nullable(z.string()),
     cron: z.nullable(z.string()),
     interval_seconds: z.nullable(z.number().int()),
     timezone: z.string(),
@@ -598,6 +608,8 @@ export const CreateEvalScheduleResponseBody$inboundSchema: z.ZodType<
     return remap$(v, {
       "suite_id": "suiteId",
       "suite_version": "suiteVersion",
+      "trigger_mode": "triggerMode",
+      "trigger_agent_id": "triggerAgentId",
       "interval_seconds": "intervalSeconds",
       "overlap_policy": "overlapPolicy",
       "webhook_url": "webhookUrl",
@@ -619,6 +631,8 @@ export type CreateEvalScheduleResponseBody$Outbound = {
   description: string | null;
   suite_id: string;
   suite_version: number | null;
+  trigger_mode: string;
+  trigger_agent_id: string | null;
   cron: string | null;
   interval_seconds: number | null;
   timezone: string;
@@ -650,6 +664,8 @@ export const CreateEvalScheduleResponseBody$outboundSchema: z.ZodType<
     description: z.nullable(z.string()),
     suiteId: z.string(),
     suiteVersion: z.nullable(z.number().int()),
+    triggerMode: components.EvalScheduleTriggerMode$outboundSchema,
+    triggerAgentId: z.nullable(z.string()),
     cron: z.nullable(z.string()),
     intervalSeconds: z.nullable(z.number().int()),
     timezone: z.string(),
@@ -670,6 +686,8 @@ export const CreateEvalScheduleResponseBody$outboundSchema: z.ZodType<
     return remap$(v, {
       suiteId: "suite_id",
       suiteVersion: "suite_version",
+      triggerMode: "trigger_mode",
+      triggerAgentId: "trigger_agent_id",
       intervalSeconds: "interval_seconds",
       overlapPolicy: "overlap_policy",
       webhookUrl: "webhook_url",

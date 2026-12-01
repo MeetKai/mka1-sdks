@@ -5,6 +5,7 @@
 import { llmEvalsAppendAgentTrials } from "../funcs/llmEvalsAppendAgentTrials.js";
 import { llmEvalsCancelRun } from "../funcs/llmEvalsCancelRun.js";
 import { llmEvalsCreateErrorAnalysis } from "../funcs/llmEvalsCreateErrorAnalysis.js";
+import { llmEvalsCreateRedTeamSuite } from "../funcs/llmEvalsCreateRedTeamSuite.js";
 import { llmEvalsCreateRun } from "../funcs/llmEvalsCreateRun.js";
 import { llmEvalsCreateSchedule } from "../funcs/llmEvalsCreateSchedule.js";
 import { llmEvalsCreateSuite } from "../funcs/llmEvalsCreateSuite.js";
@@ -17,6 +18,7 @@ import { llmEvalsDeleteSuite } from "../funcs/llmEvalsDeleteSuite.js";
 import { llmEvalsDeleteSuiteShare } from "../funcs/llmEvalsDeleteSuiteShare.js";
 import { llmEvalsGetArtifacts } from "../funcs/llmEvalsGetArtifacts.js";
 import { llmEvalsGetErrorAnalysis } from "../funcs/llmEvalsGetErrorAnalysis.js";
+import { llmEvalsGetRedTeamCatalog } from "../funcs/llmEvalsGetRedTeamCatalog.js";
 import { llmEvalsGetRun } from "../funcs/llmEvalsGetRun.js";
 import { llmEvalsGetRunOverview } from "../funcs/llmEvalsGetRunOverview.js";
 import { llmEvalsGetSampleAudio } from "../funcs/llmEvalsGetSampleAudio.js";
@@ -128,6 +130,40 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.EvalErrorAnalyzerList> {
     return unwrapAsync(llmEvalsListErrorAnalyzers(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List red-teaming risk categories and languages
+   *
+   * @remarks
+   * Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
+   */
+  async getRedTeamCatalog(
+    request: operations.GetEvalRedTeamCatalogRequest,
+    options?: RequestOptions,
+  ): Promise<components.RedTeamCatalogResponse> {
+    return unwrapAsync(llmEvalsGetRedTeamCatalog(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a tenant red-teaming suite for a saved agent
+   *
+   * @remarks
+   * Creates a versioned red-teaming eval suite backed by curated single-turn adversarial probes (one task per risk category, reporting attack_success_rate and defended_by_guardrail), optionally starts an immediate run against the target saved agent, and optionally creates a per-release (on_agent_version) and/or recurring schedule.
+   */
+  async createRedTeamSuite(
+    request: operations.CreateEvalRedTeamSuiteRequest,
+    options?: RequestOptions,
+  ): Promise<components.CreateRedTeamSuiteResponse> {
+    return unwrapAsync(llmEvalsCreateRedTeamSuite(
       this,
       request,
       options,
@@ -682,7 +718,7 @@ export class Evals extends ClientSDK {
    * Update an eval schedule
    *
    * @remarks
-   * Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+   * Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
    */
   async updateSchedule(
     request: operations.UpdateEvalScheduleRequest,
@@ -716,7 +752,7 @@ export class Evals extends ClientSDK {
    * Trigger an eval schedule now
    *
    * @remarks
-   * Fires the schedule immediately, in addition to its normal cadence.
+   * Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
    */
   async triggerSchedule(
     request: operations.TriggerEvalScheduleRequest,

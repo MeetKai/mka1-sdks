@@ -34,6 +34,11 @@ export type UpdateOrgMemberRequest = {
   requestBody: UpdateOrgMemberRequestBody;
 };
 
+export type UpdateOrgMemberCustomRoles = {
+  id: string;
+  name: string;
+};
+
 export type UpdateOrgMemberUser = {
   id: string;
   email: string;
@@ -50,6 +55,8 @@ export type Member = {
   createdAt: string;
   scimManaged: boolean;
   scimActive: boolean | null;
+  customRoles: Array<UpdateOrgMemberCustomRoles>;
+  scopes: Array<string>;
   user: UpdateOrgMemberUser;
 };
 
@@ -221,6 +228,52 @@ export function updateOrgMemberRequestFromJSON(
 }
 
 /** @internal */
+export const UpdateOrgMemberCustomRoles$inboundSchema: z.ZodType<
+  UpdateOrgMemberCustomRoles,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+  })
+);
+/** @internal */
+export type UpdateOrgMemberCustomRoles$Outbound = {
+  id: string;
+  name: string;
+};
+
+/** @internal */
+export const UpdateOrgMemberCustomRoles$outboundSchema: z.ZodType<
+  UpdateOrgMemberCustomRoles$Outbound,
+  z.ZodTypeDef,
+  UpdateOrgMemberCustomRoles
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    name: z.string(),
+  })
+);
+
+export function updateOrgMemberCustomRolesToJSON(
+  updateOrgMemberCustomRoles: UpdateOrgMemberCustomRoles,
+): string {
+  return JSON.stringify(
+    UpdateOrgMemberCustomRoles$outboundSchema.parse(updateOrgMemberCustomRoles),
+  );
+}
+export function updateOrgMemberCustomRolesFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateOrgMemberCustomRoles, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateOrgMemberCustomRoles$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateOrgMemberCustomRoles' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateOrgMemberUser$inboundSchema: z.ZodType<
   UpdateOrgMemberUser,
   z.ZodTypeDef,
@@ -286,6 +339,10 @@ export const Member$inboundSchema: z.ZodType<Member, z.ZodTypeDef, unknown> =
       createdAt: z.string(),
       scimManaged: z.boolean(),
       scimActive: z.nullable(z.boolean()),
+      customRoles: z.array(
+        z.lazy(() => UpdateOrgMemberCustomRoles$inboundSchema),
+      ),
+      scopes: z.array(z.string()),
       user: z.lazy(() => UpdateOrgMemberUser$inboundSchema),
     })
   );
@@ -298,6 +355,8 @@ export type Member$Outbound = {
   createdAt: string;
   scimManaged: boolean;
   scimActive: boolean | null;
+  customRoles: Array<UpdateOrgMemberCustomRoles$Outbound>;
+  scopes: Array<string>;
   user: UpdateOrgMemberUser$Outbound;
 };
 
@@ -315,6 +374,10 @@ export const Member$outboundSchema: z.ZodType<
     createdAt: z.string(),
     scimManaged: z.boolean(),
     scimActive: z.nullable(z.boolean()),
+    customRoles: z.array(
+      z.lazy(() => UpdateOrgMemberCustomRoles$outboundSchema),
+    ),
+    scopes: z.array(z.string()),
     user: z.lazy(() => UpdateOrgMemberUser$outboundSchema),
   })
 );

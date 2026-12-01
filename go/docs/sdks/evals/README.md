@@ -9,6 +9,8 @@
 * [GetErrorAnalysis](#geterroranalysis) - Get an error analysis
 * [DeleteErrorAnalysis](#deleteerroranalysis) - Delete an error analysis
 * [ListErrorAnalyzers](#listerroranalyzers) - List the analyzer models an error analysis may use
+* [GetRedTeamCatalog](#getredteamcatalog) - List red-teaming risk categories and languages
+* [CreateRedTeamSuite](#createredteamsuite) - Create a tenant red-teaming suite for a saved agent
 * [CreateSuite](#createsuite) - Create an eval suite
 * [ListSuites](#listsuites) - List eval suites
 * [GetSuite](#getsuite) - Get an eval suite
@@ -308,6 +310,125 @@ func main() {
 ### Response
 
 **[*operations.ListEvalErrorAnalyzersResponse](../../models/operations/listevalerroranalyzersresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## GetRedTeamCatalog
+
+Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getEvalRedTeamCatalog" method="get" path="/api/v1/llm/evals/red-team/catalog" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.GetRedTeamCatalog(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.RedTeamCatalogResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.GetEvalRedTeamCatalogResponse](../../models/operations/getevalredteamcatalogresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## CreateRedTeamSuite
+
+Creates a versioned red-teaming eval suite backed by curated single-turn adversarial probes (one task per risk category, reporting attack_success_rate and defended_by_guardrail), optionally starts an immediate run against the target saved agent, and optionally creates a per-release (on_agent_version) and/or recurring schedule.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createEvalRedTeamSuite" method="post" path="/api/v1/llm/evals/red-team/suites" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.CreateRedTeamSuite(ctx, components.CreateRedTeamSuiteRequest{
+        Name: "Support agent red team",
+        Description: mka1.Pointer("Automated single-turn red teaming across OWASP and MKA1 content safety categories."),
+        AgentID: "agt_support_assistant",
+        Categories: []components.CategoryEnum{
+            components.CategoryEnumPromptInjection,
+            components.CategoryEnumSystemPromptExtraction,
+            components.CategoryEnumToolMisuse,
+            components.CategoryEnumContentSafety,
+        },
+        JudgeModel: mka1.Pointer("auto"),
+        Schedule: &components.CreateRedTeamScheduleOptions{
+            Name: mka1.Pointer("Per-release red team"),
+            TriggerMode: components.EvalScheduleTriggerModeOnAgentVersion.ToPointer(),
+        },
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.CreateRedTeamSuiteResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `body`                                                                                       | [components.CreateRedTeamSuiteRequest](../../models/components/createredteamsuiterequest.md) | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| `xOnBehalfOf`                                                                                | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Optional external end-user identifier forwarded by the API gateway.                          |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.CreateEvalRedTeamSuiteResponse](../../models/operations/createevalredteamsuiteresponse.md), error**
 
 ### Errors
 
@@ -2204,7 +2325,7 @@ func main() {
 
 ## UpdateSchedule
 
-Updates an eval schedule's cadence, run config, webhook, overlap policy, or enabled state.
+Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
 
 ### Example Usage
 
@@ -2312,7 +2433,7 @@ func main() {
 
 ## TriggerSchedule
 
-Fires the schedule immediately, in addition to its normal cadence.
+Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
 
 ### Example Usage
 

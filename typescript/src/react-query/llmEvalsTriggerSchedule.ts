@@ -48,7 +48,7 @@ export type LlmEvalsTriggerScheduleMutationError =
  * Trigger an eval schedule now
  *
  * @remarks
- * Fires the schedule immediately, in addition to its normal cadence.
+ * Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
  */
 export function useLlmEvalsTriggerScheduleMutation(
   options?: MutationHookOptions<

@@ -18,6 +18,11 @@ import {
   EvalScheduleRunRequestConfig$Outbound,
   EvalScheduleRunRequestConfig$outboundSchema,
 } from "./evalschedulerunrequestconfig.js";
+import {
+  EvalScheduleTriggerMode,
+  EvalScheduleTriggerMode$inboundSchema,
+  EvalScheduleTriggerMode$outboundSchema,
+} from "./evalscheduletriggermode.js";
 
 export type CreateEvalScheduleRequest = {
   name: string;
@@ -28,11 +33,15 @@ export type CreateEvalScheduleRequest = {
    */
   suiteVersion?: number | undefined;
   /**
-   * 5-field cron expression. Provide exactly one of cron or interval_seconds.
+   * When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
+   */
+  triggerMode?: EvalScheduleTriggerMode | undefined;
+  /**
+   * 5-field cron expression. Required for trigger_mode 'cadence' or 'both' unless interval_seconds is set.
    */
   cron?: string | undefined;
   /**
-   * Fixed interval between fires, in seconds. Provide exactly one of cron or interval_seconds.
+   * Fixed interval between fires, in seconds. Required for trigger_mode 'cadence' or 'both' unless cron is set.
    */
   intervalSeconds?: number | undefined;
   /**
@@ -67,6 +76,7 @@ export const CreateEvalScheduleRequest$inboundSchema: z.ZodType<
     description: z.string().optional(),
     suite_id: z.string(),
     suite_version: z.number().int().optional(),
+    trigger_mode: EvalScheduleTriggerMode$inboundSchema.optional(),
     cron: z.string().optional(),
     interval_seconds: z.number().int().optional(),
     timezone: z.string().default("UTC"),
@@ -80,6 +90,7 @@ export const CreateEvalScheduleRequest$inboundSchema: z.ZodType<
     return remap$(v, {
       "suite_id": "suiteId",
       "suite_version": "suiteVersion",
+      "trigger_mode": "triggerMode",
       "interval_seconds": "intervalSeconds",
       "overlap_policy": "overlapPolicy",
       "webhook_url": "webhookUrl",
@@ -93,6 +104,7 @@ export type CreateEvalScheduleRequest$Outbound = {
   description?: string | undefined;
   suite_id: string;
   suite_version?: number | undefined;
+  trigger_mode?: string | undefined;
   cron?: string | undefined;
   interval_seconds?: number | undefined;
   timezone: string;
@@ -115,6 +127,7 @@ export const CreateEvalScheduleRequest$outboundSchema: z.ZodType<
     description: z.string().optional(),
     suiteId: z.string(),
     suiteVersion: z.number().int().optional(),
+    triggerMode: EvalScheduleTriggerMode$outboundSchema.optional(),
     cron: z.string().optional(),
     intervalSeconds: z.number().int().optional(),
     timezone: z.string().default("UTC"),
@@ -128,6 +141,7 @@ export const CreateEvalScheduleRequest$outboundSchema: z.ZodType<
     return remap$(v, {
       suiteId: "suite_id",
       suiteVersion: "suite_version",
+      triggerMode: "trigger_mode",
       intervalSeconds: "interval_seconds",
       overlapPolicy: "overlap_policy",
       webhookUrl: "webhook_url",
