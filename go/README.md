@@ -596,6 +596,7 @@ func main() {
 * [ListQualityMonitorSamples](docs/sdks/evals/README.md#listqualitymonitorsamples) - List sampled interactions for a quality monitor
 * [ListQualityMonitorAlerts](docs/sdks/evals/README.md#listqualitymonitoralerts) - List drift alerts for a quality monitor
 * [UpdateQualityDriftAlert](docs/sdks/evals/README.md#updatequalitydriftalert) - Acknowledge or resolve a quality drift alert
+* [ListBuiltinEvaluators](docs/sdks/evals/README.md#listbuiltinevaluators) - List versioned built-in evaluators
 * [GetRedTeamCatalog](docs/sdks/evals/README.md#getredteamcatalog) - List red-teaming risk categories and languages
 * [CreateRedTeamSuite](docs/sdks/evals/README.md#createredteamsuite) - Create a tenant red-teaming suite for a saved agent
 * [CreateSuite](docs/sdks/evals/README.md#createsuite) - Create an eval suite

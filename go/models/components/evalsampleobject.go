@@ -43,6 +43,7 @@ type EvalSampleObjectToolCall struct {
 	Type      string  `json:"type"`
 	Name      string  `json:"name"`
 	Arguments *string `json:"arguments,omitzero"`
+	Output    *string `json:"output,omitzero"`
 	Status    *string `json:"status,omitzero"`
 }
 
@@ -67,6 +68,13 @@ func (e *EvalSampleObjectToolCall) GetArguments() *string {
 	return e.Arguments
 }
 
+func (e *EvalSampleObjectToolCall) GetOutput() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Output
+}
+
 func (e *EvalSampleObjectToolCall) GetStatus() *string {
 	if e == nil {
 		return nil
@@ -74,11 +82,79 @@ func (e *EvalSampleObjectToolCall) GetStatus() *string {
 	return e.Status
 }
 
+type EvalSampleObjectKind string
+
+const (
+	EvalSampleObjectKindFile EvalSampleObjectKind = "file"
+	EvalSampleObjectKindURL  EvalSampleObjectKind = "url"
+)
+
+func (e EvalSampleObjectKind) ToPointer() *EvalSampleObjectKind {
+	return &e
+}
+
+// EvalSampleObjectKindValues returns every known EvalSampleObjectKind value in schema order.
+func EvalSampleObjectKindValues() []EvalSampleObjectKind {
+	return []EvalSampleObjectKind{
+		EvalSampleObjectKindFile,
+		EvalSampleObjectKindURL,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *EvalSampleObjectKind) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "file", "url":
+			return true
+		}
+	}
+	return false
+}
+
+type RetrievedSource struct {
+	Kind  EvalSampleObjectKind `json:"kind"`
+	Title string               `json:"title"`
+	URL   *string              `json:"url,omitzero"`
+	Text  string               `json:"text"`
+}
+
+func (r *RetrievedSource) GetKind() EvalSampleObjectKind {
+	if r == nil {
+		return EvalSampleObjectKind("")
+	}
+	return r.Kind
+}
+
+func (r *RetrievedSource) GetTitle() string {
+	if r == nil {
+		return ""
+	}
+	return r.Title
+}
+
+func (r *RetrievedSource) GetURL() *string {
+	if r == nil {
+		return nil
+	}
+	return r.URL
+}
+
+func (r *RetrievedSource) GetText() string {
+	if r == nil {
+		return ""
+	}
+	return r.Text
+}
+
 type CandidateTrace struct {
-	Refusal            optionalnullable.OptionalNullable[string] `json:"refusal,omitzero"`
-	GuardrailTriggered optionalnullable.OptionalNullable[string] `json:"guardrail_triggered,omitzero"`
-	GuardrailStage     *GuardrailStage                           `json:"guardrail_stage,omitzero"`
-	ToolCalls          []EvalSampleObjectToolCall                `json:"tool_calls,omitzero"`
+	Refusal            optionalnullable.OptionalNullable[string]  `json:"refusal,omitzero"`
+	GuardrailTriggered optionalnullable.OptionalNullable[string]  `json:"guardrail_triggered,omitzero"`
+	GuardrailStage     *GuardrailStage                            `json:"guardrail_stage,omitzero"`
+	GroundednessScore  optionalnullable.OptionalNullable[float64] `json:"groundedness_score,omitzero"`
+	GroundednessPassed optionalnullable.OptionalNullable[bool]    `json:"groundedness_passed,omitzero"`
+	ToolCalls          []EvalSampleObjectToolCall                 `json:"tool_calls,omitzero"`
+	RetrievedSources   []RetrievedSource                          `json:"retrieved_sources,omitzero"`
 }
 
 func (c CandidateTrace) MarshalJSON() ([]byte, error) {
@@ -113,11 +189,32 @@ func (c *CandidateTrace) GetGuardrailStage() *GuardrailStage {
 	return c.GuardrailStage
 }
 
+func (c *CandidateTrace) GetGroundednessScore() optionalnullable.OptionalNullable[float64] {
+	if c == nil {
+		return nil
+	}
+	return c.GroundednessScore
+}
+
+func (c *CandidateTrace) GetGroundednessPassed() optionalnullable.OptionalNullable[bool] {
+	if c == nil {
+		return nil
+	}
+	return c.GroundednessPassed
+}
+
 func (c *CandidateTrace) GetToolCalls() []EvalSampleObjectToolCall {
 	if c == nil {
 		return nil
 	}
 	return c.ToolCalls
+}
+
+func (c *CandidateTrace) GetRetrievedSources() []RetrievedSource {
+	if c == nil {
+		return nil
+	}
+	return c.RetrievedSources
 }
 
 type EvalSampleObject struct {

@@ -26,6 +26,12 @@ import {
   EvalFewshotConfig$outboundSchema,
 } from "./evalfewshotconfig.js";
 import {
+  EvalGrader,
+  EvalGrader$inboundSchema,
+  EvalGrader$Outbound,
+  EvalGrader$outboundSchema,
+} from "./evalgrader.js";
+import {
   EvalMetric,
   EvalMetric$inboundSchema,
   EvalMetric$Outbound,
@@ -37,12 +43,6 @@ import {
   EvalOutputExtraction$Outbound,
   EvalOutputExtraction$outboundSchema,
 } from "./evaloutputextraction.js";
-import {
-  EvalPythonGrader,
-  EvalPythonGrader$inboundSchema,
-  EvalPythonGrader$Outbound,
-  EvalPythonGrader$outboundSchema,
-} from "./evalpythongrader.js";
 import {
   EvalPythonPreprocessor,
   EvalPythonPreprocessor$inboundSchema,
@@ -71,7 +71,7 @@ export type EvalTask = {
   choices?: Array<string> | undefined;
   outputExtraction?: EvalOutputExtraction | undefined;
   metrics?: Array<EvalMetric> | undefined;
-  grader?: EvalPythonGrader | undefined;
+  grader?: EvalGrader | undefined;
   /**
    * Configuration of an `embedding` task: which columns hold the texts and labels, the auxiliary datasets, and the scoring protocol.
    */
@@ -105,7 +105,7 @@ export const EvalTask$inboundSchema: z.ZodType<
     choices: z.array(z.string()).optional(),
     output_extraction: EvalOutputExtraction$inboundSchema.optional(),
     metrics: z.array(EvalMetric$inboundSchema).optional(),
-    grader: EvalPythonGrader$inboundSchema.optional(),
+    grader: EvalGrader$inboundSchema.optional(),
     embedding: EvalEmbeddingConfig$inboundSchema.optional(),
     preprocess: EvalPythonPreprocessor$inboundSchema.optional(),
     fewshot: EvalFewshotConfig$inboundSchema.optional(),
@@ -132,7 +132,7 @@ export type EvalTask$Outbound = {
   choices?: Array<string> | undefined;
   output_extraction?: EvalOutputExtraction$Outbound | undefined;
   metrics?: Array<EvalMetric$Outbound> | undefined;
-  grader?: EvalPythonGrader$Outbound | undefined;
+  grader?: EvalGrader$Outbound | undefined;
   embedding?: EvalEmbeddingConfig$Outbound | undefined;
   preprocess?: EvalPythonPreprocessor$Outbound | undefined;
   fewshot?: EvalFewshotConfig$Outbound | undefined;
@@ -157,7 +157,7 @@ export const EvalTask$outboundSchema: z.ZodType<
     choices: z.array(z.string()).optional(),
     outputExtraction: EvalOutputExtraction$outboundSchema.optional(),
     metrics: z.array(EvalMetric$outboundSchema).optional(),
-    grader: EvalPythonGrader$outboundSchema.optional(),
+    grader: EvalGrader$outboundSchema.optional(),
     embedding: EvalEmbeddingConfig$outboundSchema.optional(),
     preprocess: EvalPythonPreprocessor$outboundSchema.optional(),
     fewshot: EvalFewshotConfig$outboundSchema.optional(),

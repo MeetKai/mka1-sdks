@@ -330,6 +330,7 @@ export * from "./llmEvalsGetSuiteVersion.js";
 export * from "./llmEvalsImportAgentRun.js";
 export * from "./llmEvalsImportHistoricalResults.js";
 export * from "./llmEvalsListAllQualityDriftAlerts.js";
+export * from "./llmEvalsListBuiltinEvaluators.js";
 export * from "./llmEvalsListErrorAnalyses.js";
 export * from "./llmEvalsListErrorAnalyzers.js";
 export * from "./llmEvalsListQualityMonitorAlerts.js";

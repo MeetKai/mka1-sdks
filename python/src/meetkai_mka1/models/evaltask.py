@@ -4,12 +4,12 @@ from __future__ import annotations
 from .evaldataset import EvalDataset, EvalDatasetTypedDict
 from .evalembeddingconfig import EvalEmbeddingConfig, EvalEmbeddingConfigTypedDict
 from .evalfewshotconfig import EvalFewshotConfig, EvalFewshotConfigTypedDict
+from .evalgrader_union import EvalGraderUnion, EvalGraderUnionTypedDict
 from .evalmetric import EvalMetric, EvalMetricTypedDict
 from .evaloutputextraction_union import (
     EvalOutputExtractionUnion,
     EvalOutputExtractionUnionTypedDict,
 )
-from .evalpythongrader import EvalPythonGrader, EvalPythonGraderTypedDict
 from .evalpythonpreprocessor import (
     EvalPythonPreprocessor,
     EvalPythonPreprocessorTypedDict,
@@ -40,7 +40,7 @@ class EvalTaskTypedDict(TypedDict):
     choices: NotRequired[List[str]]
     output_extraction: NotRequired[EvalOutputExtractionUnionTypedDict]
     metrics: NotRequired[List[EvalMetricTypedDict]]
-    grader: NotRequired[EvalPythonGraderTypedDict]
+    grader: NotRequired[EvalGraderUnionTypedDict]
     embedding: NotRequired[EvalEmbeddingConfigTypedDict]
     r"""Configuration of an `embedding` task: which columns hold the texts and labels, the auxiliary datasets, and the scoring protocol."""
     preprocess: NotRequired[EvalPythonPreprocessorTypedDict]
@@ -74,7 +74,7 @@ class EvalTask(BaseModel):
 
     metrics: Optional[List[EvalMetric]] = None
 
-    grader: Optional[EvalPythonGrader] = None
+    grader: Optional[EvalGraderUnion] = None
 
     embedding: Optional[EvalEmbeddingConfig] = None
     r"""Configuration of an `embedding` task: which columns hold the texts and labels, the auxiliary datasets, and the scoring protocol."""

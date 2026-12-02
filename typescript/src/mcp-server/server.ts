@@ -309,6 +309,7 @@ import { tool$llmEvalsGetSuiteVersion } from "./tools/llmEvalsGetSuiteVersion.js
 import { tool$llmEvalsImportAgentRun } from "./tools/llmEvalsImportAgentRun.js";
 import { tool$llmEvalsImportHistoricalResults } from "./tools/llmEvalsImportHistoricalResults.js";
 import { tool$llmEvalsListAllQualityDriftAlerts } from "./tools/llmEvalsListAllQualityDriftAlerts.js";
+import { tool$llmEvalsListBuiltinEvaluators } from "./tools/llmEvalsListBuiltinEvaluators.js";
 import { tool$llmEvalsListErrorAnalyses } from "./tools/llmEvalsListErrorAnalyses.js";
 import { tool$llmEvalsListErrorAnalyzers } from "./tools/llmEvalsListErrorAnalyzers.js";
 import { tool$llmEvalsListQualityMonitorAlerts } from "./tools/llmEvalsListQualityMonitorAlerts.js";
@@ -627,7 +628,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.55.116",
+    version: "0.56.0",
   });
 
   const client = new SDKCore({
@@ -886,6 +887,7 @@ export function createMCPServer(deps: {
   tool(tool$llmEvalsListQualityMonitorSamples);
   tool(tool$llmEvalsListQualityMonitorAlerts);
   tool(tool$llmEvalsUpdateQualityDriftAlert);
+  tool(tool$llmEvalsListBuiltinEvaluators);
   tool(tool$llmEvalsGetRedTeamCatalog);
   tool(tool$llmEvalsCreateRedTeamSuite);
   tool(tool$llmEvalsCreateSuite);

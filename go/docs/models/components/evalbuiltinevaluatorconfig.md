@@ -1,0 +1,10 @@
+# EvalBuiltinEvaluatorConfig
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `ID`                                                                                            | [components.BuiltinEvaluatorID](../../models/components/builtinevaluatorid.md)                  | :heavy_check_mark:                                                                              | Canonical built-in evaluator identifier for quality, safety, or agent evaluation.               |
+| `Version`                                                                                       | [*components.BuiltinEvaluatorVersion](../../models/components/builtinevaluatorversion.md)       | :heavy_minus_sign:                                                                              | Pinned version of a built-in evaluator definition.                                              |
+| `Threshold`                                                                                     | `*float64`                                                                                      | :heavy_minus_sign:                                                                              | Optional pass/fail cutoff override in (0, 1]. Defaults to the evaluator's calibrated threshold. |

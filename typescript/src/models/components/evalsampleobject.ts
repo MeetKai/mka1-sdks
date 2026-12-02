@@ -25,14 +25,31 @@ export type CandidateTraceToolCalls = {
   type: string;
   name: string;
   arguments?: string | undefined;
+  output?: string | undefined;
   status?: string | undefined;
+};
+
+export const CandidateTraceKind = {
+  File: "file",
+  Url: "url",
+} as const;
+export type CandidateTraceKind = ClosedEnum<typeof CandidateTraceKind>;
+
+export type RetrievedSources = {
+  kind: CandidateTraceKind;
+  title: string;
+  url?: string | undefined;
+  text: string;
 };
 
 export type CandidateTrace = {
   refusal?: string | null | undefined;
   guardrailTriggered?: string | null | undefined;
   guardrailStage?: GuardrailStage | undefined;
+  groundednessScore?: number | null | undefined;
+  groundednessPassed?: boolean | null | undefined;
   toolCalls?: Array<CandidateTraceToolCalls> | undefined;
+  retrievedSources?: Array<RetrievedSources> | undefined;
 };
 
 export type EvalSampleObject = {
@@ -115,6 +132,7 @@ export const CandidateTraceToolCalls$inboundSchema: z.ZodType<
     type: z.string(),
     name: z.string(),
     arguments: z.string().optional(),
+    output: z.string().optional(),
     status: z.string().optional(),
   })
 );
@@ -123,6 +141,7 @@ export type CandidateTraceToolCalls$Outbound = {
   type: string;
   name: string;
   arguments?: string | undefined;
+  output?: string | undefined;
   status?: string | undefined;
 };
 
@@ -136,6 +155,7 @@ export const CandidateTraceToolCalls$outboundSchema: z.ZodType<
     type: z.string(),
     name: z.string(),
     arguments: z.string().optional(),
+    output: z.string().optional(),
     status: z.string().optional(),
   })
 );
@@ -158,6 +178,67 @@ export function candidateTraceToolCallsFromJSON(
 }
 
 /** @internal */
+export const CandidateTraceKind$inboundSchema: z.ZodNativeEnum<
+  typeof CandidateTraceKind
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CandidateTraceKind));
+/** @internal */
+export const CandidateTraceKind$outboundSchema: z.ZodNativeEnum<
+  typeof CandidateTraceKind
+> = CandidateTraceKind$inboundSchema;
+
+/** @internal */
+export const RetrievedSources$inboundSchema: z.ZodType<
+  RetrievedSources,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    kind: CandidateTraceKind$inboundSchema,
+    title: z.string(),
+    url: z.string().optional(),
+    text: z.string(),
+  })
+);
+/** @internal */
+export type RetrievedSources$Outbound = {
+  kind: string;
+  title: string;
+  url?: string | undefined;
+  text: string;
+};
+
+/** @internal */
+export const RetrievedSources$outboundSchema: z.ZodType<
+  RetrievedSources$Outbound,
+  z.ZodTypeDef,
+  RetrievedSources
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    kind: CandidateTraceKind$outboundSchema,
+    title: z.string(),
+    url: z.string().optional(),
+    text: z.string(),
+  })
+);
+
+export function retrievedSourcesToJSON(
+  retrievedSources: RetrievedSources,
+): string {
+  return JSON.stringify(
+    RetrievedSources$outboundSchema.parse(retrievedSources),
+  );
+}
+export function retrievedSourcesFromJSON(
+  jsonString: string,
+): SafeParseResult<RetrievedSources, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RetrievedSources$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RetrievedSources' from JSON`,
+  );
+}
+
+/** @internal */
 export const CandidateTrace$inboundSchema: z.ZodType<
   CandidateTrace,
   z.ZodTypeDef,
@@ -167,13 +248,20 @@ export const CandidateTrace$inboundSchema: z.ZodType<
     refusal: z.nullable(z.string()).optional(),
     guardrail_triggered: z.nullable(z.string()).optional(),
     guardrail_stage: GuardrailStage$inboundSchema.optional(),
+    groundedness_score: z.nullable(z.number()).optional(),
+    groundedness_passed: z.nullable(z.boolean()).optional(),
     tool_calls: z.array(z.lazy(() => CandidateTraceToolCalls$inboundSchema))
+      .optional(),
+    retrieved_sources: z.array(z.lazy(() => RetrievedSources$inboundSchema))
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       "guardrail_triggered": "guardrailTriggered",
       "guardrail_stage": "guardrailStage",
+      "groundedness_score": "groundednessScore",
+      "groundedness_passed": "groundednessPassed",
       "tool_calls": "toolCalls",
+      "retrieved_sources": "retrievedSources",
     });
   })
 );
@@ -182,7 +270,10 @@ export type CandidateTrace$Outbound = {
   refusal?: string | null | undefined;
   guardrail_triggered?: string | null | undefined;
   guardrail_stage?: string | undefined;
+  groundedness_score?: number | null | undefined;
+  groundedness_passed?: boolean | null | undefined;
   tool_calls?: Array<CandidateTraceToolCalls$Outbound> | undefined;
+  retrieved_sources?: Array<RetrievedSources$Outbound> | undefined;
 };
 
 /** @internal */
@@ -195,13 +286,20 @@ export const CandidateTrace$outboundSchema: z.ZodType<
     refusal: z.nullable(z.string()).optional(),
     guardrailTriggered: z.nullable(z.string()).optional(),
     guardrailStage: GuardrailStage$outboundSchema.optional(),
+    groundednessScore: z.nullable(z.number()).optional(),
+    groundednessPassed: z.nullable(z.boolean()).optional(),
     toolCalls: z.array(z.lazy(() => CandidateTraceToolCalls$outboundSchema))
+      .optional(),
+    retrievedSources: z.array(z.lazy(() => RetrievedSources$outboundSchema))
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       guardrailTriggered: "guardrail_triggered",
       guardrailStage: "guardrail_stage",
+      groundednessScore: "groundedness_score",
+      groundednessPassed: "groundedness_passed",
       toolCalls: "tool_calls",
+      retrievedSources: "retrieved_sources",
     });
   })
 );

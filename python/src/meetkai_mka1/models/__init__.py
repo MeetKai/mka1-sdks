@@ -619,6 +619,29 @@ if TYPE_CHECKING:
         BrowseVectorStoreConnectorRequestTypedDict,
     )
     from .bucketwidth import BucketWidth
+    from .builtinevaluatorbackend import BuiltinEvaluatorBackend
+    from .builtinevaluatorcatalogitem import (
+        BuiltinEvaluatorCatalogItem,
+        BuiltinEvaluatorCatalogItemTypedDict,
+    )
+    from .builtinevaluatorcatalogresponse import (
+        BuiltinEvaluatorCatalogResponse,
+        BuiltinEvaluatorCatalogResponseLanguage,
+        BuiltinEvaluatorCatalogResponseLanguageTypedDict,
+        BuiltinEvaluatorCatalogResponseTypedDict,
+    )
+    from .builtinevaluatorcategory import BuiltinEvaluatorCategory
+    from .builtinevaluatorid import BuiltinEvaluatorID
+    from .builtinevaluatorlanguage import BuiltinEvaluatorLanguage
+    from .builtinevaluatorlanguagemetrics import (
+        BuiltinEvaluatorLanguageMetrics,
+        BuiltinEvaluatorLanguageMetricsTypedDict,
+    )
+    from .builtinevaluatorvalidationsummary import (
+        BuiltinEvaluatorValidationSummary,
+        BuiltinEvaluatorValidationSummaryTypedDict,
+    )
+    from .builtinevaluatorversion import BuiltinEvaluatorVersion
     from .builtinqualityevaluatorid import BuiltinQualityEvaluatorID
     from .cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop import (
         CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest,
@@ -2334,6 +2357,10 @@ if TYPE_CHECKING:
     from .errorenvelope import ErrorEnvelopeError, ErrorEnvelopeErrorTypedDict
     from .errorevent import ErrorEvent, ErrorEventTypedDict
     from .evalartifactsobject import EvalArtifactsObject, EvalArtifactsObjectTypedDict
+    from .evalbuiltinevaluatorconfig import (
+        EvalBuiltinEvaluatorConfig,
+        EvalBuiltinEvaluatorConfigTypedDict,
+    )
     from .evalcandidate_union import (
         EvalCandidate1,
         EvalCandidate1TypedDict,
@@ -2452,6 +2479,14 @@ if TYPE_CHECKING:
         EvalGenerationRequestConfigTruncation,
         EvalGenerationRequestConfigTypedDict,
     )
+    from .evalgrader_union import (
+        EvalGrader1,
+        EvalGrader1TypedDict,
+        EvalGrader2,
+        EvalGrader2TypedDict,
+        EvalGraderUnion,
+        EvalGraderUnionTypedDict,
+    )
     from .evalhistoricalimportobject import (
         EvalHistoricalImportObject,
         EvalHistoricalImportObjectSource,
@@ -2489,7 +2524,6 @@ if TYPE_CHECKING:
         EvalOutputExtractionUnion,
         EvalOutputExtractionUnionTypedDict,
     )
-    from .evalpythongrader import EvalPythonGrader, EvalPythonGraderTypedDict
     from .evalpythongradercontract import EvalPythonGraderContract
     from .evalpythongraderexecution import EvalPythonGraderExecution
     from .evalpythongradermodelaccess import EvalPythonGraderModelAccess
@@ -2520,10 +2554,13 @@ if TYPE_CHECKING:
         CandidateTrace,
         CandidateTraceTypedDict,
         EvalSampleObject,
+        EvalSampleObjectKind,
         EvalSampleObjectToolCall,
         EvalSampleObjectToolCallTypedDict,
         EvalSampleObjectTypedDict,
         GuardrailStage,
+        RetrievedSource,
+        RetrievedSourceTypedDict,
     )
     from .evalsamplestatus import EvalSampleStatus
     from .evalsampletrajectoryuploadedobject import (
@@ -4232,6 +4269,10 @@ if TYPE_CHECKING:
     from .listembeddingmodelsop import (
         ListEmbeddingModelsRequest,
         ListEmbeddingModelsRequestTypedDict,
+    )
+    from .listevalbuiltinevaluatorsop import (
+        ListEvalBuiltinEvaluatorsRequest,
+        ListEvalBuiltinEvaluatorsRequestTypedDict,
     )
     from .listevalerroranalysesop import (
         ListEvalErrorAnalysesRequest,
@@ -8496,6 +8537,21 @@ __all__ = [
     "BrowserToolDefinitionTypedDict",
     "Bucket",
     "BucketWidth",
+    "BuiltinEvaluatorBackend",
+    "BuiltinEvaluatorCatalogItem",
+    "BuiltinEvaluatorCatalogItemTypedDict",
+    "BuiltinEvaluatorCatalogResponse",
+    "BuiltinEvaluatorCatalogResponseLanguage",
+    "BuiltinEvaluatorCatalogResponseLanguageTypedDict",
+    "BuiltinEvaluatorCatalogResponseTypedDict",
+    "BuiltinEvaluatorCategory",
+    "BuiltinEvaluatorID",
+    "BuiltinEvaluatorLanguage",
+    "BuiltinEvaluatorLanguageMetrics",
+    "BuiltinEvaluatorLanguageMetricsTypedDict",
+    "BuiltinEvaluatorValidationSummary",
+    "BuiltinEvaluatorValidationSummaryTypedDict",
+    "BuiltinEvaluatorVersion",
     "BuiltinQualityEvaluatorID",
     "Button",
     "CancelAgentRunRequest",
@@ -9720,6 +9776,8 @@ __all__ = [
     "ErrorTypedDict",
     "EvalArtifactsObject",
     "EvalArtifactsObjectTypedDict",
+    "EvalBuiltinEvaluatorConfig",
+    "EvalBuiltinEvaluatorConfigTypedDict",
     "EvalCandidate1",
     "EvalCandidate1TypedDict",
     "EvalCandidate2",
@@ -9784,6 +9842,12 @@ __all__ = [
     "EvalGenerationRequestConfigStopTypedDict",
     "EvalGenerationRequestConfigTruncation",
     "EvalGenerationRequestConfigTypedDict",
+    "EvalGrader1",
+    "EvalGrader1TypedDict",
+    "EvalGrader2",
+    "EvalGrader2TypedDict",
+    "EvalGraderUnion",
+    "EvalGraderUnionTypedDict",
     "EvalHistoricalImportObject",
     "EvalHistoricalImportObjectSource",
     "EvalHistoricalImportObjectSourceTypedDict",
@@ -9814,11 +9878,9 @@ __all__ = [
     "EvalOutputExtractionGroup2TypedDict",
     "EvalOutputExtractionUnion",
     "EvalOutputExtractionUnionTypedDict",
-    "EvalPythonGrader",
     "EvalPythonGraderContract",
     "EvalPythonGraderExecution",
     "EvalPythonGraderModelAccess",
-    "EvalPythonGraderTypedDict",
     "EvalPythonPreprocessor",
     "EvalPythonPreprocessorTypedDict",
     "EvalRunDeletedObject",
@@ -9833,6 +9895,7 @@ __all__ = [
     "EvalSampleList",
     "EvalSampleListTypedDict",
     "EvalSampleObject",
+    "EvalSampleObjectKind",
     "EvalSampleObjectToolCall",
     "EvalSampleObjectToolCallTypedDict",
     "EvalSampleObjectTypedDict",
@@ -11187,6 +11250,8 @@ __all__ = [
     "ListEffectivePricesRequestTypedDict",
     "ListEmbeddingModelsRequest",
     "ListEmbeddingModelsRequestTypedDict",
+    "ListEvalBuiltinEvaluatorsRequest",
+    "ListEvalBuiltinEvaluatorsRequestTypedDict",
     "ListEvalErrorAnalysesRequest",
     "ListEvalErrorAnalysesRequestTypedDict",
     "ListEvalErrorAnalyzersRequest",
@@ -12588,6 +12653,8 @@ __all__ = [
     "ResumeFineTuningJobRequestTypedDict",
     "RetrieveFineTuningJobRequest",
     "RetrieveFineTuningJobRequestTypedDict",
+    "RetrievedSource",
+    "RetrievedSourceTypedDict",
     "RetryFailedEvalRunGeneration",
     "RetryFailedEvalRunGenerationTypedDict",
     "RetryFailedEvalRunPrefillThink",
@@ -14530,6 +14597,21 @@ _dynamic_imports: dict[str, str] = {
     "BrowseVectorStoreConnectorRequest": ".browsevectorstoreconnectorop",
     "BrowseVectorStoreConnectorRequestTypedDict": ".browsevectorstoreconnectorop",
     "BucketWidth": ".bucketwidth",
+    "BuiltinEvaluatorBackend": ".builtinevaluatorbackend",
+    "BuiltinEvaluatorCatalogItem": ".builtinevaluatorcatalogitem",
+    "BuiltinEvaluatorCatalogItemTypedDict": ".builtinevaluatorcatalogitem",
+    "BuiltinEvaluatorCatalogResponse": ".builtinevaluatorcatalogresponse",
+    "BuiltinEvaluatorCatalogResponseLanguage": ".builtinevaluatorcatalogresponse",
+    "BuiltinEvaluatorCatalogResponseLanguageTypedDict": ".builtinevaluatorcatalogresponse",
+    "BuiltinEvaluatorCatalogResponseTypedDict": ".builtinevaluatorcatalogresponse",
+    "BuiltinEvaluatorCategory": ".builtinevaluatorcategory",
+    "BuiltinEvaluatorID": ".builtinevaluatorid",
+    "BuiltinEvaluatorLanguage": ".builtinevaluatorlanguage",
+    "BuiltinEvaluatorLanguageMetrics": ".builtinevaluatorlanguagemetrics",
+    "BuiltinEvaluatorLanguageMetricsTypedDict": ".builtinevaluatorlanguagemetrics",
+    "BuiltinEvaluatorValidationSummary": ".builtinevaluatorvalidationsummary",
+    "BuiltinEvaluatorValidationSummaryTypedDict": ".builtinevaluatorvalidationsummary",
+    "BuiltinEvaluatorVersion": ".builtinevaluatorversion",
     "BuiltinQualityEvaluatorID": ".builtinqualityevaluatorid",
     "CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest": ".cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop",
     "CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequestTypedDict": ".cancel_generation_api_v1_datasets_generations_generation_id_cancel_postop",
@@ -15769,6 +15851,8 @@ _dynamic_imports: dict[str, str] = {
     "ErrorEventTypedDict": ".errorevent",
     "EvalArtifactsObject": ".evalartifactsobject",
     "EvalArtifactsObjectTypedDict": ".evalartifactsobject",
+    "EvalBuiltinEvaluatorConfig": ".evalbuiltinevaluatorconfig",
+    "EvalBuiltinEvaluatorConfigTypedDict": ".evalbuiltinevaluatorconfig",
     "EvalCandidate1": ".evalcandidate_union",
     "EvalCandidate1TypedDict": ".evalcandidate_union",
     "EvalCandidate2": ".evalcandidate_union",
@@ -15853,6 +15937,12 @@ _dynamic_imports: dict[str, str] = {
     "EvalGenerationRequestConfigStopTypedDict": ".evalgenerationrequestconfig",
     "EvalGenerationRequestConfigTruncation": ".evalgenerationrequestconfig",
     "EvalGenerationRequestConfigTypedDict": ".evalgenerationrequestconfig",
+    "EvalGrader1": ".evalgrader_union",
+    "EvalGrader1TypedDict": ".evalgrader_union",
+    "EvalGrader2": ".evalgrader_union",
+    "EvalGrader2TypedDict": ".evalgrader_union",
+    "EvalGraderUnion": ".evalgrader_union",
+    "EvalGraderUnionTypedDict": ".evalgrader_union",
     "EvalHistoricalImportObject": ".evalhistoricalimportobject",
     "EvalHistoricalImportObjectSource": ".evalhistoricalimportobject",
     "EvalHistoricalImportObjectSourceTypedDict": ".evalhistoricalimportobject",
@@ -15884,8 +15974,6 @@ _dynamic_imports: dict[str, str] = {
     "EvalOutputExtractionGroup2TypedDict": ".evaloutputextraction_union",
     "EvalOutputExtractionUnion": ".evaloutputextraction_union",
     "EvalOutputExtractionUnionTypedDict": ".evaloutputextraction_union",
-    "EvalPythonGrader": ".evalpythongrader",
-    "EvalPythonGraderTypedDict": ".evalpythongrader",
     "EvalPythonGraderContract": ".evalpythongradercontract",
     "EvalPythonGraderExecution": ".evalpythongraderexecution",
     "EvalPythonGraderModelAccess": ".evalpythongradermodelaccess",
@@ -15908,10 +15996,13 @@ _dynamic_imports: dict[str, str] = {
     "CandidateTrace": ".evalsampleobject",
     "CandidateTraceTypedDict": ".evalsampleobject",
     "EvalSampleObject": ".evalsampleobject",
+    "EvalSampleObjectKind": ".evalsampleobject",
     "EvalSampleObjectToolCall": ".evalsampleobject",
     "EvalSampleObjectToolCallTypedDict": ".evalsampleobject",
     "EvalSampleObjectTypedDict": ".evalsampleobject",
     "GuardrailStage": ".evalsampleobject",
+    "RetrievedSource": ".evalsampleobject",
+    "RetrievedSourceTypedDict": ".evalsampleobject",
     "EvalSampleStatus": ".evalsamplestatus",
     "EvalSampleTrajectoryUploadedObject": ".evalsampletrajectoryuploadedobject",
     "EvalSampleTrajectoryUploadedObjectTypedDict": ".evalsampletrajectoryuploadedobject",
@@ -17234,6 +17325,8 @@ _dynamic_imports: dict[str, str] = {
     "ListEffectivePricesRequestTypedDict": ".listeffectivepricesop",
     "ListEmbeddingModelsRequest": ".listembeddingmodelsop",
     "ListEmbeddingModelsRequestTypedDict": ".listembeddingmodelsop",
+    "ListEvalBuiltinEvaluatorsRequest": ".listevalbuiltinevaluatorsop",
+    "ListEvalBuiltinEvaluatorsRequestTypedDict": ".listevalbuiltinevaluatorsop",
     "ListEvalErrorAnalysesRequest": ".listevalerroranalysesop",
     "ListEvalErrorAnalysesRequestTypedDict": ".listevalerroranalysesop",
     "ListEvalErrorAnalyzersRequest": ".listevalerroranalyzersop",

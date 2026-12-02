@@ -1,0 +1,11 @@
+# RetrievedSource
+
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `Kind`                                                                             | [components.EvalSampleObjectKind](../../models/components/evalsampleobjectkind.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `Title`                                                                            | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `URL`                                                                              | `*string`                                                                          | :heavy_minus_sign:                                                                 | N/A                                                                                |
+| `Text`                                                                             | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |

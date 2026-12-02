@@ -21,6 +21,7 @@
 * [ListQualityMonitorSamples](#listqualitymonitorsamples) - List sampled interactions for a quality monitor
 * [ListQualityMonitorAlerts](#listqualitymonitoralerts) - List drift alerts for a quality monitor
 * [UpdateQualityDriftAlert](#updatequalitydriftalert) - Acknowledge or resolve a quality drift alert
+* [ListBuiltinEvaluators](#listbuiltinevaluators) - List versioned built-in evaluators
 * [GetRedTeamCatalog](#getredteamcatalog) - List red-teaming risk categories and languages
 * [CreateRedTeamSuite](#createredteamsuite) - Create a tenant red-teaming suite for a saved agent
 * [CreateSuite](#createsuite) - Create an eval suite
@@ -991,6 +992,57 @@ func main() {
 | ------------------ | ------------------ | ------------------ |
 | apierrors.APIError | 4XX, 5XX           | \*/\*              |
 
+## ListBuiltinEvaluators
+
+Returns the versioned catalog of out-of-the-box quality, safety, and agent evaluators (groundedness, toxicity, bias, jailbreak, task_completion, tool_call_accuracy) with calibrated default thresholds and English/Ukrainian benchmark validation metrics.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listEvalBuiltinEvaluators" method="get" path="/api/v1/llm/evals/evaluators" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.ListBuiltinEvaluators(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.BuiltinEvaluatorCatalogResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.ListEvalBuiltinEvaluatorsResponse](../../models/operations/listevalbuiltinevaluatorsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
 ## GetRedTeamCatalog
 
 Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
@@ -1149,11 +1201,13 @@ func main() {
                     },
                     PromptTemplate: mka1.Pointer("Responde usando el contexto.\n\nContexto: {{context}}\n\nPregunta: {{question}}\n\nRespuesta:"),
                     TargetTemplate: mka1.Pointer("{{answer}}"),
-                    Grader: &components.EvalPythonGrader{
-                        Contract: components.EvalPythonGraderContractModelBacked.ToPointer(),
-                        ModelAccess: components.EvalPythonGraderModelAccessMka1.ToPointer(),
-                        FileID: mka1.Pointer("file_grader123"),
-                    },
+                    Grader: mka1.Pointer(components.CreateEvalGraderUnionPython(
+                        components.EvalGrader1{
+                            Contract: components.EvalPythonGraderContractModelBacked.ToPointer(),
+                            ModelAccess: components.EvalPythonGraderModelAccessMka1.ToPointer(),
+                            FileID: mka1.Pointer("file_grader123"),
+                        },
+                    )),
                     Preprocess: &components.EvalPythonPreprocessor{
                         Source: mka1.Pointer("def transform(row):\n    return row\n"),
                     },
@@ -1388,11 +1442,13 @@ func main() {
                     },
                     PromptTemplate: mka1.Pointer("Responde usando el contexto.\n\nContexto: {{context}}\n\nPregunta: {{question}}\n\nRespuesta:"),
                     TargetTemplate: mka1.Pointer("{{answer}}"),
-                    Grader: &components.EvalPythonGrader{
-                        Contract: components.EvalPythonGraderContractModelBacked.ToPointer(),
-                        ModelAccess: components.EvalPythonGraderModelAccessMka1.ToPointer(),
-                        FileID: mka1.Pointer("file_grader123"),
-                    },
+                    Grader: mka1.Pointer(components.CreateEvalGraderUnionPython(
+                        components.EvalGrader1{
+                            Contract: components.EvalPythonGraderContractModelBacked.ToPointer(),
+                            ModelAccess: components.EvalPythonGraderModelAccessMka1.ToPointer(),
+                            FileID: mka1.Pointer("file_grader123"),
+                        },
+                    )),
                     Preprocess: &components.EvalPythonPreprocessor{
                         Source: mka1.Pointer("def transform(row):\n    return row\n"),
                     },

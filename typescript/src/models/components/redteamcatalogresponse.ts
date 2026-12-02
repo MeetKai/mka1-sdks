@@ -51,7 +51,7 @@ export type RedTeamCatalogResponseId = ClosedEnum<
   typeof RedTeamCatalogResponseId
 >;
 
-export type Languages = {
+export type RedTeamCatalogResponseLanguages = {
   /**
    * Language of built-in adversarial probes: English (en), Portuguese (pt), or Ukrainian (uk).
    */
@@ -62,7 +62,7 @@ export type Languages = {
 export type RedTeamCatalogResponse = {
   object: "eval.red_team.catalog";
   categories: Array<Categories>;
-  languages: Array<Languages>;
+  languages: Array<RedTeamCatalogResponseLanguages>;
 };
 
 /** @internal */
@@ -142,8 +142,8 @@ export const RedTeamCatalogResponseId$outboundSchema: z.ZodNativeEnum<
 > = RedTeamCatalogResponseId$inboundSchema;
 
 /** @internal */
-export const Languages$inboundSchema: z.ZodType<
-  Languages,
+export const RedTeamCatalogResponseLanguages$inboundSchema: z.ZodType<
+  RedTeamCatalogResponseLanguages,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -153,16 +153,16 @@ export const Languages$inboundSchema: z.ZodType<
   })
 );
 /** @internal */
-export type Languages$Outbound = {
+export type RedTeamCatalogResponseLanguages$Outbound = {
   id: string;
   name: string;
 };
 
 /** @internal */
-export const Languages$outboundSchema: z.ZodType<
-  Languages$Outbound,
+export const RedTeamCatalogResponseLanguages$outboundSchema: z.ZodType<
+  RedTeamCatalogResponseLanguages$Outbound,
   z.ZodTypeDef,
-  Languages
+  RedTeamCatalogResponseLanguages
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: RedTeamCatalogResponseId$outboundSchema,
@@ -170,16 +170,22 @@ export const Languages$outboundSchema: z.ZodType<
   })
 );
 
-export function languagesToJSON(languages: Languages): string {
-  return JSON.stringify(Languages$outboundSchema.parse(languages));
+export function redTeamCatalogResponseLanguagesToJSON(
+  redTeamCatalogResponseLanguages: RedTeamCatalogResponseLanguages,
+): string {
+  return JSON.stringify(
+    RedTeamCatalogResponseLanguages$outboundSchema.parse(
+      redTeamCatalogResponseLanguages,
+    ),
+  );
 }
-export function languagesFromJSON(
+export function redTeamCatalogResponseLanguagesFromJSON(
   jsonString: string,
-): SafeParseResult<Languages, SDKValidationError> {
+): SafeParseResult<RedTeamCatalogResponseLanguages, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Languages$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Languages' from JSON`,
+    (x) => RedTeamCatalogResponseLanguages$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RedTeamCatalogResponseLanguages' from JSON`,
   );
 }
 
@@ -192,14 +198,16 @@ export const RedTeamCatalogResponse$inboundSchema: z.ZodType<
   z.object({
     object: z.literal("eval.red_team.catalog"),
     categories: z.array(z.lazy(() => Categories$inboundSchema)),
-    languages: z.array(z.lazy(() => Languages$inboundSchema)),
+    languages: z.array(
+      z.lazy(() => RedTeamCatalogResponseLanguages$inboundSchema),
+    ),
   })
 );
 /** @internal */
 export type RedTeamCatalogResponse$Outbound = {
   object: "eval.red_team.catalog";
   categories: Array<Categories$Outbound>;
-  languages: Array<Languages$Outbound>;
+  languages: Array<RedTeamCatalogResponseLanguages$Outbound>;
 };
 
 /** @internal */
@@ -211,7 +219,9 @@ export const RedTeamCatalogResponse$outboundSchema: z.ZodType<
   z.object({
     object: z.literal("eval.red_team.catalog"),
     categories: z.array(z.lazy(() => Categories$outboundSchema)),
-    languages: z.array(z.lazy(() => Languages$outboundSchema)),
+    languages: z.array(
+      z.lazy(() => RedTeamCatalogResponseLanguages$outboundSchema),
+    ),
   })
 );
 

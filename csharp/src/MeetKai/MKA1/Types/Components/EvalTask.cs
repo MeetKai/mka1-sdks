@@ -79,8 +79,18 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("metrics")]
         public List<EvalMetric>? Metrics { get; set; }
 
-        [JsonProperty("grader")]
-        public EvalPythonGrader? Grader { get; set; }
+        [JsonProperty("grader", NullValueHandling = NullValueHandling.Include)]
+        public EvalGraderUnion? Grader { get; set; }
+
+        public EvalGrader1? GetGraderPython()
+        {
+            return Grader != null ? Grader.EvalGrader1 : null;
+        }
+
+        public EvalGrader2? GetGraderBuiltin()
+        {
+            return Grader != null ? Grader.EvalGrader2 : null;
+        }
 
         /// <summary>
         /// Configuration of an `embedding` task: which columns hold the texts and labels, the auxiliary datasets, and the scoring protocol.

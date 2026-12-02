@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.12.0 — 2026-12-02
+### ⚠️ Breaking changes
+* `Sdk.Llm.Evals.CreateSuite()`: `request.body.Manifest.Tasks[].Grader` Changed
+* `Sdk.Llm.Evals.CreateSuiteVersion()`: `request.body.Manifest.Tasks[].Grader` Changed
+### Other changes
+* `Sdk.Llm.Evals.ListBuiltinEvaluators()`: Added
+* `Sdk.Llm.Evals.ListSamples()`: `response.data[].CandidateTrace` Changed
+
 ## v0.11.241 — 2026-12-01
 ### Other changes
 * `Sdk.Llm.Evals.ListQualityMonitorEvaluators()`: Added

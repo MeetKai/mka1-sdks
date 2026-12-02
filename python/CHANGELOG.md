@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.13.0 — 2026-12-02
+### ⚠️ Breaking changes
+* `sdk.llm.evals.create_suite()`: `request.manifest.tasks[].grader` Changed
+* `sdk.llm.evals.create_suite_version()`: `request.manifest.tasks[].grader` Changed
+### Other changes
+* `sdk.llm.evals.list_builtin_evaluators()`: Added
+* `sdk.llm.evals.list_samples()`: `response.data[].candidate_trace` Changed
+
 ## v0.12.213 — 2026-12-01
 ### Other changes
 * `sdk.llm.evals.list_quality_monitor_evaluators()`: Added

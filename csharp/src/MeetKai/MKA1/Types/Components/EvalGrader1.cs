@@ -13,7 +13,7 @@ namespace MeetKai.MKA1.Types.Components
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
 
-    public class EvalPythonGrader
+    public class EvalGrader1
     {
         [JsonProperty("type")]
         public string Type { get; } = "python";

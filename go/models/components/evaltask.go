@@ -18,7 +18,7 @@ type EvalTask struct {
 	Choices          []string                   `json:"choices,omitzero"`
 	OutputExtraction *EvalOutputExtractionUnion `json:"output_extraction,omitzero"`
 	Metrics          []EvalMetric               `json:"metrics,omitzero"`
-	Grader           *EvalPythonGrader          `json:"grader,omitzero"`
+	Grader           *EvalGraderUnion           `json:"grader,omitzero"`
 	// Configuration of an `embedding` task: which columns hold the texts and labels, the auxiliary datasets, and the scoring protocol.
 	Embedding  *EvalEmbeddingConfig    `json:"embedding,omitzero"`
 	Preprocess *EvalPythonPreprocessor `json:"preprocess,omitzero"`
@@ -146,11 +146,25 @@ func (e *EvalTask) GetMetrics() []EvalMetric {
 	return e.Metrics
 }
 
-func (e *EvalTask) GetGrader() *EvalPythonGrader {
+func (e *EvalTask) GetGrader() *EvalGraderUnion {
 	if e == nil {
 		return nil
 	}
 	return e.Grader
+}
+
+func (e *EvalTask) GetGraderPython() *EvalGrader1 {
+	if v := e.GetGrader(); v != nil {
+		return v.EvalGrader1
+	}
+	return nil
+}
+
+func (e *EvalTask) GetGraderBuiltin() *EvalGrader2 {
+	if v := e.GetGrader(); v != nil {
+		return v.EvalGrader2
+	}
+	return nil
 }
 
 func (e *EvalTask) GetEmbedding() *EvalEmbeddingConfig {

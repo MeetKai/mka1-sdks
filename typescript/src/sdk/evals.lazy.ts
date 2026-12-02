@@ -346,6 +346,26 @@ const llmEvalsUpdateQualityDriftAlert =
       ),
     )) as typeof import("../funcs/llmEvalsUpdateQualityDriftAlert.js").llmEvalsUpdateQualityDriftAlert;
 
+let llmEvalsListBuiltinEvaluators$module:
+  | Promise<typeof import("../funcs/llmEvalsListBuiltinEvaluators.js")>
+  | undefined;
+const llmEvalsListBuiltinEvaluators =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsListBuiltinEvaluators.js").llmEvalsListBuiltinEvaluators
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsListBuiltinEvaluators$module ??= import(
+        "../funcs/llmEvalsListBuiltinEvaluators.js"
+      ).catch((error: unknown) => {
+        llmEvalsListBuiltinEvaluators$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmEvalsListBuiltinEvaluators(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmEvalsListBuiltinEvaluators.js").llmEvalsListBuiltinEvaluators;
+
 let llmEvalsGetRedTeamCatalog$module:
   | Promise<typeof import("../funcs/llmEvalsGetRedTeamCatalog.js")>
   | undefined;
@@ -1330,6 +1350,23 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.QualityDriftAlertObject> {
     return unwrapAsync(llmEvalsUpdateQualityDriftAlert(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List versioned built-in evaluators
+   *
+   * @remarks
+   * Returns the versioned catalog of out-of-the-box quality, safety, and agent evaluators (groundedness, toxicity, bias, jailbreak, task_completion, tool_call_accuracy) with calibrated default thresholds and English/Ukrainian benchmark validation metrics.
+   */
+  async listBuiltinEvaluators(
+    request: operations.ListEvalBuiltinEvaluatorsRequest,
+    options?: RequestOptions,
+  ): Promise<components.BuiltinEvaluatorCatalogResponse> {
+    return unwrapAsync(llmEvalsListBuiltinEvaluators(
       this,
       request,
       options,

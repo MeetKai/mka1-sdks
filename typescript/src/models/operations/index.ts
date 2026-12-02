@@ -367,6 +367,7 @@ export * from "./listcomputetenants.js";
 export * from "./listconversationpermissions.js";
 export * from "./listeffectiveprices.js";
 export * from "./listembeddingmodels.js";
+export * from "./listevalbuiltinevaluators.js";
 export * from "./listevalerroranalyses.js";
 export * from "./listevalerroranalyzers.js";
 export * from "./listevalruns.js";

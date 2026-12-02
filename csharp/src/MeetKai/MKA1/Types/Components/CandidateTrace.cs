@@ -25,7 +25,16 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("guardrail_stage")]
         public GuardrailStage? GuardrailStage { get; set; }
 
+        [JsonProperty("groundedness_score")]
+        public double? GroundednessScore { get; set; } = null;
+
+        [JsonProperty("groundedness_passed")]
+        public bool? GroundednessPassed { get; set; } = null;
+
         [JsonProperty("tool_calls")]
         public List<EvalSampleObjectToolCall>? ToolCalls { get; set; }
+
+        [JsonProperty("retrieved_sources")]
+        public List<RetrievedSource>? RetrievedSources { get; set; }
     }
 }

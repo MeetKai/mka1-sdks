@@ -23,6 +23,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("arguments")]
         public string? Arguments { get; set; }
 
+        [JsonProperty("output")]
+        public string? Output { get; set; }
+
         [JsonProperty("status")]
         public string? Status { get; set; }
     }

@@ -34,6 +34,7 @@ import { llmEvalsGetSuiteVersion } from "../funcs/llmEvalsGetSuiteVersion.js";
 import { llmEvalsImportAgentRun } from "../funcs/llmEvalsImportAgentRun.js";
 import { llmEvalsImportHistoricalResults } from "../funcs/llmEvalsImportHistoricalResults.js";
 import { llmEvalsListAllQualityDriftAlerts } from "../funcs/llmEvalsListAllQualityDriftAlerts.js";
+import { llmEvalsListBuiltinEvaluators } from "../funcs/llmEvalsListBuiltinEvaluators.js";
 import { llmEvalsListErrorAnalyses } from "../funcs/llmEvalsListErrorAnalyses.js";
 import { llmEvalsListErrorAnalyzers } from "../funcs/llmEvalsListErrorAnalyzers.js";
 import { llmEvalsListQualityMonitorAlerts } from "../funcs/llmEvalsListQualityMonitorAlerts.js";
@@ -346,6 +347,23 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.QualityDriftAlertObject> {
     return unwrapAsync(llmEvalsUpdateQualityDriftAlert(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List versioned built-in evaluators
+   *
+   * @remarks
+   * Returns the versioned catalog of out-of-the-box quality, safety, and agent evaluators (groundedness, toxicity, bias, jailbreak, task_completion, tool_call_accuracy) with calibrated default thresholds and English/Ukrainian benchmark validation metrics.
+   */
+  async listBuiltinEvaluators(
+    request: operations.ListEvalBuiltinEvaluatorsRequest,
+    options?: RequestOptions,
+  ): Promise<components.BuiltinEvaluatorCatalogResponse> {
+    return unwrapAsync(llmEvalsListBuiltinEvaluators(
       this,
       request,
       options,

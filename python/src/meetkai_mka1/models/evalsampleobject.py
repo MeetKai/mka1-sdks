@@ -35,6 +35,7 @@ class EvalSampleObjectToolCallTypedDict(TypedDict):
     type: str
     name: str
     arguments: NotRequired[str]
+    output: NotRequired[str]
     status: NotRequired[str]
 
 
@@ -45,6 +46,8 @@ class EvalSampleObjectToolCall(BaseModel):
 
     arguments: Optional[str] = None
 
+    output: Optional[str] = None
+
     status: Optional[str] = None
 
     @model_serializer(mode="wrap")
@@ -52,7 +55,56 @@ class EvalSampleObjectToolCall(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["arguments", "status"])
+        optional_fields = set(["arguments", "output", "status"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+EvalSampleObjectKind = Union[
+    Literal[
+        "file",
+        "url",
+    ],
+    UnrecognizedStr,
+]
+
+
+class RetrievedSourceTypedDict(TypedDict):
+    kind: EvalSampleObjectKind
+    title: str
+    text: str
+    url: NotRequired[str]
+
+
+class RetrievedSource(BaseModel):
+    kind: EvalSampleObjectKind
+
+    title: str
+
+    text: str
+
+    url: Optional[str] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["url"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -75,7 +127,10 @@ class CandidateTraceTypedDict(TypedDict):
     refusal: NotRequired[Nullable[str]]
     guardrail_triggered: NotRequired[Nullable[str]]
     guardrail_stage: NotRequired[GuardrailStage]
+    groundedness_score: NotRequired[Nullable[float]]
+    groundedness_passed: NotRequired[Nullable[bool]]
     tool_calls: NotRequired[List[EvalSampleObjectToolCallTypedDict]]
+    retrieved_sources: NotRequired[List[RetrievedSourceTypedDict]]
 
 
 class CandidateTrace(BaseModel):
@@ -85,7 +140,13 @@ class CandidateTrace(BaseModel):
 
     guardrail_stage: Optional[GuardrailStage] = None
 
+    groundedness_score: OptionalNullable[float] = UNSET
+
+    groundedness_passed: OptionalNullable[bool] = UNSET
+
     tool_calls: Optional[List[EvalSampleObjectToolCall]] = None
+
+    retrieved_sources: Optional[List[RetrievedSource]] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -93,9 +154,24 @@ class CandidateTrace(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["refusal", "guardrail_triggered", "guardrail_stage", "tool_calls"]
+            [
+                "refusal",
+                "guardrail_triggered",
+                "guardrail_stage",
+                "groundedness_score",
+                "groundedness_passed",
+                "tool_calls",
+                "retrieved_sources",
+            ]
         )
-        nullable_fields = set(["refusal", "guardrail_triggered"])
+        nullable_fields = set(
+            [
+                "refusal",
+                "guardrail_triggered",
+                "groundedness_score",
+                "groundedness_passed",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
