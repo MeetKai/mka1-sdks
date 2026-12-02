@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.56.2 — 2026-12-02
+No SDK method changes.
+
 ## v0.56.1 — 2026-12-02
 ### Other changes
 * `sdk.llm.feedback.getResponseFeedbackStats()`: Added

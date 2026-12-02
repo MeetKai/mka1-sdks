@@ -46,7 +46,7 @@ namespace MeetKai.MKA1
             Client = client ?? new SDKHttpClient();
             ServerUrl = "";
             ServerIndex = 0;
-            UserAgent = "speakeasy-sdk/csharp 0.13.0 2.969.4 1.1.0 MeetKai.MKA1";
+            UserAgent = "speakeasy-sdk/csharp 0.13.1 2.969.4 1.1.0 MeetKai.MKA1";
             SecuritySource = null;
             Hooks = new SDKHooks();
             RetryConfig = null;

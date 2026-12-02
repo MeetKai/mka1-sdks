@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.13.1 — 2026-12-02
+No SDK method changes.
+
 ## v0.13.0 — 2026-12-02
 ### ⚠️ Breaking changes
 * `Sdk.Llm.Feedback.ExportCompletionFeedback()`: `request` Changed

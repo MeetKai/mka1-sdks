@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: ad0ef32666f5e574dcbc8440f7fd7c49
+  docChecksum: 946252138e98c564c97a5450bb08b7e6
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.3.0
-  configChecksum: eccf9931ce66bfee25d5a5555b65d9bd
+  releaseVersion: 0.3.1
+  configChecksum: 85337cedb4f2496dca576caa45e5ede3
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: e00cb0d1-b50d-4a09-bb3f-9f106053e114
-  pristine_commit_hash: 4e95c8506f62a5076c79b69677172cf932b6c48d
-  pristine_tree_hash: 0a2c73baa4e53791425ae07d0635d7111bda58ca
+  generation_id: 9f361d1f-45ea-405d-8c5a-9857a926fc9e
+  pristine_commit_hash: 426b0ce32a70f254cc3c211a9ed4f0394823cdee
+  pristine_tree_hash: 9f6e6471913e219a40c95b36d54bdd05de08699d
 features:
   go:
     acceptHeaders: 2.81.2
@@ -106,8 +106,8 @@ trackedFiles:
     pristine_git_object: 0ff715ac940109ed9605cd9a6a01fc66c7901b16
   billing.go:
     id: 0530618922ed
-    last_write_checksum: sha1:5ebe0ffe2d2727a2f5c52284cdd3f74ec1e9f172
-    pristine_git_object: b44e778c744792f0fc47a879451ba5fe3dac5907
+    last_write_checksum: sha1:cccdf956cccb6b46dbda6687fc755abc892d035d
+    pristine_git_object: f5bfbff5f5003d240fa049a3078f7bd5fbae17cc
   budgets.go:
     id: 1450430f581d
     last_write_checksum: sha1:5e3f08e1856bd1f63541e2183b8b820b90787fc7
@@ -18426,8 +18426,8 @@ trackedFiles:
     pristine_git_object: 98d9f0b6ffc57398a87891877f74fbe69ae5ff78
   docs/sdks/billing/README.md:
     id: dc915331dd9d
-    last_write_checksum: sha1:c58c13943058f7de44ff2f6b35a2b85ab824bc81
-    pristine_git_object: 9ed1653d28047c5c2b63ce1a0543678c6a3993c2
+    last_write_checksum: sha1:cb017b117c60087f6ca0be5986843116dcabdd2e
+    pristine_git_object: 2d8bbf392000bd1a0fef95edcf4aff67b925ca78
   docs/sdks/budgets/README.md:
     id: b5446f1b88f7
     last_write_checksum: sha1:617956b15f15ddac3bae968511a62c1920fb01f3
@@ -25970,8 +25970,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:1cdfbc7b3e5baf7b04a2e9827c072495ebb1a576
-    pristine_git_object: 99ee69cb16d14474256a42193e6495918b2b63f5
+    last_write_checksum: sha1:58be09a4dc2ecdf7315b1a13079e992b44938e5a
+    pristine_git_object: e5cd2fca00c2286151b6f78461f2589c81d90d8f
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -33178,4 +33178,3 @@ examples:
         "200":
           application/json: {"object": "feedback.stats", "data": [{"date": "2024-06-22", "thumbs_up": 835308, "thumbs_down": 466977}]}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.Feedback.ExportCompletionFeedback()`:  `request` **Changed** (Breaking ⚠️)\n* `Sdk.Llm.Feedback.ExportResponseFeedback()`:  `request` **Changed** (Breaking ⚠️)\n* `Sdk.Llm.Feedback.GetResponseFeedbackStats()`: **Added**\n* `Sdk.Llm.Feedback.GetCompletionFeedbackStats()`: **Added**\n* `Sdk.Llm.Feedback.ListCompletionFeedback()`: \n  *  `request.Request` **Changed**\n  *  `response.Data[].AgentId` **Added**\n* `Sdk.Llm.Feedback.ListResponseFeedback()`: \n  *  `request.Request` **Changed**\n  *  `response.Data[].AgentId` **Added**\n"
