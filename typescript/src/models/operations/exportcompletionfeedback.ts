@@ -38,6 +38,10 @@ export type ExportCompletionFeedbackQueryParamRating = ClosedEnum<
 >;
 
 export type ExportCompletionFeedbackRequest = {
+  model?: string | undefined;
+  createdFrom?: Date | undefined;
+  createdTo?: Date | undefined;
+  agentId?: string | undefined;
   /**
    * The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
    */
@@ -86,6 +90,14 @@ export const ExportCompletionFeedbackRequest$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    model: z.string().optional(),
+    created_from: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    created_to: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ).optional(),
+    agent_id: z.string().optional(),
     order: ExportCompletionFeedbackQueryParamOrder$inboundSchema.default(
       "desc",
     ),
@@ -93,12 +105,19 @@ export const ExportCompletionFeedbackRequest$inboundSchema: z.ZodType<
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "created_from": "createdFrom",
+      "created_to": "createdTo",
+      "agent_id": "agentId",
       "X-On-Behalf-Of": "xOnBehalfOf",
     });
   })
 );
 /** @internal */
 export type ExportCompletionFeedbackRequest$Outbound = {
+  model?: string | undefined;
+  created_from?: string | undefined;
+  created_to?: string | undefined;
+  agent_id?: string | undefined;
   order: string;
   rating?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
@@ -111,6 +130,10 @@ export const ExportCompletionFeedbackRequest$outboundSchema: z.ZodType<
   ExportCompletionFeedbackRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    model: z.string().optional(),
+    createdFrom: z.date().transform(v => v.toISOString()).optional(),
+    createdTo: z.date().transform(v => v.toISOString()).optional(),
+    agentId: z.string().optional(),
     order: ExportCompletionFeedbackQueryParamOrder$outboundSchema.default(
       "desc",
     ),
@@ -118,6 +141,9 @@ export const ExportCompletionFeedbackRequest$outboundSchema: z.ZodType<
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      createdFrom: "created_from",
+      createdTo: "created_to",
+      agentId: "agent_id",
       xOnBehalfOf: "X-On-Behalf-Of",
     });
   })

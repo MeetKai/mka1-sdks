@@ -16,7 +16,7 @@ export const tool$llmFeedbackListCompletionFeedback: ToolDefinition<
   name: "llm-feedback-list-completion-feedback",
   description: `List chat completion feedback
 
-Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Supports filtering by rating. An \`after\` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.`,
+Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Filter by rating, exact model ID and creation time (\`created_from\` inclusive, \`created_to\` exclusive). A non-empty \`agent_id\` applies to response feedback only and answers 400 here. An \`after\` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmFeedbackListCompletionFeedback(

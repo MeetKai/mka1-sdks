@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List response feedback
  *
  * @remarks
- * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
+ * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Filter by rating, exact model ID, agent ID and creation time (`created_from` inclusive, `created_to` exclusive); each item carries its `agent_id`. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -94,7 +94,11 @@ async function $do(
 
   const query = encodeFormQuery({
     "after": payload.after,
+    "agent_id": payload.agent_id,
+    "created_from": payload.created_from,
+    "created_to": payload.created_to,
     "limit": payload.limit,
+    "model": payload.model,
     "order": payload.order,
     "rating": payload.rating,
   });

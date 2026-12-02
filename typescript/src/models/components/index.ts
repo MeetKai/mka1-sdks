@@ -410,6 +410,7 @@ export * from "./featureflagstateinput.js";
 export * from "./featureflagstatesummary.js";
 export * from "./featureflagupdaterequest.js";
 export * from "./featureflagvaluetype.js";
+export * from "./feedbackstatsresponse.js";
 export * from "./file.js";
 export * from "./filecitation.js";
 export * from "./filecontentitem.js";

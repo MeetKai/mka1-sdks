@@ -54,7 +54,7 @@ export type LlmFeedbackExportResponseFeedbackQueryError =
  * Export response feedback as CSV
  *
  * @remarks
- * Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+ * Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); `agent_id` filters by agent and the CSV ends with an agent_id column. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
  */
 export function useLlmFeedbackExportResponseFeedback(
   request: operations.ExportResponseFeedbackRequest,
@@ -81,7 +81,7 @@ export function useLlmFeedbackExportResponseFeedback(
  * Export response feedback as CSV
  *
  * @remarks
- * Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+ * Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); `agent_id` filters by agent and the CSV ends with an agent_id column. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
  */
 export function useLlmFeedbackExportResponseFeedbackSuspense(
   request: operations.ExportResponseFeedbackRequest,
@@ -108,6 +108,10 @@ export function setLlmFeedbackExportResponseFeedbackData(
   client: QueryClient,
   queryKeyBase: [
     parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       order?: operations.ExportResponseFeedbackQueryParamOrder | undefined;
       rating?: operations.ExportResponseFeedbackQueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;
@@ -127,6 +131,10 @@ export function invalidateLlmFeedbackExportResponseFeedback(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
     [parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       order?: operations.ExportResponseFeedbackQueryParamOrder | undefined;
       rating?: operations.ExportResponseFeedbackQueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;

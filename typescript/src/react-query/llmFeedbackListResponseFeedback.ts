@@ -54,7 +54,7 @@ export type LlmFeedbackListResponseFeedbackQueryError =
  * List response feedback
  *
  * @remarks
- * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
+ * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Filter by rating, exact model ID, agent ID and creation time (`created_from` inclusive, `created_to` exclusive); each item carries its `agent_id`. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
  */
 export function useLlmFeedbackListResponseFeedback(
   request: operations.ListResponseFeedbackRequest,
@@ -81,7 +81,7 @@ export function useLlmFeedbackListResponseFeedback(
  * List response feedback
  *
  * @remarks
- * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
+ * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Filter by rating, exact model ID, agent ID and creation time (`created_from` inclusive, `created_to` exclusive); each item carries its `agent_id`. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
  */
 export function useLlmFeedbackListResponseFeedbackSuspense(
   request: operations.ListResponseFeedbackRequest,
@@ -108,6 +108,10 @@ export function setLlmFeedbackListResponseFeedbackData(
   client: QueryClient,
   queryKeyBase: [
     parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       after?: string | undefined;
       limit?: number | undefined;
       order?: operations.ListResponseFeedbackQueryParamOrder | undefined;
@@ -129,6 +133,10 @@ export function invalidateLlmFeedbackListResponseFeedback(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
     [parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       after?: string | undefined;
       limit?: number | undefined;
       order?: operations.ListResponseFeedbackQueryParamOrder | undefined;

@@ -44,6 +44,10 @@ export function buildLlmFeedbackListResponseFeedbackQuery(
 } {
   return {
     queryKey: queryKeyLlmFeedbackListResponseFeedback({
+      model: request.model,
+      createdFrom: request.createdFrom,
+      createdTo: request.createdTo,
+      agentId: request.agentId,
       after: request.after,
       limit: request.limit,
       order: request.order,
@@ -75,6 +79,10 @@ export function buildLlmFeedbackListResponseFeedbackQuery(
 
 export function queryKeyLlmFeedbackListResponseFeedback(
   parameters: {
+    model?: string | undefined;
+    createdFrom?: Date | undefined;
+    createdTo?: Date | undefined;
+    agentId?: string | undefined;
     after?: string | undefined;
     limit?: number | undefined;
     order?: operations.ListResponseFeedbackQueryParamOrder | undefined;

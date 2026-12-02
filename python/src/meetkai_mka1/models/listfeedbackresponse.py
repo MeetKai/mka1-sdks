@@ -4,6 +4,9 @@ from __future__ import annotations
 from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -43,6 +46,8 @@ class ListFeedbackResponseDataTypedDict(TypedDict):
     r"""The feedback rating indicating user satisfaction"""
     description: NotRequired[str]
     r"""Optional detailed feedback description providing additional context or explanation"""
+    agent_id: NotRequired[Nullable[str]]
+    r"""Present on response feedback only: the agent the request ran for (its guardrail_agent_id), or null when it had none or predates agent IDs being stored."""
 
 
 class ListFeedbackResponseData(BaseModel):
@@ -66,12 +71,16 @@ class ListFeedbackResponseData(BaseModel):
     description: Optional[str] = None
     r"""Optional detailed feedback description providing additional context or explanation"""
 
+    agent_id: OptionalNullable[str] = UNSET
+    r"""Present on response feedback only: the agent the request ran for (its guardrail_agent_id), or null when it had none or predates agent IDs being stored."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["rating", "description"])
+        optional_fields = set(["rating", "description", "agent_id"])
+        nullable_fields = set(["agent_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -82,9 +91,17 @@ class ListFeedbackResponseData(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

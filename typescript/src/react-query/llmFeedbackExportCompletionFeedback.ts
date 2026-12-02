@@ -54,7 +54,7 @@ export type LlmFeedbackExportCompletionFeedbackQueryError =
  * Export completion feedback as CSV
  *
  * @remarks
- * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+ * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); a non-empty `agent_id` applies to response feedback only and answers 400 here. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
  */
 export function useLlmFeedbackExportCompletionFeedback(
   request: operations.ExportCompletionFeedbackRequest,
@@ -81,7 +81,7 @@ export function useLlmFeedbackExportCompletionFeedback(
  * Export completion feedback as CSV
  *
  * @remarks
- * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+ * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); a non-empty `agent_id` applies to response feedback only and answers 400 here. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
  */
 export function useLlmFeedbackExportCompletionFeedbackSuspense(
   request: operations.ExportCompletionFeedbackRequest,
@@ -108,6 +108,10 @@ export function setLlmFeedbackExportCompletionFeedbackData(
   client: QueryClient,
   queryKeyBase: [
     parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       order?: operations.ExportCompletionFeedbackQueryParamOrder | undefined;
       rating?: operations.ExportCompletionFeedbackQueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;
@@ -127,6 +131,10 @@ export function invalidateLlmFeedbackExportCompletionFeedback(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
     [parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       order?: operations.ExportCompletionFeedbackQueryParamOrder | undefined;
       rating?: operations.ExportCompletionFeedbackQueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;

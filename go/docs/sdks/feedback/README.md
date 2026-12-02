@@ -18,6 +18,8 @@
 * [ExportResponseFeedback](#exportresponsefeedback) - Export response feedback as CSV
 * [StartExport](#startexport) - Start feedback export
 * [GetExportStatus](#getexportstatus) - Get feedback export status
+* [GetResponseFeedbackStats](#getresponsefeedbackstats) - Count response feedback ratings
+* [GetCompletionFeedbackStats](#getcompletionfeedbackstats) - Count completion feedback ratings
 
 ## CreateCompletionFeedback
 
@@ -78,7 +80,7 @@ func main() {
 
 ## ListCompletionFeedback
 
-Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
+Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive). A non-empty `agent_id` applies to response feedback only and answers 400 here. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
 
 ### Example Usage
 
@@ -89,6 +91,7 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/types"
 	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
@@ -101,6 +104,9 @@ func main() {
     )
 
     res, err := s.Llm.Feedback.ListCompletionFeedback(ctx, operations.ListCompletionFeedbackRequest{
+        Model: mka1.Pointer("meetkai:functionary-urdu-mini-pak"),
+        CreatedFrom: types.MustNewTimeFromString("2024-01-15T00:00:00Z"),
+        CreatedTo: types.MustNewTimeFromString("2024-01-16T00:00:00Z"),
         After: mka1.Pointer("chatcmpl-abc123def456"),
         Limit: mka1.Pointer[int64](25),
         Rating: operations.ListCompletionFeedbackRatingThumbsUp.ToPointer(),
@@ -359,7 +365,7 @@ func main() {
 
 ## ListResponseFeedback
 
-Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
+Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Filter by rating, exact model ID, agent ID and creation time (`created_from` inclusive, `created_to` exclusive); each item carries its `agent_id`. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
 
 ### Example Usage
 
@@ -370,6 +376,7 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/types"
 	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
@@ -382,6 +389,10 @@ func main() {
     )
 
     res, err := s.Llm.Feedback.ListResponseFeedback(ctx, operations.ListResponseFeedbackRequest{
+        Model: mka1.Pointer("meetkai:functionary-urdu-mini-pak"),
+        CreatedFrom: types.MustNewTimeFromString("2024-01-15T00:00:00Z"),
+        CreatedTo: types.MustNewTimeFromString("2024-01-16T00:00:00Z"),
+        AgentID: mka1.Pointer("agent_support_bot"),
         After: mka1.Pointer("resp-xyz789"),
         Limit: mka1.Pointer[int64](25),
         Rating: operations.ListResponseFeedbackRatingThumbsDown.ToPointer(),
@@ -583,7 +594,7 @@ func main() {
 
 ## ExportCompletionFeedback
 
-Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); a non-empty `agent_id` applies to response feedback only and answers 400 here. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
 
 ### Example Usage
 
@@ -594,6 +605,7 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/types"
 	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
@@ -605,7 +617,12 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Feedback.ExportCompletionFeedback(ctx, operations.ExportCompletionFeedbackOrderDesc.ToPointer(), operations.ExportCompletionFeedbackRatingThumbsUp.ToPointer(), nil)
+    res, err := s.Llm.Feedback.ExportCompletionFeedback(ctx, operations.ExportCompletionFeedbackRequest{
+        Model: mka1.Pointer("meetkai:functionary-urdu-mini-pak"),
+        CreatedFrom: types.MustNewTimeFromString("2024-01-15T00:00:00Z"),
+        CreatedTo: types.MustNewTimeFromString("2024-01-16T00:00:00Z"),
+        Rating: operations.ExportCompletionFeedbackRatingThumbsUp.ToPointer(),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -617,13 +634,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                       | Type                                                                                                                                                                            | Required                                                                                                                                                                        | Description                                                                                                                                                                     | Example                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                                                                                                           | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                           | :heavy_check_mark:                                                                                                                                                              | The context to use for the request.                                                                                                                                             |                                                                                                                                                                                 |
-| `order`                                                                                                                                                                         | [*operations.ExportCompletionFeedbackOrder](../../models/operations/exportcompletionfeedbackorder.md)                                                                           | :heavy_minus_sign:                                                                                                                                                              | The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first). | desc                                                                                                                                                                            |
-| `rating`                                                                                                                                                                        | [*operations.ExportCompletionFeedbackRating](../../models/operations/exportcompletionfeedbackrating.md)                                                                         | :heavy_minus_sign:                                                                                                                                                              | Only export feedback entries with this rating. Omit to export entries with any rating.                                                                                          | thumbs_up                                                                                                                                                                       |
-| `xOnBehalfOf`                                                                                                                                                                   | `*string`                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                              | Optional external end-user identifier forwarded by the API gateway.                                                                                                             |                                                                                                                                                                                 |
-| `opts`                                                                                                                                                                          | [][operations.Option](../../models/operations/option.md)                                                                                                                        | :heavy_minus_sign:                                                                                                                                                              | The options for this request.                                                                                                                                                   |                                                                                                                                                                                 |
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.ExportCompletionFeedbackRequest](../../models/operations/exportcompletionfeedbackrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
 
 ### Response
 
@@ -637,7 +652,7 @@ func main() {
 
 ## ExportResponseFeedback
 
-Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); `agent_id` filters by agent and the CSV ends with an agent_id column. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
 
 ### Example Usage
 
@@ -648,6 +663,7 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/types"
 	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
@@ -659,7 +675,13 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Feedback.ExportResponseFeedback(ctx, operations.ExportResponseFeedbackOrderDesc.ToPointer(), operations.ExportResponseFeedbackRatingThumbsUp.ToPointer(), nil)
+    res, err := s.Llm.Feedback.ExportResponseFeedback(ctx, operations.ExportResponseFeedbackRequest{
+        Model: mka1.Pointer("meetkai:functionary-urdu-mini-pak"),
+        CreatedFrom: types.MustNewTimeFromString("2024-01-15T00:00:00Z"),
+        CreatedTo: types.MustNewTimeFromString("2024-01-16T00:00:00Z"),
+        AgentID: mka1.Pointer("agent_support_bot"),
+        Rating: operations.ExportResponseFeedbackRatingThumbsDown.ToPointer(),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -671,13 +693,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                                                                                                       | Type                                                                                                                                                                            | Required                                                                                                                                                                        | Description                                                                                                                                                                     | Example                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                                                                                                           | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                           | :heavy_check_mark:                                                                                                                                                              | The context to use for the request.                                                                                                                                             |                                                                                                                                                                                 |
-| `order`                                                                                                                                                                         | [*operations.ExportResponseFeedbackOrder](../../models/operations/exportresponsefeedbackorder.md)                                                                               | :heavy_minus_sign:                                                                                                                                                              | The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first). | desc                                                                                                                                                                            |
-| `rating`                                                                                                                                                                        | [*operations.ExportResponseFeedbackRating](../../models/operations/exportresponsefeedbackrating.md)                                                                             | :heavy_minus_sign:                                                                                                                                                              | Only export feedback entries with this rating. Omit to export entries with any rating.                                                                                          | thumbs_up                                                                                                                                                                       |
-| `xOnBehalfOf`                                                                                                                                                                   | `*string`                                                                                                                                                                       | :heavy_minus_sign:                                                                                                                                                              | Optional external end-user identifier forwarded by the API gateway.                                                                                                             |                                                                                                                                                                                 |
-| `opts`                                                                                                                                                                          | [][operations.Option](../../models/operations/option.md)                                                                                                                        | :heavy_minus_sign:                                                                                                                                                              | The options for this request.                                                                                                                                                   |                                                                                                                                                                                 |
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `request`                                                                                            | [operations.ExportResponseFeedbackRequest](../../models/operations/exportresponsefeedbackrequest.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
+| `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
 
@@ -782,6 +802,123 @@ func main() {
 ### Response
 
 **[*operations.GetExportStatusResponse](../../models/operations/getexportstatusresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## GetResponseFeedbackStats
+
+Counts the rated response feedback entries visible to the caller (same visibility as the list endpoint; entries with only a description are not counted). `created_from` (inclusive) and `created_to` (exclusive) are required and at most 92 days apart. Without `group_by`, returns one entry per UTC day that has ratings, oldest first; with `group_by`, one entry per model or agent over the whole window, the 50 largest first, with `group: null` for entries without the value. A query that runs past the 10-second time budget answers 504 with code `feedback_stats_timeout`; ask for a narrower window or add a filter.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getResponseFeedbackStats" method="get" path="/api/v1/llm/feedback/stats/responses" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/types"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Feedback.GetResponseFeedbackStats(ctx, operations.GetResponseFeedbackStatsRequest{
+        Model: mka1.Pointer("meetkai:functionary-urdu-mini-pak"),
+        CreatedFrom: types.MustTimeFromString("2024-01-15T00:00:00Z"),
+        CreatedTo: types.MustTimeFromString("2024-01-16T00:00:00Z"),
+        AgentID: mka1.Pointer("agent_support_bot"),
+        GroupBy: operations.GetResponseFeedbackStatsGroupByAgentID.ToPointer(),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FeedbackStatsResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.GetResponseFeedbackStatsRequest](../../models/operations/getresponsefeedbackstatsrequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.GetResponseFeedbackStatsResponse](../../models/operations/getresponsefeedbackstatsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## GetCompletionFeedbackStats
+
+Counts the rated completion feedback entries visible to the caller (same visibility as the list endpoint; entries with only a description are not counted). `created_from` (inclusive) and `created_to` (exclusive) are required and at most 92 days apart. Without `group_by`, returns one entry per UTC day that has ratings, oldest first; with `group_by`, one entry per model over the whole window, the 50 largest first, with `group: null` for entries without the value; a non-empty `agent_id` and `group_by=agent_id` apply to response feedback only and answer 400 here. A query that runs past the 10-second time budget answers 504 with code `feedback_stats_timeout`; ask for a narrower window or add a filter.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getCompletionFeedbackStats" method="get" path="/api/v1/llm/feedback/stats/completions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/types"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Feedback.GetCompletionFeedbackStats(ctx, operations.GetCompletionFeedbackStatsRequest{
+        Model: mka1.Pointer("meetkai:functionary-urdu-mini-pak"),
+        CreatedFrom: types.MustTimeFromString("2024-01-15T00:00:00Z"),
+        CreatedTo: types.MustTimeFromString("2024-01-16T00:00:00Z"),
+        GroupBy: operations.GetCompletionFeedbackStatsGroupByModel.ToPointer(),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FeedbackStatsResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                    | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                                        | :heavy_check_mark:                                                                                           | The context to use for the request.                                                                          |
+| `request`                                                                                                    | [operations.GetCompletionFeedbackStatsRequest](../../models/operations/getcompletionfeedbackstatsrequest.md) | :heavy_check_mark:                                                                                           | The request object to use for the request.                                                                   |
+| `opts`                                                                                                       | [][operations.Option](../../models/operations/option.md)                                                     | :heavy_minus_sign:                                                                                           | The options for this request.                                                                                |
+
+### Response
+
+**[*operations.GetCompletionFeedbackStatsResponse](../../models/operations/getcompletionfeedbackstatsresponse.md), error**
 
 ### Errors
 

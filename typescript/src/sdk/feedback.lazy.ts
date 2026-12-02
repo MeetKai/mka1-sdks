@@ -286,6 +286,46 @@ const llmFeedbackGetExportStatus =
       ),
     )) as typeof import("../funcs/llmFeedbackGetExportStatus.js").llmFeedbackGetExportStatus;
 
+let llmFeedbackGetResponseFeedbackStats$module:
+  | Promise<typeof import("../funcs/llmFeedbackGetResponseFeedbackStats.js")>
+  | undefined;
+const llmFeedbackGetResponseFeedbackStats =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmFeedbackGetResponseFeedbackStats.js").llmFeedbackGetResponseFeedbackStats
+    >
+  ) =>
+    new APIPromise(
+      (llmFeedbackGetResponseFeedbackStats$module ??= import(
+        "../funcs/llmFeedbackGetResponseFeedbackStats.js"
+      ).catch((error: unknown) => {
+        llmFeedbackGetResponseFeedbackStats$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmFeedbackGetResponseFeedbackStats(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmFeedbackGetResponseFeedbackStats.js").llmFeedbackGetResponseFeedbackStats;
+
+let llmFeedbackGetCompletionFeedbackStats$module:
+  | Promise<typeof import("../funcs/llmFeedbackGetCompletionFeedbackStats.js")>
+  | undefined;
+const llmFeedbackGetCompletionFeedbackStats =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmFeedbackGetCompletionFeedbackStats.js").llmFeedbackGetCompletionFeedbackStats
+    >
+  ) =>
+    new APIPromise(
+      (llmFeedbackGetCompletionFeedbackStats$module ??= import(
+        "../funcs/llmFeedbackGetCompletionFeedbackStats.js"
+      ).catch((error: unknown) => {
+        llmFeedbackGetCompletionFeedbackStats$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmFeedbackGetCompletionFeedbackStats(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmFeedbackGetCompletionFeedbackStats.js").llmFeedbackGetCompletionFeedbackStats;
+
 export class Feedback extends ClientSDK {
   /**
    * Submit feedback for chat completion
@@ -308,7 +348,7 @@ export class Feedback extends ClientSDK {
    * List chat completion feedback
    *
    * @remarks
-   * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
+   * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive). A non-empty `agent_id` applies to response feedback only and answers 400 here. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
    */
   async listCompletionFeedback(
     request: operations.ListCompletionFeedbackRequest,
@@ -393,7 +433,7 @@ export class Feedback extends ClientSDK {
    * List response feedback
    *
    * @remarks
-   * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
+   * Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Filter by rating, exact model ID, agent ID and creation time (`created_from` inclusive, `created_to` exclusive); each item carries its `agent_id`. An `after` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.
    */
   async listResponseFeedback(
     request: operations.ListResponseFeedbackRequest,
@@ -461,7 +501,7 @@ export class Feedback extends ClientSDK {
    * Export completion feedback as CSV
    *
    * @remarks
-   * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+   * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); a non-empty `agent_id` applies to response feedback only and answers 400 here. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
    */
   async exportCompletionFeedback(
     request: operations.ExportCompletionFeedbackRequest,
@@ -478,7 +518,7 @@ export class Feedback extends ClientSDK {
    * Export response feedback as CSV
    *
    * @remarks
-   * Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+   * Synchronously exports the response feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); `agent_id` filters by agent and the CSV ends with an agent_id column. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
    */
   async exportResponseFeedback(
     request: operations.ExportResponseFeedbackRequest,
@@ -517,6 +557,40 @@ export class Feedback extends ClientSDK {
   ): Promise<components.GetExportStatusResponse> {
     return unwrapAsync(llmFeedbackGetExportStatus(
       this,
+      options,
+    ));
+  }
+
+  /**
+   * Count response feedback ratings
+   *
+   * @remarks
+   * Counts the rated response feedback entries visible to the caller (same visibility as the list endpoint; entries with only a description are not counted). `created_from` (inclusive) and `created_to` (exclusive) are required and at most 92 days apart. Without `group_by`, returns one entry per UTC day that has ratings, oldest first; with `group_by`, one entry per model or agent over the whole window, the 50 largest first, with `group: null` for entries without the value. A query that runs past the 10-second time budget answers 504 with code `feedback_stats_timeout`; ask for a narrower window or add a filter.
+   */
+  async getResponseFeedbackStats(
+    request: operations.GetResponseFeedbackStatsRequest,
+    options?: RequestOptions,
+  ): Promise<components.FeedbackStatsResponse> {
+    return unwrapAsync(llmFeedbackGetResponseFeedbackStats(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Count completion feedback ratings
+   *
+   * @remarks
+   * Counts the rated completion feedback entries visible to the caller (same visibility as the list endpoint; entries with only a description are not counted). `created_from` (inclusive) and `created_to` (exclusive) are required and at most 92 days apart. Without `group_by`, returns one entry per UTC day that has ratings, oldest first; with `group_by`, one entry per model over the whole window, the 50 largest first, with `group: null` for entries without the value; a non-empty `agent_id` and `group_by=agent_id` apply to response feedback only and answer 400 here. A query that runs past the 10-second time budget answers 504 with code `feedback_stats_timeout`; ask for a narrower window or add a filter.
+   */
+  async getCompletionFeedbackStats(
+    request: operations.GetCompletionFeedbackStatsRequest,
+    options?: RequestOptions,
+  ): Promise<components.FeedbackStatsResponse> {
+    return unwrapAsync(llmFeedbackGetCompletionFeedbackStats(
+      this,
+      request,
       options,
     ));
   }

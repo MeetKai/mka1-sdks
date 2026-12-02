@@ -18,33 +18,33 @@ namespace MeetKai.MKA1.Types.Components
     using System.Numerics;
     using System.Reflection;
 
-    public class DataType
+    public class VectorStoreConnectorBrowseListDataType
     {
-        private DataType(string value)
+        private VectorStoreConnectorBrowseListDataType(string value)
         {
             Value = value;
         }
 
         public string Value { get; private set; }
 
-        public static DataType Folder
+        public static VectorStoreConnectorBrowseListDataType Folder
         {
             get {
-                return new DataType("folder");
+                return new VectorStoreConnectorBrowseListDataType("folder");
             }
         }
 
-        public static DataType Object
+        public static VectorStoreConnectorBrowseListDataType Object
         {
             get {
-                return new DataType("object");
+                return new VectorStoreConnectorBrowseListDataType("object");
             }
         }
 
-        public static DataType Unknown
+        public static VectorStoreConnectorBrowseListDataType Unknown
         {
             get {
-                return new DataType("UNKNOWN");
+                return new VectorStoreConnectorBrowseListDataType("UNKNOWN");
             }
         }
 
@@ -52,11 +52,11 @@ namespace MeetKai.MKA1.Types.Components
         {
             return Value;
         }
-        public static implicit operator String(DataType v)
+        public static implicit operator String(VectorStoreConnectorBrowseListDataType v)
         {
             return v.Value;
         }
-        public static DataType FromString(string v)
+        public static VectorStoreConnectorBrowseListDataType FromString(string v)
         {
             switch (v)
             {
@@ -67,7 +67,7 @@ namespace MeetKai.MKA1.Types.Components
                 case "UNKNOWN":
                     return Unknown;
                 default:
-                    throw new ArgumentException("Invalid value for DataType");
+                    throw new ArgumentException("Invalid value for VectorStoreConnectorBrowseListDataType");
             }
         }
         public override bool Equals(object? obj)
@@ -76,7 +76,7 @@ namespace MeetKai.MKA1.Types.Components
             {
                 return false;
             }
-            return Value.Equals(((DataType)obj).Value);
+            return Value.Equals(((VectorStoreConnectorBrowseListDataType)obj).Value);
         }
 
         public override int GetHashCode()
@@ -88,10 +88,10 @@ namespace MeetKai.MKA1.Types.Components
     /// <summary>
     /// A folder or an object directly inside the browsed folder. Only objects say whether the rules select them: a folder's answer is that of everything beneath it.
     /// </summary>
-    [JsonConverter(typeof(Data.DataConverter))]
-    public class Data : MeetKai.MKA1.Utils.IOpenUnion
+    [JsonConverter(typeof(VectorStoreConnectorBrowseListData.VectorStoreConnectorBrowseListDataConverter))]
+    public class VectorStoreConnectorBrowseListData : MeetKai.MKA1.Utils.IOpenUnion
     {
-        public Data(DataType type)
+        public VectorStoreConnectorBrowseListData(VectorStoreConnectorBrowseListDataType type)
         {
             Type = type;
         }
@@ -102,42 +102,42 @@ namespace MeetKai.MKA1.Types.Components
         [SpeakeasyMetadata("form:explode=true")]
         public VectorStoreConnectorBrowseObject? VectorStoreConnectorBrowseObject { get; set; }
 
-        public DataType Type { get; set; }
+        public VectorStoreConnectorBrowseListDataType Type { get; set; }
 
         [JsonIgnore]
         public JToken? UnknownRaw { get; private set; }
 
-        public static Data CreateUnknown(JToken raw)
+        public static VectorStoreConnectorBrowseListData CreateUnknown(JToken raw)
         {
-            return new Data(DataType.Unknown) { UnknownRaw = raw };
+            return new VectorStoreConnectorBrowseListData(VectorStoreConnectorBrowseListDataType.Unknown) { UnknownRaw = raw };
         }
 
         public bool IsUnknown()
         {
-            return Type.Equals(DataType.Unknown);
+            return Type.Equals(VectorStoreConnectorBrowseListDataType.Unknown);
         }
 
         bool MeetKai.MKA1.Utils.IOpenUnion.IsUnknown() => IsUnknown();
 
-        public static Data CreateFolder(VectorStoreConnectorBrowseFolder folder)
+        public static VectorStoreConnectorBrowseListData CreateFolder(VectorStoreConnectorBrowseFolder folder)
         {
-            DataType typ = DataType.Folder;
-            Data res = new Data(typ);
+            VectorStoreConnectorBrowseListDataType typ = VectorStoreConnectorBrowseListDataType.Folder;
+            VectorStoreConnectorBrowseListData res = new VectorStoreConnectorBrowseListData(typ);
             res.VectorStoreConnectorBrowseFolder = folder;
             return res;
         }
 
-        public static Data CreateObject(VectorStoreConnectorBrowseObject objectT)
+        public static VectorStoreConnectorBrowseListData CreateObject(VectorStoreConnectorBrowseObject objectT)
         {
-            DataType typ = DataType.Object;
-            Data res = new Data(typ);
+            VectorStoreConnectorBrowseListDataType typ = VectorStoreConnectorBrowseListDataType.Object;
+            VectorStoreConnectorBrowseListData res = new VectorStoreConnectorBrowseListData(typ);
             res.VectorStoreConnectorBrowseObject = objectT;
             return res;
         }
 
-        public class DataConverter : JsonConverter
+        public class VectorStoreConnectorBrowseListDataConverter : JsonConverter
         {
-            public override bool CanConvert(System.Type objectType) => objectType == typeof(Data);
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(VectorStoreConnectorBrowseListData);
 
             public override bool CanRead => true;
 
@@ -162,12 +162,12 @@ namespace MeetKai.MKA1.Types.Components
                 }
 
                 string discriminator = discriminatorToken.ToString();
-                if (discriminator == DataType.Folder.ToString())
+                if (discriminator == VectorStoreConnectorBrowseListDataType.Folder.ToString())
                 {
                     VectorStoreConnectorBrowseFolder vectorStoreConnectorBrowseFolder = ResponseBodyDeserializer.DeserializeNotNull<VectorStoreConnectorBrowseFolder>(jo.ToString());
                     return CreateFolder(vectorStoreConnectorBrowseFolder);
                 }
-                if (discriminator == DataType.Object.ToString())
+                if (discriminator == VectorStoreConnectorBrowseListDataType.Object.ToString())
                 {
                     VectorStoreConnectorBrowseObject vectorStoreConnectorBrowseObject = ResponseBodyDeserializer.DeserializeNotNull<VectorStoreConnectorBrowseObject>(jo.ToString());
                     return CreateObject(vectorStoreConnectorBrowseObject);
@@ -183,7 +183,7 @@ namespace MeetKai.MKA1.Types.Components
                     throw new InvalidOperationException("Unexpected null JSON value.");
                 }
 
-                Data res = (Data)value;
+                VectorStoreConnectorBrowseListData res = (VectorStoreConnectorBrowseListData)value;
 
                 if (res.IsUnknown())
                 {

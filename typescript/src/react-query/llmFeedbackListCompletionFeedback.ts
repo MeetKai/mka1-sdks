@@ -54,7 +54,7 @@ export type LlmFeedbackListCompletionFeedbackQueryError =
  * List chat completion feedback
  *
  * @remarks
- * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
+ * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive). A non-empty `agent_id` applies to response feedback only and answers 400 here. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
  */
 export function useLlmFeedbackListCompletionFeedback(
   request: operations.ListCompletionFeedbackRequest,
@@ -81,7 +81,7 @@ export function useLlmFeedbackListCompletionFeedback(
  * List chat completion feedback
  *
  * @remarks
- * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
+ * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive). A non-empty `agent_id` applies to response feedback only and answers 400 here. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
  */
 export function useLlmFeedbackListCompletionFeedbackSuspense(
   request: operations.ListCompletionFeedbackRequest,
@@ -108,6 +108,10 @@ export function setLlmFeedbackListCompletionFeedbackData(
   client: QueryClient,
   queryKeyBase: [
     parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       after?: string | undefined;
       limit?: number | undefined;
       order?: operations.ListCompletionFeedbackQueryParamOrder | undefined;
@@ -129,6 +133,10 @@ export function invalidateLlmFeedbackListCompletionFeedback(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
     [parameters: {
+      model?: string | undefined;
+      createdFrom?: Date | undefined;
+      createdTo?: Date | undefined;
+      agentId?: string | undefined;
       after?: string | undefined;
       limit?: number | undefined;
       order?: operations.ListCompletionFeedbackQueryParamOrder | undefined;

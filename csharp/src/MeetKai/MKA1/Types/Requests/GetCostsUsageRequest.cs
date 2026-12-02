@@ -28,7 +28,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id.
         /// </summary>
         [SpeakeasyMetadata("queryParam:style=form,explode=true,name=group_by")]
-        public GroupBy? GroupBy { get; set; }
+        public GetCostsUsageGroupBy? GroupBy { get; set; }
 
         /// <summary>
         /// Optional external end-user identifier forwarded by the API gateway.

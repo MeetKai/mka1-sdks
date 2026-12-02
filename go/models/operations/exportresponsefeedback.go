@@ -8,6 +8,7 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 	"io"
+	"time"
 )
 
 // ExportResponseFeedbackOrder - The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
@@ -81,6 +82,10 @@ func (e *ExportResponseFeedbackRating) UnmarshalJSON(data []byte) error {
 }
 
 type ExportResponseFeedbackRequest struct {
+	Model       *string    `queryParam:"style=form,explode=true,name=model"`
+	CreatedFrom *time.Time `queryParam:"style=form,explode=true,name=created_from"`
+	CreatedTo   *time.Time `queryParam:"style=form,explode=true,name=created_to"`
+	AgentID     *string    `queryParam:"style=form,explode=true,name=agent_id"`
 	// The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
 	Order *ExportResponseFeedbackOrder `default:"desc" queryParam:"style=form,explode=true,name=order"`
 	// Only export feedback entries with this rating. Omit to export entries with any rating.
@@ -98,6 +103,34 @@ func (e *ExportResponseFeedbackRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (e *ExportResponseFeedbackRequest) GetModel() *string {
+	if e == nil {
+		return nil
+	}
+	return e.Model
+}
+
+func (e *ExportResponseFeedbackRequest) GetCreatedFrom() *time.Time {
+	if e == nil {
+		return nil
+	}
+	return e.CreatedFrom
+}
+
+func (e *ExportResponseFeedbackRequest) GetCreatedTo() *time.Time {
+	if e == nil {
+		return nil
+	}
+	return e.CreatedTo
+}
+
+func (e *ExportResponseFeedbackRequest) GetAgentID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.AgentID
 }
 
 func (e *ExportResponseFeedbackRequest) GetOrder() *ExportResponseFeedbackOrder {

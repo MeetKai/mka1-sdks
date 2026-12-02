@@ -2820,6 +2820,16 @@ if TYPE_CHECKING:
         FeatureFlagUpdateRequestTypedDict,
     )
     from .featureflagvaluetype import FeatureFlagValueType
+    from .feedbackstatsresponse import (
+        FeedbackStatsDay,
+        FeedbackStatsDayTypedDict,
+        FeedbackStatsGroup,
+        FeedbackStatsGroupTypedDict,
+        FeedbackStatsResponse,
+        FeedbackStatsResponseData,
+        FeedbackStatsResponseDataTypedDict,
+        FeedbackStatsResponseTypedDict,
+    )
     from .file import File, FileStatus, FileTypedDict, Purpose
     from .filecitation import FileCitation, FileCitationTypedDict
     from .filecontentitem import FileContentItem, FileContentItemTypedDict
@@ -3082,6 +3092,11 @@ if TYPE_CHECKING:
         GetCompletionFeedbackRequest,
         GetCompletionFeedbackRequestTypedDict,
     )
+    from .getcompletionfeedbackstatsop import (
+        GetCompletionFeedbackStatsGroupBy,
+        GetCompletionFeedbackStatsRequest,
+        GetCompletionFeedbackStatsRequestTypedDict,
+    )
     from .getcompletionsusageop import (
         GetCompletionsUsageData,
         GetCompletionsUsageDataTypedDict,
@@ -3129,10 +3144,10 @@ if TYPE_CHECKING:
         GetCostsResponseTypedDict,
     )
     from .getcostsusageop import (
+        GetCostsUsageGroupBy,
+        GetCostsUsageGroupByTypedDict,
         GetCostsUsageRequest,
         GetCostsUsageRequestTypedDict,
-        GroupBy,
-        GroupByTypedDict,
     )
     from .getcurrencyop import GetCurrencyResponse, GetCurrencyResponseTypedDict
     from .getdecisionsusageop import (
@@ -3601,6 +3616,11 @@ if TYPE_CHECKING:
     from .getresponsefeedbackop import (
         GetResponseFeedbackRequest,
         GetResponseFeedbackRequestTypedDict,
+    )
+    from .getresponsefeedbackstatsop import (
+        GetResponseFeedbackStatsGroupBy,
+        GetResponseFeedbackStatsRequest,
+        GetResponseFeedbackStatsRequestTypedDict,
     )
     from .getresponseop import (
         GetResponseInclude,
@@ -10083,6 +10103,14 @@ __all__ = [
     "FeatureFlagUpdateRequest",
     "FeatureFlagUpdateRequestTypedDict",
     "FeatureFlagValueType",
+    "FeedbackStatsDay",
+    "FeedbackStatsDayTypedDict",
+    "FeedbackStatsGroup",
+    "FeedbackStatsGroupTypedDict",
+    "FeedbackStatsResponse",
+    "FeedbackStatsResponseData",
+    "FeedbackStatsResponseDataTypedDict",
+    "FeedbackStatsResponseTypedDict",
     "File",
     "FileCitation",
     "FileCitationTypedDict",
@@ -10302,6 +10330,9 @@ __all__ = [
     "GetClusterOrgStatus",
     "GetCompletionFeedbackRequest",
     "GetCompletionFeedbackRequestTypedDict",
+    "GetCompletionFeedbackStatsGroupBy",
+    "GetCompletionFeedbackStatsRequest",
+    "GetCompletionFeedbackStatsRequestTypedDict",
     "GetCompletionsUsageData",
     "GetCompletionsUsageDataTypedDict",
     "GetCompletionsUsageRequest",
@@ -10334,6 +10365,8 @@ __all__ = [
     "GetCostsRequestTypedDict",
     "GetCostsResponse",
     "GetCostsResponseTypedDict",
+    "GetCostsUsageGroupBy",
+    "GetCostsUsageGroupByTypedDict",
     "GetCostsUsageRequest",
     "GetCostsUsageRequestTypedDict",
     "GetCurrencyResponse",
@@ -10690,6 +10723,9 @@ __all__ = [
     "GetRerankUsageResponseTypedDict",
     "GetResponseFeedbackRequest",
     "GetResponseFeedbackRequestTypedDict",
+    "GetResponseFeedbackStatsGroupBy",
+    "GetResponseFeedbackStatsRequest",
+    "GetResponseFeedbackStatsRequestTypedDict",
     "GetResponseInclude",
     "GetResponsePermissionRequest",
     "GetResponsePermissionRequestTypedDict",
@@ -10938,8 +10974,6 @@ __all__ = [
     "GroundednessVerdict",
     "GroundednessVerdictAction",
     "GroundednessVerdictTypedDict",
-    "GroupBy",
-    "GroupByTypedDict",
     "GuardrailConfig",
     "GuardrailConfigTypedDict",
     "GuardrailInputSource",
@@ -16196,6 +16230,14 @@ _dynamic_imports: dict[str, str] = {
     "FeatureFlagUpdateRequest": ".featureflagupdaterequest",
     "FeatureFlagUpdateRequestTypedDict": ".featureflagupdaterequest",
     "FeatureFlagValueType": ".featureflagvaluetype",
+    "FeedbackStatsDay": ".feedbackstatsresponse",
+    "FeedbackStatsDayTypedDict": ".feedbackstatsresponse",
+    "FeedbackStatsGroup": ".feedbackstatsresponse",
+    "FeedbackStatsGroupTypedDict": ".feedbackstatsresponse",
+    "FeedbackStatsResponse": ".feedbackstatsresponse",
+    "FeedbackStatsResponseData": ".feedbackstatsresponse",
+    "FeedbackStatsResponseDataTypedDict": ".feedbackstatsresponse",
+    "FeedbackStatsResponseTypedDict": ".feedbackstatsresponse",
     "File": ".file",
     "FileStatus": ".file",
     "FileTypedDict": ".file",
@@ -16415,6 +16457,9 @@ _dynamic_imports: dict[str, str] = {
     "GetClusterOrgStatus": ".getclusterorgop",
     "GetCompletionFeedbackRequest": ".getcompletionfeedbackop",
     "GetCompletionFeedbackRequestTypedDict": ".getcompletionfeedbackop",
+    "GetCompletionFeedbackStatsGroupBy": ".getcompletionfeedbackstatsop",
+    "GetCompletionFeedbackStatsRequest": ".getcompletionfeedbackstatsop",
+    "GetCompletionFeedbackStatsRequestTypedDict": ".getcompletionfeedbackstatsop",
     "GetCompletionsUsageData": ".getcompletionsusageop",
     "GetCompletionsUsageDataTypedDict": ".getcompletionsusageop",
     "GetCompletionsUsageRequest": ".getcompletionsusageop",
@@ -16447,10 +16492,10 @@ _dynamic_imports: dict[str, str] = {
     "GetCostsRequestTypedDict": ".getcostsop",
     "GetCostsResponse": ".getcostsop",
     "GetCostsResponseTypedDict": ".getcostsop",
+    "GetCostsUsageGroupBy": ".getcostsusageop",
+    "GetCostsUsageGroupByTypedDict": ".getcostsusageop",
     "GetCostsUsageRequest": ".getcostsusageop",
     "GetCostsUsageRequestTypedDict": ".getcostsusageop",
-    "GroupBy": ".getcostsusageop",
-    "GroupByTypedDict": ".getcostsusageop",
     "GetCurrencyResponse": ".getcurrencyop",
     "GetCurrencyResponseTypedDict": ".getcurrencyop",
     "GetDecisionsUsageData": ".getdecisionsusageop",
@@ -16818,6 +16863,9 @@ _dynamic_imports: dict[str, str] = {
     "GetRerankUsageResponseTypedDict": ".getrerankusageop",
     "GetResponseFeedbackRequest": ".getresponsefeedbackop",
     "GetResponseFeedbackRequestTypedDict": ".getresponsefeedbackop",
+    "GetResponseFeedbackStatsGroupBy": ".getresponsefeedbackstatsop",
+    "GetResponseFeedbackStatsRequest": ".getresponsefeedbackstatsop",
+    "GetResponseFeedbackStatsRequestTypedDict": ".getresponsefeedbackstatsop",
     "GetResponseInclude": ".getresponseop",
     "GetResponseRequest": ".getresponseop",
     "GetResponseRequestTypedDict": ".getresponseop",

@@ -18,26 +18,26 @@ namespace MeetKai.MKA1.Types.Requests
     using System.Numerics;
     using System.Reflection;
 
-    public class GroupByType
+    public class GetCostsUsageGroupByType
     {
-        private GroupByType(string value)
+        private GetCostsUsageGroupByType(string value)
         {
             Value = value;
         }
 
         public string Value { get; private set; }
 
-        public static GroupByType ArrayOfCostsUsageGroupBy
+        public static GetCostsUsageGroupByType ArrayOfCostsUsageGroupBy
         {
             get {
-                return new GroupByType("arrayOfCostsUsageGroupBy");
+                return new GetCostsUsageGroupByType("arrayOfCostsUsageGroupBy");
             }
         }
 
-        public static GroupByType CostsUsageGroupBy
+        public static GetCostsUsageGroupByType CostsUsageGroupBy
         {
             get {
-                return new GroupByType("CostsUsageGroupBy");
+                return new GetCostsUsageGroupByType("CostsUsageGroupBy");
             }
         }
 
@@ -45,11 +45,11 @@ namespace MeetKai.MKA1.Types.Requests
         {
             return Value;
         }
-        public static implicit operator String(GroupByType v)
+        public static implicit operator String(GetCostsUsageGroupByType v)
         {
             return v.Value;
         }
-        public static GroupByType FromString(string v)
+        public static GetCostsUsageGroupByType FromString(string v)
         {
             switch (v)
             {
@@ -58,7 +58,7 @@ namespace MeetKai.MKA1.Types.Requests
                 case "CostsUsageGroupBy":
                     return CostsUsageGroupBy;
                 default:
-                    throw new ArgumentException("Invalid value for GroupByType");
+                    throw new ArgumentException("Invalid value for GetCostsUsageGroupByType");
             }
         }
         public override bool Equals(object? obj)
@@ -67,7 +67,7 @@ namespace MeetKai.MKA1.Types.Requests
             {
                 return false;
             }
-            return Value.Equals(((GroupByType)obj).Value);
+            return Value.Equals(((GetCostsUsageGroupByType)obj).Value);
         }
 
         public override int GetHashCode()
@@ -79,10 +79,10 @@ namespace MeetKai.MKA1.Types.Requests
     /// <summary>
     /// Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id.
     /// </summary>
-    [JsonConverter(typeof(GroupBy.GroupByConverter))]
-    public class GroupBy
+    [JsonConverter(typeof(GetCostsUsageGroupBy.GetCostsUsageGroupByConverter))]
+    public class GetCostsUsageGroupBy
     {
-        public GroupBy(GroupByType type)
+        public GetCostsUsageGroupBy(GetCostsUsageGroupByType type)
         {
             Type = type;
         }
@@ -93,27 +93,27 @@ namespace MeetKai.MKA1.Types.Requests
         [SpeakeasyMetadata("form:explode=true")]
         public CostsUsageGroupBy? CostsUsageGroupBy { get; set; }
 
-        public GroupByType Type { get; set; }
-        public static GroupBy CreateArrayOfCostsUsageGroupBy(List<CostsUsageGroupBy> arrayOfCostsUsageGroupBy)
+        public GetCostsUsageGroupByType Type { get; set; }
+        public static GetCostsUsageGroupBy CreateArrayOfCostsUsageGroupBy(List<CostsUsageGroupBy> arrayOfCostsUsageGroupBy)
         {
-            GroupByType typ = GroupByType.ArrayOfCostsUsageGroupBy;
+            GetCostsUsageGroupByType typ = GetCostsUsageGroupByType.ArrayOfCostsUsageGroupBy;
 
-            GroupBy res = new GroupBy(typ);
+            GetCostsUsageGroupBy res = new GetCostsUsageGroupBy(typ);
             res.ArrayOfCostsUsageGroupBy = arrayOfCostsUsageGroupBy;
             return res;
         }
-        public static GroupBy CreateCostsUsageGroupBy(CostsUsageGroupBy costsUsageGroupBy)
+        public static GetCostsUsageGroupBy CreateCostsUsageGroupBy(CostsUsageGroupBy costsUsageGroupBy)
         {
-            GroupByType typ = GroupByType.CostsUsageGroupBy;
+            GetCostsUsageGroupByType typ = GetCostsUsageGroupByType.CostsUsageGroupBy;
 
-            GroupBy res = new GroupBy(typ);
+            GetCostsUsageGroupBy res = new GetCostsUsageGroupBy(typ);
             res.CostsUsageGroupBy = costsUsageGroupBy;
             return res;
         }
 
-        public class GroupByConverter : JsonConverter
+        public class GetCostsUsageGroupByConverter : JsonConverter
         {
-            public override bool CanConvert(System.Type objectType) => objectType == typeof(GroupBy);
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(GetCostsUsageGroupBy);
 
             public override bool CanRead => true;
 
@@ -129,13 +129,13 @@ namespace MeetKai.MKA1.Types.Requests
 
                 try
                 {
-                    return new GroupBy(GroupByType.ArrayOfCostsUsageGroupBy) {
+                    return new GetCostsUsageGroupBy(GetCostsUsageGroupByType.ArrayOfCostsUsageGroupBy) {
                         ArrayOfCostsUsageGroupBy = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<List<CostsUsageGroupBy>>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(List<CostsUsageGroupBy>), new GroupBy(GroupByType.ArrayOfCostsUsageGroupBy), "ArrayOfCostsUsageGroupBy"));
+                    fallbackCandidates.Add((typeof(List<CostsUsageGroupBy>), new GetCostsUsageGroupBy(GetCostsUsageGroupByType.ArrayOfCostsUsageGroupBy), "ArrayOfCostsUsageGroupBy"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -148,13 +148,13 @@ namespace MeetKai.MKA1.Types.Requests
 
                 try
                 {
-                    return new GroupBy(GroupByType.CostsUsageGroupBy) {
+                    return new GetCostsUsageGroupBy(GetCostsUsageGroupByType.CostsUsageGroupBy) {
                         CostsUsageGroupBy = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<CostsUsageGroupBy>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(CostsUsageGroupBy), new GroupBy(GroupByType.CostsUsageGroupBy), "CostsUsageGroupBy"));
+                    fallbackCandidates.Add((typeof(CostsUsageGroupBy), new GetCostsUsageGroupBy(GetCostsUsageGroupByType.CostsUsageGroupBy), "CostsUsageGroupBy"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -195,7 +195,7 @@ namespace MeetKai.MKA1.Types.Requests
                     throw new InvalidOperationException("Unexpected null JSON value.");
                 }
 
-                GroupBy res = (GroupBy)value;
+                GetCostsUsageGroupBy res = (GetCostsUsageGroupBy)value;
 
                 if (res.ArrayOfCostsUsageGroupBy != null)
                 {

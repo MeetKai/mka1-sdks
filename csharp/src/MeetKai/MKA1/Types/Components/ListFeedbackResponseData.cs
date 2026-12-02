@@ -54,5 +54,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("updated_at")]
         public DateTime UpdatedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Present on response feedback only: the agent the request ran for (its guardrail_agent_id), or null when it had none or predates agent IDs being stored.
+        /// </summary>
+        [JsonProperty("agent_id")]
+        public string? AgentId { get; set; } = null;
     }
 }

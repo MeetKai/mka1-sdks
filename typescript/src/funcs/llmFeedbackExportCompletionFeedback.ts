@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Export completion feedback as CSV
  *
  * @remarks
- * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Supports filtering by rating. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
+ * Synchronously exports the completion feedback entries visible to the caller as a CSV file, ordered by the creation date of the underlying request. Visibility matches the list endpoint: callers see their own feedback; org owners and admins see their whole team. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive); a non-empty `agent_id` applies to response feedback only and answers 400 here. The export is capped at 50,000 rows; when the cap is hit the response carries an X-Export-Truncated header and older rows (with the default descending order) are omitted.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -92,6 +92,10 @@ async function $do(
   const path = pathToFunc("/api/v1/llm/feedback/export/completions")();
 
   const query = encodeFormQuery({
+    "agent_id": payload.agent_id,
+    "created_from": payload.created_from,
+    "created_to": payload.created_to,
+    "model": payload.model,
     "order": payload.order,
     "rating": payload.rating,
   });

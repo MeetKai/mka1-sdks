@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
@@ -52,6 +53,8 @@ type ListFeedbackResponseData struct {
 	CreatedAt time.Time `json:"created_at"`
 	// ISO 8601 timestamp when the underlying output record was last updated
 	UpdatedAt time.Time `json:"updated_at"`
+	// Present on response feedback only: the agent the request ran for (its guardrail_agent_id), or null when it had none or predates agent IDs being stored.
+	AgentID optionalnullable.OptionalNullable[string] `json:"agent_id,omitzero"`
 }
 
 func (l ListFeedbackResponseData) MarshalJSON() ([]byte, error) {
@@ -105,6 +108,13 @@ func (l *ListFeedbackResponseData) GetUpdatedAt() time.Time {
 		return time.Time{}
 	}
 	return l.UpdatedAt
+}
+
+func (l *ListFeedbackResponseData) GetAgentID() optionalnullable.OptionalNullable[string] {
+	if l == nil {
+		return nil
+	}
+	return l.AgentID
 }
 
 // ListFeedbackResponse - Paginated list object containing feedback entries with cursor-based pagination metadata.

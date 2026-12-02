@@ -2639,7 +2639,9 @@ class LlmUsage(BaseSDK):
         start_time: int,
         end_time: int,
         org_id: Optional[str] = None,
-        group_by: Optional[Union[models_.GroupBy, models_.GroupByTypedDict]] = None,
+        group_by: Optional[
+            Union[models_.GetCostsUsageGroupBy, models_.GetCostsUsageGroupByTypedDict]
+        ] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2676,7 +2678,7 @@ class LlmUsage(BaseSDK):
             start_time=start_time,
             end_time=end_time,
             org_id=org_id,
-            group_by=utils.unmarshal(group_by, Optional[models_.GroupBy]),
+            group_by=utils.unmarshal(group_by, Optional[models_.GetCostsUsageGroupBy]),
             x_on_behalf_of=x_on_behalf_of,
         )
 
@@ -2748,7 +2750,9 @@ class LlmUsage(BaseSDK):
         start_time: int,
         end_time: int,
         org_id: Optional[str] = None,
-        group_by: Optional[Union[models_.GroupBy, models_.GroupByTypedDict]] = None,
+        group_by: Optional[
+            Union[models_.GetCostsUsageGroupBy, models_.GetCostsUsageGroupByTypedDict]
+        ] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2785,7 +2789,7 @@ class LlmUsage(BaseSDK):
             start_time=start_time,
             end_time=end_time,
             org_id=org_id,
-            group_by=utils.unmarshal(group_by, Optional[models_.GroupBy]),
+            group_by=utils.unmarshal(group_by, Optional[models_.GetCostsUsageGroupBy]),
             x_on_behalf_of=x_on_behalf_of,
         )
 

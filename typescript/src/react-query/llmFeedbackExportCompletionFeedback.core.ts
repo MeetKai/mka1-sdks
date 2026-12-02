@@ -43,6 +43,10 @@ export function buildLlmFeedbackExportCompletionFeedbackQuery(
 } {
   return {
     queryKey: queryKeyLlmFeedbackExportCompletionFeedback({
+      model: request.model,
+      createdFrom: request.createdFrom,
+      createdTo: request.createdTo,
+      agentId: request.agentId,
       order: request.order,
       rating: request.rating,
       xOnBehalfOf: request.xOnBehalfOf,
@@ -72,6 +76,10 @@ export function buildLlmFeedbackExportCompletionFeedbackQuery(
 
 export function queryKeyLlmFeedbackExportCompletionFeedback(
   parameters: {
+    model?: string | undefined;
+    createdFrom?: Date | undefined;
+    createdTo?: Date | undefined;
+    agentId?: string | undefined;
     order?: operations.ExportCompletionFeedbackQueryParamOrder | undefined;
     rating?: operations.ExportCompletionFeedbackQueryParamRating | undefined;
     xOnBehalfOf?: string | undefined;

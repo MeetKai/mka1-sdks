@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.56.1 — 2026-12-02
+### Other changes
+* `sdk.llm.feedback.getResponseFeedbackStats()`: Added
+* `sdk.llm.feedback.getCompletionFeedbackStats()`: Added
+* `sdk.llm.feedback.listCompletionFeedback()`:
+  * `request` Changed
+  * `response.data[].agentId` Added
+* `sdk.llm.feedback.listResponseFeedback()`:
+  * `request` Changed
+  * `response.data[].agentId` Added
+* `sdk.llm.feedback.exportCompletionFeedback()`: `request` Changed
+* `sdk.llm.feedback.exportResponseFeedback()`: `request` Changed
+
 ## v0.56.0 — 2026-12-02
 ### ⚠️ Breaking changes
 * `sdk.llm.evals.createSuite()`: `request.createEvalSuiteRequest.manifest.tasks[].grader` Changed

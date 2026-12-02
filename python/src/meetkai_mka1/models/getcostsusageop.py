@@ -16,13 +16,15 @@ from typing import List, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
-GroupByTypedDict = TypeAliasType(
-    "GroupByTypedDict", Union[List[CostsUsageGroupBy], CostsUsageGroupBy]
+GetCostsUsageGroupByTypedDict = TypeAliasType(
+    "GetCostsUsageGroupByTypedDict", Union[List[CostsUsageGroupBy], CostsUsageGroupBy]
 )
 r"""Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id"""
 
 
-GroupBy = TypeAliasType("GroupBy", Union[List[CostsUsageGroupBy], CostsUsageGroupBy])
+GetCostsUsageGroupBy = TypeAliasType(
+    "GetCostsUsageGroupBy", Union[List[CostsUsageGroupBy], CostsUsageGroupBy]
+)
 r"""Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id"""
 
 
@@ -30,7 +32,7 @@ class GetCostsUsageRequestTypedDict(TypedDict):
     start_time: int
     end_time: int
     org_id: NotRequired[str]
-    group_by: NotRequired[GroupByTypedDict]
+    group_by: NotRequired[GetCostsUsageGroupByTypedDict]
     r"""Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id"""
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
@@ -51,7 +53,7 @@ class GetCostsUsageRequest(BaseModel):
     ] = None
 
     group_by: Annotated[
-        Optional[GroupBy],
+        Optional[GetCostsUsageGroupBy],
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
     r"""Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id"""

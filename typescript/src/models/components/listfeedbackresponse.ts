@@ -51,6 +51,10 @@ export type ListFeedbackResponseData = {
    * ISO 8601 timestamp when the underlying output record was last updated
    */
   updatedAt: Date;
+  /**
+   * Present on response feedback only: the agent the request ran for (its guardrail_agent_id), or null when it had none or predates agent IDs being stored.
+   */
+  agentId?: string | null | undefined;
 };
 
 /**
@@ -105,10 +109,12 @@ export const ListFeedbackResponseData$inboundSchema: z.ZodType<
     updated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
+    agent_id: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "created_at": "createdAt",
       "updated_at": "updatedAt",
+      "agent_id": "agentId",
     });
   })
 );
@@ -120,6 +126,7 @@ export type ListFeedbackResponseData$Outbound = {
   model: string;
   created_at: string;
   updated_at: string;
+  agent_id?: string | null | undefined;
 };
 
 /** @internal */
@@ -135,10 +142,12 @@ export const ListFeedbackResponseData$outboundSchema: z.ZodType<
     model: z.string(),
     createdAt: z.date().transform(v => v.toISOString()),
     updatedAt: z.date().transform(v => v.toISOString()),
+    agentId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       createdAt: "created_at",
       updatedAt: "updated_at",
+      agentId: "agent_id",
     });
   })
 );

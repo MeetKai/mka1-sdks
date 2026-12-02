@@ -23,7 +23,7 @@ namespace MeetKai.MKA1.Types.Components
         /// Ordered by path. A page may hold fewer entries than `limit`.
         /// </summary>
         [JsonProperty("data")]
-        public List<Data> Data { get; set; } = default!;
+        public List<VectorStoreConnectorBrowseListData> Data { get; set; } = default!;
 
         [JsonProperty("has_more")]
         public bool HasMore { get; set; } = default!;

@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.0 — 2026-12-02
+### ⚠️ Breaking changes
+* `Sdk.Llm.Feedback.ExportCompletionFeedback()`: `request` Changed
+* `Sdk.Llm.Feedback.ExportResponseFeedback()`: `request` Changed
+### Other changes
+* `Sdk.Llm.Feedback.GetResponseFeedbackStats()`: Added
+* `Sdk.Llm.Feedback.GetCompletionFeedbackStats()`: Added
+* `Sdk.Llm.Feedback.ListCompletionFeedback()`:
+  * `request.Request` Changed
+  * `response.Data[].AgentId` Added
+* `Sdk.Llm.Feedback.ListResponseFeedback()`:
+  * `request.Request` Changed
+  * `response.Data[].AgentId` Added
+
 ## v0.2.0 — 2026-12-02
 ### ⚠️ Breaking changes
 * `Sdk.Llm.Evals.CreateSuite()`: `request.Body.Manifest.Tasks[].Grader` Changed

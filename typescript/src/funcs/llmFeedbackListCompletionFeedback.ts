@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List chat completion feedback
  *
  * @remarks
- * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Supports filtering by rating. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
+ * Retrieves a paginated list of feedback entries recorded on the caller's chat completions, ordered by the completion's creation date. Filter by rating, exact model ID and creation time (`created_from` inclusive, `created_to` exclusive). A non-empty `agent_id` applies to response feedback only and answers 400 here. An `after` cursor that no longer resolves to a completion visible to the caller returns 400; restart pagination from the first page.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -94,7 +94,11 @@ async function $do(
 
   const query = encodeFormQuery({
     "after": payload.after,
+    "agent_id": payload.agent_id,
+    "created_from": payload.created_from,
+    "created_to": payload.created_to,
     "limit": payload.limit,
+    "model": payload.model,
     "order": payload.order,
     "rating": payload.rating,
   });

@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"time"
 )
 
 // ListCompletionFeedbackOrder - The order to return feedback entries in by creation date of the underlying request. 'asc' returns oldest first, 'desc' returns newest first. Defaults to 'desc' (newest first).
@@ -80,8 +81,12 @@ func (e *ListCompletionFeedbackRating) UnmarshalJSON(data []byte) error {
 }
 
 type ListCompletionFeedbackRequest struct {
-	After *string `queryParam:"style=form,explode=true,name=after"`
-	Limit *int64  `default:"20" queryParam:"style=form,explode=true,name=limit"`
+	Model       *string    `queryParam:"style=form,explode=true,name=model"`
+	CreatedFrom *time.Time `queryParam:"style=form,explode=true,name=created_from"`
+	CreatedTo   *time.Time `queryParam:"style=form,explode=true,name=created_to"`
+	AgentID     *string    `queryParam:"style=form,explode=true,name=agent_id"`
+	After       *string    `queryParam:"style=form,explode=true,name=after"`
+	Limit       *int64     `default:"20" queryParam:"style=form,explode=true,name=limit"`
 	// The order to return feedback entries in by creation date of the underlying request. 'asc' returns oldest first, 'desc' returns newest first. Defaults to 'desc' (newest first).
 	Order *ListCompletionFeedbackOrder `default:"desc" queryParam:"style=form,explode=true,name=order"`
 	// Only return feedback entries with this rating. Omit to return entries with any rating.
@@ -99,6 +104,34 @@ func (l *ListCompletionFeedbackRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (l *ListCompletionFeedbackRequest) GetModel() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Model
+}
+
+func (l *ListCompletionFeedbackRequest) GetCreatedFrom() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.CreatedFrom
+}
+
+func (l *ListCompletionFeedbackRequest) GetCreatedTo() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.CreatedTo
+}
+
+func (l *ListCompletionFeedbackRequest) GetAgentID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.AgentID
 }
 
 func (l *ListCompletionFeedbackRequest) GetAfter() *string {

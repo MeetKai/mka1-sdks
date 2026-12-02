@@ -346,8 +346,10 @@ import { tool$llmFeedbackCreateResponseFeedback } from "./tools/llmFeedbackCreat
 import { tool$llmFeedbackExportCompletionFeedback } from "./tools/llmFeedbackExportCompletionFeedback.js";
 import { tool$llmFeedbackExportResponseFeedback } from "./tools/llmFeedbackExportResponseFeedback.js";
 import { tool$llmFeedbackGetCompletionFeedback } from "./tools/llmFeedbackGetCompletionFeedback.js";
+import { tool$llmFeedbackGetCompletionFeedbackStats } from "./tools/llmFeedbackGetCompletionFeedbackStats.js";
 import { tool$llmFeedbackGetExportStatus } from "./tools/llmFeedbackGetExportStatus.js";
 import { tool$llmFeedbackGetResponseFeedback } from "./tools/llmFeedbackGetResponseFeedback.js";
+import { tool$llmFeedbackGetResponseFeedbackStats } from "./tools/llmFeedbackGetResponseFeedbackStats.js";
 import { tool$llmFeedbackListCompletionFeedback } from "./tools/llmFeedbackListCompletionFeedback.js";
 import { tool$llmFeedbackListResponseFeedback } from "./tools/llmFeedbackListResponseFeedback.js";
 import { tool$llmFeedbackStartExport } from "./tools/llmFeedbackStartExport.js";
@@ -628,7 +630,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.56.0",
+    version: "0.56.1",
   });
 
   const client = new SDKCore({
@@ -940,6 +942,8 @@ export function createMCPServer(deps: {
   tool(tool$llmFeedbackExportResponseFeedback);
   tool(tool$llmFeedbackStartExport);
   tool(tool$llmFeedbackGetExportStatus);
+  tool(tool$llmFeedbackGetResponseFeedbackStats);
+  tool(tool$llmFeedbackGetCompletionFeedbackStats);
   tool(tool$llmFilesUpload);
   tool(tool$llmFilesList);
   tool(tool$llmFilesGet);

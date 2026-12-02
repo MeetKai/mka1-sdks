@@ -9,59 +9,59 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-type DataType string
+type VectorStoreConnectorBrowseListDataType string
 
 const (
-	DataTypeFolder  DataType = "folder"
-	DataTypeObject  DataType = "object"
-	DataTypeUnknown DataType = "UNKNOWN"
+	VectorStoreConnectorBrowseListDataTypeFolder  VectorStoreConnectorBrowseListDataType = "folder"
+	VectorStoreConnectorBrowseListDataTypeObject  VectorStoreConnectorBrowseListDataType = "object"
+	VectorStoreConnectorBrowseListDataTypeUnknown VectorStoreConnectorBrowseListDataType = "UNKNOWN"
 )
 
-// Data - A folder or an object directly inside the browsed folder. Only objects say whether the rules select them: a folder's answer is that of everything beneath it.
-type Data struct {
+// VectorStoreConnectorBrowseListData - A folder or an object directly inside the browsed folder. Only objects say whether the rules select them: a folder's answer is that of everything beneath it.
+type VectorStoreConnectorBrowseListData struct {
 	VectorStoreConnectorBrowseFolder *VectorStoreConnectorBrowseFolder `queryParam:"inline" union:"member"`
 	VectorStoreConnectorBrowseObject *VectorStoreConnectorBrowseObject `queryParam:"inline" union:"member"`
 	UnknownRaw                       json.RawMessage                   `json:"-" union:"unknown"`
 
-	Type DataType
+	Type VectorStoreConnectorBrowseListDataType
 }
 
-func CreateDataFolder(folder VectorStoreConnectorBrowseFolder) Data {
-	typ := DataTypeFolder
+func CreateVectorStoreConnectorBrowseListDataFolder(folder VectorStoreConnectorBrowseFolder) VectorStoreConnectorBrowseListData {
+	typ := VectorStoreConnectorBrowseListDataTypeFolder
 
-	return Data{
+	return VectorStoreConnectorBrowseListData{
 		VectorStoreConnectorBrowseFolder: &folder,
 		Type:                             typ,
 	}
 }
 
-func CreateDataObject(object VectorStoreConnectorBrowseObject) Data {
-	typ := DataTypeObject
+func CreateVectorStoreConnectorBrowseListDataObject(object VectorStoreConnectorBrowseObject) VectorStoreConnectorBrowseListData {
+	typ := VectorStoreConnectorBrowseListDataTypeObject
 
-	return Data{
+	return VectorStoreConnectorBrowseListData{
 		VectorStoreConnectorBrowseObject: &object,
 		Type:                             typ,
 	}
 }
 
-func CreateDataUnknown(raw json.RawMessage) Data {
-	return Data{
+func CreateVectorStoreConnectorBrowseListDataUnknown(raw json.RawMessage) VectorStoreConnectorBrowseListData {
+	return VectorStoreConnectorBrowseListData{
 		UnknownRaw: raw,
-		Type:       DataTypeUnknown,
+		Type:       VectorStoreConnectorBrowseListDataTypeUnknown,
 	}
 }
 
-func (u Data) GetUnknownRaw() json.RawMessage {
+func (u VectorStoreConnectorBrowseListData) GetUnknownRaw() json.RawMessage {
 	return u.UnknownRaw
 }
 
-func (u Data) IsUnknown() bool {
-	return u.Type == DataTypeUnknown
+func (u VectorStoreConnectorBrowseListData) IsUnknown() bool {
+	return u.Type == VectorStoreConnectorBrowseListDataTypeUnknown
 }
 
-func (u *Data) UnmarshalJSON(data []byte) (err error) {
+func (u *VectorStoreConnectorBrowseListData) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = Data{}
+	*u = VectorStoreConnectorBrowseListData{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -79,12 +79,12 @@ func (u *Data) UnmarshalJSON(data []byte) (err error) {
 			return fmt.Errorf("could not unmarshal discriminator: %w", err)
 		}
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DataTypeUnknown
+		u.Type = VectorStoreConnectorBrowseListDataTypeUnknown
 		return nil
 	}
 	if dis == nil {
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DataTypeUnknown
+		u.Type = VectorStoreConnectorBrowseListDataTypeUnknown
 		return nil
 	}
 
@@ -92,30 +92,30 @@ func (u *Data) UnmarshalJSON(data []byte) (err error) {
 	case "folder":
 		vectorStoreConnectorBrowseFolder := new(VectorStoreConnectorBrowseFolder)
 		if err := utils.UnmarshalJSON(data, &vectorStoreConnectorBrowseFolder, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Kind == folder) type VectorStoreConnectorBrowseFolder within Data: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Kind == folder) type VectorStoreConnectorBrowseFolder within VectorStoreConnectorBrowseListData: %w", string(data), err)
 		}
 
 		u.VectorStoreConnectorBrowseFolder = vectorStoreConnectorBrowseFolder
-		u.Type = DataTypeFolder
+		u.Type = VectorStoreConnectorBrowseListDataTypeFolder
 		return nil
 	case "object":
 		vectorStoreConnectorBrowseObject := new(VectorStoreConnectorBrowseObject)
 		if err := utils.UnmarshalJSON(data, &vectorStoreConnectorBrowseObject, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Kind == object) type VectorStoreConnectorBrowseObject within Data: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Kind == object) type VectorStoreConnectorBrowseObject within VectorStoreConnectorBrowseListData: %w", string(data), err)
 		}
 
 		u.VectorStoreConnectorBrowseObject = vectorStoreConnectorBrowseObject
-		u.Type = DataTypeObject
+		u.Type = VectorStoreConnectorBrowseListDataTypeObject
 		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
-		u.Type = DataTypeUnknown
+		u.Type = VectorStoreConnectorBrowseListDataTypeUnknown
 		return nil
 	}
 
 }
 
-func (u Data) MarshalJSON() ([]byte, error) {
+func (u VectorStoreConnectorBrowseListData) MarshalJSON() ([]byte, error) {
 	if u.VectorStoreConnectorBrowseFolder != nil {
 		return utils.MarshalJSON(u.VectorStoreConnectorBrowseFolder, "", true)
 	}
@@ -127,15 +127,15 @@ func (u Data) MarshalJSON() ([]byte, error) {
 	if u.UnknownRaw != nil {
 		return json.RawMessage(u.UnknownRaw), nil
 	}
-	return nil, errors.New("could not marshal union type Data: all fields are null")
+	return nil, errors.New("could not marshal union type VectorStoreConnectorBrowseListData: all fields are null")
 }
 
 type VectorStoreConnectorBrowseList struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	object string `const:"list" json:"object"`
 	// Ordered by path. A page may hold fewer entries than `limit`.
-	Data    []Data `json:"data"`
-	HasMore bool   `json:"has_more"`
+	Data    []VectorStoreConnectorBrowseListData `json:"data"`
+	HasMore bool                                 `json:"has_more"`
 	// Pass as `cursor` for the next page; null on the last one.
 	NextCursor *string `json:"next_cursor"`
 }
@@ -155,9 +155,9 @@ func (v *VectorStoreConnectorBrowseList) GetObject() string {
 	return "list"
 }
 
-func (v *VectorStoreConnectorBrowseList) GetData() []Data {
+func (v *VectorStoreConnectorBrowseList) GetData() []VectorStoreConnectorBrowseListData {
 	if v == nil {
-		return []Data{}
+		return []VectorStoreConnectorBrowseListData{}
 	}
 	return v.Data
 }

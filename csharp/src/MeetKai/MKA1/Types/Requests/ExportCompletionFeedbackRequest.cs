@@ -11,9 +11,22 @@ namespace MeetKai.MKA1.Types.Requests
 {
     using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
+    using System;
 
     public class ExportCompletionFeedbackRequest
     {
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=model")]
+        public string? Model { get; set; }
+
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=created_from")]
+        public DateTime? CreatedFrom { get; set; }
+
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=created_to")]
+        public DateTime? CreatedTo { get; set; }
+
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=agent_id")]
+        public string? AgentId { get; set; }
+
         /// <summary>
         /// The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
         /// </summary>

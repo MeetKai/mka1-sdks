@@ -12,7 +12,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id
  */
-export type GroupBy =
+export type GetCostsUsageQueryParamGroupBy =
   | Array<components.CostsUsageGroupBy>
   | components.CostsUsageGroupBy;
 
@@ -34,21 +34,24 @@ export type GetCostsUsageRequest = {
 };
 
 /** @internal */
-export const GroupBy$inboundSchema: z.ZodType<GroupBy, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.union([
-      z.array(components.CostsUsageGroupBy$inboundSchema),
-      components.CostsUsageGroupBy$inboundSchema,
-    ])
-  );
+export const GetCostsUsageQueryParamGroupBy$inboundSchema: z.ZodType<
+  GetCostsUsageQueryParamGroupBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.array(components.CostsUsageGroupBy$inboundSchema),
+    components.CostsUsageGroupBy$inboundSchema,
+  ])
+);
 /** @internal */
-export type GroupBy$Outbound = Array<string> | string;
+export type GetCostsUsageQueryParamGroupBy$Outbound = Array<string> | string;
 
 /** @internal */
-export const GroupBy$outboundSchema: z.ZodType<
-  GroupBy$Outbound,
+export const GetCostsUsageQueryParamGroupBy$outboundSchema: z.ZodType<
+  GetCostsUsageQueryParamGroupBy$Outbound,
   z.ZodTypeDef,
-  GroupBy
+  GetCostsUsageQueryParamGroupBy
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
     z.array(components.CostsUsageGroupBy$outboundSchema),
@@ -56,16 +59,22 @@ export const GroupBy$outboundSchema: z.ZodType<
   ])
 );
 
-export function groupByToJSON(groupBy: GroupBy): string {
-  return JSON.stringify(GroupBy$outboundSchema.parse(groupBy));
+export function getCostsUsageQueryParamGroupByToJSON(
+  getCostsUsageQueryParamGroupBy: GetCostsUsageQueryParamGroupBy,
+): string {
+  return JSON.stringify(
+    GetCostsUsageQueryParamGroupBy$outboundSchema.parse(
+      getCostsUsageQueryParamGroupBy,
+    ),
+  );
 }
-export function groupByFromJSON(
+export function getCostsUsageQueryParamGroupByFromJSON(
   jsonString: string,
-): SafeParseResult<GroupBy, SDKValidationError> {
+): SafeParseResult<GetCostsUsageQueryParamGroupBy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => GroupBy$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GroupBy' from JSON`,
+    (x) => GetCostsUsageQueryParamGroupBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetCostsUsageQueryParamGroupBy' from JSON`,
   );
 }
 

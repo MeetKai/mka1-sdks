@@ -661,6 +661,8 @@ func main() {
 * [ExportResponseFeedback](docs/sdks/feedback/README.md#exportresponsefeedback) - Export response feedback as CSV
 * [StartExport](docs/sdks/feedback/README.md#startexport) - Start feedback export
 * [GetExportStatus](docs/sdks/feedback/README.md#getexportstatus) - Get feedback export status
+* [GetResponseFeedbackStats](docs/sdks/feedback/README.md#getresponsefeedbackstats) - Count response feedback ratings
+* [GetCompletionFeedbackStats](docs/sdks/feedback/README.md#getcompletionfeedbackstats) - Count completion feedback ratings
 
 ### [Llm.Files](docs/sdks/files/README.md)
 

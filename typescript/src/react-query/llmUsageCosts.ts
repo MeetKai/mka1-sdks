@@ -102,7 +102,7 @@ export function setLlmUsageCostsData(
       startTime: number;
       endTime: number;
       orgId?: string | undefined;
-      groupBy?: operations.GroupBy | undefined;
+      groupBy?: operations.GetCostsUsageQueryParamGroupBy | undefined;
       xOnBehalfOf?: string | undefined;
     },
   ],
@@ -120,7 +120,7 @@ export function invalidateLlmUsageCosts(
       startTime: number;
       endTime: number;
       orgId?: string | undefined;
-      groupBy?: operations.GroupBy | undefined;
+      groupBy?: operations.GetCostsUsageQueryParamGroupBy | undefined;
       xOnBehalfOf?: string | undefined;
     }]
   >,

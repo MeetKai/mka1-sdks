@@ -15,7 +15,7 @@ export const tool$llmFeedbackListResponseFeedback: ToolDefinition<typeof args> =
     name: "llm-feedback-list-response-feedback",
     description: `List response feedback
 
-Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Supports filtering by rating. An \`after\` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.`,
+Retrieves a paginated list of feedback entries recorded on the caller's agent responses, ordered by the response's creation date. Filter by rating, exact model ID, agent ID and creation time (\`created_from\` inclusive, \`created_to\` exclusive); each item carries its \`agent_id\`. An \`after\` cursor that no longer resolves to a response visible to the caller — including responses that have since been deleted — returns 400; restart pagination from the first page.`,
     args,
     tool: async (client, args, ctx) => {
       const [result, apiCall] = await llmFeedbackListResponseFeedback(

@@ -9,42 +9,42 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
-type GroupByType string
+type GetCostsUsageGroupByType string
 
 const (
-	GroupByTypeArrayOfCostsUsageGroupBy GroupByType = "arrayOfCostsUsageGroupBy"
-	GroupByTypeCostsUsageGroupBy        GroupByType = "CostsUsageGroupBy"
+	GetCostsUsageGroupByTypeArrayOfCostsUsageGroupBy GetCostsUsageGroupByType = "arrayOfCostsUsageGroupBy"
+	GetCostsUsageGroupByTypeCostsUsageGroupBy        GetCostsUsageGroupByType = "CostsUsageGroupBy"
 )
 
-// GroupBy - Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id
-type GroupBy struct {
+// GetCostsUsageGroupBy - Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id
+type GetCostsUsageGroupBy struct {
 	ArrayOfCostsUsageGroupBy []components.CostsUsageGroupBy `queryParam:"inline" union:"member"`
 	CostsUsageGroupBy        *components.CostsUsageGroupBy  `queryParam:"inline" union:"member"`
 
-	Type GroupByType
+	Type GetCostsUsageGroupByType
 }
 
-func CreateGroupByArrayOfCostsUsageGroupBy(arrayOfCostsUsageGroupBy []components.CostsUsageGroupBy) GroupBy {
-	typ := GroupByTypeArrayOfCostsUsageGroupBy
+func CreateGetCostsUsageGroupByArrayOfCostsUsageGroupBy(arrayOfCostsUsageGroupBy []components.CostsUsageGroupBy) GetCostsUsageGroupBy {
+	typ := GetCostsUsageGroupByTypeArrayOfCostsUsageGroupBy
 
-	return GroupBy{
+	return GetCostsUsageGroupBy{
 		ArrayOfCostsUsageGroupBy: arrayOfCostsUsageGroupBy,
 		Type:                     typ,
 	}
 }
 
-func CreateGroupByCostsUsageGroupBy(costsUsageGroupBy components.CostsUsageGroupBy) GroupBy {
-	typ := GroupByTypeCostsUsageGroupBy
+func CreateGetCostsUsageGroupByCostsUsageGroupBy(costsUsageGroupBy components.CostsUsageGroupBy) GetCostsUsageGroupBy {
+	typ := GetCostsUsageGroupByTypeCostsUsageGroupBy
 
-	return GroupBy{
+	return GetCostsUsageGroupBy{
 		CostsUsageGroupBy: &costsUsageGroupBy,
 		Type:              typ,
 	}
 }
 
-func (u *GroupBy) UnmarshalJSON(data []byte) (err error) {
+func (u *GetCostsUsageGroupBy) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = GroupBy{}
+	*u = GetCostsUsageGroupBy{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -57,7 +57,7 @@ func (u *GroupBy) UnmarshalJSON(data []byte) (err error) {
 	var arrayOfCostsUsageGroupBy []components.CostsUsageGroupBy = []components.CostsUsageGroupBy{}
 	if err := utils.UnmarshalJSON(data, &arrayOfCostsUsageGroupBy, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  GroupByTypeArrayOfCostsUsageGroupBy,
+			Type:  GetCostsUsageGroupByTypeArrayOfCostsUsageGroupBy,
 			Value: arrayOfCostsUsageGroupBy,
 		})
 	}
@@ -65,36 +65,36 @@ func (u *GroupBy) UnmarshalJSON(data []byte) (err error) {
 	var costsUsageGroupBy components.CostsUsageGroupBy = components.CostsUsageGroupBy("")
 	if err := utils.UnmarshalJSON(data, &costsUsageGroupBy, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  GroupByTypeCostsUsageGroupBy,
+			Type:  GetCostsUsageGroupByTypeCostsUsageGroupBy,
 			Value: &costsUsageGroupBy,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for GroupBy", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for GetCostsUsageGroupBy", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for GroupBy", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for GetCostsUsageGroupBy", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(GroupByType)
+	u.Type = best.Type.(GetCostsUsageGroupByType)
 	switch best.Type {
-	case GroupByTypeArrayOfCostsUsageGroupBy:
+	case GetCostsUsageGroupByTypeArrayOfCostsUsageGroupBy:
 		u.ArrayOfCostsUsageGroupBy = best.Value.([]components.CostsUsageGroupBy)
 		return nil
-	case GroupByTypeCostsUsageGroupBy:
+	case GetCostsUsageGroupByTypeCostsUsageGroupBy:
 		u.CostsUsageGroupBy = best.Value.(*components.CostsUsageGroupBy)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GroupBy", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GetCostsUsageGroupBy", string(data))
 }
 
-func (u GroupBy) MarshalJSON() ([]byte, error) {
+func (u GetCostsUsageGroupBy) MarshalJSON() ([]byte, error) {
 	if u.ArrayOfCostsUsageGroupBy != nil {
 		return utils.MarshalJSON(u.ArrayOfCostsUsageGroupBy, "", true)
 	}
@@ -103,7 +103,7 @@ func (u GroupBy) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.CostsUsageGroupBy, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type GroupBy: all fields are null")
+	return nil, errors.New("could not marshal union type GetCostsUsageGroupBy: all fields are null")
 }
 
 type GetCostsUsageRequest struct {
@@ -111,7 +111,7 @@ type GetCostsUsageRequest struct {
 	EndTime   int64   `queryParam:"style=form,explode=true,name=end_time"`
 	OrgID     *string `queryParam:"style=form,explode=true,name=org_id"`
 	// Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id
-	GroupBy *GroupBy `queryParam:"style=form,explode=true,name=group_by"`
+	GroupBy *GetCostsUsageGroupBy `queryParam:"style=form,explode=true,name=group_by"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
 }
@@ -137,7 +137,7 @@ func (g *GetCostsUsageRequest) GetOrgID() *string {
 	return g.OrgID
 }
 
-func (g *GetCostsUsageRequest) GetGroupBy() *GroupBy {
+func (g *GetCostsUsageRequest) GetGroupBy() *GetCostsUsageGroupBy {
 	if g == nil {
 		return nil
 	}
