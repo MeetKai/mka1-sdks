@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.0 — 2026-12-03
+### ⚠️ Breaking changes
+* `Sdk.ComputeCatalog.CreateComputeQuote()`: `request.Body.Container.Ports[].Protocol` Changed
+* `Sdk.ComputeJobs.CreateJob()`: `request.Body.Container.union(class (0)).Ports[].Protocol` Changed
+* `Sdk.ComputeServices.CreateService()`: `request.Body.Container.union(class (0)).Ports[].Protocol` Changed
+### Other changes
+* `Sdk.ComputeCatalog.ListComputeOffers()`: `response.Data[].Capabilities.TcpPorts` Deprecated
+
 ## v0.3.4 — 2026-12-03
 ### Other changes
 * `Sdk.Llm.VectorStores.CreateFile()`: `response` Changed

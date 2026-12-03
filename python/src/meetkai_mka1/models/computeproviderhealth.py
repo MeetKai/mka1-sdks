@@ -22,7 +22,7 @@ class ComputeProviderHealthTypedDict(TypedDict):
     latency_ms: int
     offer_count: int
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
 
 class ComputeProviderHealth(BaseModel):
@@ -39,7 +39,7 @@ class ComputeProviderHealth(BaseModel):
     offer_count: int
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

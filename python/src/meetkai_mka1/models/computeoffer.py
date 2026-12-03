@@ -10,9 +10,10 @@ from meetkai_mka1.types import (
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
+import pydantic
 from pydantic import model_serializer
 from typing import Optional
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class ComputeOfferCapabilitiesTypedDict(TypedDict):
@@ -28,6 +29,7 @@ class ComputeOfferCapabilitiesTypedDict(TypedDict):
     ssh: bool
     standalone_volume: bool
     tcp_ports: bool
+    r"""Deprecated: always false. Every port is HTTP."""
 
 
 class ComputeOfferCapabilities(BaseModel):
@@ -52,7 +54,13 @@ class ComputeOfferCapabilities(BaseModel):
 
     standalone_volume: bool
 
-    tcp_ports: bool
+    tcp_ports: Annotated[
+        bool,
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ]
+    r"""Deprecated: always false. Every port is HTTP."""
 
 
 class ComputeTypedDict(TypedDict):
@@ -149,7 +157,7 @@ class ComputeOfferTypedDict(TypedDict):
     observed_at: datetime
     price_usd_hr: float
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     provider_sku: str
     region: RegionTypedDict
 
@@ -168,7 +176,7 @@ class ComputeOffer(BaseModel):
     price_usd_hr: float
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     provider_sku: str
 

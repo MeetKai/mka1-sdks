@@ -12,6 +12,7 @@ namespace MeetKai.MKA1.Types.Components
     using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System;
 
     public class ComputePort
     {
@@ -21,7 +22,11 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("name")]
         public string Name { get; set; } = default!;
 
+        /// <summary>
+        /// Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+        /// </summary>
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible")]
         [JsonProperty("protocol")]
-        public Protocol Protocol { get; set; } = default!;
+        public Protocol? Protocol { get; set; }
     }
 }

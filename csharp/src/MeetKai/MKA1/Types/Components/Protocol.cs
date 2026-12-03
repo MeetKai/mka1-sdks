@@ -13,11 +13,15 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
     using System;
 
+    /// <summary>
+    /// Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+    /// </summary>
+    [Obsolete("This will be removed in a future release, please migrate away from it as soon as possible")]
     public enum Protocol
     {
         [JsonProperty("http")] Http,
-        [JsonProperty("tcp")] Tcp,
     }
+#pragma warning disable 0618
 
     public static class ProtocolExtension
     {
@@ -51,4 +55,5 @@ namespace MeetKai.MKA1.Types.Components
             throw new Exception($"Unknown value {value} for enum Protocol");
         }
     }
+#pragma warning restore 0618
 }

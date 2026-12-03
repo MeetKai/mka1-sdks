@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.58.0 — 2026-12-03
+### ⚠️ Breaking changes
+* `sdk.computeCatalog.createComputeQuote()`: `request.computeQuoteRequest.container.ports[].protocol` Changed
+* `sdk.computeJobs.createJob()`: `request.computeJobCreate.container.union(1).ports[].protocol` Changed
+* `sdk.computeServices.createService()`: `request.computeResourceCreate.container.union(1).ports[].protocol` Changed
+### Other changes
+* `sdk.computeCatalog.listComputeOffers()`: `response.data[].capabilities.tcpPorts` Deprecated
+
 ## v0.57.1 — 2026-12-03
 ### Other changes
 * `sdk.llm.vectorStores.createFile()`: `response` Changed

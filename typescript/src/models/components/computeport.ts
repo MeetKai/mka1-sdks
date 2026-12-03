@@ -9,16 +9,30 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+/**
+ * Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
 export const Protocol = {
   Http: "http",
-  Tcp: "tcp",
 } as const;
+/**
+ * Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
+ */
 export type Protocol = ClosedEnum<typeof Protocol>;
 
 export type ComputePort = {
   containerPort: number;
   name: string;
-  protocol: Protocol;
+  /**
+   * Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  protocol?: Protocol | undefined;
 };
 
 /** @internal */
@@ -37,7 +51,7 @@ export const ComputePort$inboundSchema: z.ZodType<
   z.object({
     container_port: z.number().int(),
     name: z.string(),
-    protocol: Protocol$inboundSchema,
+    protocol: Protocol$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "container_port": "containerPort",
@@ -48,7 +62,7 @@ export const ComputePort$inboundSchema: z.ZodType<
 export type ComputePort$Outbound = {
   container_port: number;
   name: string;
-  protocol: string;
+  protocol?: string | undefined;
 };
 
 /** @internal */
@@ -60,7 +74,7 @@ export const ComputePort$outboundSchema: z.ZodType<
   z.object({
     containerPort: z.number().int(),
     name: z.string(),
-    protocol: Protocol$outboundSchema,
+    protocol: Protocol$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       containerPort: "container_port",

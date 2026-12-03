@@ -8,11 +8,13 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
+// Protocol - Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+//
+// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 type Protocol string
 
 const (
 	ProtocolHTTP Protocol = "http"
-	ProtocolTCP  Protocol = "tcp"
 )
 
 func (e Protocol) ToPointer() *Protocol {
@@ -23,7 +25,6 @@ func (e Protocol) ToPointer() *Protocol {
 func ProtocolValues() []Protocol {
 	return []Protocol{
 		ProtocolHTTP,
-		ProtocolTCP,
 	}
 }
 func (e *Protocol) UnmarshalJSON(data []byte) error {
@@ -33,8 +34,6 @@ func (e *Protocol) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "http":
-		fallthrough
-	case "tcp":
 		*e = Protocol(v)
 		return nil
 	default:
@@ -43,9 +42,12 @@ func (e *Protocol) UnmarshalJSON(data []byte) error {
 }
 
 type ComputePort struct {
-	ContainerPort int64    `json:"container_port"`
-	Name          string   `json:"name"`
-	Protocol      Protocol `json:"protocol"`
+	ContainerPort int64  `json:"container_port"`
+	Name          string `json:"name"`
+	// Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Protocol *Protocol `json:"protocol,omitzero"`
 }
 
 func (c ComputePort) MarshalJSON() ([]byte, error) {
@@ -73,9 +75,9 @@ func (c *ComputePort) GetName() string {
 	return c.Name
 }
 
-func (c *ComputePort) GetProtocol() Protocol {
+func (c *ComputePort) GetProtocol() *Protocol {
 	if c == nil {
-		return Protocol("")
+		return nil
 	}
 	return c.Protocol
 }

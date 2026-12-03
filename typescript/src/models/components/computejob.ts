@@ -80,7 +80,7 @@ export type ComputeJob = {
   priceUsdHr?: number | undefined;
   pricingModel?: PricingModel | undefined;
   /**
-   * The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+   * The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
    */
   provider?: string | undefined;
   reason: ComputeReason | null;

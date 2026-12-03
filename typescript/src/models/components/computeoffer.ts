@@ -22,6 +22,11 @@ export type ComputeOfferCapabilities = {
   sharedVolume: boolean;
   ssh: boolean;
   standaloneVolume: boolean;
+  /**
+   * Deprecated: always false. Every port is HTTP.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
   tcpPorts: boolean;
 };
 
@@ -49,7 +54,7 @@ export type ComputeOffer = {
   observedAt: Date;
   priceUsdHr: number;
   /**
-   * The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+   * The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
    */
   provider: string;
   providerSku: string;

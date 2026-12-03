@@ -11,6 +11,7 @@ namespace MeetKai.MKA1.Types.Components
 {
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System;
 
     public class ComputeOfferCapabilities
     {
@@ -47,6 +48,10 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("standalone_volume")]
         public bool StandaloneVolume { get; set; } = default!;
 
+        /// <summary>
+        /// Deprecated: always false. Every port is HTTP.
+        /// </summary>
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible")]
         [JsonProperty("tcp_ports")]
         public bool TcpPorts { get; set; } = default!;
     }

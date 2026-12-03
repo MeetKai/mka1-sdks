@@ -19,7 +19,10 @@ type ComputeOfferCapabilities struct {
 	SharedVolume     bool `json:"shared_volume"`
 	SSH              bool `json:"ssh"`
 	StandaloneVolume bool `json:"standalone_volume"`
-	TCPPorts         bool `json:"tcp_ports"`
+	// Deprecated: always false. Every port is HTTP.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	TCPPorts bool `json:"tcp_ports"`
 }
 
 func (c *ComputeOfferCapabilities) GetCustomImage() bool {
@@ -192,7 +195,7 @@ type ComputeOffer struct {
 	ExpiresAt    *time.Time               `json:"expires_at"`
 	ObservedAt   time.Time                `json:"observed_at"`
 	PriceUsdHr   float64                  `json:"price_usd_hr"`
-	// The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+	// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
 	Provider    string `json:"provider"`
 	ProviderSku string `json:"provider_sku"`
 	Region      Region `json:"region"`

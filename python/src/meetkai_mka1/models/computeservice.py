@@ -69,7 +69,7 @@ class ComputeServiceTypedDict(TypedDict):
     price_usd_hr: NotRequired[float]
     pricing_model: NotRequired[ComputeServicePricingModel]
     provider: NotRequired[str]
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     ssh: NotRequired[ComputeSSHTypedDict]
     volumes: NotRequired[List[ComputeStandaloneVolumeMountTypedDict]]
     health: NotRequired[Health]
@@ -116,7 +116,7 @@ class ComputeService(BaseModel):
     pricing_model: Optional[ComputeServicePricingModel] = None
 
     provider: Optional[str] = None
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runpod or shadeform. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     ssh: Optional[ComputeSSH] = None
 
