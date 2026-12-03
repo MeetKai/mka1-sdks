@@ -27,6 +27,7 @@ const (
 	PolicyToolTypeApproval        PolicyToolType = "approval"
 	PolicyToolTypeSchedule        PolicyToolType = "schedule"
 	PolicyToolTypeBrowser         PolicyToolType = "browser"
+	PolicyToolTypeMessage         PolicyToolType = "message"
 )
 
 func (e PolicyToolType) ToPointer() *PolicyToolType {
@@ -52,6 +53,7 @@ func PolicyToolTypeValues() []PolicyToolType {
 		PolicyToolTypeApproval,
 		PolicyToolTypeSchedule,
 		PolicyToolTypeBrowser,
+		PolicyToolTypeMessage,
 	}
 }
 func (e *PolicyToolType) UnmarshalJSON(data []byte) error {
@@ -91,6 +93,8 @@ func (e *PolicyToolType) UnmarshalJSON(data []byte) error {
 	case "schedule":
 		fallthrough
 	case "browser":
+		fallthrough
+	case "message":
 		*e = PolicyToolType(v)
 		return nil
 	default:

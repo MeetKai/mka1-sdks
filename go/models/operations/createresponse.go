@@ -193,6 +193,14 @@ func (c *CreateResponseResponseBody) GetDataResponseScheduleCallCompleted() *com
 	return c.GetData().ResponseScheduleCallCompletedEvent
 }
 
+func (c *CreateResponseResponseBody) GetDataResponseMessageCallInProgress() *components.ResponseMessageCallInProgressEvent {
+	return c.GetData().ResponseMessageCallInProgressEvent
+}
+
+func (c *CreateResponseResponseBody) GetDataResponseMessageCallCompleted() *components.ResponseMessageCallCompletedEvent {
+	return c.GetData().ResponseMessageCallCompletedEvent
+}
+
 func (c *CreateResponseResponseBody) GetDataResponseBrowserCallInProgress() *components.ResponseBrowserCallInProgressEvent {
 	return c.GetData().ResponseBrowserCallInProgressEvent
 }

@@ -146,6 +146,13 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static ResponsesCreateRequestToolType MessageToolDefinition
+        {
+            get {
+                return new ResponsesCreateRequestToolType("MessageToolDefinition");
+            }
+        }
+
         public static ResponsesCreateRequestToolType BrowserToolDefinition
         {
             get {
@@ -206,6 +213,8 @@ namespace MeetKai.MKA1.Types.Components
                     return ApprovalToolDefinition;
                 case "ScheduleToolDefinition":
                     return ScheduleToolDefinition;
+                case "MessageToolDefinition":
+                    return MessageToolDefinition;
                 case "BrowserToolDefinition":
                     return BrowserToolDefinition;
                 case "OpenApiToolDefinition":
@@ -287,6 +296,9 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public ScheduleToolDefinition? ScheduleToolDefinition { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public MessageToolDefinition? MessageToolDefinition { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
         public BrowserToolDefinition? BrowserToolDefinition { get; set; }
@@ -429,6 +441,14 @@ namespace MeetKai.MKA1.Types.Components
 
             ResponsesCreateRequestTool res = new ResponsesCreateRequestTool(typ);
             res.ScheduleToolDefinition = scheduleToolDefinition;
+            return res;
+        }
+        public static ResponsesCreateRequestTool CreateMessageToolDefinition(MessageToolDefinition messageToolDefinition)
+        {
+            ResponsesCreateRequestToolType typ = ResponsesCreateRequestToolType.MessageToolDefinition;
+
+            ResponsesCreateRequestTool res = new ResponsesCreateRequestTool(typ);
+            res.MessageToolDefinition = messageToolDefinition;
             return res;
         }
         public static ResponsesCreateRequestTool CreateBrowserToolDefinition(BrowserToolDefinition browserToolDefinition)
@@ -580,25 +600,6 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.ShellToolRequest) {
-                        ShellToolRequest = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ShellToolRequest>(json)
-                    };
-                }
-                catch (ResponseBodyDeserializer.MissingMemberException)
-                {
-                    fallbackCandidates.Add((typeof(ShellToolRequest), new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.ShellToolRequest), "ShellToolRequest"));
-                }
-                catch (ResponseBodyDeserializer.DeserializationException)
-                {
-                    // try next option
-                }
-                catch (Exception)
-                {
-                    throw;
-                }
-
-                try
-                {
                     return new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.CodeInterpreterToolRequest) {
                         CodeInterpreterToolRequest = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<CodeInterpreterToolRequest>(json)
                     };
@@ -637,13 +638,32 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.CustomToolDefinition) {
-                        CustomToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<CustomToolDefinition>(json)
+                    return new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.ShellToolRequest) {
+                        ShellToolRequest = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ShellToolRequest>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(CustomToolDefinition), new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.CustomToolDefinition), "CustomToolDefinition"));
+                    fallbackCandidates.Add((typeof(ShellToolRequest), new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.ShellToolRequest), "ShellToolRequest"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.MessageToolDefinition) {
+                        MessageToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<MessageToolDefinition>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(MessageToolDefinition), new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.MessageToolDefinition), "MessageToolDefinition"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -720,6 +740,25 @@ namespace MeetKai.MKA1.Types.Components
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
                     fallbackCandidates.Add((typeof(ComputerUseToolDefinition), new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.ComputerUseToolDefinition), "ComputerUseToolDefinition"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.CustomToolDefinition) {
+                        CustomToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<CustomToolDefinition>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(CustomToolDefinition), new ResponsesCreateRequestTool(ResponsesCreateRequestToolType.CustomToolDefinition), "CustomToolDefinition"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -956,6 +995,12 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.ScheduleToolDefinition != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.ScheduleToolDefinition));
+                    return;
+                }
+
+                if (res.MessageToolDefinition != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.MessageToolDefinition));
                     return;
                 }
 

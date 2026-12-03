@@ -213,6 +213,18 @@ responseStreamingEvent := components.CreateResponseStreamingEventResponseSchedul
 responseStreamingEvent := components.CreateResponseStreamingEventResponseScheduleCallCompleted(components.ResponseScheduleCallCompletedEvent{/* values here */})
 ```
 
+### ResponseMessageCallInProgressEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseMessageCallInProgress(components.ResponseMessageCallInProgressEvent{/* values here */})
+```
+
+### ResponseMessageCallCompletedEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseMessageCallCompleted(components.ResponseMessageCallCompletedEvent{/* values here */})
+```
+
 ### ResponseBrowserCallInProgressEvent
 
 ```go
@@ -559,6 +571,10 @@ switch responseStreamingEvent.Type {
 		// responseStreamingEvent.ResponseScheduleCallInProgressEvent is populated
 	case components.ResponseStreamingEventTypeResponseScheduleCallCompleted:
 		// responseStreamingEvent.ResponseScheduleCallCompletedEvent is populated
+	case components.ResponseStreamingEventTypeResponseMessageCallInProgress:
+		// responseStreamingEvent.ResponseMessageCallInProgressEvent is populated
+	case components.ResponseStreamingEventTypeResponseMessageCallCompleted:
+		// responseStreamingEvent.ResponseMessageCallCompletedEvent is populated
 	case components.ResponseStreamingEventTypeResponseBrowserCallInProgress:
 		// responseStreamingEvent.ResponseBrowserCallInProgressEvent is populated
 	case components.ResponseStreamingEventTypeResponseBrowserCallCompleted:

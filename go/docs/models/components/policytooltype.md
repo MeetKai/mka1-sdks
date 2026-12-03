@@ -33,3 +33,4 @@ value := components.PolicyToolTypeFunction
 | `PolicyToolTypeApproval`        | approval                        |
 | `PolicyToolTypeSchedule`        | schedule                        |
 | `PolicyToolTypeBrowser`         | browser                         |
+| `PolicyToolTypeMessage`         | message                         |

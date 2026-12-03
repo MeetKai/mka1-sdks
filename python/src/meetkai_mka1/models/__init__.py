@@ -5207,6 +5207,10 @@ if TYPE_CHECKING:
         MemoryStoreMountTypedDict,
     )
     from .memorystorevisibility import MemoryStoreVisibility
+    from .messagetooldefinition import (
+        MessageToolDefinition,
+        MessageToolDefinitionTypedDict,
+    )
     from .method import (
         Dpo,
         DpoTypedDict,
@@ -6150,6 +6154,16 @@ if TYPE_CHECKING:
     from .responsemcplisttoolsinprogressevent import (
         ResponseMCPListToolsInProgressEvent,
         ResponseMCPListToolsInProgressEventTypedDict,
+    )
+    from .responsemessagecallcompletedevent import (
+        ResponseMessageCallCompletedEvent,
+        ResponseMessageCallCompletedEventTypedDict,
+    )
+    from .responsemessagecallinprogressevent import (
+        ResponseMessageCallInProgressEvent,
+        ResponseMessageCallInProgressEventArgs,
+        ResponseMessageCallInProgressEventArgsTypedDict,
+        ResponseMessageCallInProgressEventTypedDict,
     )
     from .responseobject import (
         FilterType1,
@@ -12115,6 +12129,8 @@ __all__ = [
     "MemoryStoreTypedDict",
     "MemoryStoreVisibility",
     "Message",
+    "MessageToolDefinition",
+    "MessageToolDefinitionTypedDict",
     "MessageTypedDict",
     "Method",
     "MethodInput1",
@@ -12790,6 +12806,12 @@ __all__ = [
     "ResponseMCPListToolsFailedEventTypedDict",
     "ResponseMCPListToolsInProgressEvent",
     "ResponseMCPListToolsInProgressEventTypedDict",
+    "ResponseMessageCallCompletedEvent",
+    "ResponseMessageCallCompletedEventTypedDict",
+    "ResponseMessageCallInProgressEvent",
+    "ResponseMessageCallInProgressEventArgs",
+    "ResponseMessageCallInProgressEventArgsTypedDict",
+    "ResponseMessageCallInProgressEventTypedDict",
     "ResponseObject",
     "ResponseObjectFileSearchToolDefinition",
     "ResponseObjectFileSearchToolDefinitionTypedDict",
@@ -18326,6 +18348,8 @@ _dynamic_imports: dict[str, str] = {
     "MemoryStoreMountAccess": ".memorystoremount",
     "MemoryStoreMountTypedDict": ".memorystoremount",
     "MemoryStoreVisibility": ".memorystorevisibility",
+    "MessageToolDefinition": ".messagetooldefinition",
+    "MessageToolDefinitionTypedDict": ".messagetooldefinition",
     "Dpo": ".method",
     "DpoTypedDict": ".method",
     "EvaluationMetric": ".method",
@@ -19038,6 +19062,12 @@ _dynamic_imports: dict[str, str] = {
     "ResponseMCPListToolsFailedEventTypedDict": ".responsemcplisttoolsfailedevent",
     "ResponseMCPListToolsInProgressEvent": ".responsemcplisttoolsinprogressevent",
     "ResponseMCPListToolsInProgressEventTypedDict": ".responsemcplisttoolsinprogressevent",
+    "ResponseMessageCallCompletedEvent": ".responsemessagecallcompletedevent",
+    "ResponseMessageCallCompletedEventTypedDict": ".responsemessagecallcompletedevent",
+    "ResponseMessageCallInProgressEvent": ".responsemessagecallinprogressevent",
+    "ResponseMessageCallInProgressEventArgs": ".responsemessagecallinprogressevent",
+    "ResponseMessageCallInProgressEventArgsTypedDict": ".responsemessagecallinprogressevent",
+    "ResponseMessageCallInProgressEventTypedDict": ".responsemessagecallinprogressevent",
     "FilterType1": ".responseobject",
     "Instructions": ".responseobject",
     "InstructionsTypedDict": ".responseobject",

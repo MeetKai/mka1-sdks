@@ -105,6 +105,12 @@ import {
   MCPToolDefinition$outboundSchema,
 } from "./mcptooldefinition.js";
 import {
+  MessageToolDefinition,
+  MessageToolDefinition$inboundSchema,
+  MessageToolDefinition$Outbound,
+  MessageToolDefinition$outboundSchema,
+} from "./messagetooldefinition.js";
+import {
   OpenApiToolDefinition,
   OpenApiToolDefinition$inboundSchema,
   OpenApiToolDefinition$Outbound,
@@ -203,6 +209,7 @@ export type Tools =
   | CustomToolDefinition
   | AgentToolDefinition
   | ScheduleToolDefinition
+  | MessageToolDefinition
   | WebSearchToolDefinition
   | MCPToolDefinition
   | ImageGenerationToolDefinition
@@ -371,6 +378,7 @@ export type ResponsesCreateRequest = {
       | CustomToolDefinition
       | AgentToolDefinition
       | ScheduleToolDefinition
+      | MessageToolDefinition
       | WebSearchToolDefinition
       | MCPToolDefinition
       | ImageGenerationToolDefinition
@@ -656,6 +664,7 @@ export const Tools$inboundSchema: z.ZodType<Tools, z.ZodTypeDef, unknown> =
       CustomToolDefinition$inboundSchema,
       AgentToolDefinition$inboundSchema,
       ScheduleToolDefinition$inboundSchema,
+      MessageToolDefinition$inboundSchema,
       WebSearchToolDefinition$inboundSchema,
       MCPToolDefinition$inboundSchema,
       ImageGenerationToolDefinition$inboundSchema,
@@ -679,6 +688,7 @@ export type Tools$Outbound =
   | CustomToolDefinition$Outbound
   | AgentToolDefinition$Outbound
   | ScheduleToolDefinition$Outbound
+  | MessageToolDefinition$Outbound
   | WebSearchToolDefinition$Outbound
   | MCPToolDefinition$Outbound
   | ImageGenerationToolDefinition$Outbound
@@ -706,6 +716,7 @@ export const Tools$outboundSchema: z.ZodType<
     CustomToolDefinition$outboundSchema,
     AgentToolDefinition$outboundSchema,
     ScheduleToolDefinition$outboundSchema,
+    MessageToolDefinition$outboundSchema,
     WebSearchToolDefinition$outboundSchema,
     MCPToolDefinition$outboundSchema,
     ImageGenerationToolDefinition$outboundSchema,
@@ -922,6 +933,7 @@ export const ResponsesCreateRequest$inboundSchema: z.ZodType<
         CustomToolDefinition$inboundSchema,
         AgentToolDefinition$inboundSchema,
         ScheduleToolDefinition$inboundSchema,
+        MessageToolDefinition$inboundSchema,
         WebSearchToolDefinition$inboundSchema,
         MCPToolDefinition$inboundSchema,
         ImageGenerationToolDefinition$inboundSchema,
@@ -1030,6 +1042,7 @@ export type ResponsesCreateRequest$Outbound = {
       | CustomToolDefinition$Outbound
       | AgentToolDefinition$Outbound
       | ScheduleToolDefinition$Outbound
+      | MessageToolDefinition$Outbound
       | WebSearchToolDefinition$Outbound
       | MCPToolDefinition$Outbound
       | ImageGenerationToolDefinition$Outbound
@@ -1110,6 +1123,7 @@ export const ResponsesCreateRequest$outboundSchema: z.ZodType<
         CustomToolDefinition$outboundSchema,
         AgentToolDefinition$outboundSchema,
         ScheduleToolDefinition$outboundSchema,
+        MessageToolDefinition$outboundSchema,
         WebSearchToolDefinition$outboundSchema,
         MCPToolDefinition$outboundSchema,
         ImageGenerationToolDefinition$outboundSchema,

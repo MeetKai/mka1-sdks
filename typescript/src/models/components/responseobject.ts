@@ -119,6 +119,12 @@ import {
   LocalShellToolDefinition$outboundSchema,
 } from "./localshelltooldefinition.js";
 import {
+  MessageToolDefinition,
+  MessageToolDefinition$inboundSchema,
+  MessageToolDefinition$Outbound,
+  MessageToolDefinition$outboundSchema,
+} from "./messagetooldefinition.js";
+import {
   OpenApiToolDefinition,
   OpenApiToolDefinition$inboundSchema,
   OpenApiToolDefinition$Outbound,
@@ -297,6 +303,7 @@ export type ResponseObjectTools =
   | CustomToolDefinition
   | AgentToolDefinition
   | ScheduleToolDefinition
+  | MessageToolDefinition
   | WebSearchToolDefinition
   | ImageGenerationToolDefinition
   | LocalShellToolDefinition
@@ -375,6 +382,7 @@ export type ResponseObject = {
     | CustomToolDefinition
     | AgentToolDefinition
     | ScheduleToolDefinition
+    | MessageToolDefinition
     | WebSearchToolDefinition
     | ImageGenerationToolDefinition
     | LocalShellToolDefinition
@@ -876,6 +884,7 @@ export const ResponseObjectTools$inboundSchema: z.ZodType<
     CustomToolDefinition$inboundSchema,
     AgentToolDefinition$inboundSchema,
     ScheduleToolDefinition$inboundSchema,
+    MessageToolDefinition$inboundSchema,
     WebSearchToolDefinition$inboundSchema,
     ImageGenerationToolDefinition$inboundSchema,
     LocalShellToolDefinition$inboundSchema,
@@ -899,6 +908,7 @@ export type ResponseObjectTools$Outbound =
   | CustomToolDefinition$Outbound
   | AgentToolDefinition$Outbound
   | ScheduleToolDefinition$Outbound
+  | MessageToolDefinition$Outbound
   | WebSearchToolDefinition$Outbound
   | ImageGenerationToolDefinition$Outbound
   | LocalShellToolDefinition$Outbound
@@ -926,6 +936,7 @@ export const ResponseObjectTools$outboundSchema: z.ZodType<
     CustomToolDefinition$outboundSchema,
     AgentToolDefinition$outboundSchema,
     ScheduleToolDefinition$outboundSchema,
+    MessageToolDefinition$outboundSchema,
     WebSearchToolDefinition$outboundSchema,
     ImageGenerationToolDefinition$outboundSchema,
     LocalShellToolDefinition$outboundSchema,
@@ -1019,6 +1030,7 @@ export const ResponseObject$inboundSchema: z.ZodType<
           CustomToolDefinition$inboundSchema,
           AgentToolDefinition$inboundSchema,
           ScheduleToolDefinition$inboundSchema,
+          MessageToolDefinition$inboundSchema,
           WebSearchToolDefinition$inboundSchema,
           ImageGenerationToolDefinition$inboundSchema,
           LocalShellToolDefinition$inboundSchema,
@@ -1109,6 +1121,7 @@ export type ResponseObject$Outbound = {
     | CustomToolDefinition$Outbound
     | AgentToolDefinition$Outbound
     | ScheduleToolDefinition$Outbound
+    | MessageToolDefinition$Outbound
     | WebSearchToolDefinition$Outbound
     | ImageGenerationToolDefinition$Outbound
     | LocalShellToolDefinition$Outbound
@@ -1183,6 +1196,7 @@ export const ResponseObject$outboundSchema: z.ZodType<
           CustomToolDefinition$outboundSchema,
           AgentToolDefinition$outboundSchema,
           ScheduleToolDefinition$outboundSchema,
+          MessageToolDefinition$outboundSchema,
           WebSearchToolDefinition$outboundSchema,
           ImageGenerationToolDefinition$outboundSchema,
           LocalShellToolDefinition$outboundSchema,

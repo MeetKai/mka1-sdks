@@ -298,6 +298,7 @@ const (
 	ResponsesCreateRequestToolTypeAgentToolDefinition            ResponsesCreateRequestToolType = "AgentToolDefinition"
 	ResponsesCreateRequestToolTypeApprovalToolDefinition         ResponsesCreateRequestToolType = "ApprovalToolDefinition"
 	ResponsesCreateRequestToolTypeScheduleToolDefinition         ResponsesCreateRequestToolType = "ScheduleToolDefinition"
+	ResponsesCreateRequestToolTypeMessageToolDefinition          ResponsesCreateRequestToolType = "MessageToolDefinition"
 	ResponsesCreateRequestToolTypeBrowserToolDefinition          ResponsesCreateRequestToolType = "BrowserToolDefinition"
 	ResponsesCreateRequestToolTypeOpenAPIToolDefinition          ResponsesCreateRequestToolType = "OpenApiToolDefinition"
 )
@@ -320,6 +321,7 @@ type ResponsesCreateRequestTool struct {
 	AgentToolDefinition            *AgentToolDefinition            `queryParam:"inline" union:"member"`
 	ApprovalToolDefinition         *ApprovalToolDefinition         `queryParam:"inline" union:"member"`
 	ScheduleToolDefinition         *ScheduleToolDefinition         `queryParam:"inline" union:"member"`
+	MessageToolDefinition          *MessageToolDefinition          `queryParam:"inline" union:"member"`
 	BrowserToolDefinition          *BrowserToolDefinition          `queryParam:"inline" union:"member"`
 	OpenAPIToolDefinition          *OpenAPIToolDefinition          `queryParam:"inline" union:"member"`
 
@@ -476,6 +478,15 @@ func CreateResponsesCreateRequestToolScheduleToolDefinition(scheduleToolDefiniti
 	return ResponsesCreateRequestTool{
 		ScheduleToolDefinition: &scheduleToolDefinition,
 		Type:                   typ,
+	}
+}
+
+func CreateResponsesCreateRequestToolMessageToolDefinition(messageToolDefinition MessageToolDefinition) ResponsesCreateRequestTool {
+	typ := ResponsesCreateRequestToolTypeMessageToolDefinition
+
+	return ResponsesCreateRequestTool{
+		MessageToolDefinition: &messageToolDefinition,
+		Type:                  typ,
 	}
 }
 
@@ -645,6 +656,14 @@ func (u *ResponsesCreateRequestTool) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var messageToolDefinition MessageToolDefinition = MessageToolDefinition{}
+	if err := utils.UnmarshalJSON(data, &messageToolDefinition, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ResponsesCreateRequestToolTypeMessageToolDefinition,
+			Value: &messageToolDefinition,
+		})
+	}
+
 	var browserToolDefinition BrowserToolDefinition = BrowserToolDefinition{}
 	if err := utils.UnmarshalJSON(data, &browserToolDefinition, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -725,6 +744,9 @@ func (u *ResponsesCreateRequestTool) UnmarshalJSON(data []byte) (err error) {
 	case ResponsesCreateRequestToolTypeScheduleToolDefinition:
 		u.ScheduleToolDefinition = best.Value.(*ScheduleToolDefinition)
 		return nil
+	case ResponsesCreateRequestToolTypeMessageToolDefinition:
+		u.MessageToolDefinition = best.Value.(*MessageToolDefinition)
+		return nil
 	case ResponsesCreateRequestToolTypeBrowserToolDefinition:
 		u.BrowserToolDefinition = best.Value.(*BrowserToolDefinition)
 		return nil
@@ -803,6 +825,10 @@ func (u ResponsesCreateRequestTool) MarshalJSON() ([]byte, error) {
 
 	if u.ScheduleToolDefinition != nil {
 		return utils.MarshalJSON(u.ScheduleToolDefinition, "", true)
+	}
+
+	if u.MessageToolDefinition != nil {
+		return utils.MarshalJSON(u.MessageToolDefinition, "", true)
 	}
 
 	if u.BrowserToolDefinition != nil {

@@ -203,6 +203,16 @@ namespace MeetKai.MKA1.Types.Requests
             return Data.ResponseScheduleCallCompletedEvent;
         }
 
+        public ResponseMessageCallInProgressEvent? GetDataResponseMessageCallInProgress()
+        {
+            return Data.ResponseMessageCallInProgressEvent;
+        }
+
+        public ResponseMessageCallCompletedEvent? GetDataResponseMessageCallCompleted()
+        {
+            return Data.ResponseMessageCallCompletedEvent;
+        }
+
         public ResponseBrowserCallInProgressEvent? GetDataResponseBrowserCallInProgress()
         {
             return Data.ResponseBrowserCallInProgressEvent;

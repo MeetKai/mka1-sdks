@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.60.0 — 2026-12-03
+### ⚠️ Breaking changes
+* `sdk.llm.responses.create()`: `response` Changed
+* `sdk.llm.responses.list()`: `response.data[].tools[].union(MessageToolDefinition)` Added
+* `sdk.llm.responses.get()`: `response` Changed
+* `sdk.llm.responses.update()`: `response.tools[].union(MessageToolDefinition)` Added
+* `sdk.llm.responses.cancel()`: `response.tools[].union(MessageToolDefinition)` Added
+### Other changes
+* `sdk.llm.responses.create()`: `request.responsesCreateRequest.tools[].union(MessageToolDefinition)` Added
+* `sdk.llm.speech.livekitToken()`: `request.livekitTokenRequest.llm.tools[].union(MessageToolDefinition)` Added
+* `sdk.toolPolicy.updateToolPolicy()`: `request.rules[].type.enum(message)` Added
+
 ## v0.59.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `sdk.agentConnectors.activateAgentConnector()`: `response` Changed

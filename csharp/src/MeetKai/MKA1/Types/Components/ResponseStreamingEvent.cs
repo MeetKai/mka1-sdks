@@ -272,6 +272,20 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static ResponseStreamingEventType ResponseMessageCallInProgress
+        {
+            get {
+                return new ResponseStreamingEventType("response.message_call.in_progress");
+            }
+        }
+
+        public static ResponseStreamingEventType ResponseMessageCallCompleted
+        {
+            get {
+                return new ResponseStreamingEventType("response.message_call.completed");
+            }
+        }
+
         public static ResponseStreamingEventType ResponseBrowserCallInProgress
         {
             get {
@@ -676,6 +690,10 @@ namespace MeetKai.MKA1.Types.Components
                     return ResponseScheduleCallInProgress;
                 case "response.schedule_call.completed":
                     return ResponseScheduleCallCompleted;
+                case "response.message_call.in_progress":
+                    return ResponseMessageCallInProgress;
+                case "response.message_call.completed":
+                    return ResponseMessageCallCompleted;
                 case "response.browser_call.in_progress":
                     return ResponseBrowserCallInProgress;
                 case "response.browser_call.completed":
@@ -899,6 +917,12 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public ResponseScheduleCallCompletedEvent? ResponseScheduleCallCompletedEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseMessageCallInProgressEvent? ResponseMessageCallInProgressEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseMessageCallCompletedEvent? ResponseMessageCallCompletedEvent { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
         public ResponseBrowserCallInProgressEvent? ResponseBrowserCallInProgressEvent { get; set; }
@@ -1329,6 +1353,22 @@ namespace MeetKai.MKA1.Types.Components
             ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseScheduleCallCompleted;
             ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
             res.ResponseScheduleCallCompletedEvent = responseScheduleCallCompleted;
+            return res;
+        }
+
+        public static ResponseStreamingEvent CreateResponseMessageCallInProgress(ResponseMessageCallInProgressEvent responseMessageCallInProgress)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseMessageCallInProgress;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseMessageCallInProgressEvent = responseMessageCallInProgress;
+            return res;
+        }
+
+        public static ResponseStreamingEvent CreateResponseMessageCallCompleted(ResponseMessageCallCompletedEvent responseMessageCallCompleted)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseMessageCallCompleted;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseMessageCallCompletedEvent = responseMessageCallCompleted;
             return res;
         }
 
@@ -1894,6 +1934,16 @@ namespace MeetKai.MKA1.Types.Components
                     ResponseScheduleCallCompletedEvent responseScheduleCallCompletedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseScheduleCallCompletedEvent>(jo.ToString());
                     return CreateResponseScheduleCallCompleted(responseScheduleCallCompletedEvent);
                 }
+                if (discriminator == ResponseStreamingEventType.ResponseMessageCallInProgress.ToString())
+                {
+                    ResponseMessageCallInProgressEvent responseMessageCallInProgressEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseMessageCallInProgressEvent>(jo.ToString());
+                    return CreateResponseMessageCallInProgress(responseMessageCallInProgressEvent);
+                }
+                if (discriminator == ResponseStreamingEventType.ResponseMessageCallCompleted.ToString())
+                {
+                    ResponseMessageCallCompletedEvent responseMessageCallCompletedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseMessageCallCompletedEvent>(jo.ToString());
+                    return CreateResponseMessageCallCompleted(responseMessageCallCompletedEvent);
+                }
                 if (discriminator == ResponseStreamingEventType.ResponseBrowserCallInProgress.ToString())
                 {
                     ResponseBrowserCallInProgressEvent responseBrowserCallInProgressEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseBrowserCallInProgressEvent>(jo.ToString());
@@ -2349,6 +2399,18 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.ResponseScheduleCallCompletedEvent != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseScheduleCallCompletedEvent));
+                    return;
+                }
+
+                if (res.ResponseMessageCallInProgressEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseMessageCallInProgressEvent));
+                    return;
+                }
+
+                if (res.ResponseMessageCallCompletedEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseMessageCallCompletedEvent));
                     return;
                 }
 

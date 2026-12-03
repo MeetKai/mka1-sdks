@@ -105,6 +105,12 @@ responsesCreateRequestTool := components.CreateResponsesCreateRequestToolApprova
 responsesCreateRequestTool := components.CreateResponsesCreateRequestToolScheduleToolDefinition(components.ScheduleToolDefinition{/* values here */})
 ```
 
+### MessageToolDefinition
+
+```go
+responsesCreateRequestTool := components.CreateResponsesCreateRequestToolMessageToolDefinition(components.MessageToolDefinition{/* values here */})
+```
+
 ### BrowserToolDefinition
 
 ```go
@@ -157,6 +163,8 @@ switch responsesCreateRequestTool.Type {
 		// responsesCreateRequestTool.ApprovalToolDefinition is populated
 	case components.ResponsesCreateRequestToolTypeScheduleToolDefinition:
 		// responsesCreateRequestTool.ScheduleToolDefinition is populated
+	case components.ResponsesCreateRequestToolTypeMessageToolDefinition:
+		// responsesCreateRequestTool.MessageToolDefinition is populated
 	case components.ResponsesCreateRequestToolTypeBrowserToolDefinition:
 		// responsesCreateRequestTool.BrowserToolDefinition is populated
 	case components.ResponsesCreateRequestToolTypeOpenAPIToolDefinition:

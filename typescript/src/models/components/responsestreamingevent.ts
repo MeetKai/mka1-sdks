@@ -285,6 +285,18 @@ import {
   ResponseMCPListToolsInProgressEvent$outboundSchema,
 } from "./responsemcplisttoolsinprogressevent.js";
 import {
+  ResponseMessageCallCompletedEvent,
+  ResponseMessageCallCompletedEvent$inboundSchema,
+  ResponseMessageCallCompletedEvent$Outbound,
+  ResponseMessageCallCompletedEvent$outboundSchema,
+} from "./responsemessagecallcompletedevent.js";
+import {
+  ResponseMessageCallInProgressEvent,
+  ResponseMessageCallInProgressEvent$inboundSchema,
+  ResponseMessageCallInProgressEvent$Outbound,
+  ResponseMessageCallInProgressEvent$outboundSchema,
+} from "./responsemessagecallinprogressevent.js";
+import {
   ResponseOpenApiCallCompletedEvent,
   ResponseOpenApiCallCompletedEvent$inboundSchema,
   ResponseOpenApiCallCompletedEvent$Outbound,
@@ -525,6 +537,8 @@ export type ResponseStreamingEvent =
   | ResponseApprovalCallCompletedEvent
   | ResponseScheduleCallInProgressEvent
   | ResponseScheduleCallCompletedEvent
+  | ResponseMessageCallInProgressEvent
+  | ResponseMessageCallCompletedEvent
   | ResponseBrowserCallInProgressEvent
   | ResponseBrowserCallCompletedEvent
   | ResponseToolSearchCallInProgressEvent
@@ -635,6 +649,10 @@ export const ResponseStreamingEvent$inboundSchema: z.ZodType<
       ResponseScheduleCallInProgressEvent$inboundSchema,
     ["response.schedule_call.completed"]:
       ResponseScheduleCallCompletedEvent$inboundSchema,
+    ["response.message_call.in_progress"]:
+      ResponseMessageCallInProgressEvent$inboundSchema,
+    ["response.message_call.completed"]:
+      ResponseMessageCallCompletedEvent$inboundSchema,
     ["response.browser_call.in_progress"]:
       ResponseBrowserCallInProgressEvent$inboundSchema,
     ["response.browser_call.completed"]:
@@ -761,6 +779,8 @@ export type ResponseStreamingEvent$Outbound =
   | ResponseApprovalCallCompletedEvent$Outbound
   | ResponseScheduleCallInProgressEvent$Outbound
   | ResponseScheduleCallCompletedEvent$Outbound
+  | ResponseMessageCallInProgressEvent$Outbound
+  | ResponseMessageCallCompletedEvent$Outbound
   | ResponseBrowserCallInProgressEvent$Outbound
   | ResponseBrowserCallCompletedEvent$Outbound
   | ResponseToolSearchCallInProgressEvent$Outbound
@@ -849,6 +869,8 @@ export const ResponseStreamingEvent$outboundSchema: z.ZodType<
     ResponseApprovalCallCompletedEvent$outboundSchema,
     ResponseScheduleCallInProgressEvent$outboundSchema,
     ResponseScheduleCallCompletedEvent$outboundSchema,
+    ResponseMessageCallInProgressEvent$outboundSchema,
+    ResponseMessageCallCompletedEvent$outboundSchema,
     ResponseBrowserCallInProgressEvent$outboundSchema,
     ResponseBrowserCallCompletedEvent$outboundSchema,
     ResponseToolSearchCallInProgressEvent$outboundSchema,

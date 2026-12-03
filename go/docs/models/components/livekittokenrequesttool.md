@@ -105,6 +105,12 @@ livekitTokenRequestTool := components.CreateLivekitTokenRequestToolApprovalToolD
 livekitTokenRequestTool := components.CreateLivekitTokenRequestToolScheduleToolDefinition(components.ScheduleToolDefinition{/* values here */})
 ```
 
+### MessageToolDefinition
+
+```go
+livekitTokenRequestTool := components.CreateLivekitTokenRequestToolMessageToolDefinition(components.MessageToolDefinition{/* values here */})
+```
+
 ### BrowserToolDefinition
 
 ```go
@@ -157,6 +163,8 @@ switch livekitTokenRequestTool.Type {
 		// livekitTokenRequestTool.ApprovalToolDefinition is populated
 	case components.LivekitTokenRequestToolTypeScheduleToolDefinition:
 		// livekitTokenRequestTool.ScheduleToolDefinition is populated
+	case components.LivekitTokenRequestToolTypeMessageToolDefinition:
+		// livekitTokenRequestTool.MessageToolDefinition is populated
 	case components.LivekitTokenRequestToolTypeBrowserToolDefinition:
 		// livekitTokenRequestTool.BrowserToolDefinition is populated
 	case components.LivekitTokenRequestToolTypeOpenAPIToolDefinition:

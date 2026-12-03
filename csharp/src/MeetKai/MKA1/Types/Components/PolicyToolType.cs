@@ -34,6 +34,7 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("approval")] Approval,
         [JsonProperty("schedule")] Schedule,
         [JsonProperty("browser")] Browser,
+        [JsonProperty("message")] Message,
     }
 
     public static class PolicyToolTypeExtension

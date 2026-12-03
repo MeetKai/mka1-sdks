@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.17.0 — 2026-12-03
+### ⚠️ Breaking changes
+* `Sdk.Llm.Responses.Create()`: `response` Changed
+* `Sdk.Llm.Responses.List()`: `response.data[].Tools[].union(MessageToolDefinition)` Added
+* `Sdk.Llm.Responses.Get()`: `response` Changed
+* `Sdk.Llm.Responses.Update()`: `response.tools[].union(MessageToolDefinition)` Added
+* `Sdk.Llm.Responses.Cancel()`: `response.tools[].union(MessageToolDefinition)` Added
+### Other changes
+* `Sdk.Llm.Responses.Create()`: `request.body.Tools[].union(MessageToolDefinition)` Added
+* `Sdk.Llm.Speech.LivekitToken()`: `request.body.Llm.Tools[].union(MessageToolDefinition)` Added
+* `Sdk.ToolPolicy.UpdateToolPolicy()`: `request.Rules[].Type.Enum(message)` Added
+
 ## v0.16.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `Sdk.AgentConnectors.ActivateAgentConnector()`: `response` Changed

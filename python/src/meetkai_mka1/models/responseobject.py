@@ -40,6 +40,7 @@ from .localshelltooldefinition import (
     LocalShellToolDefinition,
     LocalShellToolDefinitionTypedDict,
 )
+from .messagetooldefinition import MessageToolDefinition, MessageToolDefinitionTypedDict
 from .openapitooldefinition import OpenAPIToolDefinition, OpenAPIToolDefinitionTypedDict
 from .prompttemplate import PromptTemplate, PromptTemplateTypedDict
 from .rankingoptions import RankingOptions, RankingOptionsTypedDict
@@ -312,14 +313,15 @@ ResponseObjectToolTypedDict = TypeAliasType(
         HistoryToolDefinitionTypedDict,
         SleepToolDefinitionTypedDict,
         HostedToolDefinitionTypedDict,
-        ShellToolDefinitionTypedDict,
         CodeInterpreterToolDefinitionTypedDict,
         ScheduleToolDefinitionTypedDict,
-        CustomToolDefinitionTypedDict,
+        ShellToolDefinitionTypedDict,
+        MessageToolDefinitionTypedDict,
         WebSearchPreviewToolDefinitionTypedDict,
         WebSearchToolDefinitionTypedDict,
         AgentToolDefinitionTypedDict,
         ComputerUseToolDefinitionTypedDict,
+        CustomToolDefinitionTypedDict,
         ResponseObjectFileSearchToolDefinitionTypedDict,
         FunctionToolDefinitionTypedDict,
         OpenAPIToolDefinitionTypedDict,
@@ -338,14 +340,15 @@ ResponseObjectTool = TypeAliasType(
         HistoryToolDefinition,
         SleepToolDefinition,
         HostedToolDefinition,
-        ShellToolDefinition,
         CodeInterpreterToolDefinition,
         ScheduleToolDefinition,
-        CustomToolDefinition,
+        ShellToolDefinition,
+        MessageToolDefinition,
         WebSearchPreviewToolDefinition,
         WebSearchToolDefinition,
         AgentToolDefinition,
         ComputerUseToolDefinition,
+        CustomToolDefinition,
         ResponseObjectFileSearchToolDefinition,
         FunctionToolDefinition,
         OpenAPIToolDefinition,

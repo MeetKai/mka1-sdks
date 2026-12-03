@@ -47,6 +47,8 @@ const (
 	ResponseStreamingEventTypeResponseApprovalCallCompleted           ResponseStreamingEventType = "response.approval_call.completed"
 	ResponseStreamingEventTypeResponseScheduleCallInProgress          ResponseStreamingEventType = "response.schedule_call.in_progress"
 	ResponseStreamingEventTypeResponseScheduleCallCompleted           ResponseStreamingEventType = "response.schedule_call.completed"
+	ResponseStreamingEventTypeResponseMessageCallInProgress           ResponseStreamingEventType = "response.message_call.in_progress"
+	ResponseStreamingEventTypeResponseMessageCallCompleted            ResponseStreamingEventType = "response.message_call.completed"
 	ResponseStreamingEventTypeResponseBrowserCallInProgress           ResponseStreamingEventType = "response.browser_call.in_progress"
 	ResponseStreamingEventTypeResponseBrowserCallCompleted            ResponseStreamingEventType = "response.browser_call.completed"
 	ResponseStreamingEventTypeResponseToolSearchCallInProgress        ResponseStreamingEventType = "response.tool_search_call.in_progress"
@@ -131,6 +133,8 @@ type ResponseStreamingEvent struct {
 	ResponseApprovalCallCompletedEvent           *ResponseApprovalCallCompletedEvent           `queryParam:"inline" union:"member"`
 	ResponseScheduleCallInProgressEvent          *ResponseScheduleCallInProgressEvent          `queryParam:"inline" union:"member"`
 	ResponseScheduleCallCompletedEvent           *ResponseScheduleCallCompletedEvent           `queryParam:"inline" union:"member"`
+	ResponseMessageCallInProgressEvent           *ResponseMessageCallInProgressEvent           `queryParam:"inline" union:"member"`
+	ResponseMessageCallCompletedEvent            *ResponseMessageCallCompletedEvent            `queryParam:"inline" union:"member"`
 	ResponseBrowserCallInProgressEvent           *ResponseBrowserCallInProgressEvent           `queryParam:"inline" union:"member"`
 	ResponseBrowserCallCompletedEvent            *ResponseBrowserCallCompletedEvent            `queryParam:"inline" union:"member"`
 	ResponseToolSearchCallInProgressEvent        *ResponseToolSearchCallInProgressEvent        `queryParam:"inline" union:"member"`
@@ -493,6 +497,24 @@ func CreateResponseStreamingEventResponseScheduleCallCompleted(responseScheduleC
 	return ResponseStreamingEvent{
 		ResponseScheduleCallCompletedEvent: &responseScheduleCallCompleted,
 		Type:                               typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseMessageCallInProgress(responseMessageCallInProgress ResponseMessageCallInProgressEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseMessageCallInProgress
+
+	return ResponseStreamingEvent{
+		ResponseMessageCallInProgressEvent: &responseMessageCallInProgress,
+		Type:                               typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseMessageCallCompleted(responseMessageCallCompleted ResponseMessageCallCompletedEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseMessageCallCompleted
+
+	return ResponseStreamingEvent{
+		ResponseMessageCallCompletedEvent: &responseMessageCallCompleted,
+		Type:                              typ,
 	}
 }
 
@@ -1261,6 +1283,24 @@ func (u *ResponseStreamingEvent) UnmarshalJSON(data []byte) (err error) {
 		u.ResponseScheduleCallCompletedEvent = responseScheduleCallCompletedEvent
 		u.Type = ResponseStreamingEventTypeResponseScheduleCallCompleted
 		return nil
+	case "response.message_call.in_progress":
+		responseMessageCallInProgressEvent := new(ResponseMessageCallInProgressEvent)
+		if err := utils.UnmarshalJSON(data, &responseMessageCallInProgressEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.message_call.in_progress) type ResponseMessageCallInProgressEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseMessageCallInProgressEvent = responseMessageCallInProgressEvent
+		u.Type = ResponseStreamingEventTypeResponseMessageCallInProgress
+		return nil
+	case "response.message_call.completed":
+		responseMessageCallCompletedEvent := new(ResponseMessageCallCompletedEvent)
+		if err := utils.UnmarshalJSON(data, &responseMessageCallCompletedEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.message_call.completed) type ResponseMessageCallCompletedEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseMessageCallCompletedEvent = responseMessageCallCompletedEvent
+		u.Type = ResponseStreamingEventTypeResponseMessageCallCompleted
+		return nil
 	case "response.browser_call.in_progress":
 		responseBrowserCallInProgressEvent := new(ResponseBrowserCallInProgressEvent)
 		if err := utils.UnmarshalJSON(data, &responseBrowserCallInProgressEvent, "", true, nil); err != nil {
@@ -1813,6 +1853,14 @@ func (u ResponseStreamingEvent) MarshalJSON() ([]byte, error) {
 
 	if u.ResponseScheduleCallCompletedEvent != nil {
 		return utils.MarshalJSON(u.ResponseScheduleCallCompletedEvent, "", true)
+	}
+
+	if u.ResponseMessageCallInProgressEvent != nil {
+		return utils.MarshalJSON(u.ResponseMessageCallInProgressEvent, "", true)
+	}
+
+	if u.ResponseMessageCallCompletedEvent != nil {
+		return utils.MarshalJSON(u.ResponseMessageCallCompletedEvent, "", true)
 	}
 
 	if u.ResponseBrowserCallInProgressEvent != nil {

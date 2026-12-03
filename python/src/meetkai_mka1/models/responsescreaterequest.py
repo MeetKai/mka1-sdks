@@ -44,6 +44,7 @@ from .localshelltooldefinition import (
     LocalShellToolDefinitionTypedDict,
 )
 from .mcptooldefinition import MCPToolDefinition, MCPToolDefinitionTypedDict
+from .messagetooldefinition import MessageToolDefinition, MessageToolDefinitionTypedDict
 from .openapitooldefinition import OpenAPIToolDefinition, OpenAPIToolDefinitionTypedDict
 from .prompttemplate import PromptTemplate, PromptTemplateTypedDict
 from .reasoningconfiguration import (
@@ -162,14 +163,15 @@ ResponsesCreateRequestToolTypedDict = TypeAliasType(
         HistoryToolDefinitionTypedDict,
         SleepToolDefinitionTypedDict,
         HostedToolShorthandDefinitionTypedDict,
-        ShellToolRequestTypedDict,
         CodeInterpreterToolRequestTypedDict,
         ScheduleToolDefinitionTypedDict,
-        CustomToolDefinitionTypedDict,
+        ShellToolRequestTypedDict,
+        MessageToolDefinitionTypedDict,
         WebSearchPreviewToolDefinitionTypedDict,
         WebSearchToolDefinitionTypedDict,
         AgentToolDefinitionTypedDict,
         ComputerUseToolDefinitionTypedDict,
+        CustomToolDefinitionTypedDict,
         FileSearchToolDefinitionTypedDict,
         FunctionToolDefinitionTypedDict,
         OpenAPIToolDefinitionTypedDict,
@@ -188,14 +190,15 @@ ResponsesCreateRequestTool = TypeAliasType(
         HistoryToolDefinition,
         SleepToolDefinition,
         HostedToolShorthandDefinition,
-        ShellToolRequest,
         CodeInterpreterToolRequest,
         ScheduleToolDefinition,
-        CustomToolDefinition,
+        ShellToolRequest,
+        MessageToolDefinition,
         WebSearchPreviewToolDefinition,
         WebSearchToolDefinition,
         AgentToolDefinition,
         ComputerUseToolDefinition,
+        CustomToolDefinition,
         FileSearchToolDefinition,
         FunctionToolDefinition,
         OpenAPIToolDefinition,
