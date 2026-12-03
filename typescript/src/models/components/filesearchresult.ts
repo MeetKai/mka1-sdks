@@ -14,6 +14,10 @@ export type FileSearchResult = {
   attributes?: { [k: string]: string | boolean | number } | undefined;
   fileId?: string | undefined;
   filename?: string | undefined;
+  /**
+   * One-based source page of this passage, when available.
+   */
+  pageNumber?: number | undefined;
   score?: number | undefined;
   text?: string | undefined;
 };
@@ -62,11 +66,13 @@ export const FileSearchResult$inboundSchema: z.ZodType<
       .optional(),
     file_id: z.string().optional(),
     filename: z.string().optional(),
+    page_number: z.number().int().optional(),
     score: z.number().optional(),
     text: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "file_id": "fileId",
+      "page_number": "pageNumber",
     });
   })
 );
@@ -75,6 +81,7 @@ export type FileSearchResult$Outbound = {
   attributes?: { [k: string]: string | boolean | number } | undefined;
   file_id?: string | undefined;
   filename?: string | undefined;
+  page_number?: number | undefined;
   score?: number | undefined;
   text?: string | undefined;
 };
@@ -90,11 +97,13 @@ export const FileSearchResult$outboundSchema: z.ZodType<
       .optional(),
     fileId: z.string().optional(),
     filename: z.string().optional(),
+    pageNumber: z.number().int().optional(),
     score: z.number().optional(),
     text: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       fileId: "file_id",
+      pageNumber: "page_number",
     });
   })
 );

@@ -40,5 +40,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("index")]
         public long Index { get; set; } = default!;
+
+        /// <summary>
+        /// One-based source page of the cited passage, when available.
+        /// </summary>
+        [JsonProperty("page_number")]
+        public long? PageNumber { get; set; }
     }
 }

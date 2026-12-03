@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.56.3 — 2026-12-02
+### Other changes
+* `sdk.llm.conversations.create()`: `request.createConversationRequest.items[]` Changed
+* `sdk.llm.conversations.listItems()`: `response.data[]` Changed
+* `sdk.llm.conversations.createItems()`:
+  * `request.createItemsRequest.items[]` Changed
+  * `response.data[]` Changed
+* `sdk.llm.conversations.getItem()`: `response` Changed
+* `sdk.llm.responses.create()`:
+  * `request.responsesCreateRequest.input.union(Array<Item>)[]` Changed
+  * `response` Changed
+* `sdk.llm.responses.list()`: `response.data[].instructions.union(Array<Item>)[]` Changed
+* `sdk.llm.responses.get()`: `response` Changed
+* `sdk.llm.responses.update()`: `response.instructions.union(Array<Item>)[]` Changed
+* `sdk.llm.responses.cancel()`: `response.instructions.union(Array<Item>)[]` Changed
+* `sdk.llm.responses.listInputItems()`: `response.data[]` Changed
+* `sdk.llm.responses.compact()`:
+  * `request.compactResponseRequest.input.union(Array<Item>)[]` Changed
+  * `response.output[]` Changed
+* `sdk.llm.vectorStores.search()`: `response.data[].pageNumber` Added
+
 ## v0.56.2 — 2026-12-02
 No SDK method changes.
 

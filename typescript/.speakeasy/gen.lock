@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 946252138e98c564c97a5450bb08b7e6
+  docChecksum: 47db62143c017f6f7cf28738dd2e0467
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.56.2
-  configChecksum: b74fa220224ff75c5c3ad6f7e684203b
+  releaseVersion: 0.56.3
+  configChecksum: 5c77070aa73186eab8983320f5e24406
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: a99fa359-c13f-46a8-9c05-7974e0f195eb
-  pristine_commit_hash: 1555d9cb09385037672b4a658442841818860afb
-  pristine_tree_hash: 9f25f68165cf7593ddc39962e588c644268a99de
+  generation_id: 1dc5f171-12de-4d91-86ba-43eddaf44d9d
+  pristine_commit_hash: db8408f0cd65aeb6d750e740fb57e7e594a5a13c
+  pristine_tree_hash: 4e48a05562d9c5ebf93f69beb63c95b19703de0e
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -91,12 +91,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:c97542caa27b4e33b8c930a81673e5770f87e942
-    pristine_git_object: b1a3ac7ddc3729590c1f4965143a78ef15576353
+    last_write_checksum: sha1:34836703348d39dfc7c7a65969c9c31b8821fa51
+    pristine_git_object: 17ff8a5015f90b953deff86acf532769b365cfac
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:f5f54671131ac1298017c13aa6c97da7a2bf7846
-    pristine_git_object: 39812cea3b52397bc93f1301e52ae95ed9fea5c5
+    last_write_checksum: sha1:972fffa050ad163be4563c53813bbc0efe3c7940
+    pristine_git_object: c455901b02f8b5bc762599b3ee3c97922d9f26f3
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2675,8 +2675,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:18d4d9ef09deebed68083d860cc87fbc9853d150
-    pristine_git_object: 50c846d0c7f5ad146b2706d6e8669ca7a1a1266f
+    last_write_checksum: sha1:caa30012472083c13331c43548b787c5cfacd7d3
+    pristine_git_object: e8aede8538ce9420fd3887b463546322b00f507c
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2751,8 +2751,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:772255609a2022dc75bed39b981028327bb7b066
-    pristine_git_object: 2ef93cd7e64f5c767852c03d1edc1f1f31287c7e
+    last_write_checksum: sha1:d874c502ad7338040b59043beb843bcf6c0c09d1
+    pristine_git_object: 194aaed37e3e57e86fa499ac4c0e68a42c1377ce
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2767,8 +2767,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:c1391166b7f83dc203561d798861cd7db1ed9978
-    pristine_git_object: 6a34333d2b002b2ac8588aec842b40bf2fed2ebd
+    last_write_checksum: sha1:6b095b848564ab1ab572d38b985470f9fd5d0ec4
+    pristine_git_object: 5cb77dbc8d20c41808454bafc378d68bcff1293e
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -6843,8 +6843,8 @@ trackedFiles:
     pristine_git_object: b2acef4f33df2fc90f456228798f836f8b3e213b
   src/models/components/filecitation.ts:
     id: e37e639f31c6
-    last_write_checksum: sha1:5256091597e92928424b2c940739d6d44a4f0db1
-    pristine_git_object: 4bf29eac92701cbdadeef8c78d2bac8ab807384f
+    last_write_checksum: sha1:e2004b180f1ce0391cca43dc10b0e30c98f68cec
+    pristine_git_object: 7c8df081ea380fd4f66d2f79ed4caf4e78cbd819
   src/models/components/filecontentitem.ts:
     id: 520666a15fcd
     last_write_checksum: sha1:d30aeaaad59028ff9e8221d8b1d66f0cc78b5ae8
@@ -6891,8 +6891,8 @@ trackedFiles:
     pristine_git_object: 9c7201059531c25f1ab48abfc28e8335b9562c74
   src/models/components/filesearchresult.ts:
     id: baf030761466
-    last_write_checksum: sha1:ebd9217968ffd903b398d6728548a92b483f9300
-    pristine_git_object: c4c4d158d701560874b895dd1ee0c51797c64c02
+    last_write_checksum: sha1:89f36be4a0f8071a1bd4b34ccb6f64ba7eb1718f
+    pristine_git_object: 01530267388eef80e5db18ebced1a8a6fe1d7187
   src/models/components/filesearchtoolcall.ts:
     id: 2f9cf94f1b05
     last_write_checksum: sha1:9580aff3153687725a592b16db63de4ec751f714
@@ -9075,8 +9075,8 @@ trackedFiles:
     pristine_git_object: e55483553bec70de2e5d8d04bdc75e84c7b34a45
   src/models/components/vectorsearchresult.ts:
     id: 596b52edfb0c
-    last_write_checksum: sha1:41dfb241742031f5aaf702461ddb10092f5b366f
-    pristine_git_object: 53f0647c1d506b1732965da87e530b988c91dde2
+    last_write_checksum: sha1:d54dcc2349386ee809578e16fcf32ed0158507c4
+    pristine_git_object: a88521e6fe41d264947ba9dfe7dac4c06e299016
   src/models/components/vectorsearchresultcontent.ts:
     id: 8e9190c5c4f5
     last_write_checksum: sha1:8f4052c34d30d9fcec1183f629141b262d3d4759
@@ -27043,6 +27043,7 @@ examples:
           application/json: {"object": "feedback.stats", "data": [{"date": "2024-06-22", "thumbs_up": 835308, "thumbs_down": 466977}]}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.llm.conversations.create()`: \n  *  `request.createConversationRequest.items[]` **Changed**\n* `sdk.llm.conversations.listItems()`:  `response.data[]` **Changed**\n* `sdk.llm.conversations.createItems()`: \n  *  `request.createItemsRequest.items[]` **Changed**\n  *  `response.data[]` **Changed**\n* `sdk.llm.conversations.getItem()`:  `response` **Changed**\n* `sdk.llm.responses.create()`: \n  *  `request.responsesCreateRequest.input.union(Array<Item>)[]` **Changed**\n  *  `response` **Changed**\n* `sdk.llm.responses.list()`:  `response.data[].instructions.union(Array<Item>)[]` **Changed**\n* `sdk.llm.responses.get()`:  `response` **Changed**\n* `sdk.llm.responses.update()`:  `response.instructions.union(Array<Item>)[]` **Changed**\n* `sdk.llm.responses.cancel()`:  `response.instructions.union(Array<Item>)[]` **Changed**\n* `sdk.llm.responses.listInputItems()`:  `response.data[]` **Changed**\n* `sdk.llm.responses.compact()`: \n  *  `request.compactResponseRequest.input.union(Array<Item>)[]` **Changed**\n  *  `response.output[]` **Changed**\n* `sdk.llm.vectorStores.search()`:  `response.data[].pageNumber` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

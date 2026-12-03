@@ -25,6 +25,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("filename")]
         public string? Filename { get; set; }
 
+        /// <summary>
+        /// One-based source page of this passage, when available.
+        /// </summary>
+        [JsonProperty("page_number")]
+        public long? PageNumber { get; set; }
+
         [JsonProperty("score")]
         public double? Score { get; set; }
 

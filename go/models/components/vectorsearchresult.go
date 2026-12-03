@@ -163,6 +163,8 @@ type VectorSearchResult struct {
 	FileID string `json:"file_id"`
 	// The name of the file.
 	Filename string `json:"filename"`
+	// One-based source page of this passage, when available.
+	PageNumber *int64 `json:"page_number,omitzero"`
 	// Relevance of this result in [0, 1], higher is better. Results are ordered by it, best first. When a reranker ran it is the reranker's score; on a hybrid store the fused ranking (1: first in both the vector and keyword legs, 0.5: first in one leg only); on a vector store `1 - cosine_distance / 2` (identical text 1, unrelated text about 0.5); on a graph store the engine's blended semantic, keyword and graph relevance. `score_breakdown` carries the legs.
 	Score float64 `json:"score"`
 	// Per-leg scores behind `score`; a leg that did not run or did not return the result is null.
@@ -196,6 +198,13 @@ func (v *VectorSearchResult) GetFilename() string {
 		return ""
 	}
 	return v.Filename
+}
+
+func (v *VectorSearchResult) GetPageNumber() *int64 {
+	if v == nil {
+		return nil
+	}
+	return v.PageNumber
 }
 
 func (v *VectorSearchResult) GetScore() float64 {

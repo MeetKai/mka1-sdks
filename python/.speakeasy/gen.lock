@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 946252138e98c564c97a5450bb08b7e6
+  docChecksum: 47db62143c017f6f7cf28738dd2e0467
   docVersion: 1.1.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.13.2
-  configChecksum: b5c96ab3eb3a2ea5b0ca35ca2db3b4c0
+  releaseVersion: 0.13.3
+  configChecksum: 9e7067f42d44a4637fa8ecf71a5edae5
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: c0615848-5661-4b92-a4c4-43e4dd3bd0e2
-  pristine_commit_hash: e64396a83a1e5357379c985db75df18f1a49e011
-  pristine_tree_hash: 6e1cd3a025d87b569bb20bcb20790c8c102d1c71
+  generation_id: 3aa53a7c-92d5-4dc9-80a7-f8e106568d9c
+  pristine_commit_hash: 7078ada7a73aa13dd30a82c39a50b264c38502ef
+  pristine_tree_hash: a8723d90e528505c92aca72c903d30388edc5188
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:a9d93c59c859660f2431243c95c4b16fc35f09f4
-    pristine_git_object: 2c33ced2145c7eb90a1168d522aef2c45cd7f7b1
+    last_write_checksum: sha1:df5c6aa67f287bbb6d72eb76e6f871c25d2e98cd
+    pristine_git_object: 026b4bfb19a3748a232911d2fb3074438be83ad0
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:07b68a7c50134da86c722da03e9181aed2d1e106
-    pristine_git_object: 384b782692a7b3d1f8a917aff370385deb64d471
+    last_write_checksum: sha1:f9e7cebf4ed82dd8976a640864456ebcc7716975
+    pristine_git_object: 37c21e72d7dfb4cea14ccab4a11c0b619db1d799
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:a653a460d712dc71a5e4ed29686d3dae3f15b614
@@ -3189,8 +3189,8 @@ trackedFiles:
     pristine_git_object: adadb24630e5eff2f8f866ceb251a80ea72cf5a4
   src/meetkai_mka1/models/filecitation.py:
     id: 13f2fa18a077
-    last_write_checksum: sha1:7421a02e9c3579270911d0cde506c62f5755e827
-    pristine_git_object: 37f899119ab7b7c40e65aea4161fa0cc97701d42
+    last_write_checksum: sha1:b1980e9166e203bf9a2c125e9fccba570c5cf5eb
+    pristine_git_object: 858e080deef0b21a28d1c64bf12599676476669b
   src/meetkai_mka1/models/filecontentitem.py:
     id: 3e054abab713
     last_write_checksum: sha1:4785566295c657926997c87bc042b68101030454
@@ -3237,8 +3237,8 @@ trackedFiles:
     pristine_git_object: 89e11ae29e1c3005334c024236e0aa3ad82af704
   src/meetkai_mka1/models/filesearchresult.py:
     id: c4ea81145399
-    last_write_checksum: sha1:a52e7c93157d015efc490320d9924e602d8a2884
-    pristine_git_object: f6b05a28046c7f7fb5f637895b6731997c8ee584
+    last_write_checksum: sha1:ddbf4ac7eac254a95ace2e188a1ad1337fba9d2f
+    pristine_git_object: c77986a0dc86a10c1d39b25215a44a85d7400ff2
   src/meetkai_mka1/models/filesearchtoolcall.py:
     id: a840bc934d2f
     last_write_checksum: sha1:99f4e3d92462b87bf9d07905da24aa7b28775be7
@@ -7033,8 +7033,8 @@ trackedFiles:
     pristine_git_object: 7e68be2e1c0f45ee9eee6764f4a248a9f5eb5d0d
   src/meetkai_mka1/models/vectorsearchresult.py:
     id: aae2423621c1
-    last_write_checksum: sha1:31caccf1ca5feaa8d6a88e4c2a5c7d6ba00db150
-    pristine_git_object: 72f948d301fc92c7afeabd25370e0a5634f7b14a
+    last_write_checksum: sha1:879f2baa55e4c6eb8df9151957bb0e956cb512cc
+    pristine_git_object: d78273b888a227cb1fd8a4775f073c8db1955b99
   src/meetkai_mka1/models/vectorsearchresultcontent.py:
     id: 2b565e11d17c
     last_write_checksum: sha1:748862ad7d45914d1a8eeb386edd0a8bf9091768
@@ -16098,3 +16098,4 @@ examples:
         "200":
           application/json: {"object": "feedback.stats", "data": [{"date": "2024-06-22", "thumbs_up": 835308, "thumbs_down": 466977}]}
 examplesVersion: 1.0.2
+releaseNotes: "## Python SDK Changes:\n* `sdk.llm.conversations.create()`: \n  *  `request.items[]` **Changed**\n* `sdk.llm.conversations.list_items()`:  `response.data[]` **Changed**\n* `sdk.llm.conversations.create_items()`: \n  *  `request.items[]` **Changed**\n  *  `response.data[]` **Changed**\n* `sdk.llm.conversations.get_item()`:  `response` **Changed**\n* `sdk.llm.responses.create()`: \n  *  `request.input.union(Array<Item>)[]` **Changed**\n  *  `response` **Changed**\n* `sdk.llm.responses.list()`:  `response.data[].instructions.union(Array<Item>)[]` **Changed**\n* `sdk.llm.responses.get()`:  `response` **Changed**\n* `sdk.llm.responses.update()`:  `response.instructions.union(Array<Item>)[]` **Changed**\n* `sdk.llm.responses.cancel()`:  `response.instructions.union(Array<Item>)[]` **Changed**\n* `sdk.llm.responses.list_input_items()`:  `response.data[]` **Changed**\n* `sdk.llm.responses.compact()`: \n  *  `request.input.union(Array<Item>)[]` **Changed**\n  *  `response.output[]` **Changed**\n* `sdk.llm.vector_stores.search()`:  `response.data[].page_number` **Added**\n"

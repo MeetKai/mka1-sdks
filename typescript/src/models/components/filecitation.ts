@@ -28,6 +28,10 @@ export type FileCitation = {
    * The character index in the output text where this citation applies.
    */
   index: number;
+  /**
+   * One-based source page of the cited passage, when available.
+   */
+  pageNumber?: number | undefined;
 };
 
 /** @internal */
@@ -41,9 +45,11 @@ export const FileCitation$inboundSchema: z.ZodType<
     file_id: z.string(),
     filename: z.string(),
     index: z.number().int(),
+    page_number: z.number().int().optional(),
   }).transform((v) => {
     return remap$(v, {
       "file_id": "fileId",
+      "page_number": "pageNumber",
     });
   })
 );
@@ -53,6 +59,7 @@ export type FileCitation$Outbound = {
   file_id: string;
   filename: string;
   index: number;
+  page_number?: number | undefined;
 };
 
 /** @internal */
@@ -66,9 +73,11 @@ export const FileCitation$outboundSchema: z.ZodType<
     fileId: z.string(),
     filename: z.string(),
     index: z.number().int(),
+    pageNumber: z.number().int().optional(),
   }).transform((v) => {
     return remap$(v, {
       fileId: "file_id",
+      pageNumber: "page_number",
     });
   })
 );

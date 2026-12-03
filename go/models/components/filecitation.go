@@ -17,6 +17,8 @@ type FileCitation struct {
 	Filename string `json:"filename"`
 	// The character index in the output text where this citation applies.
 	Index int64 `json:"index"`
+	// One-based source page of the cited passage, when available.
+	PageNumber *int64 `json:"page_number,omitzero"`
 }
 
 func (f FileCitation) MarshalJSON() ([]byte, error) {
@@ -53,4 +55,11 @@ func (f *FileCitation) GetIndex() int64 {
 		return 0
 	}
 	return f.Index
+}
+
+func (f *FileCitation) GetPageNumber() *int64 {
+	if f == nil {
+		return nil
+	}
+	return f.PageNumber
 }

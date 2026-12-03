@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.13.2 — 2026-12-02
+### Other changes
+* `Sdk.Llm.Conversations.Create()`: `request.body.Items[]` Changed
+* `Sdk.Llm.Conversations.ListItems()`: `response.data[]` Changed
+* `Sdk.Llm.Conversations.CreateItems()`:
+  * `request.body.Items[]` Changed
+  * `response.data[]` Changed
+* `Sdk.Llm.Conversations.GetItem()`: `response` Changed
+* `Sdk.Llm.Responses.Create()`:
+  * `request.body.Input.union(Array<Item>)[]` Changed
+  * `response` Changed
+* `Sdk.Llm.Responses.List()`: `response.data[].Instructions.union(Array<Item>)[]` Changed
+* `Sdk.Llm.Responses.Get()`: `response` Changed
+* `Sdk.Llm.Responses.Update()`: `response.instructions.union(Array<Item>)[]` Changed
+* `Sdk.Llm.Responses.Cancel()`: `response.instructions.union(Array<Item>)[]` Changed
+* `Sdk.Llm.Responses.ListInputItems()`: `response.data[]` Changed
+* `Sdk.Llm.Responses.Compact()`:
+  * `request.body.Input.union(Array<Item>)[]` Changed
+  * `response.output[]` Changed
+* `Sdk.Llm.VectorStores.Search()`: `response.data[].PageNumber` Added
+
 ## v0.13.1 — 2026-12-02
 No SDK method changes.
 

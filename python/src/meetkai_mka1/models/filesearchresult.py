@@ -27,6 +27,8 @@ class FileSearchResultTypedDict(TypedDict):
     attributes: NotRequired[Dict[str, FileSearchResultAttributesTypedDict]]
     file_id: NotRequired[str]
     filename: NotRequired[str]
+    page_number: NotRequired[int]
+    r"""One-based source page of this passage, when available."""
     score: NotRequired[float]
     text: NotRequired[str]
 
@@ -38,6 +40,9 @@ class FileSearchResult(BaseModel):
 
     filename: Optional[str] = None
 
+    page_number: Optional[int] = None
+    r"""One-based source page of this passage, when available."""
+
     score: Optional[float] = None
 
     text: Optional[str] = None
@@ -47,7 +52,9 @@ class FileSearchResult(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["attributes", "file_id", "filename", "score", "text"])
+        optional_fields = set(
+            ["attributes", "file_id", "filename", "page_number", "score", "text"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

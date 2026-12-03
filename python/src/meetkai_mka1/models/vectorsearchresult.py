@@ -41,6 +41,8 @@ class VectorSearchResultTypedDict(TypedDict):
     r"""Per-leg scores behind `score`; a leg that did not run or did not return the result is null."""
     content: List[VectorSearchResultContentTypedDict]
     r"""Array of content items."""
+    page_number: NotRequired[int]
+    r"""One-based source page of this passage, when available."""
     attributes: NotRequired[Dict[str, VectorSearchResultAttributesTypedDict]]
     r"""File attributes."""
 
@@ -63,6 +65,9 @@ class VectorSearchResult(BaseModel):
     content: List[VectorSearchResultContent]
     r"""Array of content items."""
 
+    page_number: Optional[int] = None
+    r"""One-based source page of this passage, when available."""
+
     attributes: Optional[Dict[str, VectorSearchResultAttributes]] = None
     r"""File attributes."""
 
@@ -71,7 +76,7 @@ class VectorSearchResult(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["attributes"])
+        optional_fields = set(["page_number", "attributes"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

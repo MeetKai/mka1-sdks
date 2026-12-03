@@ -161,8 +161,10 @@ type FileSearchResult struct {
 	Attributes map[string]FileSearchResultAttributes `json:"attributes,omitzero"`
 	FileID     *string                               `json:"file_id,omitzero"`
 	Filename   *string                               `json:"filename,omitzero"`
-	Score      *float64                              `json:"score,omitzero"`
-	Text       *string                               `json:"text,omitzero"`
+	// One-based source page of this passage, when available.
+	PageNumber *int64   `json:"page_number,omitzero"`
+	Score      *float64 `json:"score,omitzero"`
+	Text       *string  `json:"text,omitzero"`
 }
 
 func (f FileSearchResult) MarshalJSON() ([]byte, error) {
@@ -195,6 +197,13 @@ func (f *FileSearchResult) GetFilename() *string {
 		return nil
 	}
 	return f.Filename
+}
+
+func (f *FileSearchResult) GetPageNumber() *int64 {
+	if f == nil {
+		return nil
+	}
+	return f.PageNumber
 }
 
 func (f *FileSearchResult) GetScore() *float64 {
