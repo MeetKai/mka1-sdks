@@ -1,4 +1,4 @@
-# Counts
+# PiiMaskingSummaryCounts
 
 Per-category counts of masked personal data spans
 

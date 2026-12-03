@@ -20,6 +20,7 @@ type Llm struct {
 	FineTuning    *FineTuning
 	HTTPRequests  *HTTPRequests
 	Images        *Images
+	Labelling     *Labelling
 	McpVault      *McpVault
 	MemoryStores  *MemoryStores
 	Models        *Models
@@ -55,6 +56,7 @@ func newLlm(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks)
 		FineTuning:       newFineTuning(rootSDK, sdkConfig, hooks),
 		HTTPRequests:     newHTTPRequests(rootSDK, sdkConfig, hooks),
 		Images:           newImages(rootSDK, sdkConfig, hooks),
+		Labelling:        newLabelling(rootSDK, sdkConfig, hooks),
 		McpVault:         newMcpVault(rootSDK, sdkConfig, hooks),
 		MemoryStores:     newMemoryStores(rootSDK, sdkConfig, hooks),
 		Models:           newModels(rootSDK, sdkConfig, hooks),

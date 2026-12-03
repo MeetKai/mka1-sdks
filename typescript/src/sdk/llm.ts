@@ -16,6 +16,7 @@ import { Files } from "./files.js";
 import { FineTuning } from "./finetuning.js";
 import { HttpRequests } from "./httprequests.js";
 import { Images } from "./images.js";
+import { Labelling } from "./labelling.js";
 import { McpVault } from "./mcpvault.js";
 import { MemoryStores } from "./memorystores.js";
 import { Models } from "./models.js";
@@ -87,6 +88,11 @@ export class Llm extends ClientSDK {
   private _images?: Images;
   get images(): Images {
     return (this._images ??= new Images(this._options));
+  }
+
+  private _labelling?: Labelling;
+  get labelling(): Labelling {
+    return (this._labelling ??= new Labelling(this._options));
   }
 
   private _mcpVault?: McpVault;

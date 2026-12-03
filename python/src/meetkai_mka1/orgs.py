@@ -6522,7 +6522,7 @@ class Orgs(BaseSDK):
     ) -> models.UpdateOrgServicedByResponse:
         r"""Set or clear the organization that services an org (cluster-admin)
 
-        An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+        An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active. The cluster organization may service others but cannot be serviced; `null` clears the tag.
 
         :param security:
         :param org_id:
@@ -6670,7 +6670,7 @@ class Orgs(BaseSDK):
     ) -> models.UpdateOrgServicedByResponse:
         r"""Set or clear the organization that services an org (cluster-admin)
 
-        An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+        An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active. The cluster organization may service others but cannot be serviced; `null` clears the tag.
 
         :param security:
         :param org_id:

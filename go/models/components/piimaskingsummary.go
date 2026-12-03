@@ -2,40 +2,40 @@
 
 package components
 
-// Counts - Per-category counts of masked personal data spans
-type Counts struct {
+// PiiMaskingSummaryCounts - Per-category counts of masked personal data spans
+type PiiMaskingSummaryCounts struct {
 	Msisdn     int64 `json:"msisdn"`
 	Card       int64 `json:"card"`
 	NationalID int64 `json:"national_id"`
 	Iban       int64 `json:"iban"`
 }
 
-func (c *Counts) GetMsisdn() int64 {
-	if c == nil {
+func (p *PiiMaskingSummaryCounts) GetMsisdn() int64 {
+	if p == nil {
 		return 0
 	}
-	return c.Msisdn
+	return p.Msisdn
 }
 
-func (c *Counts) GetCard() int64 {
-	if c == nil {
+func (p *PiiMaskingSummaryCounts) GetCard() int64 {
+	if p == nil {
 		return 0
 	}
-	return c.Card
+	return p.Card
 }
 
-func (c *Counts) GetNationalID() int64 {
-	if c == nil {
+func (p *PiiMaskingSummaryCounts) GetNationalID() int64 {
+	if p == nil {
 		return 0
 	}
-	return c.NationalID
+	return p.NationalID
 }
 
-func (c *Counts) GetIban() int64 {
-	if c == nil {
+func (p *PiiMaskingSummaryCounts) GetIban() int64 {
+	if p == nil {
 		return 0
 	}
-	return c.Iban
+	return p.Iban
 }
 
 // PiiMaskingSummary - Summary of masked personal data (counts only, never raw values)
@@ -45,7 +45,7 @@ type PiiMaskingSummary struct {
 	// Total number of personal data spans replaced
 	TotalMatches int64 `json:"total_matches"`
 	// Per-category counts of masked personal data spans
-	Counts Counts `json:"counts"`
+	Counts PiiMaskingSummaryCounts `json:"counts"`
 }
 
 func (p *PiiMaskingSummary) GetMasked() bool {
@@ -62,9 +62,9 @@ func (p *PiiMaskingSummary) GetTotalMatches() int64 {
 	return p.TotalMatches
 }
 
-func (p *PiiMaskingSummary) GetCounts() Counts {
+func (p *PiiMaskingSummary) GetCounts() PiiMaskingSummaryCounts {
 	if p == nil {
-		return Counts{}
+		return PiiMaskingSummaryCounts{}
 	}
 	return p.Counts
 }

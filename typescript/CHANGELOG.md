@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.58.1 — 2026-12-03
+### Other changes
+* `sdk.llm.labelling.createProject()`: Added
+* `sdk.llm.labelling.listProjects()`: Added
+* `sdk.llm.labelling.getProject()`: Added
+
 ## v0.58.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `sdk.computeCatalog.createComputeQuote()`: `request.computeQuoteRequest.container.ports[].protocol` Changed

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.1 — 2026-12-03
+### Other changes
+* `Sdk.Llm.Labelling.CreateProject()`: Added
+* `Sdk.Llm.Labelling.ListProjects()`: Added
+* `Sdk.Llm.Labelling.GetProject()`: Added
+
 ## v0.4.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `Sdk.ComputeCatalog.CreateComputeQuote()`: `request.Body.Container.Ports[].Protocol` Changed

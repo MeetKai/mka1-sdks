@@ -15,7 +15,7 @@ namespace MeetKai.MKA1.Types.Components
     /// <summary>
     /// Per-category counts of masked personal data spans.
     /// </summary>
-    public class Counts
+    public class PiiMaskingSummaryCounts
     {
         [JsonProperty("msisdn")]
         public long Msisdn { get; set; } = default!;

@@ -40,6 +40,8 @@ namespace MeetKai.MKA1
 
         public IImages Images { get; }
 
+        public ILabelling Labelling { get; }
+
         public IMcpVault McpVault { get; }
 
         public IMemoryStores MemoryStores { get; }
@@ -146,6 +148,12 @@ namespace MeetKai.MKA1
         public IImages Images { get; private set; }
 
         /// <summary>
+        /// Labelling SubSDK.
+        /// <see cref="ILabelling"/>
+        /// </summary>
+        public ILabelling Labelling { get; private set; }
+
+        /// <summary>
         /// McpVault SubSDK.
         /// <see cref="IMcpVault"/>
         /// </summary>
@@ -232,6 +240,7 @@ namespace MeetKai.MKA1
             FineTuning = new FineTuning(SDKConfiguration);
             HttpRequests = new HttpRequests(SDKConfiguration);
             Images = new Images(SDKConfiguration);
+            Labelling = new Labelling(SDKConfiguration);
             McpVault = new McpVault(SDKConfiguration);
             MemoryStores = new MemoryStores(SDKConfiguration);
             Models = new Models(SDKConfiguration);

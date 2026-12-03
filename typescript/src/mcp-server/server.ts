@@ -374,6 +374,9 @@ import { tool$llmFineTuningResume } from "./tools/llmFineTuningResume.js";
 import { tool$llmFineTuningRetrieve } from "./tools/llmFineTuningRetrieve.js";
 import { tool$llmHttpRequestsSend } from "./tools/llmHttpRequestsSend.js";
 import { tool$llmImagesCreate } from "./tools/llmImagesCreate.js";
+import { tool$llmLabellingCreateProject } from "./tools/llmLabellingCreateProject.js";
+import { tool$llmLabellingGetProject } from "./tools/llmLabellingGetProject.js";
+import { tool$llmLabellingListProjects } from "./tools/llmLabellingListProjects.js";
 import { tool$llmMcpVaultAuthorizeServerOAuth } from "./tools/llmMcpVaultAuthorizeServerOAuth.js";
 import { tool$llmMcpVaultCompleteOAuth } from "./tools/llmMcpVaultCompleteOAuth.js";
 import { tool$llmMcpVaultCreateCredential } from "./tools/llmMcpVaultCreateCredential.js";
@@ -631,7 +634,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.58.0",
+    version: "0.58.1",
   });
 
   const client = new SDKCore({
@@ -965,6 +968,9 @@ export function createMCPServer(deps: {
   tool(tool$llmFineTuningListCheckpoints);
   tool(tool$llmHttpRequestsSend);
   tool(tool$llmImagesCreate);
+  tool(tool$llmLabellingCreateProject);
+  tool(tool$llmLabellingListProjects);
+  tool(tool$llmLabellingGetProject);
   tool(tool$llmMcpVaultCreateServer);
   tool(tool$llmMcpVaultListServers);
   tool(tool$llmMcpVaultGetServer);

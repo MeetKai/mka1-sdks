@@ -792,7 +792,7 @@ namespace MeetKai.MKA1
         /// Set or clear the organization that services an org (cluster-admin).
         /// </summary>
         /// <remarks>
-        /// An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+        /// An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active. The cluster organization may service others but cannot be serviced; `null` clears the tag.
         /// </remarks>
         /// <param name="security">A <see cref="UpdateOrgServicedBySecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
@@ -8991,7 +8991,7 @@ namespace MeetKai.MKA1
         /// Set or clear the organization that services an org (cluster-admin).
         /// </summary>
         /// <remarks>
-        /// An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+        /// An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active. The cluster organization may service others but cannot be serviced; `null` clears the tag.
         /// </remarks>
         /// <param name="security">A <see cref="UpdateOrgServicedBySecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>

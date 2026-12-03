@@ -16,6 +16,7 @@ import { Files } from "./files.lazy.js";
 import { FineTuning } from "./finetuning.lazy.js";
 import { HttpRequests } from "./httprequests.lazy.js";
 import { Images } from "./images.lazy.js";
+import { Labelling } from "./labelling.lazy.js";
 import { McpVault } from "./mcpvault.lazy.js";
 import { MemoryStores } from "./memorystores.lazy.js";
 import { Models } from "./models.lazy.js";
@@ -87,6 +88,11 @@ export class Llm extends ClientSDK {
   private _images?: Images;
   get images(): Images {
     return (this._images ??= new Images(this._options));
+  }
+
+  private _labelling?: Labelling;
+  get labelling(): Labelling {
+    return (this._labelling ??= new Labelling(this._options));
   }
 
   private _mcpVault?: McpVault;

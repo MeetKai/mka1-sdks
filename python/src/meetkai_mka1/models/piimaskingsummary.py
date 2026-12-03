@@ -5,7 +5,7 @@ from meetkai_mka1.types import BaseModel
 from typing_extensions import TypedDict
 
 
-class CountsTypedDict(TypedDict):
+class PiiMaskingSummaryCountsTypedDict(TypedDict):
     r"""Per-category counts of masked personal data spans"""
 
     msisdn: int
@@ -14,7 +14,7 @@ class CountsTypedDict(TypedDict):
     iban: int
 
 
-class Counts(BaseModel):
+class PiiMaskingSummaryCounts(BaseModel):
     r"""Per-category counts of masked personal data spans"""
 
     msisdn: int
@@ -33,7 +33,7 @@ class PiiMaskingSummaryTypedDict(TypedDict):
     r"""Whether any personal data was detected and replaced with placeholders"""
     total_matches: int
     r"""Total number of personal data spans replaced"""
-    counts: CountsTypedDict
+    counts: PiiMaskingSummaryCountsTypedDict
     r"""Per-category counts of masked personal data spans"""
 
 
@@ -46,5 +46,5 @@ class PiiMaskingSummary(BaseModel):
     total_matches: int
     r"""Total number of personal data spans replaced"""
 
-    counts: Counts
+    counts: PiiMaskingSummaryCounts
     r"""Per-category counts of masked personal data spans"""

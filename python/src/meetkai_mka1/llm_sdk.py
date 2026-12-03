@@ -14,6 +14,7 @@ from meetkai_mka1.files import Files
 from meetkai_mka1.finetuning import FineTuning
 from meetkai_mka1.httprequests import HTTPRequests
 from meetkai_mka1.images import Images
+from meetkai_mka1.labelling import Labelling
 from meetkai_mka1.llm_audio import LlmAudio
 from meetkai_mka1.llm_audit import LlmAudit
 from meetkai_mka1.llm_usage import LlmUsage
@@ -42,6 +43,7 @@ class LlmSDK(BaseSDK):
     fine_tuning: FineTuning
     http_requests: HTTPRequests
     images: Images
+    labelling: Labelling
     mcp_vault: McpVault
     memory_stores: MemoryStores
     models: Models
@@ -81,6 +83,7 @@ class LlmSDK(BaseSDK):
             self.sdk_configuration, parent_ref=self.parent_ref
         )
         self.images = Images(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.labelling = Labelling(self.sdk_configuration, parent_ref=self.parent_ref)
         self.mcp_vault = McpVault(self.sdk_configuration, parent_ref=self.parent_ref)
         self.memory_stores = MemoryStores(
             self.sdk_configuration, parent_ref=self.parent_ref

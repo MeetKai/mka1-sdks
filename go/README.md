@@ -697,6 +697,12 @@ func main() {
 
 * [Create](docs/sdks/images/README.md#create) - Generate images from text descriptions
 
+### [Llm.Labelling](docs/sdks/labelling/README.md)
+
+* [CreateProject](docs/sdks/labelling/README.md#createproject) - Create a labelling project
+* [ListProjects](docs/sdks/labelling/README.md#listprojects) - List labelling projects
+* [GetProject](docs/sdks/labelling/README.md#getproject) - Get a labelling project
+
 ### [Llm.McpVault](docs/sdks/mcpvault/README.md)
 
 * [CreateServer](docs/sdks/mcpvault/README.md#createserver) - Create MCP server
