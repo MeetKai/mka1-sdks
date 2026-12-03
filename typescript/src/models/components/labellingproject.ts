@@ -60,8 +60,8 @@ export type LabellingProjectSource = {
  * How many labellers label each item, 1 or 2.
  */
 export const LabellingProjectLabelsPerItem = {
-  One: "1",
-  Two: "2",
+  One: 1,
+  Two: 2,
 } as const;
 /**
  * How many labellers label each item, 1 or 2.
@@ -444,7 +444,7 @@ export type LabellingProject$Outbound = {
   instructions: string;
   status: string;
   source: LabellingProjectSource$Outbound;
-  labels_per_item: string;
+  labels_per_item: number;
   review_rule: string;
   labeller_user_ids: Array<string>;
   reviewer_user_ids: Array<string>;

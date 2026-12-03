@@ -7,6 +7,7 @@ from meetkai_mka1.types import (
     BaseModel,
     Nullable,
     UNSET_SENTINEL,
+    UnrecognizedInt,
     UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
@@ -71,10 +72,10 @@ class LabellingProjectSource(BaseModel):
 
 LabellingProjectLabelsPerItem = Union[
     Literal[
-        "1",
-        "2",
+        1,
+        2,
     ],
-    UnrecognizedStr,
+    UnrecognizedInt,
 ]
 r"""How many labellers label each item, 1 or 2."""
 

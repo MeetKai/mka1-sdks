@@ -17,8 +17,8 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  * How many labellers label each item, 1 or 2.
  */
 export const LabelsPerItem = {
-  One: "1",
-  Two: "2",
+  One: 1,
+  Two: 2,
 } as const;
 /**
  * How many labellers label each item, 1 or 2.
@@ -224,7 +224,7 @@ export type CreateLabellingProjectRequest$Outbound = {
   name: string;
   instructions: string;
   questions: Array<any>;
-  labels_per_item: string;
+  labels_per_item: number;
   review_rule: string;
   labeller_user_ids: Array<string>;
   reviewer_user_ids: Array<string>;

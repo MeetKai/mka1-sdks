@@ -15,8 +15,8 @@ from typing_extensions import NotRequired, TypedDict
 
 
 CreateLabellingProjectRequestLabelsPerItem = Literal[
-    "1",
-    "2",
+    1,
+    2,
 ]
 r"""How many labellers label each item, 1 or 2."""
 

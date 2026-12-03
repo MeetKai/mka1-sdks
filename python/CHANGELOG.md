@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.14.2 — 2026-12-03
+No SDK method changes.
+
 ## v0.14.1 — 2026-12-03
 ### Other changes
 * `sdk.llm.labelling.create_project()`: Added

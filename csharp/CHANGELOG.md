@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.15.2 — 2026-12-03
+No SDK method changes.
+
 ## v0.15.1 — 2026-12-03
 ### Other changes
 * `Sdk.Llm.Labelling.CreateProject()`: Added

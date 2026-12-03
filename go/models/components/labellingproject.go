@@ -106,11 +106,11 @@ func (l *LabellingProjectSource) GetAdditionalProperties() map[string]any {
 }
 
 // LabellingProjectLabelsPerItem - How many labellers label each item, 1 or 2.
-type LabellingProjectLabelsPerItem string
+type LabellingProjectLabelsPerItem int64
 
 const (
-	LabellingProjectLabelsPerItemOne LabellingProjectLabelsPerItem = "1"
-	LabellingProjectLabelsPerItemTwo LabellingProjectLabelsPerItem = "2"
+	LabellingProjectLabelsPerItemOne LabellingProjectLabelsPerItem = 1
+	LabellingProjectLabelsPerItemTwo LabellingProjectLabelsPerItem = 2
 )
 
 func (e LabellingProjectLabelsPerItem) ToPointer() *LabellingProjectLabelsPerItem {
@@ -129,7 +129,7 @@ func LabellingProjectLabelsPerItemValues() []LabellingProjectLabelsPerItem {
 func (e *LabellingProjectLabelsPerItem) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "1", "2":
+		case 1, 2:
 			return true
 		}
 	}
@@ -376,7 +376,7 @@ func (l *LabellingProject) GetSource() LabellingProjectSource {
 
 func (l *LabellingProject) GetLabelsPerItem() LabellingProjectLabelsPerItem {
 	if l == nil {
-		return LabellingProjectLabelsPerItem("")
+		return LabellingProjectLabelsPerItem(0)
 	}
 	return l.LabelsPerItem
 }

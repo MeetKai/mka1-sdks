@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: cf68125aa9ba951f1604a836f7d4fbce
+  docChecksum: 1b178d9545a26472693e83ef920bc6da
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.4.1
-  configChecksum: 25b90a3ca8085ebdbdafcfee83236e05
+  releaseVersion: 0.4.2
+  configChecksum: e1835904d0d4ca83a772ac60429839fd
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 3b6cfe7d-95cb-4936-86cd-993e18ee5bc3
-  pristine_commit_hash: 16829a36ecdf3426c65079f689ebbd1f7171614f
-  pristine_tree_hash: 932bec60fefa48f35e58b09f393590783e8da6c5
+  generation_id: a17568ab-51c5-4e7e-bff7-5b1574fe48c3
+  pristine_commit_hash: cb1bb16b33e332877f17a36f6076b48edda55287
+  pristine_tree_hash: 2feabdc46db2b38ec510737395b98083dbc00b80
 features:
   go:
     acceptHeaders: 2.81.2
@@ -6198,8 +6198,8 @@ trackedFiles:
     pristine_git_object: ce824e1db2c6c0e12582c5c512b443904d96bbba
   docs/models/components/labellingprojectlabelsperitem.md:
     id: 7e98b0899d9d
-    last_write_checksum: sha1:207f50bd08148c22ebfccc6ad7a765a508f3150e
-    pristine_git_object: f303de844692e26985e03e2a00a3815792a7dd56
+    last_write_checksum: sha1:32877fd341fedfcd16c810b828efd7f02df793dd
+    pristine_git_object: 872537cff97ad5303dfa1fae4e23194535ed5e4e
   docs/models/components/labellingprojectreviewrule.md:
     id: 9b32652e35a5
     last_write_checksum: sha1:24e71af4d9e15fc613313710df3f6d7b068490b7
@@ -20546,8 +20546,8 @@ trackedFiles:
     pristine_git_object: 8cc5db82561dcb9a233b5aa8b7cd1d8b01d622c8
   models/components/createlabellingprojectrequest.go:
     id: 5444822163f6
-    last_write_checksum: sha1:a96793e4e17f0fbb39708ca6f9ae49adbd9aecf2
-    pristine_git_object: 040685c6dbff73a3b39a90cb696dfb65c6135c00
+    last_write_checksum: sha1:34d79efe1350fdeda028e0064bcd7101d8caa0c5
+    pristine_git_object: b8692ffd8cdeb2bf47cf0c4c40dc08e6387d5e04
   models/components/createmcpcredentialrequest.go:
     id: 60918a60b9a8
     last_write_checksum: sha1:d640e89be8df7c879afe699a8b80adf3353d0a24
@@ -21634,8 +21634,8 @@ trackedFiles:
     pristine_git_object: bd593e82e7d9e9e1e4129d324349cf65ad06e302
   models/components/labellingproject.go:
     id: 42f2f45fb9b8
-    last_write_checksum: sha1:8886fc2fcf2acce7b482045e7e1a59bec941980e
-    pristine_git_object: d412a7eb32e21987623c7d6d4b3fbb3fbf5cde9d
+    last_write_checksum: sha1:0ef887aa406934561ee5d78cb4961001389172f5
+    pristine_git_object: f4bd401a4c46868ccf8b71c96ba9164c48460ee2
   models/components/labellingquestion.go:
     id: 7d1a16038fb6
     last_write_checksum: sha1:a70f7a4c2e56c92c416273b057c09f872549b284
@@ -26354,8 +26354,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:374b3fa9c3db98974548273782f7164d1cb09ae0
-    pristine_git_object: 09c8af66eb6bb6c86fe848d426b35e6a30f61e58
+    last_write_checksum: sha1:f559da64b2f5db828cb0d4a32bda12ac5cfd103d
+    pristine_git_object: b5bbe52f3362543654942c482b6f66544f225a95
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -33623,10 +33623,10 @@ examples:
   createLabellingProject:
     speakeasy-default-create-labelling-project:
       requestBody:
-        application/json: {"name": "<value>", "instructions": "", "questions": ["<value 1>", "<value 2>", "<value 3>"], "labels_per_item": "1", "review_rule": "all", "labeller_user_ids": ["<value 1>", "<value 2>"], "reviewer_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "source": {"type": "eval_run"}, "items_file_id": "<id>"}
+        application/json: {"name": "<value>", "instructions": "", "questions": ["<value 1>", "<value 2>", "<value 3>"], "labels_per_item": 1, "review_rule": "all", "labeller_user_ids": ["<value 1>", "<value 2>"], "reviewer_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "source": {"type": "eval_run"}, "items_file_id": "<id>"}
       responses:
         "201":
-          application/json: {"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "archived", "source": {"type": "upload"}, "labels_per_item": "1", "review_rule": "all", "labeller_user_ids": ["<value 1>", "<value 2>"], "reviewer_user_ids": ["<value 1>", "<value 2>"], "schema_version": 25284, "questions": [{"id": "<id>", "kind": "multi_choice", "prompt": "<value>", "required": false}], "counts": {"total": 914347, "to_label": 125957, "in_review": 679864, "sent_back": 105392, "accepted": 463701, "excluded": 499653}, "last_export": {"version": 718099, "item_count": 350104, "published_at": "2025-01-06T12:44:18.667Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2026-03-30T23:12:24.513Z", "updated_at": "2024-03-14T12:57:55.843Z"}
+          application/json: {"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "archived", "source": {"type": "upload"}, "labels_per_item": 1, "review_rule": "all", "labeller_user_ids": ["<value 1>", "<value 2>"], "reviewer_user_ids": ["<value 1>", "<value 2>"], "schema_version": 25284, "questions": [{"id": "<id>", "kind": "multi_choice", "prompt": "<value>", "required": false}], "counts": {"total": 914347, "to_label": 125957, "in_review": 679864, "sent_back": 105392, "accepted": 463701, "excluded": 499653}, "last_export": {"version": 718099, "item_count": 350104, "published_at": "2025-01-06T12:44:18.667Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2026-03-30T23:12:24.513Z", "updated_at": "2024-03-14T12:57:55.843Z"}
   listLabellingProjects:
     speakeasy-default-list-labelling-projects:
       parameters:
@@ -33635,7 +33635,7 @@ examples:
           order: "desc"
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "active", "source": {"type": "repository"}, "labels_per_item": "2", "review_rule": "disagreements", "labeller_user_ids": ["<value 1>", "<value 2>"], "reviewer_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "schema_version": 423466, "questions": [], "counts": {"total": 513760, "to_label": 959407, "in_review": 537095, "sent_back": 329359, "accepted": 513202, "excluded": 834584}, "last_export": {"version": 834774, "item_count": 21218, "published_at": "2025-12-21T03:25:45.756Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2026-03-13T16:18:12.411Z", "updated_at": "2026-11-15T19:03:29.839Z"}], "has_more": true}
+          application/json: {"object": "list", "data": [{"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "active", "source": {"type": "repository"}, "labels_per_item": 2, "review_rule": "disagreements", "labeller_user_ids": ["<value 1>", "<value 2>"], "reviewer_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "schema_version": 423466, "questions": [], "counts": {"total": 513760, "to_label": 959407, "in_review": 537095, "sent_back": 329359, "accepted": 513202, "excluded": 834584}, "last_export": {"version": 834774, "item_count": 21218, "published_at": "2025-12-21T03:25:45.756Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2026-03-13T16:18:12.411Z", "updated_at": "2026-11-15T19:03:29.839Z"}], "has_more": true}
   getLabellingProject:
     speakeasy-default-get-labelling-project:
       parameters:
@@ -33643,10 +33643,5 @@ examples:
           project_id: "<id>"
       responses:
         "200":
-          application/json: {"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "active", "source": {"type": "repository"}, "labels_per_item": "2", "review_rule": "sample", "labeller_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "reviewer_user_ids": ["<value 1>", "<value 2>"], "schema_version": 41849, "questions": [], "counts": {"total": 994657, "to_label": 83538, "in_review": 787239, "sent_back": 497427, "accepted": 958667, "excluded": 235482}, "last_export": {"version": 855974, "item_count": 553096, "published_at": "2024-07-24T10:07:10.113Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2024-03-01T21:23:56.634Z", "updated_at": "2026-07-19T17:25:31.756Z"}
+          application/json: {"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "active", "source": {"type": "repository"}, "labels_per_item": 2, "review_rule": "sample", "labeller_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "reviewer_user_ids": ["<value 1>", "<value 2>"], "schema_version": 41849, "questions": [], "counts": {"total": 994657, "to_label": 83538, "in_review": 787239, "sent_back": 497427, "accepted": 958667, "excluded": 235482}, "last_export": {"version": 855974, "item_count": 553096, "published_at": "2024-07-24T10:07:10.113Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2024-03-01T21:23:56.634Z", "updated_at": "2026-07-19T17:25:31.756Z"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Llm.Labelling.CreateProject()`: **Added**
-  * `Sdk.Llm.Labelling.ListProjects()`: **Added**
-  * `Sdk.Llm.Labelling.GetProject()`: **Added**

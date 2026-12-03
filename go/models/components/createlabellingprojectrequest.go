@@ -9,11 +9,11 @@ import (
 )
 
 // CreateLabellingProjectRequestLabelsPerItem - How many labellers label each item, 1 or 2.
-type CreateLabellingProjectRequestLabelsPerItem string
+type CreateLabellingProjectRequestLabelsPerItem int64
 
 const (
-	CreateLabellingProjectRequestLabelsPerItemOne CreateLabellingProjectRequestLabelsPerItem = "1"
-	CreateLabellingProjectRequestLabelsPerItemTwo CreateLabellingProjectRequestLabelsPerItem = "2"
+	CreateLabellingProjectRequestLabelsPerItemOne CreateLabellingProjectRequestLabelsPerItem = 1
+	CreateLabellingProjectRequestLabelsPerItemTwo CreateLabellingProjectRequestLabelsPerItem = 2
 )
 
 func (e CreateLabellingProjectRequestLabelsPerItem) ToPointer() *CreateLabellingProjectRequestLabelsPerItem {
@@ -28,14 +28,14 @@ func CreateLabellingProjectRequestLabelsPerItemValues() []CreateLabellingProject
 	}
 }
 func (e *CreateLabellingProjectRequestLabelsPerItem) UnmarshalJSON(data []byte) error {
-	var v string
+	var v int64
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
-	case "1":
+	case 1:
 		fallthrough
-	case "2":
+	case 2:
 		*e = CreateLabellingProjectRequestLabelsPerItem(v)
 		return nil
 	default:
@@ -213,7 +213,7 @@ func (c *CreateLabellingProjectRequest) GetQuestions() []any {
 
 func (c *CreateLabellingProjectRequest) GetLabelsPerItem() CreateLabellingProjectRequestLabelsPerItem {
 	if c == nil {
-		return CreateLabellingProjectRequestLabelsPerItem("")
+		return CreateLabellingProjectRequestLabelsPerItem(0)
 	}
 	return c.LabelsPerItem
 }
