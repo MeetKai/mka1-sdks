@@ -109,7 +109,10 @@ export function setLlmVectorStoresGetFileData(
   queryKeyBase: [
     vectorStoreId: string,
     fileId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      failedPagesAfter?: number | undefined;
+      xOnBehalfOf?: string | undefined;
+    },
   ],
   data: LlmVectorStoresGetFileQueryData,
 ): LlmVectorStoresGetFileQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmVectorStoresGetFile(
     [
       vectorStoreId: string,
       fileId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        failedPagesAfter?: number | undefined;
+        xOnBehalfOf?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

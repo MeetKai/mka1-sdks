@@ -19,6 +19,9 @@ namespace MeetKai.MKA1.Types.Requests
         [SpeakeasyMetadata("pathParam:style=simple,explode=false,name=file_id")]
         public string FileId { get; set; } = default!;
 
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=failed_pages_after")]
+        public long? FailedPagesAfter { get; set; }
+
         /// <summary>
         /// Optional external end-user identifier forwarded by the API gateway.
         /// </summary>

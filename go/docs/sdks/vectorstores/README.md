@@ -519,7 +519,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.VectorStores.GetFile(ctx, "vs_abc123", "file-abc123", nil)
+    res, err := s.Llm.VectorStores.GetFile(ctx, "vs_abc123", "file-abc123", mka1.Pointer[int64](150), nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -546,6 +546,7 @@ func main() {
 | `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
 | `vectorStoreID`                                                     | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | vs_abc123                                                           |
 | `fileID`                                                            | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | file-abc123                                                         |
+| `failedPagesAfter`                                                  | `*int64`                                                            | :heavy_minus_sign:                                                  | N/A                                                                 | 150                                                                 |
 | `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
 | `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
 

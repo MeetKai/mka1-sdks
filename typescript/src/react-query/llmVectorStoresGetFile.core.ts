@@ -45,7 +45,10 @@ export function buildLlmVectorStoresGetFileQuery(
     queryKey: queryKeyLlmVectorStoresGetFile(
       request.vectorStoreId,
       request.fileId,
-      { xOnBehalfOf: request.xOnBehalfOf },
+      {
+        failedPagesAfter: request.failedPagesAfter,
+        xOnBehalfOf: request.xOnBehalfOf,
+      },
     ),
     queryFn: async function llmVectorStoresGetFileQueryFn(
       ctx,
@@ -73,7 +76,10 @@ export function buildLlmVectorStoresGetFileQuery(
 export function queryKeyLlmVectorStoresGetFile(
   vectorStoreId: string,
   fileId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: {
+    failedPagesAfter?: number | undefined;
+    xOnBehalfOf?: string | undefined;
+  },
 ): QueryKey {
   return [
     "@meetkai/mka1",

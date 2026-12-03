@@ -11,6 +11,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 export type GetVectorStoreFileRequest = {
   vectorStoreId: string;
   fileId: string;
+  failedPagesAfter?: number | undefined;
   /**
    * Optional external end-user identifier forwarded by the API gateway.
    */
@@ -26,11 +27,13 @@ export const GetVectorStoreFileRequest$inboundSchema: z.ZodType<
   z.object({
     vector_store_id: z.string(),
     file_id: z.string(),
+    failed_pages_after: z.number().int().optional(),
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "vector_store_id": "vectorStoreId",
       "file_id": "fileId",
+      "failed_pages_after": "failedPagesAfter",
       "X-On-Behalf-Of": "xOnBehalfOf",
     });
   })
@@ -39,6 +42,7 @@ export const GetVectorStoreFileRequest$inboundSchema: z.ZodType<
 export type GetVectorStoreFileRequest$Outbound = {
   vector_store_id: string;
   file_id: string;
+  failed_pages_after?: number | undefined;
   "X-On-Behalf-Of"?: string | undefined;
 };
 
@@ -51,11 +55,13 @@ export const GetVectorStoreFileRequest$outboundSchema: z.ZodType<
   z.object({
     vectorStoreId: z.string(),
     fileId: z.string(),
+    failedPagesAfter: z.number().int().optional(),
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       vectorStoreId: "vector_store_id",
       fileId: "file_id",
+      failedPagesAfter: "failed_pages_after",
       xOnBehalfOf: "X-On-Behalf-Of",
     });
   })

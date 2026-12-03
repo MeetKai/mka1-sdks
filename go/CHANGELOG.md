@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.3.4 — 2026-12-03
+### Other changes
+* `Sdk.Llm.VectorStores.CreateFile()`: `response` Changed
+* `Sdk.Llm.VectorStores.ListFiles()`: `response.Data[]` Changed
+* `Sdk.Llm.VectorStores.GetFile()`:
+  * `request.FailedPagesAfter` Added
+  * `response` Changed
+* `Sdk.Llm.VectorStores.UpdateFile()`: `response` Changed
+* `Sdk.Llm.VectorStores.ListFilesInBatch()`: `response.Data[]` Changed
+
 ## v0.3.3 — 2026-12-03
 ### Other changes
 * `Sdk.Auth.Orgs.GetServicedBy()`: Added

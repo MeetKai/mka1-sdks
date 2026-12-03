@@ -4,6 +4,10 @@ from __future__ import annotations
 from .chunkingstrategy import ChunkingStrategy, ChunkingStrategyTypedDict
 from .piimaskingsummary import PiiMaskingSummary, PiiMaskingSummaryTypedDict
 from .vectorstorefileerror import VectorStoreFileError, VectorStoreFileErrorTypedDict
+from .vectorstorefilepagefailure import (
+    VectorStoreFilePageFailure,
+    VectorStoreFilePageFailureTypedDict,
+)
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -19,7 +23,7 @@ from meetkai_mka1.utils import validate_const
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import Dict, Literal, Optional, Union
+from typing import Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -70,9 +74,15 @@ class VectorStoreFileTypedDict(TypedDict):
     processed_chunk_count: NotRequired[Nullable[int]]
     r"""How many of the file's chunks the running ingest has processed so far: embedded for vector stores, entity-extracted for graph stores. Extension field not present in the OpenAI API. Null until the file has been chunked; equals chunk_count once the file is completed. The file becomes searchable when its status is completed, not before."""
     page_count: NotRequired[Nullable[int]]
-    r"""For a file read through the document pipeline (PDF, Office, images): how many pages the document had, up to the per-document page cap. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded."""
+    r"""For a file read through the document pipeline (PDF, Office, images): the total number of physical pages. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded."""
     processed_page_count: NotRequired[Nullable[int]]
-    r"""How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null."""
+    r"""How many pages produced text. Blank pages and failed pages do not increase this count. Extension field not present in the OpenAI API. Null whenever page_count is null."""
+    failed_page_count: NotRequired[int]
+    r"""Total pages with recorded extraction failures. Omitted for legacy files and files with no page diagnostics."""
+    failed_pages: NotRequired[List[VectorStoreFilePageFailureTypedDict]]
+    r"""Up to 100 page failures, in physical page order. Included on file retrieval when indexing recorded page diagnostics."""
+    failed_pages_next_after: NotRequired[int]
+    r"""Pass this page number as failed_pages_after to retrieve the next group of failures."""
     pii_masking_summary: NotRequired[Nullable[PiiMaskingSummaryTypedDict]]
     r"""Summary of personal data masked during ingestion of this file (counts only, never raw values)."""
     attributes: NotRequired[Dict[str, VectorStoreFileAttributesTypedDict]]
@@ -121,10 +131,19 @@ class VectorStoreFile(BaseModel):
     r"""How many of the file's chunks the running ingest has processed so far: embedded for vector stores, entity-extracted for graph stores. Extension field not present in the OpenAI API. Null until the file has been chunked; equals chunk_count once the file is completed. The file becomes searchable when its status is completed, not before."""
 
     page_count: OptionalNullable[int] = UNSET
-    r"""For a file read through the document pipeline (PDF, Office, images): how many pages the document had, up to the per-document page cap. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded."""
+    r"""For a file read through the document pipeline (PDF, Office, images): the total number of physical pages. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded."""
 
     processed_page_count: OptionalNullable[int] = UNSET
-    r"""How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null."""
+    r"""How many pages produced text. Blank pages and failed pages do not increase this count. Extension field not present in the OpenAI API. Null whenever page_count is null."""
+
+    failed_page_count: Optional[int] = None
+    r"""Total pages with recorded extraction failures. Omitted for legacy files and files with no page diagnostics."""
+
+    failed_pages: Optional[List[VectorStoreFilePageFailure]] = None
+    r"""Up to 100 page failures, in physical page order. Included on file retrieval when indexing recorded page diagnostics."""
+
+    failed_pages_next_after: Optional[int] = None
+    r"""Pass this page number as failed_pages_after to retrieve the next group of failures."""
 
     pii_masking_summary: OptionalNullable[PiiMaskingSummary] = UNSET
     r"""Summary of personal data masked during ingestion of this file (counts only, never raw values)."""
@@ -145,6 +164,9 @@ class VectorStoreFile(BaseModel):
                 "processed_chunk_count",
                 "page_count",
                 "processed_page_count",
+                "failed_page_count",
+                "failed_pages",
+                "failed_pages_next_after",
                 "pii_masking_summary",
                 "attributes",
             ]

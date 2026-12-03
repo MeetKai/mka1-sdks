@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: b8fd7ed942555a7bd12f733468e91b51
+  docChecksum: ec0d29d0cf482d35e5d340fcd85f62de
   docVersion: 1.1.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.3.3
-  configChecksum: 0d420944a614db278846de7a441ee555
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 0.3.4
+  configChecksum: 0671dc2d5b82613a36b63b031a1e2f98
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 2a53f127-cc27-460c-a4a3-434fa7a83f24
-  pristine_commit_hash: 95a27d295beedd7073b8b0a90bc6751ba2113c83
-  pristine_tree_hash: 474c21a5871cbb47027f2ab61fba74418a72eb15
+  generation_id: b4665aa9-31e5-4751-a025-b184ed439098
+  pristine_commit_hash: a5cd52d59587e40e987755bca426118b2f15a002
+  pristine_tree_hash: 0a75fb3c8b9ec64d38f1d8f8ddcfa170745c51b5
 features:
   go:
     acceptHeaders: 2.81.2
@@ -9558,8 +9558,8 @@ trackedFiles:
     pristine_git_object: 188a3ed7ca29b76aa21d010fd19512c3e431f4b3
   docs/models/components/vectorstorefile.md:
     id: f78c91527c7d
-    last_write_checksum: sha1:6187610f3e7746c90759538639078a3cf6ea5c40
-    pristine_git_object: da0dfabdd29772c138261622f5767fe71046a1fc
+    last_write_checksum: sha1:92d2598b549681edf8b0cd99e9e1a7456cdb3436
+    pristine_git_object: 7124096b76a8c8a084625ceedc8fbec2a805cfd8
   docs/models/components/vectorstorefileattributes.md:
     id: b747340844d1
     last_write_checksum: sha1:e999dc4db2ef0dcfd7af85c7401678cc4f23c980
@@ -9592,6 +9592,10 @@ trackedFiles:
     id: a0990a90ca86
     last_write_checksum: sha1:569dcd4905b82bbe36a0d918dd6eb54de63c909c
     pristine_git_object: 37f6234c0f3f8c9c6aa83f1f6d76e8fcb5ff9a04
+  docs/models/components/vectorstorefilepagefailure.md:
+    id: 65d8acaab78a
+    last_write_checksum: sha1:b235029836818d40cffcad4462525dd90f547b1e
+    pristine_git_object: 9104871b1926c47bdec710ccb71897fed780a18f
   docs/models/components/vectorstorefilestatus.md:
     id: 64546b708b31
     last_write_checksum: sha1:b85ccc5009ceffe6f7a817eff0d61ea5aee979e6
@@ -14138,8 +14142,8 @@ trackedFiles:
     pristine_git_object: 81027de5e68dc5e5aae38e7288757a90caa12c04
   docs/models/operations/getvectorstorefilerequest.md:
     id: 18e4bca1ebbb
-    last_write_checksum: sha1:94fa4abbf39aa152e06b56878fe872ce77e873d1
-    pristine_git_object: 28af6e6d86893661832a81aaf5fb88fa1f6c7bac
+    last_write_checksum: sha1:865ea1f57cc204dd0ce86e26027e779ed169bee8
+    pristine_git_object: 4f6556a1c50fc5bba9d8fea5345d3abb11f59828
   docs/models/operations/getvectorstorefileresponse.md:
     id: dcca35aef960
     last_write_checksum: sha1:89ea2905a603b17247a5d48e2415821662ce05dc
@@ -18858,8 +18862,8 @@ trackedFiles:
     pristine_git_object: fae09f8d31689586cd546b40717b2764fce52e05
   docs/sdks/vectorstores/README.md:
     id: 795d47c30312
-    last_write_checksum: sha1:d42c4bda4e0114d29f2e2a17ba4104b4af65ab54
-    pristine_git_object: dc5a22124eb90e7685b671490b3bf3994e4e5ee5
+    last_write_checksum: sha1:b9ada44e672bd62c467e8dca4a14d58a059851be
+    pristine_git_object: 8fe797bed0959452b66e9a2e86f9f63ca7f49c13
   docs/sdks/vectorstoresconnectors/README.md:
     id: e498aabae270
     last_write_checksum: sha1:21ecfcf15d9644ed244bb1fbf9afc0100c90c1b5
@@ -23462,8 +23466,8 @@ trackedFiles:
     pristine_git_object: 1010a48ebc64561530dd02873aced8dea84f9ea2
   models/components/vectorstorefile.go:
     id: a002323bc65f
-    last_write_checksum: sha1:079d921bbcf0a8de5fc8e4cf0c9207fc269251d9
-    pristine_git_object: b97e03ee87550154a3181483e6e2fbc6c2956af7
+    last_write_checksum: sha1:027be7b2cf7cc30eea86b4ac32a0f355a14ff4b1
+    pristine_git_object: a8859771f6604c9150f9b1aa03ad565d4d257395
   models/components/vectorstorefilebatch.go:
     id: 3b5e5a058690
     last_write_checksum: sha1:4cde479a6231545f4d839a377c1b396847297a9d
@@ -23484,6 +23488,10 @@ trackedFiles:
     id: 28bf4cc622cb
     last_write_checksum: sha1:c0361f6cd68991dd1d9fff74502315f543d68298
     pristine_git_object: 2c726e8843e401cae972afb60742ff9ec3d38d3e
+  models/components/vectorstorefilepagefailure.go:
+    id: cb018b7e3fb3
+    last_write_checksum: sha1:86734193532c8228976dd6d68158785cc7ab5b86
+    pristine_git_object: a4923e57b079ee8affefedcdc12ad82486702e4f
   models/components/vectorstorelist.go:
     id: 5a1c7daa7333
     last_write_checksum: sha1:0aaabfe01bff75c78cf2dcd22e33eef5c9ab358a
@@ -24962,8 +24970,8 @@ trackedFiles:
     pristine_git_object: f330099478cce19bdc13ac39d233ffc5267ed097
   models/operations/getvectorstorefile.go:
     id: "730285708080"
-    last_write_checksum: sha1:fe06e9dbde8b4cf958002017576b0069bfbfb84c
-    pristine_git_object: 64b4b7ecfde573a68667f98f9f947d2a654ad7c7
+    last_write_checksum: sha1:487d78286eb66ea35e7d42341df02d5ddf7bed84
+    pristine_git_object: cbdef85e1b364a4252e0f75ffa2c499f798a37e5
   models/operations/getvectorstorefilebatch.go:
     id: d4a74a4d7f9d
     last_write_checksum: sha1:2d9b270505d421e349f11bd9f6f1d1297ed6a1d1
@@ -26202,8 +26210,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:55e2a5231791cbb0f2ba6de039602b94664a2f07
-    pristine_git_object: e3cbd0469ce79675d3fb2ca23a6cc4d59809c8b0
+    last_write_checksum: sha1:d3c206b929250993fe46c8cd4652020a71bec87b
+    pristine_git_object: 813d6b70c6bd46eb15051a29b72154500aa63066
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -26274,8 +26282,8 @@ trackedFiles:
     pristine_git_object: b1e3b5b0a0750112d5970653d2802022fe07edf2
   vectorstores.go:
     id: 9e4e3023f1e9
-    last_write_checksum: sha1:187bb0f33c1108589dc0a360154b2d8d0b293830
-    pristine_git_object: 951f74047f4bf9d40c276feba09ba5c8e2d15d1f
+    last_write_checksum: sha1:6ea328afd7a7543d572f0e4a5b3dc2ec7385d5e7
+    pristine_git_object: d921524aae527106bd26a52da7abb39f63c7691f
   vectorstoresconnectors.go:
     id: a0b54d5d1cfe
     last_write_checksum: sha1:a965bc019e2f0fd97443e6a1788a0b0f1cbd6407
@@ -28105,6 +28113,8 @@ examples:
         path:
           vector_store_id: "vs_abc123"
           file_id: "file-abc123"
+        query:
+          failed_pages_after: 150
       responses:
         "200":
           application/json: {"id": "<id>", "object": "vector_store.file", "usage_bytes": 810461, "created_at": 39388, "vector_store_id": "<id>", "status": "in_progress", "last_error": {"code": "invalid_file", "message": "<value>"}}
@@ -33467,4 +33477,4 @@ examples:
         "200":
           application/json: {"data": [{"id": "<id>", "occurred_at": "<value>", "org_id": "<id>", "service": "<value>", "task_type": "<value>", "model": "Roadster", "api_key_id": "<id>", "team_id": "<id>", "user_id": "<id>", "request_id": "<id>", "metrics": {"key": 4316.74}, "cost": 3463.94, "currency": "Malaysian Ringgit"}], "has_more": false, "next_cursor": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Auth.Orgs.GetServicedBy()`: **Added**\n* `Sdk.Auth.Orgs.UpdateServicedBy()`: **Added**\n* `Sdk.Usage.ListRecords()`: **Added**\n* `Sdk.Llm.FineTuning.Create()`: \n  *  `request.Request.PiiMasking` **Added**\n  *  `response` **Changed**\n* `Sdk.Llm.FineTuning.List()`:  `response.Data[]` **Changed**\n* `Sdk.Llm.FineTuning.Retrieve()`:  `response` **Changed**\n* `Sdk.Llm.FineTuning.Cancel()`:  `response` **Changed**\n* `Sdk.Llm.FineTuning.Pause()`:  `response` **Changed**\n* `Sdk.Llm.FineTuning.Resume()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.Create()`: \n  *  `request.Body.PiiMasking` **Added**\n  *  `response.PiiMasking` **Added**\n* `Sdk.Llm.VectorStores.List()`:  `response.Data[].PiiMasking` **Added**\n* `Sdk.Llm.VectorStores.Get()`:  `response.PiiMasking` **Added**\n* `Sdk.Llm.VectorStores.Update()`: \n  *  `request.Body.PiiMasking` **Added**\n  *  `response.PiiMasking` **Added**\n* `Sdk.Llm.VectorStores.CreateFile()`:  `response.PiiMaskingSummary` **Added**\n* `Sdk.Llm.VectorStores.ListFiles()`:  `response.Data[].PiiMaskingSummary` **Added**\n* `Sdk.Llm.VectorStores.GetFile()`:  `response.PiiMaskingSummary` **Added**\n* `Sdk.Llm.VectorStores.UpdateFile()`:  `response.PiiMaskingSummary` **Added**\n* `Sdk.Llm.VectorStores.ListFilesInBatch()`:  `response.Data[].PiiMaskingSummary` **Added**\n* `Sdk.Guardrails.GetGuardrails()`:  `response` **Changed**\n* `Sdk.Guardrails.UpdateGuardrails()`: \n  *  `request.Body.Guardrails[].union(pii)` **Added**\n  *  `response.Guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.ListGuardrailsPolicies()`:  `response` **Changed**\n* `Sdk.Guardrails.TestGuardrails()`:  `response` **Changed**\n* `Sdk.Guardrails.GetClusterDefaultGuardrails()`:  `response.Guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.UpdateClusterDefaultGuardrails()`: \n  *  `request.Request.Guardrails[].union(pii)` **Added**\n  *  `response.Guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.ResetClusterDefaultGuardrails()`:  `response.Guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.GetGuardrailsResourcePolicy()`:  `response.Policy.Guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.UpdateGuardrailsResourcePolicy()`: \n  *  `request.Request.Guardrails[].union(pii)` **Added**\n  *  `response.Policy.Guardrails[].union(pii)` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.VectorStores.CreateFile()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.ListFiles()`:  `response.Data[]` **Changed**\n* `Sdk.Llm.VectorStores.GetFile()`: \n  *  `request.FailedPagesAfter` **Added**\n  *  `response` **Changed**\n* `Sdk.Llm.VectorStores.UpdateFile()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.ListFilesInBatch()`:  `response.Data[]` **Changed**\n"

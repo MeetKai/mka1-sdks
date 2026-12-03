@@ -1867,11 +1867,12 @@ func (s *VectorStores) ListFiles(ctx context.Context, request operations.ListVec
 // Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) GetFile(ctx context.Context, vectorStoreID string, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreFileResponse, error) {
+func (s *VectorStores) GetFile(ctx context.Context, vectorStoreID string, fileID string, failedPagesAfter *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreFileResponse, error) {
 	request := operations.GetVectorStoreFileRequest{
-		VectorStoreID: vectorStoreID,
-		FileID:        fileID,
-		XOnBehalfOf:   xOnBehalfOf,
+		VectorStoreID:    vectorStoreID,
+		FileID:           fileID,
+		FailedPagesAfter: failedPagesAfter,
+		XOnBehalfOf:      xOnBehalfOf,
 	}
 
 	o := operations.Options{}
@@ -1926,6 +1927,10 @@ func (s *VectorStores) GetFile(ctx context.Context, vectorStoreID string, fileID
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
 
 	utils.PopulateHeaders(ctx, req, request, nil)
+
+	if err := utils.PopulateQueryParams(ctx, req, request, nil, nil); err != nil {
+		return nil, fmt.Errorf("error populating query params: %w", err)
+	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security, "BearerAuth"); err != nil {
 		return nil, err

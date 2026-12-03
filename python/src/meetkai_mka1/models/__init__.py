@@ -8031,6 +8031,10 @@ if TYPE_CHECKING:
         VectorStoreFileErrorTypedDict,
     )
     from .vectorstorefilelist import VectorStoreFileList, VectorStoreFileListTypedDict
+    from .vectorstorefilepagefailure import (
+        VectorStoreFilePageFailure,
+        VectorStoreFilePageFailureTypedDict,
+    )
     from .vectorstorelist import VectorStoreList, VectorStoreListTypedDict
     from .vectorstorepermission import (
         VectorStorePermission,
@@ -14171,6 +14175,8 @@ __all__ = [
     "VectorStoreFileErrorTypedDict",
     "VectorStoreFileList",
     "VectorStoreFileListTypedDict",
+    "VectorStoreFilePageFailure",
+    "VectorStoreFilePageFailureTypedDict",
     "VectorStoreFileStatus",
     "VectorStoreFileTypedDict",
     "VectorStoreList",
@@ -20314,6 +20320,8 @@ _dynamic_imports: dict[str, str] = {
     "VectorStoreFileErrorTypedDict": ".vectorstorefileerror",
     "VectorStoreFileList": ".vectorstorefilelist",
     "VectorStoreFileListTypedDict": ".vectorstorefilelist",
+    "VectorStoreFilePageFailure": ".vectorstorefilepagefailure",
+    "VectorStoreFilePageFailureTypedDict": ".vectorstorefilepagefailure",
     "VectorStoreList": ".vectorstorelist",
     "VectorStoreListTypedDict": ".vectorstorelist",
     "VectorStorePermission": ".vectorstorepermission",

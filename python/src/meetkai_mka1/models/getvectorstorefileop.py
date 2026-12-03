@@ -8,7 +8,12 @@ from meetkai_mka1.types import (
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
-from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, PathParamMetadata
+from meetkai_mka1.utils import (
+    FieldMetadata,
+    HeaderMetadata,
+    PathParamMetadata,
+    QueryParamMetadata,
+)
 import pydantic
 from pydantic import model_serializer
 from typing import Optional
@@ -18,6 +23,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 class GetVectorStoreFileRequestTypedDict(TypedDict):
     vector_store_id: str
     file_id: str
+    failed_pages_after: NotRequired[int]
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
 
@@ -31,6 +37,11 @@ class GetVectorStoreFileRequest(BaseModel):
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
 
+    failed_pages_after: Annotated[
+        Optional[int],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
     x_on_behalf_of: Annotated[
         Optional[str],
         pydantic.Field(alias="X-On-Behalf-Of"),
@@ -43,7 +54,7 @@ class GetVectorStoreFileRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["X-On-Behalf-Of"])
+        optional_fields = set(["failed_pages_after", "X-On-Behalf-Of"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

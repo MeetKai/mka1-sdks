@@ -26,6 +26,12 @@ import {
   VectorStoreFileError$Outbound,
   VectorStoreFileError$outboundSchema,
 } from "./vectorstorefileerror.js";
+import {
+  VectorStoreFilePageFailure,
+  VectorStoreFilePageFailure$inboundSchema,
+  VectorStoreFilePageFailure$Outbound,
+  VectorStoreFilePageFailure$outboundSchema,
+} from "./vectorstorefilepagefailure.js";
 
 /**
  * The status of the vector store file. 'in_progress' means currently processing, 'completed' indicates the file is ready for use, 'cancelled' means processing was cancelled, 'failed' means an error occurred.
@@ -89,13 +95,25 @@ export type VectorStoreFile = {
    */
   processedChunkCount?: number | null | undefined;
   /**
-   * For a file read through the document pipeline (PDF, Office, images): how many pages the document had, up to the per-document page cap. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded.
+   * For a file read through the document pipeline (PDF, Office, images): the total number of physical pages. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded.
    */
   pageCount?: number | null | undefined;
   /**
-   * How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null.
+   * How many pages produced text. Blank pages and failed pages do not increase this count. Extension field not present in the OpenAI API. Null whenever page_count is null.
    */
   processedPageCount?: number | null | undefined;
+  /**
+   * Total pages with recorded extraction failures. Omitted for legacy files and files with no page diagnostics.
+   */
+  failedPageCount?: number | undefined;
+  /**
+   * Up to 100 page failures, in physical page order. Included on file retrieval when indexing recorded page diagnostics.
+   */
+  failedPages?: Array<VectorStoreFilePageFailure> | undefined;
+  /**
+   * Pass this page number as failed_pages_after to retrieve the next group of failures.
+   */
+  failedPagesNextAfter?: number | undefined;
   /**
    * Summary of personal data masked during ingestion of this file (counts only, never raw values).
    */
@@ -172,6 +190,9 @@ export const VectorStoreFile$inboundSchema: z.ZodType<
     processed_chunk_count: z.nullable(z.number().int()).optional(),
     page_count: z.nullable(z.number().int()).optional(),
     processed_page_count: z.nullable(z.number().int()).optional(),
+    failed_page_count: z.number().int().optional(),
+    failed_pages: z.array(VectorStoreFilePageFailure$inboundSchema).optional(),
+    failed_pages_next_after: z.number().int().optional(),
     pii_masking_summary: z.nullable(PiiMaskingSummary$inboundSchema).optional(),
     attributes: z.record(z.union([z.string(), z.boolean(), z.number()]))
       .optional(),
@@ -186,6 +207,9 @@ export const VectorStoreFile$inboundSchema: z.ZodType<
       "processed_chunk_count": "processedChunkCount",
       "page_count": "pageCount",
       "processed_page_count": "processedPageCount",
+      "failed_page_count": "failedPageCount",
+      "failed_pages": "failedPages",
+      "failed_pages_next_after": "failedPagesNextAfter",
       "pii_masking_summary": "piiMaskingSummary",
     });
   })
@@ -205,6 +229,9 @@ export type VectorStoreFile$Outbound = {
   processed_chunk_count?: number | null | undefined;
   page_count?: number | null | undefined;
   processed_page_count?: number | null | undefined;
+  failed_page_count?: number | undefined;
+  failed_pages?: Array<VectorStoreFilePageFailure$Outbound> | undefined;
+  failed_pages_next_after?: number | undefined;
   pii_masking_summary?: PiiMaskingSummary$Outbound | null | undefined;
   attributes?: { [k: string]: string | boolean | number } | undefined;
 };
@@ -229,6 +256,9 @@ export const VectorStoreFile$outboundSchema: z.ZodType<
     processedChunkCount: z.nullable(z.number().int()).optional(),
     pageCount: z.nullable(z.number().int()).optional(),
     processedPageCount: z.nullable(z.number().int()).optional(),
+    failedPageCount: z.number().int().optional(),
+    failedPages: z.array(VectorStoreFilePageFailure$outboundSchema).optional(),
+    failedPagesNextAfter: z.number().int().optional(),
     piiMaskingSummary: z.nullable(PiiMaskingSummary$outboundSchema).optional(),
     attributes: z.record(z.union([z.string(), z.boolean(), z.number()]))
       .optional(),
@@ -243,6 +273,9 @@ export const VectorStoreFile$outboundSchema: z.ZodType<
       processedChunkCount: "processed_chunk_count",
       pageCount: "page_count",
       processedPageCount: "processed_page_count",
+      failedPageCount: "failed_page_count",
+      failedPages: "failed_pages",
+      failedPagesNextAfter: "failed_pages_next_after",
       piiMaskingSummary: "pii_masking_summary",
     });
   })

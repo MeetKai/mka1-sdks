@@ -8,8 +8,9 @@ import (
 )
 
 type GetVectorStoreFileRequest struct {
-	VectorStoreID string `pathParam:"style=simple,explode=false,name=vector_store_id"`
-	FileID        string `pathParam:"style=simple,explode=false,name=file_id"`
+	VectorStoreID    string `pathParam:"style=simple,explode=false,name=vector_store_id"`
+	FileID           string `pathParam:"style=simple,explode=false,name=file_id"`
+	FailedPagesAfter *int64 `queryParam:"style=form,explode=true,name=failed_pages_after"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
 }
@@ -26,6 +27,13 @@ func (g *GetVectorStoreFileRequest) GetFileID() string {
 		return ""
 	}
 	return g.FileID
+}
+
+func (g *GetVectorStoreFileRequest) GetFailedPagesAfter() *int64 {
+	if g == nil {
+		return nil
+	}
+	return g.FailedPagesAfter
 }
 
 func (g *GetVectorStoreFileRequest) GetXOnBehalfOf() *string {

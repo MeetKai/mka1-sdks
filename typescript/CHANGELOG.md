@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.57.1 — 2026-12-03
+### Other changes
+* `sdk.llm.vectorStores.createFile()`: `response` Changed
+* `sdk.llm.vectorStores.listFiles()`: `response.data[]` Changed
+* `sdk.llm.vectorStores.getFile()`:
+  * `request.failedPagesAfter` Added
+  * `response` Changed
+* `sdk.llm.vectorStores.updateFile()`: `response` Changed
+* `sdk.llm.vectorStores.listFilesInBatch()`: `response.data[]` Changed
+
 ## v0.57.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `sdk.guardrails.getGuardrails()`: `response` Changed

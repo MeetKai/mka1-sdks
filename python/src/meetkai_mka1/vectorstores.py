@@ -1976,6 +1976,7 @@ class VectorStores(BaseSDK):
         *,
         vector_store_id: str,
         file_id: str,
+        failed_pages_after: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1990,6 +1991,7 @@ class VectorStores(BaseSDK):
 
         :param vector_store_id:
         :param file_id:
+        :param failed_pages_after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2009,6 +2011,7 @@ class VectorStores(BaseSDK):
         request = models.GetVectorStoreFileRequest(
             vector_store_id=vector_store_id,
             file_id=file_id,
+            failed_pages_after=failed_pages_after,
             x_on_behalf_of=x_on_behalf_of,
         )
 
@@ -2079,6 +2082,7 @@ class VectorStores(BaseSDK):
         *,
         vector_store_id: str,
         file_id: str,
+        failed_pages_after: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2093,6 +2097,7 @@ class VectorStores(BaseSDK):
 
         :param vector_store_id:
         :param file_id:
+        :param failed_pages_after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2112,6 +2117,7 @@ class VectorStores(BaseSDK):
         request = models.GetVectorStoreFileRequest(
             vector_store_id=vector_store_id,
             file_id=file_id,
+            failed_pages_after=failed_pages_after,
             x_on_behalf_of=x_on_behalf_of,
         )
 

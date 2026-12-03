@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: b8fd7ed942555a7bd12f733468e91b51
+  docChecksum: ec0d29d0cf482d35e5d340fcd85f62de
   docVersion: 1.1.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.13.4
-  configChecksum: 09bf4c02044a2d3497dc0df6eb141500
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 0.13.5
+  configChecksum: c3ba15eb1a9e0bf0524b02407f79b90b
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 893efc25-41f2-4b04-a536-79bef3b4c56c
-  pristine_commit_hash: 29023c9f70431c5cc9e6d9af96769aa99943e86d
-  pristine_tree_hash: 2b0d8bef8565248db2b96991f04519fcbd342c76
+  generation_id: 67b753fa-35c9-462c-82db-59c79ecb4c07
+  pristine_commit_hash: 9fc684872d15f42a345a38b67114f8b4e32d88a4
+  pristine_tree_hash: 447f306971b567a3995e2601ae4a950b4bc0be3a
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:98981ae2fff382b3e4e639b50bdf234b1e3bfc56
-    pristine_git_object: f8fdd4dd96cfe74ffbe25bff4c309bc709f5eb0d
+    last_write_checksum: sha1:3c68543ba312cd3b6dbd2c3033919558cb30123e
+    pristine_git_object: f080b17b75306fcb5bfbf5bde335657a37236390
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:304b11b3ee617c782e748bf9ddd98d4c556021ae
-    pristine_git_object: bbcfc43d1178bd2855ef06eaf896c731eed2330f
+    last_write_checksum: sha1:db8e709a9007d9995cdd1869e72e319dad9e170c
+    pristine_git_object: 961378c612faa045c654b471e0070c0b476bcc5d
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:a653a460d712dc71a5e4ed29686d3dae3f15b614
@@ -721,8 +721,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:75fcd4325a6b9c279e488eb31cb4c206168e317d
-    pristine_git_object: f082c145aa813156bd1cbaa1e98d30798239ba45
+    last_write_checksum: sha1:9f24b980a0d1325a40c2b13b8f74a59b796bb1a1
+    pristine_git_object: b78d584d168bcce8541fe8b43d00dfeb30a8fc0b
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -3933,8 +3933,8 @@ trackedFiles:
     pristine_git_object: a5067608ac1b3058c851fc5142cc8d571bec606b
   src/meetkai_mka1/models/getvectorstorefileop.py:
     id: 76a85ba9552a
-    last_write_checksum: sha1:eb87a944d2c8e488de244463a8a540e4c361b2da
-    pristine_git_object: 2cffd08f2185add11cfd0321339e1b71a77dafab
+    last_write_checksum: sha1:c424e029bf47d8d8950c69a65ff7ef4788a78e59
+    pristine_git_object: 97a7a44bfd026981c012197e134846b6e5d896ab
   src/meetkai_mka1/models/getvectorstoreop.py:
     id: ca51573ab0b6
     last_write_checksum: sha1:d42e147abf3dd4cf59b802356e036c9ad44478dc
@@ -7205,8 +7205,8 @@ trackedFiles:
     pristine_git_object: 595e30c019402046ba80d7ec25a0bf6e2ca8529c
   src/meetkai_mka1/models/vectorstorefile.py:
     id: 5fbcfcff7d64
-    last_write_checksum: sha1:c97131b43c152281f7ebd5e5492976d46cf8f1f9
-    pristine_git_object: bfd688b682a81cf96ea8bd1ec6c3a1dde356ab95
+    last_write_checksum: sha1:b909ed95105ee1923bfc30984fc7f8bdf78a9d46
+    pristine_git_object: 93c49d99ab1b86745b9d7fa322028fecbfd18aa4
   src/meetkai_mka1/models/vectorstorefilebatch.py:
     id: 8df350cbf4e2
     last_write_checksum: sha1:74cfdd48c2db8d45ab67087880f64753ed3e1bcd
@@ -7227,6 +7227,10 @@ trackedFiles:
     id: 78d28381b1e3
     last_write_checksum: sha1:8e2c9abefad2ace405465975fb4f9d05f9bb8326
     pristine_git_object: 41ab3ecfb917ef0625e25668107fe65e42829bf1
+  src/meetkai_mka1/models/vectorstorefilepagefailure.py:
+    id: a494a448794d
+    last_write_checksum: sha1:c7f5d4942e4eea44964962f840463af11b18b51f
+    pristine_git_object: fce13778d17078124171e15abc53f681a0ffa6ee
   src/meetkai_mka1/models/vectorstorelist.py:
     id: bed6637ae2d7
     last_write_checksum: sha1:fe96a2fef31b55e6e37ff0e0fc34f9dcf9448e68
@@ -7529,8 +7533,8 @@ trackedFiles:
     pristine_git_object: 094755b73f7f9382d8df997602080c82a55896fd
   src/meetkai_mka1/vectorstores.py:
     id: 55c4274b7419
-    last_write_checksum: sha1:938a68650321c41eb0e2d0cd4c8a167cafa5d059
-    pristine_git_object: c149dbcc34a2cf7337077b011fb7f6de420efdba
+    last_write_checksum: sha1:343fd3cc5aee7a9a6b91f3d04f20f1741c7cbd4e
+    pristine_git_object: c080e0b792abb0d5900038e56e42be98b79eb62c
   src/meetkai_mka1/vectorstores_connectors.py:
     id: 9e6dd4b3f68e
     last_write_checksum: sha1:b2c6fb295ed9756f45ca5a3b328aff4d59addebe
@@ -8372,6 +8376,8 @@ examples:
         path:
           vector_store_id: "vs_abc123"
           file_id: "file-abc123"
+        query:
+          failed_pages_after: 150
       responses:
         "200":
           application/json: {"id": "<id>", "object": "vector_store.file", "usage_bytes": 810461, "created_at": 39388, "vector_store_id": "<id>", "status": "in_progress", "last_error": {"code": "invalid_file", "message": "<value>"}}
@@ -16207,4 +16213,4 @@ examples:
         "200":
           application/json: {"data": [{"id": "<id>", "occurred_at": "<value>", "org_id": "<id>", "service": "<value>", "task_type": "<value>", "model": "Roadster", "api_key_id": "<id>", "team_id": "<id>", "user_id": "<id>", "request_id": "<id>", "metrics": {"key": 4316.74}, "cost": 3463.94, "currency": "Malaysian Ringgit"}], "has_more": false, "next_cursor": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.auth.orgs.get_serviced_by()`: **Added**\n* `sdk.auth.orgs.update_serviced_by()`: **Added**\n* `sdk.usage.list_records()`: **Added**\n* `sdk.llm.fine_tuning.create()`: \n  *  `request.pii_masking` **Added**\n  *  `response` **Changed**\n* `sdk.llm.fine_tuning.list()`:  `response.data[]` **Changed**\n* `sdk.llm.fine_tuning.retrieve()`:  `response` **Changed**\n* `sdk.llm.fine_tuning.cancel()`:  `response` **Changed**\n* `sdk.llm.fine_tuning.pause()`:  `response` **Changed**\n* `sdk.llm.fine_tuning.resume()`:  `response` **Changed**\n* `sdk.llm.vector_stores.create()`: \n  *  `request.pii_masking` **Added**\n  *  `response.pii_masking` **Added**\n* `sdk.llm.vector_stores.list()`:  `response.data[].pii_masking` **Added**\n* `sdk.llm.vector_stores.get()`:  `response.pii_masking` **Added**\n* `sdk.llm.vector_stores.update()`: \n  *  `request.pii_masking` **Added**\n  *  `response.pii_masking` **Added**\n* `sdk.llm.vector_stores.create_file()`:  `response.pii_masking_summary` **Added**\n* `sdk.llm.vector_stores.list_files()`:  `response.data[].pii_masking_summary` **Added**\n* `sdk.llm.vector_stores.get_file()`:  `response.pii_masking_summary` **Added**\n* `sdk.llm.vector_stores.update_file()`:  `response.pii_masking_summary` **Added**\n* `sdk.llm.vector_stores.list_files_in_batch()`:  `response.data[].pii_masking_summary` **Added**\n* `sdk.guardrails.get_guardrails()`:  `response` **Changed**\n* `sdk.guardrails.update_guardrails()`: \n  *  `request.guardrails[].union(pii)` **Added**\n  *  `response.guardrails[].union(pii)` **Added**\n* `sdk.guardrails.list_guardrails_policies()`:  `response` **Changed**\n* `sdk.guardrails.test_guardrails()`:  `response` **Changed**\n* `sdk.guardrails.get_cluster_default_guardrails()`:  `response.guardrails[].union(pii)` **Added**\n* `sdk.guardrails.update_cluster_default_guardrails()`: \n  *  `request.guardrails[].union(pii)` **Added**\n  *  `response.guardrails[].union(pii)` **Added**\n* `sdk.guardrails.reset_cluster_default_guardrails()`:  `response.guardrails[].union(pii)` **Added**\n* `sdk.guardrails.get_guardrails_resource_policy()`:  `response.policy.guardrails[].union(pii)` **Added**\n* `sdk.guardrails.update_guardrails_resource_policy()`: \n  *  `request.guardrails[].union(pii)` **Added**\n  *  `response.policy.guardrails[].union(pii)` **Added**\n"
+releaseNotes: "## Python SDK Changes:\n* `sdk.llm.vector_stores.create_file()`:  `response` **Changed**\n* `sdk.llm.vector_stores.list_files()`:  `response.data[]` **Changed**\n* `sdk.llm.vector_stores.get_file()`: \n  *  `request.failed_pages_after` **Added**\n  *  `response` **Changed**\n* `sdk.llm.vector_stores.update_file()`:  `response` **Changed**\n* `sdk.llm.vector_stores.list_files_in_batch()`:  `response.data[]` **Changed**\n"

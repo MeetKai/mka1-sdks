@@ -2,7 +2,7 @@
 
 package mka1
 
-// Generated from OpenAPI doc version 1.1.0 and generator version 2.969.4
+// Generated from OpenAPI doc version 1.1.0 and generator version 2.969.7
 
 import (
 	"context"
@@ -167,11 +167,11 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.3.3",
+		SDKVersion: "0.3.4",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.3.3 2.969.4 1.1.0 github.com/MeetKai/mka1-sdks/go",
-			SDKVersion:        "0.3.3",
-			GenVersion:        "2.969.4",
+			UserAgent:         "speakeasy-sdk/go 0.3.4 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
+			SDKVersion:        "0.3.4",
+			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.1.0",
 			ServerList:        ServerList,
 		},

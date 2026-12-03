@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: b8fd7ed942555a7bd12f733468e91b51
+  docChecksum: ec0d29d0cf482d35e5d340fcd85f62de
   docVersion: 1.1.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.14.0
-  configChecksum: d2683666d28f471d834c8fd4617f2a82
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 0.14.1
+  configChecksum: 3ae5c04b0fa084a1140f1a677d09759e
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 2714ec0c-62ab-4555-a504-6905c2e7ab98
-  pristine_commit_hash: 482c352fe4712bacee888ad2ae1f6ee676d29ee1
-  pristine_tree_hash: 953e9710df16c9708e44480ef05bf04205cb69b6
+  generation_id: 24672fb4-a796-4548-8a38-74f38c8995bd
+  pristine_commit_hash: 17c38a9a8e57d66fac3132e0ceb8eb5b670a24f9
+  pristine_tree_hash: 3e5d6cacd3b1a523f43273c2246bcc2c752bb906
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -273,8 +273,8 @@ trackedFiles:
     pristine_git_object: c199dffa085870f2147de1b1bc0141dd1a9c1c60
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:50826e321834fba1a094715e000ff5c2dad48be2
-    pristine_git_object: 0423ef456d7d2e0cf3a90077a40eb2764c5b3b93
+    last_write_checksum: sha1:2281bef305a76d3c84a5b3a340e78e8a55f6e524
+    pristine_git_object: f00cf901ce4bb2f68fb13f95db363a15bf7fa1a6
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
@@ -329,8 +329,8 @@ trackedFiles:
     pristine_git_object: 274c2d55a9af93d843a49158da805a8c7487968a
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:c36f9eca2f1bd99dc42978aec640e7f678ad4f26
-    pristine_git_object: d8d935f53ea761d6217a5cc64b5026ed9af634b5
+    last_write_checksum: sha1:d9178d3b98d7856b66d26b33331a9aae785dceae
+    pristine_git_object: 819793d94adef586b1182c65f714c481fb344817
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
@@ -7389,8 +7389,8 @@ trackedFiles:
     pristine_git_object: 9ebe670f03671efca79f7d074dc3f1f2e6c629fa
   src/MeetKai/MKA1/Types/Components/VectorStoreFile.cs:
     id: 0766d10f2891
-    last_write_checksum: sha1:daf7312ea43f89995ca74f89cc781d5554d44f7c
-    pristine_git_object: c7005def25c0b633f18b818b95beaa3910480ec0
+    last_write_checksum: sha1:f18b7598affad0bf69910ddfc30c5a552cf31d1c
+    pristine_git_object: 44d522bfa2aa29e828987d37a1671fa4099f80e8
   src/MeetKai/MKA1/Types/Components/VectorStoreFileAttributes.cs:
     id: 8ef519591053
     last_write_checksum: sha1:837ddfb3e4931a22c37ff18fc5effa3c2325a7db
@@ -7423,6 +7423,10 @@ trackedFiles:
     id: 4d3e1436095a
     last_write_checksum: sha1:affd20d100a84d9f4060a7db3f5b33b2109ff5dd
     pristine_git_object: 430b15f3676eab6e948158ae645d766be26968f7
+  src/MeetKai/MKA1/Types/Components/VectorStoreFilePageFailure.cs:
+    id: 2ae5460ecdc6
+    last_write_checksum: sha1:084940f095a40cfa94e45b32005d9bdcd5fe79e3
+    pristine_git_object: b62b1a8ca5bfd6663cd611b9ba0b14bd3c113c38
   src/MeetKai/MKA1/Types/Components/VectorStoreFileStatus.cs:
     id: 9479729ed2b6
     last_write_checksum: sha1:7a9a63690e21ec9c46b7f0d03c4e225af64ebb73
@@ -14369,8 +14373,8 @@ trackedFiles:
     pristine_git_object: ed4a9d004251c445269338dc85966fcde0235b25
   src/MeetKai/MKA1/Types/Requests/GetVectorStoreFileRequest.cs:
     id: d05167607d8a
-    last_write_checksum: sha1:06c6df26ff05e377bb369eb1f5c9b3052aedbd0c
-    pristine_git_object: 00805dc5605a12fcb1a5dc34bf0f8a5a4dc22df9
+    last_write_checksum: sha1:3e0062ea36d6dbe4625a9c4cfd7836313980f391
+    pristine_git_object: 8674fe3a0b7155903f1b14c3f3816e5cd09b8904
   src/MeetKai/MKA1/Types/Requests/GetVectorStoreFileResponse.cs:
     id: 37ca30f5127c
     last_write_checksum: sha1:86934c54cb7051e153eb6e8d4f676267698e5ce2
@@ -18797,8 +18801,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:60a53eded8383460c5ece7cd236ae712450c1550
-    pristine_git_object: 00873dc91cd1a31b49971ffe254ff202a9fa3951
+    last_write_checksum: sha1:87f98bf068367c9a305634843b9bb4f134f5f045
+    pristine_git_object: 2bcb7c38c453d71f453ea1d0144628931f2b044b
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -18893,8 +18897,8 @@ trackedFiles:
     pristine_git_object: a8702d9fa608f59461ed8b51b9810906e747665d
   src/MeetKai/MKA1/VectorStores.cs:
     id: 67d09ae3ba90
-    last_write_checksum: sha1:c038efca738e1aff1836c52e684379e99e46af93
-    pristine_git_object: 2b1b90ee6caf20b23342e83a04ac8a29d8f49a9e
+    last_write_checksum: sha1:1d8cceb145b8fb9aebceb44c5c3b0a403d4ac95d
+    pristine_git_object: 35a74b45fa1e3c5cd7b6a40bb8e0e969a55cf8f7
   src/MeetKai/MKA1/VectorStoresConnectors.cs:
     id: ca3fa6dfa7e7
     last_write_checksum: sha1:637a7f876a93424b93fb9acba7019817711195d2
@@ -19736,6 +19740,8 @@ examples:
         path:
           vector_store_id: "vs_abc123"
           file_id: "file-abc123"
+        query:
+          failed_pages_after: 150
       responses:
         "200":
           application/json: {"id": "<id>", "object": "vector_store.file", "usage_bytes": 810461, "created_at": 39388, "vector_store_id": "<id>", "status": "in_progress", "last_error": {"code": "invalid_file", "message": "<value>"}}
@@ -27571,4 +27577,4 @@ examples:
         "200":
           application/json: {"data": [{"id": "<id>", "occurred_at": "<value>", "org_id": "<id>", "service": "<value>", "task_type": "<value>", "model": "Roadster", "api_key_id": "<id>", "team_id": "<id>", "user_id": "<id>", "request_id": "<id>", "metrics": {"key": 4316.74}, "cost": 3463.94, "currency": "Malaysian Ringgit"}], "has_more": false, "next_cursor": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Guardrails.GetGuardrails()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.Guardrails.TestGuardrails()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.Guardrails.ListGuardrailsPolicies()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.Llm.FineTuning.Cancel()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.ListFiles()`:  `response.data[].PiiMaskingSummary` **Added**\n* `Sdk.Llm.FineTuning.Retrieve()`:  `response` **Changed**\n* `Sdk.Auth.Orgs.GetServicedBy()`: **Added**\n* `Sdk.Llm.FineTuning.Pause()`:  `response` **Changed**\n* `Sdk.Llm.FineTuning.Resume()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.Create()`: \n  *  `request.body.PiiMasking` **Added**\n  *  `response.piiMasking` **Added**\n* `Sdk.Llm.VectorStores.List()`:  `response.data[].PiiMasking` **Added**\n* `Sdk.Llm.VectorStores.Get()`:  `response.piiMasking` **Added**\n* `Sdk.Llm.VectorStores.Update()`: \n  *  `request.body.PiiMasking` **Added**\n  *  `response.piiMasking` **Added**\n* `Sdk.Llm.VectorStores.CreateFile()`:  `response.piiMaskingSummary` **Added**\n* `Sdk.Llm.FineTuning.List()`:  `response.data[]` **Changed**\n* `Sdk.Llm.VectorStores.GetFile()`:  `response.piiMaskingSummary` **Added**\n* `Sdk.Llm.VectorStores.UpdateFile()`:  `response.piiMaskingSummary` **Added**\n* `Sdk.Llm.VectorStores.ListFilesInBatch()`:  `response.data[].PiiMaskingSummary` **Added**\n* `Sdk.Llm.FineTuning.Create()`: \n  *  `request.PiiMasking` **Added**\n  *  `response` **Changed**\n* `Sdk.Guardrails.UpdateGuardrails()`: \n  *  `request.body.Guardrails[].union(pii)` **Added**\n  *  `response.guardrails[].union(pii)` **Added**\n* `Sdk.Usage.ListRecords()`: **Added**\n* `Sdk.Auth.Orgs.UpdateServicedBy()`: **Added**\n* `Sdk.Guardrails.GetClusterDefaultGuardrails()`:  `response.guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.UpdateClusterDefaultGuardrails()`: \n  *  `request.Guardrails[].union(pii)` **Added**\n  *  `response.guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.ResetClusterDefaultGuardrails()`:  `response.guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.GetGuardrailsResourcePolicy()`:  `response.policy.Guardrails[].union(pii)` **Added**\n* `Sdk.Guardrails.UpdateGuardrailsResourcePolicy()`: \n  *  `request.Guardrails[].union(pii)` **Added**\n  *  `response.policy.Guardrails[].union(pii)` **Added**\n"
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Llm.VectorStores.CreateFile()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.ListFiles()`:  `response.data[]` **Changed**\n* `Sdk.Llm.VectorStores.GetFile()`: \n  *  `request.failedPagesAfter` **Added**\n  *  `response` **Changed**\n* `Sdk.Llm.VectorStores.UpdateFile()`:  `response` **Changed**\n* `Sdk.Llm.VectorStores.ListFilesInBatch()`:  `response.data[]` **Changed**\n"

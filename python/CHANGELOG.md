@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.13.5 — 2026-12-03
+### Other changes
+* `sdk.llm.vector_stores.create_file()`: `response` Changed
+* `sdk.llm.vector_stores.list_files()`: `response.data[]` Changed
+* `sdk.llm.vector_stores.get_file()`:
+  * `request.failed_pages_after` Added
+  * `response` Changed
+* `sdk.llm.vector_stores.update_file()`: `response` Changed
+* `sdk.llm.vector_stores.list_files_in_batch()`: `response.data[]` Changed
+
 ## v0.13.4 — 2026-12-03
 ### Other changes
 * `sdk.auth.orgs.get_serviced_by()`: Added

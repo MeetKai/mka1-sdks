@@ -98,16 +98,34 @@ namespace MeetKai.MKA1.Types.Components
         public long? ProcessedChunkCount { get; set; } = null;
 
         /// <summary>
-        /// For a file read through the document pipeline (PDF, Office, images): how many pages the document had, up to the per-document page cap. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded.
+        /// For a file read through the document pipeline (PDF, Office, images): the total number of physical pages. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded.
         /// </summary>
         [JsonProperty("page_count")]
         public long? PageCount { get; set; } = null;
 
         /// <summary>
-        /// How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null.
+        /// How many pages produced text. Blank pages and failed pages do not increase this count. Extension field not present in the OpenAI API. Null whenever page_count is null.
         /// </summary>
         [JsonProperty("processed_page_count")]
         public long? ProcessedPageCount { get; set; } = null;
+
+        /// <summary>
+        /// Total pages with recorded extraction failures. Omitted for legacy files and files with no page diagnostics.
+        /// </summary>
+        [JsonProperty("failed_page_count")]
+        public long? FailedPageCount { get; set; }
+
+        /// <summary>
+        /// Up to 100 page failures, in physical page order. Included on file retrieval when indexing recorded page diagnostics.
+        /// </summary>
+        [JsonProperty("failed_pages")]
+        public List<VectorStoreFilePageFailure>? FailedPages { get; set; }
+
+        /// <summary>
+        /// Pass this page number as failed_pages_after to retrieve the next group of failures.
+        /// </summary>
+        [JsonProperty("failed_pages_next_after")]
+        public long? FailedPagesNextAfter { get; set; }
 
         /// <summary>
         /// Summary of personal data masked during ingestion of this file (counts only, never raw values).

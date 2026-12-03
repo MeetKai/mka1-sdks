@@ -1013,6 +1013,7 @@ export * from "./vectorstorefilecontent.js";
 export * from "./vectorstorefiledeletionstatus.js";
 export * from "./vectorstorefileerror.js";
 export * from "./vectorstorefilelist.js";
+export * from "./vectorstorefilepagefailure.js";
 export * from "./vectorstorelist.js";
 export * from "./vectorstorepermission.js";
 export * from "./vectorstorepermissiondeleted.js";

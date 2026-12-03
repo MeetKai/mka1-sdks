@@ -228,6 +228,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="fileId">Description not available.</param>
+        /// <param name="failedPagesAfter">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -240,6 +241,7 @@ namespace MeetKai.MKA1
         public Task<GetVectorStoreFileResponse> GetFileAsync(
             string vectorStoreId,
             string fileId,
+            long? failedPagesAfter = null,
             string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -1848,6 +1850,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="fileId">Description not available.</param>
+        /// <param name="failedPagesAfter">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -1860,6 +1863,7 @@ namespace MeetKai.MKA1
         public async Task<GetVectorStoreFileResponse> GetFileAsync(
             string vectorStoreId,
             string fileId,
+            long? failedPagesAfter = null,
             string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -1871,6 +1875,7 @@ namespace MeetKai.MKA1
             var request = new GetVectorStoreFileRequest() {
                 VectorStoreId = vectorStoreId,
                 FileId = fileId,
+                FailedPagesAfter = failedPagesAfter,
                 XOnBehalfOf = xOnBehalfOf,
             };
 

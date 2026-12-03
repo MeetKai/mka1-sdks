@@ -217,10 +217,16 @@ type VectorStoreFile struct {
 	ChunkCount optionalnullable.OptionalNullable[int64] `json:"chunk_count,omitzero"`
 	// How many of the file's chunks the running ingest has processed so far: embedded for vector stores, entity-extracted for graph stores. Extension field not present in the OpenAI API. Null until the file has been chunked; equals chunk_count once the file is completed. The file becomes searchable when its status is completed, not before.
 	ProcessedChunkCount optionalnullable.OptionalNullable[int64] `json:"processed_chunk_count,omitzero"`
-	// For a file read through the document pipeline (PDF, Office, images): how many pages the document had, up to the per-document page cap. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded.
+	// For a file read through the document pipeline (PDF, Office, images): the total number of physical pages. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded.
 	PageCount optionalnullable.OptionalNullable[int64] `json:"page_count,omitzero"`
-	// How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null.
+	// How many pages produced text. Blank pages and failed pages do not increase this count. Extension field not present in the OpenAI API. Null whenever page_count is null.
 	ProcessedPageCount optionalnullable.OptionalNullable[int64] `json:"processed_page_count,omitzero"`
+	// Total pages with recorded extraction failures. Omitted for legacy files and files with no page diagnostics.
+	FailedPageCount *int64 `json:"failed_page_count,omitzero"`
+	// Up to 100 page failures, in physical page order. Included on file retrieval when indexing recorded page diagnostics.
+	FailedPages []VectorStoreFilePageFailure `json:"failed_pages,omitzero"`
+	// Pass this page number as failed_pages_after to retrieve the next group of failures.
+	FailedPagesNextAfter *int64 `json:"failed_pages_next_after,omitzero"`
 	// Summary of personal data masked during ingestion of this file (counts only, never raw values).
 	PiiMaskingSummary optionalnullable.OptionalNullable[PiiMaskingSummary] `json:"pii_masking_summary,omitzero"`
 	// Key-value pairs attached to the file: the caller's attributes, at most 16, and the gateway's own 'filename' and 'purpose'. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
@@ -345,6 +351,27 @@ func (v *VectorStoreFile) GetProcessedPageCount() optionalnullable.OptionalNulla
 		return nil
 	}
 	return v.ProcessedPageCount
+}
+
+func (v *VectorStoreFile) GetFailedPageCount() *int64 {
+	if v == nil {
+		return nil
+	}
+	return v.FailedPageCount
+}
+
+func (v *VectorStoreFile) GetFailedPages() []VectorStoreFilePageFailure {
+	if v == nil {
+		return nil
+	}
+	return v.FailedPages
+}
+
+func (v *VectorStoreFile) GetFailedPagesNextAfter() *int64 {
+	if v == nil {
+		return nil
+	}
+	return v.FailedPagesNextAfter
 }
 
 func (v *VectorStoreFile) GetPiiMaskingSummary() optionalnullable.OptionalNullable[PiiMaskingSummary] {
