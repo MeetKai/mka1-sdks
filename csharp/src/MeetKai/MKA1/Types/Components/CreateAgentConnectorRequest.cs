@@ -48,6 +48,13 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static CreateAgentConnectorRequestType Slack
+        {
+            get {
+                return new CreateAgentConnectorRequestType("slack");
+            }
+        }
+
         public override string ToString()
         {
             return Value;
@@ -66,6 +73,8 @@ namespace MeetKai.MKA1.Types.Components
                     return Whatsapp;
                 case "web":
                     return Web;
+                case "slack":
+                    return Slack;
                 default:
                     throw new ArgumentException("Invalid value for CreateAgentConnectorRequestType");
             }
@@ -102,6 +111,9 @@ namespace MeetKai.MKA1.Types.Components
         [SpeakeasyMetadata("form:explode=true")]
         public CreateWebAgentConnectorRequest? CreateWebAgentConnectorRequest { get; set; }
 
+        [SpeakeasyMetadata("form:explode=true")]
+        public CreateSlackAgentConnectorRequest? CreateSlackAgentConnectorRequest { get; set; }
+
         public CreateAgentConnectorRequestType Type { get; set; }
 
         public static CreateAgentConnectorRequest CreateTelegram(CreateTelegramAgentConnectorRequest telegram)
@@ -131,6 +143,16 @@ namespace MeetKai.MKA1.Types.Components
             web.Provider = CreateWebAgentConnectorRequestProviderExtension.ToEnum(CreateAgentConnectorRequestType.Web.ToString());
             CreateAgentConnectorRequest res = new CreateAgentConnectorRequest(typ);
             res.CreateWebAgentConnectorRequest = web;
+            return res;
+        }
+
+        public static CreateAgentConnectorRequest CreateSlack(CreateSlackAgentConnectorRequest slack)
+        {
+            CreateAgentConnectorRequestType typ = CreateAgentConnectorRequestType.Slack;
+            string typStr = CreateAgentConnectorRequestType.Slack.ToString();
+            slack.Provider = CreateSlackAgentConnectorRequestProviderExtension.ToEnum(CreateAgentConnectorRequestType.Slack.ToString());
+            CreateAgentConnectorRequest res = new CreateAgentConnectorRequest(typ);
+            res.CreateSlackAgentConnectorRequest = slack;
             return res;
         }
 
@@ -164,6 +186,11 @@ namespace MeetKai.MKA1.Types.Components
                     CreateWebAgentConnectorRequest createWebAgentConnectorRequest = ResponseBodyDeserializer.DeserializeNotNull<CreateWebAgentConnectorRequest>(jo.ToString());
                     return CreateWeb(createWebAgentConnectorRequest);
                 }
+                if (discriminator == CreateAgentConnectorRequestType.Slack.ToString())
+                {
+                    CreateSlackAgentConnectorRequest createSlackAgentConnectorRequest = ResponseBodyDeserializer.DeserializeNotNull<CreateSlackAgentConnectorRequest>(jo.ToString());
+                    return CreateSlack(createSlackAgentConnectorRequest);
+                }
 
                 throw new InvalidOperationException("Could not deserialize into any supported types.");
             }
@@ -192,6 +219,12 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.CreateWebAgentConnectorRequest != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.CreateWebAgentConnectorRequest));
+                    return;
+                }
+
+                if (res.CreateSlackAgentConnectorRequest != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.CreateSlackAgentConnectorRequest));
                     return;
                 }
 

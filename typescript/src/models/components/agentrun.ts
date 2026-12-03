@@ -37,6 +37,15 @@ export const AgentRunStatus = {
  */
 export type AgentRunStatus = ClosedEnum<typeof AgentRunStatus>;
 
+/**
+ * Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
+ */
+export type TriggeredBy = {
+  userId?: string | undefined;
+  userType?: string | undefined;
+  externalUserId?: string | null | undefined;
+};
+
 export type AgentRun = {
   object: AgentRunObject;
   id: string;
@@ -56,6 +65,10 @@ export type AgentRun = {
   conversation?: any | null | undefined;
   previousResponseId: string | null;
   metadata: { [k: string]: string } | null;
+  /**
+   * Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
+   */
+  triggeredBy?: TriggeredBy | null | undefined;
   gatewayResponseId: string | null;
   gatewayResponse?: any | null | undefined;
   error?: any | null | undefined;
@@ -86,6 +99,63 @@ export const AgentRunStatus$outboundSchema: z.ZodNativeEnum<
 > = AgentRunStatus$inboundSchema;
 
 /** @internal */
+export const TriggeredBy$inboundSchema: z.ZodType<
+  TriggeredBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    user_id: z.string().optional(),
+    user_type: z.string().optional(),
+    external_user_id: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "user_id": "userId",
+      "user_type": "userType",
+      "external_user_id": "externalUserId",
+    });
+  })
+);
+/** @internal */
+export type TriggeredBy$Outbound = {
+  user_id?: string | undefined;
+  user_type?: string | undefined;
+  external_user_id?: string | null | undefined;
+};
+
+/** @internal */
+export const TriggeredBy$outboundSchema: z.ZodType<
+  TriggeredBy$Outbound,
+  z.ZodTypeDef,
+  TriggeredBy
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    userId: z.string().optional(),
+    userType: z.string().optional(),
+    externalUserId: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userId: "user_id",
+      userType: "user_type",
+      externalUserId: "external_user_id",
+    });
+  })
+);
+
+export function triggeredByToJSON(triggeredBy: TriggeredBy): string {
+  return JSON.stringify(TriggeredBy$outboundSchema.parse(triggeredBy));
+}
+export function triggeredByFromJSON(
+  jsonString: string,
+): SafeParseResult<TriggeredBy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TriggeredBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TriggeredBy' from JSON`,
+  );
+}
+
+/** @internal */
 export const AgentRun$inboundSchema: z.ZodType<
   AgentRun,
   z.ZodTypeDef,
@@ -101,6 +171,8 @@ export const AgentRun$inboundSchema: z.ZodType<
     conversation: z.nullable(z.any()).optional(),
     previous_response_id: z.nullable(z.string()),
     metadata: z.nullable(z.record(z.string())),
+    triggered_by: z.nullable(z.lazy(() => TriggeredBy$inboundSchema))
+      .optional(),
     gateway_response_id: z.nullable(z.string()),
     gateway_response: z.nullable(z.any()).optional(),
     error: z.nullable(z.any()).optional(),
@@ -116,6 +188,7 @@ export const AgentRun$inboundSchema: z.ZodType<
       "agent_id": "agentId",
       "agent_version": "agentVersion",
       "previous_response_id": "previousResponseId",
+      "triggered_by": "triggeredBy",
       "gateway_response_id": "gatewayResponseId",
       "gateway_response": "gatewayResponse",
       "pending_approvals": "pendingApprovals",
@@ -135,6 +208,7 @@ export type AgentRun$Outbound = {
   conversation?: any | null | undefined;
   previous_response_id: string | null;
   metadata: { [k: string]: string } | null;
+  triggered_by?: TriggeredBy$Outbound | null | undefined;
   gateway_response_id: string | null;
   gateway_response?: any | null | undefined;
   error?: any | null | undefined;
@@ -159,6 +233,8 @@ export const AgentRun$outboundSchema: z.ZodType<
     conversation: z.nullable(z.any()).optional(),
     previousResponseId: z.nullable(z.string()),
     metadata: z.nullable(z.record(z.string())),
+    triggeredBy: z.nullable(z.lazy(() => TriggeredBy$outboundSchema))
+      .optional(),
     gatewayResponseId: z.nullable(z.string()),
     gatewayResponse: z.nullable(z.any()).optional(),
     error: z.nullable(z.any()).optional(),
@@ -170,6 +246,7 @@ export const AgentRun$outboundSchema: z.ZodType<
       agentId: "agent_id",
       agentVersion: "agent_version",
       previousResponseId: "previous_response_id",
+      triggeredBy: "triggered_by",
       gatewayResponseId: "gateway_response_id",
       gatewayResponse: "gateway_response",
       pendingApprovals: "pending_approvals",

@@ -38,6 +38,20 @@ export const ConcurrencyOverflow = {
 } as const;
 export type ConcurrencyOverflow = ClosedEnum<typeof ConcurrencyOverflow>;
 
+export const ComputerOwner = {
+  Caller: "caller",
+  Agent: "agent",
+} as const;
+export type ComputerOwner = ClosedEnum<typeof ComputerOwner>;
+
+/**
+ * The account runs execute as when computer_owner is agent; null otherwise.
+ */
+export type ComputerRunAs = {
+  userId?: string | undefined;
+  userType?: string | undefined;
+};
+
 export type Agent = {
   object: AgentObject;
   id: string;
@@ -55,6 +69,11 @@ export type Agent = {
   fallbackModels: Array<string>;
   maxConcurrentRuns: number | null;
   concurrencyOverflow: ConcurrencyOverflow;
+  computerOwner: ComputerOwner;
+  /**
+   * The account runs execute as when computer_owner is agent; null otherwise.
+   */
+  computerRunAs: ComputerRunAs | null;
   text: AgentTextConfiguration | null;
   reasoning: AgentReasoningConfiguration | null;
   metadata: { [k: string]: string };
@@ -93,6 +112,67 @@ export const ConcurrencyOverflow$outboundSchema: z.ZodNativeEnum<
 > = ConcurrencyOverflow$inboundSchema;
 
 /** @internal */
+export const ComputerOwner$inboundSchema: z.ZodNativeEnum<
+  typeof ComputerOwner
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ComputerOwner));
+/** @internal */
+export const ComputerOwner$outboundSchema: z.ZodNativeEnum<
+  typeof ComputerOwner
+> = ComputerOwner$inboundSchema;
+
+/** @internal */
+export const ComputerRunAs$inboundSchema: z.ZodType<
+  ComputerRunAs,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    user_id: z.string().optional(),
+    user_type: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "user_id": "userId",
+      "user_type": "userType",
+    });
+  })
+);
+/** @internal */
+export type ComputerRunAs$Outbound = {
+  user_id?: string | undefined;
+  user_type?: string | undefined;
+};
+
+/** @internal */
+export const ComputerRunAs$outboundSchema: z.ZodType<
+  ComputerRunAs$Outbound,
+  z.ZodTypeDef,
+  ComputerRunAs
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    userId: z.string().optional(),
+    userType: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      userId: "user_id",
+      userType: "user_type",
+    });
+  })
+);
+
+export function computerRunAsToJSON(computerRunAs: ComputerRunAs): string {
+  return JSON.stringify(ComputerRunAs$outboundSchema.parse(computerRunAs));
+}
+export function computerRunAsFromJSON(
+  jsonString: string,
+): SafeParseResult<ComputerRunAs, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ComputerRunAs$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ComputerRunAs' from JSON`,
+  );
+}
+
+/** @internal */
 export const Agent$inboundSchema: z.ZodType<Agent, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
@@ -109,6 +189,8 @@ export const Agent$inboundSchema: z.ZodType<Agent, z.ZodTypeDef, unknown> =
       fallback_models: z.array(z.string()),
       max_concurrent_runs: z.nullable(z.number().int()),
       concurrency_overflow: ConcurrencyOverflow$inboundSchema,
+      computer_owner: ComputerOwner$inboundSchema,
+      computer_run_as: z.nullable(z.lazy(() => ComputerRunAs$inboundSchema)),
       text: z.nullable(AgentTextConfiguration$inboundSchema),
       reasoning: z.nullable(AgentReasoningConfiguration$inboundSchema),
       metadata: z.record(z.string()),
@@ -135,6 +217,8 @@ export const Agent$inboundSchema: z.ZodType<Agent, z.ZodTypeDef, unknown> =
         "fallback_models": "fallbackModels",
         "max_concurrent_runs": "maxConcurrentRuns",
         "concurrency_overflow": "concurrencyOverflow",
+        "computer_owner": "computerOwner",
+        "computer_run_as": "computerRunAs",
         "created_at": "createdAt",
         "updated_at": "updatedAt",
         "deleted_at": "deletedAt",
@@ -159,6 +243,8 @@ export type Agent$Outbound = {
   fallback_models: Array<string>;
   max_concurrent_runs: number | null;
   concurrency_overflow: string;
+  computer_owner: string;
+  computer_run_as: ComputerRunAs$Outbound | null;
   text: AgentTextConfiguration$Outbound | null;
   reasoning: AgentReasoningConfiguration$Outbound | null;
   metadata: { [k: string]: string };
@@ -191,6 +277,8 @@ export const Agent$outboundSchema: z.ZodType<
     fallbackModels: z.array(z.string()),
     maxConcurrentRuns: z.nullable(z.number().int()),
     concurrencyOverflow: ConcurrencyOverflow$outboundSchema,
+    computerOwner: ComputerOwner$outboundSchema,
+    computerRunAs: z.nullable(z.lazy(() => ComputerRunAs$outboundSchema)),
     text: z.nullable(AgentTextConfiguration$outboundSchema),
     reasoning: z.nullable(AgentReasoningConfiguration$outboundSchema),
     metadata: z.record(z.string()),
@@ -209,6 +297,8 @@ export const Agent$outboundSchema: z.ZodType<
       fallbackModels: "fallback_models",
       maxConcurrentRuns: "max_concurrent_runs",
       concurrencyOverflow: "concurrency_overflow",
+      computerOwner: "computer_owner",
+      computerRunAs: "computer_run_as",
       createdAt: "created_at",
       updatedAt: "updated_at",
       deletedAt: "deleted_at",

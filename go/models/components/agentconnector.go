@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
@@ -41,6 +42,7 @@ const (
 	AgentConnectorProviderTelegram AgentConnectorProvider = "telegram"
 	AgentConnectorProviderWhatsapp AgentConnectorProvider = "whatsapp"
 	AgentConnectorProviderWeb      AgentConnectorProvider = "web"
+	AgentConnectorProviderSlack    AgentConnectorProvider = "slack"
 )
 
 func (e AgentConnectorProvider) ToPointer() *AgentConnectorProvider {
@@ -53,6 +55,7 @@ func AgentConnectorProviderValues() []AgentConnectorProvider {
 		AgentConnectorProviderTelegram,
 		AgentConnectorProviderWhatsapp,
 		AgentConnectorProviderWeb,
+		AgentConnectorProviderSlack,
 	}
 }
 
@@ -60,11 +63,31 @@ func AgentConnectorProviderValues() []AgentConnectorProvider {
 func (e *AgentConnectorProvider) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "telegram", "whatsapp", "web":
+		case "telegram", "whatsapp", "web", "slack":
 			return true
 		}
 	}
 	return false
+}
+
+// SlackSetup - For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+type SlackSetup struct {
+	EventRequestURL         *string `json:"event_request_url,omitzero"`
+	InteractivityRequestURL *string `json:"interactivity_request_url,omitzero"`
+}
+
+func (s *SlackSetup) GetEventRequestURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EventRequestURL
+}
+
+func (s *SlackSetup) GetInteractivityRequestURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.InteractivityRequestURL
 }
 
 type AgentConnector struct {
@@ -89,6 +112,8 @@ type AgentConnector struct {
 	DeletedAt             *time.Time `json:"deleted_at"`
 	// Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL.
 	Embed *AgentConnectorEmbed `json:"embed"`
+	// For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+	SlackSetup optionalnullable.OptionalNullable[SlackSetup] `json:"slack_setup,omitzero"`
 }
 
 func (a AgentConnector) MarshalJSON() ([]byte, error) {
@@ -205,4 +230,11 @@ func (a *AgentConnector) GetEmbed() *AgentConnectorEmbed {
 		return nil
 	}
 	return a.Embed
+}
+
+func (a *AgentConnector) GetSlackSetup() optionalnullable.OptionalNullable[SlackSetup] {
+	if a == nil {
+		return nil
+	}
+	return a.SlackSetup
 }

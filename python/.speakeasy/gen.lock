@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 1b178d9545a26472693e83ef920bc6da
+  docChecksum: d008c610bc8292117325a699db203363
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.14.2
-  configChecksum: 1d2c73b962c2410a78e73dce42178a91
+  releaseVersion: 0.15.0
+  configChecksum: 0b9cd384b6de980da169e681716f1d81
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: d199029b-7932-4fed-b779-b3efd93a9bce
-  pristine_commit_hash: 1f4ec10c34c5867db8802f3d016477f4927cbd24
-  pristine_tree_hash: 457e5da927635e23f20ca644c7141f4b969fde85
+  generation_id: 039ff4ca-af47-4e4e-8286-1dd2a608a6b1
+  pristine_commit_hash: 62081998f29eea33f39ca4ba57ded1f94346caf0
+  pristine_tree_hash: 4646065e3ac550e53fb0ed939786a18ef31ec665
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:5d3a089c7fcb87ceee6060066e43f0c6da2dfa27
-    pristine_git_object: e184ee8f45475f166e90d2683e58c28d6c0ffef2
+    last_write_checksum: sha1:7b11d4c5f482bb1dd391469c9d162e86eaaa79dd
+    pristine_git_object: 7178d9520167c1368b4ea6f1045424986225bf53
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,12 +93,12 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:67ba85dc8cce21e3d5cd3d4098b629bbf7601dda
-    pristine_git_object: 1c56613bf6c31842784e8e82187607efd7fd5e93
+    last_write_checksum: sha1:36681328d712c37c08b20db43bfc735b812eb880
+    pristine_git_object: d529f9af0d37b73c08e6218350c96fa22911019f
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
-    last_write_checksum: sha1:a653a460d712dc71a5e4ed29686d3dae3f15b614
-    pristine_git_object: 3b48d147e6051e8d15e71594f84ae4f48dd257ab
+    last_write_checksum: sha1:f5e493b987c28509b190ce2bd03581899b5caf98
+    pristine_git_object: 61714a47957385d85695ad6073751c182878ef0d
   src/meetkai_mka1/agent_runs.py:
     id: bb3928fe39ea
     last_write_checksum: sha1:a1194da771c221a615573d8f630f452ff61a34e1
@@ -113,8 +113,8 @@ trackedFiles:
     pristine_git_object: f7fbe9b81b8aba8dd50a6a0470bd3d7e9f521863
   src/meetkai_mka1/agents.py:
     id: e8a0b7197605
-    last_write_checksum: sha1:3cb7c82b4b36b2f9c3ca8c2bab499d51b793be3b
-    pristine_git_object: 8048fb0f504adf6fd4461892b3faf5f11f839d03
+    last_write_checksum: sha1:c61911eabf15fc84a86dc9ad2eeaf74cbdf95ece
+    pristine_git_object: b38e0cae915ecdee885e4b8fd59d8f0015a9814e
   src/meetkai_mka1/analytics.py:
     id: 26dddedd9251
     last_write_checksum: sha1:bd29af8ce1e8d3bc50b22a908ea4f0fe62f493ec
@@ -725,8 +725,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:7a725fe9cd0ada61687811d42e36462dd1db34f5
-    pristine_git_object: 412fe3c25ef12d24c0f07bb8aac9f21b43ed7e48
+    last_write_checksum: sha1:377f4d54741aab36782c7cd9a41e362491f3134f
+    pristine_git_object: 7de83d412d351e772a9137c5cd71a1f0cc419d88
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -801,16 +801,16 @@ trackedFiles:
     pristine_git_object: 60bb1c260afd5afda9e6bb01a7a41f76300d4e78
   src/meetkai_mka1/models/agent.py:
     id: 6cf47de5dfa9
-    last_write_checksum: sha1:1a3ebd992bb299ddce4d2e4b1974c4dd59e76797
-    pristine_git_object: bfa52388073fb7a032847c8c2d4f1974735457f7
+    last_write_checksum: sha1:2def69c1a4893e0e7c9bca4c7659e09249d20470
+    pristine_git_object: 17d19bdbea6ab2d03b8af87640a8f6749009e601
   src/meetkai_mka1/models/agentcompactioncontextmanagement.py:
     id: c7df2fbafc1e
     last_write_checksum: sha1:0406f6dd474737083ecce11f74b26eab9d6820a3
     pristine_git_object: dc34b1adf03eafe49cace7eed7c740910043c609
   src/meetkai_mka1/models/agentconnector.py:
     id: efb852dca287
-    last_write_checksum: sha1:4043736127d38547632357a6c41082e982e6d5e2
-    pristine_git_object: 3bcd829a82024b7753f1a6c7581b8e6f48f3cc0f
+    last_write_checksum: sha1:87c582cdd592a6cd3f2b0a2fbe07aee265f0af1b
+    pristine_git_object: e1762ac6cae5124db8bea0c3ef9be4c2721dd990
   src/meetkai_mka1/models/agentconnectordeleted.py:
     id: 5786de7c7cd7
     last_write_checksum: sha1:423a0ab50079b97e97580d7ec265ede685ce24dd
@@ -827,14 +827,18 @@ trackedFiles:
     id: f9b4a3e41750
     last_write_checksum: sha1:6fb3f7f5afd89d6672343318435e722677a3027d
     pristine_git_object: b6c062e30cc2864a933bbae7a40825a93020e620
+  src/meetkai_mka1/models/agentmessage.py:
+    id: 6400842b96e5
+    last_write_checksum: sha1:3cce556f784db3d3ae7d7f478033d1baee232521
+    pristine_git_object: e597e549e8d9d7b7574d40bd78c9325ca585c4c7
   src/meetkai_mka1/models/agentreasoningconfiguration.py:
     id: 4762326bec3d
     last_write_checksum: sha1:70c94c72d1240cb3b8288a717a15c67452531a05
     pristine_git_object: b822b66d4d9a7d2bc04d3336e48bf7c172739f5e
   src/meetkai_mka1/models/agentrun.py:
     id: 638e1204cb27
-    last_write_checksum: sha1:3da5b09c4c2aec33aa622ce4a711705ce99f23de
-    pristine_git_object: 5e8753e8dab2c59538e0f57a36bce2cfcfdc4959
+    last_write_checksum: sha1:eda73ef356aa8dc3e49abf40d79e456d255c8ce5
+    pristine_git_object: 0e2ec071fc568b475eefe5787c9efc645e949c63
   src/meetkai_mka1/models/agentrunapprovaldecision.py:
     id: 50723c48cadb
     last_write_checksum: sha1:54d9753218a709abf53f02bfb0560ec27feaceec
@@ -1885,16 +1889,16 @@ trackedFiles:
     pristine_git_object: 82f111e4248f7fb80d89a5580eb51078eba5679f
   src/meetkai_mka1/models/createagentconnectorrequest.py:
     id: f25252879ade
-    last_write_checksum: sha1:41c1a165b132390aab831ff0383586e5958df0aa
-    pristine_git_object: 195e764be77df23adcf3243ccb4228af64f0320b
+    last_write_checksum: sha1:29f1c2b0cb29ee19ce6b82ae48bbf9806cd5c6d1
+    pristine_git_object: 2ab15efa2fec8f2414a52125f1ce88f5510fe974
   src/meetkai_mka1/models/createagentop.py:
     id: 707621f86855
     last_write_checksum: sha1:9163dd8d6116076d8ab384c7371d1d1422741fe2
     pristine_git_object: a46981aece3660e6563d9bc12ac235287aa9cac8
   src/meetkai_mka1/models/createagentrequest.py:
     id: a7819a967f33
-    last_write_checksum: sha1:695c68a42923ce1095ec251ca89ca77c90b6d3bf
-    pristine_git_object: 8aa2104d10df8a7aaa447046f47ffdfc750ed768
+    last_write_checksum: sha1:57114bde9e223a2a825c2c92567e2f4d714f2772
+    pristine_git_object: f645f03ad7347c37fbe89445176d68317a1d3aa4
   src/meetkai_mka1/models/createagentrunop.py:
     id: b33309eddc65
     last_write_checksum: sha1:fa45f5439c5489fe2f89783ad42abf62caf5679c
@@ -2247,6 +2251,10 @@ trackedFiles:
     id: dbcb20c70705
     last_write_checksum: sha1:4b6d2b4c43eed89eabe77b2e10f512f195833bbb
     pristine_git_object: a18015903af8c400614903c3306d08f3847b32e1
+  src/meetkai_mka1/models/createslackagentconnectorrequest.py:
+    id: 5cf3d7ad7f31
+    last_write_checksum: sha1:05dc6bc1bd336a1d25ee131413ea188270df1539
+    pristine_git_object: 7822dcc717286b70abe9885a35262ccf1894dee3
   src/meetkai_mka1/models/createstandalonevolumeop.py:
     id: 70c1dbdb75c1
     last_write_checksum: sha1:583b2943905d13f2dad55768892f79ca6ca159ff
@@ -6187,6 +6195,10 @@ trackedFiles:
     id: 6b6f66c4fd28
     last_write_checksum: sha1:3b77561894d496da2117141f0e91d26dfe66f434
     pristine_git_object: 215221c81beb5c2024181f37f71aaef2ae8adf03
+  src/meetkai_mka1/models/sendagentmessageop.py:
+    id: 46e82efc01b5
+    last_write_checksum: sha1:c7a42a3aa244f8c6d205a48a7688e04f7a00b507
+    pristine_git_object: c9ae09383995f475a888b82a740ebaa38a7263b1
   src/meetkai_mka1/models/sendhttprequestop.py:
     id: 9cd1479fc26d
     last_write_checksum: sha1:4ad3240b5ffa592eaceaceed18733b81ea68d9b7
@@ -6697,8 +6709,8 @@ trackedFiles:
     pristine_git_object: 1fdc5cc262ac0ad07fa234cb5049a21384b45775
   src/meetkai_mka1/models/tooldefinition_union.py:
     id: 2da243d8c34c
-    last_write_checksum: sha1:6575612b1d0a2f8ded43761b2a2737f600a8c65f
-    pristine_git_object: 834b37bf0bf195d9ad92f84da1944b0a10ba9e3f
+    last_write_checksum: sha1:695538952b3af046572f1d64ee848df00d9e9d04
+    pristine_git_object: a518478ccf86438f94ada8aafbfcd02d3a84e0f0
   src/meetkai_mka1/models/toolpolicy.py:
     id: c41723ae8d3b
     last_write_checksum: sha1:0a76aa3f27270df2cde947ef54c5488f8e5306f6
@@ -6819,14 +6831,18 @@ trackedFiles:
     id: da435861d355
     last_write_checksum: sha1:51e0f4b26f53688570f495bc1dfb7ccc456878cd
     pristine_git_object: fa839d93eed9819215aa654dfa5f055aabf63bf1
+  src/meetkai_mka1/models/updateagentconnectoraccessop.py:
+    id: d8ab385fe859
+    last_write_checksum: sha1:363e68bd19f5854ec02b8ea5c3867b0a24458990
+    pristine_git_object: 69025f660cd03d51079a58a7f44b147419a52983
   src/meetkai_mka1/models/updateagentop.py:
     id: cf6de5297077
     last_write_checksum: sha1:3c6b3749f0970957d357e0a3179fb1ac30d034b9
     pristine_git_object: 5b654feb258b0e4270c24935a3c89c97a3e4a21d
   src/meetkai_mka1/models/updateagentrequest.py:
     id: 2b60bab7e210
-    last_write_checksum: sha1:578afd794c1d7830fc2946fb8d7554caa4ec0942
-    pristine_git_object: fd91ab616a9f733ae28bc1a97f224b37d6bdd36c
+    last_write_checksum: sha1:80398c1370d2def61e138ad8a6b282803dda4e6f
+    pristine_git_object: 3253d3192b076329a6c70acf30652e10eb8715f2
   src/meetkai_mka1/models/updateagentscheduleop.py:
     id: 60d6cf7953fb
     last_write_checksum: sha1:e093559dccbeb6b96529285ba97f22cb879140d6
@@ -9137,7 +9153,7 @@ examples:
           deleted: false
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"object": "agent", "id": "<id>", "name": "<value>", "description": "overproduce even homeschool faithfully drat lovingly mushy step-mother oddly", "model": "functionary-pt", "instructions": "<value>", "tools": [], "tool_choice": 912661, "parallel_tool_calls": false, "max_tool_calls": 37424, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 754726, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "version": 510467, "created_at": "2025-09-20T08:11:21.523Z", "updated_at": "2025-04-17T12:42:48.593Z", "deleted_at": "2026-09-25T20:19:06.171Z", "retention_expires_at": "2026-04-07T04:18:32.790Z", "within_restore_window": false, "can_restore": true}], "first_id": "<id>", "last_id": "<id>", "has_more": true}
+          application/json: {"object": "list", "data": [{"object": "agent", "id": "<id>", "name": "<value>", "description": "overproduce even homeschool faithfully drat lovingly mushy step-mother oddly", "model": "functionary-pt", "instructions": "<value>", "tools": [], "tool_choice": 912661, "parallel_tool_calls": false, "max_tool_calls": 37424, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 754726, "concurrency_overflow": "queue", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "version": 510467, "created_at": "2025-09-20T08:11:21.523Z", "updated_at": "2025-04-17T12:42:48.593Z", "deleted_at": "2026-09-25T20:19:06.171Z", "retention_expires_at": "2026-04-07T04:18:32.790Z", "within_restore_window": false, "can_restore": true}], "first_id": "<id>", "last_id": "<id>", "has_more": true}
         "401":
           application/json: {"error": {"message": "<value>"}}
   createAgent:
@@ -9146,7 +9162,7 @@ examples:
         application/json: {"name": "<value>", "model": "functionary-pt", "parallel_tool_calls": true}
       responses:
         "201":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "since unselfish woot whoa", "model": "functionary-pt", "instructions": null, "tools": [], "tool_choice": true, "parallel_tool_calls": true, "max_tool_calls": null, "fallback_models": ["<value 1>"], "max_concurrent_runs": 220866, "concurrency_overflow": "reject", "text": null, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "version": 353432, "created_at": "2024-05-16T03:31:01.828Z", "updated_at": "2025-02-27T02:13:04.327Z", "deleted_at": "2026-04-04T02:53:42.231Z", "retention_expires_at": "2024-08-30T01:40:02.440Z", "within_restore_window": true, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "since unselfish woot whoa", "model": "functionary-pt", "instructions": null, "tools": [], "tool_choice": true, "parallel_tool_calls": true, "max_tool_calls": null, "fallback_models": ["<value 1>"], "max_concurrent_runs": 220866, "concurrency_overflow": "reject", "computer_owner": "caller", "computer_run_as": {}, "text": null, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "version": 353432, "created_at": "2024-05-16T03:31:01.828Z", "updated_at": "2025-02-27T02:13:04.327Z", "deleted_at": "2026-04-04T02:53:42.231Z", "retention_expires_at": "2024-08-30T01:40:02.440Z", "within_restore_window": true, "can_restore": false}
         "400":
           application/json: {"error": {"message": "<value>"}}
   getAgent:
@@ -9156,7 +9172,7 @@ examples:
           agent_id: "<id>"
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "blah essay er softly whenever troubled", "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "mcp", "server_label": "<value>"}], "tool_choice": [[]], "parallel_tool_calls": false, "max_tool_calls": 505563, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 477687, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "version": 963394, "created_at": "2026-12-01T18:55:06.341Z", "updated_at": "2025-08-03T18:23:56.368Z", "deleted_at": "2025-05-17T16:07:21.299Z", "retention_expires_at": "2025-06-07T13:04:59.058Z", "within_restore_window": false, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "blah essay er softly whenever troubled", "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "mcp", "server_label": "<value>"}], "tool_choice": [[]], "parallel_tool_calls": false, "max_tool_calls": 505563, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 477687, "concurrency_overflow": "queue", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "version": 963394, "created_at": "2026-12-01T18:55:06.341Z", "updated_at": "2025-08-03T18:23:56.368Z", "deleted_at": "2025-05-17T16:07:21.299Z", "retention_expires_at": "2025-06-07T13:04:59.058Z", "within_restore_window": false, "can_restore": false}
         "401":
           application/json: {"error": {"message": "<value>"}}
   updateAgent:
@@ -9168,7 +9184,7 @@ examples:
         application/json: {"model": "functionary-pt"}
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": null, "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "web_search_2025_08_26"}], "tool_choice": [[]], "parallel_tool_calls": false, "max_tool_calls": 883535, "fallback_models": [], "max_concurrent_runs": null, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {}, "version": 2843, "created_at": "2025-01-30T16:20:17.346Z", "updated_at": "2026-01-17T01:47:55.349Z", "deleted_at": "2026-04-14T18:50:39.745Z", "retention_expires_at": null, "within_restore_window": false, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": null, "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "web_search_2025_08_26"}], "tool_choice": [[]], "parallel_tool_calls": false, "max_tool_calls": 883535, "fallback_models": [], "max_concurrent_runs": null, "concurrency_overflow": "queue", "computer_owner": "caller", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {}, "version": 2843, "created_at": "2025-01-30T16:20:17.346Z", "updated_at": "2026-01-17T01:47:55.349Z", "deleted_at": "2026-04-14T18:50:39.745Z", "retention_expires_at": null, "within_restore_window": false, "can_restore": false}
         "400":
           application/json: {"error": {"message": "<value>"}}
   deleteAgent:
@@ -9880,7 +9896,7 @@ examples:
           version: 880902
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "charm phony aw breastplate stupendous neatly authorized stiff phooey", "model": "functionary-pt", "instructions": "<value>", "tools": [], "tool_choice": [], "parallel_tool_calls": true, "max_tool_calls": 722117, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 537859, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 452172, "created_at": "2024-02-02T15:46:15.662Z", "updated_at": "2026-02-21T18:47:55.811Z", "deleted_at": "2026-12-20T03:20:34.617Z", "retention_expires_at": "2025-08-12T11:51:17.687Z", "within_restore_window": false, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "charm phony aw breastplate stupendous neatly authorized stiff phooey", "model": "functionary-pt", "instructions": "<value>", "tools": [], "tool_choice": [], "parallel_tool_calls": true, "max_tool_calls": 722117, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 537859, "concurrency_overflow": "queue", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 452172, "created_at": "2024-02-02T15:46:15.662Z", "updated_at": "2026-02-21T18:47:55.811Z", "deleted_at": "2026-12-20T03:20:34.617Z", "retention_expires_at": "2025-08-12T11:51:17.687Z", "within_restore_window": false, "can_restore": false}
         "401":
           application/json: {"error": {"message": "<value>"}}
   createEvalSchedule:
@@ -14244,7 +14260,7 @@ examples:
           agent_id: "<id>"
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "certainly pish besides tray concerning pessimistic euphonium", "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "file_search"}], "tool_choice": "<value>", "parallel_tool_calls": false, "max_tool_calls": 276151, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 619510, "concurrency_overflow": "reject", "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 659246, "created_at": "2025-05-03T21:28:44.922Z", "updated_at": "2026-02-21T01:55:56.043Z", "deleted_at": "2025-09-15T23:12:25.622Z", "retention_expires_at": "2025-08-15T16:36:50.104Z", "within_restore_window": true, "can_restore": true}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "certainly pish besides tray concerning pessimistic euphonium", "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "file_search"}], "tool_choice": "<value>", "parallel_tool_calls": false, "max_tool_calls": 276151, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 619510, "concurrency_overflow": "reject", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 659246, "created_at": "2025-05-03T21:28:44.922Z", "updated_at": "2026-02-21T01:55:56.043Z", "deleted_at": "2025-09-15T23:12:25.622Z", "retention_expires_at": "2025-08-15T16:36:50.104Z", "within_restore_window": true, "can_restore": true}
         "401":
           application/json: {"error": {"message": "<value>"}}
   listOrgMembers:
@@ -16264,4 +16280,32 @@ examples:
       responses:
         "200":
           application/json: {"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "active", "source": {"type": "repository"}, "labels_per_item": 2, "review_rule": "sample", "labeller_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "reviewer_user_ids": ["<value 1>", "<value 2>"], "schema_version": 41849, "questions": [], "counts": {"total": 994657, "to_label": 83538, "in_review": 787239, "sent_back": 497427, "accepted": 958667, "excluded": 235482}, "last_export": {"version": 855974, "item_count": 553096, "published_at": "2024-07-24T10:07:10.113Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2024-03-01T21:23:56.634Z", "updated_at": "2026-07-19T17:25:31.756Z"}
+  sendAgentMessage:
+    speakeasy-default-send-agent-message:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"target": "<value>", "text": "<value>"}
+      responses:
+        "200":
+          application/json: {"object": "agent.message", "id": "<id>", "agent_id": "<id>", "connector_id": "<id>", "status": "sent", "target": "<value>", "channel_id": "<id>", "message_ts": "<value>", "thread_id": "<id>", "created_at": "2026-06-20T05:48:10.335Z", "sent_at": "2025-12-29T10:40:37.126Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  updateAgentConnectorAccess:
+    speakeasy-default-update-agent-connector-access:
+      parameters:
+        path:
+          id: "<id>"
+          connectorId: "<id>"
+      requestBody:
+        application/json: {"access": {}}
+      responses:
+        "200":
+          application/json: {"object": "agent.connector", "id": "<id>", "agent_id": "<id>", "provider": "telegram", "name": "<value>", "status": "<value>", "provider_account_id": "<id>", "provider_account_name": null, "config": "<value>", "credentials_configured": true, "last_error": "<value>", "created_at": "2025-02-22T13:38:02.381Z", "updated_at": "2026-01-13T02:49:19.900Z", "deleted_at": "2025-06-24T02:11:57.759Z", "embed": {"embed_id": "<id>", "iframe_url": "https://frugal-substitution.biz", "iframe_snippet": "<value>"}}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Python SDK Changes:\n* `sdk.agent_versions.list_agent_versions()`:  `response.data[].tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agent_versions.rollback_agent_version()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.list_agents()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.create_agent()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.get_agent()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.update_agent()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.restore_agent()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agent_versions.get_agent_version()`:  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agent_connectors.activate_agent_connector()`:  `response` **Changed**\n* `sdk.agent_connectors.get_agent_connector()`:  `response` **Changed**\n* `sdk.agent_connectors.send_agent_message()`: **Added**\n* `sdk.agent_connectors.create_agent_connector()`: \n  *  `request.body.union(slack)` **Added**\n  *  `response` **Changed**\n* `sdk.agent_connectors.list_agent_connectors()`:  `response.data[]` **Changed**\n* `sdk.agent_connectors.update_agent_connector_access()`: **Added**\n* `sdk.agent_runs.list_agent_runs()`:  `response.data[].triggered_by` **Added**\n* `sdk.agent_runs.create_agent_run()`:  `response.triggered_by` **Added**\n* `sdk.agent_runs.cancel_agent_run()`:  `response.triggered_by` **Added**\n* `sdk.agent_runs.decide_agent_run_mcp_approval()`:  `response.continuation_run.triggered_by` **Added**\n* `sdk.agent_runs.resume_agent_run_tool_approval()`:  `response.continuation_run.triggered_by` **Added**\n* `sdk.agent_runs.get_agent_run()`:  `response.triggered_by` **Added**\n"

@@ -78,5 +78,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("embed", NullValueHandling = NullValueHandling.Include)]
         public AgentConnectorEmbed? Embed { get; set; }
+
+        /// <summary>
+        /// For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+        /// </summary>
+        [JsonProperty("slack_setup")]
+        public SlackSetup? SlackSetup { get; set; } = null;
     }
 }

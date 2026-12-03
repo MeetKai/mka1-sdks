@@ -679,6 +679,57 @@ func (t *ToolDefinitionBrowser) GetType() TypeBrowser {
 	return t.Type
 }
 
+type TypeMessage string
+
+const (
+	TypeMessageMessage TypeMessage = "message"
+)
+
+func (e TypeMessage) ToPointer() *TypeMessage {
+	return &e
+}
+
+// TypeMessageValues returns every known TypeMessage value in schema order.
+func TypeMessageValues() []TypeMessage {
+	return []TypeMessage{
+		TypeMessageMessage,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *TypeMessage) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "message":
+			return true
+		}
+	}
+	return false
+}
+
+// ToolDefinitionMessage - Lets the model post a new message to a Slack channel the agent's Slack bot is in, through POST /api/v1/agents/{id}/messages as the caller; each run sends it with the running agent's id. The post starts a thread whose conversation already holds the post, and replies in that thread reach the agent without a mention.
+type ToolDefinitionMessage struct {
+	Type TypeMessage `json:"type"`
+}
+
+func (t ToolDefinitionMessage) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(t, "", false)
+}
+
+func (t *ToolDefinitionMessage) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &t, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (t *ToolDefinitionMessage) GetType() TypeMessage {
+	if t == nil {
+		return TypeMessage("")
+	}
+	return t.Type
+}
+
 type TypeSchedule string
 
 const (
@@ -2912,6 +2963,7 @@ const (
 	ToolDefinitionUnionTypeToolDefinitionSleep           ToolDefinitionUnionType = "ToolDefinition_Sleep"
 	ToolDefinitionUnionTypeToolDefinitionApproval        ToolDefinitionUnionType = "ToolDefinition_Approval"
 	ToolDefinitionUnionTypeToolDefinitionSchedule        ToolDefinitionUnionType = "ToolDefinition_Schedule"
+	ToolDefinitionUnionTypeToolDefinitionMessage         ToolDefinitionUnionType = "ToolDefinition_Message"
 	ToolDefinitionUnionTypeToolDefinitionBrowser         ToolDefinitionUnionType = "ToolDefinition_Browser"
 	ToolDefinitionUnionTypeToolDefinitionAgent           ToolDefinitionUnionType = "ToolDefinition_Agent"
 	ToolDefinitionUnionTypeToolDefinitionShell           ToolDefinitionUnionType = "ToolDefinition_Shell"
@@ -2930,6 +2982,7 @@ type ToolDefinitionUnion struct {
 	ToolDefinitionSleep           *ToolDefinitionSleep           `queryParam:"inline" union:"member"`
 	ToolDefinitionApproval        *ToolDefinitionApproval        `queryParam:"inline" union:"member"`
 	ToolDefinitionSchedule        *ToolDefinitionSchedule        `queryParam:"inline" union:"member"`
+	ToolDefinitionMessage         *ToolDefinitionMessage         `queryParam:"inline" union:"member"`
 	ToolDefinitionBrowser         *ToolDefinitionBrowser         `queryParam:"inline" union:"member"`
 	ToolDefinitionAgent           *ToolDefinitionAgent           `queryParam:"inline" union:"member"`
 	ToolDefinitionShell           *ToolDefinitionShell           `queryParam:"inline" union:"member"`
@@ -3034,6 +3087,15 @@ func CreateToolDefinitionUnionToolDefinitionSchedule(toolDefinitionSchedule Tool
 	return ToolDefinitionUnion{
 		ToolDefinitionSchedule: &toolDefinitionSchedule,
 		Type:                   typ,
+	}
+}
+
+func CreateToolDefinitionUnionToolDefinitionMessage(toolDefinitionMessage ToolDefinitionMessage) ToolDefinitionUnion {
+	typ := ToolDefinitionUnionTypeToolDefinitionMessage
+
+	return ToolDefinitionUnion{
+		ToolDefinitionMessage: &toolDefinitionMessage,
+		Type:                  typ,
 	}
 }
 
@@ -3173,6 +3235,14 @@ func (u *ToolDefinitionUnion) UnmarshalJSON(data []byte) error {
 		})
 	}
 
+	var toolDefinitionMessage ToolDefinitionMessage = ToolDefinitionMessage{}
+	if err := utils.UnmarshalJSON(data, &toolDefinitionMessage, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ToolDefinitionUnionTypeToolDefinitionMessage,
+			Value: &toolDefinitionMessage,
+		})
+	}
+
 	var toolDefinitionBrowser ToolDefinitionBrowser = ToolDefinitionBrowser{}
 	if err := utils.UnmarshalJSON(data, &toolDefinitionBrowser, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -3250,6 +3320,9 @@ func (u *ToolDefinitionUnion) UnmarshalJSON(data []byte) error {
 	case ToolDefinitionUnionTypeToolDefinitionSchedule:
 		u.ToolDefinitionSchedule = best.Value.(*ToolDefinitionSchedule)
 		return nil
+	case ToolDefinitionUnionTypeToolDefinitionMessage:
+		u.ToolDefinitionMessage = best.Value.(*ToolDefinitionMessage)
+		return nil
 	case ToolDefinitionUnionTypeToolDefinitionBrowser:
 		u.ToolDefinitionBrowser = best.Value.(*ToolDefinitionBrowser)
 		return nil
@@ -3312,6 +3385,10 @@ func (u ToolDefinitionUnion) MarshalJSON() ([]byte, error) {
 
 	if u.ToolDefinitionSchedule != nil {
 		return utils.MarshalJSON(u.ToolDefinitionSchedule, "", true)
+	}
+
+	if u.ToolDefinitionMessage != nil {
+		return utils.MarshalJSON(u.ToolDefinitionMessage, "", true)
 	}
 
 	if u.ToolDefinitionBrowser != nil {

@@ -44,6 +44,41 @@ func (e *CreateAgentRequestConcurrencyOverflow) UnmarshalJSON(data []byte) error
 	}
 }
 
+// CreateAgentRequestComputerOwner - Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration.
+type CreateAgentRequestComputerOwner string
+
+const (
+	CreateAgentRequestComputerOwnerCaller CreateAgentRequestComputerOwner = "caller"
+	CreateAgentRequestComputerOwnerAgent  CreateAgentRequestComputerOwner = "agent"
+)
+
+func (e CreateAgentRequestComputerOwner) ToPointer() *CreateAgentRequestComputerOwner {
+	return &e
+}
+
+// CreateAgentRequestComputerOwnerValues returns every known CreateAgentRequestComputerOwner value in schema order.
+func CreateAgentRequestComputerOwnerValues() []CreateAgentRequestComputerOwner {
+	return []CreateAgentRequestComputerOwner{
+		CreateAgentRequestComputerOwnerCaller,
+		CreateAgentRequestComputerOwnerAgent,
+	}
+}
+func (e *CreateAgentRequestComputerOwner) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "caller":
+		fallthrough
+	case "agent":
+		*e = CreateAgentRequestComputerOwner(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateAgentRequestComputerOwner: %v", v)
+	}
+}
+
 type CreateAgentRequest struct {
 	Name         string                                    `json:"name"`
 	Description  optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
@@ -59,10 +94,12 @@ type CreateAgentRequest struct {
 	// Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
 	MaxConcurrentRuns optionalnullable.OptionalNullable[int64] `json:"max_concurrent_runs,omitzero"`
 	// What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
-	ConcurrencyOverflow *CreateAgentRequestConcurrencyOverflow                         `json:"concurrency_overflow,omitzero"`
-	Text                optionalnullable.OptionalNullable[AgentTextConfiguration]      `json:"text,omitzero"`
-	Reasoning           optionalnullable.OptionalNullable[AgentReasoningConfiguration] `json:"reasoning,omitzero"`
-	Metadata            map[string]string                                              `json:"metadata,omitzero"`
+	ConcurrencyOverflow *CreateAgentRequestConcurrencyOverflow `json:"concurrency_overflow,omitzero"`
+	// Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration.
+	ComputerOwner *CreateAgentRequestComputerOwner                               `json:"computer_owner,omitzero"`
+	Text          optionalnullable.OptionalNullable[AgentTextConfiguration]      `json:"text,omitzero"`
+	Reasoning     optionalnullable.OptionalNullable[AgentReasoningConfiguration] `json:"reasoning,omitzero"`
+	Metadata      map[string]string                                              `json:"metadata,omitzero"`
 }
 
 func (c CreateAgentRequest) MarshalJSON() ([]byte, error) {
@@ -151,6 +188,13 @@ func (c *CreateAgentRequest) GetConcurrencyOverflow() *CreateAgentRequestConcurr
 		return nil
 	}
 	return c.ConcurrencyOverflow
+}
+
+func (c *CreateAgentRequest) GetComputerOwner() *CreateAgentRequestComputerOwner {
+	if c == nil {
+		return nil
+	}
+	return c.ComputerOwner
 }
 
 func (c *CreateAgentRequest) GetText() optionalnullable.OptionalNullable[AgentTextConfiguration] {

@@ -41,6 +41,20 @@ export type CreateAgentRequestConcurrencyOverflow = ClosedEnum<
   typeof CreateAgentRequestConcurrencyOverflow
 >;
 
+/**
+ * Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration.
+ */
+export const CreateAgentRequestComputerOwner = {
+  Caller: "caller",
+  Agent: "agent",
+} as const;
+/**
+ * Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration.
+ */
+export type CreateAgentRequestComputerOwner = ClosedEnum<
+  typeof CreateAgentRequestComputerOwner
+>;
+
 export type CreateAgentRequest = {
   name: string;
   description?: string | null | undefined;
@@ -65,6 +79,10 @@ export type CreateAgentRequest = {
    * What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
    */
   concurrencyOverflow?: CreateAgentRequestConcurrencyOverflow | undefined;
+  /**
+   * Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration.
+   */
+  computerOwner?: CreateAgentRequestComputerOwner | undefined;
   text?: AgentTextConfiguration | null | undefined;
   reasoning?: AgentReasoningConfiguration | null | undefined;
   metadata?: { [k: string]: string } | undefined;
@@ -80,6 +98,17 @@ export const CreateAgentRequestConcurrencyOverflow$inboundSchema:
 export const CreateAgentRequestConcurrencyOverflow$outboundSchema:
   z.ZodNativeEnum<typeof CreateAgentRequestConcurrencyOverflow> =
     CreateAgentRequestConcurrencyOverflow$inboundSchema;
+
+/** @internal */
+export const CreateAgentRequestComputerOwner$inboundSchema: z.ZodNativeEnum<
+  typeof CreateAgentRequestComputerOwner
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(CreateAgentRequestComputerOwner)
+);
+/** @internal */
+export const CreateAgentRequestComputerOwner$outboundSchema: z.ZodNativeEnum<
+  typeof CreateAgentRequestComputerOwner
+> = CreateAgentRequestComputerOwner$inboundSchema;
 
 /** @internal */
 export const CreateAgentRequest$inboundSchema: z.ZodType<
@@ -100,6 +129,7 @@ export const CreateAgentRequest$inboundSchema: z.ZodType<
     max_concurrent_runs: z.nullable(z.number().int()).optional(),
     concurrency_overflow: CreateAgentRequestConcurrencyOverflow$inboundSchema
       .optional(),
+    computer_owner: CreateAgentRequestComputerOwner$inboundSchema.optional(),
     text: z.nullable(AgentTextConfiguration$inboundSchema).optional(),
     reasoning: z.nullable(AgentReasoningConfiguration$inboundSchema).optional(),
     metadata: z.record(z.string()).optional(),
@@ -111,6 +141,7 @@ export const CreateAgentRequest$inboundSchema: z.ZodType<
       "fallback_models": "fallbackModels",
       "max_concurrent_runs": "maxConcurrentRuns",
       "concurrency_overflow": "concurrencyOverflow",
+      "computer_owner": "computerOwner",
     });
   })
 );
@@ -127,6 +158,7 @@ export type CreateAgentRequest$Outbound = {
   fallback_models?: Array<string> | undefined;
   max_concurrent_runs?: number | null | undefined;
   concurrency_overflow?: string | undefined;
+  computer_owner?: string | undefined;
   text?: AgentTextConfiguration$Outbound | null | undefined;
   reasoning?: AgentReasoningConfiguration$Outbound | null | undefined;
   metadata?: { [k: string]: string } | undefined;
@@ -151,6 +183,7 @@ export const CreateAgentRequest$outboundSchema: z.ZodType<
     maxConcurrentRuns: z.nullable(z.number().int()).optional(),
     concurrencyOverflow: CreateAgentRequestConcurrencyOverflow$outboundSchema
       .optional(),
+    computerOwner: CreateAgentRequestComputerOwner$outboundSchema.optional(),
     text: z.nullable(AgentTextConfiguration$outboundSchema).optional(),
     reasoning: z.nullable(AgentReasoningConfiguration$outboundSchema)
       .optional(),
@@ -163,6 +196,7 @@ export const CreateAgentRequest$outboundSchema: z.ZodType<
       fallbackModels: "fallback_models",
       maxConcurrentRuns: "max_concurrent_runs",
       concurrencyOverflow: "concurrency_overflow",
+      computerOwner: "computer_owner",
     });
   })
 );

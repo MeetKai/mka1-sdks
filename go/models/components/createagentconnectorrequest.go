@@ -15,12 +15,14 @@ const (
 	CreateAgentConnectorRequestTypeTelegram CreateAgentConnectorRequestType = "telegram"
 	CreateAgentConnectorRequestTypeWhatsapp CreateAgentConnectorRequestType = "whatsapp"
 	CreateAgentConnectorRequestTypeWeb      CreateAgentConnectorRequestType = "web"
+	CreateAgentConnectorRequestTypeSlack    CreateAgentConnectorRequestType = "slack"
 )
 
 type CreateAgentConnectorRequest struct {
 	CreateTelegramAgentConnectorRequest *CreateTelegramAgentConnectorRequest `queryParam:"inline" union:"member"`
 	CreateWhatsAppAgentConnectorRequest *CreateWhatsAppAgentConnectorRequest `queryParam:"inline" union:"member"`
 	CreateWebAgentConnectorRequest      *CreateWebAgentConnectorRequest      `queryParam:"inline" union:"member"`
+	CreateSlackAgentConnectorRequest    *CreateSlackAgentConnectorRequest    `queryParam:"inline" union:"member"`
 
 	Type CreateAgentConnectorRequestType
 }
@@ -58,6 +60,18 @@ func CreateCreateAgentConnectorRequestWeb(web CreateWebAgentConnectorRequest) Cr
 	return CreateAgentConnectorRequest{
 		CreateWebAgentConnectorRequest: &web,
 		Type:                           typ,
+	}
+}
+
+func CreateCreateAgentConnectorRequestSlack(slack CreateSlackAgentConnectorRequest) CreateAgentConnectorRequest {
+	typ := CreateAgentConnectorRequestTypeSlack
+
+	typStr := CreateSlackAgentConnectorRequestProvider(typ)
+	slack.Provider = typStr
+
+	return CreateAgentConnectorRequest{
+		CreateSlackAgentConnectorRequest: &slack,
+		Type:                             typ,
 	}
 }
 
@@ -107,6 +121,15 @@ func (u *CreateAgentConnectorRequest) UnmarshalJSON(data []byte) (err error) {
 		u.CreateWebAgentConnectorRequest = createWebAgentConnectorRequest
 		u.Type = CreateAgentConnectorRequestTypeWeb
 		return nil
+	case "slack":
+		createSlackAgentConnectorRequest := new(CreateSlackAgentConnectorRequest)
+		if err := utils.UnmarshalJSON(data, &createSlackAgentConnectorRequest, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Provider == slack) type CreateSlackAgentConnectorRequest within CreateAgentConnectorRequest: %w", string(data), err)
+		}
+
+		u.CreateSlackAgentConnectorRequest = createSlackAgentConnectorRequest
+		u.Type = CreateAgentConnectorRequestTypeSlack
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CreateAgentConnectorRequest", string(data))
@@ -123,6 +146,10 @@ func (u CreateAgentConnectorRequest) MarshalJSON() ([]byte, error) {
 
 	if u.CreateWebAgentConnectorRequest != nil {
 		return utils.MarshalJSON(u.CreateWebAgentConnectorRequest, "", true)
+	}
+
+	if u.CreateSlackAgentConnectorRequest != nil {
+		return utils.MarshalJSON(u.CreateSlackAgentConnectorRequest, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type CreateAgentConnectorRequest: all fields are null")

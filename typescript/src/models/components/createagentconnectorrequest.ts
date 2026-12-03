@@ -7,6 +7,12 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  CreateSlackAgentConnectorRequest,
+  CreateSlackAgentConnectorRequest$inboundSchema,
+  CreateSlackAgentConnectorRequest$Outbound,
+  CreateSlackAgentConnectorRequest$outboundSchema,
+} from "./createslackagentconnectorrequest.js";
+import {
   CreateTelegramAgentConnectorRequest,
   CreateTelegramAgentConnectorRequest$inboundSchema,
   CreateTelegramAgentConnectorRequest$Outbound,
@@ -28,7 +34,8 @@ import {
 export type CreateAgentConnectorRequest =
   | CreateTelegramAgentConnectorRequest
   | CreateWhatsAppAgentConnectorRequest
-  | CreateWebAgentConnectorRequest;
+  | CreateWebAgentConnectorRequest
+  | CreateSlackAgentConnectorRequest;
 
 /** @internal */
 export const CreateAgentConnectorRequest$inboundSchema: z.ZodType<
@@ -40,13 +47,15 @@ export const CreateAgentConnectorRequest$inboundSchema: z.ZodType<
     CreateTelegramAgentConnectorRequest$inboundSchema,
     CreateWhatsAppAgentConnectorRequest$inboundSchema,
     CreateWebAgentConnectorRequest$inboundSchema,
+    CreateSlackAgentConnectorRequest$inboundSchema,
   ])
 );
 /** @internal */
 export type CreateAgentConnectorRequest$Outbound =
   | CreateTelegramAgentConnectorRequest$Outbound
   | CreateWhatsAppAgentConnectorRequest$Outbound
-  | CreateWebAgentConnectorRequest$Outbound;
+  | CreateWebAgentConnectorRequest$Outbound
+  | CreateSlackAgentConnectorRequest$Outbound;
 
 /** @internal */
 export const CreateAgentConnectorRequest$outboundSchema: z.ZodType<
@@ -58,6 +67,7 @@ export const CreateAgentConnectorRequest$outboundSchema: z.ZodType<
     CreateTelegramAgentConnectorRequest$outboundSchema,
     CreateWhatsAppAgentConnectorRequest$outboundSchema,
     CreateWebAgentConnectorRequest$outboundSchema,
+    CreateSlackAgentConnectorRequest$outboundSchema,
   ])
 );
 

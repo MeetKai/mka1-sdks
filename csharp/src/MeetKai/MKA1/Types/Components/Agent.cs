@@ -59,6 +59,15 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("concurrency_overflow")]
         public AgentConcurrencyOverflow ConcurrencyOverflow { get; set; } = default!;
 
+        [JsonProperty("computer_owner")]
+        public AgentComputerOwner ComputerOwner { get; set; } = default!;
+
+        /// <summary>
+        /// The account runs execute as when computer_owner is agent; null otherwise.
+        /// </summary>
+        [JsonProperty("computer_run_as", NullValueHandling = NullValueHandling.Include)]
+        public ComputerRunAs? ComputerRunAs { get; set; }
+
         [JsonProperty("text", NullValueHandling = NullValueHandling.Include)]
         public AgentTextConfiguration? Text { get; set; }
 

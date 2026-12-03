@@ -18,6 +18,7 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("telegram")] Telegram,
         [JsonProperty("whatsapp")] Whatsapp,
         [JsonProperty("web")] Web,
+        [JsonProperty("slack")] Slack,
     }
 
     public static class AgentConnectorProviderExtension

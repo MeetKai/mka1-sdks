@@ -53,6 +53,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("metadata", NullValueHandling = NullValueHandling.Include)]
         public Dictionary<string, string>? Metadata { get; set; }
 
+        /// <summary>
+        /// Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
+        /// </summary>
+        [JsonProperty("triggered_by")]
+        public TriggeredBy? TriggeredBy { get; set; } = null;
+
         [JsonProperty("gateway_response_id", NullValueHandling = NullValueHandling.Include)]
         public string? GatewayResponseId { get; set; }
 

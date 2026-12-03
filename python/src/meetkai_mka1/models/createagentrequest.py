@@ -32,6 +32,13 @@ CreateAgentRequestConcurrencyOverflow = Literal[
 r"""What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time."""
 
 
+CreateAgentRequestComputerOwner = Literal[
+    "caller",
+    "agent",
+]
+r"""Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration."""
+
+
 class CreateAgentRequestTypedDict(TypedDict):
     name: str
     model: str
@@ -48,6 +55,8 @@ class CreateAgentRequestTypedDict(TypedDict):
     r"""Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version."""
     concurrency_overflow: NotRequired[CreateAgentRequestConcurrencyOverflow]
     r"""What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time."""
+    computer_owner: NotRequired[CreateAgentRequestComputerOwner]
+    r"""Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration."""
     text: NotRequired[Nullable[AgentTextConfigurationTypedDict]]
     reasoning: NotRequired[Nullable[AgentReasoningConfigurationTypedDict]]
     metadata: NotRequired[Dict[str, str]]
@@ -80,6 +89,9 @@ class CreateAgentRequest(BaseModel):
     concurrency_overflow: Optional[CreateAgentRequestConcurrencyOverflow] = None
     r"""What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time."""
 
+    computer_owner: Optional[CreateAgentRequestComputerOwner] = None
+    r"""Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration."""
+
     text: OptionalNullable[AgentTextConfiguration] = UNSET
 
     reasoning: OptionalNullable[AgentReasoningConfiguration] = UNSET
@@ -102,6 +114,7 @@ class CreateAgentRequest(BaseModel):
                 "fallback_models",
                 "max_concurrent_runs",
                 "concurrency_overflow",
+                "computer_owner",
                 "text",
                 "reasoning",
                 "metadata",

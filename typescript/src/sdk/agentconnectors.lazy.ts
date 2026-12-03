@@ -68,6 +68,26 @@ const agentConnectorsSetupWhatsAppAppWebhook =
       ),
     )) as typeof import("../funcs/agentConnectorsSetupWhatsAppAppWebhook.js").agentConnectorsSetupWhatsAppAppWebhook;
 
+let agentConnectorsSendAgentMessage$module:
+  | Promise<typeof import("../funcs/agentConnectorsSendAgentMessage.js")>
+  | undefined;
+const agentConnectorsSendAgentMessage =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentConnectorsSendAgentMessage.js").agentConnectorsSendAgentMessage
+    >
+  ) =>
+    new APIPromise(
+      (agentConnectorsSendAgentMessage$module ??= import(
+        "../funcs/agentConnectorsSendAgentMessage.js"
+      ).catch((error: unknown) => {
+        agentConnectorsSendAgentMessage$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentConnectorsSendAgentMessage(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentConnectorsSendAgentMessage.js").agentConnectorsSendAgentMessage;
+
 let agentConnectorsGetAgentConnector$module:
   | Promise<typeof import("../funcs/agentConnectorsGetAgentConnector.js")>
   | undefined;
@@ -87,6 +107,28 @@ const agentConnectorsGetAgentConnector =
         module.agentConnectorsGetAgentConnector(...args).$inspect()
       ),
     )) as typeof import("../funcs/agentConnectorsGetAgentConnector.js").agentConnectorsGetAgentConnector;
+
+let agentConnectorsUpdateAgentConnectorAccess$module:
+  | Promise<
+    typeof import("../funcs/agentConnectorsUpdateAgentConnectorAccess.js")
+  >
+  | undefined;
+const agentConnectorsUpdateAgentConnectorAccess =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentConnectorsUpdateAgentConnectorAccess.js").agentConnectorsUpdateAgentConnectorAccess
+    >
+  ) =>
+    new APIPromise(
+      (agentConnectorsUpdateAgentConnectorAccess$module ??= import(
+        "../funcs/agentConnectorsUpdateAgentConnectorAccess.js"
+      ).catch((error: unknown) => {
+        agentConnectorsUpdateAgentConnectorAccess$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentConnectorsUpdateAgentConnectorAccess(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentConnectorsUpdateAgentConnectorAccess.js").agentConnectorsUpdateAgentConnectorAccess;
 
 let agentConnectorsDeleteAgentConnector$module:
   | Promise<typeof import("../funcs/agentConnectorsDeleteAgentConnector.js")>
@@ -181,6 +223,23 @@ export class AgentConnectors extends ClientSDK {
   }
 
   /**
+   * Post a message to a chat channel
+   *
+   * @remarks
+   * Posts a new message, not a reply, to a Slack channel the agent's Slack bot is in. The post starts a thread whose conversation already holds the post, so a reply in that thread reaches the agent, without a mention, with the context of what it said. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.
+   */
+  async sendAgentMessage(
+    request: operations.SendAgentMessageRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentMessage> {
+    return unwrapAsync(agentConnectorsSendAgentMessage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a connector
    *
    * @remarks
@@ -191,6 +250,23 @@ export class AgentConnectors extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentConnector> {
     return unwrapAsync(agentConnectorsGetAgentConnector(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Change who a connector answers
+   *
+   * @remarks
+   * Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+   */
+  async updateAgentConnectorAccess(
+    request: operations.UpdateAgentConnectorAccessRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentConnector> {
+    return unwrapAsync(agentConnectorsUpdateAgentConnectorAccess(
       this,
       request,
       options,

@@ -9,6 +9,8 @@ from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -16,8 +18,8 @@ from meetkai_mka1.types import (
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, Dict, List, Literal, Union
-from typing_extensions import TypedDict
+from typing import Any, Dict, List, Literal, Optional, Union
+from typing_extensions import NotRequired, TypedDict
 
 
 AgentRunObject = Literal["agent.run",]
@@ -36,6 +38,56 @@ AgentRunStatus = Union[
     UnrecognizedStr,
 ]
 r"""waiting means the run is held for one of the agent's max_concurrent_runs slots and has not been sent to the model; it can be cancelled. Terminal outcomes stay distinct: cancelled is caller-requested; incomplete means a limit or interruption stopped the run. gateway_response.incomplete_details records the reason, including max_tokens or max_tool_calls. Stored failed rows with one of these gateway outcomes are serialized with the gateway outcome, retaining any connector error and completion timestamp."""
+
+
+class TriggeredByTypedDict(TypedDict):
+    r"""Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent)."""
+
+    user_id: NotRequired[str]
+    user_type: NotRequired[str]
+    external_user_id: NotRequired[Nullable[str]]
+
+
+class TriggeredBy(BaseModel):
+    r"""Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent)."""
+
+    user_id: Optional[str] = None
+
+    user_type: Optional[str] = None
+
+    external_user_id: OptionalNullable[str] = UNSET
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["user_id", "user_type", "external_user_id"])
+        nullable_fields = set(["external_user_id"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
+
+            if val != UNSET_SENTINEL:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
+
+        return m
 
 
 class AgentRunTypedDict(TypedDict):
@@ -58,6 +110,8 @@ class AgentRunTypedDict(TypedDict):
     r"""The tool calls this run stopped for that nobody has answered yet. A run that stopped for approval has status completed; it is finished only when this list is empty. The list empties once a continuation run answers the calls."""
     created_at: datetime
     completed_at: Nullable[datetime]
+    triggered_by: NotRequired[Nullable[TriggeredByTypedDict]]
+    r"""Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent)."""
 
 
 class AgentRun(BaseModel):
@@ -95,11 +149,28 @@ class AgentRun(BaseModel):
 
     completed_at: Nullable[datetime]
 
+    triggered_by: OptionalNullable[TriggeredBy] = UNSET
+    r"""Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent)."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["triggered_by"])
+        nullable_fields = set(
+            [
+                "agent_version",
+                "conversation",
+                "previous_response_id",
+                "metadata",
+                "triggered_by",
+                "gateway_response_id",
+                "gateway_response",
+                "error",
+                "completed_at",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -110,8 +181,17 @@ class AgentRun(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

@@ -21,6 +21,12 @@ createAgentConnectorRequest := components.CreateCreateAgentConnectorRequestWhats
 createAgentConnectorRequest := components.CreateCreateAgentConnectorRequestWeb(components.CreateWebAgentConnectorRequest{/* values here */})
 ```
 
+### CreateSlackAgentConnectorRequest
+
+```go
+createAgentConnectorRequest := components.CreateCreateAgentConnectorRequestSlack(components.CreateSlackAgentConnectorRequest{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -33,5 +39,7 @@ switch createAgentConnectorRequest.Type {
 		// createAgentConnectorRequest.CreateWhatsAppAgentConnectorRequest is populated
 	case components.CreateAgentConnectorRequestTypeWeb:
 		// createAgentConnectorRequest.CreateWebAgentConnectorRequest is populated
+	case components.CreateAgentConnectorRequestTypeSlack:
+		// createAgentConnectorRequest.CreateSlackAgentConnectorRequest is populated
 }
 ```

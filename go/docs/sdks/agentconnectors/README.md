@@ -9,7 +9,9 @@ Connect saved agents to external messaging channels such as Telegram, including 
 * [ListAgentConnectors](#listagentconnectors) - List connectors for an agent
 * [CreateAgentConnector](#createagentconnector) - Create a connector
 * [SetupWhatsAppAppWebhook](#setupwhatsappappwebhook) - Set up a WhatsApp app webhook (Beta)
+* [SendAgentMessage](#sendagentmessage) - Post a message to a chat channel
 * [GetAgentConnector](#getagentconnector) - Retrieve a connector
+* [UpdateAgentConnectorAccess](#updateagentconnectoraccess) - Change who a connector answers
 * [DeleteAgentConnector](#deleteagentconnector) - Delete a connector
 * [ActivateAgentConnector](#activateagentconnector) - Activate a connector
 
@@ -197,6 +199,65 @@ func main() {
 | apierrors.ErrorEnvelope | 503                     | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
+## SendAgentMessage
+
+Posts a new message, not a reply, to a Slack channel the agent's Slack bot is in. The post starts a thread whose conversation already holds the post, so a reply in that thread reaches the agent, without a mention, with the context of what it said. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="sendAgentMessage" method="post" path="/api/v1/agents/{id}/messages" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentConnectors.SendAgentMessage(ctx, "<id>", operations.SendAgentMessageRequestBody{
+        Target: "<value>",
+        Text: "<value>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentMessage != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `id`                                                                                             | `string`                                                                                         | :heavy_check_mark:                                                                               | The agent ID.                                                                                    |
+| `body`                                                                                           | [operations.SendAgentMessageRequestBody](../../models/operations/sendagentmessagerequestbody.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.SendAgentMessageResponse](../../models/operations/sendagentmessageresponse.md), error**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| apierrors.ErrorEnvelope      | 400, 401, 403, 404, 409, 422 | application/json             |
+| apierrors.ErrorEnvelope      | 502                          | application/json             |
+| apierrors.APIError           | 4XX, 5XX                     | \*/\*                        |
+
 ## GetAgentConnector
 
 Retrieves connector configuration and status without exposing credentials.
@@ -249,6 +310,64 @@ func main() {
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.ErrorEnvelope | 401, 403, 404           | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## UpdateAgentConnectorAccess
+
+Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAgentConnectorAccess" method="post" path="/api/v1/agents/{id}/connectors/{connectorId}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentConnectors.UpdateAgentConnectorAccess(ctx, "<id>", "<id>", operations.UpdateAgentConnectorAccessRequestBody{
+        Access: operations.Access{},
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentConnector != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                            | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                | :heavy_check_mark:                                                                                                   | The context to use for the request.                                                                                  |
+| `id`                                                                                                                 | `string`                                                                                                             | :heavy_check_mark:                                                                                                   | The agent ID.                                                                                                        |
+| `connectorID`                                                                                                        | `string`                                                                                                             | :heavy_check_mark:                                                                                                   | The connector ID.                                                                                                    |
+| `body`                                                                                                               | [operations.UpdateAgentConnectorAccessRequestBody](../../models/operations/updateagentconnectoraccessrequestbody.md) | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `xOnBehalfOf`                                                                                                        | `*string`                                                                                                            | :heavy_minus_sign:                                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                                  |
+| `opts`                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                             | :heavy_minus_sign:                                                                                                   | The options for this request.                                                                                        |
+
+### Response
+
+**[*operations.UpdateAgentConnectorAccessResponse](../../models/operations/updateagentconnectoraccessresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 409 | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## DeleteAgentConnector

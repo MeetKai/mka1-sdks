@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.15.0 — 2026-12-03
+### ⚠️ Breaking changes
+* `sdk.agent_versions.list_agent_versions()`: `response.data[].tools[]` Changed
+* `sdk.agent_versions.rollback_agent_version()`: `response` Changed
+* `sdk.agents.list_agents()`: `response.data[]` Changed
+* `sdk.agents.create_agent()`:
+  * `request` Changed
+  * `response` Changed
+* `sdk.agents.get_agent()`: `response` Changed
+* `sdk.agents.update_agent()`:
+  * `request` Changed
+  * `response` Changed
+* `sdk.agents.restore_agent()`: `response` Changed
+* `sdk.agent_versions.get_agent_version()`: `response.tools[]` Changed
+### Other changes
+* `sdk.agent_connectors.activate_agent_connector()`: `response` Changed
+* `sdk.agent_connectors.get_agent_connector()`: `response` Changed
+* `sdk.agent_connectors.send_agent_message()`: Added
+* `sdk.agent_connectors.create_agent_connector()`:
+  * `request.body.union(slack)` Added
+  * `response` Changed
+* `sdk.agent_connectors.list_agent_connectors()`: `response.data[]` Changed
+* `sdk.agent_connectors.update_agent_connector_access()`: Added
+* `sdk.agent_runs.list_agent_runs()`: `response.data[].triggered_by` Added
+* `sdk.agent_runs.create_agent_run()`: `response.triggered_by` Added
+* `sdk.agent_runs.cancel_agent_run()`: `response.triggered_by` Added
+* `sdk.agent_runs.decide_agent_run_mcp_approval()`: `response.continuation_run.triggered_by` Added
+* `sdk.agent_runs.resume_agent_run_tool_approval()`: `response.continuation_run.triggered_by` Added
+* `sdk.agent_runs.get_agent_run()`: `response.triggered_by` Added
+
 ## v0.14.2 — 2026-12-03
 No SDK method changes.
 

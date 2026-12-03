@@ -21,8 +21,8 @@ from meetkai_mka1.types import (
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, Dict, List, Literal, Union
-from typing_extensions import TypedDict
+from typing import Any, Dict, List, Literal, Optional, Union
+from typing_extensions import NotRequired, TypedDict
 
 
 AgentObject = Literal["agent",]
@@ -35,6 +35,53 @@ AgentConcurrencyOverflow = Union[
     ],
     UnrecognizedStr,
 ]
+
+
+AgentComputerOwner = Union[
+    Literal[
+        "caller",
+        "agent",
+    ],
+    UnrecognizedStr,
+]
+
+
+class ComputerRunAsTypedDict(TypedDict):
+    r"""The account runs execute as when computer_owner is agent; null otherwise."""
+
+    user_id: NotRequired[str]
+    user_type: NotRequired[str]
+
+
+class ComputerRunAs(BaseModel):
+    r"""The account runs execute as when computer_owner is agent; null otherwise."""
+
+    user_id: Optional[str] = None
+
+    user_type: Optional[str] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["user_id", "user_type"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
 
 
 class AgentTypedDict(TypedDict):
@@ -52,6 +99,9 @@ class AgentTypedDict(TypedDict):
     fallback_models: List[str]
     max_concurrent_runs: Nullable[int]
     concurrency_overflow: AgentConcurrencyOverflow
+    computer_owner: AgentComputerOwner
+    computer_run_as: Nullable[ComputerRunAsTypedDict]
+    r"""The account runs execute as when computer_owner is agent; null otherwise."""
     text: Nullable[AgentTextConfigurationTypedDict]
     reasoning: Nullable[AgentReasoningConfigurationTypedDict]
     metadata: Dict[str, str]
@@ -94,6 +144,11 @@ class Agent(BaseModel):
     max_concurrent_runs: Nullable[int]
 
     concurrency_overflow: AgentConcurrencyOverflow
+
+    computer_owner: AgentComputerOwner
+
+    computer_run_as: Nullable[ComputerRunAs]
+    r"""The account runs execute as when computer_owner is agent; null otherwise."""
 
     text: Nullable[AgentTextConfiguration]
 

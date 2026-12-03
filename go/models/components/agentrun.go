@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
@@ -76,6 +77,34 @@ func (e *AgentRunStatus) IsExact() bool {
 	return false
 }
 
+// TriggeredBy - Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
+type TriggeredBy struct {
+	UserID         *string                                   `json:"user_id,omitzero"`
+	UserType       *string                                   `json:"user_type,omitzero"`
+	ExternalUserID optionalnullable.OptionalNullable[string] `json:"external_user_id,omitzero"`
+}
+
+func (t *TriggeredBy) GetUserID() *string {
+	if t == nil {
+		return nil
+	}
+	return t.UserID
+}
+
+func (t *TriggeredBy) GetUserType() *string {
+	if t == nil {
+		return nil
+	}
+	return t.UserType
+}
+
+func (t *TriggeredBy) GetExternalUserID() optionalnullable.OptionalNullable[string] {
+	if t == nil {
+		return nil
+	}
+	return t.ExternalUserID
+}
+
 type AgentRun struct {
 	Object  AgentRunObject `json:"object"`
 	ID      string         `json:"id"`
@@ -89,9 +118,11 @@ type AgentRun struct {
 	Conversation       any               `json:"conversation"`
 	PreviousResponseID *string           `json:"previous_response_id"`
 	Metadata           map[string]string `json:"metadata"`
-	GatewayResponseID  *string           `json:"gateway_response_id"`
-	GatewayResponse    any               `json:"gateway_response"`
-	Error              any               `json:"error"`
+	// Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
+	TriggeredBy       optionalnullable.OptionalNullable[TriggeredBy] `json:"triggered_by,omitzero"`
+	GatewayResponseID *string                                        `json:"gateway_response_id"`
+	GatewayResponse   any                                            `json:"gateway_response"`
+	Error             any                                            `json:"error"`
 	// The tool calls this run stopped for that nobody has answered yet. A run that stopped for approval has status completed; it is finished only when this list is empty. The list empties once a continuation run answers the calls.
 	PendingApprovals []AgentRunPendingApproval `json:"pending_approvals"`
 	CreatedAt        time.Time                 `json:"created_at"`
@@ -170,6 +201,13 @@ func (a *AgentRun) GetMetadata() map[string]string {
 		return nil
 	}
 	return a.Metadata
+}
+
+func (a *AgentRun) GetTriggeredBy() optionalnullable.OptionalNullable[TriggeredBy] {
+	if a == nil {
+		return nil
+	}
+	return a.TriggeredBy
 }
 
 func (a *AgentRun) GetGatewayResponseID() *string {

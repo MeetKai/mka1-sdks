@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 1b178d9545a26472693e83ef920bc6da
+  docChecksum: d008c610bc8292117325a699db203363
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.58.2
-  configChecksum: e67a3deddf8728463491516be7005142
+  releaseVersion: 0.59.0
+  configChecksum: 6b38f6982f75f1be978d2c24993ae0b1
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 43f394d7-ec12-49fc-a3f6-3eaa1b9ecb71
-  pristine_commit_hash: 8b2412f16ea3fa903158a8deb48cd874d0f59a5f
-  pristine_tree_hash: eec517f17ac2d853e9a077759a0b99be067bb0dc
+  generation_id: 81ae00ee-93af-459e-a40a-f5268f60d8b4
+  pristine_commit_hash: b2edd152bdaf0f304019eafa3f61a6ceb346752c
+  pristine_tree_hash: b9012ea6112a6d4925f5a868ee3ef67231725770
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -91,12 +91,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:4b34ee5fb7cf18e84a20c4f94e723a4f5e6670a4
-    pristine_git_object: 8c16f02154309950b6b0f199ed7105deced11311
+    last_write_checksum: sha1:ba8eb515af35bc0ace0aa7734926c5848bf74534
+    pristine_git_object: dffdeec1e0db4db6fd7c694905b6a5d34237ad73
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:81f386feb28dc94d8f944ad618af4a3aaf124cb6
-    pristine_git_object: f9d978aecd94297814f50317874adfd9b3d5c98a
+    last_write_checksum: sha1:32dfb1f8e3ee08ee8c3708d80eafb81a8c0c985f
+    pristine_git_object: 36b12d0007780a0665be3235cac013d1e305ce52
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -121,10 +121,18 @@ trackedFiles:
     id: e625866498b5
     last_write_checksum: sha1:2f237fc6d489038c94079da4a2c96814550c2a16
     pristine_git_object: f2f19f60cc65969d0157b36625e2363e008f5079
+  src/funcs/agentConnectorsSendAgentMessage.ts:
+    id: d7626fad6e61
+    last_write_checksum: sha1:d003a3ba9aefe5565cd77494242f1d636991862a
+    pristine_git_object: 8ec913737ea23d6550ea48b6d5b4caa003346c25
   src/funcs/agentConnectorsSetupWhatsAppAppWebhook.ts:
     id: 182430fbcd23
     last_write_checksum: sha1:05428d6d80a435c70cf009ae9d6bac6627abc5b2
     pristine_git_object: d9cbbc28a5df4a87b1903ec4b947672a95e71ee7
+  src/funcs/agentConnectorsUpdateAgentConnectorAccess.ts:
+    id: b91511795cbf
+    last_write_checksum: sha1:fa06e230b7f9d2a699bb918723d8c46020f74aff
+    pristine_git_object: 4ce52db8560bca97f09436914436fcb96abce455
   src/funcs/agentRunsCancelAgentRun.ts:
     id: a029ab417f50
     last_write_checksum: sha1:843611a20b17bd8113ad9739c28b99cc8896473a
@@ -2699,8 +2707,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:4f9aeeaf4e7a4fc7524adf2c3b60bde842aacff9
-    pristine_git_object: 1a276abd3a1d8a1a6cab3bc873ceef539ccaf396
+    last_write_checksum: sha1:3a28e397fa9070908f8df263efab6a7a2a2438d3
+    pristine_git_object: 5c42577ec04377f2b7d39b7f88ad807a4bb4712d
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2775,8 +2783,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:090dbe12dd14afb7aebe0082a9b41b15aeb166eb
-    pristine_git_object: d9a653e3af45a19fd7effb2f781958a273080f9d
+    last_write_checksum: sha1:3fb8c56773bd77511d0c0b5332b8b428adaa7f21
+    pristine_git_object: 039b81f973dfdbc7d11edbe4fdd2a5bea59aba9f
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2791,8 +2799,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:4ddba81cc8268733bdc8c6ddd7ded7603f8cf94f
-    pristine_git_object: dc858198cf846761daf4648288f78f303bd06282
+    last_write_checksum: sha1:4a6b1c6b578075fc2e5a2518e6a746654d0c18cc
+    pristine_git_object: c8cc3dba73cd12e3352a557891a0fb0b525dcf2c
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -2821,10 +2829,18 @@ trackedFiles:
     id: f911b2ecef01
     last_write_checksum: sha1:5d38f3f92c926f3935084b7d85fd291fe1c3ead3
     pristine_git_object: b4cd5c5c69140a154b2f464ba3bd69d1b4d96f03
+  src/mcp-server/tools/agentConnectorsSendAgentMessage.ts:
+    id: 744bf246e8ed
+    last_write_checksum: sha1:93fa7762e67398be4a1c38a4272984aa8b716d14
+    pristine_git_object: 658774b24092903480bfa8a6a8d7279ecc940c1f
   src/mcp-server/tools/agentConnectorsSetupWhatsAppAppWebhook.ts:
     id: cd60044fe870
     last_write_checksum: sha1:cb127cf07651bec56eebdf2c5c0719a94d625f02
     pristine_git_object: 47fb7a3e8cfcd68c2368e4ac3406a05af44aa205
+  src/mcp-server/tools/agentConnectorsUpdateAgentConnectorAccess.ts:
+    id: e909fd3e88bc
+    last_write_checksum: sha1:8be4951b40c541b00c90e461036f63196b51db89
+    pristine_git_object: 6ecbbfb8d746f951da6a15a601b11e19ddc7ebf4
   src/mcp-server/tools/agentRunsCancelAgentRun.ts:
     id: 4b9a56d773f9
     last_write_checksum: sha1:8e108cd0f15b66688fb26789bde46aa695153c53
@@ -5275,16 +5291,16 @@ trackedFiles:
     pristine_git_object: c9e1d41806a2d541ba4fcafe9937d2557dd2e6e9
   src/models/components/agent.ts:
     id: 36834e0e0bfa
-    last_write_checksum: sha1:a765e71d546d2a64bedb50351e87a06726eeb50c
-    pristine_git_object: c5ab7494384eef4aa0750ae4f168c362a8458c78
+    last_write_checksum: sha1:f7efffed8599c8277160534f51a7925acf2edb2b
+    pristine_git_object: e50542e0f0f6036c4df5f61c5add5919918447db
   src/models/components/agentcompactioncontextmanagement.ts:
     id: 11e6f19e75af
     last_write_checksum: sha1:a0c792d0b1e19323905ff9eb60620018f1b85da2
     pristine_git_object: 224664138aa8322859e051ca1ddce9b2ac6433bc
   src/models/components/agentconnector.ts:
     id: 7c062353d2e4
-    last_write_checksum: sha1:337dd6e03936fcdd65cff2cc52c0c486377124e6
-    pristine_git_object: eb084a1a18a5c60c751a936ec3ecfb227e6d0e8a
+    last_write_checksum: sha1:b4ee7b215fe9a83722a84087d4dab66c6231489c
+    pristine_git_object: 22743932ebf056eecd51c7696a01d9ad3604bae2
   src/models/components/agentconnectordeleted.ts:
     id: 29eeb8444c89
     last_write_checksum: sha1:65f0ea2ec3ca4ac2dce83f6d8d0061972f8c3a70
@@ -5301,14 +5317,18 @@ trackedFiles:
     id: ce583f66a465
     last_write_checksum: sha1:6143a1f809d6c4d9f258b7822808f9b1e5f20620
     pristine_git_object: 4d910b9d8a1bb72822563412417dd261436bac89
+  src/models/components/agentmessage.ts:
+    id: c9faadccfaa2
+    last_write_checksum: sha1:b3a6dc1ee84cf4a610c5711b179898456999f4db
+    pristine_git_object: d7296c64a73a564961b4904bce4372948049510c
   src/models/components/agentreasoningconfiguration.ts:
     id: 419163865b8d
     last_write_checksum: sha1:3b8095385b0ffd264e7f5a227f3e6ddbaf56458a
     pristine_git_object: 391b2666405880cc925ba625330c836bba8fbf63
   src/models/components/agentrun.ts:
     id: 88592e52d04e
-    last_write_checksum: sha1:2360951b3ffdde014467a336280be1092ac1bb2c
-    pristine_git_object: 5c5e2269fda25dbf46f1ce6d26fbca081b702e61
+    last_write_checksum: sha1:56de1ef888d75722398d8805e5b199bf58cf5bad
+    pristine_git_object: 7e4121a52e5885467e6e0429bf736adc3f8ca9dc
   src/models/components/agentrunapprovaldecision.ts:
     id: 5c5532ce0c21
     last_write_checksum: sha1:9c21776f442f17ea404cd6c0ca313caaeb55c6a5
@@ -6163,12 +6183,12 @@ trackedFiles:
     pristine_git_object: eca8692533d4aa59acc7f6b0327d06c99e7219ec
   src/models/components/createagentconnectorrequest.ts:
     id: 6f6a78837baf
-    last_write_checksum: sha1:36b580c32a9b550e33440ec47d4382a5e7e70203
-    pristine_git_object: 46f680f7ac8632c3105d89f777c1a91984883471
+    last_write_checksum: sha1:0c8de9467e326891cb092d3fe18b5f1a515be255
+    pristine_git_object: 8f3013866aa8fe86d97c28f5be230036fe2fabbf
   src/models/components/createagentrequest.ts:
     id: ca59b7d3ab77
-    last_write_checksum: sha1:0fc959a035773180a07b0f0d17bdb19448abf9e2
-    pristine_git_object: 62f5119008b26613b601435ea752c55ece1dda8a
+    last_write_checksum: sha1:84dcbcbb290b97193f3f5f7879f04366cb89a49f
+    pristine_git_object: fba9511307984e7f1f376a312a3dd8d215ed6723
   src/models/components/createagentrunrequest.ts:
     id: 2d0fa91b2e2f
     last_write_checksum: sha1:36a69144da65e69e62b5412da1acf25e05120bb9
@@ -6305,6 +6325,10 @@ trackedFiles:
     id: 34144abbb1ad
     last_write_checksum: sha1:42c9018011cdde7c5dd0eeedfeb84c74f775c12a
     pristine_git_object: 5dbc439e1ec28724c9e034c38b8055fa98617858
+  src/models/components/createslackagentconnectorrequest.ts:
+    id: dc60186f2bc5
+    last_write_checksum: sha1:778aa252452d4e0d90c6dd1407de05cab1190619
+    pristine_git_object: 37b75b53c9234ffcdd8208d73b2b7ee080b3e680
   src/models/components/createsupportcaserequest.ts:
     id: d9140b801b96
     last_write_checksum: sha1:9df1ae3559a12a0fe70370b9148ef8b0bf344875
@@ -7231,8 +7255,8 @@ trackedFiles:
     pristine_git_object: e65e585ecd91aaadf7c225cfe499f34924b4e56b
   src/models/components/index.ts:
     id: 0aa842dce54d
-    last_write_checksum: sha1:cf515e22a4f887c7d39310ab363563e7ff5c684b
-    pristine_git_object: 6cdf431e42f4af9434444c125ee5e6f28a6e904c
+    last_write_checksum: sha1:f0abc862810d42d5d907c3a8cd6dd512c3268f39
+    pristine_git_object: 3d1e0eb5c3e0de53dbf9e122b1c529944bc41a6a
   src/models/components/inferencemetricsreport.ts:
     id: 8beea85186cc
     last_write_checksum: sha1:00b794fc1832a8de5316af95152917c2d435d8e3
@@ -9019,8 +9043,8 @@ trackedFiles:
     pristine_git_object: fc2496db9774d4c0751d7ef2d6fa04004271afd2
   src/models/components/tooldefinition.ts:
     id: e402d1078b0c
-    last_write_checksum: sha1:48dcdd583df6bf2f9400553be455378bb4c8abd2
-    pristine_git_object: 9e04f8053f845c42e1b7cbd4dac3c9b8d649449c
+    last_write_checksum: sha1:9406e9625197ae2eeaf7d11954a2e4c2607c8be6
+    pristine_git_object: 6e2df04d5c2b7a5dcee6fcb0e3b4b6a7f806d159
   src/models/components/toolpolicy.ts:
     id: d647f989f261
     last_write_checksum: sha1:6bb68b40957417209bccc07e0682d69cc41cf91e
@@ -9051,8 +9075,8 @@ trackedFiles:
     pristine_git_object: db9ab2c6c0dd25c17dfa9701bdf10afbb8324aa2
   src/models/components/updateagentrequest.ts:
     id: f0205e8c12f4
-    last_write_checksum: sha1:ae272e19f32d3d9964f5f36a1b1a50fc9435aef6
-    pristine_git_object: 0da6561fd8eebbb5f67318bc652b9aadb863ffa1
+    last_write_checksum: sha1:5d225cb729d5862ae80f5ce753705ec7e4352a21
+    pristine_git_object: e416b522aea96fedf05740a991d6355b56fa302e
   src/models/components/updateagentschedulerequest.ts:
     id: d227a8416a4b
     last_write_checksum: sha1:f1dae533347ee04478bebed57c49eda0726981ff
@@ -11183,8 +11207,8 @@ trackedFiles:
     pristine_git_object: 16576cdd8d2843cf7e056edfa06c44fc38bb81e5
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:e0a16f11d4069b3315ceb0e6dfb8fcb729d8b066
-    pristine_git_object: 7a2306fd7c676c9d692a8967ee43b31b6adc2a7b
+    last_write_checksum: sha1:15e31ca53386b544342ac6425c5320afad74ecfc
+    pristine_git_object: 30bff3be2b11a3275809a1559927e3ed805d809f
   src/models/operations/inviteclusterorgmembers.ts:
     id: fa38bd0dbee8
     last_write_checksum: sha1:d27ebc30bb0f45d27017a7b1401d13f5bd63aa12
@@ -11861,6 +11885,10 @@ trackedFiles:
     id: 55abbb839651
     last_write_checksum: sha1:39663a520292c2a6d2352ac6eda14ddba4d7431c
     pristine_git_object: b1279c4ea0a7b393d6d6f1574acf85dbf3fe273a
+  src/models/operations/sendagentmessage.ts:
+    id: 53e00e59d86b
+    last_write_checksum: sha1:caaa6acfcc99c6b7dc74d561a515a85ac444e08b
+    pristine_git_object: c747ee9962ec60fedd775d97115febc90f2cafdb
   src/models/operations/sendhttprequest.ts:
     id: 4eb510a04219
     last_write_checksum: sha1:cd1d69108451422c35dff41b4a7566aaede4afa2
@@ -12089,6 +12117,10 @@ trackedFiles:
     id: 63dec61692a8
     last_write_checksum: sha1:8495786e91ac077b3ca956d68f93f46478cf6f5b
     pristine_git_object: 54dcb75be92f48e12a20e981cb59bd522975732d
+  src/models/operations/updateagentconnectoraccess.ts:
+    id: 625d942f0c18
+    last_write_checksum: sha1:fe9a26766da3e91ea2c30ffc922b0bf0948f3912
+    pristine_git_object: 67acab180cb540701da49461b108682737527f2e
   src/models/operations/updateagentschedule.ts:
     id: 75e989270920
     last_write_checksum: sha1:9ae8eda4fbc2c59ebe81c12a484dd84ba820b05a
@@ -12317,10 +12349,18 @@ trackedFiles:
     id: 9b9264ffc163
     last_write_checksum: sha1:83dfcee0e8f6e45a4f2f859a4c7a239e7ae4822a
     pristine_git_object: c90bcb508da65a0ef43defcee6b4cbb4720816fb
+  src/react-query/agentConnectorsSendAgentMessage.ts:
+    id: be6577ba3c68
+    last_write_checksum: sha1:ff47e87898af252bf20443d785a7e6395d4e8ee4
+    pristine_git_object: c2015376d2d558ace1ed4cebd99bfeff87bedf59
   src/react-query/agentConnectorsSetupWhatsAppAppWebhook.ts:
     id: 36fa92162543
     last_write_checksum: sha1:5eac9dee73f4157a9cc905f6355af0cf3ba11760
     pristine_git_object: eec15332875b3e0eb5db809472e787de1a836326
+  src/react-query/agentConnectorsUpdateAgentConnectorAccess.ts:
+    id: ad1916e32cdf
+    last_write_checksum: sha1:70258aceaff60f041af562ba8f046515a3b67a5e
+    pristine_git_object: e48f0d281b8a7710de8e6578c3e6131b9b9d8a50
   src/react-query/agentRunsCancelAgentRun.ts:
     id: 0cb4406582fa
     last_write_checksum: sha1:b45e81fbb22671240a0f6c96eb766963511eeed4
@@ -13859,8 +13899,8 @@ trackedFiles:
     pristine_git_object: 6e664d3fa1150796438e89c363280d143c903b28
   src/react-query/index.ts:
     id: 9e975471aa65
-    last_write_checksum: sha1:d469ab1fac0b820ccae1d9afcc545887c76a2d5e
-    pristine_git_object: 63cdc915cc0fccf26ca24c1cafb85a48a0af0cdd
+    last_write_checksum: sha1:72c229349933e294a1d6d06574061cd89481a152
+    pristine_git_object: 57b32fa1b49ae60579d0f99df213ba6bddde3cdd
   src/react-query/llmAudioTranscribe.ts:
     id: a6abde21a9cf
     last_write_checksum: sha1:1a7e3e4da591bb5ae7aa3080e93c600dbf2bdd0e
@@ -16051,12 +16091,12 @@ trackedFiles:
     pristine_git_object: 145e52fceaf02420db4d68c9016387c8caa796da
   src/sdk/agentconnectors.lazy.ts:
     id: 7eb8f4ed86cd
-    last_write_checksum: sha1:2b288f4433473a92ca95b09c243e7ce2e7f63bb8
-    pristine_git_object: 0c442c6a8fc83560ebb48a40e0e9dea85a84dc33
+    last_write_checksum: sha1:f17ec04e6ec3817459177d9ab5aadba1a05fa3bf
+    pristine_git_object: 91ae71d9839a5f27337d357a36cf0274d0949539
   src/sdk/agentconnectors.ts:
     id: 67924fc7829d
-    last_write_checksum: sha1:52198c22d335ba06111aa33988922cad7489ab86
-    pristine_git_object: b2cb7a32aaf19ec8e856f2b6dd5b48c87fdbbfb6
+    last_write_checksum: sha1:38d6d25643e34dee87ffbd042198735e9cf12d83
+    pristine_git_object: abebe862e712d1317e44b7556cd61418b71e33d1
   src/sdk/agentruns.lazy.ts:
     id: ad51be7b2e76
     last_write_checksum: sha1:19a9dc52cf5eba7bf90c4d3c7bed3e24224bf8fe
@@ -20067,7 +20107,7 @@ examples:
           deleted: false
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"object": "agent", "id": "<id>", "name": "<value>", "description": "overproduce even homeschool faithfully drat lovingly mushy step-mother oddly", "model": "Accord", "instructions": "<value>", "tools": [{"type": "web_search_preview_2025_03_11"}], "tool_choice": true, "parallel_tool_calls": true, "max_tool_calls": 934981, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 754726, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 510467, "created_at": "2026-09-11T10:21:01.514Z", "updated_at": "2026-09-25T20:19:06.171Z", "deleted_at": "2026-05-25T23:35:25.434Z", "retention_expires_at": "2026-04-07T04:18:32.790Z", "within_restore_window": false, "can_restore": true}], "first_id": "<id>", "last_id": "<id>", "has_more": false}
+          application/json: {"object": "list", "data": [{"object": "agent", "id": "<id>", "name": "<value>", "description": "overproduce even homeschool faithfully drat lovingly mushy step-mother oddly", "model": "Accord", "instructions": "<value>", "tools": [{"type": "web_search_preview_2025_03_11"}], "tool_choice": true, "parallel_tool_calls": true, "max_tool_calls": 934981, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 754726, "concurrency_overflow": "queue", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 510467, "created_at": "2026-09-11T10:21:01.514Z", "updated_at": "2026-09-25T20:19:06.171Z", "deleted_at": "2026-05-25T23:35:25.434Z", "retention_expires_at": "2026-04-07T04:18:32.790Z", "within_restore_window": false, "can_restore": true}], "first_id": "<id>", "last_id": "<id>", "has_more": false}
         "401":
           application/json: {"error": {"message": "<value>"}}
   createAgent:
@@ -20076,7 +20116,7 @@ examples:
         application/json: {"name": "<value>", "model": "Cruze", "parallel_tool_calls": true}
       responses:
         "201":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "pfft damp while", "model": "Alpine", "instructions": "<value>", "tools": [], "tool_choice": "<value>", "parallel_tool_calls": true, "max_tool_calls": null, "fallback_models": ["<value 1>"], "max_concurrent_runs": 220866, "concurrency_overflow": "reject", "text": {}, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "version": 353432, "created_at": "2024-05-11T04:44:06.029Z", "updated_at": "2024-05-17T05:29:45.553Z", "deleted_at": null, "retention_expires_at": "2024-08-30T01:40:02.440Z", "within_restore_window": true, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "pfft damp while", "model": "Alpine", "instructions": "<value>", "tools": [], "tool_choice": "<value>", "parallel_tool_calls": true, "max_tool_calls": null, "fallback_models": ["<value 1>"], "max_concurrent_runs": 220866, "concurrency_overflow": "reject", "computer_owner": "caller", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>"}, "version": 353432, "created_at": "2024-05-11T04:44:06.029Z", "updated_at": "2024-05-17T05:29:45.553Z", "deleted_at": null, "retention_expires_at": "2024-08-30T01:40:02.440Z", "within_restore_window": true, "can_restore": false}
         "400":
           application/json: {"error": {"message": "<value>"}}
   getAgent:
@@ -20086,7 +20126,7 @@ examples:
           agent_id: "<id>"
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "blah essay er softly whenever troubled", "model": "Expedition", "instructions": "<value>", "tools": [{"type": "function", "name": "<value>", "parameters": {"key": {"key": []}}}], "tool_choice": 1805.06, "parallel_tool_calls": false, "max_tool_calls": 529897, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 477687, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 963394, "created_at": "2026-07-22T15:47:56.188Z", "updated_at": "2026-01-06T20:03:37.793Z", "deleted_at": "2025-08-12T13:18:56.284Z", "retention_expires_at": "2025-06-07T13:04:59.058Z", "within_restore_window": false, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "blah essay er softly whenever troubled", "model": "Expedition", "instructions": "<value>", "tools": [{"type": "function", "name": "<value>", "parameters": {"key": {"key": []}}}], "tool_choice": 1805.06, "parallel_tool_calls": false, "max_tool_calls": 529897, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 477687, "concurrency_overflow": "queue", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 963394, "created_at": "2026-07-22T15:47:56.188Z", "updated_at": "2026-01-06T20:03:37.793Z", "deleted_at": "2025-08-12T13:18:56.284Z", "retention_expires_at": "2025-06-07T13:04:59.058Z", "within_restore_window": false, "can_restore": false}
         "401":
           application/json: {"error": {"message": "<value>"}}
   updateAgent:
@@ -20098,7 +20138,7 @@ examples:
         application/json: {"model": "functionary-pt"}
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": null, "model": "Golf", "instructions": "<value>", "tools": [], "tool_choice": [[]], "parallel_tool_calls": false, "max_tool_calls": 883535, "fallback_models": [], "max_concurrent_runs": null, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {}, "version": 2843, "created_at": "2025-01-30T16:20:17.346Z", "updated_at": "2026-01-17T01:47:55.349Z", "deleted_at": "2026-04-14T18:50:39.745Z", "retention_expires_at": null, "within_restore_window": false, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": null, "model": "Golf", "instructions": "<value>", "tools": [], "tool_choice": [[]], "parallel_tool_calls": false, "max_tool_calls": 883535, "fallback_models": [], "max_concurrent_runs": null, "concurrency_overflow": "queue", "computer_owner": "caller", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {}, "version": 2843, "created_at": "2025-01-30T16:20:17.346Z", "updated_at": "2026-01-17T01:47:55.349Z", "deleted_at": "2026-04-14T18:50:39.745Z", "retention_expires_at": null, "within_restore_window": false, "can_restore": false}
         "400":
           application/json: {"error": {"message": "<value>"}}
   deleteAgent:
@@ -20908,7 +20948,7 @@ examples:
           version: 880902
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "charm phony aw breastplate stupendous neatly authorized stiff phooey", "model": "functionary-pt", "instructions": "<value>", "tools": [], "tool_choice": [], "parallel_tool_calls": true, "max_tool_calls": 722117, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 537859, "concurrency_overflow": "queue", "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 452172, "created_at": "2024-02-02T15:46:15.662Z", "updated_at": "2026-02-21T18:47:55.811Z", "deleted_at": "2026-12-20T03:20:34.617Z", "retention_expires_at": "2025-08-12T11:51:17.687Z", "within_restore_window": false, "can_restore": false}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "charm phony aw breastplate stupendous neatly authorized stiff phooey", "model": "functionary-pt", "instructions": "<value>", "tools": [], "tool_choice": [], "parallel_tool_calls": true, "max_tool_calls": 722117, "fallback_models": ["<value 1>", "<value 2>", "<value 3>"], "max_concurrent_runs": 537859, "concurrency_overflow": "queue", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 452172, "created_at": "2024-02-02T15:46:15.662Z", "updated_at": "2026-02-21T18:47:55.811Z", "deleted_at": "2026-12-20T03:20:34.617Z", "retention_expires_at": "2025-08-12T11:51:17.687Z", "within_restore_window": false, "can_restore": false}
         "401":
           application/json: {"error": {"message": "<value>"}}
   createEvalSchedule:
@@ -25272,7 +25312,7 @@ examples:
           agent_id: "<id>"
       responses:
         "200":
-          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "certainly pish besides tray concerning pessimistic euphonium", "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "file_search"}], "tool_choice": "<value>", "parallel_tool_calls": false, "max_tool_calls": 276151, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 619510, "concurrency_overflow": "reject", "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 659246, "created_at": "2025-05-03T21:28:44.922Z", "updated_at": "2026-02-21T01:55:56.043Z", "deleted_at": "2025-09-15T23:12:25.622Z", "retention_expires_at": "2025-08-15T16:36:50.104Z", "within_restore_window": true, "can_restore": true}
+          application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "certainly pish besides tray concerning pessimistic euphonium", "model": "functionary-pt", "instructions": "<value>", "tools": [{"type": "file_search"}], "tool_choice": "<value>", "parallel_tool_calls": false, "max_tool_calls": 276151, "fallback_models": ["<value 1>", "<value 2>"], "max_concurrent_runs": 619510, "concurrency_overflow": "reject", "computer_owner": "agent", "computer_run_as": {}, "text": {}, "reasoning": {}, "metadata": {"key": "<value>"}, "version": 659246, "created_at": "2025-05-03T21:28:44.922Z", "updated_at": "2026-02-21T01:55:56.043Z", "deleted_at": "2025-09-15T23:12:25.622Z", "retention_expires_at": "2025-08-15T16:36:50.104Z", "within_restore_window": true, "can_restore": true}
         "401":
           application/json: {"error": {"message": "<value>"}}
   listOrgMembers:
@@ -27292,8 +27332,36 @@ examples:
       responses:
         "200":
           application/json: {"object": "labelling.project", "id": "<id>", "name": "<value>", "instructions": "<value>", "status": "active", "source": {"type": "repository"}, "labels_per_item": 2, "review_rule": "sample", "labeller_user_ids": ["<value 1>", "<value 2>", "<value 3>"], "reviewer_user_ids": ["<value 1>", "<value 2>"], "schema_version": 41849, "questions": [], "counts": {"total": 994657, "to_label": 83538, "in_review": 787239, "sent_back": 497427, "accepted": 958667, "excluded": 235482}, "last_export": {"version": 855974, "item_count": 553096, "published_at": "2024-07-24T10:07:10.113Z"}, "my_roles": [], "created_by_user_id": "<id>", "created_at": "2024-03-01T21:23:56.634Z", "updated_at": "2026-07-19T17:25:31.756Z"}
+  sendAgentMessage:
+    speakeasy-default-send-agent-message:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"target": "<value>", "text": "<value>"}
+      responses:
+        "200":
+          application/json: {"object": "agent.message", "id": "<id>", "agent_id": "<id>", "connector_id": "<id>", "status": "sent", "target": "<value>", "channel_id": "<id>", "message_ts": "<value>", "thread_id": "<id>", "created_at": "2026-06-20T05:48:10.335Z", "sent_at": "2025-12-29T10:40:37.126Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  updateAgentConnectorAccess:
+    speakeasy-default-update-agent-connector-access:
+      parameters:
+        path:
+          id: "<id>"
+          connectorId: "<id>"
+      requestBody:
+        application/json: {"access": {}}
+      responses:
+        "200":
+          application/json: {"object": "agent.connector", "id": "<id>", "agent_id": "<id>", "provider": "telegram", "name": "<value>", "status": "<value>", "provider_account_id": "<id>", "provider_account_name": null, "config": "<value>", "credentials_configured": true, "last_error": "<value>", "created_at": "2025-02-22T13:38:02.381Z", "updated_at": "2026-01-13T02:49:19.900Z", "deleted_at": "2025-06-24T02:11:57.759Z", "embed": {"embed_id": "<id>", "iframe_url": "https://frugal-substitution.biz", "iframe_snippet": "<value>"}}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.agentConnectors.activateAgentConnector()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agentVersions.rollbackAgentVersion()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.listAgents()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.createAgent()`: \n  *  `request.createAgentRequest` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.getAgent()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.updateAgent()`: \n  *  `request.updateAgentRequest` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.agents.restoreAgent()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agentConnectors.listAgentConnectors()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `sdk.agentConnectors.getAgentConnector()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.agentConnectors.createAgentConnector()`: \n  *  `request.createAgentConnectorRequest.union(slack)` **Added**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.agentVersions.getAgentVersion()`:  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agentVersions.listAgentVersions()`:  `response.data[].tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agentConnectors.sendAgentMessage()`: **Added**\n* `sdk.agentConnectors.updateAgentConnectorAccess()`: **Added**\n* `sdk.agentRuns.listAgentRuns()`:  `response.data[].triggeredBy` **Added**\n* `sdk.agentRuns.createAgentRun()`:  `response.triggeredBy` **Added**\n* `sdk.agentRuns.cancelAgentRun()`:  `response.triggeredBy` **Added**\n* `sdk.agentRuns.decideAgentRunMcpApproval()`:  `response.continuationRun.triggeredBy` **Added**\n* `sdk.agentRuns.resumeAgentRunToolApproval()`:  `response.continuationRun.triggeredBy` **Added**\n* `sdk.agentRuns.getAgentRun()`:  `response.triggeredBy` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

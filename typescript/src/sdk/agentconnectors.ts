@@ -7,7 +7,9 @@ import { agentConnectorsCreateAgentConnector } from "../funcs/agentConnectorsCre
 import { agentConnectorsDeleteAgentConnector } from "../funcs/agentConnectorsDeleteAgentConnector.js";
 import { agentConnectorsGetAgentConnector } from "../funcs/agentConnectorsGetAgentConnector.js";
 import { agentConnectorsListAgentConnectors } from "../funcs/agentConnectorsListAgentConnectors.js";
+import { agentConnectorsSendAgentMessage } from "../funcs/agentConnectorsSendAgentMessage.js";
 import { agentConnectorsSetupWhatsAppAppWebhook } from "../funcs/agentConnectorsSetupWhatsAppAppWebhook.js";
+import { agentConnectorsUpdateAgentConnectorAccess } from "../funcs/agentConnectorsUpdateAgentConnectorAccess.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
 import * as operations from "../models/operations/index.js";
@@ -66,6 +68,23 @@ export class AgentConnectors extends ClientSDK {
   }
 
   /**
+   * Post a message to a chat channel
+   *
+   * @remarks
+   * Posts a new message, not a reply, to a Slack channel the agent's Slack bot is in. The post starts a thread whose conversation already holds the post, so a reply in that thread reaches the agent, without a mention, with the context of what it said. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.
+   */
+  async sendAgentMessage(
+    request: operations.SendAgentMessageRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentMessage> {
+    return unwrapAsync(agentConnectorsSendAgentMessage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Retrieve a connector
    *
    * @remarks
@@ -76,6 +95,23 @@ export class AgentConnectors extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentConnector> {
     return unwrapAsync(agentConnectorsGetAgentConnector(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Change who a connector answers
+   *
+   * @remarks
+   * Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+   */
+  async updateAgentConnectorAccess(
+    request: operations.UpdateAgentConnectorAccessRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentConnector> {
+    return unwrapAsync(agentConnectorsUpdateAgentConnectorAccess(
       this,
       request,
       options,

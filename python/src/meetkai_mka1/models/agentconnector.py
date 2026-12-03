@@ -6,6 +6,8 @@ from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -13,8 +15,8 @@ from meetkai_mka1.types import (
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, Literal, Union
-from typing_extensions import TypedDict
+from typing import Any, Literal, Optional, Union
+from typing_extensions import NotRequired, TypedDict
 
 
 AgentConnectorObject = Literal["agent.connector",]
@@ -25,9 +27,48 @@ ProviderEnum = Union[
         "telegram",
         "whatsapp",
         "web",
+        "slack",
     ],
     UnrecognizedStr,
 ]
+
+
+class SlackSetupTypedDict(TypedDict):
+    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
+
+    event_request_url: NotRequired[str]
+    interactivity_request_url: NotRequired[str]
+
+
+class SlackSetup(BaseModel):
+    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
+
+    event_request_url: Optional[str] = None
+
+    interactivity_request_url: Optional[str] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["event_request_url", "interactivity_request_url"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
 
 
 class AgentConnectorTypedDict(TypedDict):
@@ -52,6 +93,8 @@ class AgentConnectorTypedDict(TypedDict):
     deleted_at: Nullable[datetime]
     embed: Nullable[AgentConnectorEmbedTypedDict]
     r"""Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL."""
+    slack_setup: NotRequired[Nullable[SlackSetupTypedDict]]
+    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
 
 
 class AgentConnector(BaseModel):
@@ -91,11 +134,25 @@ class AgentConnector(BaseModel):
     embed: Nullable[AgentConnectorEmbed]
     r"""Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL."""
 
+    slack_setup: OptionalNullable[SlackSetup] = UNSET
+    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["slack_setup"])
+        nullable_fields = set(
+            [
+                "name",
+                "provider_account_name",
+                "last_error",
+                "deleted_at",
+                "embed",
+                "slack_setup",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -106,8 +163,17 @@ class AgentConnector(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

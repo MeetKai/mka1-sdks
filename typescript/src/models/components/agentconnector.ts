@@ -24,8 +24,17 @@ export const Provider = {
   Telegram: "telegram",
   Whatsapp: "whatsapp",
   Web: "web",
+  Slack: "slack",
 } as const;
 export type Provider = ClosedEnum<typeof Provider>;
+
+/**
+ * For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+ */
+export type SlackSetup = {
+  eventRequestUrl?: string | undefined;
+  interactivityRequestUrl?: string | undefined;
+};
 
 export type AgentConnector = {
   object: AgentConnectorObject;
@@ -61,6 +70,10 @@ export type AgentConnector = {
    * Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL.
    */
   embed: AgentConnectorEmbed | null;
+  /**
+   * For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+   */
+  slackSetup?: SlackSetup | null | undefined;
 };
 
 /** @internal */
@@ -78,6 +91,58 @@ export const Provider$inboundSchema: z.ZodNativeEnum<typeof Provider> =
 /** @internal */
 export const Provider$outboundSchema: z.ZodNativeEnum<typeof Provider> =
   Provider$inboundSchema;
+
+/** @internal */
+export const SlackSetup$inboundSchema: z.ZodType<
+  SlackSetup,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    event_request_url: z.string().optional(),
+    interactivity_request_url: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "event_request_url": "eventRequestUrl",
+      "interactivity_request_url": "interactivityRequestUrl",
+    });
+  })
+);
+/** @internal */
+export type SlackSetup$Outbound = {
+  event_request_url?: string | undefined;
+  interactivity_request_url?: string | undefined;
+};
+
+/** @internal */
+export const SlackSetup$outboundSchema: z.ZodType<
+  SlackSetup$Outbound,
+  z.ZodTypeDef,
+  SlackSetup
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    eventRequestUrl: z.string().optional(),
+    interactivityRequestUrl: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      eventRequestUrl: "event_request_url",
+      interactivityRequestUrl: "interactivity_request_url",
+    });
+  })
+);
+
+export function slackSetupToJSON(slackSetup: SlackSetup): string {
+  return JSON.stringify(SlackSetup$outboundSchema.parse(slackSetup));
+}
+export function slackSetupFromJSON(
+  jsonString: string,
+): SafeParseResult<SlackSetup, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SlackSetup$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SlackSetup' from JSON`,
+  );
+}
 
 /** @internal */
 export const AgentConnector$inboundSchema: z.ZodType<
@@ -107,6 +172,7 @@ export const AgentConnector$inboundSchema: z.ZodType<
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
     embed: z.nullable(AgentConnectorEmbed$inboundSchema),
+    slack_setup: z.nullable(z.lazy(() => SlackSetup$inboundSchema)).optional(),
   }).transform((v) => {
     return remap$(v, {
       "agent_id": "agentId",
@@ -117,6 +183,7 @@ export const AgentConnector$inboundSchema: z.ZodType<
       "created_at": "createdAt",
       "updated_at": "updatedAt",
       "deleted_at": "deletedAt",
+      "slack_setup": "slackSetup",
     });
   })
 );
@@ -137,6 +204,7 @@ export type AgentConnector$Outbound = {
   updated_at: string;
   deleted_at: string | null;
   embed: AgentConnectorEmbed$Outbound | null;
+  slack_setup?: SlackSetup$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -161,6 +229,7 @@ export const AgentConnector$outboundSchema: z.ZodType<
     updatedAt: z.date().transform(v => v.toISOString()),
     deletedAt: z.nullable(z.date().transform(v => v.toISOString())),
     embed: z.nullable(AgentConnectorEmbed$outboundSchema),
+    slackSetup: z.nullable(z.lazy(() => SlackSetup$outboundSchema)).optional(),
   }).transform((v) => {
     return remap$(v, {
       agentId: "agent_id",
@@ -171,6 +240,7 @@ export const AgentConnector$outboundSchema: z.ZodType<
       createdAt: "created_at",
       updatedAt: "updated_at",
       deletedAt: "deleted_at",
+      slackSetup: "slack_setup",
     });
   })
 );

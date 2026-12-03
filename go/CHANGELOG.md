@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.5.0 — 2026-12-03
+### ⚠️ Breaking changes
+* `Sdk.AgentVersions.ListAgentVersions()`: `response.Data[].Tools[]` Changed
+* `Sdk.AgentVersions.RollbackAgentVersion()`: `response` Changed
+* `Sdk.Agents.ListAgents()`: `response.Data[]` Changed
+* `Sdk.Agents.CreateAgent()`:
+  * `request.Body` Changed
+  * `response` Changed
+* `Sdk.Agents.GetAgent()`: `response` Changed
+* `Sdk.Agents.UpdateAgent()`:
+  * `request.Body` Changed
+  * `response` Changed
+* `Sdk.Agents.RestoreAgent()`: `response` Changed
+* `Sdk.AgentVersions.GetAgentVersion()`: `response.Tools[]` Changed
+### Other changes
+* `Sdk.AgentConnectors.ActivateAgentConnector()`: `response` Changed
+* `Sdk.AgentConnectors.GetAgentConnector()`: `response` Changed
+* `Sdk.AgentConnectors.SendAgentMessage()`: Added
+* `Sdk.AgentConnectors.CreateAgentConnector()`:
+  * `request.Body.union(slack)` Added
+  * `response` Changed
+* `Sdk.AgentConnectors.ListAgentConnectors()`: `response.Data[]` Changed
+* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: Added
+* `Sdk.AgentRuns.ListAgentRuns()`: `response.Data[].TriggeredBy` Added
+* `Sdk.AgentRuns.CreateAgentRun()`: `response.TriggeredBy` Added
+* `Sdk.AgentRuns.CancelAgentRun()`: `response.TriggeredBy` Added
+* `Sdk.AgentRuns.DecideAgentRunMcpApproval()`: `response.ContinuationRun.TriggeredBy` Added
+* `Sdk.AgentRuns.ResumeAgentRunToolApproval()`: `response.ContinuationRun.TriggeredBy` Added
+* `Sdk.AgentRuns.GetAgentRun()`: `response.TriggeredBy` Added
+
 ## v0.4.2 — 2026-12-03
 No SDK method changes.
 

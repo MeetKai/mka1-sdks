@@ -43,5 +43,10 @@ namespace MeetKai.MKA1.Types.Requests
         {
             return Body.CreateWebAgentConnectorRequest;
         }
+
+        public CreateSlackAgentConnectorRequest? GetBodySlack()
+        {
+            return Body.CreateSlackAgentConnectorRequest;
+        }
     }
 }

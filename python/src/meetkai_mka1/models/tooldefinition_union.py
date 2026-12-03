@@ -386,6 +386,21 @@ class ToolDefinitionBrowser(BaseModel):
     type: TypeBrowser
 
 
+TypeMessage = Literal["message",]
+
+
+class ToolDefinitionMessageTypedDict(TypedDict):
+    r"""Lets the model post a new message to a Slack channel the agent's Slack bot is in, through POST /api/v1/agents/{id}/messages as the caller; each run sends it with the running agent's id. The post starts a thread whose conversation already holds the post, and replies in that thread reach the agent without a mention."""
+
+    type: TypeMessage
+
+
+class ToolDefinitionMessage(BaseModel):
+    r"""Lets the model post a new message to a Slack channel the agent's Slack bot is in, through POST /api/v1/agents/{id}/messages as the caller; each run sends it with the running agent's id. The post starts a thread whose conversation already holds the post, and replies in that thread reach the agent without a mention."""
+
+    type: TypeMessage
+
+
 TypeSchedule = Literal["schedule",]
 
 
@@ -1140,16 +1155,17 @@ ToolDefinitionUnionTypedDict = TypeAliasType(
     "ToolDefinitionUnionTypedDict",
     Union[
         ToolDefinitionApprovalTypedDict,
-        ToolDefinitionBrowserTypedDict,
         ToolDefinitionScheduleTypedDict,
+        ToolDefinitionBrowserTypedDict,
+        ToolDefinitionMessageTypedDict,
         ToolDefinitionSleepTypedDict,
         ToolDefinition2TypedDict,
-        FunctionToolReferenceTypedDict,
-        ToolDefinitionShellTypedDict,
         ToolDefinitionCodeInterpreterTypedDict,
         OpenAPIToolSetReferenceTypedDict,
-        ToolDefinitionAgentTypedDict,
+        FunctionToolReferenceTypedDict,
+        ToolDefinitionShellTypedDict,
         ToolDefinition1TypedDict,
+        ToolDefinitionAgentTypedDict,
         ToolDefinitionFileSearchTypedDict,
         ToolDefinitionFunctionTypedDict,
         ToolDefinitionUnion1TypedDict,
@@ -1161,16 +1177,17 @@ ToolDefinitionUnion = TypeAliasType(
     "ToolDefinitionUnion",
     Union[
         ToolDefinitionApproval,
-        ToolDefinitionBrowser,
         ToolDefinitionSchedule,
+        ToolDefinitionBrowser,
+        ToolDefinitionMessage,
         ToolDefinitionSleep,
         ToolDefinition2,
-        FunctionToolReference,
-        ToolDefinitionShell,
         ToolDefinitionCodeInterpreter,
         OpenAPIToolSetReference,
-        ToolDefinitionAgent,
+        FunctionToolReference,
+        ToolDefinitionShell,
         ToolDefinition1,
+        ToolDefinitionAgent,
         ToolDefinitionFileSearch,
         ToolDefinitionFunction,
         ToolDefinitionUnion1,

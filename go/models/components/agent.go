@@ -65,6 +65,56 @@ func (e *AgentConcurrencyOverflow) IsExact() bool {
 	return false
 }
 
+type AgentComputerOwner string
+
+const (
+	AgentComputerOwnerCaller AgentComputerOwner = "caller"
+	AgentComputerOwnerAgent  AgentComputerOwner = "agent"
+)
+
+func (e AgentComputerOwner) ToPointer() *AgentComputerOwner {
+	return &e
+}
+
+// AgentComputerOwnerValues returns every known AgentComputerOwner value in schema order.
+func AgentComputerOwnerValues() []AgentComputerOwner {
+	return []AgentComputerOwner{
+		AgentComputerOwnerCaller,
+		AgentComputerOwnerAgent,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AgentComputerOwner) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "caller", "agent":
+			return true
+		}
+	}
+	return false
+}
+
+// ComputerRunAs - The account runs execute as when computer_owner is agent; null otherwise.
+type ComputerRunAs struct {
+	UserID   *string `json:"user_id,omitzero"`
+	UserType *string `json:"user_type,omitzero"`
+}
+
+func (c *ComputerRunAs) GetUserID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UserID
+}
+
+func (c *ComputerRunAs) GetUserType() *string {
+	if c == nil {
+		return nil
+	}
+	return c.UserType
+}
+
 type Agent struct {
 	Object       AgentObject           `json:"object"`
 	ID           string                `json:"id"`
@@ -74,15 +124,18 @@ type Agent struct {
 	Instructions *string               `json:"instructions"`
 	Tools        []ToolDefinitionUnion `json:"tools"`
 	// Arbitrary JSON value.
-	ToolChoice          any                          `json:"tool_choice"`
-	ParallelToolCalls   bool                         `json:"parallel_tool_calls"`
-	MaxToolCalls        *int64                       `json:"max_tool_calls"`
-	FallbackModels      []string                     `json:"fallback_models"`
-	MaxConcurrentRuns   *int64                       `json:"max_concurrent_runs"`
-	ConcurrencyOverflow AgentConcurrencyOverflow     `json:"concurrency_overflow"`
-	Text                *AgentTextConfiguration      `json:"text"`
-	Reasoning           *AgentReasoningConfiguration `json:"reasoning"`
-	Metadata            map[string]string            `json:"metadata"`
+	ToolChoice          any                      `json:"tool_choice"`
+	ParallelToolCalls   bool                     `json:"parallel_tool_calls"`
+	MaxToolCalls        *int64                   `json:"max_tool_calls"`
+	FallbackModels      []string                 `json:"fallback_models"`
+	MaxConcurrentRuns   *int64                   `json:"max_concurrent_runs"`
+	ConcurrencyOverflow AgentConcurrencyOverflow `json:"concurrency_overflow"`
+	ComputerOwner       AgentComputerOwner       `json:"computer_owner"`
+	// The account runs execute as when computer_owner is agent; null otherwise.
+	ComputerRunAs *ComputerRunAs               `json:"computer_run_as"`
+	Text          *AgentTextConfiguration      `json:"text"`
+	Reasoning     *AgentReasoningConfiguration `json:"reasoning"`
+	Metadata      map[string]string            `json:"metadata"`
 	// Current configuration version. Incremented on every update or rollback.
 	Version            int64      `json:"version"`
 	CreatedAt          time.Time  `json:"created_at"`
@@ -195,6 +248,20 @@ func (a *Agent) GetConcurrencyOverflow() AgentConcurrencyOverflow {
 		return AgentConcurrencyOverflow("")
 	}
 	return a.ConcurrencyOverflow
+}
+
+func (a *Agent) GetComputerOwner() AgentComputerOwner {
+	if a == nil {
+		return AgentComputerOwner("")
+	}
+	return a.ComputerOwner
+}
+
+func (a *Agent) GetComputerRunAs() *ComputerRunAs {
+	if a == nil {
+		return nil
+	}
+	return a.ComputerRunAs
 }
 
 func (a *Agent) GetText() *AgentTextConfiguration {

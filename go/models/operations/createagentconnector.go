@@ -48,6 +48,10 @@ func (c *CreateAgentConnectorRequest) GetBodyWeb() *components.CreateWebAgentCon
 	return c.GetBody().CreateWebAgentConnectorRequest
 }
 
+func (c *CreateAgentConnectorRequest) GetBodySlack() *components.CreateSlackAgentConnectorRequest {
+	return c.GetBody().CreateSlackAgentConnectorRequest
+}
+
 type CreateAgentConnectorResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// Connector created and activated.
