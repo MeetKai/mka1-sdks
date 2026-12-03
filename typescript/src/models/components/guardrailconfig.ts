@@ -33,6 +33,12 @@ import {
   LeakageGuardrail$outboundSchema,
 } from "./leakageguardrail.js";
 import {
+  PiiGuardrail,
+  PiiGuardrail$inboundSchema,
+  PiiGuardrail$Outbound,
+  PiiGuardrail$outboundSchema,
+} from "./piiguardrail.js";
+import {
   PromptInjectionGuardrail,
   PromptInjectionGuardrail$inboundSchema,
   PromptInjectionGuardrail$Outbound,
@@ -45,6 +51,7 @@ export type GuardrailConfig =
   | LeakageGuardrail
   | ClassifierGuardrail
   | GroundednessGuardrail
+  | PiiGuardrail
   | discriminatedUnionTypes.Unknown<"mode">;
 
 /** @internal */
@@ -59,6 +66,7 @@ export const GuardrailConfig$inboundSchema: z.ZodType<
     leakage: LeakageGuardrail$inboundSchema,
     classifier: ClassifierGuardrail$inboundSchema,
     groundedness: GroundednessGuardrail$inboundSchema,
+    pii: PiiGuardrail$inboundSchema,
   })
 );
 /** @internal */
@@ -67,7 +75,8 @@ export type GuardrailConfig$Outbound =
   | PromptInjectionGuardrail$Outbound
   | LeakageGuardrail$Outbound
   | ClassifierGuardrail$Outbound
-  | GroundednessGuardrail$Outbound;
+  | GroundednessGuardrail$Outbound
+  | PiiGuardrail$Outbound;
 
 /** @internal */
 export const GuardrailConfig$outboundSchema: z.ZodType<
@@ -81,6 +90,7 @@ export const GuardrailConfig$outboundSchema: z.ZodType<
     LeakageGuardrail$outboundSchema,
     ClassifierGuardrail$outboundSchema,
     GroundednessGuardrail$outboundSchema,
+    PiiGuardrail$outboundSchema,
   ])
 );
 

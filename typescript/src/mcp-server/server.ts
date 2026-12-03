@@ -618,6 +618,7 @@ import { tool$trackingRunsSearch } from "./tools/trackingRunsSearch.js";
 import { tool$trackingRunsSetTag } from "./tools/trackingRunsSetTag.js";
 import { tool$trackingRunsUpdate } from "./tools/trackingRunsUpdate.js";
 import { tool$usageCosts } from "./tools/usageCosts.js";
+import { tool$usageListRecords } from "./tools/usageListRecords.js";
 import { tool$usageSandbox } from "./tools/usageSandbox.js";
 
 export function createMCPServer(deps: {
@@ -630,7 +631,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.56.3",
+    version: "0.57.0",
   });
 
   const client = new SDKCore({
@@ -697,6 +698,7 @@ export function createMCPServer(deps: {
   tool(tool$sandboxUploadArchive);
   tool(tool$usageSandbox);
   tool(tool$usageCosts);
+  tool(tool$usageListRecords);
   tool(tool$agentsListFunctionTools);
   tool(tool$agentsCreateFunctionTool);
   tool(tool$agentsGetFunctionTool);

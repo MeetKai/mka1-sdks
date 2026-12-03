@@ -1,5 +1,47 @@
 # Changelog
 
+## v0.13.4 — 2026-12-03
+### Other changes
+* `sdk.auth.orgs.get_serviced_by()`: Added
+* `sdk.auth.orgs.update_serviced_by()`: Added
+* `sdk.usage.list_records()`: Added
+* `sdk.llm.fine_tuning.create()`:
+  * `request.pii_masking` Added
+  * `response` Changed
+* `sdk.llm.fine_tuning.list()`: `response.data[]` Changed
+* `sdk.llm.fine_tuning.retrieve()`: `response` Changed
+* `sdk.llm.fine_tuning.cancel()`: `response` Changed
+* `sdk.llm.fine_tuning.pause()`: `response` Changed
+* `sdk.llm.fine_tuning.resume()`: `response` Changed
+* `sdk.llm.vector_stores.create()`:
+  * `request.pii_masking` Added
+  * `response.pii_masking` Added
+* `sdk.llm.vector_stores.list()`: `response.data[].pii_masking` Added
+* `sdk.llm.vector_stores.get()`: `response.pii_masking` Added
+* `sdk.llm.vector_stores.update()`:
+  * `request.pii_masking` Added
+  * `response.pii_masking` Added
+* `sdk.llm.vector_stores.create_file()`: `response.pii_masking_summary` Added
+* `sdk.llm.vector_stores.list_files()`: `response.data[].pii_masking_summary` Added
+* `sdk.llm.vector_stores.get_file()`: `response.pii_masking_summary` Added
+* `sdk.llm.vector_stores.update_file()`: `response.pii_masking_summary` Added
+* `sdk.llm.vector_stores.list_files_in_batch()`: `response.data[].pii_masking_summary` Added
+* `sdk.guardrails.get_guardrails()`: `response` Changed
+* `sdk.guardrails.update_guardrails()`:
+  * `request.guardrails[].union(pii)` Added
+  * `response.guardrails[].union(pii)` Added
+* `sdk.guardrails.list_guardrails_policies()`: `response` Changed
+* `sdk.guardrails.test_guardrails()`: `response` Changed
+* `sdk.guardrails.get_cluster_default_guardrails()`: `response.guardrails[].union(pii)` Added
+* `sdk.guardrails.update_cluster_default_guardrails()`:
+  * `request.guardrails[].union(pii)` Added
+  * `response.guardrails[].union(pii)` Added
+* `sdk.guardrails.reset_cluster_default_guardrails()`: `response.guardrails[].union(pii)` Added
+* `sdk.guardrails.get_guardrails_resource_policy()`: `response.policy.guardrails[].union(pii)` Added
+* `sdk.guardrails.update_guardrails_resource_policy()`:
+  * `request.guardrails[].union(pii)` Added
+  * `response.policy.guardrails[].union(pii)` Added
+
 ## v0.13.3 — 2026-12-02
 ### Other changes
 * `sdk.llm.conversations.create()`: `request.items[]` Changed

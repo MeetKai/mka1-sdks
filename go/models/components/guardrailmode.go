@@ -10,6 +10,7 @@ const (
 	GuardrailModeLeakage         GuardrailMode = "leakage"
 	GuardrailModeClassifier      GuardrailMode = "classifier"
 	GuardrailModeGroundedness    GuardrailMode = "groundedness"
+	GuardrailModePii             GuardrailMode = "pii"
 )
 
 func (e GuardrailMode) ToPointer() *GuardrailMode {
@@ -24,6 +25,7 @@ func GuardrailModeValues() []GuardrailMode {
 		GuardrailModeLeakage,
 		GuardrailModeClassifier,
 		GuardrailModeGroundedness,
+		GuardrailModePii,
 	}
 }
 
@@ -31,7 +33,7 @@ func GuardrailModeValues() []GuardrailMode {
 func (e *GuardrailMode) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "ban_words", "prompt_injection", "leakage", "classifier", "groundedness":
+		case "ban_words", "prompt_injection", "leakage", "classifier", "groundedness", "pii":
 			return true
 		}
 	}

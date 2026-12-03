@@ -73,6 +73,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("metadata")]
         public Dictionary<string, string>? Metadata { get; set; } = null;
 
+        [JsonProperty("pii_masking")]
+        public PiiMaskingSetting? PiiMasking { get; set; } = null;
+
+        [JsonProperty("pii_masking_summary")]
+        public PiiMaskingSummary? PiiMaskingSummary { get; set; } = null;
+
         [JsonProperty("suffix")]
         public string? Suffix { get; set; } = null;
     }

@@ -30,6 +30,18 @@ import {
   Method$Outbound,
   Method$outboundSchema,
 } from "./method.js";
+import {
+  PiiMaskingSetting,
+  PiiMaskingSetting$inboundSchema,
+  PiiMaskingSetting$Outbound,
+  PiiMaskingSetting$outboundSchema,
+} from "./piimaskingsetting.js";
+import {
+  PiiMaskingSummary,
+  PiiMaskingSummary$inboundSchema,
+  PiiMaskingSummary$Outbound,
+  PiiMaskingSummary$outboundSchema,
+} from "./piimaskingsummary.js";
 
 export type FineTuningJobBatchSize = string | number;
 
@@ -63,6 +75,8 @@ export type FineTuningJob = {
   error?: FineTuningError | null | undefined;
   integrations?: Array<IntegrationObject> | null | undefined;
   metadata?: { [k: string]: string } | null | undefined;
+  piiMasking?: PiiMaskingSetting | null | undefined;
+  piiMaskingSummary?: PiiMaskingSummary | null | undefined;
   suffix?: string | null | undefined;
 };
 
@@ -260,6 +274,8 @@ export const FineTuningJob$inboundSchema: z.ZodType<
     integrations: z.nullable(z.array(IntegrationObject$inboundSchema))
       .optional(),
     metadata: z.nullable(z.record(z.string())).optional(),
+    pii_masking: z.nullable(PiiMaskingSetting$inboundSchema).optional(),
+    pii_masking_summary: z.nullable(PiiMaskingSummary$inboundSchema).optional(),
     suffix: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -272,6 +288,8 @@ export const FineTuningJob$inboundSchema: z.ZodType<
       "finished_at": "finishedAt",
       "estimated_finish": "estimatedFinish",
       "trained_tokens": "trainedTokens",
+      "pii_masking": "piiMasking",
+      "pii_masking_summary": "piiMaskingSummary",
     });
   })
 );
@@ -296,6 +314,8 @@ export type FineTuningJob$Outbound = {
   error?: FineTuningError$Outbound | null | undefined;
   integrations?: Array<IntegrationObject$Outbound> | null | undefined;
   metadata?: { [k: string]: string } | null | undefined;
+  pii_masking?: PiiMaskingSetting$Outbound | null | undefined;
+  pii_masking_summary?: PiiMaskingSummary$Outbound | null | undefined;
   suffix?: string | null | undefined;
 };
 
@@ -326,6 +346,8 @@ export const FineTuningJob$outboundSchema: z.ZodType<
     integrations: z.nullable(z.array(IntegrationObject$outboundSchema))
       .optional(),
     metadata: z.nullable(z.record(z.string())).optional(),
+    piiMasking: z.nullable(PiiMaskingSetting$outboundSchema).optional(),
+    piiMaskingSummary: z.nullable(PiiMaskingSummary$outboundSchema).optional(),
     suffix: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -338,6 +360,8 @@ export const FineTuningJob$outboundSchema: z.ZodType<
       finishedAt: "finished_at",
       estimatedFinish: "estimated_finish",
       trainedTokens: "trained_tokens",
+      piiMasking: "pii_masking",
+      piiMaskingSummary: "pii_masking_summary",
     });
   })
 );

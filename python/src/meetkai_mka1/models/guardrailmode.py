@@ -12,6 +12,7 @@ GuardrailMode = Union[
         "leakage",
         "classifier",
         "groundedness",
+        "pii",
     ],
     UnrecognizedStr,
 ]

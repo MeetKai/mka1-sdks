@@ -14,6 +14,12 @@ import {
   FileCounts$Outbound,
   FileCounts$outboundSchema,
 } from "./filecounts.js";
+import {
+  PiiMaskingSetting,
+  PiiMaskingSetting$inboundSchema,
+  PiiMaskingSetting$Outbound,
+  PiiMaskingSetting$outboundSchema,
+} from "./piimaskingsetting.js";
 
 /**
  * Retrieval mode, frozen at creation. 'hybrid' (the default for new stores): vector similarity and full-text keyword search over the chunk text, fused by reciprocal rank fusion. 'vector': vector similarity search only. 'graph': GraphRAG — entities and relations are extracted at ingest and queries traverse the knowledge graph.
@@ -131,6 +137,10 @@ export type VectorStore = {
    * A description for the vector store. Can be used to describe the vector store's purpose.
    */
   description?: string | null | undefined;
+  /**
+   * Optional personal data masking settings applied when files are ingested into this vector store.
+   */
+  piiMasking?: PiiMaskingSetting | null | undefined;
   /**
    * The Unix timestamp (in seconds) for when the vector store was last used.
    */
@@ -263,6 +273,7 @@ export const VectorStore$inboundSchema: z.ZodType<
     last_active_at: z.nullable(z.number().int()),
     metadata: z.record(z.union([z.string(), z.boolean(), z.number()])),
     description: z.nullable(z.string()).optional(),
+    pii_masking: z.nullable(PiiMaskingSetting$inboundSchema).optional(),
     last_used_at: z.nullable(z.number().int()),
   }).transform((v) => {
     return remap$(v, {
@@ -277,6 +288,7 @@ export const VectorStore$inboundSchema: z.ZodType<
       "expires_after": "expiresAfter",
       "expires_at": "expiresAt",
       "last_active_at": "lastActiveAt",
+      "pii_masking": "piiMasking",
       "last_used_at": "lastUsedAt",
     });
   })
@@ -300,6 +312,7 @@ export type VectorStore$Outbound = {
   last_active_at: number | null;
   metadata: { [k: string]: string | boolean | number };
   description?: string | null | undefined;
+  pii_masking?: PiiMaskingSetting$Outbound | null | undefined;
   last_used_at: number | null;
 };
 
@@ -328,6 +341,7 @@ export const VectorStore$outboundSchema: z.ZodType<
     lastActiveAt: z.nullable(z.number().int()),
     metadata: z.record(z.union([z.string(), z.boolean(), z.number()])),
     description: z.nullable(z.string()).optional(),
+    piiMasking: z.nullable(PiiMaskingSetting$outboundSchema).optional(),
     lastUsedAt: z.nullable(z.number().int()),
   }).transform((v) => {
     return remap$(v, {
@@ -342,6 +356,7 @@ export const VectorStore$outboundSchema: z.ZodType<
       expiresAfter: "expires_after",
       expiresAt: "expires_at",
       lastActiveAt: "last_active_at",
+      piiMasking: "pii_masking",
       lastUsedAt: "last_used_at",
     });
   })

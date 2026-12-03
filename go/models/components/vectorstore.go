@@ -292,6 +292,8 @@ type VectorStore struct {
 	Metadata map[string]Metadata `json:"metadata"`
 	// A description for the vector store. Can be used to describe the vector store's purpose.
 	Description optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
+	// Optional personal data masking settings applied when files are ingested into this vector store.
+	PiiMasking optionalnullable.OptionalNullable[PiiMaskingSetting] `json:"pii_masking,omitzero"`
 	// The Unix timestamp (in seconds) for when the vector store was last used.
 	LastUsedAt *int64 `json:"last_used_at"`
 }
@@ -421,6 +423,13 @@ func (v *VectorStore) GetDescription() optionalnullable.OptionalNullable[string]
 		return nil
 	}
 	return v.Description
+}
+
+func (v *VectorStore) GetPiiMasking() optionalnullable.OptionalNullable[PiiMaskingSetting] {
+	if v == nil {
+		return nil
+	}
+	return v.PiiMasking
 }
 
 func (v *VectorStore) GetLastUsedAt() *int64 {

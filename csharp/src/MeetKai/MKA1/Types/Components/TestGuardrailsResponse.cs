@@ -31,6 +31,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("user_input")]
         public string? UserInput { get; set; }
 
+        /// <summary>
+        /// Content after PII placeholder masking when a PII mask rule matched.
+        /// </summary>
+        [JsonProperty("masked_content")]
+        public string? MaskedContent { get; set; }
+
         [JsonProperty("details")]
         public Dictionary<string, object>? Details { get; set; }
     }

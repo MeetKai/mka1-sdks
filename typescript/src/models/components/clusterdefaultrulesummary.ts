@@ -9,6 +9,12 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  ClusterDefaultPiiSummary,
+  ClusterDefaultPiiSummary$inboundSchema,
+  ClusterDefaultPiiSummary$Outbound,
+  ClusterDefaultPiiSummary$outboundSchema,
+} from "./clusterdefaultpiisummary.js";
+import {
   GuardrailInputSource,
   GuardrailInputSource$inboundSchema,
   GuardrailInputSource$outboundSchema,
@@ -55,6 +61,10 @@ export type ClusterDefaultRuleSummary = {
    * The message returned when this guardrail blocks a request
    */
   rejectionMessage?: string | undefined;
+  /**
+   * Personal data masking requirements mandated by the cluster default policy
+   */
+  pii?: ClusterDefaultPiiSummary | undefined;
 };
 
 /** @internal */
@@ -82,6 +92,7 @@ export const ClusterDefaultRuleSummary$inboundSchema: z.ZodType<
       .optional(),
     input_sources: z.array(GuardrailInputSource$inboundSchema),
     rejection_message: z.string().optional(),
+    pii: ClusterDefaultPiiSummary$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "check_output": "checkOutput",
@@ -99,6 +110,7 @@ export type ClusterDefaultRuleSummary$Outbound = {
   output_timing?: string | undefined;
   input_sources: Array<string>;
   rejection_message?: string | undefined;
+  pii?: ClusterDefaultPiiSummary$Outbound | undefined;
 };
 
 /** @internal */
@@ -115,6 +127,7 @@ export const ClusterDefaultRuleSummary$outboundSchema: z.ZodType<
       .optional(),
     inputSources: z.array(GuardrailInputSource$outboundSchema),
     rejectionMessage: z.string().optional(),
+    pii: ClusterDefaultPiiSummary$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       checkOutput: "check_output",

@@ -13,7 +13,9 @@ type TestGuardrailsResponse struct {
 	TriggeredGuardrail *GuardrailMode `json:"triggered_guardrail,omitzero"`
 	RejectionMessage   *string        `json:"rejection_message,omitzero"`
 	UserInput          *string        `json:"user_input,omitzero"`
-	Details            map[string]any `json:"details,omitzero"`
+	// Content after PII placeholder masking when a PII mask rule matched
+	MaskedContent *string        `json:"masked_content,omitzero"`
+	Details       map[string]any `json:"details,omitzero"`
 }
 
 func (t TestGuardrailsResponse) MarshalJSON() ([]byte, error) {
@@ -57,6 +59,13 @@ func (t *TestGuardrailsResponse) GetUserInput() *string {
 		return nil
 	}
 	return t.UserInput
+}
+
+func (t *TestGuardrailsResponse) GetMaskedContent() *string {
+	if t == nil {
+		return nil
+	}
+	return t.MaskedContent
 }
 
 func (t *TestGuardrailsResponse) GetDetails() map[string]any {

@@ -5,6 +5,7 @@ from .banwordsguardrail import BanWordsGuardrail, BanWordsGuardrailTypedDict
 from .classifierguardrail import ClassifierGuardrail, ClassifierGuardrailTypedDict
 from .groundednessguardrail import GroundednessGuardrail, GroundednessGuardrailTypedDict
 from .leakageguardrail import LeakageGuardrail, LeakageGuardrailTypedDict
+from .piiguardrail import PiiGuardrail, PiiGuardrailTypedDict
 from .promptinjectionguardrail import (
     PromptInjectionGuardrail,
     PromptInjectionGuardrailTypedDict,
@@ -26,6 +27,7 @@ GuardrailConfigTypedDict = TypeAliasType(
         LeakageGuardrailTypedDict,
         ClassifierGuardrailTypedDict,
         GroundednessGuardrailTypedDict,
+        PiiGuardrailTypedDict,
     ],
 )
 
@@ -46,6 +48,7 @@ _GUARDRAIL_CONFIG_VARIANTS: dict[str, Any] = {
     "leakage": LeakageGuardrail,
     "classifier": ClassifierGuardrail,
     "groundedness": GroundednessGuardrail,
+    "pii": PiiGuardrail,
 }
 
 
@@ -56,6 +59,7 @@ GuardrailConfig = Annotated[
         LeakageGuardrail,
         ClassifierGuardrail,
         GroundednessGuardrail,
+        PiiGuardrail,
         UnknownGuardrailConfig,
     ],
     BeforeValidator(

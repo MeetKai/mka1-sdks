@@ -110,6 +110,12 @@ namespace MeetKai.MKA1.Types.Components
         public long? ProcessedPageCount { get; set; } = null;
 
         /// <summary>
+        /// Summary of personal data masked during ingestion of this file (counts only, never raw values).
+        /// </summary>
+        [JsonProperty("pii_masking_summary")]
+        public PiiMaskingSummary? PiiMaskingSummary { get; set; } = null;
+
+        /// <summary>
         /// Key-value pairs attached to the file: the caller's attributes, at most 16, and the gateway's own 'filename' and 'purpose'. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
         /// </summary>
         [JsonProperty("attributes")]

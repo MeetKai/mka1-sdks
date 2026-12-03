@@ -5,6 +5,8 @@ from .finetuningerror import FineTuningError, FineTuningErrorTypedDict
 from .integrationobject import IntegrationObject, IntegrationObjectTypedDict
 from .jobstatus import JobStatus
 from .method import Method, MethodTypedDict
+from .piimaskingsetting import PiiMaskingSetting, PiiMaskingSettingTypedDict
+from .piimaskingsummary import PiiMaskingSummary, PiiMaskingSummaryTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -119,6 +121,8 @@ class FineTuningJobTypedDict(TypedDict):
     error: NotRequired[Nullable[FineTuningErrorTypedDict]]
     integrations: NotRequired[Nullable[List[IntegrationObjectTypedDict]]]
     metadata: NotRequired[Nullable[Dict[str, str]]]
+    pii_masking: NotRequired[Nullable[PiiMaskingSettingTypedDict]]
+    pii_masking_summary: NotRequired[Nullable[PiiMaskingSummaryTypedDict]]
     suffix: NotRequired[Nullable[str]]
 
 
@@ -167,6 +171,10 @@ class FineTuningJob(BaseModel):
 
     metadata: OptionalNullable[Dict[str, str]] = UNSET
 
+    pii_masking: OptionalNullable[PiiMaskingSetting] = UNSET
+
+    pii_masking_summary: OptionalNullable[PiiMaskingSummary] = UNSET
+
     suffix: OptionalNullable[str] = UNSET
 
     @model_serializer(mode="wrap")
@@ -185,6 +193,8 @@ class FineTuningJob(BaseModel):
                 "error",
                 "integrations",
                 "metadata",
+                "pii_masking",
+                "pii_masking_summary",
                 "suffix",
             ]
         )
@@ -199,6 +209,8 @@ class FineTuningJob(BaseModel):
                 "error",
                 "integrations",
                 "metadata",
+                "pii_masking",
+                "pii_masking_summary",
                 "suffix",
             ]
         )

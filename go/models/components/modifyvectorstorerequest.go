@@ -48,6 +48,8 @@ type ModifyVectorStoreRequest struct {
 	ExpiresAfter optionalnullable.OptionalNullable[ModifyVectorStoreRequestExpiresAfter] `json:"expires_after,omitzero"`
 	// Set of 16 key-value pairs that can be attached to an object. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
 	Metadata map[string]string `json:"metadata,omitzero"`
+	// Personal data masking settings for newly attached or reprocessed files. Set null to inherit organization/cluster policy only.
+	PiiMasking optionalnullable.OptionalNullable[PiiMaskingSetting] `json:"pii_masking,omitzero"`
 }
 
 func (m ModifyVectorStoreRequest) MarshalJSON() ([]byte, error) {
@@ -87,4 +89,11 @@ func (m *ModifyVectorStoreRequest) GetMetadata() map[string]string {
 		return nil
 	}
 	return m.Metadata
+}
+
+func (m *ModifyVectorStoreRequest) GetPiiMasking() optionalnullable.OptionalNullable[PiiMaskingSetting] {
+	if m == nil {
+		return nil
+	}
+	return m.PiiMasking
 }

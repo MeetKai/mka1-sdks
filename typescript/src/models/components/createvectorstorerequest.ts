@@ -15,6 +15,12 @@ import {
   AutoChunkingStrategy$outboundSchema,
 } from "./autochunkingstrategy.js";
 import {
+  PiiMaskingSetting,
+  PiiMaskingSetting$inboundSchema,
+  PiiMaskingSetting$Outbound,
+  PiiMaskingSetting$outboundSchema,
+} from "./piimaskingsetting.js";
+import {
   StaticChunkingStrategy,
   StaticChunkingStrategy$inboundSchema,
   StaticChunkingStrategy$Outbound,
@@ -103,6 +109,10 @@ export type CreateVectorStoreRequest = {
    * Graph expansion depth for graph-mode queries (1-4, engine default 2). Only valid for graph stores.
    */
   maxHops?: number | undefined;
+  /**
+   * Optional personal data masking settings applied before chunking and embedding files ingested into this store.
+   */
+  piiMasking?: PiiMaskingSetting | null | undefined;
 };
 
 /** @internal */
@@ -231,6 +241,7 @@ export const CreateVectorStoreRequest$inboundSchema: z.ZodType<
     retrieval_mode: RetrievalMode$inboundSchema.optional(),
     extraction_model: z.string().optional(),
     max_hops: z.number().int().optional(),
+    pii_masking: z.nullable(PiiMaskingSetting$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "file_ids": "fileIds",
@@ -241,6 +252,7 @@ export const CreateVectorStoreRequest$inboundSchema: z.ZodType<
       "retrieval_mode": "retrievalMode",
       "extraction_model": "extractionModel",
       "max_hops": "maxHops",
+      "pii_masking": "piiMasking",
     });
   })
 );
@@ -260,6 +272,7 @@ export type CreateVectorStoreRequest$Outbound = {
   retrieval_mode?: string | undefined;
   extraction_model?: string | undefined;
   max_hops?: number | undefined;
+  pii_masking?: PiiMaskingSetting$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -283,6 +296,7 @@ export const CreateVectorStoreRequest$outboundSchema: z.ZodType<
     retrievalMode: RetrievalMode$outboundSchema.optional(),
     extractionModel: z.string().optional(),
     maxHops: z.number().int().optional(),
+    piiMasking: z.nullable(PiiMaskingSetting$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       fileIds: "file_ids",
@@ -293,6 +307,7 @@ export const CreateVectorStoreRequest$outboundSchema: z.ZodType<
       retrievalMode: "retrieval_mode",
       extractionModel: "extraction_model",
       maxHops: "max_hops",
+      piiMasking: "pii_masking",
     });
   })
 );

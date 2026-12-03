@@ -122,6 +122,12 @@ namespace MeetKai.MKA1.Types.Components
         public string? Description { get; set; } = null;
 
         /// <summary>
+        /// Optional personal data masking settings applied when files are ingested into this vector store.
+        /// </summary>
+        [JsonProperty("pii_masking")]
+        public PiiMaskingSetting? PiiMasking { get; set; } = null;
+
+        /// <summary>
         /// The Unix timestamp (in seconds) for when the vector store was last used.
         /// </summary>
         [JsonProperty("last_used_at", NullValueHandling = NullValueHandling.Include)]

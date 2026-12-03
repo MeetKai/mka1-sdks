@@ -3,6 +3,7 @@
 from __future__ import annotations
 from .integrationobject import IntegrationObject, IntegrationObjectTypedDict
 from .method import Method, MethodTypedDict
+from .piimaskingsetting import PiiMaskingSetting, PiiMaskingSettingTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -119,6 +120,8 @@ class CreateFineTuningJobRequestTypedDict(TypedDict):
     r"""External integrations"""
     metadata: NotRequired[Nullable[Dict[str, str]]]
     r"""Up to 16 key-value pairs"""
+    pii_masking: NotRequired[Nullable[PiiMaskingSettingTypedDict]]
+    r"""Optional personal data masking settings applied to training and validation JSONL datasets before staging for training"""
 
 
 class CreateFineTuningJobRequest(BaseModel):
@@ -149,6 +152,9 @@ class CreateFineTuningJobRequest(BaseModel):
     metadata: OptionalNullable[Dict[str, str]] = UNSET
     r"""Up to 16 key-value pairs"""
 
+    pii_masking: OptionalNullable[PiiMaskingSetting] = UNSET
+    r"""Optional personal data masking settings applied to training and validation JSONL datasets before staging for training"""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -163,6 +169,7 @@ class CreateFineTuningJobRequest(BaseModel):
                 "method",
                 "integrations",
                 "metadata",
+                "pii_masking",
             ]
         )
         nullable_fields = set(
@@ -174,6 +181,7 @@ class CreateFineTuningJobRequest(BaseModel):
                 "method",
                 "integrations",
                 "metadata",
+                "pii_masking",
             ]
         )
         exclude_none = current_exclude_none()

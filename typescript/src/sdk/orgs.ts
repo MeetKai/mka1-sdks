@@ -10,6 +10,7 @@ import { authOrgsGetInboundRules } from "../funcs/authOrgsGetInboundRules.js";
 import { authOrgsGetMe } from "../funcs/authOrgsGetMe.js";
 import { authOrgsGetQuota } from "../funcs/authOrgsGetQuota.js";
 import { authOrgsGetRateLimit } from "../funcs/authOrgsGetRateLimit.js";
+import { authOrgsGetServicedBy } from "../funcs/authOrgsGetServicedBy.js";
 import { authOrgsGetSsoPolicy } from "../funcs/authOrgsGetSsoPolicy.js";
 import { authOrgsInviteMember } from "../funcs/authOrgsInviteMember.js";
 import { authOrgsListInvitationHistory } from "../funcs/authOrgsListInvitationHistory.js";
@@ -23,6 +24,7 @@ import { authOrgsUpdateMember } from "../funcs/authOrgsUpdateMember.js";
 import { authOrgsUpdateQuota } from "../funcs/authOrgsUpdateQuota.js";
 import { authOrgsUpdateRateLimit } from "../funcs/authOrgsUpdateRateLimit.js";
 import { authOrgsUpdateRole } from "../funcs/authOrgsUpdateRole.js";
+import { authOrgsUpdateServicedBy } from "../funcs/authOrgsUpdateServicedBy.js";
 import { authOrgsUpdateSsoPolicy } from "../funcs/authOrgsUpdateSsoPolicy.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -421,6 +423,44 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.UpdateOrgInboundRulesResponseBody> {
     return unwrapAsync(authOrgsUpdateInboundRules(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an org's servicing organization and the orgs it services
+   *
+   * @remarks
+   * `servicedBy` is the organization a cluster admin tagged as servicing this one; `servicedOrgs` are the organizations this one services, whose usage records its owners and admins may export. Cluster admins, or owners/admins of the org.
+   */
+  async getServicedBy(
+    security: operations.GetOrgServicedBySecurity,
+    request: operations.GetOrgServicedByRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetOrgServicedByResponseBody> {
+    return unwrapAsync(authOrgsGetServicedBy(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set or clear the organization that services an org (cluster-admin)
+   *
+   * @remarks
+   * An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+   */
+  async updateServicedBy(
+    security: operations.UpdateOrgServicedBySecurity,
+    request: operations.UpdateOrgServicedByRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateOrgServicedByResponseBody> {
+    return unwrapAsync(authOrgsUpdateServicedBy(
       this,
       security,
       request,

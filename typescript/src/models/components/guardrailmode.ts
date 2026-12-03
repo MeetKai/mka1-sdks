@@ -12,6 +12,7 @@ export const GuardrailMode = {
   Leakage: "leakage",
   Classifier: "classifier",
   Groundedness: "groundedness",
+  Pii: "pii",
 } as const;
 export type GuardrailMode = ClosedEnum<typeof GuardrailMode>;
 

@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+)
+
 // ClusterDefaultRuleSummaryOutputTiming - When this guardrail checks model output: once on the finished text (final, the default) or while it streams
 type ClusterDefaultRuleSummaryOutputTiming string
 
@@ -45,6 +49,19 @@ type ClusterDefaultRuleSummary struct {
 	InputSources []GuardrailInputSource `json:"input_sources"`
 	// The message returned when this guardrail blocks a request
 	RejectionMessage *string `json:"rejection_message,omitzero"`
+	// Personal data masking requirements mandated by the cluster default policy
+	Pii *ClusterDefaultPiiSummary `json:"pii,omitzero"`
+}
+
+func (c ClusterDefaultRuleSummary) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ClusterDefaultRuleSummary) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *ClusterDefaultRuleSummary) GetMode() GuardrailMode {
@@ -87,4 +104,11 @@ func (c *ClusterDefaultRuleSummary) GetRejectionMessage() *string {
 		return nil
 	}
 	return c.RejectionMessage
+}
+
+func (c *ClusterDefaultRuleSummary) GetPii() *ClusterDefaultPiiSummary {
+	if c == nil {
+		return nil
+	}
+	return c.Pii
 }

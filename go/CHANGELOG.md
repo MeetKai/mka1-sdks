@@ -1,5 +1,47 @@
 # Changelog
 
+## v0.3.3 — 2026-12-03
+### Other changes
+* `Sdk.Auth.Orgs.GetServicedBy()`: Added
+* `Sdk.Auth.Orgs.UpdateServicedBy()`: Added
+* `Sdk.Usage.ListRecords()`: Added
+* `Sdk.Llm.FineTuning.Create()`:
+  * `request.Request.PiiMasking` Added
+  * `response` Changed
+* `Sdk.Llm.FineTuning.List()`: `response.Data[]` Changed
+* `Sdk.Llm.FineTuning.Retrieve()`: `response` Changed
+* `Sdk.Llm.FineTuning.Cancel()`: `response` Changed
+* `Sdk.Llm.FineTuning.Pause()`: `response` Changed
+* `Sdk.Llm.FineTuning.Resume()`: `response` Changed
+* `Sdk.Llm.VectorStores.Create()`:
+  * `request.Body.PiiMasking` Added
+  * `response.PiiMasking` Added
+* `Sdk.Llm.VectorStores.List()`: `response.Data[].PiiMasking` Added
+* `Sdk.Llm.VectorStores.Get()`: `response.PiiMasking` Added
+* `Sdk.Llm.VectorStores.Update()`:
+  * `request.Body.PiiMasking` Added
+  * `response.PiiMasking` Added
+* `Sdk.Llm.VectorStores.CreateFile()`: `response.PiiMaskingSummary` Added
+* `Sdk.Llm.VectorStores.ListFiles()`: `response.Data[].PiiMaskingSummary` Added
+* `Sdk.Llm.VectorStores.GetFile()`: `response.PiiMaskingSummary` Added
+* `Sdk.Llm.VectorStores.UpdateFile()`: `response.PiiMaskingSummary` Added
+* `Sdk.Llm.VectorStores.ListFilesInBatch()`: `response.Data[].PiiMaskingSummary` Added
+* `Sdk.Guardrails.GetGuardrails()`: `response` Changed
+* `Sdk.Guardrails.UpdateGuardrails()`:
+  * `request.Body.Guardrails[].union(pii)` Added
+  * `response.Guardrails[].union(pii)` Added
+* `Sdk.Guardrails.ListGuardrailsPolicies()`: `response` Changed
+* `Sdk.Guardrails.TestGuardrails()`: `response` Changed
+* `Sdk.Guardrails.GetClusterDefaultGuardrails()`: `response.Guardrails[].union(pii)` Added
+* `Sdk.Guardrails.UpdateClusterDefaultGuardrails()`:
+  * `request.Request.Guardrails[].union(pii)` Added
+  * `response.Guardrails[].union(pii)` Added
+* `Sdk.Guardrails.ResetClusterDefaultGuardrails()`: `response.Guardrails[].union(pii)` Added
+* `Sdk.Guardrails.GetGuardrailsResourcePolicy()`: `response.Policy.Guardrails[].union(pii)` Added
+* `Sdk.Guardrails.UpdateGuardrailsResourcePolicy()`:
+  * `request.Request.Guardrails[].union(pii)` Added
+  * `response.Policy.Guardrails[].union(pii)` Added
+
 ## v0.3.2 — 2026-12-02
 ### Other changes
 * `Sdk.Llm.Conversations.Create()`: `request.Body.Items[]` Changed

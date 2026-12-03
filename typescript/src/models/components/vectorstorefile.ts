@@ -15,6 +15,12 @@ import {
   ChunkingStrategy$outboundSchema,
 } from "./chunkingstrategy.js";
 import {
+  PiiMaskingSummary,
+  PiiMaskingSummary$inboundSchema,
+  PiiMaskingSummary$Outbound,
+  PiiMaskingSummary$outboundSchema,
+} from "./piimaskingsummary.js";
+import {
   VectorStoreFileError,
   VectorStoreFileError$inboundSchema,
   VectorStoreFileError$Outbound,
@@ -91,6 +97,10 @@ export type VectorStoreFile = {
    */
   processedPageCount?: number | null | undefined;
   /**
+   * Summary of personal data masked during ingestion of this file (counts only, never raw values).
+   */
+  piiMaskingSummary?: PiiMaskingSummary | null | undefined;
+  /**
    * Key-value pairs attached to the file: the caller's attributes, at most 16, and the gateway's own 'filename' and 'purpose'. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
    */
   attributes?: { [k: string]: string | boolean | number } | undefined;
@@ -162,6 +172,7 @@ export const VectorStoreFile$inboundSchema: z.ZodType<
     processed_chunk_count: z.nullable(z.number().int()).optional(),
     page_count: z.nullable(z.number().int()).optional(),
     processed_page_count: z.nullable(z.number().int()).optional(),
+    pii_masking_summary: z.nullable(PiiMaskingSummary$inboundSchema).optional(),
     attributes: z.record(z.union([z.string(), z.boolean(), z.number()]))
       .optional(),
   }).transform((v) => {
@@ -175,6 +186,7 @@ export const VectorStoreFile$inboundSchema: z.ZodType<
       "processed_chunk_count": "processedChunkCount",
       "page_count": "pageCount",
       "processed_page_count": "processedPageCount",
+      "pii_masking_summary": "piiMaskingSummary",
     });
   })
 );
@@ -193,6 +205,7 @@ export type VectorStoreFile$Outbound = {
   processed_chunk_count?: number | null | undefined;
   page_count?: number | null | undefined;
   processed_page_count?: number | null | undefined;
+  pii_masking_summary?: PiiMaskingSummary$Outbound | null | undefined;
   attributes?: { [k: string]: string | boolean | number } | undefined;
 };
 
@@ -216,6 +229,7 @@ export const VectorStoreFile$outboundSchema: z.ZodType<
     processedChunkCount: z.nullable(z.number().int()).optional(),
     pageCount: z.nullable(z.number().int()).optional(),
     processedPageCount: z.nullable(z.number().int()).optional(),
+    piiMaskingSummary: z.nullable(PiiMaskingSummary$outboundSchema).optional(),
     attributes: z.record(z.union([z.string(), z.boolean(), z.number()]))
       .optional(),
   }).transform((v) => {
@@ -229,6 +243,7 @@ export const VectorStoreFile$outboundSchema: z.ZodType<
       processedChunkCount: "processed_chunk_count",
       pageCount: "page_count",
       processedPageCount: "processed_page_count",
+      piiMaskingSummary: "pii_masking_summary",
     });
   })
 );

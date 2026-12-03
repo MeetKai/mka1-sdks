@@ -343,6 +343,8 @@ type CreateFineTuningJobRequest struct {
 	Integrations optionalnullable.OptionalNullable[[]IntegrationObject] `json:"integrations,omitzero"`
 	// Up to 16 key-value pairs
 	Metadata optionalnullable.OptionalNullable[map[string]string] `json:"metadata,omitzero"`
+	// Optional personal data masking settings applied to training and validation JSONL datasets before staging for training
+	PiiMasking optionalnullable.OptionalNullable[PiiMaskingSetting] `json:"pii_masking,omitzero"`
 }
 
 func (c CreateFineTuningJobRequest) MarshalJSON() ([]byte, error) {
@@ -417,4 +419,11 @@ func (c *CreateFineTuningJobRequest) GetMetadata() optionalnullable.OptionalNull
 		return nil
 	}
 	return c.Metadata
+}
+
+func (c *CreateFineTuningJobRequest) GetPiiMasking() optionalnullable.OptionalNullable[PiiMaskingSetting] {
+	if c == nil {
+		return nil
+	}
+	return c.PiiMasking
 }

@@ -19,6 +19,12 @@ import {
   Method$Outbound,
   Method$outboundSchema,
 } from "./method.js";
+import {
+  PiiMaskingSetting,
+  PiiMaskingSetting$inboundSchema,
+  PiiMaskingSetting$Outbound,
+  PiiMaskingSetting$outboundSchema,
+} from "./piimaskingsetting.js";
 
 export type HyperparametersBatchSize = string | number;
 
@@ -69,6 +75,10 @@ export type CreateFineTuningJobRequest = {
    * Up to 16 key-value pairs
    */
   metadata?: { [k: string]: string } | null | undefined;
+  /**
+   * Optional personal data masking settings applied to training and validation JSONL datasets before staging for training
+   */
+  piiMasking?: PiiMaskingSetting | null | undefined;
 };
 
 /** @internal */
@@ -252,10 +262,12 @@ export const CreateFineTuningJobRequest$inboundSchema: z.ZodType<
     integrations: z.nullable(z.array(IntegrationObject$inboundSchema))
       .optional(),
     metadata: z.nullable(z.record(z.string())).optional(),
+    pii_masking: z.nullable(PiiMaskingSetting$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "training_file": "trainingFile",
       "validation_file": "validationFile",
+      "pii_masking": "piiMasking",
     });
   })
 );
@@ -270,6 +282,7 @@ export type CreateFineTuningJobRequest$Outbound = {
   method?: Method$Outbound | null | undefined;
   integrations?: Array<IntegrationObject$Outbound> | null | undefined;
   metadata?: { [k: string]: string } | null | undefined;
+  pii_masking?: PiiMaskingSetting$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -290,10 +303,12 @@ export const CreateFineTuningJobRequest$outboundSchema: z.ZodType<
     integrations: z.nullable(z.array(IntegrationObject$outboundSchema))
       .optional(),
     metadata: z.nullable(z.record(z.string())).optional(),
+    piiMasking: z.nullable(PiiMaskingSetting$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       trainingFile: "training_file",
       validationFile: "validation_file",
+      piiMasking: "pii_masking",
     });
   })
 );

@@ -26,6 +26,8 @@
 * [UpdateRateLimit](#updateratelimit) - Set an org's rate limit (cluster-admin)
 * [GetInboundRules](#getinboundrules) - Get an org's inbound IP rules
 * [UpdateInboundRules](#updateinboundrules) - Replace an org's inbound IP rules (org owner/admin, browser session)
+* [GetServicedBy](#getservicedby) - Get an org's servicing organization and the orgs it services
+* [UpdateServicedBy](#updateservicedby) - Set or clear the organization that services an org (cluster-admin)
 
 ## AddMember
 
@@ -1420,3 +1422,128 @@ func main() {
 | apierrors.UpdateOrgInboundRulesGoneError            | 410                                                 | application/json                                    |
 | apierrors.UpdateOrgInboundRulesTooManyRequestsError | 429                                                 | application/json                                    |
 | apierrors.APIError                                  | 4XX, 5XX                                            | \*/\*                                               |
+
+## GetServicedBy
+
+`servicedBy` is the organization a cluster admin tagged as servicing this one; `servicedOrgs` are the organizations this one services, whose usage records its owners and admins may export. Cluster admins, or owners/admins of the org.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getOrgServicedBy" method="get" path="/api/v1/authentication/orgs/{orgId}/serviced-by" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.GetServicedBy(ctx, operations.GetOrgServicedBySecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `security`                                                                                 | [operations.GetOrgServicedBySecurity](../../models/operations/getorgservicedbysecurity.md) | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
+| `orgID`                                                                                    | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
+| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
+| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.GetOrgServicedByResponse](../../models/operations/getorgservicedbyresponse.md), error**
+
+### Errors
+
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| apierrors.GetOrgServicedByBadRequestError      | 400                                            | application/json                               |
+| apierrors.GetOrgServicedByUnauthorizedError    | 401                                            | application/json                               |
+| apierrors.GetOrgServicedByForbiddenError       | 403                                            | application/json                               |
+| apierrors.GetOrgServicedByNotFoundError        | 404                                            | application/json                               |
+| apierrors.GetOrgServicedByConflictError        | 409                                            | application/json                               |
+| apierrors.GetOrgServicedByGoneError            | 410                                            | application/json                               |
+| apierrors.GetOrgServicedByTooManyRequestsError | 429                                            | application/json                               |
+| apierrors.APIError                             | 4XX, 5XX                                       | \*/\*                                          |
+
+## UpdateServicedBy
+
+An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateOrgServicedBy" method="put" path="/api/v1/authentication/orgs/{orgId}/serviced-by" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.UpdateServicedBy(ctx, operations.UpdateOrgServicedBySecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", operations.UpdateOrgServicedByRequestBody{
+        ServicedByOrgID: nil,
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `security`                                                                                             | [operations.UpdateOrgServicedBySecurity](../../models/operations/updateorgservicedbysecurity.md)       | :heavy_check_mark:                                                                                     | The security requirements to use for the request.                                                      |
+| `orgID`                                                                                                | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `body`                                                                                                 | [operations.UpdateOrgServicedByRequestBody](../../models/operations/updateorgservicedbyrequestbody.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `xOnBehalfOf`                                                                                          | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                    |
+| `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.UpdateOrgServicedByResponse](../../models/operations/updateorgservicedbyresponse.md), error**
+
+### Errors
+
+| Error Type                                        | Status Code                                       | Content Type                                      |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| apierrors.UpdateOrgServicedByBadRequestError      | 400                                               | application/json                                  |
+| apierrors.UpdateOrgServicedByUnauthorizedError    | 401                                               | application/json                                  |
+| apierrors.UpdateOrgServicedByForbiddenError       | 403                                               | application/json                                  |
+| apierrors.UpdateOrgServicedByNotFoundError        | 404                                               | application/json                                  |
+| apierrors.UpdateOrgServicedByConflictError        | 409                                               | application/json                                  |
+| apierrors.UpdateOrgServicedByGoneError            | 410                                               | application/json                                  |
+| apierrors.UpdateOrgServicedByTooManyRequestsError | 429                                               | application/json                                  |
+| apierrors.APIError                                | 4XX, 5XX                                          | \*/\*                                             |

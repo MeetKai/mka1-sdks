@@ -69,5 +69,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("metadata")]
         public Dictionary<string, string>? Metadata { get; set; } = null;
+
+        /// <summary>
+        /// Optional personal data masking settings applied to training and validation JSONL datasets before staging for training.
+        /// </summary>
+        [JsonProperty("pii_masking")]
+        public PiiMaskingSetting? PiiMasking { get; set; } = null;
     }
 }

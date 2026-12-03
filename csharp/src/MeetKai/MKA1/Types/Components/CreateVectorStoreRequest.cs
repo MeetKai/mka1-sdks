@@ -94,5 +94,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("max_hops")]
         public long? MaxHops { get; set; }
+
+        /// <summary>
+        /// Optional personal data masking settings applied before chunking and embedding files ingested into this store.
+        /// </summary>
+        [JsonProperty("pii_masking")]
+        public PiiMaskingSetting? PiiMasking { get; set; } = null;
     }
 }

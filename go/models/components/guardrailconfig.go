@@ -17,6 +17,7 @@ const (
 	GuardrailConfigTypeLeakage         GuardrailConfigType = "leakage"
 	GuardrailConfigTypeClassifier      GuardrailConfigType = "classifier"
 	GuardrailConfigTypeGroundedness    GuardrailConfigType = "groundedness"
+	GuardrailConfigTypePii             GuardrailConfigType = "pii"
 	GuardrailConfigTypeUnknown         GuardrailConfigType = "UNKNOWN"
 )
 
@@ -26,6 +27,7 @@ type GuardrailConfig struct {
 	LeakageGuardrail         *LeakageGuardrail         `queryParam:"inline" union:"member"`
 	ClassifierGuardrail      *ClassifierGuardrail      `queryParam:"inline" union:"member"`
 	GroundednessGuardrail    *GroundednessGuardrail    `queryParam:"inline" union:"member"`
+	PiiGuardrail             *PiiGuardrail             `queryParam:"inline" union:"member"`
 	UnknownRaw               json.RawMessage           `json:"-" union:"unknown"`
 
 	Type GuardrailConfigType
@@ -73,6 +75,15 @@ func CreateGuardrailConfigGroundedness(groundedness GroundednessGuardrail) Guard
 	return GuardrailConfig{
 		GroundednessGuardrail: &groundedness,
 		Type:                  typ,
+	}
+}
+
+func CreateGuardrailConfigPii(pii PiiGuardrail) GuardrailConfig {
+	typ := GuardrailConfigTypePii
+
+	return GuardrailConfig{
+		PiiGuardrail: &pii,
+		Type:         typ,
 	}
 }
 
@@ -166,6 +177,15 @@ func (u *GuardrailConfig) UnmarshalJSON(data []byte) (err error) {
 		u.GroundednessGuardrail = groundednessGuardrail
 		u.Type = GuardrailConfigTypeGroundedness
 		return nil
+	case "pii":
+		piiGuardrail := new(PiiGuardrail)
+		if err := utils.UnmarshalJSON(data, &piiGuardrail, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Mode == pii) type PiiGuardrail within GuardrailConfig: %w", string(data), err)
+		}
+
+		u.PiiGuardrail = piiGuardrail
+		u.Type = GuardrailConfigTypePii
+		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
 		u.Type = GuardrailConfigTypeUnknown
@@ -193,6 +213,10 @@ func (u GuardrailConfig) MarshalJSON() ([]byte, error) {
 
 	if u.GroundednessGuardrail != nil {
 		return utils.MarshalJSON(u.GroundednessGuardrail, "", true)
+	}
+
+	if u.PiiGuardrail != nil {
+		return utils.MarshalJSON(u.PiiGuardrail, "", true)
 	}
 
 	if u.UnknownRaw != nil {

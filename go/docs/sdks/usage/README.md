@@ -6,6 +6,7 @@
 
 * [Sandbox](#sandbox) - Get Sandbox Usage
 * [Costs](#costs) - Aggregate cost by dimension
+* [ListRecords](#listrecords) - List usage records
 
 ## Sandbox
 
@@ -110,6 +111,62 @@ func main() {
 ### Response
 
 **[*operations.GetCostsResponse](../../models/operations/getcostsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListRecords
+
+One organization's usage entries in [start_time, end_time), oldest first, with the cost and currency frozen when each was recorded. Page with `after` = the previous page's next_cursor until has_more is false. Export a window once it is final (ended at least 24 hours ago, as /usage/costs reports): a newer window can still gain records, including between pages. Readers: the organization's owners/admins (or a delegated service account), cluster admins (API keys also need read:cluster for another organization), and owners/admins of the organization a cluster admin tagged as servicing it. Requires read:billing on API keys.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listUsageRecords" method="get" path="/api/v1/budgeting/usage/records" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Usage.ListRecords(ctx, operations.ListUsageRecordsRequest{
+        OrgID: "<id>",
+        StartTime: 711076,
+        EndTime: 772590,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
+| `request`                                                                                | [operations.ListUsageRecordsRequest](../../models/operations/listusagerecordsrequest.md) | :heavy_check_mark:                                                                       | The request object to use for the request.                                               |
+| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+
+### Response
+
+**[*operations.ListUsageRecordsResponse](../../models/operations/listusagerecordsresponse.md), error**
 
 ### Errors
 

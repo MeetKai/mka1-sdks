@@ -33,6 +33,12 @@ guardrailConfig := components.CreateGuardrailConfigClassifier(components.Classif
 guardrailConfig := components.CreateGuardrailConfigGroundedness(components.GroundednessGuardrail{/* values here */})
 ```
 
+### PiiGuardrail
+
+```go
+guardrailConfig := components.CreateGuardrailConfigPii(components.PiiGuardrail{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -49,6 +55,8 @@ switch guardrailConfig.Type {
 		// guardrailConfig.ClassifierGuardrail is populated
 	case components.GuardrailConfigTypeGroundedness:
 		// guardrailConfig.GroundednessGuardrail is populated
+	case components.GuardrailConfigTypePii:
+		// guardrailConfig.PiiGuardrail is populated
 	default:
 		// Unknown type - use guardrailConfig.GetUnknownRaw() for raw JSON
 }

@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 from .autochunkingstrategy import AutoChunkingStrategy, AutoChunkingStrategyTypedDict
+from .piimaskingsetting import PiiMaskingSetting, PiiMaskingSettingTypedDict
 from .staticchunkingstrategy import (
     StaticChunkingStrategy,
     StaticChunkingStrategyTypedDict,
 )
 from meetkai_mka1.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -91,6 +95,8 @@ class CreateVectorStoreRequestTypedDict(TypedDict):
     r"""Model used for entity/relation extraction on graph stores (ingest-time triplet extraction and query-entity extraction). Defaults to the auto-configured model, resolved at creation time — same contract as embedding_model. Only valid when retrieval_mode is 'graph'."""
     max_hops: NotRequired[int]
     r"""Graph expansion depth for graph-mode queries (1-4, engine default 2). Only valid for graph stores."""
+    pii_masking: NotRequired[Nullable[PiiMaskingSettingTypedDict]]
+    r"""Optional personal data masking settings applied before chunking and embedding files ingested into this store."""
 
 
 class CreateVectorStoreRequest(BaseModel):
@@ -129,6 +135,9 @@ class CreateVectorStoreRequest(BaseModel):
     max_hops: Optional[int] = None
     r"""Graph expansion depth for graph-mode queries (1-4, engine default 2). Only valid for graph stores."""
 
+    pii_masking: OptionalNullable[PiiMaskingSetting] = UNSET
+    r"""Optional personal data masking settings applied before chunking and embedding files ingested into this store."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -147,8 +156,10 @@ class CreateVectorStoreRequest(BaseModel):
                 "retrieval_mode",
                 "extraction_model",
                 "max_hops",
+                "pii_masking",
             ]
         )
+        nullable_fields = set(["pii_masking"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -159,9 +170,17 @@ class CreateVectorStoreRequest(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

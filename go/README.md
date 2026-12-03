@@ -331,6 +331,8 @@ func main() {
 * [UpdateRateLimit](docs/sdks/orgs/README.md#updateratelimit) - Set an org's rate limit (cluster-admin)
 * [GetInboundRules](docs/sdks/orgs/README.md#getinboundrules) - Get an org's inbound IP rules
 * [UpdateInboundRules](docs/sdks/orgs/README.md#updateinboundrules) - Replace an org's inbound IP rules (org owner/admin, browser session)
+* [GetServicedBy](docs/sdks/orgs/README.md#getservicedby) - Get an org's servicing organization and the orgs it services
+* [UpdateServicedBy](docs/sdks/orgs/README.md#updateservicedby) - Set or clear the organization that services an org (cluster-admin)
 
 ### [Auth.ServiceAccounts](docs/sdks/serviceaccounts/README.md)
 
@@ -1023,6 +1025,7 @@ func main() {
 
 * [Sandbox](docs/sdks/usage/README.md#sandbox) - Get Sandbox Usage
 * [Costs](docs/sdks/usage/README.md#costs) - Aggregate cost by dimension
+* [ListRecords](docs/sdks/usage/README.md#listrecords) - List usage records
 
 </details>
 <!-- End Available Resources and Operations [operations] -->

@@ -48,5 +48,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("rejection_message")]
         public string? RejectionMessage { get; set; }
+
+        /// <summary>
+        /// Personal data masking requirements mandated by the cluster default policy.
+        /// </summary>
+        [JsonProperty("pii")]
+        public ClusterDefaultPiiSummary? Pii { get; set; }
     }
 }

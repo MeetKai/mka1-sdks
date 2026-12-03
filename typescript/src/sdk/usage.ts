@@ -3,6 +3,7 @@
  */
 
 import { usageCosts } from "../funcs/usageCosts.js";
+import { usageListRecords } from "../funcs/usageListRecords.js";
 import { usageSandbox } from "../funcs/usageSandbox.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -38,6 +39,23 @@ export class Usage extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetCostsResponseBody> {
     return unwrapAsync(usageCosts(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List usage records
+   *
+   * @remarks
+   * One organization's usage entries in [start_time, end_time), oldest first, with the cost and currency frozen when each was recorded. Page with `after` = the previous page's next_cursor until has_more is false. Export a window once it is final (ended at least 24 hours ago, as /usage/costs reports): a newer window can still gain records, including between pages. Readers: the organization's owners/admins (or a delegated service account), cluster admins (API keys also need read:cluster for another organization), and owners/admins of the organization a cluster admin tagged as servicing it. Requires read:billing on API keys.
+   */
+  async listRecords(
+    request: operations.ListUsageRecordsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListUsageRecordsResponseBody> {
+    return unwrapAsync(usageListRecords(
       this,
       request,
       options,

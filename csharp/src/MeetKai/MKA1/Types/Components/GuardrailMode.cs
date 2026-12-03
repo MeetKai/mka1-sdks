@@ -20,6 +20,7 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("leakage")] Leakage,
         [JsonProperty("classifier")] Classifier,
         [JsonProperty("groundedness")] Groundedness,
+        [JsonProperty("pii")] Pii,
     }
 
     public static class GuardrailModeExtension

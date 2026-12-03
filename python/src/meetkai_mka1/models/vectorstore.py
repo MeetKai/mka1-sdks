@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .filecounts import FileCounts, FileCountsTypedDict
+from .piimaskingsetting import PiiMaskingSetting, PiiMaskingSettingTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -114,6 +115,8 @@ class VectorStoreTypedDict(TypedDict):
     r"""The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days."""
     description: NotRequired[Nullable[str]]
     r"""A description for the vector store. Can be used to describe the vector store's purpose."""
+    pii_masking: NotRequired[Nullable[PiiMaskingSettingTypedDict]]
+    r"""Optional personal data masking settings applied when files are ingested into this vector store."""
 
 
 class VectorStore(BaseModel):
@@ -178,6 +181,9 @@ class VectorStore(BaseModel):
     description: OptionalNullable[str] = UNSET
     r"""A description for the vector store. Can be used to describe the vector store's purpose."""
 
+    pii_masking: OptionalNullable[PiiMaskingSetting] = UNSET
+    r"""Optional personal data masking settings applied when files are ingested into this vector store."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -190,6 +196,7 @@ class VectorStore(BaseModel):
                 "expires_after",
                 "expires_at",
                 "description",
+                "pii_masking",
             ]
         )
         nullable_fields = set(
@@ -202,6 +209,7 @@ class VectorStore(BaseModel):
                 "expires_at",
                 "last_active_at",
                 "description",
+                "pii_masking",
                 "last_used_at",
             ]
         )

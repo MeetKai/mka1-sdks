@@ -401,6 +401,42 @@ const authOrgsUpdateInboundRules =
       ),
     )) as typeof import("../funcs/authOrgsUpdateInboundRules.js").authOrgsUpdateInboundRules;
 
+let authOrgsGetServicedBy$module:
+  | Promise<typeof import("../funcs/authOrgsGetServicedBy.js")>
+  | undefined;
+const authOrgsGetServicedBy =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsGetServicedBy.js").authOrgsGetServicedBy
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsGetServicedBy$module ??= import(
+        "../funcs/authOrgsGetServicedBy.js"
+      ).catch((error: unknown) => {
+        authOrgsGetServicedBy$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsGetServicedBy(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsGetServicedBy.js").authOrgsGetServicedBy;
+
+let authOrgsUpdateServicedBy$module:
+  | Promise<typeof import("../funcs/authOrgsUpdateServicedBy.js")>
+  | undefined;
+const authOrgsUpdateServicedBy =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsUpdateServicedBy.js").authOrgsUpdateServicedBy
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsUpdateServicedBy$module ??= import(
+        "../funcs/authOrgsUpdateServicedBy.js"
+      ).catch((error: unknown) => {
+        authOrgsUpdateServicedBy$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsUpdateServicedBy(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsUpdateServicedBy.js").authOrgsUpdateServicedBy;
+
 export class Orgs extends ClientSDK {
   /**
    * Add an organization member directly
@@ -793,6 +829,44 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.UpdateOrgInboundRulesResponseBody> {
     return unwrapAsync(authOrgsUpdateInboundRules(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an org's servicing organization and the orgs it services
+   *
+   * @remarks
+   * `servicedBy` is the organization a cluster admin tagged as servicing this one; `servicedOrgs` are the organizations this one services, whose usage records its owners and admins may export. Cluster admins, or owners/admins of the org.
+   */
+  async getServicedBy(
+    security: operations.GetOrgServicedBySecurity,
+    request: operations.GetOrgServicedByRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetOrgServicedByResponseBody> {
+    return unwrapAsync(authOrgsGetServicedBy(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set or clear the organization that services an org (cluster-admin)
+   *
+   * @remarks
+   * An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active, and neither may be the cluster organization; `null` clears the tag.
+   */
+  async updateServicedBy(
+    security: operations.UpdateOrgServicedBySecurity,
+    request: operations.UpdateOrgServicedByRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateOrgServicedByResponseBody> {
+    return unwrapAsync(authOrgsUpdateServicedBy(
       this,
       security,
       request,

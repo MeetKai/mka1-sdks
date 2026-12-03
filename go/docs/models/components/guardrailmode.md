@@ -23,3 +23,4 @@ custom := components.GuardrailMode("custom_value")
 | `GuardrailModeLeakage`         | leakage                        |
 | `GuardrailModeClassifier`      | classifier                     |
 | `GuardrailModeGroundedness`    | groundedness                   |
+| `GuardrailModePii`             | pii                            |

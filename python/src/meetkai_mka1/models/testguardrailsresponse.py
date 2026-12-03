@@ -25,6 +25,8 @@ class TestGuardrailsResponseTypedDict(TypedDict):
     triggered_guardrail: NotRequired[GuardrailMode]
     rejection_message: NotRequired[str]
     user_input: NotRequired[str]
+    masked_content: NotRequired[str]
+    r"""Content after PII placeholder masking when a PII mask rule matched"""
     details: NotRequired[Dict[str, Any]]
 
 
@@ -47,6 +49,9 @@ class TestGuardrailsResponse(BaseModel):
 
     user_input: Optional[str] = None
 
+    masked_content: Optional[str] = None
+    r"""Content after PII placeholder masking when a PII mask rule matched"""
+
     details: Optional[Dict[str, Any]] = None
 
     @model_serializer(mode="wrap")
@@ -55,7 +60,13 @@ class TestGuardrailsResponse(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["triggered_guardrail", "rejection_message", "user_input", "details"]
+            [
+                "triggered_guardrail",
+                "rejection_message",
+                "user_input",
+                "masked_content",
+                "details",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

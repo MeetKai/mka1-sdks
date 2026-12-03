@@ -19,6 +19,10 @@ export type TestGuardrailsResponse = {
   triggeredGuardrail?: GuardrailMode | undefined;
   rejectionMessage?: string | undefined;
   userInput?: string | undefined;
+  /**
+   * Content after PII placeholder masking when a PII mask rule matched
+   */
+  maskedContent?: string | undefined;
   details?: { [k: string]: any } | undefined;
 };
 
@@ -34,12 +38,14 @@ export const TestGuardrailsResponse$inboundSchema: z.ZodType<
     triggered_guardrail: GuardrailMode$inboundSchema.optional(),
     rejection_message: z.string().optional(),
     user_input: z.string().optional(),
+    masked_content: z.string().optional(),
     details: z.record(z.any()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "triggered_guardrail": "triggeredGuardrail",
       "rejection_message": "rejectionMessage",
       "user_input": "userInput",
+      "masked_content": "maskedContent",
     });
   })
 );
@@ -50,6 +56,7 @@ export type TestGuardrailsResponse$Outbound = {
   triggered_guardrail?: string | undefined;
   rejection_message?: string | undefined;
   user_input?: string | undefined;
+  masked_content?: string | undefined;
   details?: { [k: string]: any } | undefined;
 };
 
@@ -65,12 +72,14 @@ export const TestGuardrailsResponse$outboundSchema: z.ZodType<
     triggeredGuardrail: GuardrailMode$outboundSchema.optional(),
     rejectionMessage: z.string().optional(),
     userInput: z.string().optional(),
+    maskedContent: z.string().optional(),
     details: z.record(z.any()).optional(),
   }).transform((v) => {
     return remap$(v, {
       triggeredGuardrail: "triggered_guardrail",
       rejectionMessage: "rejection_message",
       userInput: "user_input",
+      maskedContent: "masked_content",
     });
   })
 );

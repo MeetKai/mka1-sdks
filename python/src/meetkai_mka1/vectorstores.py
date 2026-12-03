@@ -50,6 +50,9 @@ class VectorStores(BaseSDK):
         retrieval_mode: Optional[models.CreateVectorStoreRequestRetrievalMode] = None,
         extraction_model: Optional[str] = None,
         max_hops: Optional[int] = None,
+        pii_masking: OptionalNullable[
+            Union[models.PiiMaskingSetting, models.PiiMaskingSettingTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -73,6 +76,7 @@ class VectorStores(BaseSDK):
         :param retrieval_mode: Retrieval mode, frozen at creation (cannot be changed later). 'hybrid' (default): vector similarity and full-text keyword search over the chunk text, fused by reciprocal rank fusion; the keyword index matches words in their written form in any language. 'vector': vector similarity search only. 'graph': GraphRAG — entities and relations are extracted from every chunk at ingest (metered against your usage) and search traverses the knowledge graph.
         :param extraction_model: Model used for entity/relation extraction on graph stores (ingest-time triplet extraction and query-entity extraction). Defaults to the auto-configured model, resolved at creation time — same contract as embedding_model. Only valid when retrieval_mode is 'graph'.
         :param max_hops: Graph expansion depth for graph-mode queries (1-4, engine default 2). Only valid for graph stores.
+        :param pii_masking: Optional personal data masking settings applied before chunking and embedding files ingested into this store.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -107,6 +111,9 @@ class VectorStores(BaseSDK):
                 retrieval_mode=retrieval_mode,
                 extraction_model=extraction_model,
                 max_hops=max_hops,
+                pii_masking=utils.get_pydantic_model(
+                    pii_masking, OptionalNullable[models.PiiMaskingSetting]
+                ),
             ),
         )
 
@@ -200,6 +207,9 @@ class VectorStores(BaseSDK):
         retrieval_mode: Optional[models.CreateVectorStoreRequestRetrievalMode] = None,
         extraction_model: Optional[str] = None,
         max_hops: Optional[int] = None,
+        pii_masking: OptionalNullable[
+            Union[models.PiiMaskingSetting, models.PiiMaskingSettingTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -223,6 +233,7 @@ class VectorStores(BaseSDK):
         :param retrieval_mode: Retrieval mode, frozen at creation (cannot be changed later). 'hybrid' (default): vector similarity and full-text keyword search over the chunk text, fused by reciprocal rank fusion; the keyword index matches words in their written form in any language. 'vector': vector similarity search only. 'graph': GraphRAG — entities and relations are extracted from every chunk at ingest (metered against your usage) and search traverses the knowledge graph.
         :param extraction_model: Model used for entity/relation extraction on graph stores (ingest-time triplet extraction and query-entity extraction). Defaults to the auto-configured model, resolved at creation time — same contract as embedding_model. Only valid when retrieval_mode is 'graph'.
         :param max_hops: Graph expansion depth for graph-mode queries (1-4, engine default 2). Only valid for graph stores.
+        :param pii_masking: Optional personal data masking settings applied before chunking and embedding files ingested into this store.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -257,6 +268,9 @@ class VectorStores(BaseSDK):
                 retrieval_mode=retrieval_mode,
                 extraction_model=extraction_model,
                 max_hops=max_hops,
+                pii_masking=utils.get_pydantic_model(
+                    pii_masking, OptionalNullable[models.PiiMaskingSetting]
+                ),
             ),
         )
 
@@ -757,6 +771,9 @@ class VectorStores(BaseSDK):
             ]
         ] = UNSET,
         metadata: Optional[Mapping[str, str]] = None,
+        pii_masking: OptionalNullable[
+            Union[models.PiiMaskingSetting, models.PiiMaskingSettingTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -774,6 +791,7 @@ class VectorStores(BaseSDK):
         :param description: A description for the vector store. Set null (or empty) to clear it.
         :param expires_after: The expiration policy for a vector store.
         :param metadata: Set of 16 key-value pairs that can be attached to an object. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+        :param pii_masking: Personal data masking settings for newly attached or reprocessed files. Set null to inherit organization/cluster policy only.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -800,6 +818,9 @@ class VectorStores(BaseSDK):
                     OptionalNullable[models.ModifyVectorStoreRequestExpiresAfter],
                 ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+                pii_masking=utils.get_pydantic_model(
+                    pii_masking, OptionalNullable[models.PiiMaskingSetting]
+                ),
             ),
         )
 
@@ -882,6 +903,9 @@ class VectorStores(BaseSDK):
             ]
         ] = UNSET,
         metadata: Optional[Mapping[str, str]] = None,
+        pii_masking: OptionalNullable[
+            Union[models.PiiMaskingSetting, models.PiiMaskingSettingTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -899,6 +923,7 @@ class VectorStores(BaseSDK):
         :param description: A description for the vector store. Set null (or empty) to clear it.
         :param expires_after: The expiration policy for a vector store.
         :param metadata: Set of 16 key-value pairs that can be attached to an object. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+        :param pii_masking: Personal data masking settings for newly attached or reprocessed files. Set null to inherit organization/cluster policy only.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -925,6 +950,9 @@ class VectorStores(BaseSDK):
                     OptionalNullable[models.ModifyVectorStoreRequestExpiresAfter],
                 ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
+                pii_masking=utils.get_pydantic_model(
+                    pii_masking, OptionalNullable[models.PiiMaskingSetting]
+                ),
             ),
         )
 

@@ -62,6 +62,13 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static GuardrailConfigType Pii
+        {
+            get {
+                return new GuardrailConfigType("pii");
+            }
+        }
+
         public static GuardrailConfigType Unknown
         {
             get {
@@ -91,6 +98,8 @@ namespace MeetKai.MKA1.Types.Components
                     return Classifier;
                 case "groundedness":
                     return Groundedness;
+                case "pii":
+                    return Pii;
                 case "UNKNOWN":
                     return Unknown;
                 default:
@@ -134,6 +143,9 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public GroundednessGuardrail? GroundednessGuardrail { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public PiiGuardrail? PiiGuardrail { get; set; }
 
         public GuardrailConfigType Type { get; set; }
 
@@ -192,6 +204,14 @@ namespace MeetKai.MKA1.Types.Components
             return res;
         }
 
+        public static GuardrailConfig CreatePii(PiiGuardrail pii)
+        {
+            GuardrailConfigType typ = GuardrailConfigType.Pii;
+            GuardrailConfig res = new GuardrailConfig(typ);
+            res.PiiGuardrail = pii;
+            return res;
+        }
+
         public class GuardrailConfigConverter : JsonConverter
         {
             public override bool CanConvert(System.Type objectType) => objectType == typeof(GuardrailConfig);
@@ -244,6 +264,11 @@ namespace MeetKai.MKA1.Types.Components
                     GroundednessGuardrail groundednessGuardrail = ResponseBodyDeserializer.DeserializeNotNull<GroundednessGuardrail>(jo.ToString());
                     return CreateGroundedness(groundednessGuardrail);
                 }
+                if (discriminator == GuardrailConfigType.Pii.ToString())
+                {
+                    PiiGuardrail piiGuardrail = ResponseBodyDeserializer.DeserializeNotNull<PiiGuardrail>(jo.ToString());
+                    return CreatePii(piiGuardrail);
+                }
 
                 return CreateUnknown(jo);
             }
@@ -294,6 +319,12 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.GroundednessGuardrail != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.GroundednessGuardrail));
+                    return;
+                }
+
+                if (res.PiiGuardrail != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.PiiGuardrail));
                     return;
                 }
 

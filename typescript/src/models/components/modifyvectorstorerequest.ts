@@ -7,6 +7,12 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  PiiMaskingSetting,
+  PiiMaskingSetting$inboundSchema,
+  PiiMaskingSetting$Outbound,
+  PiiMaskingSetting$outboundSchema,
+} from "./piimaskingsetting.js";
 
 /**
  * The expiration policy for a vector store.
@@ -42,6 +48,10 @@ export type ModifyVectorStoreRequest = {
    * Set of 16 key-value pairs that can be attached to an object. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
    */
   metadata?: { [k: string]: string } | undefined;
+  /**
+   * Personal data masking settings for newly attached or reprocessed files. Set null to inherit organization/cluster policy only.
+   */
+  piiMasking?: PiiMaskingSetting | null | undefined;
 };
 
 /** @internal */
@@ -106,9 +116,11 @@ export const ModifyVectorStoreRequest$inboundSchema: z.ZodType<
       z.lazy(() => ModifyVectorStoreRequestExpiresAfter$inboundSchema),
     ).optional(),
     metadata: z.record(z.string()).optional(),
+    pii_masking: z.nullable(PiiMaskingSetting$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "expires_after": "expiresAfter",
+      "pii_masking": "piiMasking",
     });
   })
 );
@@ -121,6 +133,7 @@ export type ModifyVectorStoreRequest$Outbound = {
     | null
     | undefined;
   metadata?: { [k: string]: string } | undefined;
+  pii_masking?: PiiMaskingSetting$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -136,9 +149,11 @@ export const ModifyVectorStoreRequest$outboundSchema: z.ZodType<
       z.lazy(() => ModifyVectorStoreRequestExpiresAfter$outboundSchema),
     ).optional(),
     metadata: z.record(z.string()).optional(),
+    piiMasking: z.nullable(PiiMaskingSetting$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       expiresAfter: "expires_after",
+      piiMasking: "pii_masking",
     });
   })
 );

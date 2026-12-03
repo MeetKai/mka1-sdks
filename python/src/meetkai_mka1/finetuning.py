@@ -35,6 +35,9 @@ class FineTuning(BaseSDK):
             ]
         ] = UNSET,
         metadata: OptionalNullable[Mapping[str, str]] = UNSET,
+        pii_masking: OptionalNullable[
+            Union[models.PiiMaskingSetting, models.PiiMaskingSettingTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -55,6 +58,7 @@ class FineTuning(BaseSDK):
         :param method: Fine-tuning method configuration
         :param integrations: External integrations
         :param metadata: Up to 16 key-value pairs
+        :param pii_masking: Optional personal data masking settings applied to training and validation JSONL datasets before staging for training
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -85,6 +89,9 @@ class FineTuning(BaseSDK):
                 integrations, OptionalNullable[List[models.IntegrationObject]]
             ),
             metadata=utils.unmarshal(metadata, OptionalNullable[Dict[str, str]]),
+            pii_masking=utils.get_pydantic_model(
+                pii_masking, OptionalNullable[models.PiiMaskingSetting]
+            ),
         )
 
         req = self._build_request(
@@ -179,6 +186,9 @@ class FineTuning(BaseSDK):
             ]
         ] = UNSET,
         metadata: OptionalNullable[Mapping[str, str]] = UNSET,
+        pii_masking: OptionalNullable[
+            Union[models.PiiMaskingSetting, models.PiiMaskingSettingTypedDict]
+        ] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -199,6 +209,7 @@ class FineTuning(BaseSDK):
         :param method: Fine-tuning method configuration
         :param integrations: External integrations
         :param metadata: Up to 16 key-value pairs
+        :param pii_masking: Optional personal data masking settings applied to training and validation JSONL datasets before staging for training
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -229,6 +240,9 @@ class FineTuning(BaseSDK):
                 integrations, OptionalNullable[List[models.IntegrationObject]]
             ),
             metadata=utils.unmarshal(metadata, OptionalNullable[Dict[str, str]]),
+            pii_masking=utils.get_pydantic_model(
+                pii_masking, OptionalNullable[models.PiiMaskingSetting]
+            ),
         )
 
         req = self._build_request_async(

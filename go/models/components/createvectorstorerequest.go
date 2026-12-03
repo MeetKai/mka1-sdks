@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 )
 
 // CreateVectorStoreRequestExpiresAfter - The expiration policy for a vector store.
@@ -190,6 +191,8 @@ type CreateVectorStoreRequest struct {
 	ExtractionModel *string `json:"extraction_model,omitzero"`
 	// Graph expansion depth for graph-mode queries (1-4, engine default 2). Only valid for graph stores.
 	MaxHops *int64 `json:"max_hops,omitzero"`
+	// Optional personal data masking settings applied before chunking and embedding files ingested into this store.
+	PiiMasking optionalnullable.OptionalNullable[PiiMaskingSetting] `json:"pii_masking,omitzero"`
 }
 
 func (c CreateVectorStoreRequest) MarshalJSON() ([]byte, error) {
@@ -292,4 +295,11 @@ func (c *CreateVectorStoreRequest) GetMaxHops() *int64 {
 		return nil
 	}
 	return c.MaxHops
+}
+
+func (c *CreateVectorStoreRequest) GetPiiMasking() optionalnullable.OptionalNullable[PiiMaskingSetting] {
+	if c == nil {
+		return nil
+	}
+	return c.PiiMasking
 }

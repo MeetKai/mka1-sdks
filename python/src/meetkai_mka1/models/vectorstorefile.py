@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .chunkingstrategy import ChunkingStrategy, ChunkingStrategyTypedDict
+from .piimaskingsummary import PiiMaskingSummary, PiiMaskingSummaryTypedDict
 from .vectorstorefileerror import VectorStoreFileError, VectorStoreFileErrorTypedDict
 from meetkai_mka1.types import (
     BaseModel,
@@ -72,6 +73,8 @@ class VectorStoreFileTypedDict(TypedDict):
     r"""For a file read through the document pipeline (PDF, Office, images): how many pages the document had, up to the per-document page cap. Extension field not present in the OpenAI API. Null for plain text files, before the file has been read, and for files indexed before it was recorded."""
     processed_page_count: NotRequired[Nullable[int]]
     r"""How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null."""
+    pii_masking_summary: NotRequired[Nullable[PiiMaskingSummaryTypedDict]]
+    r"""Summary of personal data masked during ingestion of this file (counts only, never raw values)."""
     attributes: NotRequired[Dict[str, VectorStoreFileAttributesTypedDict]]
     r"""Key-value pairs attached to the file: the caller's attributes, at most 16, and the gateway's own 'filename' and 'purpose'. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512."""
 
@@ -123,6 +126,9 @@ class VectorStoreFile(BaseModel):
     processed_page_count: OptionalNullable[int] = UNSET
     r"""How many of those pages produced text. A page the OCR could not read is indexed as a placeholder and the file still completes, so a value below page_count means some pages are missing from the index. Extension field not present in the OpenAI API. Null whenever page_count is null."""
 
+    pii_masking_summary: OptionalNullable[PiiMaskingSummary] = UNSET
+    r"""Summary of personal data masked during ingestion of this file (counts only, never raw values)."""
+
     attributes: Optional[Dict[str, VectorStoreFileAttributes]] = None
     r"""Key-value pairs attached to the file: the caller's attributes, at most 16, and the gateway's own 'filename' and 'purpose'. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512."""
 
@@ -139,6 +145,7 @@ class VectorStoreFile(BaseModel):
                 "processed_chunk_count",
                 "page_count",
                 "processed_page_count",
+                "pii_masking_summary",
                 "attributes",
             ]
         )
@@ -149,6 +156,7 @@ class VectorStoreFile(BaseModel):
                 "processed_chunk_count",
                 "page_count",
                 "processed_page_count",
+                "pii_masking_summary",
             ]
         )
         exclude_none = current_exclude_none()

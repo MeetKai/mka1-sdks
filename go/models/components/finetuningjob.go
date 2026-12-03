@@ -406,25 +406,27 @@ func (f *FineTuningJobHyperparameters) GetNEpochs() optionalnullable.OptionalNul
 type FineTuningJob struct {
 	ID string `json:"id"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object          string                                                 `const:"fine_tuning.job" json:"object"`
-	CreatedAt       int64                                                  `json:"created_at"`
-	Model           string                                                 `json:"model"`
-	TrainingFile    string                                                 `json:"training_file"`
-	ValidationFile  optionalnullable.OptionalNullable[string]              `json:"validation_file,omitzero"`
-	FineTunedModel  optionalnullable.OptionalNullable[string]              `json:"fine_tuned_model,omitzero"`
-	OrganizationID  string                                                 `json:"organization_id"`
-	Status          JobStatus                                              `json:"status"`
-	ResultFiles     []string                                               `json:"result_files"`
-	Seed            int64                                                  `json:"seed"`
-	Hyperparameters FineTuningJobHyperparameters                           `json:"hyperparameters"`
-	Method          optionalnullable.OptionalNullable[Method]              `json:"method,omitzero"`
-	FinishedAt      optionalnullable.OptionalNullable[int64]               `json:"finished_at,omitzero"`
-	EstimatedFinish optionalnullable.OptionalNullable[int64]               `json:"estimated_finish,omitzero"`
-	TrainedTokens   optionalnullable.OptionalNullable[int64]               `json:"trained_tokens,omitzero"`
-	Error           optionalnullable.OptionalNullable[FineTuningError]     `json:"error,omitzero"`
-	Integrations    optionalnullable.OptionalNullable[[]IntegrationObject] `json:"integrations,omitzero"`
-	Metadata        optionalnullable.OptionalNullable[map[string]string]   `json:"metadata,omitzero"`
-	Suffix          optionalnullable.OptionalNullable[string]              `json:"suffix,omitzero"`
+	object            string                                                 `const:"fine_tuning.job" json:"object"`
+	CreatedAt         int64                                                  `json:"created_at"`
+	Model             string                                                 `json:"model"`
+	TrainingFile      string                                                 `json:"training_file"`
+	ValidationFile    optionalnullable.OptionalNullable[string]              `json:"validation_file,omitzero"`
+	FineTunedModel    optionalnullable.OptionalNullable[string]              `json:"fine_tuned_model,omitzero"`
+	OrganizationID    string                                                 `json:"organization_id"`
+	Status            JobStatus                                              `json:"status"`
+	ResultFiles       []string                                               `json:"result_files"`
+	Seed              int64                                                  `json:"seed"`
+	Hyperparameters   FineTuningJobHyperparameters                           `json:"hyperparameters"`
+	Method            optionalnullable.OptionalNullable[Method]              `json:"method,omitzero"`
+	FinishedAt        optionalnullable.OptionalNullable[int64]               `json:"finished_at,omitzero"`
+	EstimatedFinish   optionalnullable.OptionalNullable[int64]               `json:"estimated_finish,omitzero"`
+	TrainedTokens     optionalnullable.OptionalNullable[int64]               `json:"trained_tokens,omitzero"`
+	Error             optionalnullable.OptionalNullable[FineTuningError]     `json:"error,omitzero"`
+	Integrations      optionalnullable.OptionalNullable[[]IntegrationObject] `json:"integrations,omitzero"`
+	Metadata          optionalnullable.OptionalNullable[map[string]string]   `json:"metadata,omitzero"`
+	PiiMasking        optionalnullable.OptionalNullable[PiiMaskingSetting]   `json:"pii_masking,omitzero"`
+	PiiMaskingSummary optionalnullable.OptionalNullable[PiiMaskingSummary]   `json:"pii_masking_summary,omitzero"`
+	Suffix            optionalnullable.OptionalNullable[string]              `json:"suffix,omitzero"`
 }
 
 func (f FineTuningJob) MarshalJSON() ([]byte, error) {
@@ -566,6 +568,20 @@ func (f *FineTuningJob) GetMetadata() optionalnullable.OptionalNullable[map[stri
 		return nil
 	}
 	return f.Metadata
+}
+
+func (f *FineTuningJob) GetPiiMasking() optionalnullable.OptionalNullable[PiiMaskingSetting] {
+	if f == nil {
+		return nil
+	}
+	return f.PiiMasking
+}
+
+func (f *FineTuningJob) GetPiiMaskingSummary() optionalnullable.OptionalNullable[PiiMaskingSummary] {
+	if f == nil {
+		return nil
+	}
+	return f.PiiMaskingSummary
 }
 
 func (f *FineTuningJob) GetSuffix() optionalnullable.OptionalNullable[string] {

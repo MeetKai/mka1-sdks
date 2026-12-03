@@ -42,5 +42,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("metadata")]
         public Dictionary<string, string>? Metadata { get; set; }
+
+        /// <summary>
+        /// Personal data masking settings for newly attached or reprocessed files. Set null to inherit organization/cluster policy only.
+        /// </summary>
+        [JsonProperty("pii_masking")]
+        public PiiMaskingSetting? PiiMasking { get; set; } = null;
     }
 }
