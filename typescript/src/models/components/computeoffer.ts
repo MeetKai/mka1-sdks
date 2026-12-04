@@ -54,7 +54,7 @@ export type ComputeOffer = {
   observedAt: Date;
   priceUsdHr: number;
   /**
-   * The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+   * The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
    */
   provider: string;
   providerSku: string;

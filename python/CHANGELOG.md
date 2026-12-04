@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.16.1 — 2026-12-04
+No SDK method changes.
+
 ## v0.16.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `sdk.llm.responses.create()`: `response` Changed

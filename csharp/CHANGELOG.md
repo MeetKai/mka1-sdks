@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.17.1 — 2026-12-04
+No SDK method changes.
+
 ## v0.17.0 — 2026-12-03
 ### ⚠️ Breaking changes
 * `Sdk.Llm.Responses.Create()`: `response` Changed
