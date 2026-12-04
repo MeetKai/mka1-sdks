@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: dac900ecb1e8b2e64e2f4aea7d68ea10
+  docChecksum: 3e7f1024d16881665de6413ef4e6d03a
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.5.4
-  configChecksum: 423e7874e966d62bc06c096145201d9b
+  releaseVersion: 0.5.5
+  configChecksum: 4b9ad6beb1ffcb09f1ca9ad6abbacda9
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 26eefc58-ac86-42c8-8e0b-3274c75f8b76
-  pristine_commit_hash: 160a41e739c1c9c9b1216ecd3d4437cd45c1649b
-  pristine_tree_hash: c44a62e52b5ed73a4e68fc2b8c5dba9b07fc6abd
+  generation_id: 5fbf3319-90f7-4430-b198-207e1c8ed45d
+  pristine_commit_hash: a776496629fb7938ae43909f806889d30dbfe009
+  pristine_tree_hash: afb88ce0fd44fe752114838eb074b289c47a41fe
 features:
   go:
     acceptHeaders: 2.81.2
@@ -160,6 +160,10 @@ trackedFiles:
     id: 69f5395c55d8
     last_write_checksum: sha1:9edae64e710c0f8296f7f3d7fadfe444bab269b7
     pristine_git_object: d1894f1226cad12a0c128a78f45f7a74515b3dc0
+  contentmarking.go:
+    id: 1f9e7f436198
+    last_write_checksum: sha1:e750eb60935aa2e942ace5900a20facdd85f1952
+    pristine_git_object: ab70dc72030e8db2e5fa210091b136bafeae7258
   conversations.go:
     id: 45828c0a0970
     last_write_checksum: sha1:a85873aaa18dc434e8754e04879a9ab29d07afff
@@ -12656,6 +12660,14 @@ trackedFiles:
     id: 1340212ebd9a
     last_write_checksum: sha1:3ef026c39663d3a59e394da82b660f649948c4c8
     pristine_git_object: 9d22424d5ae3d5ffd9f3c7264810ac4a90095516
+  docs/models/operations/getclustercontentmarkingresponse.md:
+    id: 72e70483390b
+    last_write_checksum: sha1:1b235dcfdf0c6af9a0c2853c960074491112f252
+    pristine_git_object: 7d0e8490f5b98ceb9f80d462302422e293853803
+  docs/models/operations/getclustercontentmarkingresponsebody.md:
+    id: 4612635c2f25
+    last_write_checksum: sha1:2d6aaa3e12ed0c851a39e24d77007cac8309e81e
+    pristine_git_object: 74cc97f2cb2ab73f05fd2d212b6d4a73ab6887bd
   docs/models/operations/getclustercurrencyresponse.md:
     id: 58c90036a6cc
     last_write_checksum: sha1:9e5fb513e0cb2a6042716dd6a606ba00e41ddef7
@@ -12760,6 +12772,14 @@ trackedFiles:
     id: 5a6ef2e7db6b
     last_write_checksum: sha1:7801cbb354e166a13d76f158cc5f2cf1fbab31f7
     pristine_git_object: 23789a5cf2fbaa460bfd16c7632f4415ebf75720
+  docs/models/operations/getcontentmarkingresponse.md:
+    id: cb51430b5154
+    last_write_checksum: sha1:1a39c46cb760fc39aee5700805cfbe92c56bc65f
+    pristine_git_object: 34e819f97f63aed88af04e161c8a9e87cb40c9d0
+  docs/models/operations/getcontentmarkingresponsebody.md:
+    id: 10e703052c41
+    last_write_checksum: sha1:e38cdbda4285ff5a7319ffb937d245bf02d9cd45
+    pristine_git_object: 38fbf2c3fa60f0d2b59a1ec4c651924f0307bd0c
   docs/models/operations/getconversationpermissionrequest.md:
     id: 99970fe665f4
     last_write_checksum: sha1:c48ae9bf05496cf77576618a5f2369f76e6cff5e
@@ -18096,6 +18116,18 @@ trackedFiles:
     id: 2f7481db7642
     last_write_checksum: sha1:3822591fc0d6008fec507fe425acbbee88e7c9ab
     pristine_git_object: eb634408c91a254af74455d496108fa40536fbad
+  docs/models/operations/updateclustercontentmarkingrequest.md:
+    id: ece5fdfc519f
+    last_write_checksum: sha1:728b6c5db042de1a0982467328ef362e3544c6ee
+    pristine_git_object: f63dca2f3d3e5b395fc8bcee2a36c348cbe2a08c
+  docs/models/operations/updateclustercontentmarkingresponse.md:
+    id: 41dfc77c88ca
+    last_write_checksum: sha1:e971eeb3f89df699a8da80971d49ae7ac95755db
+    pristine_git_object: f234fedd3c2efba0303fa61ab14eab869fb8e8b8
+  docs/models/operations/updateclustercontentmarkingresponsebody.md:
+    id: b4b3a30246e9
+    last_write_checksum: sha1:79898f30e7d8cb984c22dfa40d1fc1c9d29e6571
+    pristine_git_object: 936c3eb3735cf74b24b66d5193ab284402fc9fb4
   docs/models/operations/updateclusterdefaultguardrailsorgrequest.md:
     id: 159b32e2d188
     last_write_checksum: sha1:54a737a5d022403b3fe4a9e0c5bc501e65ff54df
@@ -18144,6 +18176,18 @@ trackedFiles:
     id: 390cfb87de3d
     last_write_checksum: sha1:1f618a9f988a39f896eabdde0465d3f4d2bf3f42
     pristine_git_object: ca38697cb9508af09618f6cd73b7a56c681e0c95
+  docs/models/operations/updatecontentmarkingrequest.md:
+    id: 17d5691e59c0
+    last_write_checksum: sha1:67aa8acc8f681fe903266f60e02aa79b5e27e1a2
+    pristine_git_object: 1cff3e82fa3a49148cb57d37f6c75cb60c4ddfa9
+  docs/models/operations/updatecontentmarkingresponse.md:
+    id: efe4a98e30d2
+    last_write_checksum: sha1:1ee1a6a5452ce204646cbe7feb3124c24d4258d4
+    pristine_git_object: 593fcfd2b5f1ee45b634db5c94a32cc4a481e9c6
+  docs/models/operations/updatecontentmarkingresponsebody.md:
+    id: ae41032a6804
+    last_write_checksum: sha1:0fc0a330e3a145cbf9b71c0274912eebad2c4b5a
+    pristine_git_object: 145604a1dd50bda1bd9fb133c0e12317290857f7
   docs/models/operations/updateevalschedulegeneration.md:
     id: b825fd86b396
     last_write_checksum: sha1:0a4a4d7e26ed80d6513f00391839fb8b03fe8ac9
@@ -18932,6 +18976,10 @@ trackedFiles:
     id: 6273993690ec
     last_write_checksum: sha1:b1cec69503f78ba429b4829f22b80f4449c3cb17
     pristine_git_object: 38c05f20241445e3ffd6dbc97e5bb908dd5ca2e3
+  docs/sdks/contentmarking/README.md:
+    id: a6ed91687e04
+    last_write_checksum: sha1:4201c55f492de3cc2cb6c138207ac6a1a0302281
+    pristine_git_object: a98a9cc3bbf03a777527a8545a833200412671bb
   docs/sdks/conversations/README.md:
     id: e22a9d2c5424
     last_write_checksum: sha1:36b319faa4ed08a1000092c6e5840be779c7a090
@@ -24804,6 +24852,10 @@ trackedFiles:
     id: "359112726286"
     last_write_checksum: sha1:9904b24a251ae6bacfc45be0d181a6a1bab04798
     pristine_git_object: acf1054ba5ec6627810d7773aa2aa0a5a5b146d0
+  models/operations/getclustercontentmarking.go:
+    id: 8efb1a903d40
+    last_write_checksum: sha1:0215969fd1191aeadd944c4ff014959d96a9f762
+    pristine_git_object: 8263b024447a07f8541bb7ffc978febff94e9de9
   models/operations/getclustercurrency.go:
     id: d87d42d65f45
     last_write_checksum: sha1:8f868f211437f99d1f5969ac0febdc9520281e1a
@@ -24848,6 +24900,10 @@ trackedFiles:
     id: 2ac6352d8ade
     last_write_checksum: sha1:61f7a781cb805284069750562763d096abadd314
     pristine_git_object: 89337340c58d067af5d1b70b8a1ef32cbc2ce1d7
+  models/operations/getcontentmarking.go:
+    id: e1a5bc70658f
+    last_write_checksum: sha1:f7ebddf52361e94e3a797308b9fd29030e14949a
+    pristine_git_object: 756b78a5c9fef198e4b1b5743b8223add1999234
   models/operations/getconversationpermission.go:
     id: b75138e6ed0d
     last_write_checksum: sha1:c7f181edd9f74c2cf467fd229397512c9518e87a
@@ -26300,6 +26356,10 @@ trackedFiles:
     id: 6f814f9b2c5f
     last_write_checksum: sha1:1c9389f62206c665601a09058e7243bd5f4c20aa
     pristine_git_object: dbb85eb94984278f2580fbba0780cb36a39202c9
+  models/operations/updateclustercontentmarking.go:
+    id: bf2f6a780073
+    last_write_checksum: sha1:6ed6cad7ef68b0d83a877c1920bfaeabddb34164
+    pristine_git_object: f64d8d5029be2af9e86db1a2be81749d7162fd8b
   models/operations/updateclusterdefaultguardrails.go:
     id: 9f4e88287898
     last_write_checksum: sha1:640c69b201299ac9fc128cc3d1148c97afa522f6
@@ -26316,6 +26376,10 @@ trackedFiles:
     id: c9245dac4252
     last_write_checksum: sha1:0842c786e513ff591db86e2b6ace8f8d82474f29
     pristine_git_object: c757c3be46d73d713b6d8c92d09b41d49f39757a
+  models/operations/updatecontentmarking.go:
+    id: b2d2583545b7
+    last_write_checksum: sha1:b574663024b3416ef6b112d1cefccede41f85969
+    pristine_git_object: 8eade9ff0f2259019f6314424ad0bfdc181f7e55
   models/operations/updateevalschedule.go:
     id: d2d9f133ada6
     last_write_checksum: sha1:ae8c4e9b04a5db8fa28aedd616bdecb8a3260dcd
@@ -26562,8 +26626,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:646dd282c478c905d46d3d15419f2f2eafc62d00
-    pristine_git_object: d19f0c4a23e0f9477a1d0c27336e1b96aec1f3fb
+    last_write_checksum: sha1:e73db2eaa501bb44962a87963dbdeb034c099f74
+    pristine_git_object: fc83e79e73f2f2e235ca0aa929193f87e9fca956
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -33936,11 +34000,34 @@ examples:
           application/json: {"error": {"message": "<value>"}}
         "502":
           application/json: {"error": {"message": "<value>"}}
+  getContentMarking:
+    speakeasy-default-get-content-marking:
+      responses:
+        "200":
+          application/json: {"object": "content_marking", "content_credentials": true, "forced_by_cluster": false, "content_credentials_available": true}
+  updateContentMarking:
+    speakeasy-default-update-content-marking:
+      requestBody:
+        application/json: {"content_credentials": true}
+      responses:
+        "200":
+          application/json: {"object": "content_marking", "content_credentials": false, "forced_by_cluster": true, "content_credentials_available": true}
+  getClusterContentMarking:
+    speakeasy-default-get-cluster-content-marking:
+      responses:
+        "200":
+          application/json: {"object": "cluster_content_marking", "forced": false, "content_credentials_available": false}
+  updateClusterContentMarking:
+    speakeasy-default-update-cluster-content-marking:
+      requestBody:
+        application/json: {"forced": false}
+      responses:
+        "200":
+          application/json: {"object": "cluster_content_marking", "forced": true, "content_credentials_available": true}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `Sdk.Agents.ListAgentSecrets()`: **Added**
-  * `Sdk.Agents.CreateAgentSecret()`: **Added**
-  * `Sdk.Agents.GetAgentSecret()`: **Added**
-  * `Sdk.Agents.UpdateAgentSecret()`: **Added**
-  * `Sdk.Agents.DeleteAgentSecret()`: **Added**
+  * `Sdk.ContentMarking.GetContentMarking()`: **Added**
+  * `Sdk.ContentMarking.UpdateContentMarking()`: **Added**
+  * `Sdk.ContentMarking.GetClusterContentMarking()`: **Added**
+  * `Sdk.ContentMarking.UpdateClusterContentMarking()`: **Added**

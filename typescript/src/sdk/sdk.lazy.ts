@@ -21,6 +21,7 @@ import { ComputeServices } from "./computeservices.lazy.js";
 import { ComputeTenants } from "./computetenants.lazy.js";
 import { ComputeUsage } from "./computeusage.lazy.js";
 import { ComputeVolumes } from "./computevolumes.lazy.js";
+import { ContentMarking } from "./contentmarking.lazy.js";
 import { Datasets } from "./datasets.lazy.js";
 import { Flags } from "./flags.lazy.js";
 import { Guardrails } from "./guardrails.lazy.js";
@@ -38,6 +39,11 @@ export class SDK extends ClientSDK {
   private _llm?: Llm;
   get llm(): Llm {
     return (this._llm ??= new Llm(this._options));
+  }
+
+  private _contentMarking?: ContentMarking;
+  get contentMarking(): ContentMarking {
+    return (this._contentMarking ??= new ContentMarking(this._options));
   }
 
   private _guardrails?: Guardrails;

@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     from meetkai_mka1.compute_tenants import ComputeTenants
     from meetkai_mka1.compute_usage_sdk import ComputeUsageSDK
     from meetkai_mka1.compute_volumes import ComputeVolumes
+    from meetkai_mka1.content_marking import ContentMarking
     from meetkai_mka1.datasets import Datasets
     from meetkai_mka1.flags import Flags
     from meetkai_mka1.guardrails import Guardrails
@@ -51,6 +52,8 @@ class SDK(BaseSDK):
     r"""MKA1 API: The MKA1 API is a RESTful API that provides access to the MKA1 platform. Learn how to get started with the API and the TypeScript SDK [here](https://mka1.apidocumentation.com/guides/getting-started)."""
 
     llm: "LlmSDK"
+    content_marking: "ContentMarking"
+    r"""AI-content marking API. Org admins turn on signed C2PA content credentials for the organization's generated images, TTS audio and shell-tool files; a cluster admin can force them on for every organization."""
     guardrails: "Guardrails"
     r"""AI safety guardrails API for configuring content moderation and security policies. Set up ban word lists, prompt injection detection, and system prompt leakage prevention. Guardrails apply to all requests from an account and can be tested before deployment."""
     tool_policy: "ToolPolicySDK"
@@ -90,6 +93,7 @@ class SDK(BaseSDK):
     audit: "Audit"
     _sub_sdk_map = {
         "llm": ("meetkai_mka1.llm_sdk", "LlmSDK"),
+        "content_marking": ("meetkai_mka1.content_marking", "ContentMarking"),
         "guardrails": ("meetkai_mka1.guardrails", "Guardrails"),
         "tool_policy": ("meetkai_mka1.tool_policy_sdk", "ToolPolicySDK"),
         "auth": ("meetkai_mka1.auth_sdk", "AuthSDK"),

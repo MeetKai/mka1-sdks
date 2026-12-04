@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.4 — 2026-12-04
+### Other changes
+* `sdk.content_marking.get_content_marking()`: Added
+* `sdk.content_marking.update_content_marking()`: Added
+* `sdk.content_marking.get_cluster_content_marking()`: Added
+* `sdk.content_marking.update_cluster_content_marking()`: Added
+
 ## v0.16.3 — 2026-12-04
 ### Other changes
 * `sdk.agents.list_agent_secrets()`: Added

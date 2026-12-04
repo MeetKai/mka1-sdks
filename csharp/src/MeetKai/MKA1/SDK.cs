@@ -28,6 +28,11 @@ namespace MeetKai.MKA1
         public ILlm Llm { get; }
 
         /// <summary>
+        /// AI-content marking API. Org admins turn on signed C2PA content credentials for the organization's generated images, TTS audio and shell-tool files; a cluster admin can force them on for every organization.
+        /// </summary>
+        public IContentMarking ContentMarking { get; }
+
+        /// <summary>
         /// AI safety guardrails API for configuring content moderation and security policies. Set up ban word lists, prompt injection detection, and system prompt leakage prevention. Guardrails apply to all requests from an account and can be tested before deployment.
         /// </summary>
         public IGuardrails Guardrails { get; }
@@ -123,6 +128,10 @@ namespace MeetKai.MKA1
         /// The Llm sub-SDK.
         /// </summary>
         public ILlm Llm { get; private set; }
+        /// <summary>
+        /// The ContentMarking sub-SDK.
+        /// </summary>
+        public IContentMarking ContentMarking { get; private set; }
         /// <summary>
         /// The Guardrails sub-SDK.
         /// </summary>
@@ -251,6 +260,8 @@ namespace MeetKai.MKA1
 
             Llm = new Llm(SDKConfiguration);
 
+            ContentMarking = new ContentMarking(SDKConfiguration);
+
             Guardrails = new Guardrails(SDKConfiguration);
 
             ToolPolicy = new ToolPolicy(SDKConfiguration);
@@ -367,6 +378,8 @@ namespace MeetKai.MKA1
             InitHooks();
 
             Llm = new Llm(SDKConfiguration);
+
+            ContentMarking = new ContentMarking(SDKConfiguration);
 
             Guardrails = new Guardrails(SDKConfiguration);
 

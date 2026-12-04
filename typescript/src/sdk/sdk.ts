@@ -21,6 +21,7 @@ import { ComputeServices } from "./computeservices.js";
 import { ComputeTenants } from "./computetenants.js";
 import { ComputeUsage } from "./computeusage.js";
 import { ComputeVolumes } from "./computevolumes.js";
+import { ContentMarking } from "./contentmarking.js";
 import { Datasets } from "./datasets.js";
 import { Flags } from "./flags.js";
 import { Guardrails } from "./guardrails.js";
@@ -38,6 +39,11 @@ export class SDK extends ClientSDK {
   private _llm?: Llm;
   get llm(): Llm {
     return (this._llm ??= new Llm(this._options));
+  }
+
+  private _contentMarking?: ContentMarking;
+  get contentMarking(): ContentMarking {
+    return (this._contentMarking ??= new ContentMarking(this._options));
   }
 
   private _guardrails?: Guardrails;

@@ -215,6 +215,10 @@ import { tool$computeVolumesDeleteStandaloneVolume } from "./tools/computeVolume
 import { tool$computeVolumesGetStandaloneVolume } from "./tools/computeVolumesGetStandaloneVolume.js";
 import { tool$computeVolumesListStandaloneVolumeAttachments } from "./tools/computeVolumesListStandaloneVolumeAttachments.js";
 import { tool$computeVolumesListStandaloneVolumes } from "./tools/computeVolumesListStandaloneVolumes.js";
+import { tool$contentMarkingGetClusterContentMarking } from "./tools/contentMarkingGetClusterContentMarking.js";
+import { tool$contentMarkingGetContentMarking } from "./tools/contentMarkingGetContentMarking.js";
+import { tool$contentMarkingUpdateClusterContentMarking } from "./tools/contentMarkingUpdateClusterContentMarking.js";
+import { tool$contentMarkingUpdateContentMarking } from "./tools/contentMarkingUpdateContentMarking.js";
 import { tool$datasetsCancelGeneration } from "./tools/datasetsCancelGeneration.js";
 import { tool$datasetsCreateGeneration } from "./tools/datasetsCreateGeneration.js";
 import { tool$datasetsGetFormat } from "./tools/datasetsGetFormat.js";
@@ -641,7 +645,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.60.3",
+    version: "0.60.4",
   });
 
   const client = new SDKCore({
@@ -671,6 +675,10 @@ export function createMCPServer(deps: {
   const register = { tool, resource, resourceTemplate, prompt };
   void register; // suppress unused warnings
 
+  tool(tool$contentMarkingGetContentMarking);
+  tool(tool$contentMarkingUpdateContentMarking);
+  tool(tool$contentMarkingGetClusterContentMarking);
+  tool(tool$contentMarkingUpdateClusterContentMarking);
   tool(tool$guardrailsGetGuardrails);
   tool(tool$guardrailsUpdateGuardrails);
   tool(tool$guardrailsDeleteGuardrails);

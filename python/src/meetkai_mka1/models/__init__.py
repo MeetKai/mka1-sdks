@@ -3131,6 +3131,10 @@ if TYPE_CHECKING:
         GetClassifyUsageResponse,
         GetClassifyUsageResponseTypedDict,
     )
+    from .getclustercontentmarkingop import (
+        GetClusterContentMarkingResponse,
+        GetClusterContentMarkingResponseTypedDict,
+    )
     from .getclusterdefaultguardrailsorgop import (
         GetClusterDefaultGuardrailsOrgRequest,
         GetClusterDefaultGuardrailsOrgRequestTypedDict,
@@ -3182,6 +3186,10 @@ if TYPE_CHECKING:
         GetComputeUsageRequestTypedDict,
         GetComputeUsageResponse,
         GetComputeUsageResponseTypedDict,
+    )
+    from .getcontentmarkingop import (
+        GetContentMarkingResponse,
+        GetContentMarkingResponseTypedDict,
     )
     from .getconversationpermissionop import (
         GetConversationPermissionRequest,
@@ -7589,6 +7597,12 @@ if TYPE_CHECKING:
         UpdateCatalogModelRequestTypedDict,
         UpdateCatalogModelRequestWeights,
     )
+    from .updateclustercontentmarkingop import (
+        UpdateClusterContentMarkingRequest,
+        UpdateClusterContentMarkingRequestTypedDict,
+        UpdateClusterContentMarkingResponse,
+        UpdateClusterContentMarkingResponseTypedDict,
+    )
     from .updateclusterdefaultguardrailsorgop import (
         UpdateClusterDefaultGuardrailsOrgRequestRequest,
         UpdateClusterDefaultGuardrailsOrgRequestRequestTypedDict,
@@ -7617,6 +7631,12 @@ if TYPE_CHECKING:
         UpdateCompletionFeedbackRequestBody,
         UpdateCompletionFeedbackRequestBodyTypedDict,
         UpdateCompletionFeedbackRequestTypedDict,
+    )
+    from .updatecontentmarkingop import (
+        UpdateContentMarkingRequest,
+        UpdateContentMarkingRequestTypedDict,
+        UpdateContentMarkingResponse,
+        UpdateContentMarkingResponseTypedDict,
     )
     from .updateevalscheduleop import (
         UpdateEvalScheduleGeneration,
@@ -10549,6 +10569,8 @@ __all__ = [
     "GetClassifyUsageRequestTypedDict",
     "GetClassifyUsageResponse",
     "GetClassifyUsageResponseTypedDict",
+    "GetClusterContentMarkingResponse",
+    "GetClusterContentMarkingResponseTypedDict",
     "GetClusterDefaultGuardrailsOrgRequest",
     "GetClusterDefaultGuardrailsOrgRequestTypedDict",
     "GetClusterInviteInfoRequest",
@@ -10583,6 +10605,8 @@ __all__ = [
     "GetComputeUsageRequestTypedDict",
     "GetComputeUsageResponse",
     "GetComputeUsageResponseTypedDict",
+    "GetContentMarkingResponse",
+    "GetContentMarkingResponseTypedDict",
     "GetConversationPermissionRequest",
     "GetConversationPermissionRequestTypedDict",
     "GetConversationsUsageData",
@@ -14023,6 +14047,10 @@ __all__ = [
     "UpdateCatalogModelRequestTriggerUnionTypedDict",
     "UpdateCatalogModelRequestTypedDict",
     "UpdateCatalogModelRequestWeights",
+    "UpdateClusterContentMarkingRequest",
+    "UpdateClusterContentMarkingRequestTypedDict",
+    "UpdateClusterContentMarkingResponse",
+    "UpdateClusterContentMarkingResponseTypedDict",
     "UpdateClusterDefaultGuardrailsOrgRequest",
     "UpdateClusterDefaultGuardrailsOrgRequestRequest",
     "UpdateClusterDefaultGuardrailsOrgRequestRequestTypedDict",
@@ -14042,6 +14070,10 @@ __all__ = [
     "UpdateCompletionFeedbackRequestBody",
     "UpdateCompletionFeedbackRequestBodyTypedDict",
     "UpdateCompletionFeedbackRequestTypedDict",
+    "UpdateContentMarkingRequest",
+    "UpdateContentMarkingRequestTypedDict",
+    "UpdateContentMarkingResponse",
+    "UpdateContentMarkingResponseTypedDict",
     "UpdateEvalScheduleGeneration",
     "UpdateEvalScheduleGenerationTypedDict",
     "UpdateEvalSchedulePrefillThink",
@@ -16824,6 +16856,8 @@ _dynamic_imports: dict[str, str] = {
     "GetClassifyUsageRequestTypedDict": ".getclassifyusageop",
     "GetClassifyUsageResponse": ".getclassifyusageop",
     "GetClassifyUsageResponseTypedDict": ".getclassifyusageop",
+    "GetClusterContentMarkingResponse": ".getclustercontentmarkingop",
+    "GetClusterContentMarkingResponseTypedDict": ".getclustercontentmarkingop",
     "GetClusterDefaultGuardrailsOrgRequest": ".getclusterdefaultguardrailsorgop",
     "GetClusterDefaultGuardrailsOrgRequestTypedDict": ".getclusterdefaultguardrailsorgop",
     "GetClusterInviteInfoRequest": ".getclusterinviteinfoop",
@@ -16858,6 +16892,8 @@ _dynamic_imports: dict[str, str] = {
     "GetComputeUsageRequestTypedDict": ".getcomputeusageop",
     "GetComputeUsageResponse": ".getcomputeusageop",
     "GetComputeUsageResponseTypedDict": ".getcomputeusageop",
+    "GetContentMarkingResponse": ".getcontentmarkingop",
+    "GetContentMarkingResponseTypedDict": ".getcontentmarkingop",
     "GetConversationPermissionRequest": ".getconversationpermissionop",
     "GetConversationPermissionRequestTypedDict": ".getconversationpermissionop",
     "GetConversationsUsageData": ".getconversationsusageop",
@@ -20241,6 +20277,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateCatalogModelRequestTriggerUnionTypedDict": ".updatecatalogmodelrequest",
     "UpdateCatalogModelRequestTypedDict": ".updatecatalogmodelrequest",
     "UpdateCatalogModelRequestWeights": ".updatecatalogmodelrequest",
+    "UpdateClusterContentMarkingRequest": ".updateclustercontentmarkingop",
+    "UpdateClusterContentMarkingRequestTypedDict": ".updateclustercontentmarkingop",
+    "UpdateClusterContentMarkingResponse": ".updateclustercontentmarkingop",
+    "UpdateClusterContentMarkingResponseTypedDict": ".updateclustercontentmarkingop",
     "UpdateClusterDefaultGuardrailsOrgRequestRequest": ".updateclusterdefaultguardrailsorgop",
     "UpdateClusterDefaultGuardrailsOrgRequestRequestTypedDict": ".updateclusterdefaultguardrailsorgop",
     "UpdateClusterDefaultGuardrailsOrgRequest": ".updateclusterdefaultguardrailsorgrequest",
@@ -20260,6 +20300,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateCompletionFeedbackRequestBody": ".updatecompletionfeedbackop",
     "UpdateCompletionFeedbackRequestBodyTypedDict": ".updatecompletionfeedbackop",
     "UpdateCompletionFeedbackRequestTypedDict": ".updatecompletionfeedbackop",
+    "UpdateContentMarkingRequest": ".updatecontentmarkingop",
+    "UpdateContentMarkingRequestTypedDict": ".updatecontentmarkingop",
+    "UpdateContentMarkingResponse": ".updatecontentmarkingop",
+    "UpdateContentMarkingResponseTypedDict": ".updatecontentmarkingop",
     "UpdateEvalScheduleGeneration": ".updateevalscheduleop",
     "UpdateEvalScheduleGenerationTypedDict": ".updateevalscheduleop",
     "UpdateEvalSchedulePrefillThink": ".updateevalscheduleop",

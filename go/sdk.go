@@ -54,6 +54,8 @@ func Pointer[T any](v T) *T { return &v }
 type SDK struct {
 	SDKVersion string
 	Llm        *Llm
+	// AI-content marking API. Org admins turn on signed C2PA content credentials for the organization's generated images, TTS audio and shell-tool files; a cluster admin can force them on for every organization.
+	ContentMarking *ContentMarking
 	// AI safety guardrails API for configuring content moderation and security policies. Set up ban word lists, prompt injection detection, and system prompt leakage prevention. Guardrails apply to all requests from an account and can be tested before deployment.
 	Guardrails *Guardrails
 	// Organization tool policy API. Org admins deny tool types, or require approval before their calls run, for every Responses request in the organization, including saved agent runs. The policy overrides what requests and agents configure.
@@ -167,10 +169,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.5.4",
+		SDKVersion: "0.5.5",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.5.4 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
-			SDKVersion:        "0.5.4",
+			UserAgent:         "speakeasy-sdk/go 0.5.5 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
+			SDKVersion:        "0.5.5",
 			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.1.0",
 			ServerList:        ServerList,
@@ -189,6 +191,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.sdkConfiguration = sdk.hooks.SDKInit(sdk.sdkConfiguration)
 
 	sdk.Llm = newLlm(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ContentMarking = newContentMarking(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Guardrails = newGuardrails(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ToolPolicy = newToolPolicy(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Auth = newAuth(sdk, sdk.sdkConfiguration, sdk.hooks)

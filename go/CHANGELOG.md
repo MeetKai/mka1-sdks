@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.5 — 2026-12-04
+### Other changes
+* `Sdk.ContentMarking.GetContentMarking()`: Added
+* `Sdk.ContentMarking.UpdateContentMarking()`: Added
+* `Sdk.ContentMarking.GetClusterContentMarking()`: Added
+* `Sdk.ContentMarking.UpdateClusterContentMarking()`: Added
+
 ## v0.5.4 — 2026-12-04
 ### Other changes
 * `Sdk.Agents.ListAgentSecrets()`: Added

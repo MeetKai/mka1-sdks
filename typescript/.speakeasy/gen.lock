@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: dac900ecb1e8b2e64e2f4aea7d68ea10
+  docChecksum: 3e7f1024d16881665de6413ef4e6d03a
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.60.3
-  configChecksum: caaabc3b20f83ca2778c7a10d058e1ca
+  releaseVersion: 0.60.4
+  configChecksum: 9bdcb1f76b13ccc0e33a4d4591d3c064
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 71e787a7-124d-4983-a008-f41cefd6b1c2
-  pristine_commit_hash: c05b20630e0efd11f0b741e1170ce6321e1ff58b
-  pristine_tree_hash: fc7c8d121a7ac443e1c4f58bec447489d12d68b6
+  generation_id: 44d38a5a-2b46-4189-9eea-1ea78c019188
+  pristine_commit_hash: e7746b536a524fbfd6bf70b772091df2561af535
+  pristine_tree_hash: 9570bdcb9025ee36de2be3f4e06f57b036e11ec8
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -91,12 +91,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:d9a6098108dfd704801a582e5c9afb7e354499e9
-    pristine_git_object: fc9d82201f2b75b6d3d94c9e9c02c643935e9dff
+    last_write_checksum: sha1:cc403e9165e647cecad3c748a53ce0f34e097a1f
+    pristine_git_object: 18310553985e2aec43212b37b19a68f112f9ac0e
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:261c60a9095c2703d21364a7854b78a02944c9d9
-    pristine_git_object: cb4da2a4d4ba10901569616835cc5b95180f7a2a
+    last_write_checksum: sha1:0b022051c656d6b0178c01ec9e1fd603963a9d8e
+    pristine_git_object: ea7fa7800ac73c0e734d0fd3c6a6d63c6141f83c
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -1025,6 +1025,22 @@ trackedFiles:
     id: 6abd8bb1bc28
     last_write_checksum: sha1:f34e0b69d764f8517828f7c7efc7a40312bdbda0
     pristine_git_object: cccecbbb621dfbcdc5938fc0ea1994967f39d7d4
+  src/funcs/contentMarkingGetClusterContentMarking.ts:
+    id: 716364ac7242
+    last_write_checksum: sha1:26797f73423281e1b03bd2f5572f7c499aef8736
+    pristine_git_object: eac608f2857e6a89273f6ef0a18396e8e0edcdcf
+  src/funcs/contentMarkingGetContentMarking.ts:
+    id: 7c65996901e2
+    last_write_checksum: sha1:930747b9f83c0743957d8199441e5b8ef2375a5c
+    pristine_git_object: b235af10f7caf5b46536b218b13e3ad1dad03c92
+  src/funcs/contentMarkingUpdateClusterContentMarking.ts:
+    id: 0abdcee8ed9a
+    last_write_checksum: sha1:a280d89dcf8a4edfb792ebd84ca92f863fad03cd
+    pristine_git_object: a9c1627a647e525f374d6b460df2eb6e4336969a
+  src/funcs/contentMarkingUpdateContentMarking.ts:
+    id: c89d756b90ae
+    last_write_checksum: sha1:658d9e18289b6dcbff974c962a24b18d028aa86b
+    pristine_git_object: 17ba988642fd733357827726b3a1efb8aa72a0fa
   src/funcs/datasetsCancelGeneration.ts:
     id: 648d2e11ce88
     last_write_checksum: sha1:482eda63356bb25187e0fb116f5fea89f793fdfb
@@ -2727,8 +2743,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:3777bf4fdd6c0d22cd1ad148b25d14a3bb699da6
-    pristine_git_object: d12c9fe286f076bc6ed9b2c9df43cdaca64f8b13
+    last_write_checksum: sha1:34d3b58e9f4eda6b1c0c72995fd5a65d332dec2e
+    pristine_git_object: 3a6f19465a8eea228d318d6b67d1279ff6fc8b48
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2803,8 +2819,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:0c5709d8f4987308985753218fa6c13b36b19d89
-    pristine_git_object: ec0f6bed4e15a7a36ed69ba7d1a1a12294caddf0
+    last_write_checksum: sha1:027c08b7b43da14bbd62c57ac62f59b6d79a8970
+    pristine_git_object: 7f798d38ef8c4cae62d54aa89f52e2356bc6aef1
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2819,8 +2835,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:12efea9313cf84e25681e5f51bee986a07353e8b
-    pristine_git_object: 93a989efcb2c0ed3034fa0de67c68126c75e3c05
+    last_write_checksum: sha1:0e84906d94560341e9e91aa149d07480ead57031
+    pristine_git_object: 79c1f50cdd63445be32526f1dcac21c52c3e08a9
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -3637,6 +3653,22 @@ trackedFiles:
     id: b80d684f2020
     last_write_checksum: sha1:41390f63eb08b71a5104c619056750e8ddbd6708
     pristine_git_object: 0326e75ff2f311202fcc166f7f92cea6102f2dcc
+  src/mcp-server/tools/contentMarkingGetClusterContentMarking.ts:
+    id: 38d82e4a46fa
+    last_write_checksum: sha1:557c86db2263879eff32de96849201f08c68b409
+    pristine_git_object: 8fe24af3d67330b25455ff1a1ea872d05c6fe193
+  src/mcp-server/tools/contentMarkingGetContentMarking.ts:
+    id: d2adfda092fc
+    last_write_checksum: sha1:68361e0f20a3dc8e105944abd96c895bcbe492e2
+    pristine_git_object: f9d27c0bc560faf214a7c40b593d26fdbf2e56f7
+  src/mcp-server/tools/contentMarkingUpdateClusterContentMarking.ts:
+    id: 76b1d13ad229
+    last_write_checksum: sha1:5d8586e0620d3163d045b5e4df067e67732244c1
+    pristine_git_object: ec10f8775a2d1f363950ba47743b6965bd70ee46
+  src/mcp-server/tools/contentMarkingUpdateContentMarking.ts:
+    id: a2d88eae70cc
+    last_write_checksum: sha1:b359201a67f21f8a4731f79489234a917c7e5757
+    pristine_git_object: 997dde4a35aaf7e137d5c0906c44e07e58c61459
   src/mcp-server/tools/datasetsCancelGeneration.ts:
     id: e2c00c036ba7
     last_write_checksum: sha1:cc5f618a4744cdbc78ef9db53b587e1a9e5fed4e
@@ -10753,6 +10785,10 @@ trackedFiles:
     id: 74f81bd26bc8
     last_write_checksum: sha1:8f679b9a1cd022036412bb5332d2a7199c5b425f
     pristine_git_object: 597b5547a2c4ff61f34618eb66dfe4ef1eff9a23
+  src/models/operations/getclustercontentmarking.ts:
+    id: 9e4c9b590002
+    last_write_checksum: sha1:defe471bcd18ac257cea9f4dc6420d185a7eeb2e
+    pristine_git_object: 0921d1874187ef720f4563df43391827627399d5
   src/models/operations/getclusterdefaultguardrailsorg.ts:
     id: 9ee9fef820f6
     last_write_checksum: sha1:a1934b28faa0548310d6e4fbde9e3378df7330fd
@@ -10789,6 +10825,10 @@ trackedFiles:
     id: 06c1bd5140c9
     last_write_checksum: sha1:02e89c455d103ac8d8b2361886e01125aa2ad333
     pristine_git_object: a5c6268c7da7f7559e7a1bd2bc3ecef5959587c6
+  src/models/operations/getcontentmarking.ts:
+    id: 18917ae79fb0
+    last_write_checksum: sha1:47c210c9bd47c70815045575f2e3d3ad22ac48af
+    pristine_git_object: 21c7a886426d171776b0a2fe5baf77eb90429e7e
   src/models/operations/getconversationpermission.ts:
     id: dfdb3f91258b
     last_write_checksum: sha1:65163e6ab03671e110c1c2b45f70905f04e7aa1c
@@ -11271,8 +11311,8 @@ trackedFiles:
     pristine_git_object: 16576cdd8d2843cf7e056edfa06c44fc38bb81e5
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:72bc25336c44bb10f4ea4dcb5ad25830fc6f2029
-    pristine_git_object: 697f8bc0287a323f9c467d03cdab75072ff0e402
+    last_write_checksum: sha1:ab8fd70e908098b250528332172a870b453bb00b
+    pristine_git_object: a7d005fdd5a80c15b6fe9ba2e3135dd5797b94cc
   src/models/operations/inviteclusterorgmembers.ts:
     id: fa38bd0dbee8
     last_write_checksum: sha1:d27ebc30bb0f45d27017a7b1401d13f5bd63aa12
@@ -12197,6 +12237,10 @@ trackedFiles:
     id: 62bcece0f7e2
     last_write_checksum: sha1:1265b0929e256d8f226f650c2083d4d7e4ab5cfb
     pristine_git_object: e5a0f3478319c7771ec742b02114c857fd9074e0
+  src/models/operations/updateclustercontentmarking.ts:
+    id: 66107636280e
+    last_write_checksum: sha1:cefb20e914bc2f5724fab82f1ac3c87df367047c
+    pristine_git_object: efc9fc03f2037d5939d687366bf9e78f613b1ac8
   src/models/operations/updateclusterdefaultguardrailsorg.ts:
     id: 5c8560c48e83
     last_write_checksum: sha1:c4328d6ce87849948d2d5f5f7061650d8e7a6709
@@ -12209,6 +12253,10 @@ trackedFiles:
     id: 40d5622d76c2
     last_write_checksum: sha1:e7eb27f5122f22122463e222276e817d7399cf5a
     pristine_git_object: 1eff1cf2ce012fa8b5d17093ecb133eb5eb02f44
+  src/models/operations/updatecontentmarking.ts:
+    id: 4952a8b1c73b
+    last_write_checksum: sha1:ceacf7778690f5c77143bd5ef0bf723f4530663a
+    pristine_git_object: 12f384a9565d311513630c046c98aeacbc91e106
   src/models/operations/updateevalschedule.ts:
     id: 2a940b557d35
     last_write_checksum: sha1:91a8223c9b73e9d1beb61d53aa9dd93139cb4849
@@ -13733,6 +13781,30 @@ trackedFiles:
     id: 022fdb38509d
     last_write_checksum: sha1:6d74b1a8e7bc2ac7496e655c2298ca5e7cc41cd9
     pristine_git_object: 16b36f11f6fcad03ea8a1cdcb818dcb6892c0a19
+  src/react-query/contentMarkingGetClusterContentMarking.core.ts:
+    id: 7b6dccb02162
+    last_write_checksum: sha1:4f6d37f2269fd75cbb15cfff84b5cf5dacf40f3c
+    pristine_git_object: 3e04ef349404a2b834ae418751a6b00d3f0d286c
+  src/react-query/contentMarkingGetClusterContentMarking.ts:
+    id: 1fac0bb5070a
+    last_write_checksum: sha1:0a941dc63188dc97a76bec836b7cbde954de21f9
+    pristine_git_object: f0a7ddb24f4356ce25cb6e440f1ace2bbdea520f
+  src/react-query/contentMarkingGetContentMarking.core.ts:
+    id: b31220e3b80e
+    last_write_checksum: sha1:370da6893b01545cd1ab5fabb542e9e3b60d6b84
+    pristine_git_object: cb33ce2540e547973ccf6c6bfd6d6332bebc0511
+  src/react-query/contentMarkingGetContentMarking.ts:
+    id: 9828bfc62bdb
+    last_write_checksum: sha1:4c027b3099ff0295347f52ac7e8aa988de114060
+    pristine_git_object: b74fddf09ece0330df3f1753b2599654bc1bbf06
+  src/react-query/contentMarkingUpdateClusterContentMarking.ts:
+    id: 6c8d5898d7fb
+    last_write_checksum: sha1:fa411e28d32142e3641e3650713aa2632b1f2f57
+    pristine_git_object: 4c159c9bda1a2f1fb07a9d41f91c5d3bd71ba954
+  src/react-query/contentMarkingUpdateContentMarking.ts:
+    id: f5f02e61b21b
+    last_write_checksum: sha1:1750a5df95fb492eac9cd2d422cfbea0de50d8f5
+    pristine_git_object: 08163b1493eb622348a06893bfdad5ff6b1d8654
   src/react-query/datasetsCancelGeneration.ts:
     id: 29ff1eb3c4ee
     last_write_checksum: sha1:c1f6ead101bb1b165d55844dd8e8d50b8b0d51ba
@@ -13999,8 +14071,8 @@ trackedFiles:
     pristine_git_object: 6e664d3fa1150796438e89c363280d143c903b28
   src/react-query/index.ts:
     id: 9e975471aa65
-    last_write_checksum: sha1:cf0ba0c6d2324506e202b3bb2026974c5d2bac2b
-    pristine_git_object: 5af07d810132463a4e8c969e46dcaab17339e1a8
+    last_write_checksum: sha1:2368af91731b626319e039c6f0e1090876284eaf
+    pristine_git_object: ec56bdcc53ad85295497bc0dc297e7981ef8b858
   src/react-query/llmAudioTranscribe.ts:
     id: a6abde21a9cf
     last_write_checksum: sha1:1a7e3e4da591bb5ae7aa3080e93c600dbf2bdd0e
@@ -16405,6 +16477,14 @@ trackedFiles:
     id: 2dda252d574b
     last_write_checksum: sha1:3a8f6b98876f2ccdc6cda08c59838333b736fb74
     pristine_git_object: 0b45ffb52a67581e63a6b85c3a0bccd48c4f55c1
+  src/sdk/contentmarking.lazy.ts:
+    id: 43ad6db43a99
+    last_write_checksum: sha1:301e09a5d177754cfcf0e6ed4780f02e6427bd9e
+    pristine_git_object: c1254c6f34e825cacb89ba4be876967da3d84380
+  src/sdk/contentmarking.ts:
+    id: acfce399c206
+    last_write_checksum: sha1:d68d1ea0b3de06bae17fb45a24deb0f6721ef8d6
+    pristine_git_object: 9892f3495b53078aac659f7b8b10b620039e7ae5
   src/sdk/conversations.lazy.ts:
     id: a7bec6ee2fa7
     last_write_checksum: sha1:77ecc671f77464ba344bcf9200cadac7cbbcc420
@@ -16699,12 +16779,12 @@ trackedFiles:
     pristine_git_object: d583f47b784073c6b0774a7382f456b4add5fe29
   src/sdk/sdk.lazy.ts:
     id: 233f4c752326
-    last_write_checksum: sha1:e272b3df165616ec07f7255901f90ac89c903a0e
-    pristine_git_object: 9d64ca12016dc8c8ff7b785db4b54652ae82ecca
+    last_write_checksum: sha1:17561d1eac11cbc0f2b2d00eef1ff5abaa7e0ca4
+    pristine_git_object: 5302392b241cbebd988b0781047356ddda55b09b
   src/sdk/sdk.ts:
     id: 784571af2f69
-    last_write_checksum: sha1:f5a56611f05f2ed67cd247f950bfe98e64495c03
-    pristine_git_object: 5093281fc0f1d93edb8ae33d90a92ca1d5907842
+    last_write_checksum: sha1:448ed392b4fd44f8e9ff744c367bca9a4d5644e6
+    pristine_git_object: 4382a9ead4472e47b0cf9cad7b27e0acdbf05a4c
   src/sdk/sdkaudit.lazy.ts:
     id: d56d0150d1fb
     last_write_checksum: sha1:1d0b00aac7ecfbd9122e391cd941a6337e170879
@@ -27516,15 +27596,38 @@ examples:
           application/json: {"error": {"message": "<value>"}}
         "502":
           application/json: {"error": {"message": "<value>"}}
+  getContentMarking:
+    speakeasy-default-get-content-marking:
+      responses:
+        "200":
+          application/json: {"object": "content_marking", "content_credentials": true, "forced_by_cluster": false, "content_credentials_available": true}
+  updateContentMarking:
+    speakeasy-default-update-content-marking:
+      requestBody:
+        application/json: {"content_credentials": true}
+      responses:
+        "200":
+          application/json: {"object": "content_marking", "content_credentials": false, "forced_by_cluster": true, "content_credentials_available": true}
+  getClusterContentMarking:
+    speakeasy-default-get-cluster-content-marking:
+      responses:
+        "200":
+          application/json: {"object": "cluster_content_marking", "forced": false, "content_credentials_available": false}
+  updateClusterContentMarking:
+    speakeasy-default-update-cluster-content-marking:
+      requestBody:
+        application/json: {"forced": false}
+      responses:
+        "200":
+          application/json: {"object": "cluster_content_marking", "forced": true, "content_credentials_available": true}
 examplesVersion: 1.0.2
 generatedTests: {}
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `sdk.agents.listAgentSecrets()`: **Added**
-  * `sdk.agents.createAgentSecret()`: **Added**
-  * `sdk.agents.getAgentSecret()`: **Added**
-  * `sdk.agents.updateAgentSecret()`: **Added**
-  * `sdk.agents.deleteAgentSecret()`: **Added**
+  * `sdk.contentMarking.getContentMarking()`: **Added**
+  * `sdk.contentMarking.updateContentMarking()`: **Added**
+  * `sdk.contentMarking.getClusterContentMarking()`: **Added**
+  * `sdk.contentMarking.updateClusterContentMarking()`: **Added**
 generatedFiles:
   - .gitattributes
   - .npmignore

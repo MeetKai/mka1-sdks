@@ -476,6 +476,13 @@ func main() {
 * [GetStandaloneVolume](docs/sdks/computevolumes/README.md#getstandalonevolume) - Get a standalone volume
 * [ListStandaloneVolumeAttachments](docs/sdks/computevolumes/README.md#liststandalonevolumeattachments) - List volume attachments
 
+### [ContentMarking](docs/sdks/contentmarking/README.md)
+
+* [GetContentMarking](docs/sdks/contentmarking/README.md#getcontentmarking) - Get the organization's AI-content marking
+* [UpdateContentMarking](docs/sdks/contentmarking/README.md#updatecontentmarking) - Set the organization's AI-content marking
+* [GetClusterContentMarking](docs/sdks/contentmarking/README.md#getclustercontentmarking) - Get the cluster's forced AI-content marking
+* [UpdateClusterContentMarking](docs/sdks/contentmarking/README.md#updateclustercontentmarking) - Force AI-content marking on for every organization
+
 ### [Datasets](docs/sdks/datasets/README.md)
 
 * [ListGenerators](docs/sdks/datasets/README.md#listgenerators) - List Generators
