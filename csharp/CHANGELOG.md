@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.17.3 — 2026-12-04
+### Other changes
+* `Sdk.Agents.ListAgentSecrets()`: Added
+* `Sdk.Agents.CreateAgentSecret()`: Added
+* `Sdk.Agents.GetAgentSecret()`: Added
+* `Sdk.Agents.UpdateAgentSecret()`: Added
+* `Sdk.Agents.DeleteAgentSecret()`: Added
+
 ## v0.17.2 — 2026-12-04
 No SDK method changes.
 

@@ -3,20 +3,25 @@
  */
 
 import { agentsCreateAgent } from "../funcs/agentsCreateAgent.js";
+import { agentsCreateAgentSecret } from "../funcs/agentsCreateAgentSecret.js";
 import { agentsCreateFunctionTool } from "../funcs/agentsCreateFunctionTool.js";
 import { agentsDeleteAgent } from "../funcs/agentsDeleteAgent.js";
+import { agentsDeleteAgentSecret } from "../funcs/agentsDeleteAgentSecret.js";
 import { agentsDeleteFunctionTool } from "../funcs/agentsDeleteFunctionTool.js";
 import { agentsDeleteOpenApiToolSet } from "../funcs/agentsDeleteOpenApiToolSet.js";
 import { agentsGetAgent } from "../funcs/agentsGetAgent.js";
+import { agentsGetAgentSecret } from "../funcs/agentsGetAgentSecret.js";
 import { agentsGetFunctionTool } from "../funcs/agentsGetFunctionTool.js";
 import { agentsGetOpenApiToolSet } from "../funcs/agentsGetOpenApiToolSet.js";
 import { agentsImportOpenApiToolSet } from "../funcs/agentsImportOpenApiToolSet.js";
 import { agentsListAgents } from "../funcs/agentsListAgents.js";
+import { agentsListAgentSecrets } from "../funcs/agentsListAgentSecrets.js";
 import { agentsListFunctionTools } from "../funcs/agentsListFunctionTools.js";
 import { agentsListOpenApiToolSets } from "../funcs/agentsListOpenApiToolSets.js";
 import { agentsReimportOpenApiToolSet } from "../funcs/agentsReimportOpenApiToolSet.js";
 import { agentsRestoreAgent } from "../funcs/agentsRestoreAgent.js";
 import { agentsUpdateAgent } from "../funcs/agentsUpdateAgent.js";
+import { agentsUpdateAgentSecret } from "../funcs/agentsUpdateAgentSecret.js";
 import { agentsUpdateFunctionTool } from "../funcs/agentsUpdateFunctionTool.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -263,6 +268,91 @@ export class Agents extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.Agent> {
     return unwrapAsync(agentsRestoreAgent(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List an agent's own secrets
+   *
+   * @remarks
+   * Lists the secrets that belong to an agent that runs on its own computer (computer_owner agent), without their values. Its runs execute as the agent and can resolve only secrets the agent owns, so reference these by secret_id in the agent's shell domain_secrets. Accepts the gateway secrets list query: limit, after, order, domain. 409 for an agent that runs as its callers.
+   */
+  async listAgentSecrets(
+    request: operations.ListAgentSecretsRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsListAgentSecrets(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Store a secret for an agent
+   *
+   * @remarks
+   * Stores a secret that belongs to the agent itself, so its runs can use it as a shell domain secret (reference the returned id as secret_id). Anyone who can edit the agent can store one. The value is sent to the secrets store and never returned. Cannot be called while acting on behalf of an end user. 409 for an agent that runs as its callers, which use their own secrets.
+   */
+  async createAgentSecret(
+    request: operations.CreateAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<operations.CreateAgentSecretResponseBody> {
+    return unwrapAsync(agentsCreateAgentSecret(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve one of an agent's secrets
+   *
+   * @remarks
+   * Retrieves one of the agent's own secrets without its value.
+   */
+  async getAgentSecret(
+    request: operations.GetAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsGetAgentSecret(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update or rotate one of an agent's secrets
+   *
+   * @remarks
+   * Changes the name, domain, value, description or expiry of one of the agent's own secrets. Send value to rotate it.
+   */
+  async updateAgentSecret(
+    request: operations.UpdateAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsUpdateAgentSecret(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete one of an agent's secrets
+   *
+   * @remarks
+   * Deletes one of the agent's own secrets. Runs that still reference it fail until the agent's domain_secrets are changed.
+   */
+  async deleteAgentSecret(
+    request: operations.DeleteAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsDeleteAgentSecret(
       this,
       request,
       options,

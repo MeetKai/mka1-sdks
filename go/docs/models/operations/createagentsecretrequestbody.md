@@ -1,0 +1,12 @@
+# CreateAgentSecretRequestBody
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Name`                                                                       | `string`                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `Domain`                                                                     | `string`                                                                     | :heavy_check_mark:                                                           | The host the secret may be sent to.                                          |
+| `Value`                                                                      | `string`                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `Description`                                                                | optionalnullable.OptionalNullable[`string`]                                  | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `ExpiresAt`                                                                  | optionalnullable.OptionalNullable[[time.Time](https://pkg.go.dev/time#Time)] | :heavy_minus_sign:                                                           | N/A                                                                          |

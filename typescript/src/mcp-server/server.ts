@@ -37,20 +37,25 @@ import { tool$agentSchedulesPauseAgentSchedule } from "./tools/agentSchedulesPau
 import { tool$agentSchedulesResumeAgentSchedule } from "./tools/agentSchedulesResumeAgentSchedule.js";
 import { tool$agentSchedulesUpdateAgentSchedule } from "./tools/agentSchedulesUpdateAgentSchedule.js";
 import { tool$agentsCreateAgent } from "./tools/agentsCreateAgent.js";
+import { tool$agentsCreateAgentSecret } from "./tools/agentsCreateAgentSecret.js";
 import { tool$agentsCreateFunctionTool } from "./tools/agentsCreateFunctionTool.js";
 import { tool$agentsDeleteAgent } from "./tools/agentsDeleteAgent.js";
+import { tool$agentsDeleteAgentSecret } from "./tools/agentsDeleteAgentSecret.js";
 import { tool$agentsDeleteFunctionTool } from "./tools/agentsDeleteFunctionTool.js";
 import { tool$agentsDeleteOpenApiToolSet } from "./tools/agentsDeleteOpenApiToolSet.js";
 import { tool$agentsGetAgent } from "./tools/agentsGetAgent.js";
+import { tool$agentsGetAgentSecret } from "./tools/agentsGetAgentSecret.js";
 import { tool$agentsGetFunctionTool } from "./tools/agentsGetFunctionTool.js";
 import { tool$agentsGetOpenApiToolSet } from "./tools/agentsGetOpenApiToolSet.js";
 import { tool$agentsImportOpenApiToolSet } from "./tools/agentsImportOpenApiToolSet.js";
 import { tool$agentsListAgents } from "./tools/agentsListAgents.js";
+import { tool$agentsListAgentSecrets } from "./tools/agentsListAgentSecrets.js";
 import { tool$agentsListFunctionTools } from "./tools/agentsListFunctionTools.js";
 import { tool$agentsListOpenApiToolSets } from "./tools/agentsListOpenApiToolSets.js";
 import { tool$agentsReimportOpenApiToolSet } from "./tools/agentsReimportOpenApiToolSet.js";
 import { tool$agentsRestoreAgent } from "./tools/agentsRestoreAgent.js";
 import { tool$agentsUpdateAgent } from "./tools/agentsUpdateAgent.js";
+import { tool$agentsUpdateAgentSecret } from "./tools/agentsUpdateAgentSecret.js";
 import { tool$agentsUpdateFunctionTool } from "./tools/agentsUpdateFunctionTool.js";
 import { tool$agentVersionsGetAgentVersion } from "./tools/agentVersionsGetAgentVersion.js";
 import { tool$agentVersionsListAgentVersions } from "./tools/agentVersionsListAgentVersions.js";
@@ -636,7 +641,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.60.2",
+    version: "0.60.3",
   });
 
   const client = new SDKCore({
@@ -720,6 +725,11 @@ export function createMCPServer(deps: {
   tool(tool$agentsUpdateAgent);
   tool(tool$agentsDeleteAgent);
   tool(tool$agentsRestoreAgent);
+  tool(tool$agentsListAgentSecrets);
+  tool(tool$agentsCreateAgentSecret);
+  tool(tool$agentsGetAgentSecret);
+  tool(tool$agentsUpdateAgentSecret);
+  tool(tool$agentsDeleteAgentSecret);
   tool(tool$agentConnectorsListAgentConnectors);
   tool(tool$agentConnectorsCreateAgentConnector);
   tool(tool$agentConnectorsSetupWhatsAppAppWebhook);

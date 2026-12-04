@@ -22,6 +22,11 @@ Create and manage reusable agent definitions.
 * [UpdateAgent](#updateagent) - Update an agent
 * [DeleteAgent](#deleteagent) - Soft-delete an agent
 * [RestoreAgent](#restoreagent) - Restore a soft-deleted agent
+* [ListAgentSecrets](#listagentsecrets) - List an agent's own secrets
+* [CreateAgentSecret](#createagentsecret) - Store a secret for an agent
+* [GetAgentSecret](#getagentsecret) - Retrieve one of an agent's secrets
+* [UpdateAgentSecret](#updateagentsecret) - Update or rotate one of an agent's secrets
+* [DeleteAgentSecret](#deleteagentsecret) - Delete one of an agent's secrets
 
 ## ListFunctionTools
 
@@ -943,4 +948,283 @@ func main() {
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.ErrorEnvelope | 401, 403, 404, 409      | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## ListAgentSecrets
+
+Lists the secrets that belong to an agent that runs on its own computer (computer_owner agent), without their values. Its runs execute as the agent and can resolve only secrets the agent owns, so reference these by secret_id in the agent's shell domain_secrets. Accepts the gateway secrets list query: limit, after, order, domain. 409 for an agent that runs as its callers.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAgentSecrets" method="get" path="/api/v1/agents/{id}/secrets" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListAgentSecrets(ctx, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.ListAgentSecretsResponse](../../models/operations/listagentsecretsresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 401, 403, 404, 409      | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## CreateAgentSecret
+
+Stores a secret that belongs to the agent itself, so its runs can use it as a shell domain secret (reference the returned id as secret_id). Anyone who can edit the agent can store one. The value is sent to the secrets store and never returned. Cannot be called while acting on behalf of an end user. 409 for an agent that runs as its callers, which use their own secrets.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAgentSecret" method="post" path="/api/v1/agents/{id}/secrets" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.CreateAgentSecret(ctx, "<id>", operations.CreateAgentSecretRequestBody{
+        Name: "<value>",
+        Domain: "near-lotion.info",
+        Value: "<value>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `id`                                                                                               | `string`                                                                                           | :heavy_check_mark:                                                                                 | The agent ID.                                                                                      |
+| `body`                                                                                             | [operations.CreateAgentSecretRequestBody](../../models/operations/createagentsecretrequestbody.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.CreateAgentSecretResponse](../../models/operations/createagentsecretresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 409 | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## GetAgentSecret
+
+Retrieves one of the agent's own secrets without its value.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getAgentSecret" method="get" path="/api/v1/agents/{id}/secrets/{secret_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.GetAgentSecret(ctx, "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `secretID`                                                          | `string`                                                            | :heavy_check_mark:                                                  | The secret ID.                                                      |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.GetAgentSecretResponse](../../models/operations/getagentsecretresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 401, 403, 404, 409      | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## UpdateAgentSecret
+
+Changes the name, domain, value, description or expiry of one of the agent's own secrets. Send value to rotate it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAgentSecret" method="post" path="/api/v1/agents/{id}/secrets/{secret_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.UpdateAgentSecret(ctx, "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `secretID`                                                          | `string`                                                            | :heavy_check_mark:                                                  | The secret ID.                                                      |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.UpdateAgentSecretResponse](../../models/operations/updateagentsecretresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 409 | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## DeleteAgentSecret
+
+Deletes one of the agent's own secrets. Runs that still reference it fail until the agent's domain_secrets are changed.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteAgentSecret" method="delete" path="/api/v1/agents/{id}/secrets/{secret_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.DeleteAgentSecret(ctx, "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `secretID`                                                          | `string`                                                            | :heavy_check_mark:                                                  | The secret ID.                                                      |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.DeleteAgentSecretResponse](../../models/operations/deleteagentsecretresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 401, 403, 404, 409      | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |

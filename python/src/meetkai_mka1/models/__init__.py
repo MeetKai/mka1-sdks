@@ -1297,6 +1297,15 @@ if TYPE_CHECKING:
         CreateAgentScheduleRequestInputUnionTypedDict,
         CreateAgentScheduleRequestTypedDict,
     )
+    from .createagentsecretop import (
+        CreateAgentSecretObject,
+        CreateAgentSecretRequest,
+        CreateAgentSecretRequestBody,
+        CreateAgentSecretRequestBodyTypedDict,
+        CreateAgentSecretRequestTypedDict,
+        CreateAgentSecretResponse,
+        CreateAgentSecretResponseTypedDict,
+    )
     from .createaudiotranscriptionop import (
         CreateAudioTranscriptionFile,
         CreateAudioTranscriptionFileTypedDict,
@@ -1969,6 +1978,10 @@ if TYPE_CHECKING:
         DeleteAgentScheduleRequestTypedDict,
         DeleteAgentScheduleResponse,
         DeleteAgentScheduleResponseTypedDict,
+    )
+    from .deleteagentsecretop import (
+        DeleteAgentSecretRequest,
+        DeleteAgentSecretRequestTypedDict,
     )
     from .deleteapikeybudgetop import (
         DeleteAPIKeyBudgetOwnerResponse,
@@ -3082,6 +3095,7 @@ if TYPE_CHECKING:
         GetAgentScheduleRequest,
         GetAgentScheduleRequestTypedDict,
     )
+    from .getagentsecretop import GetAgentSecretRequest, GetAgentSecretRequestTypedDict
     from .getagentversionop import (
         GetAgentVersionRequest,
         GetAgentVersionRequestTypedDict,
@@ -4261,6 +4275,10 @@ if TYPE_CHECKING:
         ListAgentSchedulesOrder,
         ListAgentSchedulesRequest,
         ListAgentSchedulesRequestTypedDict,
+    )
+    from .listagentsecretsop import (
+        ListAgentSecretsRequest,
+        ListAgentSecretsRequestTypedDict,
     )
     from .listagentsop import (
         ListAgentsOrder,
@@ -7477,6 +7495,10 @@ if TYPE_CHECKING:
         UpdateAgentScheduleRequestInputUnionTypedDict,
         UpdateAgentScheduleRequestTypedDict,
     )
+    from .updateagentsecretop import (
+        UpdateAgentSecretRequest,
+        UpdateAgentSecretRequestTypedDict,
+    )
     from .updatecatalogmodelrequest import (
         RateLimits,
         RateLimitsTypedDict,
@@ -9239,6 +9261,13 @@ __all__ = [
     "CreateAgentScheduleRequestRequest",
     "CreateAgentScheduleRequestRequestTypedDict",
     "CreateAgentScheduleRequestTypedDict",
+    "CreateAgentSecretObject",
+    "CreateAgentSecretRequest",
+    "CreateAgentSecretRequestBody",
+    "CreateAgentSecretRequestBodyTypedDict",
+    "CreateAgentSecretRequestTypedDict",
+    "CreateAgentSecretResponse",
+    "CreateAgentSecretResponseTypedDict",
     "CreateAudioTranscriptionFile",
     "CreateAudioTranscriptionFileTypedDict",
     "CreateAudioTranscriptionRequest",
@@ -9694,6 +9723,8 @@ __all__ = [
     "DeleteAgentScheduleRequestTypedDict",
     "DeleteAgentScheduleResponse",
     "DeleteAgentScheduleResponseTypedDict",
+    "DeleteAgentSecretRequest",
+    "DeleteAgentSecretRequestTypedDict",
     "DeleteCatalogModelResponse",
     "DeleteCatalogModelResponseTypedDict",
     "DeleteClusterOrgBilling",
@@ -10502,6 +10533,8 @@ __all__ = [
     "GetAgentRunRequestTypedDict",
     "GetAgentScheduleRequest",
     "GetAgentScheduleRequestTypedDict",
+    "GetAgentSecretRequest",
+    "GetAgentSecretRequestTypedDict",
     "GetAgentVersionRequest",
     "GetAgentVersionRequestTypedDict",
     "GetAuditExportRequest",
@@ -11436,6 +11469,8 @@ __all__ = [
     "ListAgentSchedulesOrder",
     "ListAgentSchedulesRequest",
     "ListAgentSchedulesRequestTypedDict",
+    "ListAgentSecretsRequest",
+    "ListAgentSecretsRequestTypedDict",
     "ListAgentVersionsOrder",
     "ListAgentVersionsRequest",
     "ListAgentVersionsRequestTypedDict",
@@ -13902,6 +13937,8 @@ __all__ = [
     "UpdateAgentScheduleRequestRequest",
     "UpdateAgentScheduleRequestRequestTypedDict",
     "UpdateAgentScheduleRequestTypedDict",
+    "UpdateAgentSecretRequest",
+    "UpdateAgentSecretRequestTypedDict",
     "UpdateCatalogModelRequest",
     "UpdateCatalogModelRequestAPIFormat",
     "UpdateCatalogModelRequestAPIProviderType",
@@ -15447,6 +15484,13 @@ _dynamic_imports: dict[str, str] = {
     "CreateAgentScheduleRequestInputUnion": ".createagentschedulerequest",
     "CreateAgentScheduleRequestInputUnionTypedDict": ".createagentschedulerequest",
     "CreateAgentScheduleRequestTypedDict": ".createagentschedulerequest",
+    "CreateAgentSecretObject": ".createagentsecretop",
+    "CreateAgentSecretRequest": ".createagentsecretop",
+    "CreateAgentSecretRequestBody": ".createagentsecretop",
+    "CreateAgentSecretRequestBodyTypedDict": ".createagentsecretop",
+    "CreateAgentSecretRequestTypedDict": ".createagentsecretop",
+    "CreateAgentSecretResponse": ".createagentsecretop",
+    "CreateAgentSecretResponseTypedDict": ".createagentsecretop",
     "CreateAudioTranscriptionFile": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionFileTypedDict": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionRequest": ".createaudiotranscriptionop",
@@ -15914,6 +15958,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteAgentScheduleRequestTypedDict": ".deleteagentscheduleop",
     "DeleteAgentScheduleResponse": ".deleteagentscheduleop",
     "DeleteAgentScheduleResponseTypedDict": ".deleteagentscheduleop",
+    "DeleteAgentSecretRequest": ".deleteagentsecretop",
+    "DeleteAgentSecretRequestTypedDict": ".deleteagentsecretop",
     "DeleteAPIKeyBudgetOwnerResponse": ".deleteapikeybudgetop",
     "DeleteAPIKeyBudgetQueryParamOwner": ".deleteapikeybudgetop",
     "DeleteAPIKeyBudgetRequest": ".deleteapikeybudgetop",
@@ -16747,6 +16793,8 @@ _dynamic_imports: dict[str, str] = {
     "GetAgentRunRequestTypedDict": ".getagentrunop",
     "GetAgentScheduleRequest": ".getagentscheduleop",
     "GetAgentScheduleRequestTypedDict": ".getagentscheduleop",
+    "GetAgentSecretRequest": ".getagentsecretop",
+    "GetAgentSecretRequestTypedDict": ".getagentsecretop",
     "GetAgentVersionRequest": ".getagentversionop",
     "GetAgentVersionRequestTypedDict": ".getagentversionop",
     "GetAPIKeyBudgetsAction": ".getapikeybudgetsop",
@@ -17655,6 +17703,8 @@ _dynamic_imports: dict[str, str] = {
     "ListAgentSchedulesOrder": ".listagentschedulesop",
     "ListAgentSchedulesRequest": ".listagentschedulesop",
     "ListAgentSchedulesRequestTypedDict": ".listagentschedulesop",
+    "ListAgentSecretsRequest": ".listagentsecretsop",
+    "ListAgentSecretsRequestTypedDict": ".listagentsecretsop",
     "ListAgentsOrder": ".listagentsop",
     "ListAgentsRequest": ".listagentsop",
     "ListAgentsRequestTypedDict": ".listagentsop",
@@ -20101,6 +20151,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateAgentScheduleRequestInputUnion": ".updateagentschedulerequest",
     "UpdateAgentScheduleRequestInputUnionTypedDict": ".updateagentschedulerequest",
     "UpdateAgentScheduleRequestTypedDict": ".updateagentschedulerequest",
+    "UpdateAgentSecretRequest": ".updateagentsecretop",
+    "UpdateAgentSecretRequestTypedDict": ".updateagentsecretop",
     "RateLimits": ".updatecatalogmodelrequest",
     "RateLimitsTypedDict": ".updatecatalogmodelrequest",
     "RerouteRules": ".updatecatalogmodelrequest",

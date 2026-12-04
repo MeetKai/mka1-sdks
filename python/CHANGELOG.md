@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.16.3 — 2026-12-04
+### Other changes
+* `sdk.agents.list_agent_secrets()`: Added
+* `sdk.agents.create_agent_secret()`: Added
+* `sdk.agents.get_agent_secret()`: Added
+* `sdk.agents.update_agent_secret()`: Added
+* `sdk.agents.delete_agent_secret()`: Added
+
 ## v0.16.2 — 2026-12-04
 No SDK method changes.
 

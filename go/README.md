@@ -208,6 +208,11 @@ func main() {
 * [UpdateAgent](docs/sdks/agents/README.md#updateagent) - Update an agent
 * [DeleteAgent](docs/sdks/agents/README.md#deleteagent) - Soft-delete an agent
 * [RestoreAgent](docs/sdks/agents/README.md#restoreagent) - Restore a soft-deleted agent
+* [ListAgentSecrets](docs/sdks/agents/README.md#listagentsecrets) - List an agent's own secrets
+* [CreateAgentSecret](docs/sdks/agents/README.md#createagentsecret) - Store a secret for an agent
+* [GetAgentSecret](docs/sdks/agents/README.md#getagentsecret) - Retrieve one of an agent's secrets
+* [UpdateAgentSecret](docs/sdks/agents/README.md#updateagentsecret) - Update or rotate one of an agent's secrets
+* [DeleteAgentSecret](docs/sdks/agents/README.md#deleteagentsecret) - Delete one of an agent's secrets
 
 ### [Analytics](docs/sdks/analytics/README.md)
 

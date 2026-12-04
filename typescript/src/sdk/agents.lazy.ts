@@ -300,6 +300,96 @@ const agentsRestoreAgent =
         })).then((module) => module.agentsRestoreAgent(...args).$inspect()),
     )) as typeof import("../funcs/agentsRestoreAgent.js").agentsRestoreAgent;
 
+let agentsListAgentSecrets$module:
+  | Promise<typeof import("../funcs/agentsListAgentSecrets.js")>
+  | undefined;
+const agentsListAgentSecrets =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListAgentSecrets.js").agentsListAgentSecrets
+    >
+  ) =>
+    new APIPromise(
+      (agentsListAgentSecrets$module ??= import(
+        "../funcs/agentsListAgentSecrets.js"
+      ).catch((error: unknown) => {
+        agentsListAgentSecrets$module = undefined;
+        throw error;
+      })).then((module) => module.agentsListAgentSecrets(...args).$inspect()),
+    )) as typeof import("../funcs/agentsListAgentSecrets.js").agentsListAgentSecrets;
+
+let agentsCreateAgentSecret$module:
+  | Promise<typeof import("../funcs/agentsCreateAgentSecret.js")>
+  | undefined;
+const agentsCreateAgentSecret =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsCreateAgentSecret.js").agentsCreateAgentSecret
+    >
+  ) =>
+    new APIPromise(
+      (agentsCreateAgentSecret$module ??= import(
+        "../funcs/agentsCreateAgentSecret.js"
+      ).catch((error: unknown) => {
+        agentsCreateAgentSecret$module = undefined;
+        throw error;
+      })).then((module) => module.agentsCreateAgentSecret(...args).$inspect()),
+    )) as typeof import("../funcs/agentsCreateAgentSecret.js").agentsCreateAgentSecret;
+
+let agentsGetAgentSecret$module:
+  | Promise<typeof import("../funcs/agentsGetAgentSecret.js")>
+  | undefined;
+const agentsGetAgentSecret =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsGetAgentSecret.js").agentsGetAgentSecret
+    >
+  ) =>
+    new APIPromise(
+      (agentsGetAgentSecret$module ??= import(
+        "../funcs/agentsGetAgentSecret.js"
+      ).catch((error: unknown) => {
+        agentsGetAgentSecret$module = undefined;
+        throw error;
+      })).then((module) => module.agentsGetAgentSecret(...args).$inspect()),
+    )) as typeof import("../funcs/agentsGetAgentSecret.js").agentsGetAgentSecret;
+
+let agentsUpdateAgentSecret$module:
+  | Promise<typeof import("../funcs/agentsUpdateAgentSecret.js")>
+  | undefined;
+const agentsUpdateAgentSecret =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsUpdateAgentSecret.js").agentsUpdateAgentSecret
+    >
+  ) =>
+    new APIPromise(
+      (agentsUpdateAgentSecret$module ??= import(
+        "../funcs/agentsUpdateAgentSecret.js"
+      ).catch((error: unknown) => {
+        agentsUpdateAgentSecret$module = undefined;
+        throw error;
+      })).then((module) => module.agentsUpdateAgentSecret(...args).$inspect()),
+    )) as typeof import("../funcs/agentsUpdateAgentSecret.js").agentsUpdateAgentSecret;
+
+let agentsDeleteAgentSecret$module:
+  | Promise<typeof import("../funcs/agentsDeleteAgentSecret.js")>
+  | undefined;
+const agentsDeleteAgentSecret =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsDeleteAgentSecret.js").agentsDeleteAgentSecret
+    >
+  ) =>
+    new APIPromise(
+      (agentsDeleteAgentSecret$module ??= import(
+        "../funcs/agentsDeleteAgentSecret.js"
+      ).catch((error: unknown) => {
+        agentsDeleteAgentSecret$module = undefined;
+        throw error;
+      })).then((module) => module.agentsDeleteAgentSecret(...args).$inspect()),
+    )) as typeof import("../funcs/agentsDeleteAgentSecret.js").agentsDeleteAgentSecret;
+
 export class Agents extends ClientSDK {
   /**
    * List reusable function tools
@@ -540,6 +630,91 @@ export class Agents extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.Agent> {
     return unwrapAsync(agentsRestoreAgent(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List an agent's own secrets
+   *
+   * @remarks
+   * Lists the secrets that belong to an agent that runs on its own computer (computer_owner agent), without their values. Its runs execute as the agent and can resolve only secrets the agent owns, so reference these by secret_id in the agent's shell domain_secrets. Accepts the gateway secrets list query: limit, after, order, domain. 409 for an agent that runs as its callers.
+   */
+  async listAgentSecrets(
+    request: operations.ListAgentSecretsRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsListAgentSecrets(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Store a secret for an agent
+   *
+   * @remarks
+   * Stores a secret that belongs to the agent itself, so its runs can use it as a shell domain secret (reference the returned id as secret_id). Anyone who can edit the agent can store one. The value is sent to the secrets store and never returned. Cannot be called while acting on behalf of an end user. 409 for an agent that runs as its callers, which use their own secrets.
+   */
+  async createAgentSecret(
+    request: operations.CreateAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<operations.CreateAgentSecretResponseBody> {
+    return unwrapAsync(agentsCreateAgentSecret(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve one of an agent's secrets
+   *
+   * @remarks
+   * Retrieves one of the agent's own secrets without its value.
+   */
+  async getAgentSecret(
+    request: operations.GetAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsGetAgentSecret(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update or rotate one of an agent's secrets
+   *
+   * @remarks
+   * Changes the name, domain, value, description or expiry of one of the agent's own secrets. Send value to rotate it.
+   */
+  async updateAgentSecret(
+    request: operations.UpdateAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsUpdateAgentSecret(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete one of an agent's secrets
+   *
+   * @remarks
+   * Deletes one of the agent's own secrets. Runs that still reference it fail until the agent's domain_secrets are changed.
+   */
+  async deleteAgentSecret(
+    request: operations.DeleteAgentSecretRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentsDeleteAgentSecret(
       this,
       request,
       options,

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: cf6b69f89446136ea0d7255b0fe0dc39
+  docChecksum: dac900ecb1e8b2e64e2f4aea7d68ea10
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.5.3
-  configChecksum: 831356ef0f54345812a33c6d7cc40437
+  releaseVersion: 0.5.4
+  configChecksum: 423e7874e966d62bc06c096145201d9b
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 8103296a-387e-4eb7-8da3-1aa4d3abf966
-  pristine_commit_hash: 05534ef0b3eb46b27577f04915ede808465404b4
-  pristine_tree_hash: 271f347c42e4116a3fd7a6c321c914f369f386c6
+  generation_id: 26eefc58-ac86-42c8-8e0b-3274c75f8b76
+  pristine_commit_hash: 160a41e739c1c9c9b1216ecd3d4437cd45c1649b
+  pristine_tree_hash: c44a62e52b5ed73a4e68fc2b8c5dba9b07fc6abd
 features:
   go:
     acceptHeaders: 2.81.2
@@ -62,8 +62,8 @@ trackedFiles:
     pristine_git_object: 2224215bb5f50ab18d859c8964c6b0ff1d8499db
   agents.go:
     id: 148cd435d94c
-    last_write_checksum: sha1:209291e032701101b6ac4aec096afa681fdf8e4a
-    pristine_git_object: 08c4747e00c33d06ea6dccb5204c615f67451454
+    last_write_checksum: sha1:185fb1b159f53c6e1a15419fe46891ce8e976537
+    pristine_git_object: 329a85559f718c929881dbb223a0215aadc4a5f9
   agentschedules.go:
     id: 20e05a12b6fa
     last_write_checksum: sha1:faee5c09aabd6232a267ee76a61cea2b63365960
@@ -10736,6 +10736,26 @@ trackedFiles:
     id: cdb9db5df03d
     last_write_checksum: sha1:a82e7854dd5ac222c158ab07c5392e7028029265
     pristine_git_object: 54a60412a3177acb5348a13b6afd9e629383b367
+  docs/models/operations/createagentsecretobject.md:
+    id: f894d2c140cc
+    last_write_checksum: sha1:6219d96d94706b6c47169aba221c0ae2f60c3e2c
+    pristine_git_object: 3be17c6b37e745d4a1d88e3bf94cbaf21c629321
+  docs/models/operations/createagentsecretrequest.md:
+    id: 16e92f5aef63
+    last_write_checksum: sha1:f1d48b938e4557ba02f444bda64d072ba4bcc5a4
+    pristine_git_object: 26fafad7ce9178b2efb0f954e6b2dc8599cf7d72
+  docs/models/operations/createagentsecretrequestbody.md:
+    id: 9157f170b960
+    last_write_checksum: sha1:ee7d19d41fbc60229687dffafba4ce3b9987aa41
+    pristine_git_object: b0025b7a1cdf141552e9a35e5ae4e4ca5f297175
+  docs/models/operations/createagentsecretresponse.md:
+    id: 333753334ff1
+    last_write_checksum: sha1:73cb782e743a1839deb104bc02fc693dd6f84b9c
+    pristine_git_object: 2ec1ca88366bad2cefc4dff0c9f17c7eb9e0b9ce
+  docs/models/operations/createagentsecretresponsebody.md:
+    id: ed3ab229fbb9
+    last_write_checksum: sha1:27091ad8930d6fc8bd405a56e597573c7ec3d532
+    pristine_git_object: 5d5424899343cfa1aad99b7fed77f33c824ad8fe
   docs/models/operations/createaudiotranscriptionfile.md:
     id: 43509259bba9
     last_write_checksum: sha1:29baf9167af4d7729d7ec07ef268dc459b074553
@@ -11536,6 +11556,14 @@ trackedFiles:
     id: aee436612c77
     last_write_checksum: sha1:2fab35b1617d3d320668f41f4965d3a47e58c14e
     pristine_git_object: 5769a9208e627ab5a5e66875572a1e434f42f496
+  docs/models/operations/deleteagentsecretrequest.md:
+    id: 137ba328f671
+    last_write_checksum: sha1:e2122454337031ad28c455d9da9665bb4fc96672
+    pristine_git_object: 3db7209c2e235857701cb67fa43f3de00184baf3
+  docs/models/operations/deleteagentsecretresponse.md:
+    id: 86f64c6bc9e9
+    last_write_checksum: sha1:1232a9e4190276ae5ca5eda421c01c421dd7477f
+    pristine_git_object: 5a7cc00749450b8cb25c6bfc51f79b2a725729ee
   docs/models/operations/deleteapikeybudgetownerresponse.md:
     id: 724a0f6f0d7b
     last_write_checksum: sha1:997fc475c8a0d21c129df3e76465469818fdd310
@@ -12528,6 +12556,14 @@ trackedFiles:
     id: 631c3f75150e
     last_write_checksum: sha1:ec95c7a3860fd706e749adbe7d2237be5621a5b9
     pristine_git_object: 4019dc658be6b734ae4b7b7e7d1aa926e9fbf226
+  docs/models/operations/getagentsecretrequest.md:
+    id: cec12a84186b
+    last_write_checksum: sha1:c71a6462ec4a1335924919a4596311cb80e6a577
+    pristine_git_object: 3ac51a6c34b28f330c66c6e905d66d0bae3fcb38
+  docs/models/operations/getagentsecretresponse.md:
+    id: 83a105f970d4
+    last_write_checksum: sha1:29e155c93499434594f81dbaa2cfecbbade333cd
+    pristine_git_object: 0ab67f3e79cef74ba69da059d43eba9c2be52f6d
   docs/models/operations/getagentversionrequest.md:
     id: 3768b9c45ca7
     last_write_checksum: sha1:6e6bfd3a4e455537c9637a90eec46450e8dba936
@@ -14588,6 +14624,14 @@ trackedFiles:
     id: 7fae57cdcb69
     last_write_checksum: sha1:f7816271bf46f68acbae9335e773472b83f6b510
     pristine_git_object: b7fb4527c742707a2118ade3948245e0da3d35f1
+  docs/models/operations/listagentsecretsrequest.md:
+    id: d30a3b3b6ba7
+    last_write_checksum: sha1:f9c9a530cebe6672ddd40d268899aabe4dd2eabb
+    pristine_git_object: 99e92911e466db917e89855cd2a6c6cc4ca1ba82
+  docs/models/operations/listagentsecretsresponse.md:
+    id: 0014d9c7e90f
+    last_write_checksum: sha1:fe83db7e80a6315f68a291245a401a9377a8a0df
+    pristine_git_object: 8f9d872081a4881d94c64dd2a6a3b4065a0ce3e7
   docs/models/operations/listagentsorder.md:
     id: ea4f724feafe
     last_write_checksum: sha1:a58a61caefdd88bc79a218104400de0e7444a22c
@@ -18044,6 +18088,14 @@ trackedFiles:
     id: 79e819c8251a
     last_write_checksum: sha1:470f325bd27c365d60d3247fa99cbc0a95eed2bc
     pristine_git_object: b7a2d5f3855f2ed6342cabb0da05f132e5ce46b9
+  docs/models/operations/updateagentsecretrequest.md:
+    id: 608a4c7e73bd
+    last_write_checksum: sha1:4f7a86dd0938173c0b781b0f801dde827d71cb0e
+    pristine_git_object: 53138a60fbe21e030c578bc430662be1de540d56
+  docs/models/operations/updateagentsecretresponse.md:
+    id: 2f7481db7642
+    last_write_checksum: sha1:3822591fc0d6008fec507fe425acbbee88e7c9ab
+    pristine_git_object: eb634408c91a254af74455d496108fa40536fbad
   docs/models/operations/updateclusterdefaultguardrailsorgrequest.md:
     id: 159b32e2d188
     last_write_checksum: sha1:54a737a5d022403b3fe4a9e0c5bc501e65ff54df
@@ -18786,8 +18838,8 @@ trackedFiles:
     pristine_git_object: a8f48d4027e5a815f222fdfcb6a241dd020fccb0
   docs/sdks/agents/README.md:
     id: 5965d8232fd8
-    last_write_checksum: sha1:e938088edde27feb545be7316432fb3779223428
-    pristine_git_object: 36ed6ae10df76e2c2ea38e36fffef6d690d75e0e
+    last_write_checksum: sha1:0a174786386582ab2c263a1998727648b81bca87
+    pristine_git_object: 9e59fb7aa44c3cfd1ab84257cc6e75d6c54731b9
   docs/sdks/agentschedules/README.md:
     id: 16f958db6c7d
     last_write_checksum: sha1:4817aa812a25e6d0b9e506858950176ed60933f4
@@ -24092,6 +24144,10 @@ trackedFiles:
     id: 5e7797e66a5e
     last_write_checksum: sha1:4b04f11319ac76e85418771b46eb7a82e1115775
     pristine_git_object: b03dacc6d7d3c0353a4167d4a6b0403fa9127348
+  models/operations/createagentsecret.go:
+    id: 8fd802718d9a
+    last_write_checksum: sha1:a44a9ccbcc9ba7419dc083a601616c056cf81967
+    pristine_git_object: 14e1f206ec14a998c2fd114ae4662eeae4811305
   models/operations/createaudiotranscription.go:
     id: 24d687d94a30
     last_write_checksum: sha1:7c0ec6554f98f26c61b4ee385b03bb041c14abd7
@@ -24372,6 +24428,10 @@ trackedFiles:
     id: 2c77d85d7272
     last_write_checksum: sha1:c6f14fbcbdb39ee8785be7a9821e59d5e7cf94fd
     pristine_git_object: 57ba08bbb5eb47db3eb41f4df30cdc45e06f5b52
+  models/operations/deleteagentsecret.go:
+    id: c16f7f6337a3
+    last_write_checksum: sha1:13b07e0dff6023a02eab318209533c7aa689a83b
+    pristine_git_object: 732db5a6cea734ef2c0b70b2c3f2360c2058d7f7
   models/operations/deleteapikeybudget.go:
     id: 2bf1dbddf0fb
     last_write_checksum: sha1:ee8f957faead13bb2f1008772037d5f26ea2c979
@@ -24716,6 +24776,10 @@ trackedFiles:
     id: 85b0c5c35bcc
     last_write_checksum: sha1:3c88a0ea6923a7e1aec79d3203d75e3e65c9cd70
     pristine_git_object: b28d427e4f566136052b7f9a63fa8d9476f5629d
+  models/operations/getagentsecret.go:
+    id: 4d28994b9b7a
+    last_write_checksum: sha1:6d3937095bd2e7683af532268758df15d2a7fadb
+    pristine_git_object: aba781c4c99bfb847a3bf97eea11f1c768d36765
   models/operations/getagentversion.go:
     id: e2ba2d210237
     last_write_checksum: sha1:f4c3cc1d358812319edd041a0ebb313c424b10b8
@@ -25304,6 +25368,10 @@ trackedFiles:
     id: 3be904a117ed
     last_write_checksum: sha1:29840f8e92135e82449a8a6e6693189bb9df8965
     pristine_git_object: 124bbb7c11b46af587e624139314a432cebd0567
+  models/operations/listagentsecrets.go:
+    id: 5a6aa4983d99
+    last_write_checksum: sha1:bc676b29af8bf3ea03e66e7fda7a1208763710d9
+    pristine_git_object: 6dbf08e5550b19b9b2769be5a89c8c72cd27c82a
   models/operations/listagentversions.go:
     id: f022807923e3
     last_write_checksum: sha1:c64fc2f8e9fc2a15fc721c8bd46a74a5c88395c6
@@ -26228,6 +26296,10 @@ trackedFiles:
     id: 06099b6ba36f
     last_write_checksum: sha1:6e1587ec5c2a862406c62790b17cffe69ca0e9bc
     pristine_git_object: 04aa10d123a41f76f21967f7c6372bd5d7a74ff3
+  models/operations/updateagentsecret.go:
+    id: 6f814f9b2c5f
+    last_write_checksum: sha1:1c9389f62206c665601a09058e7243bd5f4c20aa
+    pristine_git_object: dbb85eb94984278f2580fbba0780cb36a39202c9
   models/operations/updateclusterdefaultguardrails.go:
     id: 9f4e88287898
     last_write_checksum: sha1:640c69b201299ac9fc128cc3d1148c97afa522f6
@@ -26490,8 +26562,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:07a9cf6b91505315b970ee06d3278bcd72444e4d
-    pristine_git_object: 5fce7cf528a7d0cd431b8b607737208fcd4bad49
+    last_write_checksum: sha1:646dd282c478c905d46d3d15419f2f2eafc62d00
+    pristine_git_object: d19f0c4a23e0f9477a1d0c27336e1b96aec1f3fb
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -33807,4 +33879,68 @@ examples:
           application/json: {"object": "agent.connector", "id": "<id>", "agent_id": "<id>", "provider": "telegram", "name": "<value>", "status": "<value>", "provider_account_id": "<id>", "provider_account_name": null, "config": "<value>", "credentials_configured": true, "last_error": "<value>", "created_at": "2025-02-22T13:38:02.381Z", "updated_at": "2026-01-13T02:49:19.900Z", "deleted_at": "2025-06-24T02:11:57.759Z", "embed": {"embed_id": "<id>", "iframe_url": "https://frugal-substitution.biz", "iframe_snippet": "<value>"}}
         "400":
           application/json: {"error": {"message": "<value>"}}
+  listAgentSecrets:
+    speakeasy-default-list-agent-secrets:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  createAgentSecret:
+    speakeasy-default-create-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>", "domain": "near-lotion.info", "value": "<value>"}
+      responses:
+        "201":
+          application/json: {}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  getAgentSecret:
+    speakeasy-default-get-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+          secret_id: "<id>"
+      responses:
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  updateAgentSecret:
+    speakeasy-default-update-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+          secret_id: "<id>"
+      responses:
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  deleteAgentSecret:
+    speakeasy-default-delete-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+          secret_id: "<id>"
+      responses:
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Agents.ListAgentSecrets()`: **Added**
+  * `Sdk.Agents.CreateAgentSecret()`: **Added**
+  * `Sdk.Agents.GetAgentSecret()`: **Added**
+  * `Sdk.Agents.UpdateAgentSecret()`: **Added**
+  * `Sdk.Agents.DeleteAgentSecret()`: **Added**

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: cf6b69f89446136ea0d7255b0fe0dc39
+  docChecksum: dac900ecb1e8b2e64e2f4aea7d68ea10
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.16.2
-  configChecksum: 4c7405ca7a65f6cbc2e6c10ca8303160
+  releaseVersion: 0.16.3
+  configChecksum: 6a783a6311b54bdef710ea3452772ff4
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 1a4ebf6b-597e-4ea2-9958-174e5d5aae5c
-  pristine_commit_hash: 477ff6b5d0f83660f067bc0f88e153ff02bd5965
-  pristine_tree_hash: 01bb66fb5ce7c58386b7f73f987160da6cf74295
+  generation_id: 8b4503f3-69e5-48f5-8715-43641bcd988a
+  pristine_commit_hash: 146217d807e0de9705407478bdf0d33fcbe59a55
+  pristine_tree_hash: ac036c220692a65196d7fe7594ab59385d78df21
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:363fe2b234215ff599053ad6380f56113278d366
-    pristine_git_object: 0a2097e9ab87c70ec99dd2290fdf9c7ab267d923
+    last_write_checksum: sha1:38fd89c69dbf5353f53b6f32290cfc02eac490f8
+    pristine_git_object: 299f0b619a8b83e938ff135265dc549883412fd6
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:3e4d86b18d6495168af91947ae8d6a650c5d04f9
-    pristine_git_object: dd75862a3e84bb68324f345492239a3f9f760ca3
+    last_write_checksum: sha1:33ffdba97e6999c4bc436491fb780b69367fd29e
+    pristine_git_object: 5b0807a232d882b7e221904266098a9b520c96e4
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:f5e493b987c28509b190ce2bd03581899b5caf98
@@ -113,8 +113,8 @@ trackedFiles:
     pristine_git_object: f7fbe9b81b8aba8dd50a6a0470bd3d7e9f521863
   src/meetkai_mka1/agents.py:
     id: e8a0b7197605
-    last_write_checksum: sha1:1db9c6f718dcb80eb2e0de7c5424df372c2f29c5
-    pristine_git_object: c55c6f97dd30f179bc9cf4dc860ad87f8d92c33d
+    last_write_checksum: sha1:1d393c6028aa7bc8a5700ddc9a83f50ab5f8eb1c
+    pristine_git_object: cce79570bc35ae58dc7414c7dd7dee3d74fd29ae
   src/meetkai_mka1/analytics.py:
     id: 26dddedd9251
     last_write_checksum: sha1:bd29af8ce1e8d3bc50b22a908ea4f0fe62f493ec
@@ -725,8 +725,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:cb77eeb00cbee17030e16d71e8078d87aab38c81
-    pristine_git_object: 8890b8100946d555d309573c4c37b0ae70454c97
+    last_write_checksum: sha1:f8383dcd86cfb6ad5e0ab7427d102dc5e9e51e6d
+    pristine_git_object: 622076b2dee62ba855003d2a302a667d17aca05a
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1915,6 +1915,10 @@ trackedFiles:
     id: f8076643b2a6
     last_write_checksum: sha1:436b218efc8d108a03700875536677a9e33a36bb
     pristine_git_object: a4771a8f5d862f44ec9bc7441c9606c70b974234
+  src/meetkai_mka1/models/createagentsecretop.py:
+    id: 1e1a48f51f42
+    last_write_checksum: sha1:b146e55a3e27d4cc02d3d93ea32afe1beaca6d3a
+    pristine_git_object: 05394a3618de87c8c4c216e04507f18b9bb466b5
   src/meetkai_mka1/models/createaudiotranscriptionop.py:
     id: 828a57e4da16
     last_write_checksum: sha1:f4e433fc070e5a5f538276121490fdb8b3628667
@@ -2403,6 +2407,10 @@ trackedFiles:
     id: adf646103755
     last_write_checksum: sha1:bceb58e24e56a1a7aedf0ee27b75cb8261055a85
     pristine_git_object: bd483f7daafdab170e7bcd0f91ec9e08183b3bab
+  src/meetkai_mka1/models/deleteagentsecretop.py:
+    id: 3ecf3bf100a5
+    last_write_checksum: sha1:cdcb8dde5f0e8035a365b29c584febf1d6333b76
+    pristine_git_object: 25bfb00f2eb4c6aeb11d062437fb45b99375df0f
   src/meetkai_mka1/models/deleteapikeybudgetop.py:
     id: 62f911fcb53c
     last_write_checksum: sha1:ba5a33f5d36705132dd57ae6e79150f28114195f
@@ -3443,6 +3451,10 @@ trackedFiles:
     id: 4c949f1555b9
     last_write_checksum: sha1:8c3a02e0467bd75afc7d1661e840fc8a6b08f9af
     pristine_git_object: bed4502cc253887d20c48ebcf780d171565bbb6b
+  src/meetkai_mka1/models/getagentsecretop.py:
+    id: bce2aba0e575
+    last_write_checksum: sha1:5f01922f1520ab096b8b842e662b102f50b73a64
+    pristine_git_object: 86ea72bef0247be318795465b372fe7cd2722d95
   src/meetkai_mka1/models/getagentversionop.py:
     id: a1809ca6e04c
     last_write_checksum: sha1:d41d0d71c6df16a9ab9cf09c7a74bef4cb475c9e
@@ -4275,6 +4287,10 @@ trackedFiles:
     id: 2635bc01499d
     last_write_checksum: sha1:2db59fe5046ce5c4e9302a7f14e2f6e174e22069
     pristine_git_object: b462b748dfa60442f7e42bbb4471cc463c5a9f81
+  src/meetkai_mka1/models/listagentsecretsop.py:
+    id: c7f5170820db
+    last_write_checksum: sha1:7fa0c954bfaab5b9e6b5371323d980263972ff17
+    pristine_git_object: 8de69a50b21d7be352657ce35c5ce3fc698fc4f6
   src/meetkai_mka1/models/listagentsop.py:
     id: e05e9bd98683
     last_write_checksum: sha1:7a383b50652619a76989882b6aefe1cdc4460e75
@@ -6863,6 +6879,10 @@ trackedFiles:
     id: 24b491e06e95
     last_write_checksum: sha1:70271b4e2627db0fc8207b47a13d4ed9a36a75e6
     pristine_git_object: 6d220e621e790b20f32efd8b5d2dfe7dfb6719ac
+  src/meetkai_mka1/models/updateagentsecretop.py:
+    id: df3bad0d1712
+    last_write_checksum: sha1:0a5dead3b79f9e1e60e1f5eae79c351632b9fdfc
+    pristine_git_object: 37399bcc4757d01344942c712e1e05ca8818f350
   src/meetkai_mka1/models/updatecatalogmodelrequest.py:
     id: 998b0fc2b1d7
     last_write_checksum: sha1:a24cd167792c3e3d8008f5e3563afb3da645c86d
@@ -16319,4 +16339,68 @@ examples:
           application/json: {"object": "agent.connector", "id": "<id>", "agent_id": "<id>", "provider": "telegram", "name": "<value>", "status": "<value>", "provider_account_id": "<id>", "provider_account_name": null, "config": "<value>", "credentials_configured": true, "last_error": "<value>", "created_at": "2025-02-22T13:38:02.381Z", "updated_at": "2026-01-13T02:49:19.900Z", "deleted_at": "2025-06-24T02:11:57.759Z", "embed": {"embed_id": "<id>", "iframe_url": "https://frugal-substitution.biz", "iframe_snippet": "<value>"}}
         "400":
           application/json: {"error": {"message": "<value>"}}
+  listAgentSecrets:
+    speakeasy-default-list-agent-secrets:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  createAgentSecret:
+    speakeasy-default-create-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"name": "<value>", "domain": "near-lotion.info", "value": "<value>"}
+      responses:
+        "201":
+          application/json: {}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  getAgentSecret:
+    speakeasy-default-get-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+          secret_id: "<id>"
+      responses:
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  updateAgentSecret:
+    speakeasy-default-update-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+          secret_id: "<id>"
+      responses:
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  deleteAgentSecret:
+    speakeasy-default-delete-agent-secret:
+      parameters:
+        path:
+          id: "<id>"
+          secret_id: "<id>"
+      responses:
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.agents.list_agent_secrets()`: **Added**
+  * `sdk.agents.create_agent_secret()`: **Added**
+  * `sdk.agents.get_agent_secret()`: **Added**
+  * `sdk.agents.update_agent_secret()`: **Added**
+  * `sdk.agents.delete_agent_secret()`: **Added**
