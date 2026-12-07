@@ -31,6 +31,7 @@ export * from "./errorenvelope.js";
 export * from "./exchangeapikeytoken.js";
 export * from "./exchangesessiontoken.js";
 export * from "./featureflagerror.js";
+export * from "./gdprproblem.js";
 export * from "./getclusterinviteinfo.js";
 export * from "./getclusterorg.js";
 export * from "./getfilecontent.js";

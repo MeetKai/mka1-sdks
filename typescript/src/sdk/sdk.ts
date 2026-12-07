@@ -24,6 +24,7 @@ import { ComputeVolumes } from "./computevolumes.js";
 import { ContentMarking } from "./contentmarking.js";
 import { Datasets } from "./datasets.js";
 import { Flags } from "./flags.js";
+import { Gdpr } from "./gdpr.js";
 import { Guardrails } from "./guardrails.js";
 import { Llm } from "./llm.js";
 import { Repos } from "./repos.js";
@@ -195,5 +196,10 @@ export class SDK extends ClientSDK {
   private _audit?: Audit;
   get audit(): Audit {
     return (this._audit ??= new Audit(this._options));
+  }
+
+  private _gdpr?: Gdpr;
+  get gdpr(): Gdpr {
+    return (this._gdpr ??= new Gdpr(this._options));
   }
 }

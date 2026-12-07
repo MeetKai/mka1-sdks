@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     from meetkai_mka1.content_marking import ContentMarking
     from meetkai_mka1.datasets import Datasets
     from meetkai_mka1.flags import Flags
+    from meetkai_mka1.gdpr import Gdpr
     from meetkai_mka1.guardrails import Guardrails
     from meetkai_mka1.llm_sdk import LlmSDK
     from meetkai_mka1.repos import Repos
@@ -94,6 +95,7 @@ class SDK(BaseSDK):
     status: "StatusSDK"
     support: "Support"
     audit: "Audit"
+    gdpr: "Gdpr"
     _sub_sdk_map = {
         "llm": ("meetkai_mka1.llm_sdk", "LlmSDK"),
         "content_marking": ("meetkai_mka1.content_marking", "ContentMarking"),
@@ -127,6 +129,7 @@ class SDK(BaseSDK):
         "status": ("meetkai_mka1.status_sdk", "StatusSDK"),
         "support": ("meetkai_mka1.support", "Support"),
         "audit": ("meetkai_mka1.audit", "Audit"),
+        "gdpr": ("meetkai_mka1.gdpr", "Gdpr"),
     }
 
     def __init__(

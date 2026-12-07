@@ -1,0 +1,10 @@
+# ListPrivacyRequestsResponse
+
+
+## Fields
+
+| Field                                                                                   | Type                                                                                    | Required                                                                                | Description                                                                             |
+| --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                              | [components.HTTPMetadata](../../models/components/httpmetadata.md)                      | :heavy_check_mark:                                                                      | N/A                                                                                     |
+| `GdprPrivacyRequestList`                                                                | [*components.GdprPrivacyRequestList](../../models/components/gdprprivacyrequestlist.md) | :heavy_minus_sign:                                                                      | The organization's erase requests                                                       |
+| `Headers`                                                                               | map[string][]`string`                                                                   | :heavy_check_mark:                                                                      | N/A                                                                                     |

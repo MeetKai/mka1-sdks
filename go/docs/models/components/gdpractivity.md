@@ -1,0 +1,12 @@
+# GdprActivity
+
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `Deleted`                                                                      | `int64`                                                                        | :heavy_check_mark:                                                             | N/A                                                                            |
+| `Retained`                                                                     | `int64`                                                                        | :heavy_check_mark:                                                             | N/A                                                                            |
+| `Service`                                                                      | `string`                                                                       | :heavy_check_mark:                                                             | The cleanup activity, one per owning service.                                  |
+| `Status`                                                                       | [components.GdprActivityStatus](../../models/components/gdpractivitystatus.md) | :heavy_check_mark:                                                             | N/A                                                                            |
+| `Targeted`                                                                     | `int64`                                                                        | :heavy_check_mark:                                                             | N/A                                                                            |

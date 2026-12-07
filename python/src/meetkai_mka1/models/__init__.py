@@ -1634,6 +1634,12 @@ if TYPE_CHECKING:
         CreateOrganizationBillingSetupResponse,
         CreateOrganizationBillingSetupResponseTypedDict,
     )
+    from .createorgexportop import (
+        CreateOrgExportRequest,
+        CreateOrgExportRequestTypedDict,
+        CreateOrgExportResponse,
+        CreateOrgExportResponseTypedDict,
+    )
     from .createorgroleop import (
         CreateOrgRoleRequest,
         CreateOrgRoleRequestBody,
@@ -1649,6 +1655,12 @@ if TYPE_CHECKING:
     from .createorupdatesessionpullrequestop import (
         CreateOrUpdateSessionPullRequestRequest,
         CreateOrUpdateSessionPullRequestRequestTypedDict,
+    )
+    from .createprivacyrequestop import (
+        CreatePrivacyRequestRequest,
+        CreatePrivacyRequestRequestTypedDict,
+        CreatePrivacyRequestResponse,
+        CreatePrivacyRequestResponseTypedDict,
     )
     from .createpromptop import (
         CreatePromptRequestRequest,
@@ -2372,6 +2384,12 @@ if TYPE_CHECKING:
         DownloadAuditExportResponseResultTypedDict,
         DownloadAuditExportResponseTypedDict,
     )
+    from .downloadorgexportop import (
+        DownloadOrgExportRequest,
+        DownloadOrgExportRequestTypedDict,
+        DownloadOrgExportResponse,
+        DownloadOrgExportResponseTypedDict,
+    )
     from .downloadworkspacearchiveop import (
         DownloadWorkspaceArchiveRequest,
         DownloadWorkspaceArchiveRequestTypedDict,
@@ -3082,6 +3100,28 @@ if TYPE_CHECKING:
         GatewayRequestExportRow,
         GatewayRequestExportRowTypedDict,
     )
+    from .gdpractivity import GdprActivity, GdprActivityStatus, GdprActivityTypedDict
+    from .gdprcreateprivacyrequest import (
+        GdprCreatePrivacyRequest,
+        GdprCreatePrivacyRequestTypedDict,
+    )
+    from .gdprexportscope import GdprExportScope
+    from .gdprorgexport import (
+        GdprOrgExport,
+        GdprOrgExportStatus,
+        GdprOrgExportTypedDict,
+    )
+    from .gdprorgexportlist import GdprOrgExportList, GdprOrgExportListTypedDict
+    from .gdprprivacyrequest import (
+        GdprPrivacyRequest,
+        GdprPrivacyRequestTypedDict,
+        Origin,
+    )
+    from .gdprprivacyrequestlist import (
+        GdprPrivacyRequestList,
+        GdprPrivacyRequestListTypedDict,
+    )
+    from .gdprprivacyrequeststatus import GdprPrivacyRequestStatus
     from .generatefeatureflagevaluationkeyop import (
         GenerateFeatureFlagEvaluationKeyRequest,
         GenerateFeatureFlagEvaluationKeyRequestTypedDict,
@@ -3632,6 +3672,12 @@ if TYPE_CHECKING:
         GetOrgByIDSecurity,
         GetOrgByIDSecurityTypedDict,
     )
+    from .getorgexportop import (
+        GetOrgExportRequest,
+        GetOrgExportRequestTypedDict,
+        GetOrgExportResponse,
+        GetOrgExportResponseTypedDict,
+    )
     from .getorginboundrulesop import (
         GetOrgInboundRulesRequest,
         GetOrgInboundRulesRequestTypedDict,
@@ -3721,6 +3767,12 @@ if TYPE_CHECKING:
         GetPricingResponseResult,
         GetPricingResponseResultTypedDict,
         GetPricingResponseTypedDict,
+    )
+    from .getprivacyrequestop import (
+        GetPrivacyRequestRequest,
+        GetPrivacyRequestRequestTypedDict,
+        GetPrivacyRequestResponse,
+        GetPrivacyRequestResponseTypedDict,
     )
     from .getpromptop import GetPromptRequest, GetPromptRequestTypedDict
     from .getpromptresponse import GetPromptResponse, GetPromptResponseTypedDict
@@ -4892,6 +4944,12 @@ if TYPE_CHECKING:
         ListOrgBudgetEventsResponseTypedDict,
         ListOrgBudgetEventsType,
     )
+    from .listorgexportsop import (
+        ListOrgExportsRequest,
+        ListOrgExportsRequestTypedDict,
+        ListOrgExportsResponse,
+        ListOrgExportsResponseTypedDict,
+    )
     from .listorgmembersop import (
         ListOrgMembersCustomRole,
         ListOrgMembersCustomRoleTypedDict,
@@ -4933,6 +4991,12 @@ if TYPE_CHECKING:
     from .listpreconfiguredskillsop import (
         ListPreconfiguredSkillsRequest,
         ListPreconfiguredSkillsRequestTypedDict,
+    )
+    from .listprivacyrequestsop import (
+        ListPrivacyRequestsRequest,
+        ListPrivacyRequestsRequestTypedDict,
+        ListPrivacyRequestsResponse,
+        ListPrivacyRequestsResponseTypedDict,
     )
     from .listpromptsop import (
         ListPromptsOrder,
@@ -9710,6 +9774,10 @@ __all__ = [
     "CreateModelAliasRequestTypedDict",
     "CreateOrUpdateSessionPullRequestRequest",
     "CreateOrUpdateSessionPullRequestRequestTypedDict",
+    "CreateOrgExportRequest",
+    "CreateOrgExportRequestTypedDict",
+    "CreateOrgExportResponse",
+    "CreateOrgExportResponseTypedDict",
     "CreateOrgRoleRequest",
     "CreateOrgRoleRequestBody",
     "CreateOrgRoleRequestBodyTypedDict",
@@ -9728,6 +9796,10 @@ __all__ = [
     "CreateOrganizationBillingSetupRequestTypedDict",
     "CreateOrganizationBillingSetupResponse",
     "CreateOrganizationBillingSetupResponseTypedDict",
+    "CreatePrivacyRequestRequest",
+    "CreatePrivacyRequestRequestTypedDict",
+    "CreatePrivacyRequestResponse",
+    "CreatePrivacyRequestResponseTypedDict",
     "CreatePromptRequest",
     "CreatePromptRequestRequest",
     "CreatePromptRequestRequestTypedDict",
@@ -10204,6 +10276,10 @@ __all__ = [
     "DownloadAuditExportResponseResult",
     "DownloadAuditExportResponseResultTypedDict",
     "DownloadAuditExportResponseTypedDict",
+    "DownloadOrgExportRequest",
+    "DownloadOrgExportRequestTypedDict",
+    "DownloadOrgExportResponse",
+    "DownloadOrgExportResponseTypedDict",
     "DownloadWorkspaceArchiveRequest",
     "DownloadWorkspaceArchiveRequestTypedDict",
     "DownloadWorkspaceFileRequest",
@@ -10740,6 +10816,22 @@ __all__ = [
     "GatewayRequestExportRow",
     "GatewayRequestExportRowTypedDict",
     "GatewayTypedDict",
+    "GdprActivity",
+    "GdprActivityStatus",
+    "GdprActivityTypedDict",
+    "GdprCreatePrivacyRequest",
+    "GdprCreatePrivacyRequestTypedDict",
+    "GdprExportScope",
+    "GdprOrgExport",
+    "GdprOrgExportList",
+    "GdprOrgExportListTypedDict",
+    "GdprOrgExportStatus",
+    "GdprOrgExportTypedDict",
+    "GdprPrivacyRequest",
+    "GdprPrivacyRequestList",
+    "GdprPrivacyRequestListTypedDict",
+    "GdprPrivacyRequestStatus",
+    "GdprPrivacyRequestTypedDict",
     "GenerateFeatureFlagEvaluationKeyRequest",
     "GenerateFeatureFlagEvaluationKeyRequestTypedDict",
     "GenerateFeatureFlagEvaluationKeyResponse",
@@ -11137,6 +11229,10 @@ __all__ = [
     "GetOrgByIDRequestTypedDict",
     "GetOrgByIDSecurity",
     "GetOrgByIDSecurityTypedDict",
+    "GetOrgExportRequest",
+    "GetOrgExportRequestTypedDict",
+    "GetOrgExportResponse",
+    "GetOrgExportResponseTypedDict",
     "GetOrgInboundRulesRequest",
     "GetOrgInboundRulesRequestTypedDict",
     "GetOrgInboundRulesResponse",
@@ -11211,6 +11307,10 @@ __all__ = [
     "GetPricingResponseResult",
     "GetPricingResponseResultTypedDict",
     "GetPricingResponseTypedDict",
+    "GetPrivacyRequestRequest",
+    "GetPrivacyRequestRequestTypedDict",
+    "GetPrivacyRequestResponse",
+    "GetPrivacyRequestResponseTypedDict",
     "GetPromptRequest",
     "GetPromptRequestTypedDict",
     "GetPromptResponse",
@@ -12116,6 +12216,10 @@ __all__ = [
     "ListOrgBudgetEventsResponse",
     "ListOrgBudgetEventsResponseTypedDict",
     "ListOrgBudgetEventsType",
+    "ListOrgExportsRequest",
+    "ListOrgExportsRequestTypedDict",
+    "ListOrgExportsResponse",
+    "ListOrgExportsResponseTypedDict",
     "ListOrgMembersCustomRole",
     "ListOrgMembersCustomRoleTypedDict",
     "ListOrgMembersMember",
@@ -12163,6 +12267,10 @@ __all__ = [
     "ListOwnerKeyRecoveriesStatus",
     "ListPreconfiguredSkillsRequest",
     "ListPreconfiguredSkillsRequestTypedDict",
+    "ListPrivacyRequestsRequest",
+    "ListPrivacyRequestsRequestTypedDict",
+    "ListPrivacyRequestsResponse",
+    "ListPrivacyRequestsResponseTypedDict",
     "ListPromptVersionsOrder",
     "ListPromptVersionsRequest",
     "ListPromptVersionsRequestTypedDict",
@@ -12683,6 +12791,7 @@ __all__ = [
     "OrganizationMetadataOutput",
     "OrganizationMetadataOutputTypedDict",
     "OrganizationMetadataTypedDict",
+    "Origin",
     "OtherChunkingStrategy",
     "OtherChunkingStrategyTypedDict",
     "OutboundNetworkPolicy",
@@ -16081,6 +16190,10 @@ _dynamic_imports: dict[str, str] = {
     "CreateOrganizationBillingSetupRequestTypedDict": ".createorganizationbillingsetupop",
     "CreateOrganizationBillingSetupResponse": ".createorganizationbillingsetupop",
     "CreateOrganizationBillingSetupResponseTypedDict": ".createorganizationbillingsetupop",
+    "CreateOrgExportRequest": ".createorgexportop",
+    "CreateOrgExportRequestTypedDict": ".createorgexportop",
+    "CreateOrgExportResponse": ".createorgexportop",
+    "CreateOrgExportResponseTypedDict": ".createorgexportop",
     "CreateOrgRoleRequest": ".createorgroleop",
     "CreateOrgRoleRequestBody": ".createorgroleop",
     "CreateOrgRoleRequestBodyTypedDict": ".createorgroleop",
@@ -16093,6 +16206,10 @@ _dynamic_imports: dict[str, str] = {
     "CreateOrgRoleSecurityTypedDict": ".createorgroleop",
     "CreateOrUpdateSessionPullRequestRequest": ".createorupdatesessionpullrequestop",
     "CreateOrUpdateSessionPullRequestRequestTypedDict": ".createorupdatesessionpullrequestop",
+    "CreatePrivacyRequestRequest": ".createprivacyrequestop",
+    "CreatePrivacyRequestRequestTypedDict": ".createprivacyrequestop",
+    "CreatePrivacyRequestResponse": ".createprivacyrequestop",
+    "CreatePrivacyRequestResponseTypedDict": ".createprivacyrequestop",
     "CreatePromptRequestRequest": ".createpromptop",
     "CreatePromptRequestRequestTypedDict": ".createpromptop",
     "CreatePromptRequest": ".createpromptrequest",
@@ -16587,6 +16704,10 @@ _dynamic_imports: dict[str, str] = {
     "DownloadAuditExportResponseResult": ".downloadauditexportop",
     "DownloadAuditExportResponseResultTypedDict": ".downloadauditexportop",
     "DownloadAuditExportResponseTypedDict": ".downloadauditexportop",
+    "DownloadOrgExportRequest": ".downloadorgexportop",
+    "DownloadOrgExportRequestTypedDict": ".downloadorgexportop",
+    "DownloadOrgExportResponse": ".downloadorgexportop",
+    "DownloadOrgExportResponseTypedDict": ".downloadorgexportop",
     "DownloadWorkspaceArchiveRequest": ".downloadworkspacearchiveop",
     "DownloadWorkspaceArchiveRequestTypedDict": ".downloadworkspacearchiveop",
     "DownloadWorkspaceFileRequest": ".downloadworkspacefileop",
@@ -17142,6 +17263,23 @@ _dynamic_imports: dict[str, str] = {
     "FunctionToolReferenceTypedDict": ".functiontoolreference",
     "GatewayRequestExportRow": ".gatewayrequestexportrow",
     "GatewayRequestExportRowTypedDict": ".gatewayrequestexportrow",
+    "GdprActivity": ".gdpractivity",
+    "GdprActivityStatus": ".gdpractivity",
+    "GdprActivityTypedDict": ".gdpractivity",
+    "GdprCreatePrivacyRequest": ".gdprcreateprivacyrequest",
+    "GdprCreatePrivacyRequestTypedDict": ".gdprcreateprivacyrequest",
+    "GdprExportScope": ".gdprexportscope",
+    "GdprOrgExport": ".gdprorgexport",
+    "GdprOrgExportStatus": ".gdprorgexport",
+    "GdprOrgExportTypedDict": ".gdprorgexport",
+    "GdprOrgExportList": ".gdprorgexportlist",
+    "GdprOrgExportListTypedDict": ".gdprorgexportlist",
+    "GdprPrivacyRequest": ".gdprprivacyrequest",
+    "GdprPrivacyRequestTypedDict": ".gdprprivacyrequest",
+    "Origin": ".gdprprivacyrequest",
+    "GdprPrivacyRequestList": ".gdprprivacyrequestlist",
+    "GdprPrivacyRequestListTypedDict": ".gdprprivacyrequestlist",
+    "GdprPrivacyRequestStatus": ".gdprprivacyrequeststatus",
     "GenerateFeatureFlagEvaluationKeyRequest": ".generatefeatureflagevaluationkeyop",
     "GenerateFeatureFlagEvaluationKeyRequestTypedDict": ".generatefeatureflagevaluationkeyop",
     "GenerateFeatureFlagEvaluationKeyResponse": ".generatefeatureflagevaluationkeyop",
@@ -17560,6 +17698,10 @@ _dynamic_imports: dict[str, str] = {
     "GetOrgByIDRequestTypedDict": ".getorgbyidop",
     "GetOrgByIDSecurity": ".getorgbyidop",
     "GetOrgByIDSecurityTypedDict": ".getorgbyidop",
+    "GetOrgExportRequest": ".getorgexportop",
+    "GetOrgExportRequestTypedDict": ".getorgexportop",
+    "GetOrgExportResponse": ".getorgexportop",
+    "GetOrgExportResponseTypedDict": ".getorgexportop",
     "GetOrgInboundRulesRequest": ".getorginboundrulesop",
     "GetOrgInboundRulesRequestTypedDict": ".getorginboundrulesop",
     "GetOrgInboundRulesResponse": ".getorginboundrulesop",
@@ -17632,6 +17774,10 @@ _dynamic_imports: dict[str, str] = {
     "GetPricingResponseResult": ".getpricingop",
     "GetPricingResponseResultTypedDict": ".getpricingop",
     "GetPricingResponseTypedDict": ".getpricingop",
+    "GetPrivacyRequestRequest": ".getprivacyrequestop",
+    "GetPrivacyRequestRequestTypedDict": ".getprivacyrequestop",
+    "GetPrivacyRequestResponse": ".getprivacyrequestop",
+    "GetPrivacyRequestResponseTypedDict": ".getprivacyrequestop",
     "GetPromptRequest": ".getpromptop",
     "GetPromptRequestTypedDict": ".getpromptop",
     "GetPromptResponse": ".getpromptresponse",
@@ -18510,6 +18656,10 @@ _dynamic_imports: dict[str, str] = {
     "ListOrgBudgetEventsResponse": ".listorgbudgeteventsop",
     "ListOrgBudgetEventsResponseTypedDict": ".listorgbudgeteventsop",
     "ListOrgBudgetEventsType": ".listorgbudgeteventsop",
+    "ListOrgExportsRequest": ".listorgexportsop",
+    "ListOrgExportsRequestTypedDict": ".listorgexportsop",
+    "ListOrgExportsResponse": ".listorgexportsop",
+    "ListOrgExportsResponseTypedDict": ".listorgexportsop",
     "ListOrgMembersCustomRole": ".listorgmembersop",
     "ListOrgMembersCustomRoleTypedDict": ".listorgmembersop",
     "ListOrgMembersMember": ".listorgmembersop",
@@ -18545,6 +18695,10 @@ _dynamic_imports: dict[str, str] = {
     "ListOwnerKeyRecoveriesStatus": ".listownerkeyrecoveriesop",
     "ListPreconfiguredSkillsRequest": ".listpreconfiguredskillsop",
     "ListPreconfiguredSkillsRequestTypedDict": ".listpreconfiguredskillsop",
+    "ListPrivacyRequestsRequest": ".listprivacyrequestsop",
+    "ListPrivacyRequestsRequestTypedDict": ".listprivacyrequestsop",
+    "ListPrivacyRequestsResponse": ".listprivacyrequestsop",
+    "ListPrivacyRequestsResponseTypedDict": ".listprivacyrequestsop",
     "ListPromptsOrder": ".listpromptsop",
     "ListPromptsRequest": ".listpromptsop",
     "ListPromptsRequestTypedDict": ".listpromptsop",

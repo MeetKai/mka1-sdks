@@ -95,6 +95,7 @@ type SDK struct {
 	Status    *Status
 	Support   *Support
 	Audit     *Audit
+	Gdpr      *Gdpr
 
 	sdkConfiguration config.SDKConfiguration
 	hooks            *hooks.Hooks
@@ -171,10 +172,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.5.7",
+		SDKVersion: "0.5.8",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.5.7 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
-			SDKVersion:        "0.5.7",
+			UserAgent:         "speakeasy-sdk/go 0.5.8 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
+			SDKVersion:        "0.5.8",
 			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.1.0",
 			ServerList:        ServerList,
@@ -224,6 +225,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.Status = newStatus(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Support = newSupport(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Audit = newAudit(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Gdpr = newGdpr(sdk, sdk.sdkConfiguration, sdk.hooks)
 
 	return sdk
 }

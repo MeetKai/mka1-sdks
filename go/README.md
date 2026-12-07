@@ -532,6 +532,19 @@ func main() {
 * [Get](docs/sdks/flagsprojects/README.md#get) - Get a project
 * [Update](docs/sdks/flagsprojects/README.md#update) - Rename a project
 
+### [Gdpr.OrgExports](docs/sdks/orgexports/README.md)
+
+* [List](docs/sdks/orgexports/README.md#list) - List the organization's exports, newest first
+* [Create](docs/sdks/orgexports/README.md#create) - Request an export of the caller's organization
+* [Get](docs/sdks/orgexports/README.md#get) - Read one export
+* [Download](docs/sdks/orgexports/README.md#download) - Download a completed export's archive
+
+### [Gdpr.PrivacyRequests](docs/sdks/privacyrequests/README.md)
+
+* [List](docs/sdks/privacyrequests/README.md#list) - List the organization's erase requests, newest first
+* [Create](docs/sdks/privacyrequests/README.md#create) - Request erasure of one end user's data in the caller's organization
+* [Get](docs/sdks/privacyrequests/README.md#get) - Read one erase request
+
 ### [Guardrails](docs/sdks/guardrails/README.md)
 
 * [GetGuardrails](docs/sdks/guardrails/README.md#getguardrails) - Get effective guardrails

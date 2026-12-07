@@ -24,6 +24,7 @@ import { ComputeVolumes } from "./computevolumes.lazy.js";
 import { ContentMarking } from "./contentmarking.lazy.js";
 import { Datasets } from "./datasets.lazy.js";
 import { Flags } from "./flags.lazy.js";
+import { Gdpr } from "./gdpr.lazy.js";
 import { Guardrails } from "./guardrails.lazy.js";
 import { Llm } from "./llm.lazy.js";
 import { Repos } from "./repos.lazy.js";
@@ -195,5 +196,10 @@ export class SDK extends ClientSDK {
   private _audit?: Audit;
   get audit(): Audit {
     return (this._audit ??= new Audit(this._options));
+  }
+
+  private _gdpr?: Gdpr;
+  get gdpr(): Gdpr {
+    return (this._gdpr ??= new Gdpr(this._options));
   }
 }

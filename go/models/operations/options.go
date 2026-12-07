@@ -67,6 +67,7 @@ const (
 	AcceptHeaderEnumVideoMpeg                                                            AcceptHeaderEnum = "video/mpeg"
 	AcceptHeaderEnumVideoWebm                                                            AcceptHeaderEnum = "video/webm"
 	AcceptHeaderEnumApplicationZip                                                       AcceptHeaderEnum = "application/zip"
+	AcceptHeaderEnumApplicationGzip                                                      AcceptHeaderEnum = "application/gzip"
 )
 
 func (e AcceptHeaderEnum) ToPointer() *AcceptHeaderEnum {

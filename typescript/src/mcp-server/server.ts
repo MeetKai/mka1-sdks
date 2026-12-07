@@ -251,6 +251,13 @@ import { tool$flagsProjectsUpdate } from "./tools/flagsProjectsUpdate.js";
 import { tool$flagsSetEnvironmentState } from "./tools/flagsSetEnvironmentState.js";
 import { tool$flagsUnarchive } from "./tools/flagsUnarchive.js";
 import { tool$flagsUpdate } from "./tools/flagsUpdate.js";
+import { tool$gdprOrgExportsCreate } from "./tools/gdprOrgExportsCreate.js";
+import { tool$gdprOrgExportsDownload } from "./tools/gdprOrgExportsDownload.js";
+import { tool$gdprOrgExportsGet } from "./tools/gdprOrgExportsGet.js";
+import { tool$gdprOrgExportsList } from "./tools/gdprOrgExportsList.js";
+import { tool$gdprPrivacyRequestsCreate } from "./tools/gdprPrivacyRequestsCreate.js";
+import { tool$gdprPrivacyRequestsGet } from "./tools/gdprPrivacyRequestsGet.js";
+import { tool$gdprPrivacyRequestsList } from "./tools/gdprPrivacyRequestsList.js";
 import { tool$guardrailsDeleteGuardrails } from "./tools/guardrailsDeleteGuardrails.js";
 import { tool$guardrailsDeleteGuardrailsResourcePolicy } from "./tools/guardrailsDeleteGuardrailsResourcePolicy.js";
 import { tool$guardrailsGetClusterDefaultGuardrails } from "./tools/guardrailsGetClusterDefaultGuardrails.js";
@@ -661,7 +668,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.60.6",
+    version: "0.60.7",
   });
 
   const client = new SDKCore({
@@ -1316,6 +1323,13 @@ export function createMCPServer(deps: {
   tool(tool$supportCasesComment);
   tool(tool$supportCasesResolve);
   tool(tool$auditMetricsInference);
+  tool(tool$gdprOrgExportsList);
+  tool(tool$gdprOrgExportsCreate);
+  tool(tool$gdprOrgExportsGet);
+  tool(tool$gdprOrgExportsDownload);
+  tool(tool$gdprPrivacyRequestsList);
+  tool(tool$gdprPrivacyRequestsCreate);
+  tool(tool$gdprPrivacyRequestsGet);
   tool(tool$llmVectorStoresConnectorsCreate);
   tool(tool$llmVectorStoresConnectorsList);
   tool(tool$llmVectorStoresConnectorsGet);

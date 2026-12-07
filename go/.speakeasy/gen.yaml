@@ -34,7 +34,7 @@ generation:
   repoSubDirectory: go
   repoUrl: https://github.com/MeetKai/mka1-sdks
 go:
-  version: 0.5.7
+  version: 0.5.8
   additionalDependencies: {}
   baseErrorName: SDKError
   clientServerStatusCodesAsErrors: true

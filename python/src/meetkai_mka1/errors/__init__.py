@@ -396,6 +396,7 @@ if TYPE_CHECKING:
         ExchangeSessionTokenUnauthorizedErrorData,
     )
     from .featureflagerror import FeatureFlagError, FeatureFlagErrorData
+    from .gdprproblem_error import GdprProblemError, GdprProblemErrorData
     from .getclusterinviteinfoop import (
         GetClusterInviteInfoBadRequestError,
         GetClusterInviteInfoBadRequestErrorData,
@@ -1718,6 +1719,8 @@ __all__ = [
     "ExchangeSessionTokenUnauthorizedErrorData",
     "FeatureFlagError",
     "FeatureFlagErrorData",
+    "GdprProblemError",
+    "GdprProblemErrorData",
     "GetClusterInviteInfoBadRequestError",
     "GetClusterInviteInfoBadRequestErrorData",
     "GetClusterInviteInfoConflictError",
@@ -2919,6 +2922,8 @@ _dynamic_imports: dict[str, str] = {
     "ExchangeSessionTokenUnauthorizedErrorData": ".exchangesessiontokenop",
     "FeatureFlagError": ".featureflagerror",
     "FeatureFlagErrorData": ".featureflagerror",
+    "GdprProblemError": ".gdprproblem_error",
+    "GdprProblemErrorData": ".gdprproblem_error",
     "GetClusterInviteInfoBadRequestError": ".getclusterinviteinfoop",
     "GetClusterInviteInfoBadRequestErrorData": ".getclusterinviteinfoop",
     "GetClusterInviteInfoConflictError": ".getclusterinviteinfoop",

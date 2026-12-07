@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.5.8 — 2026-12-07
+### Other changes
+* `Sdk.Gdpr.OrgExports.List()`: Added
+* `Sdk.Gdpr.OrgExports.Create()`: Added
+* `Sdk.Gdpr.OrgExports.Get()`: Added
+* `Sdk.Gdpr.OrgExports.Download()`: Added
+* `Sdk.Gdpr.PrivacyRequests.List()`: Added
+* `Sdk.Gdpr.PrivacyRequests.Create()`: Added
+* `Sdk.Gdpr.PrivacyRequests.Get()`: Added
+
 ## v0.5.7 — 2026-12-07
 ### Other changes
 * `Sdk.Retention.GetRetentionPolicy()`: Added

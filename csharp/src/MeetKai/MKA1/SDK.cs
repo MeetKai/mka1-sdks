@@ -118,6 +118,8 @@ namespace MeetKai.MKA1
         public ISupport Support { get; }
 
         public IAudit Audit { get; }
+
+        public IGdpr Gdpr { get; }
     }
 
     /// <summary>
@@ -257,6 +259,10 @@ namespace MeetKai.MKA1
         /// The Audit sub-SDK.
         /// </summary>
         public IAudit Audit { get; private set; }
+        /// <summary>
+        /// The Gdpr sub-SDK.
+        /// </summary>
+        public IGdpr Gdpr { get; private set; }
 
         /// <summary>
         /// Initializes a new instance of the SDK based on a <see cref="SDKConfig"/> configuration object.
@@ -330,6 +336,8 @@ namespace MeetKai.MKA1
             Support = new Support(SDKConfiguration);
 
             Audit = new Audit(SDKConfiguration);
+
+            Gdpr = new Gdpr(SDKConfiguration);
         }
 
         /// <summary>
@@ -451,6 +459,8 @@ namespace MeetKai.MKA1
             Support = new Support(SDKConfiguration);
 
             Audit = new Audit(SDKConfiguration);
+
+            Gdpr = new Gdpr(SDKConfiguration);
         }
 
         private void InitHooks()
