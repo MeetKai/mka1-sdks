@@ -1,0 +1,12 @@
+# LabellingReviewNext
+
+The next item for a reviewer, and how many are left.
+
+
+## Fields
+
+| Field                                                                                                                 | Type                                                                                                                  | Required                                                                                                              | Description                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `Waiting`                                                                                                             | `int64`                                                                                                               | :heavy_check_mark:                                                                                                    | Items in review the caller may review: not labelled by them, not held by another reviewer, the one returned included. |
+| `BlockedOwnLabels`                                                                                                    | `int64`                                                                                                               | :heavy_check_mark:                                                                                                    | Items in review the caller cannot review because they labelled them; they wait for another reviewer.                  |
+| `Next`                                                                                                                | [*components.LabellingReviewNextNext](../../models/components/labellingreviewnextnext.md)                             | :heavy_check_mark:                                                                                                    | The item to review, now held by the caller for 15 minutes, or null when none is left.                                 |

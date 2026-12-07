@@ -120,16 +120,22 @@ class LabellingProjectCounts(BaseModel):
 
 class LastExportTypedDict(TypedDict):
     version: int
+    r"""Version number of the newest published export."""
     item_count: int
+    r"""How many items it holds."""
     published_at: datetime
+    r"""When its commit was recorded."""
 
 
 class LastExport(BaseModel):
     version: int
+    r"""Version number of the newest published export."""
 
     item_count: int
+    r"""How many items it holds."""
 
     published_at: datetime
+    r"""When its commit was recorded."""
 
 
 MyRole = Union[

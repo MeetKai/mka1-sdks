@@ -36,7 +36,7 @@ ModelAliasAPIFormat = Union[
 ]
 
 
-State = Union[
+ModelAliasState = Union[
     Literal[
         "ok",
         "waiting_for_results",
@@ -65,7 +65,7 @@ class ModelAliasTypedDict(TypedDict):
     served_model_id: Nullable[str]
     r"""What a request for the alias is served by: the pin, else the winner, else the default."""
     served_because: Nullable[ModelAliasServedBecause]
-    state: State
+    state: ModelAliasState
     r"""`ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited."""
     resolvable: bool
     r"""Whether a request for the alias resolves right now: it serves a model that is still active in the registry."""
@@ -108,7 +108,7 @@ class ModelAlias(BaseModel):
 
     served_because: Nullable[ModelAliasServedBecause]
 
-    state: State
+    state: ModelAliasState
     r"""`ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited."""
 
     resolvable: bool

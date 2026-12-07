@@ -35,7 +35,7 @@ export type ModelAliasApiFormat = ClosedEnum<typeof ModelAliasApiFormat>;
 /**
  * `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
  */
-export const State = {
+export const ModelAliasState = {
   Ok: "ok",
   WaitingForResults: "waiting_for_results",
   MetricMissing: "metric_missing",
@@ -44,7 +44,7 @@ export const State = {
 /**
  * `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
  */
-export type State = ClosedEnum<typeof State>;
+export type ModelAliasState = ClosedEnum<typeof ModelAliasState>;
 
 export type ModelAlias = {
   object: "model.alias";
@@ -73,7 +73,7 @@ export type ModelAlias = {
   /**
    * `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
    */
-  state: State;
+  state: ModelAliasState;
   /**
    * Whether a request for the alias resolves right now: it serves a model that is still active in the registry.
    */
@@ -96,11 +96,13 @@ export const ModelAliasApiFormat$outboundSchema: z.ZodNativeEnum<
 > = ModelAliasApiFormat$inboundSchema;
 
 /** @internal */
-export const State$inboundSchema: z.ZodNativeEnum<typeof State> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(State));
+export const ModelAliasState$inboundSchema: z.ZodNativeEnum<
+  typeof ModelAliasState
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ModelAliasState));
 /** @internal */
-export const State$outboundSchema: z.ZodNativeEnum<typeof State> =
-  State$inboundSchema;
+export const ModelAliasState$outboundSchema: z.ZodNativeEnum<
+  typeof ModelAliasState
+> = ModelAliasState$inboundSchema;
 
 /** @internal */
 export const ModelAlias$inboundSchema: z.ZodType<
@@ -123,7 +125,7 @@ export const ModelAlias$inboundSchema: z.ZodType<
     current_model_id: z.nullable(z.string()),
     served_model_id: z.nullable(z.string()),
     served_because: z.nullable(ModelAliasServedBecause$inboundSchema),
-    state: State$inboundSchema,
+    state: ModelAliasState$inboundSchema,
     resolvable: z.boolean(),
     standings: z.array(ModelAliasStanding$inboundSchema),
     evaluated_at: z.nullable(
@@ -205,7 +207,7 @@ export const ModelAlias$outboundSchema: z.ZodType<
     currentModelId: z.nullable(z.string()),
     servedModelId: z.nullable(z.string()),
     servedBecause: z.nullable(ModelAliasServedBecause$outboundSchema),
-    state: State$outboundSchema,
+    state: ModelAliasState$outboundSchema,
     resolvable: z.boolean(),
     standings: z.array(ModelAliasStanding$outboundSchema),
     evaluatedAt: z.nullable(z.date().transform(v => v.toISOString())),

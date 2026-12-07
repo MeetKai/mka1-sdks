@@ -50,6 +50,7 @@ const (
 	AcceptHeaderEnumTextMarkdown                                                         AcceptHeaderEnum = "text/markdown"
 	AcceptHeaderEnumTextXPython                                                          AcceptHeaderEnum = "text/x-python"
 	AcceptHeaderEnumTextXml                                                              AcceptHeaderEnum = "text/xml"
+	AcceptHeaderEnumWildcardRootWildcard                                                 AcceptHeaderEnum = "*/*"
 	AcceptHeaderEnumAudioWav                                                             AcceptHeaderEnum = "audio/wav"
 	AcceptHeaderEnumAudioMpeg                                                            AcceptHeaderEnum = "audio/mpeg"
 	AcceptHeaderEnumApplicationOctetStream                                               AcceptHeaderEnum = "application/octet-stream"
@@ -66,7 +67,6 @@ const (
 	AcceptHeaderEnumVideoMpeg                                                            AcceptHeaderEnum = "video/mpeg"
 	AcceptHeaderEnumVideoWebm                                                            AcceptHeaderEnum = "video/webm"
 	AcceptHeaderEnumApplicationZip                                                       AcceptHeaderEnum = "application/zip"
-	AcceptHeaderEnumWildcardRootWildcard                                                 AcceptHeaderEnum = "*/*"
 )
 
 func (e AcceptHeaderEnum) ToPointer() *AcceptHeaderEnum {

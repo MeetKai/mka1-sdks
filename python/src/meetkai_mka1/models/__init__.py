@@ -552,6 +552,26 @@ if TYPE_CHECKING:
         ArchiveFeatureFlagRequest,
         ArchiveFeatureFlagRequestTypedDict,
     )
+    from .assignlabellingitemsmove import (
+        AssignLabellingItemsMove,
+        AssignLabellingItemsMoveTypedDict,
+    )
+    from .assignlabellingitemsop import (
+        AssignLabellingItemsRequestRequest,
+        AssignLabellingItemsRequestRequestTypedDict,
+    )
+    from .assignlabellingitemsrequest import (
+        AssignLabellingItemsRequest,
+        AssignLabellingItemsRequestTypedDict,
+    )
+    from .assignlabellingitemsresponse import (
+        AssignLabellingItemsResponse,
+        AssignLabellingItemsResponseTypedDict,
+    )
+    from .assignlabellingitemssplit import (
+        AssignLabellingItemsSplit,
+        AssignLabellingItemsSplitTypedDict,
+    )
     from .attachteamgroupop import (
         AttachTeamGroupGroup1,
         AttachTeamGroupGroup1TypedDict,
@@ -1541,6 +1561,21 @@ if TYPE_CHECKING:
         CreateJobRequestTypedDict,
         CreateJobResponse,
         CreateJobResponseTypedDict,
+    )
+    from .createlabellingexportop import (
+        CreateLabellingExportRequestRequest,
+        CreateLabellingExportRequestRequestTypedDict,
+    )
+    from .createlabellingexportrequest import (
+        CreateLabellingExportRequest,
+        CreateLabellingExportRequestFormat,
+        CreateLabellingExportRequestTarget1,
+        CreateLabellingExportRequestTarget1TypedDict,
+        CreateLabellingExportRequestTarget2,
+        CreateLabellingExportRequestTarget2TypedDict,
+        CreateLabellingExportRequestTargetUnion,
+        CreateLabellingExportRequestTargetUnionTypedDict,
+        CreateLabellingExportRequestTypedDict,
     )
     from .createlabellingprojectrequest import (
         CreateLabellingProjectRequest,
@@ -2719,6 +2754,14 @@ if TYPE_CHECKING:
         UnauthorizedDetail,
         UnauthorizedDetailTypedDict,
     )
+    from .excludelabellingitemop import (
+        ExcludeLabellingItemRequestRequest,
+        ExcludeLabellingItemRequestRequestTypedDict,
+    )
+    from .excludelabellingitemrequest import (
+        ExcludeLabellingItemRequest,
+        ExcludeLabellingItemRequestTypedDict,
+    )
     from .experiment import Experiment, ExperimentTypedDict
     from .exportauditcaseop import (
         ExportAuditCaseFormat,
@@ -3453,9 +3496,21 @@ if TYPE_CHECKING:
         GetJwtFromKeyResponse,
         GetJwtFromKeyResponseTypedDict,
     )
+    from .getlabellingexportschemasop import (
+        GetLabellingExportSchemasRequest,
+        GetLabellingExportSchemasRequestTypedDict,
+    )
     from .getlabellingprojectop import (
         GetLabellingProjectRequest,
         GetLabellingProjectRequestTypedDict,
+    )
+    from .getlabellingqueueop import (
+        GetLabellingQueueRequest,
+        GetLabellingQueueRequestTypedDict,
+    )
+    from .getlabellingreviewnextop import (
+        GetLabellingReviewNextRequest,
+        GetLabellingReviewNextRequestTypedDict,
     )
     from .getmcpserverop import GetMcpServerRequest, GetMcpServerRequestTypedDict
     from .getmembermodelaccessop import (
@@ -4203,6 +4258,35 @@ if TYPE_CHECKING:
         JSONSchemaResponseFormatTypedDict,
     )
     from .keypressaction import KeyPressAction, KeyPressActionTypedDict
+    from .labellinganswers import LabellingAnswers, LabellingAnswersTypedDict
+    from .labellingexport import (
+        FormatOptions,
+        FormatOptionsTypedDict,
+        LabellingExport,
+        LabellingExportFormat,
+        LabellingExportStatus,
+        LabellingExportTarget1,
+        LabellingExportTarget1TypedDict,
+        LabellingExportTarget2,
+        LabellingExportTarget2TypedDict,
+        LabellingExportTargetUnion,
+        LabellingExportTargetUnionTypedDict,
+        LabellingExportTypedDict,
+    )
+    from .labellingexportitem import (
+        LabellingExportItem,
+        LabellingExportItemTypedDict,
+        Labels,
+        LabelsTypedDict,
+        Review,
+    )
+    from .labellingexportschemas import (
+        LabellingExportSchemas,
+        LabellingExportSchemasTypedDict,
+        LabellingExportSchemasVersion,
+        LabellingExportSchemasVersionTypedDict,
+    )
+    from .labellingitem import LabellingItem, LabellingItemState, LabellingItemTypedDict
     from .labellingproject import (
         LabellingProject,
         LabellingProjectCounts,
@@ -4229,6 +4313,20 @@ if TYPE_CHECKING:
         ShownWhen,
         ShownWhenTypedDict,
     )
+    from .labellingqueue import (
+        LabellingQueue,
+        LabellingQueueNext,
+        LabellingQueueNextTypedDict,
+        LabellingQueueTypedDict,
+    )
+    from .labellingreviewnext import (
+        LabellingReviewNext,
+        LabellingReviewNextNext,
+        LabellingReviewNextNextTypedDict,
+        LabellingReviewNextTypedDict,
+    )
+    from .labellingslot import LabellingSlot, LabellingSlotTypedDict, Slot
+    from .labellingspan import LabellingSpan, LabellingSpanTypedDict
     from .leakageconfig import LeakageConfig, LeakageConfigTypedDict
     from .leakageguardrail import (
         LeakageGuardrail,
@@ -4648,6 +4746,23 @@ if TYPE_CHECKING:
         ListJobsRequestTypedDict,
         ListJobsResponse,
         ListJobsResponseTypedDict,
+    )
+    from .listlabellingexportitemsop import (
+        ListLabellingExportItemsRequest,
+        ListLabellingExportItemsRequestTypedDict,
+    )
+    from .listlabellingexportitemsresponse import (
+        ListLabellingExportItemsResponse,
+        ListLabellingExportItemsResponseTypedDict,
+    )
+    from .listlabellingexportsop import (
+        ListLabellingExportsOrder,
+        ListLabellingExportsRequest,
+        ListLabellingExportsRequestTypedDict,
+    )
+    from .listlabellingexportsresponse import (
+        ListLabellingExportsResponse,
+        ListLabellingExportsResponseTypedDict,
     )
     from .listlabellingprojectsop import (
         ListLabellingProjectsOrder,
@@ -5301,7 +5416,12 @@ if TYPE_CHECKING:
         MisuseFindingExportRow,
         MisuseFindingExportRowTypedDict,
     )
-    from .modelalias import ModelAlias, ModelAliasAPIFormat, ModelAliasTypedDict, State
+    from .modelalias import (
+        ModelAlias,
+        ModelAliasAPIFormat,
+        ModelAliasState,
+        ModelAliasTypedDict,
+    )
     from .modelaliaschange import ModelAliasChange, ModelAliasChangeTypedDict, Reason
     from .modelaliasservedbecause import ModelAliasServedBecause
     from .modelaliasstanding import (
@@ -5654,6 +5774,14 @@ if TYPE_CHECKING:
         ProxyBrowserPortRequestRequest,
         ProxyBrowserPortRequestRequestTypedDict,
     )
+    from .publishlabellingexportop import (
+        PublishLabellingExportRequestRequest,
+        PublishLabellingExportRequestRequestTypedDict,
+    )
+    from .publishlabellingexportrequest import (
+        PublishLabellingExportRequest,
+        PublishLabellingExportRequestTypedDict,
+    )
     from .pushsessiontogithubop import (
         PushSessionToGitHubRequest,
         PushSessionToGitHubRequestTypedDict,
@@ -5787,6 +5915,12 @@ if TYPE_CHECKING:
     from .quoterequest import QuoteRequest, QuoteRequestTypedDict
     from .quoteresponse import QuoteResponse, QuoteResponseTypedDict
     from .rankingoptions import RankingOptions, RankingOptionsTypedDict
+    from .reacttoagentchatmessageop import (
+        ReactToAgentChatMessageRequest,
+        ReactToAgentChatMessageRequestBody,
+        ReactToAgentChatMessageRequestBodyTypedDict,
+        ReactToAgentChatMessageRequestTypedDict,
+    )
     from .reasoning import Reasoning, ReasoningTypedDict
     from .reasoningconfiguration import (
         ReasoningConfiguration,
@@ -6409,6 +6543,10 @@ if TYPE_CHECKING:
         ResponseWebSearchCallSearchingEventTypedDict,
     )
     from .restoreagentop import RestoreAgentRequest, RestoreAgentRequestTypedDict
+    from .restorelabellingitemop import (
+        RestoreLabellingItemRequest,
+        RestoreLabellingItemRequestTypedDict,
+    )
     from .resumeagentruntoolapprovalop import (
         ResumeAgentRunToolApprovalRequest,
         ResumeAgentRunToolApprovalRequestTypedDict,
@@ -6447,6 +6585,31 @@ if TYPE_CHECKING:
     from .reverseaccesslistresponse import (
         ReverseAccessListResponse,
         ReverseAccessListResponseTypedDict,
+    )
+    from .reviewlabellingitemaccept import (
+        ReviewLabellingItemAccept,
+        ReviewLabellingItemAcceptTypedDict,
+    )
+    from .reviewlabellingitemfix import (
+        ReviewLabellingItemFix,
+        ReviewLabellingItemFixTypedDict,
+    )
+    from .reviewlabellingitemop import (
+        ReviewLabellingItemRequestRequest,
+        ReviewLabellingItemRequestRequestTypedDict,
+    )
+    from .reviewlabellingitemrequest import (
+        ReviewLabellingItemRequest,
+        ReviewLabellingItemRequestTypedDict,
+    )
+    from .reviewlabellingitemresponse import (
+        ReviewLabellingItemResponse,
+        ReviewLabellingItemResponseItemState,
+        ReviewLabellingItemResponseTypedDict,
+    )
+    from .reviewlabellingitemsendback import (
+        ReviewLabellingItemSendBack,
+        ReviewLabellingItemSendBackTypedDict,
     )
     from .revokeclusterinviteop import (
         RevokeClusterInviteRequest,
@@ -6508,6 +6671,19 @@ if TYPE_CHECKING:
         SaveEnvironmentRequest,
         SaveEnvironmentRequestTypedDict,
     )
+    from .savelabellinglabelop import (
+        SaveLabellingLabelRequestRequest,
+        SaveLabellingLabelRequestRequestTypedDict,
+    )
+    from .savelabellinglabelrequest import (
+        SaveLabellingLabelRequest,
+        SaveLabellingLabelRequestTypedDict,
+    )
+    from .savelabellinglabelresponse import (
+        SaveLabellingLabelResponse,
+        SaveLabellingLabelResponseItemState,
+        SaveLabellingLabelResponseTypedDict,
+    )
     from .savetenantnetworkpolicy import (
         SaveTenantNetworkPolicy,
         SaveTenantNetworkPolicyTypedDict,
@@ -6567,6 +6743,8 @@ if TYPE_CHECKING:
     from .security import Security, SecurityTypedDict
     from .semanticrule import SemanticRule, SemanticRuleTypedDict
     from .sendagentmessageop import (
+        Block,
+        BlockTypedDict,
         SendAgentMessageRequest,
         SendAgentMessageRequestBody,
         SendAgentMessageRequestBodyTypedDict,
@@ -6981,6 +7159,10 @@ if TYPE_CHECKING:
     from .skillupdaterequest import SkillUpdateRequest, SkillUpdateRequestTypedDict
     from .skillversion import SkillVersion, SkillVersionTypedDict
     from .skillversionlist import SkillVersionList, SkillVersionListTypedDict
+    from .skiplabellingslotop import (
+        SkipLabellingSlotRequest,
+        SkipLabellingSlotRequestTypedDict,
+    )
     from .sleeptooldefinition import SleepToolDefinition, SleepToolDefinitionTypedDict
     from .speakersegment import SpeakerSegment, SpeakerSegmentTypedDict
     from .speechhistorydeletionstatus import (
@@ -8689,6 +8871,16 @@ __all__ = [
     "ApproveOwnerKeyRecoveryStatus",
     "ArchiveFeatureFlagRequest",
     "ArchiveFeatureFlagRequestTypedDict",
+    "AssignLabellingItemsMove",
+    "AssignLabellingItemsMoveTypedDict",
+    "AssignLabellingItemsRequest",
+    "AssignLabellingItemsRequestRequest",
+    "AssignLabellingItemsRequestRequestTypedDict",
+    "AssignLabellingItemsRequestTypedDict",
+    "AssignLabellingItemsResponse",
+    "AssignLabellingItemsResponseTypedDict",
+    "AssignLabellingItemsSplit",
+    "AssignLabellingItemsSplitTypedDict",
     "AttachTeamGroupGroup1",
     "AttachTeamGroupGroup1TypedDict",
     "AttachTeamGroupGroup2",
@@ -8774,6 +8966,8 @@ __all__ = [
     "BatchObjectTypedDict",
     "Beta",
     "BetaTypedDict",
+    "Block",
+    "BlockTypedDict",
     "BrowseVectorStoreConnectorRequest",
     "BrowseVectorStoreConnectorRequestTypedDict",
     "BrowserToolDefinition",
@@ -9454,6 +9648,17 @@ __all__ = [
     "CreateJobRequestTypedDict",
     "CreateJobResponse",
     "CreateJobResponseTypedDict",
+    "CreateLabellingExportRequest",
+    "CreateLabellingExportRequestFormat",
+    "CreateLabellingExportRequestRequest",
+    "CreateLabellingExportRequestRequestTypedDict",
+    "CreateLabellingExportRequestTarget1",
+    "CreateLabellingExportRequestTarget1TypedDict",
+    "CreateLabellingExportRequestTarget2",
+    "CreateLabellingExportRequestTarget2TypedDict",
+    "CreateLabellingExportRequestTargetUnion",
+    "CreateLabellingExportRequestTargetUnionTypedDict",
+    "CreateLabellingExportRequestTypedDict",
     "CreateLabellingProjectRequest",
     "CreateLabellingProjectRequestLabelsPerItem",
     "CreateLabellingProjectRequestReviewRule",
@@ -10239,6 +10444,10 @@ __all__ = [
     "ExchangeSessionTokenResponseTypedDict",
     "ExchangeSessionTokenSecurity",
     "ExchangeSessionTokenSecurityTypedDict",
+    "ExcludeLabellingItemRequest",
+    "ExcludeLabellingItemRequestRequest",
+    "ExcludeLabellingItemRequestRequestTypedDict",
+    "ExcludeLabellingItemRequestTypedDict",
     "Experiment",
     "ExperimentTypedDict",
     "ExportAuditCaseFormat",
@@ -10478,6 +10687,8 @@ __all__ = [
     "FormatDetailTypedDict",
     "FormatList",
     "FormatListTypedDict",
+    "FormatOptions",
+    "FormatOptionsTypedDict",
     "FormatSummary",
     "FormatSummaryTypedDict",
     "FunctionTool",
@@ -10802,8 +11013,14 @@ __all__ = [
     "GetJwtFromKeyRequestTypedDict",
     "GetJwtFromKeyResponse",
     "GetJwtFromKeyResponseTypedDict",
+    "GetLabellingExportSchemasRequest",
+    "GetLabellingExportSchemasRequestTypedDict",
     "GetLabellingProjectRequest",
     "GetLabellingProjectRequestTypedDict",
+    "GetLabellingQueueRequest",
+    "GetLabellingQueueRequestTypedDict",
+    "GetLabellingReviewNextRequest",
+    "GetLabellingReviewNextRequestTypedDict",
     "GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder",
     "GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetRequest",
     "GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetRequestTypedDict",
@@ -11432,6 +11649,27 @@ __all__ = [
     "JudgeAndBenchmarkIssuesTypedDict",
     "KeyPressAction",
     "KeyPressActionTypedDict",
+    "LabellingAnswers",
+    "LabellingAnswersTypedDict",
+    "LabellingExport",
+    "LabellingExportFormat",
+    "LabellingExportItem",
+    "LabellingExportItemTypedDict",
+    "LabellingExportSchemas",
+    "LabellingExportSchemasTypedDict",
+    "LabellingExportSchemasVersion",
+    "LabellingExportSchemasVersionTypedDict",
+    "LabellingExportStatus",
+    "LabellingExportTarget1",
+    "LabellingExportTarget1TypedDict",
+    "LabellingExportTarget2",
+    "LabellingExportTarget2TypedDict",
+    "LabellingExportTargetUnion",
+    "LabellingExportTargetUnionTypedDict",
+    "LabellingExportTypedDict",
+    "LabellingItem",
+    "LabellingItemState",
+    "LabellingItemTypedDict",
     "LabellingProject",
     "LabellingProjectCounts",
     "LabellingProjectCountsTypedDict",
@@ -11447,6 +11685,20 @@ __all__ = [
     "LabellingQuestionTag",
     "LabellingQuestionTagTypedDict",
     "LabellingQuestionTypedDict",
+    "LabellingQueue",
+    "LabellingQueueNext",
+    "LabellingQueueNextTypedDict",
+    "LabellingQueueTypedDict",
+    "LabellingReviewNext",
+    "LabellingReviewNextNext",
+    "LabellingReviewNextNextTypedDict",
+    "LabellingReviewNextTypedDict",
+    "LabellingSlot",
+    "LabellingSlotTypedDict",
+    "LabellingSpan",
+    "LabellingSpanTypedDict",
+    "Labels",
+    "LabelsTypedDict",
     "LanguageID",
     "LanguageSource",
     "LastExport",
@@ -11757,6 +12009,15 @@ __all__ = [
     "ListJobsRequestTypedDict",
     "ListJobsResponse",
     "ListJobsResponseTypedDict",
+    "ListLabellingExportItemsRequest",
+    "ListLabellingExportItemsRequestTypedDict",
+    "ListLabellingExportItemsResponse",
+    "ListLabellingExportItemsResponseTypedDict",
+    "ListLabellingExportsOrder",
+    "ListLabellingExportsRequest",
+    "ListLabellingExportsRequestTypedDict",
+    "ListLabellingExportsResponse",
+    "ListLabellingExportsResponseTypedDict",
     "ListLabellingProjectsOrder",
     "ListLabellingProjectsRequest",
     "ListLabellingProjectsRequestTypedDict",
@@ -12210,6 +12471,7 @@ __all__ = [
     "ModelAliasServedBecause",
     "ModelAliasStanding",
     "ModelAliasStandingTypedDict",
+    "ModelAliasState",
     "ModelAliasTypedDict",
     "ModelInferenceMetrics",
     "ModelInferenceMetricsTypedDict",
@@ -12498,6 +12760,10 @@ __all__ = [
     "ProviderEnum",
     "ProxyBrowserPortRequestRequest",
     "ProxyBrowserPortRequestRequestTypedDict",
+    "PublishLabellingExportRequest",
+    "PublishLabellingExportRequestRequest",
+    "PublishLabellingExportRequestRequestTypedDict",
+    "PublishLabellingExportRequestTypedDict",
     "Purpose",
     "PushSessionToGitHubRequest",
     "PushSessionToGitHubRequestTypedDict",
@@ -12590,6 +12856,10 @@ __all__ = [
     "RateLimitTypedDict",
     "RateLimits",
     "RateLimitsTypedDict",
+    "ReactToAgentChatMessageRequest",
+    "ReactToAgentChatMessageRequestBody",
+    "ReactToAgentChatMessageRequestBodyTypedDict",
+    "ReactToAgentChatMessageRequestTypedDict",
     "Reason",
     "Reasoning",
     "ReasoningConfiguration",
@@ -13003,6 +13273,8 @@ __all__ = [
     "ResponsesGroupBy",
     "RestoreAgentRequest",
     "RestoreAgentRequestTypedDict",
+    "RestoreLabellingItemRequest",
+    "RestoreLabellingItemRequestTypedDict",
     "Result",
     "ResultTypedDict",
     "ResumeAgentRunToolApprovalRequest",
@@ -13035,6 +13307,20 @@ __all__ = [
     "ReverseAccessEntryTypedDict",
     "ReverseAccessListResponse",
     "ReverseAccessListResponseTypedDict",
+    "Review",
+    "ReviewLabellingItemAccept",
+    "ReviewLabellingItemAcceptTypedDict",
+    "ReviewLabellingItemFix",
+    "ReviewLabellingItemFixTypedDict",
+    "ReviewLabellingItemRequest",
+    "ReviewLabellingItemRequestRequest",
+    "ReviewLabellingItemRequestRequestTypedDict",
+    "ReviewLabellingItemRequestTypedDict",
+    "ReviewLabellingItemResponse",
+    "ReviewLabellingItemResponseItemState",
+    "ReviewLabellingItemResponseTypedDict",
+    "ReviewLabellingItemSendBack",
+    "ReviewLabellingItemSendBackTypedDict",
     "ReviewRequired",
     "RevokeClusterInviteRequest",
     "RevokeClusterInviteRequestTypedDict",
@@ -13097,6 +13383,13 @@ __all__ = [
     "SandboxUsageResultTypedDict",
     "SaveEnvironmentRequest",
     "SaveEnvironmentRequestTypedDict",
+    "SaveLabellingLabelRequest",
+    "SaveLabellingLabelRequestRequest",
+    "SaveLabellingLabelRequestRequestTypedDict",
+    "SaveLabellingLabelRequestTypedDict",
+    "SaveLabellingLabelResponse",
+    "SaveLabellingLabelResponseItemState",
+    "SaveLabellingLabelResponseTypedDict",
     "SaveTenantNetworkPolicy",
     "SaveTenantNetworkPolicyTypedDict",
     "SaveTenantResourcePolicy",
@@ -13503,12 +13796,15 @@ __all__ = [
     "SkillVersionList",
     "SkillVersionListTypedDict",
     "SkillVersionTypedDict",
+    "SkipLabellingSlotRequest",
+    "SkipLabellingSlotRequestTypedDict",
     "SkippedOperation",
     "SkippedOperationTypedDict",
     "SlackSetup",
     "SlackSetupTypedDict",
     "SleepToolDefinition",
     "SleepToolDefinitionTypedDict",
+    "Slot",
     "SourceType",
     "Span",
     "SpanTypedDict",
@@ -13531,7 +13827,6 @@ __all__ = [
     "StartExportFeedbackResponseStage",
     "StartExportFeedbackResponseStatus",
     "StartExportFeedbackResponseTypedDict",
-    "State",
     "StaticChunkingStrategy",
     "StaticChunkingStrategyStatic",
     "StaticChunkingStrategyStaticTypedDict",
@@ -14946,6 +15241,16 @@ _dynamic_imports: dict[str, str] = {
     "AuthClusterApproveOwnerKeyRecoveryRequestTypedDict": ".approveownerkeyrecoveryop",
     "ArchiveFeatureFlagRequest": ".archivefeatureflagop",
     "ArchiveFeatureFlagRequestTypedDict": ".archivefeatureflagop",
+    "AssignLabellingItemsMove": ".assignlabellingitemsmove",
+    "AssignLabellingItemsMoveTypedDict": ".assignlabellingitemsmove",
+    "AssignLabellingItemsRequestRequest": ".assignlabellingitemsop",
+    "AssignLabellingItemsRequestRequestTypedDict": ".assignlabellingitemsop",
+    "AssignLabellingItemsRequest": ".assignlabellingitemsrequest",
+    "AssignLabellingItemsRequestTypedDict": ".assignlabellingitemsrequest",
+    "AssignLabellingItemsResponse": ".assignlabellingitemsresponse",
+    "AssignLabellingItemsResponseTypedDict": ".assignlabellingitemsresponse",
+    "AssignLabellingItemsSplit": ".assignlabellingitemssplit",
+    "AssignLabellingItemsSplitTypedDict": ".assignlabellingitemssplit",
     "AttachTeamGroupGroup1": ".attachteamgroupop",
     "AttachTeamGroupGroup1TypedDict": ".attachteamgroupop",
     "AttachTeamGroupGroup2": ".attachteamgroupop",
@@ -15690,6 +15995,17 @@ _dynamic_imports: dict[str, str] = {
     "CreateJobRequestTypedDict": ".createjobop",
     "CreateJobResponse": ".createjobop",
     "CreateJobResponseTypedDict": ".createjobop",
+    "CreateLabellingExportRequestRequest": ".createlabellingexportop",
+    "CreateLabellingExportRequestRequestTypedDict": ".createlabellingexportop",
+    "CreateLabellingExportRequest": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestFormat": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTarget1": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTarget1TypedDict": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTarget2": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTarget2TypedDict": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTargetUnion": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTargetUnionTypedDict": ".createlabellingexportrequest",
+    "CreateLabellingExportRequestTypedDict": ".createlabellingexportrequest",
     "CreateLabellingProjectRequest": ".createlabellingprojectrequest",
     "CreateLabellingProjectRequestLabelsPerItem": ".createlabellingprojectrequest",
     "CreateLabellingProjectRequestReviewRule": ".createlabellingprojectrequest",
@@ -16524,6 +16840,10 @@ _dynamic_imports: dict[str, str] = {
     "TooManyRequestsDetailTypedDict": ".exchangesessiontokenop",
     "UnauthorizedDetail": ".exchangesessiontokenop",
     "UnauthorizedDetailTypedDict": ".exchangesessiontokenop",
+    "ExcludeLabellingItemRequestRequest": ".excludelabellingitemop",
+    "ExcludeLabellingItemRequestRequestTypedDict": ".excludelabellingitemop",
+    "ExcludeLabellingItemRequest": ".excludelabellingitemrequest",
+    "ExcludeLabellingItemRequestTypedDict": ".excludelabellingitemrequest",
     "Experiment": ".experiment",
     "ExperimentTypedDict": ".experiment",
     "ExportAuditCaseFormat": ".exportauditcaseop",
@@ -17089,8 +17409,14 @@ _dynamic_imports: dict[str, str] = {
     "GetJwtFromKeyRequestTypedDict": ".getjwtfromkeyop",
     "GetJwtFromKeyResponse": ".getjwtfromkeyop",
     "GetJwtFromKeyResponseTypedDict": ".getjwtfromkeyop",
+    "GetLabellingExportSchemasRequest": ".getlabellingexportschemasop",
+    "GetLabellingExportSchemasRequestTypedDict": ".getlabellingexportschemasop",
     "GetLabellingProjectRequest": ".getlabellingprojectop",
     "GetLabellingProjectRequestTypedDict": ".getlabellingprojectop",
+    "GetLabellingQueueRequest": ".getlabellingqueueop",
+    "GetLabellingQueueRequestTypedDict": ".getlabellingqueueop",
+    "GetLabellingReviewNextRequest": ".getlabellingreviewnextop",
+    "GetLabellingReviewNextRequestTypedDict": ".getlabellingreviewnextop",
     "GetMcpServerRequest": ".getmcpserverop",
     "GetMcpServerRequestTypedDict": ".getmcpserverop",
     "GetMemberModelAccessRequest": ".getmembermodelaccessop",
@@ -17678,6 +18004,32 @@ _dynamic_imports: dict[str, str] = {
     "JSONSchemaResponseFormatTypedDict": ".jsonschemaresponseformat",
     "KeyPressAction": ".keypressaction",
     "KeyPressActionTypedDict": ".keypressaction",
+    "LabellingAnswers": ".labellinganswers",
+    "LabellingAnswersTypedDict": ".labellinganswers",
+    "FormatOptions": ".labellingexport",
+    "FormatOptionsTypedDict": ".labellingexport",
+    "LabellingExport": ".labellingexport",
+    "LabellingExportFormat": ".labellingexport",
+    "LabellingExportStatus": ".labellingexport",
+    "LabellingExportTarget1": ".labellingexport",
+    "LabellingExportTarget1TypedDict": ".labellingexport",
+    "LabellingExportTarget2": ".labellingexport",
+    "LabellingExportTarget2TypedDict": ".labellingexport",
+    "LabellingExportTargetUnion": ".labellingexport",
+    "LabellingExportTargetUnionTypedDict": ".labellingexport",
+    "LabellingExportTypedDict": ".labellingexport",
+    "LabellingExportItem": ".labellingexportitem",
+    "LabellingExportItemTypedDict": ".labellingexportitem",
+    "Labels": ".labellingexportitem",
+    "LabelsTypedDict": ".labellingexportitem",
+    "Review": ".labellingexportitem",
+    "LabellingExportSchemas": ".labellingexportschemas",
+    "LabellingExportSchemasTypedDict": ".labellingexportschemas",
+    "LabellingExportSchemasVersion": ".labellingexportschemas",
+    "LabellingExportSchemasVersionTypedDict": ".labellingexportschemas",
+    "LabellingItem": ".labellingitem",
+    "LabellingItemState": ".labellingitem",
+    "LabellingItemTypedDict": ".labellingitem",
     "LabellingProject": ".labellingproject",
     "LabellingProjectCounts": ".labellingproject",
     "LabellingProjectCountsTypedDict": ".labellingproject",
@@ -17700,6 +18052,19 @@ _dynamic_imports: dict[str, str] = {
     "OptionTypedDict": ".labellingquestion",
     "ShownWhen": ".labellingquestion",
     "ShownWhenTypedDict": ".labellingquestion",
+    "LabellingQueue": ".labellingqueue",
+    "LabellingQueueNext": ".labellingqueue",
+    "LabellingQueueNextTypedDict": ".labellingqueue",
+    "LabellingQueueTypedDict": ".labellingqueue",
+    "LabellingReviewNext": ".labellingreviewnext",
+    "LabellingReviewNextNext": ".labellingreviewnext",
+    "LabellingReviewNextNextTypedDict": ".labellingreviewnext",
+    "LabellingReviewNextTypedDict": ".labellingreviewnext",
+    "LabellingSlot": ".labellingslot",
+    "LabellingSlotTypedDict": ".labellingslot",
+    "Slot": ".labellingslot",
+    "LabellingSpan": ".labellingspan",
+    "LabellingSpanTypedDict": ".labellingspan",
     "LeakageConfig": ".leakageconfig",
     "LeakageConfigTypedDict": ".leakageconfig",
     "LeakageGuardrail": ".leakageguardrail",
@@ -18004,6 +18369,15 @@ _dynamic_imports: dict[str, str] = {
     "ListJobsRequestTypedDict": ".listjobsop",
     "ListJobsResponse": ".listjobsop",
     "ListJobsResponseTypedDict": ".listjobsop",
+    "ListLabellingExportItemsRequest": ".listlabellingexportitemsop",
+    "ListLabellingExportItemsRequestTypedDict": ".listlabellingexportitemsop",
+    "ListLabellingExportItemsResponse": ".listlabellingexportitemsresponse",
+    "ListLabellingExportItemsResponseTypedDict": ".listlabellingexportitemsresponse",
+    "ListLabellingExportsOrder": ".listlabellingexportsop",
+    "ListLabellingExportsRequest": ".listlabellingexportsop",
+    "ListLabellingExportsRequestTypedDict": ".listlabellingexportsop",
+    "ListLabellingExportsResponse": ".listlabellingexportsresponse",
+    "ListLabellingExportsResponseTypedDict": ".listlabellingexportsresponse",
     "ListLabellingProjectsOrder": ".listlabellingprojectsop",
     "ListLabellingProjectsRequest": ".listlabellingprojectsop",
     "ListLabellingProjectsRequestTypedDict": ".listlabellingprojectsop",
@@ -18499,8 +18873,8 @@ _dynamic_imports: dict[str, str] = {
     "MisuseFindingExportRowTypedDict": ".misusefindingexportrow",
     "ModelAlias": ".modelalias",
     "ModelAliasAPIFormat": ".modelalias",
+    "ModelAliasState": ".modelalias",
     "ModelAliasTypedDict": ".modelalias",
-    "State": ".modelalias",
     "ModelAliasChange": ".modelaliaschange",
     "ModelAliasChangeTypedDict": ".modelaliaschange",
     "Reason": ".modelaliaschange",
@@ -18793,6 +19167,10 @@ _dynamic_imports: dict[str, str] = {
     "VariablesTypedDict": ".prompttemplate",
     "ProxyBrowserPortRequestRequest": ".proxybrowserportrequestop",
     "ProxyBrowserPortRequestRequestTypedDict": ".proxybrowserportrequestop",
+    "PublishLabellingExportRequestRequest": ".publishlabellingexportop",
+    "PublishLabellingExportRequestRequestTypedDict": ".publishlabellingexportop",
+    "PublishLabellingExportRequest": ".publishlabellingexportrequest",
+    "PublishLabellingExportRequestTypedDict": ".publishlabellingexportrequest",
     "PushSessionToGitHubRequest": ".pushsessiontogithubop",
     "PushSessionToGitHubRequestTypedDict": ".pushsessiontogithubop",
     "PutClusterCurrencyBody": ".putclustercurrencybody",
@@ -18881,6 +19259,10 @@ _dynamic_imports: dict[str, str] = {
     "QuoteResponseTypedDict": ".quoteresponse",
     "RankingOptions": ".rankingoptions",
     "RankingOptionsTypedDict": ".rankingoptions",
+    "ReactToAgentChatMessageRequest": ".reacttoagentchatmessageop",
+    "ReactToAgentChatMessageRequestBody": ".reacttoagentchatmessageop",
+    "ReactToAgentChatMessageRequestBodyTypedDict": ".reacttoagentchatmessageop",
+    "ReactToAgentChatMessageRequestTypedDict": ".reacttoagentchatmessageop",
     "Reasoning": ".reasoning",
     "ReasoningTypedDict": ".reasoning",
     "ReasoningConfiguration": ".reasoningconfiguration",
@@ -19299,6 +19681,8 @@ _dynamic_imports: dict[str, str] = {
     "ResponseWebSearchCallSearchingEventTypedDict": ".responsewebsearchcallsearchingevent",
     "RestoreAgentRequest": ".restoreagentop",
     "RestoreAgentRequestTypedDict": ".restoreagentop",
+    "RestoreLabellingItemRequest": ".restorelabellingitemop",
+    "RestoreLabellingItemRequestTypedDict": ".restorelabellingitemop",
     "ResumeAgentRunToolApprovalRequest": ".resumeagentruntoolapprovalop",
     "ResumeAgentRunToolApprovalRequestTypedDict": ".resumeagentruntoolapprovalop",
     "ResumeAgentScheduleRequest": ".resumeagentscheduleop",
@@ -19327,6 +19711,19 @@ _dynamic_imports: dict[str, str] = {
     "ReverseAccessEntryTypedDict": ".reverseaccessentry",
     "ReverseAccessListResponse": ".reverseaccesslistresponse",
     "ReverseAccessListResponseTypedDict": ".reverseaccesslistresponse",
+    "ReviewLabellingItemAccept": ".reviewlabellingitemaccept",
+    "ReviewLabellingItemAcceptTypedDict": ".reviewlabellingitemaccept",
+    "ReviewLabellingItemFix": ".reviewlabellingitemfix",
+    "ReviewLabellingItemFixTypedDict": ".reviewlabellingitemfix",
+    "ReviewLabellingItemRequestRequest": ".reviewlabellingitemop",
+    "ReviewLabellingItemRequestRequestTypedDict": ".reviewlabellingitemop",
+    "ReviewLabellingItemRequest": ".reviewlabellingitemrequest",
+    "ReviewLabellingItemRequestTypedDict": ".reviewlabellingitemrequest",
+    "ReviewLabellingItemResponse": ".reviewlabellingitemresponse",
+    "ReviewLabellingItemResponseItemState": ".reviewlabellingitemresponse",
+    "ReviewLabellingItemResponseTypedDict": ".reviewlabellingitemresponse",
+    "ReviewLabellingItemSendBack": ".reviewlabellingitemsendback",
+    "ReviewLabellingItemSendBackTypedDict": ".reviewlabellingitemsendback",
     "RevokeClusterInviteRequest": ".revokeclusterinviteop",
     "RevokeClusterInviteRequestTypedDict": ".revokeclusterinviteop",
     "RevokeClusterInviteResponse": ".revokeclusterinviteop",
@@ -19381,6 +19778,13 @@ _dynamic_imports: dict[str, str] = {
     "SandboxUsageResultTypedDict": ".sandboxusageresult",
     "SaveEnvironmentRequest": ".saveenvironmentrequest",
     "SaveEnvironmentRequestTypedDict": ".saveenvironmentrequest",
+    "SaveLabellingLabelRequestRequest": ".savelabellinglabelop",
+    "SaveLabellingLabelRequestRequestTypedDict": ".savelabellinglabelop",
+    "SaveLabellingLabelRequest": ".savelabellinglabelrequest",
+    "SaveLabellingLabelRequestTypedDict": ".savelabellinglabelrequest",
+    "SaveLabellingLabelResponse": ".savelabellinglabelresponse",
+    "SaveLabellingLabelResponseItemState": ".savelabellinglabelresponse",
+    "SaveLabellingLabelResponseTypedDict": ".savelabellinglabelresponse",
     "SaveTenantNetworkPolicy": ".savetenantnetworkpolicy",
     "SaveTenantNetworkPolicyTypedDict": ".savetenantnetworkpolicy",
     "SaveTenantResourcePolicy": ".savetenantresourcepolicy",
@@ -19431,6 +19835,8 @@ _dynamic_imports: dict[str, str] = {
     "SecurityTypedDict": ".security",
     "SemanticRule": ".semanticrule",
     "SemanticRuleTypedDict": ".semanticrule",
+    "Block": ".sendagentmessageop",
+    "BlockTypedDict": ".sendagentmessageop",
     "SendAgentMessageRequest": ".sendagentmessageop",
     "SendAgentMessageRequestBody": ".sendagentmessageop",
     "SendAgentMessageRequestBodyTypedDict": ".sendagentmessageop",
@@ -19772,6 +20178,8 @@ _dynamic_imports: dict[str, str] = {
     "SkillVersionTypedDict": ".skillversion",
     "SkillVersionList": ".skillversionlist",
     "SkillVersionListTypedDict": ".skillversionlist",
+    "SkipLabellingSlotRequest": ".skiplabellingslotop",
+    "SkipLabellingSlotRequestTypedDict": ".skiplabellingslotop",
     "SleepToolDefinition": ".sleeptooldefinition",
     "SleepToolDefinitionTypedDict": ".sleeptooldefinition",
     "SpeakerSegment": ".speakersegment",

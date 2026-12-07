@@ -46,14 +46,16 @@ export type TextToSpeechStreamingRequestLanguage = ClosedEnum<
 /**
  * Audio output format: 'mp3' for MPEG audio (default), or 'pcm' for uncompressed PCM/WAV (24kHz, 16-bit, mono)
  */
-export const Format = {
+export const TextToSpeechStreamingRequestFormat = {
   Mp3: "mp3",
   Pcm: "pcm",
 } as const;
 /**
  * Audio output format: 'mp3' for MPEG audio (default), or 'pcm' for uncompressed PCM/WAV (24kHz, 16-bit, mono)
  */
-export type Format = ClosedEnum<typeof Format>;
+export type TextToSpeechStreamingRequestFormat = ClosedEnum<
+  typeof TextToSpeechStreamingRequestFormat
+>;
 
 /**
  * Request parameters for streaming text-to-speech conversion with language selection and format options.
@@ -82,7 +84,7 @@ export type TextToSpeechStreamingRequest = {
   /**
    * Audio output format: 'mp3' for MPEG audio (default), or 'pcm' for uncompressed PCM/WAV (24kHz, 16-bit, mono)
    */
-  format?: Format | undefined;
+  format?: TextToSpeechStreamingRequestFormat | undefined;
 };
 
 /** @internal */
@@ -97,11 +99,15 @@ export const TextToSpeechStreamingRequestLanguage$outboundSchema:
     TextToSpeechStreamingRequestLanguage$inboundSchema;
 
 /** @internal */
-export const Format$inboundSchema: z.ZodNativeEnum<typeof Format> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Format));
+export const TextToSpeechStreamingRequestFormat$inboundSchema: z.ZodNativeEnum<
+  typeof TextToSpeechStreamingRequestFormat
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(TextToSpeechStreamingRequestFormat)
+);
 /** @internal */
-export const Format$outboundSchema: z.ZodNativeEnum<typeof Format> =
-  Format$inboundSchema;
+export const TextToSpeechStreamingRequestFormat$outboundSchema: z.ZodNativeEnum<
+  typeof TextToSpeechStreamingRequestFormat
+> = TextToSpeechStreamingRequestFormat$inboundSchema;
 
 /** @internal */
 export const TextToSpeechStreamingRequest$inboundSchema: z.ZodType<
@@ -117,7 +123,7 @@ export const TextToSpeechStreamingRequest$inboundSchema: z.ZodType<
     ),
     model: z.string().default("auto"),
     store: z.boolean().default(false),
-    format: Format$inboundSchema.default("mp3"),
+    format: TextToSpeechStreamingRequestFormat$inboundSchema.default("mp3"),
   })
 );
 /** @internal */
@@ -144,7 +150,7 @@ export const TextToSpeechStreamingRequest$outboundSchema: z.ZodType<
     ),
     model: z.string().default("auto"),
     store: z.boolean().default(false),
-    format: Format$outboundSchema.default("mp3"),
+    format: TextToSpeechStreamingRequestFormat$outboundSchema.default("mp3"),
   })
 );
 

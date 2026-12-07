@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.16.5 — 2026-12-07
+### Other changes
+* `sdk.llm.labelling.assign_items()`: Added
+* `sdk.llm.labelling.get_queue()`: Added
+* `sdk.llm.labelling.get_review_next()`: Added
+* `sdk.llm.labelling.create_export()`: Added
+* `sdk.llm.labelling.list_exports()`: Added
+* `sdk.llm.labelling.list_export_items()`: Added
+* `sdk.llm.labelling.get_export_schemas()`: Added
+* `sdk.llm.labelling.publish_export()`: Added
+* `sdk.llm.labelling.save_label()`: Added
+* `sdk.llm.labelling.skip_slot()`: Added
+* `sdk.llm.labelling.exclude_item()`: Added
+* `sdk.llm.labelling.restore_item()`: Added
+* `sdk.llm.labelling.review_item()`: Added
+* `sdk.agent_connectors.react_to_agent_chat_message()`: Added
+* `sdk.agent_connectors.send_agent_message()`: `request` Changed
+
 ## v0.16.4 — 2026-12-04
 ### Other changes
 * `sdk.content_marking.get_content_marking()`: Added

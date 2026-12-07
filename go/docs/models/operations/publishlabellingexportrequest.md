@@ -1,0 +1,10 @@
+# PublishLabellingExportRequest
+
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ExportID`                                                                                           | `string`                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `XOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `Body`                                                                                               | [components.PublishLabellingExportRequest](../../models/components/publishlabellingexportrequest.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |

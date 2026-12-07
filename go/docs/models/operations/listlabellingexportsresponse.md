@@ -1,0 +1,9 @@
+# ListLabellingExportsResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `ListLabellingExportsResponse`                                                                      | [*components.ListLabellingExportsResponse](../../models/components/listlabellingexportsresponse.md) | :heavy_minus_sign:                                                                                  | OK                                                                                                  |

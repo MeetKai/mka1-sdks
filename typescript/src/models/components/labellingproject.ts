@@ -98,8 +98,17 @@ export type LabellingProjectCounts = {
 };
 
 export type LastExport = {
+  /**
+   * Version number of the newest published export.
+   */
   version: number;
+  /**
+   * How many items it holds.
+   */
   itemCount: number;
+  /**
+   * When its commit was recorded.
+   */
   publishedAt: Date;
 };
 

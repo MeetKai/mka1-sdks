@@ -222,8 +222,11 @@ func (l *LabellingProjectCounts) GetExcluded() int64 {
 }
 
 type LastExport struct {
-	Version     int64     `json:"version"`
-	ItemCount   int64     `json:"item_count"`
+	// Version number of the newest published export.
+	Version int64 `json:"version"`
+	// How many items it holds.
+	ItemCount int64 `json:"item_count"`
+	// When its commit was recorded.
 	PublishedAt time.Time `json:"published_at"`
 }
 

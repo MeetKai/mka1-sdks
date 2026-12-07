@@ -9,16 +9,24 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Requests
 {
+    using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System.Collections.Generic;
 
     public class SendAgentMessageRequestBody
     {
         /// <summary>
-        /// slack:&lt;channel ID&gt;, such as slack:C0123ABCD.
+        /// slack:&lt;channel ID&gt;, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
         /// </summary>
         [JsonProperty("target")]
         public string Target { get; set; } = default!;
+
+        /// <summary>
+        /// With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
+        /// </summary>
+        [JsonProperty("connector_event_id")]
+        public string? ConnectorEventId { get; set; }
 
         /// <summary>
         /// The message, in Markdown.
@@ -34,5 +42,11 @@ namespace MeetKai.MKA1.Types.Requests
 
         [JsonProperty("idempotency_key")]
         public string? IdempotencyKey { get; set; }
+
+        /// <summary>
+        /// Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
+        /// </summary>
+        [JsonProperty("blocks")]
+        public List<Block>? Blocks { get; set; }
     }
 }

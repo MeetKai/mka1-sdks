@@ -72,7 +72,7 @@ namespace MeetKai.MKA1.Types.Components
         /// `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
         /// </summary>
         [JsonProperty("state")]
-        public Types.Components.State State { get; set; } = default!;
+        public ModelAliasState State { get; set; } = default!;
 
         /// <summary>
         /// Whether a request for the alias resolves right now: it serves a model that is still active in the registry.

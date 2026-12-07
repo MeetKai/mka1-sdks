@@ -10,6 +10,7 @@ Connect saved agents to external messaging channels such as Telegram, including 
 * [CreateAgentConnector](#createagentconnector) - Create a connector
 * [SetupWhatsAppAppWebhook](#setupwhatsappappwebhook) - Set up a WhatsApp app webhook (Beta)
 * [SendAgentMessage](#sendagentmessage) - Post a message to a chat channel
+* [ReactToAgentChatMessage](#reacttoagentchatmessage) - React to the chat message being answered
 * [GetAgentConnector](#getagentconnector) - Retrieve a connector
 * [UpdateAgentConnectorAccess](#updateagentconnectoraccess) - Change who a connector answers
 * [DeleteAgentConnector](#deleteagentconnector) - Delete a connector
@@ -249,6 +250,65 @@ func main() {
 ### Response
 
 **[*operations.SendAgentMessageResponse](../../models/operations/sendagentmessageresponse.md), error**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| apierrors.ErrorEnvelope      | 400, 401, 403, 404, 409, 422 | application/json             |
+| apierrors.ErrorEnvelope      | 502                          | application/json             |
+| apierrors.APIError           | 4XX, 5XX                     | \*/\*                        |
+
+## ReactToAgentChatMessage
+
+Adds or removes the agent's emoji reaction on the Slack message its running agent is answering, for example eyes while it works and white_check_mark when done. Only the run answering that message, as the identity it runs as, may react, and only while it runs. The Slack app needs the reactions:write scope (422 slack_missing_scope otherwise). Adding a reaction already there, or removing one that is not, succeeds. The agent's react tool calls this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="reactToAgentChatMessage" method="post" path="/api/v1/agents/{id}/reactions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentConnectors.ReactToAgentChatMessage(ctx, "<id>", operations.ReactToAgentChatMessageRequestBody{
+        ConnectorEventID: "<id>",
+        Emoji: "<value>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                      | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                                          | :heavy_check_mark:                                                                                             | The context to use for the request.                                                                            |
+| `id`                                                                                                           | `string`                                                                                                       | :heavy_check_mark:                                                                                             | The agent ID.                                                                                                  |
+| `body`                                                                                                         | [operations.ReactToAgentChatMessageRequestBody](../../models/operations/reacttoagentchatmessagerequestbody.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
+| `xOnBehalfOf`                                                                                                  | `*string`                                                                                                      | :heavy_minus_sign:                                                                                             | Optional external end-user identifier forwarded by the API gateway.                                            |
+| `opts`                                                                                                         | [][operations.Option](../../models/operations/option.md)                                                       | :heavy_minus_sign:                                                                                             | The options for this request.                                                                                  |
+
+### Response
+
+**[*operations.ReactToAgentChatMessageResponse](../../models/operations/reacttoagentchatmessageresponse.md), error**
 
 ### Errors
 

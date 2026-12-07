@@ -51,7 +51,7 @@ export type CreateSlackAgentConnectorRequestAccess = {
 };
 
 /**
- * Slack connector configuration. The agent answers direct messages to the Slack app's bot, channel messages that mention it, and replies in threads it already takes part in, always in the same thread. Slack has no API to set an app's request URLs, so after creating the connector paste slack_setup.event_request_url into the app's Event Subscriptions (subscribe to the bot events message.im, message.channels, message.groups and app_mention) and slack_setup.interactivity_request_url into its Interactivity settings. The bot needs the scopes chat:write, im:history, channels:history, groups:history and app_mentions:read. Files are not supported yet.
+ * Slack connector configuration. The agent answers direct messages to the Slack app's bot, channel messages that mention it, and replies in threads it already takes part in, always in the same thread. Slack has no API to set an app's request URLs, so after creating the connector paste slack_setup.event_request_url into the app's Event Subscriptions (subscribe to the bot events message.im, message.channels, message.groups and app_mention) and slack_setup.interactivity_request_url into its Interactivity settings. The bot needs the scopes chat:write, im:history, channels:history, groups:history and app_mentions:read, and reactions:write for the agent's reactions. Files are not supported yet.
  */
 export type CreateSlackAgentConnectorRequest = {
   provider: "slack";

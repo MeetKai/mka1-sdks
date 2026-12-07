@@ -49,32 +49,32 @@ func (e *ModelAliasAPIFormat) IsExact() bool {
 	return false
 }
 
-// State - `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
-type State string
+// ModelAliasState - `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
+type ModelAliasState string
 
 const (
-	StateOk                State = "ok"
-	StateWaitingForResults State = "waiting_for_results"
-	StateMetricMissing     State = "metric_missing"
-	StateSuiteMissing      State = "suite_missing"
+	ModelAliasStateOk                ModelAliasState = "ok"
+	ModelAliasStateWaitingForResults ModelAliasState = "waiting_for_results"
+	ModelAliasStateMetricMissing     ModelAliasState = "metric_missing"
+	ModelAliasStateSuiteMissing      ModelAliasState = "suite_missing"
 )
 
-func (e State) ToPointer() *State {
+func (e ModelAliasState) ToPointer() *ModelAliasState {
 	return &e
 }
 
-// StateValues returns every known State value in schema order.
-func StateValues() []State {
-	return []State{
-		StateOk,
-		StateWaitingForResults,
-		StateMetricMissing,
-		StateSuiteMissing,
+// ModelAliasStateValues returns every known ModelAliasState value in schema order.
+func ModelAliasStateValues() []ModelAliasState {
+	return []ModelAliasState{
+		ModelAliasStateOk,
+		ModelAliasStateWaitingForResults,
+		ModelAliasStateMetricMissing,
+		ModelAliasStateSuiteMissing,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *State) IsExact() bool {
+func (e *ModelAliasState) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "ok", "waiting_for_results", "metric_missing", "suite_missing":
@@ -104,7 +104,7 @@ type ModelAlias struct {
 	ServedModelID *string                  `json:"served_model_id"`
 	ServedBecause *ModelAliasServedBecause `json:"served_because"`
 	// `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
-	State State `json:"state"`
+	State ModelAliasState `json:"state"`
 	// Whether a request for the alias resolves right now: it serves a model that is still active in the registry.
 	Resolvable  bool                 `json:"resolvable"`
 	Standings   []ModelAliasStanding `json:"standings"`
@@ -221,9 +221,9 @@ func (m *ModelAlias) GetServedBecause() *ModelAliasServedBecause {
 	return m.ServedBecause
 }
 
-func (m *ModelAlias) GetState() State {
+func (m *ModelAlias) GetState() ModelAliasState {
 	if m == nil {
-		return State("")
+		return ModelAliasState("")
 	}
 	return m.State
 }

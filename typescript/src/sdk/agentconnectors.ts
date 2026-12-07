@@ -7,6 +7,7 @@ import { agentConnectorsCreateAgentConnector } from "../funcs/agentConnectorsCre
 import { agentConnectorsDeleteAgentConnector } from "../funcs/agentConnectorsDeleteAgentConnector.js";
 import { agentConnectorsGetAgentConnector } from "../funcs/agentConnectorsGetAgentConnector.js";
 import { agentConnectorsListAgentConnectors } from "../funcs/agentConnectorsListAgentConnectors.js";
+import { agentConnectorsReactToAgentChatMessage } from "../funcs/agentConnectorsReactToAgentChatMessage.js";
 import { agentConnectorsSendAgentMessage } from "../funcs/agentConnectorsSendAgentMessage.js";
 import { agentConnectorsSetupWhatsAppAppWebhook } from "../funcs/agentConnectorsSetupWhatsAppAppWebhook.js";
 import { agentConnectorsUpdateAgentConnectorAccess } from "../funcs/agentConnectorsUpdateAgentConnectorAccess.js";
@@ -78,6 +79,23 @@ export class AgentConnectors extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentMessage> {
     return unwrapAsync(agentConnectorsSendAgentMessage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * React to the chat message being answered
+   *
+   * @remarks
+   * Adds or removes the agent's emoji reaction on the Slack message its running agent is answering, for example eyes while it works and white_check_mark when done. Only the run answering that message, as the identity it runs as, may react, and only while it runs. The Slack app needs the reactions:write scope (422 slack_missing_scope otherwise). Adding a reaction already there, or removing one that is not, succeeds. The agent's react tool calls this.
+   */
+  async reactToAgentChatMessage(
+    request: operations.ReactToAgentChatMessageRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentConnectorsReactToAgentChatMessage(
       this,
       request,
       options,

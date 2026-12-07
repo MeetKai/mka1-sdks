@@ -5,7 +5,7 @@ from meetkai_mka1 import errors, models, utils
 from meetkai_mka1._hooks import HookContext
 from meetkai_mka1.types import OptionalNullable, UNSET
 from meetkai_mka1.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, Mapping, Optional, Union
+from typing import Any, Iterable, List, Mapping, Optional, Union
 
 
 class AgentConnectors(BaseSDK):
@@ -698,8 +698,12 @@ class AgentConnectors(BaseSDK):
         target: str,
         text: str,
         x_on_behalf_of: Optional[str] = None,
+        connector_event_id: Optional[str] = None,
         connector_id: Optional[str] = None,
         idempotency_key: Optional[str] = None,
+        blocks: Optional[
+            Union[Iterable[models.Block], Iterable[models.BlockTypedDict]]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -712,11 +716,13 @@ class AgentConnectors(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id: The agent ID.
-        :param target: slack:<channel ID>, such as slack:C0123ABCD.
+        :param target: slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
         :param text: The message, in Markdown.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param connector_event_id: With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
         :param connector_id: Which Slack connector to post with, when the agent has more than one.
         :param idempotency_key:
+        :param blocks: Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -737,9 +743,11 @@ class AgentConnectors(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.SendAgentMessageRequestBody(
                 target=target,
+                connector_event_id=connector_event_id,
                 text=text,
                 connector_id=connector_id,
                 idempotency_key=idempotency_key,
+                blocks=utils.get_pydantic_model(blocks, Optional[List[models.Block]]),
             ),
         )
 
@@ -818,8 +826,12 @@ class AgentConnectors(BaseSDK):
         target: str,
         text: str,
         x_on_behalf_of: Optional[str] = None,
+        connector_event_id: Optional[str] = None,
         connector_id: Optional[str] = None,
         idempotency_key: Optional[str] = None,
+        blocks: Optional[
+            Union[Iterable[models.Block], Iterable[models.BlockTypedDict]]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -832,11 +844,13 @@ class AgentConnectors(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id: The agent ID.
-        :param target: slack:<channel ID>, such as slack:C0123ABCD.
+        :param target: slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
         :param text: The message, in Markdown.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param connector_event_id: With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
         :param connector_id: Which Slack connector to post with, when the agent has more than one.
         :param idempotency_key:
+        :param blocks: Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -857,9 +871,11 @@ class AgentConnectors(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.SendAgentMessageRequestBody(
                 target=target,
+                connector_event_id=connector_event_id,
                 text=text,
                 connector_id=connector_id,
                 idempotency_key=idempotency_key,
+                blocks=utils.get_pydantic_model(blocks, Optional[List[models.Block]]),
             ),
         )
 
@@ -914,6 +930,248 @@ class AgentConnectors(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, ["200", "201"], "application/json"):
             return unmarshal_json_response(models.AgentMessage, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "502", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def react_to_agent_chat_message(
+        self,
+        *,
+        id: str,
+        connector_event_id: str,
+        emoji: str,
+        x_on_behalf_of: Optional[str] = None,
+        remove: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""React to the chat message being answered
+
+        Adds or removes the agent's emoji reaction on the Slack message its running agent is answering, for example eyes while it works and white_check_mark when done. Only the run answering that message, as the identity it runs as, may react, and only while it runs. The Slack app needs the reactions:write scope (422 slack_missing_scope otherwise). Adding a reaction already there, or removing one that is not, succeeds. The agent's react tool calls this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param id: The agent ID.
+        :param connector_event_id: The chat message being answered.
+        :param emoji: A Slack emoji name, with or without colons, such as eyes or :white_check_mark:.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param remove: Take the reaction away instead.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ReactToAgentChatMessageRequest(
+            id=id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.ReactToAgentChatMessageRequestBody(
+                connector_event_id=connector_event_id,
+                emoji=emoji,
+                remove=remove,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/agents/{id}/reactions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.ReactToAgentChatMessageRequestBody,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="reactToAgentChatMessage",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agent Connectors"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "*"):
+            return
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "502", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def react_to_agent_chat_message_async(
+        self,
+        *,
+        id: str,
+        connector_event_id: str,
+        emoji: str,
+        x_on_behalf_of: Optional[str] = None,
+        remove: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""React to the chat message being answered
+
+        Adds or removes the agent's emoji reaction on the Slack message its running agent is answering, for example eyes while it works and white_check_mark when done. Only the run answering that message, as the identity it runs as, may react, and only while it runs. The Slack app needs the reactions:write scope (422 slack_missing_scope otherwise). Adding a reaction already there, or removing one that is not, succeeds. The agent's react tool calls this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param id: The agent ID.
+        :param connector_event_id: The chat message being answered.
+        :param emoji: A Slack emoji name, with or without colons, such as eyes or :white_check_mark:.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param remove: Take the reaction away instead.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ReactToAgentChatMessageRequest(
+            id=id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.ReactToAgentChatMessageRequestBody(
+                connector_event_id=connector_event_id,
+                emoji=emoji,
+                remove=remove,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/agents/{id}/reactions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.ReactToAgentChatMessageRequestBody,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="reactToAgentChatMessage",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agent Connectors"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "*"):
+            return
         if utils.match_response(
             http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
         ):

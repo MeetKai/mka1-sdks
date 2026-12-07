@@ -1,0 +1,10 @@
+# LabellingReviewNextNext
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Item`                                                                                         | [components.LabellingItem](../../models/components/labellingitem.md)                           | :heavy_check_mark:                                                                             | One item of a labelling project.                                                               |
+| `Slots`                                                                                        | [][components.LabellingSlot](../../models/components/labellingslot.md)                         | :heavy_check_mark:                                                                             | The item's slots and their labels, by slot number.                                             |
+| `DifferingQuestionIds`                                                                         | []`string`                                                                                     | :heavy_check_mark:                                                                             | Ids of the questions whose answers differ between the item's two labels; empty with one label. |

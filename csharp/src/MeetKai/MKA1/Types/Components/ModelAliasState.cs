@@ -16,7 +16,7 @@ namespace MeetKai.MKA1.Types.Components
     /// <summary>
     /// `ok`: serving a ranked winner. `waiting_for_results`: no complete result to rank yet, so the last winner or the default holds. `metric_missing`: the suite's active version no longer declares the metric or task. `suite_missing`: the suite was deleted. The last two hold the last winner until the alias is edited.
     /// </summary>
-    public enum State
+    public enum ModelAliasState
     {
         [JsonProperty("ok")] Ok,
         [JsonProperty("waiting_for_results")] WaitingForResults,
@@ -24,16 +24,16 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("suite_missing")] SuiteMissing,
     }
 
-    public static class StateExtension
+    public static class ModelAliasStateExtension
     {
-        public static string Value(this State value)
+        public static string Value(this ModelAliasState value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static State ToEnum(this string value)
+        public static ModelAliasState ToEnum(this string value)
         {
-            foreach (var field in typeof(State).GetFields())
+            foreach (var field in typeof(ModelAliasState).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -46,14 +46,14 @@ namespace MeetKai.MKA1.Types.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is State)
+                    if (enumVal is ModelAliasState)
                     {
-                        return (State)enumVal;
+                        return (ModelAliasState)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum State");
+            throw new Exception($"Unknown value {value} for enum ModelAliasState");
         }
     }
 }

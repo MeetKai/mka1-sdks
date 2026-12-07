@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.17.5 — 2026-12-07
+### Other changes
+* `Sdk.Llm.Labelling.AssignItems()`: Added
+* `Sdk.Llm.Labelling.GetQueue()`: Added
+* `Sdk.Llm.Labelling.GetReviewNext()`: Added
+* `Sdk.Llm.Labelling.CreateExport()`: Added
+* `Sdk.Llm.Labelling.ListExports()`: Added
+* `Sdk.Llm.Labelling.ListExportItems()`: Added
+* `Sdk.Llm.Labelling.GetExportSchemas()`: Added
+* `Sdk.Llm.Labelling.PublishExport()`: Added
+* `Sdk.Llm.Labelling.SaveLabel()`: Added
+* `Sdk.Llm.Labelling.SkipSlot()`: Added
+* `Sdk.Llm.Labelling.ExcludeItem()`: Added
+* `Sdk.Llm.Labelling.RestoreItem()`: Added
+* `Sdk.Llm.Labelling.ReviewItem()`: Added
+* `Sdk.AgentConnectors.ReactToAgentChatMessage()`: Added
+* `Sdk.AgentConnectors.SendAgentMessage()`: `request.body` Changed
+
 ## v0.17.4 — 2026-12-04
 ### Other changes
 * `Sdk.ContentMarking.GetContentMarking()`: Added

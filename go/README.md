@@ -158,6 +158,7 @@ func main() {
 * [CreateAgentConnector](docs/sdks/agentconnectors/README.md#createagentconnector) - Create a connector
 * [SetupWhatsAppAppWebhook](docs/sdks/agentconnectors/README.md#setupwhatsappappwebhook) - Set up a WhatsApp app webhook (Beta)
 * [SendAgentMessage](docs/sdks/agentconnectors/README.md#sendagentmessage) - Post a message to a chat channel
+* [ReactToAgentChatMessage](docs/sdks/agentconnectors/README.md#reacttoagentchatmessage) - React to the chat message being answered
 * [GetAgentConnector](docs/sdks/agentconnectors/README.md#getagentconnector) - Retrieve a connector
 * [UpdateAgentConnectorAccess](docs/sdks/agentconnectors/README.md#updateagentconnectoraccess) - Change who a connector answers
 * [DeleteAgentConnector](docs/sdks/agentconnectors/README.md#deleteagentconnector) - Delete a connector
@@ -716,6 +717,19 @@ func main() {
 * [CreateProject](docs/sdks/labelling/README.md#createproject) - Create a labelling project
 * [ListProjects](docs/sdks/labelling/README.md#listprojects) - List labelling projects
 * [GetProject](docs/sdks/labelling/README.md#getproject) - Get a labelling project
+* [AssignItems](docs/sdks/labelling/README.md#assignitems) - Assign a labelling project's items
+* [GetQueue](docs/sdks/labelling/README.md#getqueue) - Get the caller's labelling queue
+* [GetReviewNext](docs/sdks/labelling/README.md#getreviewnext) - Get the next item to review
+* [CreateExport](docs/sdks/labelling/README.md#createexport) - Freeze a labelling export
+* [ListExports](docs/sdks/labelling/README.md#listexports) - List a labelling project's versions
+* [ListExportItems](docs/sdks/labelling/README.md#listexportitems) - Read a labelling export's items
+* [GetExportSchemas](docs/sdks/labelling/README.md#getexportschemas) - Read a labelling export's question schemas
+* [PublishExport](docs/sdks/labelling/README.md#publishexport) - Record a labelling export's commit
+* [SaveLabel](docs/sdks/labelling/README.md#savelabel) - Save a label
+* [SkipSlot](docs/sdks/labelling/README.md#skipslot) - Skip a slot
+* [ExcludeItem](docs/sdks/labelling/README.md#excludeitem) - Exclude an item
+* [RestoreItem](docs/sdks/labelling/README.md#restoreitem) - Restore an excluded item
+* [ReviewItem](docs/sdks/labelling/README.md#reviewitem) - Review an item
 
 ### [Llm.McpVault](docs/sdks/mcpvault/README.md)
 

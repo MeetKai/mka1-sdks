@@ -15,12 +15,21 @@ namespace MeetKai.MKA1.Types.Components
 
     public class LastExport
     {
+        /// <summary>
+        /// Version number of the newest published export.
+        /// </summary>
         [JsonProperty("version")]
         public long Version { get; set; } = default!;
 
+        /// <summary>
+        /// How many items it holds.
+        /// </summary>
         [JsonProperty("item_count")]
         public long ItemCount { get; set; } = default!;
 
+        /// <summary>
+        /// When its commit was recorded.
+        /// </summary>
         [JsonProperty("published_at")]
         public DateTime PublishedAt { get; set; } = default!;
     }

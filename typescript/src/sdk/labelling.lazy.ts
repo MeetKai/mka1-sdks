@@ -64,6 +64,248 @@ const llmLabellingGetProject =
       })).then((module) => module.llmLabellingGetProject(...args).$inspect()),
     )) as typeof import("../funcs/llmLabellingGetProject.js").llmLabellingGetProject;
 
+let llmLabellingAssignItems$module:
+  | Promise<typeof import("../funcs/llmLabellingAssignItems.js")>
+  | undefined;
+const llmLabellingAssignItems =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingAssignItems.js").llmLabellingAssignItems
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingAssignItems$module ??= import(
+        "../funcs/llmLabellingAssignItems.js"
+      ).catch((error: unknown) => {
+        llmLabellingAssignItems$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingAssignItems(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingAssignItems.js").llmLabellingAssignItems;
+
+let llmLabellingGetQueue$module:
+  | Promise<typeof import("../funcs/llmLabellingGetQueue.js")>
+  | undefined;
+const llmLabellingGetQueue =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingGetQueue.js").llmLabellingGetQueue
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingGetQueue$module ??= import(
+        "../funcs/llmLabellingGetQueue.js"
+      ).catch((error: unknown) => {
+        llmLabellingGetQueue$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingGetQueue(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingGetQueue.js").llmLabellingGetQueue;
+
+let llmLabellingGetReviewNext$module:
+  | Promise<typeof import("../funcs/llmLabellingGetReviewNext.js")>
+  | undefined;
+const llmLabellingGetReviewNext =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingGetReviewNext.js").llmLabellingGetReviewNext
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingGetReviewNext$module ??= import(
+        "../funcs/llmLabellingGetReviewNext.js"
+      ).catch((error: unknown) => {
+        llmLabellingGetReviewNext$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmLabellingGetReviewNext(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmLabellingGetReviewNext.js").llmLabellingGetReviewNext;
+
+let llmLabellingCreateExport$module:
+  | Promise<typeof import("../funcs/llmLabellingCreateExport.js")>
+  | undefined;
+const llmLabellingCreateExport =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingCreateExport.js").llmLabellingCreateExport
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingCreateExport$module ??= import(
+        "../funcs/llmLabellingCreateExport.js"
+      ).catch((error: unknown) => {
+        llmLabellingCreateExport$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingCreateExport(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingCreateExport.js").llmLabellingCreateExport;
+
+let llmLabellingListExports$module:
+  | Promise<typeof import("../funcs/llmLabellingListExports.js")>
+  | undefined;
+const llmLabellingListExports =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingListExports.js").llmLabellingListExports
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingListExports$module ??= import(
+        "../funcs/llmLabellingListExports.js"
+      ).catch((error: unknown) => {
+        llmLabellingListExports$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingListExports(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingListExports.js").llmLabellingListExports;
+
+let llmLabellingListExportItems$module:
+  | Promise<typeof import("../funcs/llmLabellingListExportItems.js")>
+  | undefined;
+const llmLabellingListExportItems =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingListExportItems.js").llmLabellingListExportItems
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingListExportItems$module ??= import(
+        "../funcs/llmLabellingListExportItems.js"
+      ).catch((error: unknown) => {
+        llmLabellingListExportItems$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmLabellingListExportItems(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmLabellingListExportItems.js").llmLabellingListExportItems;
+
+let llmLabellingGetExportSchemas$module:
+  | Promise<typeof import("../funcs/llmLabellingGetExportSchemas.js")>
+  | undefined;
+const llmLabellingGetExportSchemas =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingGetExportSchemas.js").llmLabellingGetExportSchemas
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingGetExportSchemas$module ??= import(
+        "../funcs/llmLabellingGetExportSchemas.js"
+      ).catch((error: unknown) => {
+        llmLabellingGetExportSchemas$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmLabellingGetExportSchemas(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmLabellingGetExportSchemas.js").llmLabellingGetExportSchemas;
+
+let llmLabellingPublishExport$module:
+  | Promise<typeof import("../funcs/llmLabellingPublishExport.js")>
+  | undefined;
+const llmLabellingPublishExport =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingPublishExport.js").llmLabellingPublishExport
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingPublishExport$module ??= import(
+        "../funcs/llmLabellingPublishExport.js"
+      ).catch((error: unknown) => {
+        llmLabellingPublishExport$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.llmLabellingPublishExport(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/llmLabellingPublishExport.js").llmLabellingPublishExport;
+
+let llmLabellingSaveLabel$module:
+  | Promise<typeof import("../funcs/llmLabellingSaveLabel.js")>
+  | undefined;
+const llmLabellingSaveLabel =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingSaveLabel.js").llmLabellingSaveLabel
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingSaveLabel$module ??= import(
+        "../funcs/llmLabellingSaveLabel.js"
+      ).catch((error: unknown) => {
+        llmLabellingSaveLabel$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingSaveLabel(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingSaveLabel.js").llmLabellingSaveLabel;
+
+let llmLabellingSkipSlot$module:
+  | Promise<typeof import("../funcs/llmLabellingSkipSlot.js")>
+  | undefined;
+const llmLabellingSkipSlot =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingSkipSlot.js").llmLabellingSkipSlot
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingSkipSlot$module ??= import(
+        "../funcs/llmLabellingSkipSlot.js"
+      ).catch((error: unknown) => {
+        llmLabellingSkipSlot$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingSkipSlot(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingSkipSlot.js").llmLabellingSkipSlot;
+
+let llmLabellingExcludeItem$module:
+  | Promise<typeof import("../funcs/llmLabellingExcludeItem.js")>
+  | undefined;
+const llmLabellingExcludeItem =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingExcludeItem.js").llmLabellingExcludeItem
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingExcludeItem$module ??= import(
+        "../funcs/llmLabellingExcludeItem.js"
+      ).catch((error: unknown) => {
+        llmLabellingExcludeItem$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingExcludeItem(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingExcludeItem.js").llmLabellingExcludeItem;
+
+let llmLabellingRestoreItem$module:
+  | Promise<typeof import("../funcs/llmLabellingRestoreItem.js")>
+  | undefined;
+const llmLabellingRestoreItem =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingRestoreItem.js").llmLabellingRestoreItem
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingRestoreItem$module ??= import(
+        "../funcs/llmLabellingRestoreItem.js"
+      ).catch((error: unknown) => {
+        llmLabellingRestoreItem$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingRestoreItem(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingRestoreItem.js").llmLabellingRestoreItem;
+
+let llmLabellingReviewItem$module:
+  | Promise<typeof import("../funcs/llmLabellingReviewItem.js")>
+  | undefined;
+const llmLabellingReviewItem =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmLabellingReviewItem.js").llmLabellingReviewItem
+    >
+  ) =>
+    new APIPromise(
+      (llmLabellingReviewItem$module ??= import(
+        "../funcs/llmLabellingReviewItem.js"
+      ).catch((error: unknown) => {
+        llmLabellingReviewItem$module = undefined;
+        throw error;
+      })).then((module) => module.llmLabellingReviewItem(...args).$inspect()),
+    )) as typeof import("../funcs/llmLabellingReviewItem.js").llmLabellingReviewItem;
+
 export class Labelling extends ClientSDK {
   /**
    * Create a labelling project
@@ -110,6 +352,227 @@ export class Labelling extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.LabellingProject> {
     return unwrapAsync(llmLabellingGetProject(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Assign a labelling project's items
+   *
+   * @remarks
+   * A manager of the project assigns labeller slots. `split` fills every unassigned slot of the items that are not excluded, in item order, round-robin over the given labellers, never giving a person two slots of one item. `move` gives up to `count` of one person's unlabelled slots on items to label to another labeller, in item order, skipping items the target already holds; saved labels never move. Answers how many slots were assigned. Errors: 403 `labelling_manager_required`; 400 `labelling_invalid_assignment` (with `user_id`) when a receiving person is not a labeller of the project, or a move names the same person twice; 409 `labelling_project_archived`; 404 for a project the caller does not read.
+   */
+  async assignItems(
+    request: operations.AssignLabellingItemsRequest,
+    options?: RequestOptions,
+  ): Promise<components.AssignLabellingItemsResponse> {
+    return unwrapAsync(llmLabellingAssignItems(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get the caller's labelling queue
+   *
+   * @remarks
+   * The caller's counts in a project and the next slot to label: labels sent back to the caller first, then unlabelled slots in item order, then skipped slots in the order they were skipped. Errors: 403 `labelling_person_required` for an API key, a service account or an exchanged end-user session; 403 `labelling_not_assigned` for a caller who is not a labeller of the project; 404 for a project the caller does not read.
+   */
+  async getQueue(
+    request: operations.GetLabellingQueueRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingQueue> {
+    return unwrapAsync(llmLabellingGetQueue(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get the next item to review
+   *
+   * @remarks
+   * Holds for the caller, for 15 minutes, the oldest item in review (by position) that they did not label and that no other reviewer holds, and returns it with its labels and the questions the two labels answer differently. An item the caller already holds comes first. An item sent back and labelled again goes to the reviewer who sent it back, while they are still a reviewer of the project. `waiting` counts the items the caller may review; `blocked_own_labels` the items in review they labelled, which wait for another reviewer. `next` is null when none is left. Errors: 403 `labelling_person_required` for an API key, a service account or an exchanged end-user session; 403 `labelling_not_assigned` for a caller who is not a reviewer of the project; 409 `labelling_project_archived` (holding is a write); 404 for a project the caller does not read.
+   */
+  async getReviewNext(
+    request: operations.GetLabellingReviewNextRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingReviewNext> {
+    return unwrapAsync(llmLabellingGetReviewNext(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Freeze a labelling export
+   *
+   * @remarks
+   * A manager of the project freezes the items accepted now into a pending export, with the schema versions of their final labels. Several pending exports may exist; one can be published for 24 hours after its snapshot. 'eval' and 'chat' need `input_field` and `target`; a target question must be a text or single_choice question of a schema version in the snapshot. Errors: 403 `labelling_manager_required`; 400 `labelling_export_empty` when no item is accepted; 400 `labelling_invalid_export` (with `reason`: `options_not_allowed`, `input_field_required`, `target_required`, `target_question`); 404 for a project the caller does not read.
+   */
+  async createExport(
+    request: operations.CreateLabellingExportRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingExport> {
+    return unwrapAsync(llmLabellingCreateExport(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List a labelling project's versions
+   *
+   * @remarks
+   * The project's published exports by version, newest first by default. Pending exports are not listed. Errors: 403 `labelling_manager_required`; 400 for an `after` that is not a published export of the project; 404 for a project the caller does not read.
+   */
+  async listExports(
+    request: operations.ListLabellingExportsRequest,
+    options?: RequestOptions,
+  ): Promise<components.ListLabellingExportsResponse> {
+    return unwrapAsync(llmLabellingListExports(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a labelling export's items
+   *
+   * @remarks
+   * A page of the items an export holds (accepted at or before its snapshot), in position order, each with its final label, its schema version, who labelled it, who reviewed it and how it was accepted. Works on pending and published exports. Errors: 403 `labelling_manager_required`; 400 for an `after` that is not an item of the export; 404 for an export the caller does not see.
+   */
+  async listExportItems(
+    request: operations.ListLabellingExportItemsRequest,
+    options?: RequestOptions,
+  ): Promise<components.ListLabellingExportItemsResponse> {
+    return unwrapAsync(llmLabellingListExportItems(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read a labelling export's question schemas
+   *
+   * @remarks
+   * The questions of every schema version the export's items were labelled with, ascending. Errors: 403 `labelling_manager_required`; 404 for an export the caller does not see.
+   */
+  async getExportSchemas(
+    request: operations.GetLabellingExportSchemasRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingExportSchemas> {
+    return unwrapAsync(llmLabellingGetExportSchemas(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Record a labelling export's commit
+   *
+   * @remarks
+   * Records the repository, branch and commit that hold a pending export's files and gives it the project's next version number. The gateway does not read the repository: it records what the caller committed. Publishing a published export again with the same commit returns it unchanged. Errors: 403 `labelling_manager_required`; 400 when `repository` is not org/name or `commit_sha` is not 40 hexadecimal characters; 409 `labelling_export_not_pending` for an export published with another commit, or pending for more than 24 hours since its snapshot; 404 for an export the caller does not see.
+   */
+  async publishExport(
+    request: operations.PublishLabellingExportRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingExport> {
+    return unwrapAsync(llmLabellingPublishExport(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Save a label
+   *
+   * @remarks
+   * Saves the caller's answers in a slot they hold, checked against the project's current questions, and answers the item's state afterwards. A label can be changed until a review decision exists on it. Errors: 403 `labelling_person_required`; 403 `labelling_not_assigned` when the slot is not the caller's or the caller is no longer a labeller of the project; 400 `labelling_invalid_answers` (with `question_id` and `reason`); 409 `labelling_label_locked` when the item is accepted or excluded, in review with a decision on this label, or sent back on another label; 409 `labelling_project_archived`; 404 for a slot the caller does not see.
+   */
+  async saveLabel(
+    request: operations.SaveLabellingLabelRequest,
+    options?: RequestOptions,
+  ): Promise<components.SaveLabellingLabelResponse> {
+    return unwrapAsync(llmLabellingSaveLabel(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Skip a slot
+   *
+   * @remarks
+   * Moves an unlabelled slot the caller holds, on an item to label, to the end of their queue. The item stays assigned to them. Errors: 403 `labelling_person_required`; 403 `labelling_not_assigned`; 409 `labelling_label_locked` for a labelled slot or an item not to label; 409 `labelling_project_archived`; 404 for a slot the caller does not see.
+   */
+  async skipSlot(
+    request: operations.SkipLabellingSlotRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(llmLabellingSkipSlot(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Exclude an item
+   *
+   * @remarks
+   * Reports a problem with an item: it leaves every queue and is never exported until a manager restores it. A manager of the project, or a labeller of it who holds a slot of the item. Excluding an excluded item returns it unchanged. Errors: 403 `labelling_person_required`; 403 `labelling_not_assigned` for anyone else who reads the project; 409 `labelling_item_accepted`; 409 `labelling_project_archived`; 404 for an item the caller does not see.
+   */
+  async excludeItem(
+    request: operations.ExcludeLabellingItemRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingItem> {
+    return unwrapAsync(llmLabellingExcludeItem(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore an excluded item
+   *
+   * @remarks
+   * Puts an excluded item back in the state it had when it was excluded. A manager of the project only. An item that is not excluded is returned unchanged. Errors: 403 `labelling_manager_required`; 409 `labelling_project_archived`; 404 for an item the caller does not see.
+   */
+  async restoreItem(
+    request: operations.RestoreLabellingItemRequest,
+    options?: RequestOptions,
+  ): Promise<components.LabellingItem> {
+    return unwrapAsync(llmLabellingRestoreItem(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Review an item
+   *
+   * @remarks
+   * A reviewer's decision on an item in review: `accept` one label as final, `fix` (the reviewer's answers become final; the labellers' labels stay as they are) or `send_back` one label to its labeller with a comment. No earlier call to the next-item route is needed. Accept and send back carry the `labelled_at` the reviewer saw on the slot. Answers the item's state afterwards. Errors: 403 `labelling_person_required`; 403 `labelling_not_assigned` for a caller who is not a reviewer of the project; 403 `labelling_own_label` when the caller labelled the item; 400 `labelling_invalid_answers` (with `question_id` and `reason`); 400 `labelling_comment_required` or `labelling_comment_too_long` for a send back; 409 `labelling_not_in_review` when the item is not in review or another reviewer holds it; 409 `labelling_label_changed` when the label was saved again since the reviewer saw it; 409 `labelling_project_archived`; 404 for an item the caller does not see, or a slot not of the item.
+   */
+  async reviewItem(
+    request: operations.ReviewLabellingItemRequest,
+    options?: RequestOptions,
+  ): Promise<components.ReviewLabellingItemResponse> {
+    return unwrapAsync(llmLabellingReviewItem(
       this,
       request,
       options,

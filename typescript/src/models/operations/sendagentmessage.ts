@@ -4,15 +4,28 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
-import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import {
+  collectExtraKeys as collectExtraKeys$,
+  lazySchema as lazySchema$,
+  safeParse,
+} from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+export type Blocks = {
+  type: string;
+  additionalProperties?: { [k: string]: any } | undefined;
+};
+
 export type SendAgentMessageRequestBody = {
   /**
-   * slack:<channel ID>, such as slack:C0123ABCD.
+   * slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
    */
   target: string;
+  /**
+   * With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
+   */
+  connectorEventId?: string | undefined;
   /**
    * The message, in Markdown.
    */
@@ -22,6 +35,10 @@ export type SendAgentMessageRequestBody = {
    */
   connectorId?: string | undefined;
   idempotencyKey?: string | undefined;
+  /**
+   * Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
+   */
+  blocks?: Array<Blocks> | undefined;
 };
 
 export type SendAgentMessageRequest = {
@@ -37,6 +54,55 @@ export type SendAgentMessageRequest = {
 };
 
 /** @internal */
+export const Blocks$inboundSchema: z.ZodType<Blocks, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    collectExtraKeys$(
+      z.object({
+        type: z.string(),
+      }).catchall(z.any()),
+      "additionalProperties",
+      true,
+    )
+  );
+/** @internal */
+export type Blocks$Outbound = {
+  type: string;
+  [additionalProperties: string]: unknown;
+};
+
+/** @internal */
+export const Blocks$outboundSchema: z.ZodType<
+  Blocks$Outbound,
+  z.ZodTypeDef,
+  Blocks
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.string(),
+    additionalProperties: z.record(z.any()).optional(),
+  }).transform((v) => {
+    return {
+      ...v.additionalProperties,
+      ...remap$(v, {
+        additionalProperties: null,
+      }),
+    };
+  })
+);
+
+export function blocksToJSON(blocks: Blocks): string {
+  return JSON.stringify(Blocks$outboundSchema.parse(blocks));
+}
+export function blocksFromJSON(
+  jsonString: string,
+): SafeParseResult<Blocks, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Blocks$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Blocks' from JSON`,
+  );
+}
+
+/** @internal */
 export const SendAgentMessageRequestBody$inboundSchema: z.ZodType<
   SendAgentMessageRequestBody,
   z.ZodTypeDef,
@@ -44,11 +110,14 @@ export const SendAgentMessageRequestBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     target: z.string(),
+    connector_event_id: z.string().optional(),
     text: z.string(),
     connector_id: z.string().optional(),
     idempotency_key: z.string().optional(),
+    blocks: z.array(z.lazy(() => Blocks$inboundSchema)).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "connector_event_id": "connectorEventId",
       "connector_id": "connectorId",
       "idempotency_key": "idempotencyKey",
     });
@@ -57,9 +126,11 @@ export const SendAgentMessageRequestBody$inboundSchema: z.ZodType<
 /** @internal */
 export type SendAgentMessageRequestBody$Outbound = {
   target: string;
+  connector_event_id?: string | undefined;
   text: string;
   connector_id?: string | undefined;
   idempotency_key?: string | undefined;
+  blocks?: Array<Blocks$Outbound> | undefined;
 };
 
 /** @internal */
@@ -70,11 +141,14 @@ export const SendAgentMessageRequestBody$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     target: z.string(),
+    connectorEventId: z.string().optional(),
     text: z.string(),
     connectorId: z.string().optional(),
     idempotencyKey: z.string().optional(),
+    blocks: z.array(z.lazy(() => Blocks$outboundSchema)).optional(),
   }).transform((v) => {
     return remap$(v, {
+      connectorEventId: "connector_event_id",
       connectorId: "connector_id",
       idempotencyKey: "idempotency_key",
     });

@@ -1,0 +1,10 @@
+# SaveLabellingLabelRequest
+
+
+## Fields
+
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `SlotID`                                                                                     | `string`                                                                                     | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| `XOnBehalfOf`                                                                                | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Optional external end-user identifier forwarded by the API gateway.                          |
+| `Body`                                                                                       | [components.SaveLabellingLabelRequest](../../models/components/savelabellinglabelrequest.md) | :heavy_check_mark:                                                                           | N/A                                                                                          |

@@ -1,0 +1,13 @@
+# LabellingSpan
+
+One marked part of an item field, the answer to a spans question being a list of them.
+
+
+## Fields
+
+| Field                                                                                         | Type                                                                                          | Required                                                                                      | Description                                                                                   |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `Field`                                                                                       | `string`                                                                                      | :heavy_check_mark:                                                                            | The item field the span marks: the question's `field`.                                        |
+| `Start`                                                                                       | `int64`                                                                                       | :heavy_check_mark:                                                                            | First UTF-16 code unit of the span in the field, from 0, inclusive.                           |
+| `End`                                                                                         | `int64`                                                                                       | :heavy_check_mark:                                                                            | UTF-16 code unit after the span, exclusive; greater than `start`, at most the field's length. |
+| `Tag`                                                                                         | `string`                                                                                      | :heavy_check_mark:                                                                            | Id of one of the question's tags.                                                             |

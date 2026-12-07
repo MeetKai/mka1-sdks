@@ -18,6 +18,7 @@ import { tool$agentConnectorsCreateAgentConnector } from "./tools/agentConnector
 import { tool$agentConnectorsDeleteAgentConnector } from "./tools/agentConnectorsDeleteAgentConnector.js";
 import { tool$agentConnectorsGetAgentConnector } from "./tools/agentConnectorsGetAgentConnector.js";
 import { tool$agentConnectorsListAgentConnectors } from "./tools/agentConnectorsListAgentConnectors.js";
+import { tool$agentConnectorsReactToAgentChatMessage } from "./tools/agentConnectorsReactToAgentChatMessage.js";
 import { tool$agentConnectorsSendAgentMessage } from "./tools/agentConnectorsSendAgentMessage.js";
 import { tool$agentConnectorsSetupWhatsAppAppWebhook } from "./tools/agentConnectorsSetupWhatsAppAppWebhook.js";
 import { tool$agentConnectorsUpdateAgentConnectorAccess } from "./tools/agentConnectorsUpdateAgentConnectorAccess.js";
@@ -385,9 +386,22 @@ import { tool$llmFineTuningResume } from "./tools/llmFineTuningResume.js";
 import { tool$llmFineTuningRetrieve } from "./tools/llmFineTuningRetrieve.js";
 import { tool$llmHttpRequestsSend } from "./tools/llmHttpRequestsSend.js";
 import { tool$llmImagesCreate } from "./tools/llmImagesCreate.js";
+import { tool$llmLabellingAssignItems } from "./tools/llmLabellingAssignItems.js";
+import { tool$llmLabellingCreateExport } from "./tools/llmLabellingCreateExport.js";
 import { tool$llmLabellingCreateProject } from "./tools/llmLabellingCreateProject.js";
+import { tool$llmLabellingExcludeItem } from "./tools/llmLabellingExcludeItem.js";
+import { tool$llmLabellingGetExportSchemas } from "./tools/llmLabellingGetExportSchemas.js";
 import { tool$llmLabellingGetProject } from "./tools/llmLabellingGetProject.js";
+import { tool$llmLabellingGetQueue } from "./tools/llmLabellingGetQueue.js";
+import { tool$llmLabellingGetReviewNext } from "./tools/llmLabellingGetReviewNext.js";
+import { tool$llmLabellingListExportItems } from "./tools/llmLabellingListExportItems.js";
+import { tool$llmLabellingListExports } from "./tools/llmLabellingListExports.js";
 import { tool$llmLabellingListProjects } from "./tools/llmLabellingListProjects.js";
+import { tool$llmLabellingPublishExport } from "./tools/llmLabellingPublishExport.js";
+import { tool$llmLabellingRestoreItem } from "./tools/llmLabellingRestoreItem.js";
+import { tool$llmLabellingReviewItem } from "./tools/llmLabellingReviewItem.js";
+import { tool$llmLabellingSaveLabel } from "./tools/llmLabellingSaveLabel.js";
+import { tool$llmLabellingSkipSlot } from "./tools/llmLabellingSkipSlot.js";
 import { tool$llmMcpVaultAuthorizeServerOAuth } from "./tools/llmMcpVaultAuthorizeServerOAuth.js";
 import { tool$llmMcpVaultCompleteOAuth } from "./tools/llmMcpVaultCompleteOAuth.js";
 import { tool$llmMcpVaultCreateCredential } from "./tools/llmMcpVaultCreateCredential.js";
@@ -645,7 +659,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.60.4",
+    version: "0.60.5",
   });
 
   const client = new SDKCore({
@@ -742,6 +756,7 @@ export function createMCPServer(deps: {
   tool(tool$agentConnectorsCreateAgentConnector);
   tool(tool$agentConnectorsSetupWhatsAppAppWebhook);
   tool(tool$agentConnectorsSendAgentMessage);
+  tool(tool$agentConnectorsReactToAgentChatMessage);
   tool(tool$agentConnectorsGetAgentConnector);
   tool(tool$agentConnectorsUpdateAgentConnectorAccess);
   tool(tool$agentConnectorsDeleteAgentConnector);
@@ -993,6 +1008,19 @@ export function createMCPServer(deps: {
   tool(tool$llmLabellingCreateProject);
   tool(tool$llmLabellingListProjects);
   tool(tool$llmLabellingGetProject);
+  tool(tool$llmLabellingAssignItems);
+  tool(tool$llmLabellingGetQueue);
+  tool(tool$llmLabellingGetReviewNext);
+  tool(tool$llmLabellingCreateExport);
+  tool(tool$llmLabellingListExports);
+  tool(tool$llmLabellingListExportItems);
+  tool(tool$llmLabellingGetExportSchemas);
+  tool(tool$llmLabellingPublishExport);
+  tool(tool$llmLabellingSaveLabel);
+  tool(tool$llmLabellingSkipSlot);
+  tool(tool$llmLabellingExcludeItem);
+  tool(tool$llmLabellingRestoreItem);
+  tool(tool$llmLabellingReviewItem);
   tool(tool$llmMcpVaultCreateServer);
   tool(tool$llmMcpVaultListServers);
   tool(tool$llmMcpVaultGetServer);

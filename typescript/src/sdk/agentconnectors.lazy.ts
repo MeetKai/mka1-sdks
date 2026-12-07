@@ -88,6 +88,26 @@ const agentConnectorsSendAgentMessage =
       ),
     )) as typeof import("../funcs/agentConnectorsSendAgentMessage.js").agentConnectorsSendAgentMessage;
 
+let agentConnectorsReactToAgentChatMessage$module:
+  | Promise<typeof import("../funcs/agentConnectorsReactToAgentChatMessage.js")>
+  | undefined;
+const agentConnectorsReactToAgentChatMessage =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentConnectorsReactToAgentChatMessage.js").agentConnectorsReactToAgentChatMessage
+    >
+  ) =>
+    new APIPromise(
+      (agentConnectorsReactToAgentChatMessage$module ??= import(
+        "../funcs/agentConnectorsReactToAgentChatMessage.js"
+      ).catch((error: unknown) => {
+        agentConnectorsReactToAgentChatMessage$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentConnectorsReactToAgentChatMessage(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentConnectorsReactToAgentChatMessage.js").agentConnectorsReactToAgentChatMessage;
+
 let agentConnectorsGetAgentConnector$module:
   | Promise<typeof import("../funcs/agentConnectorsGetAgentConnector.js")>
   | undefined;
@@ -233,6 +253,23 @@ export class AgentConnectors extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentMessage> {
     return unwrapAsync(agentConnectorsSendAgentMessage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * React to the chat message being answered
+   *
+   * @remarks
+   * Adds or removes the agent's emoji reaction on the Slack message its running agent is answering, for example eyes while it works and white_check_mark when done. Only the run answering that message, as the identity it runs as, may react, and only while it runs. The Slack app needs the reactions:write scope (422 slack_missing_scope otherwise). Adding a reaction already there, or removing one that is not, succeeds. The agent's react tool calls this.
+   */
+  async reactToAgentChatMessage(
+    request: operations.ReactToAgentChatMessageRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(agentConnectorsReactToAgentChatMessage(
       this,
       request,
       options,

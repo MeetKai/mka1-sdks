@@ -15,39 +15,72 @@ from meetkai_mka1.utils import (
     RequestMetadata,
 )
 import pydantic
-from pydantic import model_serializer
-from typing import Optional
+from pydantic import ConfigDict, model_serializer
+from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
+
+
+class BlockTypedDict(TypedDict):
+    type: str
+
+
+class Block(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True, arbitrary_types_allowed=True, extra="allow"
+    )
+    __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
+
+    type: str
+
+    @property
+    def additional_properties(self):
+        return self.__pydantic_extra__
+
+    @additional_properties.setter
+    def additional_properties(self, value):
+        self.__pydantic_extra__ = value  # pyright: ignore[reportIncompatibleVariableOverride]
 
 
 class SendAgentMessageRequestBodyTypedDict(TypedDict):
     target: str
-    r"""slack:<channel ID>, such as slack:C0123ABCD."""
+    r"""slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends."""
     text: str
     r"""The message, in Markdown."""
+    connector_event_id: NotRequired[str]
+    r"""With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished)."""
     connector_id: NotRequired[str]
     r"""Which Slack connector to post with, when the agent has more than one."""
     idempotency_key: NotRequired[str]
+    blocks: NotRequired[List[BlockTypedDict]]
+    r"""Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks."""
 
 
 class SendAgentMessageRequestBody(BaseModel):
     target: str
-    r"""slack:<channel ID>, such as slack:C0123ABCD."""
+    r"""slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends."""
 
     text: str
     r"""The message, in Markdown."""
+
+    connector_event_id: Optional[str] = None
+    r"""With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished)."""
 
     connector_id: Optional[str] = None
     r"""Which Slack connector to post with, when the agent has more than one."""
 
     idempotency_key: Optional[str] = None
 
+    blocks: Optional[List[Block]] = None
+    r"""Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["connector_id", "idempotency_key"])
+        optional_fields = set(
+            ["connector_event_id", "connector_id", "idempotency_key", "blocks"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

@@ -7,14 +7,59 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
+type Block struct {
+	Type                 string         `json:"type"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
+}
+
+func (b Block) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *Block) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *Block) GetType() string {
+	if b == nil {
+		return ""
+	}
+	return b.Type
+}
+
+func (b *Block) GetAdditionalProperties() map[string]any {
+	if b == nil {
+		return nil
+	}
+	return b.AdditionalProperties
+}
+
 type SendAgentMessageRequestBody struct {
-	// slack:<channel ID>, such as slack:C0123ABCD.
+	// slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
 	Target string `json:"target"`
+	// With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
+	ConnectorEventID *string `json:"connector_event_id,omitzero"`
 	// The message, in Markdown.
 	Text string `json:"text"`
 	// Which Slack connector to post with, when the agent has more than one.
 	ConnectorID    *string `json:"connector_id,omitzero"`
 	IdempotencyKey *string `json:"idempotency_key,omitzero"`
+	// Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
+	Blocks []Block `json:"blocks,omitzero"`
+}
+
+func (s SendAgentMessageRequestBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SendAgentMessageRequestBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *SendAgentMessageRequestBody) GetTarget() string {
@@ -22,6 +67,13 @@ func (s *SendAgentMessageRequestBody) GetTarget() string {
 		return ""
 	}
 	return s.Target
+}
+
+func (s *SendAgentMessageRequestBody) GetConnectorEventID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ConnectorEventID
 }
 
 func (s *SendAgentMessageRequestBody) GetText() string {
@@ -43,6 +95,13 @@ func (s *SendAgentMessageRequestBody) GetIdempotencyKey() *string {
 		return nil
 	}
 	return s.IdempotencyKey
+}
+
+func (s *SendAgentMessageRequestBody) GetBlocks() []Block {
+	if s == nil {
+		return nil
+	}
+	return s.Blocks
 }
 
 type SendAgentMessageRequest struct {
