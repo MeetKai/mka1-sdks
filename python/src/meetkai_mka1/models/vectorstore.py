@@ -112,7 +112,7 @@ class VectorStoreTypedDict(TypedDict):
     expires_after: NotRequired[VectorStoreExpiresAfterTypedDict]
     r"""The expiration policy for a vector store."""
     expires_at: NotRequired[Nullable[int]]
-    r"""The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days."""
+    r"""The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days, or plus the organization retention policy's vector-store days when that is shorter or the store has no policy."""
     description: NotRequired[Nullable[str]]
     r"""A description for the vector store. Can be used to describe the vector store's purpose."""
     pii_masking: NotRequired[Nullable[PiiMaskingSettingTypedDict]]
@@ -176,7 +176,7 @@ class VectorStore(BaseModel):
     r"""The expiration policy for a vector store."""
 
     expires_at: OptionalNullable[int] = UNSET
-    r"""The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days."""
+    r"""The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days, or plus the organization retention policy's vector-store days when that is shorter or the store has no policy."""
 
     description: OptionalNullable[str] = UNSET
     r"""A description for the vector store. Can be used to describe the vector store's purpose."""

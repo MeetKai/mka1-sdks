@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.7 — 2026-12-07
+### Other changes
+* `Sdk.Retention.GetRetentionPolicy()`: Added
+* `Sdk.Retention.UpdateRetentionPolicy()`: Added
+
 ## v0.5.6 — 2026-12-07
 ### Other changes
 * `Sdk.Llm.Labelling.AssignItems()`: Added

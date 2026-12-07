@@ -284,7 +284,7 @@ type VectorStore struct {
 	Status VectorStoreStatus `json:"status"`
 	// The expiration policy for a vector store.
 	ExpiresAfter *VectorStoreExpiresAfter `json:"expires_after,omitzero"`
-	// The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days.
+	// The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days, or plus the organization retention policy's vector-store days when that is shorter or the store has no policy.
 	ExpiresAt optionalnullable.OptionalNullable[int64] `json:"expires_at,omitzero"`
 	// The Unix timestamp (in seconds) for when the vector store was last active: searched (directly or via file_search), modified, or had files ingested, re-tagged or removed. Searches update it at most once a minute; the service's own cleanup, such as removing an expired file, does not count.
 	LastActiveAt *int64 `json:"last_active_at"`

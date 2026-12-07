@@ -27,6 +27,7 @@ import { Flags } from "./flags.lazy.js";
 import { Guardrails } from "./guardrails.lazy.js";
 import { Llm } from "./llm.lazy.js";
 import { Repos } from "./repos.lazy.js";
+import { Retention } from "./retention.lazy.js";
 import { Sandbox } from "./sandbox.lazy.js";
 import { Session } from "./session.lazy.js";
 import { Status } from "./status.lazy.js";
@@ -49,6 +50,11 @@ export class SDK extends ClientSDK {
   private _guardrails?: Guardrails;
   get guardrails(): Guardrails {
     return (this._guardrails ??= new Guardrails(this._options));
+  }
+
+  private _retention?: Retention;
+  get retention(): Retention {
+    return (this._retention ??= new Retention(this._options));
   }
 
   private _toolPolicy?: ToolPolicy;

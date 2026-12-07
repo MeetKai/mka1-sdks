@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.16.6 — 2026-12-07
+### Other changes
+* `sdk.retention.get_retention_policy()`: Added
+* `sdk.retention.update_retention_policy()`: Added
+
 ## v0.16.5 — 2026-12-07
 ### Other changes
 * `sdk.llm.labelling.assign_items()`: Added

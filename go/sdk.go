@@ -58,6 +58,8 @@ type SDK struct {
 	ContentMarking *ContentMarking
 	// AI safety guardrails API for configuring content moderation and security policies. Set up ban word lists, prompt injection detection, and system prompt leakage prevention. Guardrails apply to all requests from an account and can be tested before deployment.
 	Guardrails *Guardrails
+	// Org retention policy API. Org admins cap, in days, how long the organization's vector stores and files live. The cap is a ceiling, never an extension.
+	Retention *Retention
 	// Organization tool policy API. Org admins deny tool types, or require approval before their calls run, for every Responses request in the organization, including saved agent runs. The policy overrides what requests and agents configure.
 	ToolPolicy *ToolPolicy
 	Auth       *Auth
@@ -169,10 +171,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.5.6",
+		SDKVersion: "0.5.7",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.5.6 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
-			SDKVersion:        "0.5.6",
+			UserAgent:         "speakeasy-sdk/go 0.5.7 2.969.7 1.1.0 github.com/MeetKai/mka1-sdks/go",
+			SDKVersion:        "0.5.7",
 			GenVersion:        "2.969.7",
 			OpenAPIDocVersion: "1.1.0",
 			ServerList:        ServerList,
@@ -193,6 +195,7 @@ func New(opts ...SDKOption) *SDK {
 	sdk.Llm = newLlm(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ContentMarking = newContentMarking(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Guardrails = newGuardrails(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Retention = newRetention(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ToolPolicy = newToolPolicy(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Auth = newAuth(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Session = newSession(sdk, sdk.sdkConfiguration, sdk.hooks)

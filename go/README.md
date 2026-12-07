@@ -934,6 +934,11 @@ func main() {
 * [List](docs/sdks/tags/README.md#list) - List an image repository's tags
 * [Delete](docs/sdks/tags/README.md#delete) - Delete an image tag
 
+### [Retention](docs/sdks/retention/README.md)
+
+* [GetRetentionPolicy](docs/sdks/retention/README.md#getretentionpolicy) - Get the organization's retention policy
+* [UpdateRetentionPolicy](docs/sdks/retention/README.md#updateretentionpolicy) - Set the organization's retention policy
+
 ### [Sandbox](docs/sdks/sandbox/README.md)
 
 * [Create](docs/sdks/sandbox/README.md#create) - Create Session

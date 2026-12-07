@@ -589,6 +589,8 @@ export * from "./reposList.js";
 export * from "./reposTagsDelete.js";
 export * from "./reposTagsList.js";
 export * from "./reposUpdate.js";
+export * from "./retentionGetRetentionPolicy.js";
+export * from "./retentionUpdateRetentionPolicy.js";
 export * from "./sandboxConnectorsConnect.js";
 export * from "./sandboxConnectorsCreateAuthorizationIntent.js";
 export * from "./sandboxConnectorsDisconnect.js";

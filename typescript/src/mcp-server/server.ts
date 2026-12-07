@@ -566,6 +566,8 @@ import { tool$reposList } from "./tools/reposList.js";
 import { tool$reposTagsDelete } from "./tools/reposTagsDelete.js";
 import { tool$reposTagsList } from "./tools/reposTagsList.js";
 import { tool$reposUpdate } from "./tools/reposUpdate.js";
+import { tool$retentionGetRetentionPolicy } from "./tools/retentionGetRetentionPolicy.js";
+import { tool$retentionUpdateRetentionPolicy } from "./tools/retentionUpdateRetentionPolicy.js";
 import { tool$sandboxConnectorsConnect } from "./tools/sandboxConnectorsConnect.js";
 import { tool$sandboxConnectorsCreateAuthorizationIntent } from "./tools/sandboxConnectorsCreateAuthorizationIntent.js";
 import { tool$sandboxConnectorsDisconnect } from "./tools/sandboxConnectorsDisconnect.js";
@@ -659,7 +661,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.60.5",
+    version: "0.60.6",
   });
 
   const client = new SDKCore({
@@ -706,6 +708,8 @@ export function createMCPServer(deps: {
   tool(tool$guardrailsGetGuardrailsResourcePolicy);
   tool(tool$guardrailsUpdateGuardrailsResourcePolicy);
   tool(tool$guardrailsDeleteGuardrailsResourcePolicy);
+  tool(tool$retentionGetRetentionPolicy);
+  tool(tool$retentionUpdateRetentionPolicy);
   tool(tool$toolPolicyListToolApprovals);
   tool(tool$toolPolicyCountToolApprovals);
   tool(tool$toolPolicyGetToolApproval);

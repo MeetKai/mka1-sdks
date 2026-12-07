@@ -10,7 +10,7 @@ from meetkai_mka1.vectorstores_connectors import VectorStoresConnectors
 from typing import Dict, Iterable, List, Mapping, Optional, Union
 
 
-class VectorStores(BaseSDK):
+class LlmVectorStores(BaseSDK):
     connectors: VectorStoresConnectors
 
     def __init__(

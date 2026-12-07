@@ -98,7 +98,7 @@ namespace MeetKai.MKA1.Types.Components
         public VectorStoreExpiresAfter? ExpiresAfter { get; set; }
 
         /// <summary>
-        /// The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days.
+        /// The Unix timestamp (in seconds) for when the vector store will expire: last_active_at plus expires_after.days, or plus the organization retention policy's vector-store days when that is shorter or the store has no policy.
         /// </summary>
         [JsonProperty("expires_at")]
         public long? ExpiresAt { get; set; } = null;

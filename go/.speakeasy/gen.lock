@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 8b49e44bbaa5e97f3f6296999a10736d
+  docChecksum: 509636af13bbc184403a896eda52cbd5
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.5.6
-  configChecksum: 2032eb2c147863aea442f9528d07ade3
+  releaseVersion: 0.5.7
+  configChecksum: 489ec94fb6a5f424b8c513a04af5f50d
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 7e47cac2-3ef0-43bf-95f1-1f3a9bcc9eba
-  pristine_commit_hash: a1054637504d91445aca6f8a331bf9b4848c54b0
-  pristine_tree_hash: bbf9ad5018c1e56fadadd2f2df88fe9a29afc4c2
+  generation_id: 0d17442e-6594-4419-8bc1-fdc05a4b62f5
+  pristine_commit_hash: dc05f6491135025e30aa64eb3fd84f5f96a3d246
+  pristine_tree_hash: 30cbce7b1e442ff788047820f6fbdc2145d4921a
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8340,6 +8340,18 @@ trackedFiles:
     id: 8be744b3a927
     last_write_checksum: sha1:0c25b7d49511ada30aae7138c516ea927a851c4b
     pristine_git_object: 48accb80751f2f9f26329206954e05eb170769e8
+  docs/models/components/retentionpolicyresponse.md:
+    id: c1e65186dffe
+    last_write_checksum: sha1:452d69416eb333072169292fbdcf6ce2ede07892
+    pristine_git_object: ae72713a0b67ed318537c30bf5e19cad3eebabec
+  docs/models/components/retentionpolicyresponsefiles.md:
+    id: 240b2a16d9c8
+    last_write_checksum: sha1:f84bee0df3f0189af83d2d04a9f3e74ed745f99f
+    pristine_git_object: c42915f9168125804e907d5c8a61fe70c6fe400d
+  docs/models/components/retentionpolicyresponsevectorstores.md:
+    id: c425654a488e
+    last_write_checksum: sha1:8321f3e4b1a2fccae4f58eefb87bc0dc1c33335b
+    pristine_git_object: 072a6d623e1d93d8ac7b7078902a60b8bed2ae45
   docs/models/components/retrievedsource.md:
     id: 5bcdccc99b54
     last_write_checksum: sha1:657f25421a86a4cbc197875687ea2a9d1166d2f8
@@ -9692,6 +9704,30 @@ trackedFiles:
     id: 188b3037f46d
     last_write_checksum: sha1:fd332b993740f5ceab64397860a2870ad1567844
     pristine_git_object: d4cffff913643aa2053f81ad12d79e9f60c80e2c
+  docs/models/components/updateretentionpolicyrequest.md:
+    id: c209b25c9e86
+    last_write_checksum: sha1:66bc7f3cd3a4e57d0e49aa7d09495b977e806090
+    pristine_git_object: ea1f25face8eea301ffc9d25246aa43181d7e7ac
+  docs/models/components/updateretentionpolicyrequestfiles.md:
+    id: f3e3e29bcf18
+    last_write_checksum: sha1:a5d232e20ef73bf3cfc954b846a8eb659ec8fa4f
+    pristine_git_object: 0e8520f46b0ae23964e3ff0de173195da2c40f54
+  docs/models/components/updateretentionpolicyrequestvectorstores.md:
+    id: 4857732d199c
+    last_write_checksum: sha1:d9135c82d3cc99fbd260b5cb91d72680d6e212b8
+    pristine_git_object: 5905b45b420106d2ef67274d12717f065cfd4667
+  docs/models/components/updateretentionpolicyresponse.md:
+    id: 7f7ebfd98717
+    last_write_checksum: sha1:67356a34a3239da4b3a1b9068fbf5b5a683a87b6
+    pristine_git_object: 8c3a8914e2f346ae8f53bc6bd4c3c136066026c1
+  docs/models/components/updateretentionpolicyresponsefiles.md:
+    id: 09a20faae0e0
+    last_write_checksum: sha1:997d39339c21a0cba616fb24c67febe6c7ae893b
+    pristine_git_object: 7ba84275edc87d6b71f24d0be6d1ee0c8265b4f1
+  docs/models/components/updateretentionpolicyresponsevectorstores.md:
+    id: 4ce6220276e7
+    last_write_checksum: sha1:7e65a6658764a258945dcd185288e3566623a2e1
+    pristine_git_object: 0cff0d0c290d1ff1b3e5dff2a61ed33f12e8350d
   docs/models/components/updatesecretrequest.md:
     id: c1db876b6ede
     last_write_checksum: sha1:b199201642b80c250d29985520516dc2e57cf539
@@ -9754,8 +9790,8 @@ trackedFiles:
     pristine_git_object: bf25ba1cf2c352245dda39f2f3a2eb07e1bf7510
   docs/models/components/vectorstore.md:
     id: ecf57d6c2f1e
-    last_write_checksum: sha1:c6797599a330d20d25f8bd271ed383dce16674f6
-    pristine_git_object: f1ef2263d83535cae04361a5da3296b551621012
+    last_write_checksum: sha1:e205c7da8be97f4726f0e7aca45cc9ed1cd25e74
+    pristine_git_object: 3a123a96a0ab5234677a33069abc89e4b75adebb
   docs/models/components/vectorstoreconnector.md:
     id: c732de40bc68
     last_write_checksum: sha1:779e654acc3bc23ef455cad4ecf3e8b301db2193
@@ -14136,6 +14172,10 @@ trackedFiles:
     id: 7f79674af641
     last_write_checksum: sha1:cee484bd89ddaaede362b82b70ea2f1f024db121
     pristine_git_object: cc5336257664062334d99881bbc7f73ee641aa5f
+  docs/models/operations/getretentionpolicyresponse.md:
+    id: 533bccbaaff9
+    last_write_checksum: sha1:ed9f07587253d7690f5a754c0c43f25029026b7b
+    pristine_git_object: 68dfad410a22524714e02983b490bf29e3cd20e9
   docs/models/operations/getsandboxenvironmentrequest.md:
     id: 1af027a97c7f
     last_write_checksum: sha1:6ce533f4f7f249ba9f19584bae9721d10deafad8
@@ -18884,6 +18924,10 @@ trackedFiles:
     id: 7f1c93cbc73e
     last_write_checksum: sha1:551d44a23675aed972ea05a40d8b4191d7f9f2a5
     pristine_git_object: 4238c70dd22df219baef988ab55e0030da9558c3
+  docs/models/operations/updateretentionpolicyresponse.md:
+    id: 4a8cdf03d829
+    last_write_checksum: sha1:aaec6462487974246b8500808095b27ad1de06d0
+    pristine_git_object: b72b56ba95d22c075f34d1c80bfd89deaa3551cb
   docs/models/operations/updatesandboxenvironmentrequest.md:
     id: b6c71bc31293
     last_write_checksum: sha1:ca1eafc4637671ec7edb1df0a96b0db166ff6703
@@ -19424,6 +19468,10 @@ trackedFiles:
     id: e717bad14f63
     last_write_checksum: sha1:8a331839f7e0f0875559daf9ab377ffa92e33454
     pristine_git_object: 51fc320786ebd6a88b5be50f6088f62cbc77a235
+  docs/sdks/retention/README.md:
+    id: f084e4998e1c
+    last_write_checksum: sha1:5c7fa8179a034dffc9453eb65bfd7328e6490d3f
+    pristine_git_object: bd266064b79a8a64db8b5c0fb4ea2ae10fec972f
   docs/sdks/runs/README.md:
     id: 4598fd39b715
     last_write_checksum: sha1:49657652a8d0551a41058bd101455a032ce5df04
@@ -23392,6 +23440,10 @@ trackedFiles:
     id: be9f5dfe0262
     last_write_checksum: sha1:e1eb24c6f20169fefe9cb907afcfca0c44fed24c
     pristine_git_object: 6febc1b4f9c628c1cae8b84d1e32168841df0bea
+  models/components/retentionpolicyresponse.go:
+    id: 2db771c59da0
+    last_write_checksum: sha1:1293051fab7d05dc6326e18bca356332cc1c8873
+    pristine_git_object: 3bc873426fcc40daec0feb044cafc772b2d30007
   models/components/reverseaccessentry.go:
     id: d882ddaa795b
     last_write_checksum: sha1:3343b5bce73dcd572607027c7e7f792e2053a467
@@ -24068,6 +24120,14 @@ trackedFiles:
     id: 5c39d7255032
     last_write_checksum: sha1:c4a6e60b9374fc081aaec7dfc51d13553c9f08ec
     pristine_git_object: 0137c6b105ffcca8b195b330398b5a74c30181de
+  models/components/updateretentionpolicyrequest.go:
+    id: 98cec872d017
+    last_write_checksum: sha1:0cfef30c2d811b8ae38ab71b7c6ea7b373fd26d8
+    pristine_git_object: e8c4bebb8adb1b2596f6eaefa281016ec8c61ff5
+  models/components/updateretentionpolicyresponse.go:
+    id: 749110823bcc
+    last_write_checksum: sha1:2b635e1276d972d578fde6343c98a3aa84cd14a0
+    pristine_git_object: dd05b82a0c06242de5b93e8ea32e735c983b0817
   models/components/updatesecretrequest.go:
     id: 79987512bb5f
     last_write_checksum: sha1:d51591a22b7fe3df121792295423af85deed15aa
@@ -24114,8 +24174,8 @@ trackedFiles:
     pristine_git_object: 778cb65dd38664f2047aec765e71b842c730a1e1
   models/components/vectorstore.go:
     id: f04ffbce6af6
-    last_write_checksum: sha1:6a831217c9da93067e948a35f72f64bf20c50472
-    pristine_git_object: f69b7a4200ce4173d56b5562fae29b65b745f56e
+    last_write_checksum: sha1:abcfd06fd119e5ef49131053d94151b5755f4ee4
+    pristine_git_object: b284e26362d0cf7a15eeba8968a4bf5255004564
   models/components/vectorstoreconnector.go:
     id: a2eb3535e019
     last_write_checksum: sha1:509ee36f302ebb59c7447e57ec1c7de4403f0f36
@@ -25640,6 +25700,10 @@ trackedFiles:
     id: 32452b6b217d
     last_write_checksum: sha1:f40e4779dc5991446ea488d28344b4d901cb9ca6
     pristine_git_object: a21232fc9f84a562f0d3f890231a4ecf6cac54d6
+  models/operations/getretentionpolicy.go:
+    id: 343b3c4908f3
+    last_write_checksum: sha1:02df469340ffd0c06d651eed7287be20a5779707
+    pristine_git_object: 61bea0c791eddd9d35c0f2687e54f7a4b6a58930
   models/operations/getsandboxenvironment.go:
     id: b789dbad462f
     last_write_checksum: sha1:b010a0a60cfffe528cd606b2de8a08c09ed15a02
@@ -26944,6 +27008,10 @@ trackedFiles:
     id: f5fa2d63e8e8
     last_write_checksum: sha1:16c380ba77f5393ca9c11158e54f4ac0c37bff68
     pristine_git_object: 93ebfbcf86a6434d1fd10e9146989e7e449d0fde
+  models/operations/updateretentionpolicy.go:
+    id: bc1c55ac3816
+    last_write_checksum: sha1:254d4362f14dba0514129377b7073b5dd2c1ef1f
+    pristine_git_object: 4a3b2dccaae647f1962af1fd4e917afd93034a94
   models/operations/updatesandboxenvironment.go:
     id: e4e6e108eb0a
     last_write_checksum: sha1:a18f1c5c45a9b729e5c99364d0e7626c36ab1f8b
@@ -27060,6 +27128,10 @@ trackedFiles:
     id: 1e889220bc3b
     last_write_checksum: sha1:3ed14366d4fc716eec5979f4ef445e540049c96d
     pristine_git_object: 6b64f0d1382d05f697b81dcd88ac596216072fbb
+  retention.go:
+    id: 9ff82c236e5d
+    last_write_checksum: sha1:96ea257e354890068d5f6367aa54b8c24bb30ef6
+    pristine_git_object: 5dad005969391444219918608b3b6c717b572b4d
   retry/config.go:
     id: 82d673cb0389
     last_write_checksum: sha1:102d1953fbd7e9f312c4442c71ccca2eaaeaa27d
@@ -27082,8 +27154,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:dc96b54a6a203845c4498b9cf27135bb2027f006
-    pristine_git_object: 65525162d13351d423cce2705cc4c06082b13e64
+    last_write_checksum: sha1:fb43f63fbab8f603e13ebc1b803cf5d36133d0a8
+    pristine_git_object: ed5b032db5758137926cb0d6db2ab0cd612a9979
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -34610,21 +34682,20 @@ examples:
           application/json: {"error": {"message": "<value>"}}
         "502":
           application/json: {"error": {"message": "<value>"}}
+  getRetentionPolicy:
+    speakeasy-default-get-retention-policy:
+      responses:
+        "200":
+          application/json: {"object": "retention_policy", "vector_stores": {"days": 924780}, "files": {"days": 270396}, "updated_at": "2026-01-01T06:49:25.670Z"}
+  updateRetentionPolicy:
+    speakeasy-default-update-retention-policy:
+      requestBody:
+        application/json: {"vector_stores": {"days": 998940}, "files": {"days": 731096}}
+      responses:
+        "200":
+          application/json: {"object": "retention_policy", "vector_stores": {"days": 266465}, "files": {"days": 439689}, "updated_at": "2024-03-31T00:47:47.414Z", "rederive_complete": false, "stores_rederived": 232138, "stores_expired": 588686}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `Sdk.Llm.Labelling.AssignItems()`: **Added**
-  * `Sdk.Llm.Labelling.GetQueue()`: **Added**
-  * `Sdk.Llm.Labelling.GetReviewNext()`: **Added**
-  * `Sdk.Llm.Labelling.CreateExport()`: **Added**
-  * `Sdk.Llm.Labelling.ListExports()`: **Added**
-  * `Sdk.Llm.Labelling.ListExportItems()`: **Added**
-  * `Sdk.Llm.Labelling.GetExportSchemas()`: **Added**
-  * `Sdk.Llm.Labelling.PublishExport()`: **Added**
-  * `Sdk.Llm.Labelling.SaveLabel()`: **Added**
-  * `Sdk.Llm.Labelling.SkipSlot()`: **Added**
-  * `Sdk.Llm.Labelling.ExcludeItem()`: **Added**
-  * `Sdk.Llm.Labelling.RestoreItem()`: **Added**
-  * `Sdk.Llm.Labelling.ReviewItem()`: **Added**
-  * `Sdk.AgentConnectors.ReactToAgentChatMessage()`: **Added**
-  * `Sdk.AgentConnectors.SendAgentMessage()`:  `request.Body` **Changed**
+  * `Sdk.Retention.GetRetentionPolicy()`: **Added**
+  * `Sdk.Retention.UpdateRetentionPolicy()`: **Added**

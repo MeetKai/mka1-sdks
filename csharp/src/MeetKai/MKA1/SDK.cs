@@ -38,6 +38,11 @@ namespace MeetKai.MKA1
         public IGuardrails Guardrails { get; }
 
         /// <summary>
+        /// Org retention policy API. Org admins cap, in days, how long the organization's vector stores and files live. The cap is a ceiling, never an extension.
+        /// </summary>
+        public IRetention Retention { get; }
+
+        /// <summary>
         /// Organization tool policy API. Org admins deny tool types, or require approval before their calls run, for every Responses request in the organization, including saved agent runs. The policy overrides what requests and agents configure.
         /// </summary>
         public IToolPolicy ToolPolicy { get; }
@@ -136,6 +141,10 @@ namespace MeetKai.MKA1
         /// The Guardrails sub-SDK.
         /// </summary>
         public IGuardrails Guardrails { get; private set; }
+        /// <summary>
+        /// The Retention sub-SDK.
+        /// </summary>
+        public IRetention Retention { get; private set; }
         /// <summary>
         /// The ToolPolicy sub-SDK.
         /// </summary>
@@ -264,6 +273,8 @@ namespace MeetKai.MKA1
 
             Guardrails = new Guardrails(SDKConfiguration);
 
+            Retention = new Retention(SDKConfiguration);
+
             ToolPolicy = new ToolPolicy(SDKConfiguration);
 
             Auth = new Auth(SDKConfiguration);
@@ -382,6 +393,8 @@ namespace MeetKai.MKA1
             ContentMarking = new ContentMarking(SDKConfiguration);
 
             Guardrails = new Guardrails(SDKConfiguration);
+
+            Retention = new Retention(SDKConfiguration);
 
             ToolPolicy = new ToolPolicy(SDKConfiguration);
 

@@ -10,14 +10,15 @@ from meetkai_mka1.embeddings import Embeddings
 from meetkai_mka1.evals import Evals
 from meetkai_mka1.extract import Extract
 from meetkai_mka1.feedback import Feedback
-from meetkai_mka1.files import Files
 from meetkai_mka1.finetuning import FineTuning
 from meetkai_mka1.httprequests import HTTPRequests
 from meetkai_mka1.images import Images
 from meetkai_mka1.labelling import Labelling
 from meetkai_mka1.llm_audio import LlmAudio
 from meetkai_mka1.llm_audit import LlmAudit
+from meetkai_mka1.llm_files import LlmFiles
 from meetkai_mka1.llm_usage import LlmUsage
+from meetkai_mka1.llm_vectorstores import LlmVectorStores
 from meetkai_mka1.mcpvault import McpVault
 from meetkai_mka1.memorystores import MemoryStores
 from meetkai_mka1.models_ import Models
@@ -26,7 +27,6 @@ from meetkai_mka1.responses import Responses
 from meetkai_mka1.secrets import Secrets
 from meetkai_mka1.skills import Skills
 from meetkai_mka1.speech import Speech
-from meetkai_mka1.vectorstores import VectorStores
 from typing import Optional
 
 
@@ -39,7 +39,7 @@ class LlmSDK(BaseSDK):
     embeddings: Embeddings
     evals: Evals
     feedback: Feedback
-    files: Files
+    files: LlmFiles
     fine_tuning: FineTuning
     http_requests: HTTPRequests
     images: Images
@@ -55,7 +55,7 @@ class LlmSDK(BaseSDK):
     classify: Classify
     extract: Extract
     skills: Skills
-    vector_stores: VectorStores
+    vector_stores: LlmVectorStores
 
     def __init__(
         self, sdk_config: SDKConfiguration, parent_ref: Optional[object] = None
@@ -75,7 +75,7 @@ class LlmSDK(BaseSDK):
         self.embeddings = Embeddings(self.sdk_configuration, parent_ref=self.parent_ref)
         self.evals = Evals(self.sdk_configuration, parent_ref=self.parent_ref)
         self.feedback = Feedback(self.sdk_configuration, parent_ref=self.parent_ref)
-        self.files = Files(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.files = LlmFiles(self.sdk_configuration, parent_ref=self.parent_ref)
         self.fine_tuning = FineTuning(
             self.sdk_configuration, parent_ref=self.parent_ref
         )
@@ -97,6 +97,6 @@ class LlmSDK(BaseSDK):
         self.classify = Classify(self.sdk_configuration, parent_ref=self.parent_ref)
         self.extract = Extract(self.sdk_configuration, parent_ref=self.parent_ref)
         self.skills = Skills(self.sdk_configuration, parent_ref=self.parent_ref)
-        self.vector_stores = VectorStores(
+        self.vector_stores = LlmVectorStores(
             self.sdk_configuration, parent_ref=self.parent_ref
         )

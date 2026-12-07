@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from meetkai_mka1.guardrails import Guardrails
     from meetkai_mka1.llm_sdk import LlmSDK
     from meetkai_mka1.repos import Repos
+    from meetkai_mka1.retention import Retention
     from meetkai_mka1.sandbox import Sandbox
     from meetkai_mka1.session import Session
     from meetkai_mka1.status_sdk import StatusSDK
@@ -56,6 +57,8 @@ class SDK(BaseSDK):
     r"""AI-content marking API. Org admins turn on signed C2PA content credentials for the organization's generated images, TTS audio and shell-tool files; a cluster admin can force them on for every organization."""
     guardrails: "Guardrails"
     r"""AI safety guardrails API for configuring content moderation and security policies. Set up ban word lists, prompt injection detection, and system prompt leakage prevention. Guardrails apply to all requests from an account and can be tested before deployment."""
+    retention: "Retention"
+    r"""Org retention policy API. Org admins cap, in days, how long the organization's vector stores and files live. The cap is a ceiling, never an extension."""
     tool_policy: "ToolPolicySDK"
     r"""Organization tool policy API. Org admins deny tool types, or require approval before their calls run, for every Responses request in the organization, including saved agent runs. The policy overrides what requests and agents configure."""
     auth: "AuthSDK"
@@ -95,6 +98,7 @@ class SDK(BaseSDK):
         "llm": ("meetkai_mka1.llm_sdk", "LlmSDK"),
         "content_marking": ("meetkai_mka1.content_marking", "ContentMarking"),
         "guardrails": ("meetkai_mka1.guardrails", "Guardrails"),
+        "retention": ("meetkai_mka1.retention", "Retention"),
         "tool_policy": ("meetkai_mka1.tool_policy_sdk", "ToolPolicySDK"),
         "auth": ("meetkai_mka1.auth_sdk", "AuthSDK"),
         "session": ("meetkai_mka1.session", "Session"),

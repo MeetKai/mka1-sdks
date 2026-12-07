@@ -46,7 +46,7 @@ class ContentAcceptEnum(str, Enum):
     TEXT_XML = "text/xml"
 
 
-class Files(BaseSDK):
+class LlmFiles(BaseSDK):
     def upload(
         self,
         *,

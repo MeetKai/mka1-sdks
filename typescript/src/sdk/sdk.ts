@@ -27,6 +27,7 @@ import { Flags } from "./flags.js";
 import { Guardrails } from "./guardrails.js";
 import { Llm } from "./llm.js";
 import { Repos } from "./repos.js";
+import { Retention } from "./retention.js";
 import { Sandbox } from "./sandbox.js";
 import { Session } from "./session.js";
 import { Status } from "./status.js";
@@ -49,6 +50,11 @@ export class SDK extends ClientSDK {
   private _guardrails?: Guardrails;
   get guardrails(): Guardrails {
     return (this._guardrails ??= new Guardrails(this._options));
+  }
+
+  private _retention?: Retention;
+  get retention(): Retention {
+    return (this._retention ??= new Retention(this._options));
   }
 
   private _toolPolicy?: ToolPolicy;
