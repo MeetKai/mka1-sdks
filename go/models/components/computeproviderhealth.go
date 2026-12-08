@@ -16,6 +16,8 @@ type ComputeProviderHealth struct {
 	OfferCount int64     `json:"offer_count"`
 	// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
 	Provider string `json:"provider"`
+	// The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock.
+	Volumes *ComputeProviderVolumes `json:"volumes"`
 }
 
 func (c ComputeProviderHealth) MarshalJSON() ([]byte, error) {
@@ -76,4 +78,11 @@ func (c *ComputeProviderHealth) GetProvider() string {
 		return ""
 	}
 	return c.Provider
+}
+
+func (c *ComputeProviderHealth) GetVolumes() *ComputeProviderVolumes {
+	if c == nil {
+		return nil
+	}
+	return c.Volumes
 }

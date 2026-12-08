@@ -14,64 +14,12 @@ import {
   ComputePriceRange$outboundSchema,
 } from "./computepricerange.js";
 
-export type PriceBreakdownUsdHr = {
-  compute: ComputePriceRange;
-  volume: ComputePriceRange;
-};
-
 export type ComputeQuote = {
   available: boolean;
   expiresAt: Date | null;
   observedAt: Date;
-  priceBreakdownUsdHr?: PriceBreakdownUsdHr | undefined;
   priceUsdHr: ComputePriceRange | null;
 };
-
-/** @internal */
-export const PriceBreakdownUsdHr$inboundSchema: z.ZodType<
-  PriceBreakdownUsdHr,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    compute: ComputePriceRange$inboundSchema,
-    volume: ComputePriceRange$inboundSchema,
-  })
-);
-/** @internal */
-export type PriceBreakdownUsdHr$Outbound = {
-  compute: ComputePriceRange$Outbound;
-  volume: ComputePriceRange$Outbound;
-};
-
-/** @internal */
-export const PriceBreakdownUsdHr$outboundSchema: z.ZodType<
-  PriceBreakdownUsdHr$Outbound,
-  z.ZodTypeDef,
-  PriceBreakdownUsdHr
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    compute: ComputePriceRange$outboundSchema,
-    volume: ComputePriceRange$outboundSchema,
-  })
-);
-
-export function priceBreakdownUsdHrToJSON(
-  priceBreakdownUsdHr: PriceBreakdownUsdHr,
-): string {
-  return JSON.stringify(
-    PriceBreakdownUsdHr$outboundSchema.parse(priceBreakdownUsdHr),
-  );
-}
-export function priceBreakdownUsdHrFromJSON(
-  jsonString: string,
-): SafeParseResult<PriceBreakdownUsdHr, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PriceBreakdownUsdHr$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PriceBreakdownUsdHr' from JSON`,
-  );
-}
 
 /** @internal */
 export const ComputeQuote$inboundSchema: z.ZodType<
@@ -87,14 +35,11 @@ export const ComputeQuote$inboundSchema: z.ZodType<
     observed_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
-    price_breakdown_usd_hr: z.lazy(() => PriceBreakdownUsdHr$inboundSchema)
-      .optional(),
     price_usd_hr: z.nullable(ComputePriceRange$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "expires_at": "expiresAt",
       "observed_at": "observedAt",
-      "price_breakdown_usd_hr": "priceBreakdownUsdHr",
       "price_usd_hr": "priceUsdHr",
     });
   })
@@ -104,7 +49,6 @@ export type ComputeQuote$Outbound = {
   available: boolean;
   expires_at: string | null;
   observed_at: string;
-  price_breakdown_usd_hr?: PriceBreakdownUsdHr$Outbound | undefined;
   price_usd_hr: ComputePriceRange$Outbound | null;
 };
 
@@ -118,14 +62,11 @@ export const ComputeQuote$outboundSchema: z.ZodType<
     available: z.boolean(),
     expiresAt: z.nullable(z.date().transform(v => v.toISOString())),
     observedAt: z.date().transform(v => v.toISOString()),
-    priceBreakdownUsdHr: z.lazy(() => PriceBreakdownUsdHr$outboundSchema)
-      .optional(),
     priceUsdHr: z.nullable(ComputePriceRange$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       expiresAt: "expires_at",
       observedAt: "observed_at",
-      priceBreakdownUsdHr: "price_breakdown_usd_hr",
       priceUsdHr: "price_usd_hr",
     });
   })

@@ -8,14 +8,20 @@ import (
 )
 
 type ComputeOfferCapabilities struct {
-	CustomImage      bool `json:"custom_image"`
-	HTTPPorts        bool `json:"http_ports"`
-	ManagedService   bool `json:"managed_service"`
-	MultiNode        bool `json:"multi_node"`
+	CustomImage    bool `json:"custom_image"`
+	HTTPPorts      bool `json:"http_ports"`
+	ManagedService bool `json:"managed_service"`
+	MultiNode      bool `json:"multi_node"`
+	// Deprecated: always false. A service no longer creates a volume of its own.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	PersistentVolume bool `json:"persistent_volume"`
 	// The backend can pull image with the credential named by image_pull_secret.
-	PrivateImage     bool `json:"private_image"`
-	ScaleToZero      bool `json:"scale_to_zero"`
+	PrivateImage bool `json:"private_image"`
+	ScaleToZero  bool `json:"scale_to_zero"`
+	// Deprecated: always false. A service no longer creates a volume of its own.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	SharedVolume     bool `json:"shared_volume"`
 	SSH              bool `json:"ssh"`
 	StandaloneVolume bool `json:"standalone_volume"`

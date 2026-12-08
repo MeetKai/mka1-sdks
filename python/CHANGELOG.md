@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.19.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `sdk.compute_services.create_service()`:
+  * `request.service.volume` Removed
+  * `response.volume` Removed
+* `sdk.compute_volumes.delete_standalone_volume()`: `response` Changed
+* `sdk.compute_catalog.create_compute_quote()`:
+  * `request.service.volume` Removed
+  * `response.price_breakdown_usd_hr` Removed
+* `sdk.compute_pricing.get_pricing()`: `response` Changed
+* `sdk.compute_pricing.put_pricing()`:
+  * `request` Changed
+  * `response` Changed
+* `sdk.compute_services.list_services()`: `response.data[].volume` Removed
+* `sdk.compute_services.update_service_scaling()`: `response.volume` Removed
+* `sdk.compute_volumes.get_standalone_volume()`: `response` Changed
+* `sdk.compute_services.get_service()`: `response.volume` Removed
+* `sdk.compute_services.terminate_service()`: `response.volume` Removed
+* `sdk.compute_volumes.list_standalone_volumes()`: `response.data[]` Changed
+* `sdk.compute_volumes.create_standalone_volume()`: `response` Changed
+### Other changes
+* `sdk.compute_volumes.create_standalone_volume()`: `request` Changed
+* `sdk.compute_catalog.list_compute_providers()`: `response.data[].volumes` Added
+* `sdk.compute_catalog.list_compute_offers()`: `response.data[].capabilities` Changed
+
 ## v0.18.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `sdk.compute_pricing.put_pricing()`: `request` Changed

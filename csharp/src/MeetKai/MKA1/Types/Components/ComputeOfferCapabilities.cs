@@ -27,6 +27,10 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("multi_node")]
         public bool MultiNode { get; set; } = default!;
 
+        /// <summary>
+        /// Deprecated: always false. A service no longer creates a volume of its own.
+        /// </summary>
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible")]
         [JsonProperty("persistent_volume")]
         public bool PersistentVolume { get; set; } = default!;
 
@@ -39,6 +43,10 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("scale_to_zero")]
         public bool ScaleToZero { get; set; } = default!;
 
+        /// <summary>
+        /// Deprecated: always false. A service no longer creates a volume of its own.
+        /// </summary>
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible")]
         [JsonProperty("shared_volume")]
         public bool SharedVolume { get; set; } = default!;
 

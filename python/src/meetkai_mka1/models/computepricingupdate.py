@@ -8,19 +8,19 @@ from typing_extensions import TypedDict
 
 class ComputePricingUpdateTypedDict(TypedDict):
     cpu_usd_per_vcpu_hour: Dict[str, float]
-    r"""The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered."""
+    r"""The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered."""
     gpu_usd_per_gpu_hour: Dict[str, float]
-    r"""The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered."""
-    volume_storage_usd_per_gib_hour: float
-    r"""Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain."""
+    r"""The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered."""
+    volume_usd_per_gib_hour: Dict[str, float]
+    r"""The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one."""
 
 
 class ComputePricingUpdate(BaseModel):
     cpu_usd_per_vcpu_hour: Dict[str, float]
-    r"""The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered."""
+    r"""The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered."""
 
     gpu_usd_per_gpu_hour: Dict[str, float]
-    r"""The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered."""
+    r"""The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered."""
 
-    volume_storage_usd_per_gib_hour: float
-    r"""Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain."""
+    volume_usd_per_gib_hour: Dict[str, float]
+    r"""The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one."""

@@ -24,5 +24,17 @@ namespace MeetKai.MKA1.Types.Components
 
         [JsonProperty("name")]
         public string Name { get; set; } = default!;
+
+        /// <summary>
+        /// Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+        /// </summary>
+        [JsonProperty("placement")]
+        public ComputeVolumePlacement? Placement { get; set; }
+
+        /// <summary>
+        /// The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
+        /// </summary>
+        [JsonProperty("size_gb")]
+        public long? SizeGb { get; set; }
     }
 }

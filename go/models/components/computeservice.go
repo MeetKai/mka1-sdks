@@ -30,7 +30,6 @@ type ComputeService struct {
 	Volumes    []ComputeStandaloneVolumeMount `json:"volumes,omitzero"`
 	Ready      bool                           `json:"ready"`
 	Scaling    *ComputeServiceScaling         `json:"scaling,omitzero"`
-	Volume     *ComputeVolume                 `json:"volume,omitzero"`
 }
 
 func (c ComputeService) MarshalJSON() ([]byte, error) {
@@ -182,11 +181,4 @@ func (c *ComputeService) GetScaling() *ComputeServiceScaling {
 		return nil
 	}
 	return c.Scaling
-}
-
-func (c *ComputeService) GetVolume() *ComputeVolume {
-	if c == nil {
-		return nil
-	}
-	return c.Volume
 }

@@ -57,7 +57,6 @@ func (c *ComputeQuoteRequestContainer) GetPorts() []ComputePort {
 
 type Service struct {
 	Scaling *ComputeScalingInput `json:"scaling,omitzero"`
-	Volume  *ComputeVolumeInput  `json:"volume,omitzero"`
 }
 
 func (s Service) MarshalJSON() ([]byte, error) {
@@ -76,13 +75,6 @@ func (s *Service) GetScaling() *ComputeScalingInput {
 		return nil
 	}
 	return s.Scaling
-}
-
-func (s *Service) GetVolume() *ComputeVolumeInput {
-	if s == nil {
-		return nil
-	}
-	return s.Volume
 }
 
 type ComputeQuoteRequest struct {

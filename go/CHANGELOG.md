@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.8.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `Sdk.ComputeServices.CreateService()`:
+  * `request.Body.Service.Volume` Removed
+  * `response.Volume` Removed
+* `Sdk.ComputeVolumes.DeleteStandaloneVolume()`: `response` Changed
+* `Sdk.ComputeCatalog.CreateComputeQuote()`:
+  * `request.Body.Service.Volume` Removed
+  * `response.PriceBreakdownUsdHr` Removed
+* `Sdk.ComputePricing.GetPricing()`: `response` Changed
+* `Sdk.ComputePricing.PutPricing()`:
+  * `request.Body` Changed
+  * `response` Changed
+* `Sdk.ComputeServices.ListServices()`: `response.Data[].Volume` Removed
+* `Sdk.ComputeServices.UpdateServiceScaling()`: `response.Volume` Removed
+* `Sdk.ComputeVolumes.GetStandaloneVolume()`: `response` Changed
+* `Sdk.ComputeServices.GetService()`: `response.Volume` Removed
+* `Sdk.ComputeServices.TerminateService()`: `response.Volume` Removed
+* `Sdk.ComputeVolumes.ListStandaloneVolumes()`: `response.Data[]` Changed
+* `Sdk.ComputeVolumes.CreateStandaloneVolume()`: `response` Changed
+### Other changes
+* `Sdk.ComputeVolumes.CreateStandaloneVolume()`: `request.Body` Changed
+* `Sdk.ComputeCatalog.ListComputeProviders()`: `response.Data[].Volumes` Added
+* `Sdk.ComputeCatalog.ListComputeOffers()`: `response.Data[].Capabilities` Changed
+
 ## v0.7.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `Sdk.ComputePricing.PutPricing()`: `request.Body` Changed

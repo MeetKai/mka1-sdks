@@ -24,6 +24,12 @@ import {
   ComputeVolumeData$Outbound,
   ComputeVolumeData$outboundSchema,
 } from "./computevolumedata.js";
+import {
+  ComputeVolumePlacement,
+  ComputeVolumePlacement$inboundSchema,
+  ComputeVolumePlacement$Outbound,
+  ComputeVolumePlacement$outboundSchema,
+} from "./computevolumeplacement.js";
 
 export type ComputeStandaloneVolume = {
   accruedCostUsd: number;
@@ -39,10 +45,21 @@ export type ComputeStandaloneVolume = {
   failure: ComputeReason | null;
   id: string;
   name: string;
+  /**
+   * Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+   */
+  placement: ComputeVolumePlacement;
   provisionedAt: Date | null;
+  /**
+   * A sized volume's size, which it never holds more than; null on an elastic volume.
+   */
+  sizeGb: number | null;
   status: ComputeStandaloneVolumeState;
   storageRateUsdPerGibHour: number;
-  storedBytes: number;
+  /**
+   * What an elastic volume stores, as last measured; null on a sized volume, which reports its size and no figure for what it holds.
+   */
+  storedBytes: number | null;
   storedBytesObservedAt: Date | null;
   updatedAt: Date;
 };
@@ -68,12 +85,14 @@ export const ComputeStandaloneVolume$inboundSchema: z.ZodType<
     failure: z.nullable(ComputeReason$inboundSchema),
     id: z.string(),
     name: z.string(),
+    placement: ComputeVolumePlacement$inboundSchema,
     provisioned_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
+    size_gb: z.nullable(z.number().int()),
     status: ComputeStandaloneVolumeState$inboundSchema,
     storage_rate_usd_per_gib_hour: z.number(),
-    stored_bytes: z.number().int(),
+    stored_bytes: z.nullable(z.number().int()),
     stored_bytes_observed_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
@@ -89,6 +108,7 @@ export const ComputeStandaloneVolume$inboundSchema: z.ZodType<
       "current_storage_price_usd_hr": "currentStoragePriceUsdHr",
       "deleted_at": "deletedAt",
       "provisioned_at": "provisionedAt",
+      "size_gb": "sizeGb",
       "storage_rate_usd_per_gib_hour": "storageRateUsdPerGibHour",
       "stored_bytes": "storedBytes",
       "stored_bytes_observed_at": "storedBytesObservedAt",
@@ -108,10 +128,12 @@ export type ComputeStandaloneVolume$Outbound = {
   failure: ComputeReason$Outbound | null;
   id: string;
   name: string;
+  placement: ComputeVolumePlacement$Outbound;
   provisioned_at: string | null;
+  size_gb: number | null;
   status: string;
   storage_rate_usd_per_gib_hour: number;
-  stored_bytes: number;
+  stored_bytes: number | null;
   stored_bytes_observed_at: string | null;
   updated_at: string;
 };
@@ -133,10 +155,12 @@ export const ComputeStandaloneVolume$outboundSchema: z.ZodType<
     failure: z.nullable(ComputeReason$outboundSchema),
     id: z.string(),
     name: z.string(),
+    placement: ComputeVolumePlacement$outboundSchema,
     provisionedAt: z.nullable(z.date().transform(v => v.toISOString())),
+    sizeGb: z.nullable(z.number().int()),
     status: ComputeStandaloneVolumeState$outboundSchema,
     storageRateUsdPerGibHour: z.number(),
-    storedBytes: z.number().int(),
+    storedBytes: z.nullable(z.number().int()),
     storedBytesObservedAt: z.nullable(z.date().transform(v => v.toISOString())),
     updatedAt: z.date().transform(v => v.toISOString()),
   }).transform((v) => {
@@ -148,6 +172,7 @@ export const ComputeStandaloneVolume$outboundSchema: z.ZodType<
       currentStoragePriceUsdHr: "current_storage_price_usd_hr",
       deletedAt: "deleted_at",
       provisionedAt: "provisioned_at",
+      sizeGb: "size_gb",
       storageRateUsdPerGibHour: "storage_rate_usd_per_gib_hour",
       storedBytes: "stored_bytes",
       storedBytesObservedAt: "stored_bytes_observed_at",

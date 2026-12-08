@@ -13,7 +13,6 @@ from .computestandalonevolumemount import (
     ComputeStandaloneVolumeMount,
     ComputeStandaloneVolumeMountTypedDict,
 )
-from .computevolume import ComputeVolume, ComputeVolumeTypedDict
 from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
@@ -51,7 +50,6 @@ class ComputeServiceTypedDict(TypedDict):
     ssh: NotRequired[ComputeSSHTypedDict]
     volumes: NotRequired[List[ComputeStandaloneVolumeMountTypedDict]]
     scaling: NotRequired[ComputeServiceScalingTypedDict]
-    volume: NotRequired[ComputeVolumeTypedDict]
 
 
 class ComputeService(BaseModel):
@@ -97,8 +95,6 @@ class ComputeService(BaseModel):
 
     scaling: Optional[ComputeServiceScaling] = None
 
-    volume: Optional[ComputeVolume] = None
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
@@ -115,7 +111,6 @@ class ComputeService(BaseModel):
                 "ssh",
                 "volumes",
                 "scaling",
-                "volume",
             ]
         )
         nullable_fields = set(["reason", "started_at", "terminal_at"])

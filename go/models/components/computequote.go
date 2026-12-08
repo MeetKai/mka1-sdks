@@ -7,31 +7,11 @@ import (
 	"time"
 )
 
-type PriceBreakdownUsdHr struct {
-	Compute ComputePriceRange `json:"compute"`
-	Volume  ComputePriceRange `json:"volume"`
-}
-
-func (p *PriceBreakdownUsdHr) GetCompute() ComputePriceRange {
-	if p == nil {
-		return ComputePriceRange{}
-	}
-	return p.Compute
-}
-
-func (p *PriceBreakdownUsdHr) GetVolume() ComputePriceRange {
-	if p == nil {
-		return ComputePriceRange{}
-	}
-	return p.Volume
-}
-
 type ComputeQuote struct {
-	Available           bool                 `json:"available"`
-	ExpiresAt           *time.Time           `json:"expires_at"`
-	ObservedAt          time.Time            `json:"observed_at"`
-	PriceBreakdownUsdHr *PriceBreakdownUsdHr `json:"price_breakdown_usd_hr,omitzero"`
-	PriceUsdHr          *ComputePriceRange   `json:"price_usd_hr"`
+	Available  bool               `json:"available"`
+	ExpiresAt  *time.Time         `json:"expires_at"`
+	ObservedAt time.Time          `json:"observed_at"`
+	PriceUsdHr *ComputePriceRange `json:"price_usd_hr"`
 }
 
 func (c ComputeQuote) MarshalJSON() ([]byte, error) {
@@ -64,13 +44,6 @@ func (c *ComputeQuote) GetObservedAt() time.Time {
 		return time.Time{}
 	}
 	return c.ObservedAt
-}
-
-func (c *ComputeQuote) GetPriceBreakdownUsdHr() *PriceBreakdownUsdHr {
-	if c == nil {
-		return nil
-	}
-	return c.PriceBreakdownUsdHr
 }
 
 func (c *ComputeQuote) GetPriceUsdHr() *ComputePriceRange {

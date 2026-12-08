@@ -5,6 +5,10 @@ from .computevolumedatainput import (
     ComputeVolumeDataInput,
     ComputeVolumeDataInputTypedDict,
 )
+from .computevolumeplacement import (
+    ComputeVolumePlacement,
+    ComputeVolumePlacementTypedDict,
+)
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -21,6 +25,10 @@ class ComputeStandaloneVolumeCreateTypedDict(TypedDict):
     name: str
     data: NotRequired[List[ComputeVolumeDataInputTypedDict]]
     r"""Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry."""
+    placement: NotRequired[ComputeVolumePlacementTypedDict]
+    r"""Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes."""
+    size_gb: NotRequired[int]
+    r"""The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic."""
 
 
 class ComputeStandaloneVolumeCreate(BaseModel):
@@ -29,12 +37,18 @@ class ComputeStandaloneVolumeCreate(BaseModel):
     data: Optional[List[ComputeVolumeDataInput]] = None
     r"""Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry."""
 
+    placement: Optional[ComputeVolumePlacement] = None
+    r"""Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes."""
+
+    size_gb: Optional[int] = None
+    r"""The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["data"])
+        optional_fields = set(["data", "placement", "size_gb"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

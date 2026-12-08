@@ -976,12 +976,12 @@ if TYPE_CHECKING:
         ComputeProviderHealthList,
         ComputeProviderHealthListTypedDict,
     )
-    from .computequote import (
-        ComputeQuote,
-        ComputeQuoteTypedDict,
-        PriceBreakdownUsdHr,
-        PriceBreakdownUsdHrTypedDict,
+    from .computeprovidervolumes import (
+        ComputeProviderVolumes,
+        ComputeProviderVolumesKind,
+        ComputeProviderVolumesTypedDict,
     )
+    from .computequote import ComputeQuote, ComputeQuoteTypedDict
     from .computequoterequest import (
         ComputeQuoteRequest,
         ComputeQuoteRequestAccess,
@@ -1103,11 +1103,6 @@ if TYPE_CHECKING:
         WindowTypedDict,
     )
     from .computeusageresourcetype import ComputeUsageResourceType
-    from .computevolume import (
-        ComputeVolume,
-        ComputeVolumeStatus,
-        ComputeVolumeTypedDict,
-    )
     from .computevolumedata import (
         ComputeVolumeData,
         ComputeVolumeDataType,
@@ -1118,7 +1113,10 @@ if TYPE_CHECKING:
         ComputeVolumeDataInputType,
         ComputeVolumeDataInputTypedDict,
     )
-    from .computevolumeinput import ComputeVolumeInput, ComputeVolumeInputTypedDict
+    from .computevolumeplacement import (
+        ComputeVolumePlacement,
+        ComputeVolumePlacementTypedDict,
+    )
     from .connectconnectorrequest import (
         ConnectConnectorRequest,
         ConnectConnectorRequestTypedDict,
@@ -9314,6 +9312,9 @@ __all__ = [
     "ComputeProviderHealthList",
     "ComputeProviderHealthListTypedDict",
     "ComputeProviderHealthTypedDict",
+    "ComputeProviderVolumes",
+    "ComputeProviderVolumesKind",
+    "ComputeProviderVolumesTypedDict",
     "ComputeQuote",
     "ComputeQuoteRequest",
     "ComputeQuoteRequestAccess",
@@ -9390,17 +9391,14 @@ __all__ = [
     "ComputeUsageSummary",
     "ComputeUsageSummaryTypedDict",
     "ComputeUsageTypedDict",
-    "ComputeVolume",
     "ComputeVolumeData",
     "ComputeVolumeDataInput",
     "ComputeVolumeDataInputType",
     "ComputeVolumeDataInputTypedDict",
     "ComputeVolumeDataType",
     "ComputeVolumeDataTypedDict",
-    "ComputeVolumeInput",
-    "ComputeVolumeInputTypedDict",
-    "ComputeVolumeStatus",
-    "ComputeVolumeTypedDict",
+    "ComputeVolumePlacement",
+    "ComputeVolumePlacementTypedDict",
     "ComputerAction",
     "ComputerActionTypedDict",
     "ComputerRunAs",
@@ -12868,8 +12866,6 @@ __all__ = [
     "PreconfiguredSkillReference",
     "PreconfiguredSkillReferenceTypedDict",
     "PreconfiguredSkillTypedDict",
-    "PriceBreakdownUsdHr",
-    "PriceBreakdownUsdHrTypedDict",
     "PriceOrgAutoModel",
     "PriceOrgAutoModelFallbackLanguage",
     "PriceOrgAutoModelTypedDict",
@@ -15719,10 +15715,11 @@ _dynamic_imports: dict[str, str] = {
     "ComputeProviderHealthTypedDict": ".computeproviderhealth",
     "ComputeProviderHealthList": ".computeproviderhealthlist",
     "ComputeProviderHealthListTypedDict": ".computeproviderhealthlist",
+    "ComputeProviderVolumes": ".computeprovidervolumes",
+    "ComputeProviderVolumesKind": ".computeprovidervolumes",
+    "ComputeProviderVolumesTypedDict": ".computeprovidervolumes",
     "ComputeQuote": ".computequote",
     "ComputeQuoteTypedDict": ".computequote",
-    "PriceBreakdownUsdHr": ".computequote",
-    "PriceBreakdownUsdHrTypedDict": ".computequote",
     "ComputeQuoteRequest": ".computequoterequest",
     "ComputeQuoteRequestAccess": ".computequoterequest",
     "ComputeQuoteRequestAccessTypedDict": ".computequoterequest",
@@ -15820,17 +15817,14 @@ _dynamic_imports: dict[str, str] = {
     "Window": ".computeusage",
     "WindowTypedDict": ".computeusage",
     "ComputeUsageResourceType": ".computeusageresourcetype",
-    "ComputeVolume": ".computevolume",
-    "ComputeVolumeStatus": ".computevolume",
-    "ComputeVolumeTypedDict": ".computevolume",
     "ComputeVolumeData": ".computevolumedata",
     "ComputeVolumeDataType": ".computevolumedata",
     "ComputeVolumeDataTypedDict": ".computevolumedata",
     "ComputeVolumeDataInput": ".computevolumedatainput",
     "ComputeVolumeDataInputType": ".computevolumedatainput",
     "ComputeVolumeDataInputTypedDict": ".computevolumedatainput",
-    "ComputeVolumeInput": ".computevolumeinput",
-    "ComputeVolumeInputTypedDict": ".computevolumeinput",
+    "ComputeVolumePlacement": ".computevolumeplacement",
+    "ComputeVolumePlacementTypedDict": ".computevolumeplacement",
     "ConnectConnectorRequest": ".connectconnectorrequest",
     "ConnectConnectorRequestTypedDict": ".connectconnectorrequest",
     "ConnectedRepository": ".connectedrepository",

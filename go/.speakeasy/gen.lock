@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 7509d852be9d0781ef115992d3107aea
+  docChecksum: a89a1abc217b0117fca222908819bc33
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.7.0
-  configChecksum: 9d91fac3e876214b3186f1ce36b8f42d
+  releaseVersion: 0.8.0
+  configChecksum: 64f95f179e876751acf634538f1e8d77
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 4259eb7e-fba8-4ba3-ab64-eaf75d912b4f
-  pristine_commit_hash: fa5e4aed4621d7962b67da1dd28ad11f18f7d8f4
-  pristine_tree_hash: ea35a935c145dc74d907799ecfa29be2b2ee644b
+  generation_id: 405a6c45-fbe6-49b0-8209-db2efbd754a4
+  pristine_commit_hash: bc9fe4257da3d090ad061d8386b23f4a44650ae8
+  pristine_tree_hash: 9db323c94e3a001553f5a26c690911df35dfebe6
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3826,8 +3826,8 @@ trackedFiles:
     pristine_git_object: 458d7b0e7266419fd9728ce19a004721ba1f9d65
   docs/models/components/computeoffercapabilities.md:
     id: dffc1c649c39
-    last_write_checksum: sha1:6e73d6bf29143399761f7727f9c25f8b6b195e41
-    pristine_git_object: c05cbe090128c9f5b95105d5b89e2ddb3f96e8bc
+    last_write_checksum: sha1:2fe0fcd0d8d21c9df41bcf8fcc4ffec159ba4e76
+    pristine_git_object: c28ced2d88afa693f9ff0ccf3a949a5730759843
   docs/models/components/computeofferlist.md:
     id: 792c14ab8afe
     last_write_checksum: sha1:0a77770d314bacaf833464859e5372a534cb5264
@@ -3850,24 +3850,32 @@ trackedFiles:
     pristine_git_object: 75a71d467e3fae598bcd780feea7f4f2c9fc987d
   docs/models/components/computepricing.md:
     id: 2fc07f979c2c
-    last_write_checksum: sha1:2ebeaa972ddc51e992599d0ea8261275930e1e4b
-    pristine_git_object: 01a625666acb7e3278f6cb58614f258c13b1ddc7
+    last_write_checksum: sha1:8637382f0f4698324add1d63a619a9358941cf91
+    pristine_git_object: 2260b0361140c720a76b89086915630441d0a06b
   docs/models/components/computepricingupdate.md:
     id: f20bf76e9b53
-    last_write_checksum: sha1:ae5d5a4bf92c3b75955f4990b8762d11673a076e
-    pristine_git_object: f007b66bd290b3cffce583fcca36da90864ad71f
+    last_write_checksum: sha1:7ec45ba637b98844352533a11ad8d94eeca4f50c
+    pristine_git_object: 127956c71a714eba4ad98368fa7152243fd182cd
   docs/models/components/computeproviderhealth.md:
     id: 0438f59043cf
-    last_write_checksum: sha1:63f4a5248cb00d0118eae009530507d85951e390
-    pristine_git_object: 88f910c2edc5c9c21b3d382ceed1bf3cae511c49
+    last_write_checksum: sha1:ff84e11d3afd71c55ceeb292a36caf871e14982d
+    pristine_git_object: b82b5d3aa0f1cef8afd484585fa6c500f4338b80
   docs/models/components/computeproviderhealthlist.md:
     id: c1b021a054b0
     last_write_checksum: sha1:572f202a6a7480fbee74443ea087fa42061e9c98
     pristine_git_object: 3181ad54c12b876ab58235af9b2e84e1e64f5b2c
+  docs/models/components/computeprovidervolumes.md:
+    id: 12dbc94ca915
+    last_write_checksum: sha1:c5787f4650f2da72e21ff1bd9160661f7bee9766
+    pristine_git_object: 4460edb04daed8afa411159a492673971647676c
+  docs/models/components/computeprovidervolumeskind.md:
+    id: 816f50e1e8f0
+    last_write_checksum: sha1:2d8cd09ac44a3605b3e195e038bcc6c3445ae5ac
+    pristine_git_object: d01c021e67760d111b92f758f658ccf1f3bc4a1f
   docs/models/components/computequote.md:
     id: ddb7bf282792
-    last_write_checksum: sha1:260bf39b2566a3d963174951190e69d62f6bed67
-    pristine_git_object: 3fe9036079b1c90d112d76fad2abe95d89a357f7
+    last_write_checksum: sha1:47002453230aa364e1cbbc84378ba506262e4727
+    pristine_git_object: a1b1673f6a7be669eac88c92cfc4d93acdd97d0a
   docs/models/components/computequoterequest.md:
     id: c252307a4b3f
     last_write_checksum: sha1:cec0e126508a781e21f6d50f17ac88bacd99a8f3
@@ -3978,12 +3986,12 @@ trackedFiles:
     pristine_git_object: a0e18d25b90c3d273eca3f7edab531fa8085a265
   docs/models/components/computeservice.md:
     id: 5505de1f7728
-    last_write_checksum: sha1:f2e4f7cece70aba45f50b421856635f8a09147dd
-    pristine_git_object: b7c156d55a3f688a719009ad9caf396974871a33
+    last_write_checksum: sha1:dc6d51612bfffabbbb72fe7bea2759be5a62d83b
+    pristine_git_object: cc8c23683d13a7d939fc1b39791ffed8a2255fc2
   docs/models/components/computeserviceinput.md:
     id: 84895de9436d
-    last_write_checksum: sha1:1bc16797a77a21d4e488404ff661473054075159
-    pristine_git_object: 92c4b1d202d2255fefb44b3cdc7a0a329ca1a9c1
+    last_write_checksum: sha1:96649621fcfda180d88eaaca0632383594147d25
+    pristine_git_object: ded15b94c943b0b03fbaca55f67055c4a6dfcb80
   docs/models/components/computeservicelist.md:
     id: f350f5ab4690
     last_write_checksum: sha1:efbae52f19e1e27d26eb65288cecbb35b7ef072e
@@ -3998,8 +4006,8 @@ trackedFiles:
     pristine_git_object: 10a95dbb8e2ba83790393c851ef6fbe0d8be356e
   docs/models/components/computestandalonevolume.md:
     id: 666d027bd1c8
-    last_write_checksum: sha1:7b04aa082d3d558eb17363b8f4095937fa7bd786
-    pristine_git_object: a2dd0b2ed2568bc93a859a6d7c7c02ec1ded2b51
+    last_write_checksum: sha1:f84d6a9c20b364c4fa7a40e57949d235a3088874
+    pristine_git_object: 86608cd9031b1ff21a39364c0f3369e758088b2d
   docs/models/components/computestandalonevolumeattachment.md:
     id: 50fe9591d814
     last_write_checksum: sha1:cc6ed4ca431fd64887138ad0da024cc0f2eea0c2
@@ -4014,8 +4022,8 @@ trackedFiles:
     pristine_git_object: ad5d07d09edd4590a36b124d02ba773f96461dc2
   docs/models/components/computestandalonevolumecreate.md:
     id: c06c1181080f
-    last_write_checksum: sha1:a8bc0969097272c651a1b3b1d4e6a57daa069af7
-    pristine_git_object: 63ac23a2160d8fbe3572a5096e3d3cd1125a0378
+    last_write_checksum: sha1:2a6572d2d9aaec6c398d7601102962ecc53e1046
+    pristine_git_object: c7a846ae7b55419940afc7aa3fa6471d7ec3e910
   docs/models/components/computestandalonevolumelist.md:
     id: b38383136cdf
     last_write_checksum: sha1:d66c8629ac47a8e92e3ed06eb99c9e542a41adfc
@@ -4056,10 +4064,6 @@ trackedFiles:
     id: b3c2fa6e0791
     last_write_checksum: sha1:eda72b44ba760bd5354788e8894a97ff8b9cd4c6
     pristine_git_object: f526b41c37c75d2cb3363ff2d6ccaa9b25562dcb
-  docs/models/components/computevolume.md:
-    id: fe19137a9937
-    last_write_checksum: sha1:fcdb7b98b8a5ac5eb2274eaabbaf9a1007f3c7c4
-    pristine_git_object: df9252248ec8164a074c00bb1c7d7c0ec3f8eee7
   docs/models/components/computevolumedata.md:
     id: bbd984f151c4
     last_write_checksum: sha1:395447287c09664f793b7796afeffac7b192855c
@@ -4076,14 +4080,10 @@ trackedFiles:
     id: 73105746ed45
     last_write_checksum: sha1:fedbe0ffc036e421e0ebd9c1404ac3a9bbb68db2
     pristine_git_object: 044c7101bb3c4e03a422fd19e60608515938ec00
-  docs/models/components/computevolumeinput.md:
-    id: e483cd274a3c
-    last_write_checksum: sha1:c76e358db6c770c0e4ed345374ab8db112bcbe35
-    pristine_git_object: 1c3074a25d8de05bb46f43e321691d69fa7ae7db
-  docs/models/components/computevolumestatus.md:
-    id: 082cd7094c01
-    last_write_checksum: sha1:b9f61c99955cd7cc7d27796f107eb78ab223e66d
-    pristine_git_object: de9ffde3099bf5b61aaf8b50f7a4cf7ecd95d6a0
+  docs/models/components/computevolumeplacement.md:
+    id: af07f107dc57
+    last_write_checksum: sha1:889fd9d3b09ac7b6afb97b040d5e442c4ff9eb43
+    pristine_git_object: 1df23388fd66efef7b9e6b6835b53578fbff2063
   docs/models/components/confidence.md:
     id: fcbeb84c2cbb
     last_write_checksum: sha1:cab075de52521295c197e3b6a85c1a3121b3ef46
@@ -7448,10 +7448,6 @@ trackedFiles:
     id: 9377693d125d
     last_write_checksum: sha1:df546b69686c56211f2e67909a77a54b1d90b3df
     pristine_git_object: d4f0bf389c9e9c94e66c8412d33b5aca59bb0bb2
-  docs/models/components/pricebreakdownusdhr.md:
-    id: a84fade06be1
-    last_write_checksum: sha1:ed031bb7ad723aaf5d342c55a97755e3671d9ebf
-    pristine_git_object: 62489adf09c8a347a1eba1135b48899ed9e5969d
   docs/models/components/priceorgautomodel.md:
     id: 1b8fa44021b0
     last_write_checksum: sha1:a1da616dc62f354787f94c8e29249f818a2f93fc
@@ -8678,8 +8674,8 @@ trackedFiles:
     pristine_git_object: bff013bed7b60a440ba5e4876d1866a23bb20897
   docs/models/components/service.md:
     id: 4385ff500f60
-    last_write_checksum: sha1:8b2ed8c789ab8f8a0c2ada37469a84ab6bcb9bba
-    pristine_git_object: 58eabc8fe337c9f30f96c3a930c3d8649aa15f4b
+    last_write_checksum: sha1:91dd0c0969431be4cdfb9f9d57cb0b2a1a59ea8d
+    pristine_git_object: 16b5041e6125879c35d43565a7ef84ac80baec95
   docs/models/components/sessionkind.md:
     id: bf5f58368ac4
     last_write_checksum: sha1:ee40e161b5160e1f3819bd937f42bc149c14c987
@@ -19390,8 +19386,8 @@ trackedFiles:
     pristine_git_object: b53b729402325387cea969d1c058fedb535043ba
   docs/sdks/computepricing/README.md:
     id: 2fb2f25624a9
-    last_write_checksum: sha1:b514253a9f7e74e1fb7c8aea176f678a2f564339
-    pristine_git_object: 28c40fe0a2b66d7ebb5bf0a1868492057be2d741
+    last_write_checksum: sha1:fa2ce5ec1aad387d7a5d55e9beda826d33eaf595
+    pristine_git_object: 85f53abe70cb7c8a66819624177553f74218c57b
   docs/sdks/computesecrets/README.md:
     id: 8d0adc508461
     last_write_checksum: sha1:873baf5d9e1d6b1869826fbd89f2c268779d38af
@@ -20838,8 +20834,8 @@ trackedFiles:
     pristine_git_object: 0e9a2478c8a55ec8234a1cac160cb2b21450229c
   models/components/computeoffer.go:
     id: 00df99c795dc
-    last_write_checksum: sha1:db3dd5f94b63dcf9e196a7877f72586e404282b2
-    pristine_git_object: 615eec9508b6c36a6b3b139f45de9bd41e792804
+    last_write_checksum: sha1:c617b2fe58b6ad22a667edc1ead589ca99c5281c
+    pristine_git_object: 2b894d1fa05fed0f1531df070b8b604735859ed9
   models/components/computeofferlist.go:
     id: c6e67a859dd5
     last_write_checksum: sha1:9074585c7b868ec95425c25acda9d15ff66f6d30
@@ -20862,28 +20858,32 @@ trackedFiles:
     pristine_git_object: 6c32b4dad39fe9affb120bf45938e2b78147ecf1
   models/components/computepricing.go:
     id: eecdd1525518
-    last_write_checksum: sha1:6ae0f4f0da1b7687c0885eba621dc99156385320
-    pristine_git_object: d1e680e7df4fbd1f1ac6040122567d019208d698
+    last_write_checksum: sha1:87507ebfa3e99b149a2251fe2faad5b9dad1d28e
+    pristine_git_object: f8c7da3507f2c43491692ecd9134794c2a2d3768
   models/components/computepricingupdate.go:
     id: bd1e250a181d
-    last_write_checksum: sha1:4db9339a23322ea8e2b44f1b5953c7fbe5306cd3
-    pristine_git_object: 1da8877a180b590a195b33ebd019999401b6ed8a
+    last_write_checksum: sha1:7902d9f6d65da978b330b8d4b13dcad90f9197b9
+    pristine_git_object: 89544cb84988cb1cf8b10422a3a33f52e30127e3
   models/components/computeproviderhealth.go:
     id: 85b204bf98ef
-    last_write_checksum: sha1:ebee3df8f696fb8948026d6125b926e4f3fb7131
-    pristine_git_object: 4b6970617dd734d33f5d64d1c87423a84b0bf45f
+    last_write_checksum: sha1:62a49e5c22bacd9ab6c609912004cfa8dd006ed8
+    pristine_git_object: 420921d2b82abd734779dec9925e0bfad5d9dad3
   models/components/computeproviderhealthlist.go:
     id: 333555c68f93
     last_write_checksum: sha1:1f002daab657b13f98caef9b7561335e3adda105
     pristine_git_object: f46808c1e23788b643dac60b048daeea11d30a6c
+  models/components/computeprovidervolumes.go:
+    id: b5a0cf887622
+    last_write_checksum: sha1:d47050f618b462e8e0116854dd66259dfd924efb
+    pristine_git_object: f686d4751fa1046f070cbbacfb34bfd70d81c316
   models/components/computequote.go:
     id: 3e15ab50c881
-    last_write_checksum: sha1:d35519fd4177b26b42e50a5c8e7617592ce64a94
-    pristine_git_object: 4efb4974d599e6e143f9dede4e1431839ed52528
+    last_write_checksum: sha1:d3849c8bae061c74c5fbf18236a507216d5fc9a1
+    pristine_git_object: 54485e38f49a8cfe44c0ead8aeaeb40a12f882f0
   models/components/computequoterequest.go:
     id: 605d6b2106b9
-    last_write_checksum: sha1:5c9933d03c068b3416731f23e8f235c1f9e3f2b2
-    pristine_git_object: c90d93754059ab9334afbf65d581c5ca24f6654d
+    last_write_checksum: sha1:521dbb7a9e2d2a9acf158f1d8910ccec4a8269f4
+    pristine_git_object: 45b3581cc64503f075470ffaba372d79db8905d5
   models/components/computeraction.go:
     id: 63c0b519bb3e
     last_write_checksum: sha1:c076d1533734ba837ec9948bdd0bb9577b74302c
@@ -20970,12 +20970,12 @@ trackedFiles:
     pristine_git_object: 9ea408da514fc61a53e9a51d9236c4f3bba16808
   models/components/computeservice.go:
     id: 63bd34157153
-    last_write_checksum: sha1:d65133b38a0ca36c4778a16e2c12a7e992b4966b
-    pristine_git_object: 25502d272859ee9789382a225f671ba68eb5ebaa
+    last_write_checksum: sha1:772c3b30afc0f340481226594f89463ca5d3ccc3
+    pristine_git_object: 3c06cf48f5454f85d710097cce49e2a65d42c80c
   models/components/computeserviceinput.go:
     id: 297060fbfc43
-    last_write_checksum: sha1:e8d35e2323b0a6fe604e22d716bf4bfa0ee39005
-    pristine_git_object: 624a39d52d21b3ce919323194fb2272a51a7dab0
+    last_write_checksum: sha1:9908073f45f9175b16a9967375d72fde6d33a3fb
+    pristine_git_object: 6afd6e1352282fb104bb74ffab88917c230094f0
   models/components/computeservicelist.go:
     id: 7a9345145726
     last_write_checksum: sha1:8fad2b41df92467c43dd266e0ca8274688598f5a
@@ -20990,8 +20990,8 @@ trackedFiles:
     pristine_git_object: 293326764fa7ace03f224c6413a36994ea4af100
   models/components/computestandalonevolume.go:
     id: c62961020126
-    last_write_checksum: sha1:7d82f9de30a7a81394a4f581299bf97d16107d71
-    pristine_git_object: a6573512d0d93ce112f252618375af46d7336295
+    last_write_checksum: sha1:b618d7f209098caad86014b668bd89c3482150f9
+    pristine_git_object: 381dc036cb29f9ced36dc7027204b1a80174aa6b
   models/components/computestandalonevolumeattachment.go:
     id: a1786a37ee22
     last_write_checksum: sha1:59adcdb33765c7d0a1568d68ee8822492129918f
@@ -21006,8 +21006,8 @@ trackedFiles:
     pristine_git_object: cff1916c0636a4a355fef3f1163ff840b2b96a13
   models/components/computestandalonevolumecreate.go:
     id: 829eec97a3a3
-    last_write_checksum: sha1:f648b83d7e1b448307ce4319210e75708f19ba80
-    pristine_git_object: eda7b69e04e30f8aba967cb9c231822abff2256a
+    last_write_checksum: sha1:b8213ad517ab057c90ad96c6b2f520f4cd86e2cf
+    pristine_git_object: 1ab16c9a9630690cb655c5982dd753ff8daf2d36
   models/components/computestandalonevolumelist.go:
     id: 24d6d0393aa1
     last_write_checksum: sha1:86a8466b42fd91bf9638a3fc6990172841d5f644
@@ -21040,10 +21040,6 @@ trackedFiles:
     id: 8c0dad9ee009
     last_write_checksum: sha1:8f6e39c9c6a5011a3284c2aaee42e209a7881ed2
     pristine_git_object: 3a772770a1f3088f419415606a407e604d99a4ba
-  models/components/computevolume.go:
-    id: fba27fa0507f
-    last_write_checksum: sha1:0a6ce92fda338ccc1974bda1c5129ac82b16075a
-    pristine_git_object: df4b150a272dd99f1ab1df854afe1dc08fad4dce
   models/components/computevolumedata.go:
     id: b9962baee9bc
     last_write_checksum: sha1:e8bc7b2055eaa619e90ddc75646fe20f6cf886d8
@@ -21052,10 +21048,10 @@ trackedFiles:
     id: d97e3021d732
     last_write_checksum: sha1:659693872c232d74f409957e50e36031dde61bb4
     pristine_git_object: 1b6cee328113757ba1258570b7542151dbe0b098
-  models/components/computevolumeinput.go:
-    id: 97895dad0e74
-    last_write_checksum: sha1:bd4f7fcf45867af2021d7420b869097bb7e2cce1
-    pristine_git_object: 99a636041961e2490d458d7367a18376fa97083b
+  models/components/computevolumeplacement.go:
+    id: 7ccc79767ef7
+    last_write_checksum: sha1:0cf2928aa0feddbb02bfbfef3347f78769ea237e
+    pristine_git_object: c522181dd6da684c33b5e50950a65e8b8c78a3b7
   models/components/connectconnectorrequest.go:
     id: 9eac4919e05e
     last_write_checksum: sha1:18ad5db212291e5e95a042bcf7cb2e047e9b6494
@@ -27334,8 +27330,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:a28f534e7658e88d326810de33c55cccfa68b873
-    pristine_git_object: 349671755932aca628d2388e13ca47b8a6cd519d
+    last_write_checksum: sha1:735581c8fc016b446e283e4e3164ca634f089caa
+    pristine_git_object: 02974f8795ed4be73bb9e0e5b098c5485df18192
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -31694,7 +31690,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"next_cursor": "<value>", "total": 813660, "data": [{"degraded": true, "error": "<value>", "healthy": false, "last_poll_at": "2025-08-27T05:19:32.094Z", "latency_ms": 921098, "offer_count": 698713, "provider": "<value>"}]}
+          application/json: {"next_cursor": "<value>", "total": 813660, "data": [{"degraded": true, "error": "<value>", "healthy": false, "last_poll_at": "2025-08-27T05:19:32.094Z", "latency_ms": 921098, "offer_count": 698713, "provider": "<value>", "volumes": {"kind": "sized", "max_per_workload": 286109, "max_size_gb": 817449, "min_size_gb": 921098, "regions": ["<value 1>", "<value 2>"]}}]}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   createComputeQuote:
@@ -31791,7 +31787,7 @@ examples:
     speakeasy-default-get-pricing:
       responses:
         "200":
-          application/json: {"cpu_usd_per_vcpu_hour": {"key": 2970.75}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": 7602.08, "key1": 3980.76}, "version": 297075, "volume_storage_usd_per_gib_hour": 5493.95}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": 2970.75}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": 7602.08, "key1": 3980.76}, "version": 297075, "volume_usd_per_gib_hour": {"key": 2970.75}}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   putPricing:
@@ -31801,10 +31797,10 @@ examples:
           Idempotency-Key: "<value>"
           If-Match: "<value>"
       requestBody:
-        application/json: {"cpu_usd_per_vcpu_hour": {"key": 8369.02, "key1": 846.45}, "gpu_usd_per_gpu_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}, "volume_storage_usd_per_gib_hour": 6479.35}
+        application/json: {"cpu_usd_per_vcpu_hour": {"key": 8369.02, "key1": 846.45}, "gpu_usd_per_gpu_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}, "volume_usd_per_gib_hour": {"key": 8369.02, "key1": 846.45}}
       responses:
         "200":
-          application/json: {"cpu_usd_per_vcpu_hour": {"key": 3987.78, "key1": 8910.55}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": 5664.62, "key1": 7829.91}, "version": 84645, "volume_storage_usd_per_gib_hour": 9555.7}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": 3987.78, "key1": 8910.55}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": 5664.62, "key1": 7829.91}, "version": 84645, "volume_usd_per_gib_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listComputeSecrets:
@@ -32001,7 +31997,7 @@ examples:
         application/json: {"name": "<value>"}
       responses:
         "200":
-          application/json: {"accrued_cost_usd": 1328.45, "attachment_count": 291635, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2025-02-24T20:56:47.111Z", "current_storage_price_usd_hr": 9715.02, "data": [], "deleted_at": "2026-01-24T03:39:27.115Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "provisioned_at": "2025-07-15T08:23:50.055Z", "status": "ready", "storage_rate_usd_per_gib_hour": 5292.65, "stored_bytes": 501716, "stored_bytes_observed_at": "2024-11-25T17:05:28.032Z", "updated_at": "2026-06-12T08:59:24.113Z"}
+          application/json: {"accrued_cost_usd": 1328.45, "attachment_count": 291635, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2025-02-24T20:56:47.111Z", "current_storage_price_usd_hr": 9715.02, "data": [], "deleted_at": "2026-01-24T03:39:27.115Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "placement": {"provider": "<value>", "region": "<value>"}, "provisioned_at": "2025-07-15T08:23:50.055Z", "size_gb": 291635, "status": "ready", "storage_rate_usd_per_gib_hour": 5292.65, "stored_bytes": 501716, "stored_bytes_observed_at": "2024-11-25T17:05:28.032Z", "updated_at": "2026-06-12T08:59:24.113Z"}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   deleteStandaloneVolume:
@@ -32011,7 +32007,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"accrued_cost_usd": 7909.28, "attachment_count": 626050, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-09-21T19:31:14.499Z", "current_storage_price_usd_hr": 1557.02, "data": [], "deleted_at": "2026-04-04T09:03:21.699Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "provisioned_at": "2025-12-15T15:27:41.358Z", "status": "failed", "storage_rate_usd_per_gib_hour": 1696.88, "stored_bytes": 710752, "stored_bytes_observed_at": "2024-12-25T05:25:42.032Z", "updated_at": "2026-10-06T06:52:51.758Z"}
+          application/json: {"accrued_cost_usd": 7909.28, "attachment_count": 626050, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-09-21T19:31:14.499Z", "current_storage_price_usd_hr": 1557.02, "data": [], "deleted_at": "2026-04-04T09:03:21.699Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "placement": {"provider": "<value>", "region": "<value>"}, "provisioned_at": "2025-12-15T15:27:41.358Z", "size_gb": 626050, "status": "failed", "storage_rate_usd_per_gib_hour": 1696.88, "stored_bytes": 710752, "stored_bytes_observed_at": "2024-12-25T05:25:42.032Z", "updated_at": "2026-10-06T06:52:51.758Z"}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   getStandaloneVolume:
@@ -32021,7 +32017,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"accrued_cost_usd": 882.05, "attachment_count": 505778, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-03-25T15:29:30.971Z", "current_storage_price_usd_hr": 1919.88, "data": [{"path": "/usr/libexec", "resolved_revision": "<value>", "revision": "<value>", "type": "git", "url": "https://sparse-birdcage.name"}], "deleted_at": "2024-02-23T02:02:45.019Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "provisioned_at": "2026-10-15T23:01:00.475Z", "status": "deleted", "storage_rate_usd_per_gib_hour": 6131.61, "stored_bytes": 283828, "stored_bytes_observed_at": "2024-04-20T16:13:44.698Z", "updated_at": "2026-03-06T09:11:42.286Z"}
+          application/json: {"accrued_cost_usd": 882.05, "attachment_count": 505778, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-03-25T15:29:30.971Z", "current_storage_price_usd_hr": 1919.88, "data": [{"path": "/usr/libexec", "resolved_revision": "<value>", "revision": "<value>", "type": "git", "url": "https://sparse-birdcage.name"}], "deleted_at": "2024-02-23T02:02:45.019Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "placement": {"provider": "<value>", "region": "<value>"}, "provisioned_at": "2026-10-15T23:01:00.475Z", "size_gb": null, "status": "deleted", "storage_rate_usd_per_gib_hour": 6131.61, "stored_bytes": 283828, "stored_bytes_observed_at": "2024-04-20T16:13:44.698Z", "updated_at": "2026-03-06T09:11:42.286Z"}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listStandaloneVolumeAttachments:
@@ -34949,4 +34945,4 @@ examples:
         "503":
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.Body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `Sdk.ComputeServices.CreateService()`: \n  *  `request.Body.Service.Volume` **Removed** (Breaking ⚠️)\n  *  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.DeleteStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeCatalog.CreateComputeQuote()`: \n  *  `request.Body.Service.Volume` **Removed** (Breaking ⚠️)\n  *  `response.PriceBreakdownUsdHr` **Removed** (Breaking ⚠️)\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.Body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeServices.ListServices()`:  `response.Data[].Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeServices.UpdateServiceScaling()`:  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.GetStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeServices.GetService()`:  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeServices.TerminateService()`:  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.ListStandaloneVolumes()`:  `response.Data[]` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.CreateStandaloneVolume()`: \n  *  `request.Body` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeCatalog.ListComputeProviders()`:  `response.Data[].Volumes` **Added**\n* `Sdk.ComputeCatalog.ListComputeOffers()`:  `response.Data[].Capabilities` **Changed**\n"

@@ -9,7 +9,6 @@ import (
 type ComputeServiceInput struct {
 	Readiness *ComputeReadinessUnion `json:"readiness,omitzero"`
 	Scaling   *ComputeScalingInput   `json:"scaling,omitzero"`
-	Volume    *ComputeVolumeInput    `json:"volume,omitzero"`
 }
 
 func (c ComputeServiceInput) MarshalJSON() ([]byte, error) {
@@ -49,11 +48,4 @@ func (c *ComputeServiceInput) GetScaling() *ComputeScalingInput {
 		return nil
 	}
 	return c.Scaling
-}
-
-func (c *ComputeServiceInput) GetVolume() *ComputeVolumeInput {
-	if c == nil {
-		return nil
-	}
-	return c.Volume
 }

@@ -226,7 +226,7 @@ class ComputePricingSDK(BaseSDK):
         if_match: str,
         cpu_usd_per_vcpu_hour: Mapping[str, float],
         gpu_usd_per_gpu_hour: Mapping[str, float],
-        volume_storage_usd_per_gib_hour: float,
+        volume_usd_per_gib_hour: Mapping[str, float],
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -241,9 +241,9 @@ class ComputePricingSDK(BaseSDK):
 
         :param idempotency_key:
         :param if_match: Current pricing version. Use 0 for the first write.
-        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
-        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
-        :param volume_storage_usd_per_gib_hour: Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain.
+        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
+        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
+        :param volume_usd_per_gib_hour: The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -271,7 +271,9 @@ class ComputePricingSDK(BaseSDK):
                 gpu_usd_per_gpu_hour=utils.unmarshal(
                     gpu_usd_per_gpu_hour, Dict[str, float]
                 ),
-                volume_storage_usd_per_gib_hour=volume_storage_usd_per_gib_hour,
+                volume_usd_per_gib_hour=utils.unmarshal(
+                    volume_usd_per_gib_hour, Dict[str, float]
+                ),
             ),
         )
 
@@ -355,7 +357,7 @@ class ComputePricingSDK(BaseSDK):
         if_match: str,
         cpu_usd_per_vcpu_hour: Mapping[str, float],
         gpu_usd_per_gpu_hour: Mapping[str, float],
-        volume_storage_usd_per_gib_hour: float,
+        volume_usd_per_gib_hour: Mapping[str, float],
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -370,9 +372,9 @@ class ComputePricingSDK(BaseSDK):
 
         :param idempotency_key:
         :param if_match: Current pricing version. Use 0 for the first write.
-        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
-        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
-        :param volume_storage_usd_per_gib_hour: Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain.
+        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
+        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
+        :param volume_usd_per_gib_hour: The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -400,7 +402,9 @@ class ComputePricingSDK(BaseSDK):
                 gpu_usd_per_gpu_hour=utils.unmarshal(
                     gpu_usd_per_gpu_hour, Dict[str, float]
                 ),
-                volume_storage_usd_per_gib_hour=volume_storage_usd_per_gib_hour,
+                volume_usd_per_gib_hour=utils.unmarshal(
+                    volume_usd_per_gib_hour, Dict[str, float]
+                ),
             ),
         )
 

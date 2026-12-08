@@ -22,10 +22,12 @@ class ComputeOfferCapabilitiesTypedDict(TypedDict):
     managed_service: bool
     multi_node: bool
     persistent_volume: bool
+    r"""Deprecated: always false. A service no longer creates a volume of its own."""
     private_image: bool
     r"""The backend can pull image with the credential named by image_pull_secret."""
     scale_to_zero: bool
     shared_volume: bool
+    r"""Deprecated: always false. A service no longer creates a volume of its own."""
     ssh: bool
     standalone_volume: bool
     tcp_ports: bool
@@ -41,14 +43,26 @@ class ComputeOfferCapabilities(BaseModel):
 
     multi_node: bool
 
-    persistent_volume: bool
+    persistent_volume: Annotated[
+        bool,
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ]
+    r"""Deprecated: always false. A service no longer creates a volume of its own."""
 
     private_image: bool
     r"""The backend can pull image with the credential named by image_pull_secret."""
 
     scale_to_zero: bool
 
-    shared_volume: bool
+    shared_volume: Annotated[
+        bool,
+        pydantic.Field(
+            deprecated="warning: ** DEPRECATED ** - This will be removed in a future release, please migrate away from it as soon as possible."
+        ),
+    ]
+    r"""Deprecated: always false. A service no longer creates a volume of its own."""
 
     ssh: bool
 

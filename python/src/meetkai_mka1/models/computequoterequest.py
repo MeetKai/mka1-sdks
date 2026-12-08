@@ -10,7 +10,6 @@ from .computestandalonevolumemount import (
     ComputeStandaloneVolumeMount,
     ComputeStandaloneVolumeMountTypedDict,
 )
-from .computevolumeinput import ComputeVolumeInput, ComputeVolumeInputTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -93,20 +92,17 @@ class ComputeQuoteRequestContainer(BaseModel):
 
 class ServiceTypedDict(TypedDict):
     scaling: NotRequired[ComputeScalingInputTypedDict]
-    volume: NotRequired[ComputeVolumeInputTypedDict]
 
 
 class Service(BaseModel):
     scaling: Optional[ComputeScalingInput] = None
-
-    volume: Optional[ComputeVolumeInput] = None
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["scaling", "volume"])
+        optional_fields = set(["scaling"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

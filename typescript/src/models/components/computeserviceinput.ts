@@ -18,17 +18,10 @@ import {
   ComputeScalingInput$Outbound,
   ComputeScalingInput$outboundSchema,
 } from "./computescalinginput.js";
-import {
-  ComputeVolumeInput,
-  ComputeVolumeInput$inboundSchema,
-  ComputeVolumeInput$Outbound,
-  ComputeVolumeInput$outboundSchema,
-} from "./computevolumeinput.js";
 
 export type ComputeServiceInput = {
   readiness?: ComputeReadiness | undefined;
   scaling?: ComputeScalingInput | undefined;
-  volume?: ComputeVolumeInput | undefined;
 };
 
 /** @internal */
@@ -40,14 +33,12 @@ export const ComputeServiceInput$inboundSchema: z.ZodType<
   z.object({
     readiness: ComputeReadiness$inboundSchema.optional(),
     scaling: ComputeScalingInput$inboundSchema.optional(),
-    volume: ComputeVolumeInput$inboundSchema.optional(),
   })
 );
 /** @internal */
 export type ComputeServiceInput$Outbound = {
   readiness?: ComputeReadiness$Outbound | undefined;
   scaling?: ComputeScalingInput$Outbound | undefined;
-  volume?: ComputeVolumeInput$Outbound | undefined;
 };
 
 /** @internal */
@@ -59,7 +50,6 @@ export const ComputeServiceInput$outboundSchema: z.ZodType<
   z.object({
     readiness: ComputeReadiness$outboundSchema.optional(),
     scaling: ComputeScalingInput$outboundSchema.optional(),
-    volume: ComputeVolumeInput$outboundSchema.optional(),
   })
 );
 

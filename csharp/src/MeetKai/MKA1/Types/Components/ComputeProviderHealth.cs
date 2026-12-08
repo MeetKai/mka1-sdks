@@ -9,6 +9,7 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Components
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System;
@@ -38,5 +39,11 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("provider")]
         public string Provider { get; set; } = default!;
+
+        /// <summary>
+        /// The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock.
+        /// </summary>
+        [JsonProperty("volumes", NullValueHandling = NullValueHandling.Include)]
+        public ComputeProviderVolumes? Volumes { get; set; }
     }
 }

@@ -82,8 +82,5 @@ namespace MeetKai.MKA1.Types.Components
 
         [JsonProperty("scaling")]
         public ComputeServiceScaling? Scaling { get; set; }
-
-        [JsonProperty("volume")]
-        public ComputeVolume? Volume { get; set; }
     }
 }

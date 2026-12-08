@@ -13,26 +13,25 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
     using System;
 
-    public enum ComputeVolumeStatus
+    /// <summary>
+    /// An elastic volume grows with what is written to it and takes no size. A sized volume is created with a size and never holds more.
+    /// </summary>
+    public enum ComputeProviderVolumesKind
     {
-        [JsonProperty("provisioning")] Provisioning,
-        [JsonProperty("loading")] Loading,
-        [JsonProperty("ready")] Ready,
-        [JsonProperty("deleting")] Deleting,
-        [JsonProperty("deleted")] Deleted,
-        [JsonProperty("failed")] Failed,
+        [JsonProperty("elastic")] Elastic,
+        [JsonProperty("sized")] Sized,
     }
 
-    public static class ComputeVolumeStatusExtension
+    public static class ComputeProviderVolumesKindExtension
     {
-        public static string Value(this ComputeVolumeStatus value)
+        public static string Value(this ComputeProviderVolumesKind value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static ComputeVolumeStatus ToEnum(this string value)
+        public static ComputeProviderVolumesKind ToEnum(this string value)
         {
-            foreach (var field in typeof(ComputeVolumeStatus).GetFields())
+            foreach (var field in typeof(ComputeProviderVolumesKind).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -45,14 +44,14 @@ namespace MeetKai.MKA1.Types.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is ComputeVolumeStatus)
+                    if (enumVal is ComputeProviderVolumesKind)
                     {
-                        return (ComputeVolumeStatus)enumVal;
+                        return (ComputeProviderVolumesKind)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum ComputeVolumeStatus");
+            throw new Exception($"Unknown value {value} for enum ComputeProviderVolumesKind");
         }
     }
 }

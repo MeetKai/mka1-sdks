@@ -14,17 +14,22 @@ type ComputeStandaloneVolume struct {
 	CreatedAt                time.Time      `json:"created_at"`
 	CurrentStoragePriceUsdHr float64        `json:"current_storage_price_usd_hr"`
 	// The volume's downloaded repositories; resolved_revision is set once the volume is ready.
-	Data                     []ComputeVolumeData          `json:"data"`
-	DeletedAt                *time.Time                   `json:"deleted_at"`
-	Failure                  *ComputeReason               `json:"failure"`
-	ID                       string                       `json:"id"`
-	Name                     string                       `json:"name"`
-	ProvisionedAt            *time.Time                   `json:"provisioned_at"`
+	Data      []ComputeVolumeData `json:"data"`
+	DeletedAt *time.Time          `json:"deleted_at"`
+	Failure   *ComputeReason      `json:"failure"`
+	ID        string              `json:"id"`
+	Name      string              `json:"name"`
+	// Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+	Placement     ComputeVolumePlacement `json:"placement"`
+	ProvisionedAt *time.Time             `json:"provisioned_at"`
+	// A sized volume's size, which it never holds more than; null on an elastic volume.
+	SizeGb                   *int64                       `json:"size_gb"`
 	Status                   ComputeStandaloneVolumeState `json:"status"`
 	StorageRateUsdPerGibHour float64                      `json:"storage_rate_usd_per_gib_hour"`
-	StoredBytes              int64                        `json:"stored_bytes"`
-	StoredBytesObservedAt    *time.Time                   `json:"stored_bytes_observed_at"`
-	UpdatedAt                time.Time                    `json:"updated_at"`
+	// What an elastic volume stores, as last measured; null on a sized volume, which reports its size and no figure for what it holds.
+	StoredBytes           *int64     `json:"stored_bytes"`
+	StoredBytesObservedAt *time.Time `json:"stored_bytes_observed_at"`
+	UpdatedAt             time.Time  `json:"updated_at"`
 }
 
 func (c ComputeStandaloneVolume) MarshalJSON() ([]byte, error) {
@@ -108,11 +113,25 @@ func (c *ComputeStandaloneVolume) GetName() string {
 	return c.Name
 }
 
+func (c *ComputeStandaloneVolume) GetPlacement() ComputeVolumePlacement {
+	if c == nil {
+		return ComputeVolumePlacement{}
+	}
+	return c.Placement
+}
+
 func (c *ComputeStandaloneVolume) GetProvisionedAt() *time.Time {
 	if c == nil {
 		return nil
 	}
 	return c.ProvisionedAt
+}
+
+func (c *ComputeStandaloneVolume) GetSizeGb() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.SizeGb
 }
 
 func (c *ComputeStandaloneVolume) GetStatus() ComputeStandaloneVolumeState {
@@ -129,9 +148,9 @@ func (c *ComputeStandaloneVolume) GetStorageRateUsdPerGibHour() float64 {
 	return c.StorageRateUsdPerGibHour
 }
 
-func (c *ComputeStandaloneVolume) GetStoredBytes() int64 {
+func (c *ComputeStandaloneVolume) GetStoredBytes() *int64 {
 	if c == nil {
-		return 0
+		return nil
 	}
 	return c.StoredBytes
 }

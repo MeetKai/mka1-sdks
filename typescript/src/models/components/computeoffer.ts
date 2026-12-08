@@ -13,12 +13,22 @@ export type ComputeOfferCapabilities = {
   httpPorts: boolean;
   managedService: boolean;
   multiNode: boolean;
+  /**
+   * Deprecated: always false. A service no longer creates a volume of its own.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
   persistentVolume: boolean;
   /**
    * The backend can pull image with the credential named by image_pull_secret.
    */
   privateImage: boolean;
   scaleToZero: boolean;
+  /**
+   * Deprecated: always false. A service no longer creates a volume of its own.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
   sharedVolume: boolean;
   ssh: boolean;
   standaloneVolume: boolean;

@@ -1,5 +1,30 @@
 # Changelog
 
+## v0.63.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `sdk.computeServices.createService()`:
+  * `request.computeResourceCreate.service.volume` Removed
+  * `response.volume` Removed
+* `sdk.computeVolumes.deleteStandaloneVolume()`: `response` Changed
+* `sdk.computeCatalog.createComputeQuote()`:
+  * `request.computeQuoteRequest.service.volume` Removed
+  * `response.priceBreakdownUsdHr` Removed
+* `sdk.computePricing.getPricing()`: `response` Changed
+* `sdk.computePricing.putPricing()`:
+  * `request.computePricingUpdate` Changed
+  * `response` Changed
+* `sdk.computeServices.listServices()`: `response.data[].volume` Removed
+* `sdk.computeServices.updateServiceScaling()`: `response.volume` Removed
+* `sdk.computeVolumes.getStandaloneVolume()`: `response` Changed
+* `sdk.computeServices.getService()`: `response.volume` Removed
+* `sdk.computeServices.terminateService()`: `response.volume` Removed
+* `sdk.computeVolumes.listStandaloneVolumes()`: `response.data[]` Changed
+* `sdk.computeVolumes.createStandaloneVolume()`: `response` Changed
+### Other changes
+* `sdk.computeVolumes.createStandaloneVolume()`: `request.computeStandaloneVolumeCreate` Changed
+* `sdk.computeCatalog.listComputeProviders()`: `response.data[].volumes` Added
+* `sdk.computeCatalog.listComputeOffers()`: `response.data[].capabilities` Changed
+
 ## v0.62.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `sdk.computePricing.putPricing()`: `request.computePricingUpdate` Changed

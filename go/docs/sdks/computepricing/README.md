@@ -92,7 +92,10 @@ func main() {
             "key1": 2877.91,
             "key2": 8725.9,
         },
-        VolumeStorageUsdPerGibHour: 6479.35,
+        VolumeUsdPerGibHour: map[string]float64{
+            "key": 8369.02,
+            "key1": 846.45,
+        },
     }, nil)
     if err != nil {
         log.Fatal(err)

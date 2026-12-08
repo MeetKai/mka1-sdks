@@ -50,8 +50,20 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("name")]
         public string Name { get; set; } = default!;
 
+        /// <summary>
+        /// Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+        /// </summary>
+        [JsonProperty("placement")]
+        public ComputeVolumePlacement Placement { get; set; } = default!;
+
         [JsonProperty("provisioned_at", NullValueHandling = NullValueHandling.Include)]
         public DateTime? ProvisionedAt { get; set; }
+
+        /// <summary>
+        /// A sized volume's size, which it never holds more than; null on an elastic volume.
+        /// </summary>
+        [JsonProperty("size_gb", NullValueHandling = NullValueHandling.Include)]
+        public long? SizeGb { get; set; }
 
         [JsonProperty("status")]
         public ComputeStandaloneVolumeState Status { get; set; } = default!;
@@ -59,8 +71,11 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("storage_rate_usd_per_gib_hour")]
         public double StorageRateUsdPerGibHour { get; set; } = default!;
 
-        [JsonProperty("stored_bytes")]
-        public long StoredBytes { get; set; } = default!;
+        /// <summary>
+        /// What an elastic volume stores, as last measured; null on a sized volume, which reports its size and no figure for what it holds.
+        /// </summary>
+        [JsonProperty("stored_bytes", NullValueHandling = NullValueHandling.Include)]
+        public long? StoredBytes { get; set; }
 
         [JsonProperty("stored_bytes_observed_at", NullValueHandling = NullValueHandling.Include)]
         public DateTime? StoredBytesObservedAt { get; set; }

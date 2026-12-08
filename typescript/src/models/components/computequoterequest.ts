@@ -42,12 +42,6 @@ import {
   ComputeStandaloneVolumeMount$Outbound,
   ComputeStandaloneVolumeMount$outboundSchema,
 } from "./computestandalonevolumemount.js";
-import {
-  ComputeVolumeInput,
-  ComputeVolumeInput$inboundSchema,
-  ComputeVolumeInput$Outbound,
-  ComputeVolumeInput$outboundSchema,
-} from "./computevolumeinput.js";
 
 export type ComputeQuoteRequestAccess = {
   ssh?: boolean | undefined;
@@ -61,7 +55,6 @@ export type ComputeQuoteRequestContainer = {
 
 export type Service = {
   scaling?: ComputeScalingInput | undefined;
-  volume?: ComputeVolumeInput | undefined;
 };
 
 export type ComputeQuoteRequest = {
@@ -184,13 +177,11 @@ export const Service$inboundSchema: z.ZodType<Service, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       scaling: ComputeScalingInput$inboundSchema.optional(),
-      volume: ComputeVolumeInput$inboundSchema.optional(),
     })
   );
 /** @internal */
 export type Service$Outbound = {
   scaling?: ComputeScalingInput$Outbound | undefined;
-  volume?: ComputeVolumeInput$Outbound | undefined;
 };
 
 /** @internal */
@@ -201,7 +192,6 @@ export const Service$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     scaling: ComputeScalingInput$outboundSchema.optional(),
-    volume: ComputeVolumeInput$outboundSchema.optional(),
   })
 );
 

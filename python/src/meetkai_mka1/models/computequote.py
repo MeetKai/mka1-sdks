@@ -12,19 +12,7 @@ from meetkai_mka1.types import (
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Optional
-from typing_extensions import NotRequired, TypedDict
-
-
-class PriceBreakdownUsdHrTypedDict(TypedDict):
-    compute: ComputePriceRangeTypedDict
-    volume: ComputePriceRangeTypedDict
-
-
-class PriceBreakdownUsdHr(BaseModel):
-    compute: ComputePriceRange
-
-    volume: ComputePriceRange
+from typing_extensions import TypedDict
 
 
 class ComputeQuoteTypedDict(TypedDict):
@@ -32,7 +20,6 @@ class ComputeQuoteTypedDict(TypedDict):
     expires_at: Nullable[datetime]
     observed_at: datetime
     price_usd_hr: Nullable[ComputePriceRangeTypedDict]
-    price_breakdown_usd_hr: NotRequired[PriceBreakdownUsdHrTypedDict]
 
 
 class ComputeQuote(BaseModel):
@@ -44,15 +31,11 @@ class ComputeQuote(BaseModel):
 
     price_usd_hr: Nullable[ComputePriceRange]
 
-    price_breakdown_usd_hr: Optional[PriceBreakdownUsdHr] = None
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["price_breakdown_usd_hr"])
-        nullable_fields = set(["expires_at", "price_usd_hr"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -63,17 +46,8 @@ class ComputeQuote(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
-            is_nullable_and_explicitly_set = (
-                k in nullable_fields
-                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
-            )
 
             if val != UNSET_SENTINEL:
-                if (
-                    val is not None
-                    or k not in optional_fields
-                    or is_nullable_and_explicitly_set
-                ):
-                    m[k] = val
+                m[k] = val
 
         return m

@@ -60,12 +60,6 @@ import {
   ComputeStandaloneVolumeMount$Outbound,
   ComputeStandaloneVolumeMount$outboundSchema,
 } from "./computestandalonevolumemount.js";
-import {
-  ComputeVolume,
-  ComputeVolume$inboundSchema,
-  ComputeVolume$Outbound,
-  ComputeVolume$outboundSchema,
-} from "./computevolume.js";
 
 export type ComputeService = {
   /**
@@ -94,7 +88,6 @@ export type ComputeService = {
   volumes?: Array<ComputeStandaloneVolumeMount> | undefined;
   ready: boolean;
   scaling?: ComputeServiceScaling | undefined;
-  volume?: ComputeVolume | undefined;
 };
 
 /** @internal */
@@ -132,7 +125,6 @@ export const ComputeService$inboundSchema: z.ZodType<
     volumes: z.array(ComputeStandaloneVolumeMount$inboundSchema).optional(),
     ready: z.boolean(),
     scaling: ComputeServiceScaling$inboundSchema.optional(),
-    volume: ComputeVolume$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "accrued_usd": "accruedUsd",
@@ -167,7 +159,6 @@ export type ComputeService$Outbound = {
   volumes?: Array<ComputeStandaloneVolumeMount$Outbound> | undefined;
   ready: boolean;
   scaling?: ComputeServiceScaling$Outbound | undefined;
-  volume?: ComputeVolume$Outbound | undefined;
 };
 
 /** @internal */
@@ -197,7 +188,6 @@ export const ComputeService$outboundSchema: z.ZodType<
     volumes: z.array(ComputeStandaloneVolumeMount$outboundSchema).optional(),
     ready: z.boolean(),
     scaling: ComputeServiceScaling$outboundSchema.optional(),
-    volume: ComputeVolume$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       accruedUsd: "accrued_usd",

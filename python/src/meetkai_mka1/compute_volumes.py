@@ -237,6 +237,10 @@ class ComputeVolumes(BaseSDK):
                 Iterable[models.ComputeVolumeDataInputTypedDict],
             ]
         ] = None,
+        placement: Optional[
+            Union[models.ComputeVolumePlacement, models.ComputeVolumePlacementTypedDict]
+        ] = None,
+        size_gb: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -250,6 +254,8 @@ class ComputeVolumes(BaseSDK):
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param data: Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry.
+        :param placement: Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+        :param size_gb: The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -273,6 +279,10 @@ class ComputeVolumes(BaseSDK):
                     data, Optional[List[models.ComputeVolumeDataInput]]
                 ),
                 name=name,
+                placement=utils.get_pydantic_model(
+                    placement, Optional[models.ComputeVolumePlacement]
+                ),
+                size_gb=size_gb,
             ),
         )
 
@@ -355,6 +365,10 @@ class ComputeVolumes(BaseSDK):
                 Iterable[models.ComputeVolumeDataInputTypedDict],
             ]
         ] = None,
+        placement: Optional[
+            Union[models.ComputeVolumePlacement, models.ComputeVolumePlacementTypedDict]
+        ] = None,
+        size_gb: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -368,6 +382,8 @@ class ComputeVolumes(BaseSDK):
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param data: Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry.
+        :param placement: Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+        :param size_gb: The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -391,6 +407,10 @@ class ComputeVolumes(BaseSDK):
                     data, Optional[List[models.ComputeVolumeDataInput]]
                 ),
                 name=name,
+                placement=utils.get_pydantic_model(
+                    placement, Optional[models.ComputeVolumePlacement]
+                ),
+                size_gb=size_gb,
             ),
         )
 

@@ -10,19 +10,19 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type ComputePricing = {
   /**
-   * The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
+   * The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
    */
   cpuUsdPerVcpuHour: { [k: string]: number };
   effectiveAt: Date;
   /**
-   * The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
+   * The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
    */
   gpuUsdPerGpuHour: { [k: string]: number };
   version: number;
   /**
-   * Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain.
+   * The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
    */
-  volumeStorageUsdPerGibHour: number;
+  volumeUsdPerGibHour: { [k: string]: number };
 };
 
 /** @internal */
@@ -38,13 +38,13 @@ export const ComputePricing$inboundSchema: z.ZodType<
     ),
     gpu_usd_per_gpu_hour: z.record(z.number()),
     version: z.number().int(),
-    volume_storage_usd_per_gib_hour: z.number(),
+    volume_usd_per_gib_hour: z.record(z.number()),
   }).transform((v) => {
     return remap$(v, {
       "cpu_usd_per_vcpu_hour": "cpuUsdPerVcpuHour",
       "effective_at": "effectiveAt",
       "gpu_usd_per_gpu_hour": "gpuUsdPerGpuHour",
-      "volume_storage_usd_per_gib_hour": "volumeStorageUsdPerGibHour",
+      "volume_usd_per_gib_hour": "volumeUsdPerGibHour",
     });
   })
 );
@@ -54,7 +54,7 @@ export type ComputePricing$Outbound = {
   effective_at: string;
   gpu_usd_per_gpu_hour: { [k: string]: number };
   version: number;
-  volume_storage_usd_per_gib_hour: number;
+  volume_usd_per_gib_hour: { [k: string]: number };
 };
 
 /** @internal */
@@ -68,13 +68,13 @@ export const ComputePricing$outboundSchema: z.ZodType<
     effectiveAt: z.date().transform(v => v.toISOString()),
     gpuUsdPerGpuHour: z.record(z.number()),
     version: z.number().int(),
-    volumeStorageUsdPerGibHour: z.number(),
+    volumeUsdPerGibHour: z.record(z.number()),
   }).transform((v) => {
     return remap$(v, {
       cpuUsdPerVcpuHour: "cpu_usd_per_vcpu_hour",
       effectiveAt: "effective_at",
       gpuUsdPerGpuHour: "gpu_usd_per_gpu_hour",
-      volumeStorageUsdPerGibHour: "volume_storage_usd_per_gib_hour",
+      volumeUsdPerGibHour: "volume_usd_per_gib_hour",
     });
   })
 );

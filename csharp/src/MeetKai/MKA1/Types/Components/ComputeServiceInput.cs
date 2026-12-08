@@ -30,8 +30,5 @@ namespace MeetKai.MKA1.Types.Components
 
         [JsonProperty("scaling")]
         public ComputeScalingInput? Scaling { get; set; }
-
-        [JsonProperty("volume")]
-        public ComputeVolumeInput? Volume { get; set; }
     }
 }

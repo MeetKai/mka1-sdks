@@ -7,6 +7,12 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  ComputeProviderVolumes,
+  ComputeProviderVolumes$inboundSchema,
+  ComputeProviderVolumes$Outbound,
+  ComputeProviderVolumes$outboundSchema,
+} from "./computeprovidervolumes.js";
 
 export type ComputeProviderHealth = {
   degraded: boolean;
@@ -19,6 +25,10 @@ export type ComputeProviderHealth = {
    * The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
    */
   provider: string;
+  /**
+   * The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock.
+   */
+  volumes: ComputeProviderVolumes | null;
 };
 
 /** @internal */
@@ -37,6 +47,7 @@ export const ComputeProviderHealth$inboundSchema: z.ZodType<
     latency_ms: z.number().int(),
     offer_count: z.number().int(),
     provider: z.string(),
+    volumes: z.nullable(ComputeProviderVolumes$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "last_poll_at": "lastPollAt",
@@ -54,6 +65,7 @@ export type ComputeProviderHealth$Outbound = {
   latency_ms: number;
   offer_count: number;
   provider: string;
+  volumes: ComputeProviderVolumes$Outbound | null;
 };
 
 /** @internal */
@@ -70,6 +82,7 @@ export const ComputeProviderHealth$outboundSchema: z.ZodType<
     latencyMs: z.number().int(),
     offerCount: z.number().int(),
     provider: z.string(),
+    volumes: z.nullable(ComputeProviderVolumes$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       lastPollAt: "last_poll_at",

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 7509d852be9d0781ef115992d3107aea
+  docChecksum: a89a1abc217b0117fca222908819bc33
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.62.0
-  configChecksum: cd6db1bcc4785c851b17e207feca8040
+  releaseVersion: 0.63.0
+  configChecksum: 051efce60bc3f347b5092051cd9da8df
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: b7f71af7-248c-418d-ba18-211b55351ead
-  pristine_commit_hash: 2adf05edaeb4378d2b34d798ca9fcd98e55e1a1b
-  pristine_tree_hash: 2b190d1eaeeab7543a2911986fe5adcfbb71e8c6
+  generation_id: 8b1a7bcf-f275-4dbd-950c-f86a6b08a1be
+  pristine_commit_hash: e9b809d6eb47918bd7996596a155b2d25c1d2f45
+  pristine_tree_hash: 78902609dbf86ac78a7db4ec0fd9c49134d4c2a5
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -91,12 +91,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:b88b08e785a971276c968e777b46e66a77e37e0a
-    pristine_git_object: a674689e75242a428fce1c0b985535a67275da76
+    last_write_checksum: sha1:2d6cb04102a04fbb7ae3f9f9e2aa6550b1e44c0d
+    pristine_git_object: f723c3c5496e1699f4647cab5bbd731ad3251bfb
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:31e937548652f01712fb2bf31c02f3eeb407563c
-    pristine_git_object: 31e4d56466b2ad1ee38e18fd039cbeb4d4483578
+    last_write_checksum: sha1:82a8896f01fffafd177e7451004c399661920ff3
+    pristine_git_object: 53e42c0df2cc890db352d9fc88d8f1e893d2f90b
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2835,8 +2835,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:6f182383faf8d98296bb1188664b6c92cbef74da
-    pristine_git_object: f28e697ad9eab8701d90e9caba492c4c67774c33
+    last_write_checksum: sha1:f6869032abe4ef032f6c08f7504337113c6be4e2
+    pristine_git_object: 6247621d46cac98f26db05485a098a1f810a8be2
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2911,8 +2911,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:9defdf47d84ae8d7db66b50ae7ec49984f8d91cb
-    pristine_git_object: b2cfa9dd68608a4c675f6fb467dca23a8f5957fa
+    last_write_checksum: sha1:a7575b4667df075588fd71cde780b23dc46e92e4
+    pristine_git_object: da92e6febb716a407eb18f9eb838237f31ba35e5
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2927,8 +2927,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:a67321cc52d31510eeba0ab65bf01b02dd9ecba5
-    pristine_git_object: dfa769a7abf4a36c0d2a47f11a2d2d65e8ff06fa
+    last_write_checksum: sha1:cdbe4df596656d9533342b9c5e613cb72f0925a4
+    pristine_git_object: 52f066ed7d4445709301d52809333fcb42cf7323
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -6139,8 +6139,8 @@ trackedFiles:
     pristine_git_object: da697d987536eacad8f24fc8ebc7c2aa4bdebccb
   src/models/components/computeoffer.ts:
     id: f0a5bbe46c1e
-    last_write_checksum: sha1:9008cc767f08c7408bd097e018848af7a040167e
-    pristine_git_object: 2640494970108becb52bfef11e0bff2d5530f3b5
+    last_write_checksum: sha1:19dab18b7153cbc22335f59870946d1475ce5635
+    pristine_git_object: f99a942e208f49d1587e1f5ce24e7ceacbcbe8ef
   src/models/components/computeofferlist.ts:
     id: 037ce1ea4b67
     last_write_checksum: sha1:787d2d0332c01ebaeb369ab0098f0fcd54dc8f2d
@@ -6163,28 +6163,32 @@ trackedFiles:
     pristine_git_object: 095522bbb173a69b431c83dffa0ef89a231f5f42
   src/models/components/computepricing.ts:
     id: 06dcfa11cf11
-    last_write_checksum: sha1:a9385608e11bbd5b5899b2830923c5cfd969effa
-    pristine_git_object: 0f97606d40674f714aa665ccd2df3da1df2b110d
+    last_write_checksum: sha1:ea6cdf26730b2bab697975eae9f9616d17710dc6
+    pristine_git_object: b256116a87141c84b4a2a9fbe92e421af618e85c
   src/models/components/computepricingupdate.ts:
     id: e1e84575174f
-    last_write_checksum: sha1:ba1bc3879e8a67b59dcab14563ff428911cc3c7a
-    pristine_git_object: 1695e900a5e9be7a109bf4e72b60926c1b7ea883
+    last_write_checksum: sha1:df998ebc9040e914300bc97334385a1de8493db6
+    pristine_git_object: b85bcb54b7535c856e98926d200e0f5db1fc61f6
   src/models/components/computeproviderhealth.ts:
     id: 53d89c6becb3
-    last_write_checksum: sha1:6acde1196da67b9f1152d2323e187ad9a0168a06
-    pristine_git_object: 4778f53a1c5f8386ab4c7e26de597cfcd7c3acf1
+    last_write_checksum: sha1:9794afe867a77bf32b113dbf7df9cacafb1c47c4
+    pristine_git_object: ee86c75493caed17192074ee3bfd72311d147849
   src/models/components/computeproviderhealthlist.ts:
     id: f6f0babedc9c
     last_write_checksum: sha1:1485b25051a140bbf576a43439ba0fad5d5c4a2e
     pristine_git_object: 26a2057880fec3ade5fdab37b1194ec27bd70e1b
+  src/models/components/computeprovidervolumes.ts:
+    id: 63bba833bdd1
+    last_write_checksum: sha1:d7ea0f437682acb2232549b45583255dcac0a921
+    pristine_git_object: a1b533c6663afc876a9f1b43038f252d8b74745d
   src/models/components/computequote.ts:
     id: 5287831a5844
-    last_write_checksum: sha1:1c3498d76669cc5daef2daa1d54898b1bcb4cd68
-    pristine_git_object: 648b4243a1ce2ff5b6d1867a33f5aa25e957fb1a
+    last_write_checksum: sha1:e6c13d8fe976d722414c9043738db88d2ee1f1c1
+    pristine_git_object: 13354b495272ec15cc3a1c1f56e86fcdbbd1de08
   src/models/components/computequoterequest.ts:
     id: d6a6babc0261
-    last_write_checksum: sha1:792ee7ec90f9c03b3be57344422c016fce5d8ed5
-    pristine_git_object: def63f32e96c4a653cc2c61dbb66b5dda4f801e3
+    last_write_checksum: sha1:658741e279f7c99284f07e52632fa4287d16bae0
+    pristine_git_object: 0cc05c5207bda281f58597354a22f13537f6a5ae
   src/models/components/computeraction.ts:
     id: ee09e2b097c1
     last_write_checksum: sha1:7de1bbcc5513d26c1b130e79268a54f1ec5015f3
@@ -6271,12 +6275,12 @@ trackedFiles:
     pristine_git_object: 375f133135575e79880af4a733fbe036966a8f85
   src/models/components/computeservice.ts:
     id: 8b0def0f86b5
-    last_write_checksum: sha1:29eeaf7f39148fcbb7b7f7a1a88243799446d273
-    pristine_git_object: 8ae8b938fef78df3d19ecbac1360430bf671c18c
+    last_write_checksum: sha1:0327fa125e29d406b90ec8f8873079d59190e089
+    pristine_git_object: 2c37718f5e2015483b7a5343822307aac3e8a786
   src/models/components/computeserviceinput.ts:
     id: 520a2e5f89d4
-    last_write_checksum: sha1:ec407d146d47c65a0c854a1dfbde17b873e55c0e
-    pristine_git_object: 24487cc28f11e3ce4f923dd5afe5a4bb4dfb60a3
+    last_write_checksum: sha1:50a3b22cb6b7285862f9eed97afab8c717950d12
+    pristine_git_object: cbd5a2a1913a142311cfc5e9ff07e03713e43a1f
   src/models/components/computeservicelist.ts:
     id: 052be224f894
     last_write_checksum: sha1:e7618a61bb57b38ff1a4ed768503fdc5ac26d4bf
@@ -6291,8 +6295,8 @@ trackedFiles:
     pristine_git_object: 6359a9074d8675720f2d7d47d238c3bdd16e5c3e
   src/models/components/computestandalonevolume.ts:
     id: 2220685f73e7
-    last_write_checksum: sha1:940c7bfb95652c438e29ff15985afe7db00f1261
-    pristine_git_object: f148b465539011cf1d94f2213d12663536b280c4
+    last_write_checksum: sha1:353632b0a42baac125cab52292f1351729b319c1
+    pristine_git_object: 0b4479b4e46f25ebb3003c442c9d41a08eb62a4e
   src/models/components/computestandalonevolumeattachment.ts:
     id: 220d7be58c56
     last_write_checksum: sha1:5b22121c5ec2ddf24bc3b6555bf3e53867411db7
@@ -6307,8 +6311,8 @@ trackedFiles:
     pristine_git_object: cda60e0f81b4b12947dd639c6a579154c69172d6
   src/models/components/computestandalonevolumecreate.ts:
     id: 8f926824a228
-    last_write_checksum: sha1:ff59dc9c3e08fa29facda3c2fb4ba11df6cd40b7
-    pristine_git_object: 37adaaa58c2006a7d56e0fb03400945c133e00a9
+    last_write_checksum: sha1:df14d8eb1eac2b1f09adb3ed33115f6a021dbe2a
+    pristine_git_object: c2f32635d55dc745b1f5ab9c64288efb87521ab9
   src/models/components/computestandalonevolumelist.ts:
     id: 30b16eb945b6
     last_write_checksum: sha1:a2464d4128d1417b3267e09e51f27920411881ac
@@ -6341,10 +6345,6 @@ trackedFiles:
     id: 1599d3d9a61d
     last_write_checksum: sha1:e46161ecb8350e85bbfbbbba2252db711283c843
     pristine_git_object: dcf5a2422d4f2ca912ebe773a1f25100d5069438
-  src/models/components/computevolume.ts:
-    id: 68aed6f5b68e
-    last_write_checksum: sha1:d9ce9a3cbfab1620ad13ccbbfd9a9d696b013d3f
-    pristine_git_object: 40e764a3e2cd0a730745f5e6e9df4ab6ad5535fb
   src/models/components/computevolumedata.ts:
     id: 3a2eeabd3767
     last_write_checksum: sha1:635af97262bbba628ba7cd2f626968e45f898cfe
@@ -6353,10 +6353,10 @@ trackedFiles:
     id: 08389fa536d2
     last_write_checksum: sha1:85a9238e35ae393b1436ce7544f6da9073fc1966
     pristine_git_object: cd15cdf6ef9a6ece07ccc0afba88336540f357a3
-  src/models/components/computevolumeinput.ts:
-    id: 1886d970c860
-    last_write_checksum: sha1:5845458676843185d5a9bb40f78b7f43ed4db452
-    pristine_git_object: 64606ee7d4fbf7604a1995014fa0d919567a0d73
+  src/models/components/computevolumeplacement.ts:
+    id: 6e0c57d942d2
+    last_write_checksum: sha1:f5ba1fab48bca4b6edba3739390d45d5b81ced12
+    pristine_git_object: c640f13d4bbfc46162bc0676b8f1058e612a5549
   src/models/components/connectconnectorrequest.ts:
     id: fd8260417da1
     last_write_checksum: sha1:7b04239a400ece0f288d41f7457b3c1d8242c0fd
@@ -7563,8 +7563,8 @@ trackedFiles:
     pristine_git_object: e65e585ecd91aaadf7c225cfe499f34924b4e56b
   src/models/components/index.ts:
     id: 0aa842dce54d
-    last_write_checksum: sha1:82ff92b27bcc9aa9f7076b8f9d246fc3bc034a89
-    pristine_git_object: f4bee3e073c6021939b591280e397a9560771913
+    last_write_checksum: sha1:9fc6635fe3d6070e287322fb848ecd7ac157b10b
+    pristine_git_object: 0470154f9d0e84b48cabd5d5ae74815e6ab9561d
   src/models/components/inferencemetricsreport.ts:
     id: 8beea85186cc
     last_write_checksum: sha1:00b794fc1832a8de5316af95152917c2d435d8e3
@@ -24049,7 +24049,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"next_cursor": "<value>", "total": 813660, "data": [{"degraded": true, "error": "<value>", "healthy": false, "last_poll_at": "2025-08-27T05:19:32.094Z", "latency_ms": 921098, "offer_count": 698713, "provider": "shadeform"}]}
+          application/json: {"next_cursor": "<value>", "total": 813660, "data": [{"degraded": true, "error": "<value>", "healthy": false, "last_poll_at": "2025-08-27T05:19:32.094Z", "latency_ms": 921098, "offer_count": 698713, "provider": "shadeform", "volumes": {"kind": "sized", "max_per_workload": 286109, "max_size_gb": 817449, "min_size_gb": 921098, "regions": ["<value 1>", "<value 2>"]}}]}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   createComputeQuote:
@@ -24649,7 +24649,7 @@ examples:
     speakeasy-default-get-pricing:
       responses:
         "200":
-          application/json: {"cpu_usd_per_vcpu_hour": {"key": 2970.75}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": 7602.08, "key1": 3980.76}, "version": 297075, "volume_storage_usd_per_gib_hour": 5493.95}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": 2970.75}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": 7602.08, "key1": 3980.76}, "version": 297075, "volume_usd_per_gib_hour": {"key": 2970.75}}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   putPricing:
@@ -24659,10 +24659,10 @@ examples:
           Idempotency-Key: "<value>"
           If-Match: "<value>"
       requestBody:
-        application/json: {"cpu_usd_per_vcpu_hour": {"key": 8369.02, "key1": 846.45}, "gpu_usd_per_gpu_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}, "volume_storage_usd_per_gib_hour": 6479.35}
+        application/json: {"cpu_usd_per_vcpu_hour": {"key": 8369.02, "key1": 846.45}, "gpu_usd_per_gpu_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}, "volume_usd_per_gib_hour": {"key": 8369.02, "key1": 846.45}}
       responses:
         "200":
-          application/json: {"cpu_usd_per_vcpu_hour": {"key": 3987.78, "key1": 8910.55}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": 5664.62, "key1": 7829.91}, "version": 84645, "volume_storage_usd_per_gib_hour": 9555.7}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": 3987.78, "key1": 8910.55}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": 5664.62, "key1": 7829.91}, "version": 84645, "volume_usd_per_gib_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listStandaloneVolumes:
@@ -24684,7 +24684,7 @@ examples:
         application/json: {"name": "<value>"}
       responses:
         "200":
-          application/json: {"accrued_cost_usd": 1328.45, "attachment_count": 291635, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2025-02-24T20:56:47.111Z", "current_storage_price_usd_hr": 9715.02, "data": [], "deleted_at": "2025-04-13T16:59:57.363Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "provisioned_at": "2025-01-21T05:04:12.306Z", "status": "deleting", "storage_rate_usd_per_gib_hour": 2813.76, "stored_bytes": 529265, "stored_bytes_observed_at": "2024-11-15T21:54:46.115Z", "updated_at": "2024-11-25T17:05:28.032Z"}
+          application/json: {"accrued_cost_usd": 1328.45, "attachment_count": 291635, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2025-02-24T20:56:47.111Z", "current_storage_price_usd_hr": 9715.02, "data": [], "deleted_at": "2025-04-13T16:59:57.363Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "placement": {"provider": "<value>", "region": "<value>"}, "provisioned_at": "2025-01-21T05:04:12.306Z", "size_gb": 291635, "status": "deleting", "storage_rate_usd_per_gib_hour": 2813.76, "stored_bytes": 529265, "stored_bytes_observed_at": "2024-11-15T21:54:46.115Z", "updated_at": "2024-11-25T17:05:28.032Z"}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   deleteStandaloneVolume:
@@ -24694,7 +24694,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"accrued_cost_usd": 7909.28, "attachment_count": 626050, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-09-21T19:31:14.499Z", "current_storage_price_usd_hr": 1557.02, "data": [{"path": "/System", "resolved_revision": "<value>", "revision": "<value>", "type": "huggingface", "url": "https://trim-resolve.name/"}], "deleted_at": "2026-08-09T03:16:15.982Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "provisioned_at": "2024-12-02T22:18:55.168Z", "status": "deleted", "storage_rate_usd_per_gib_hour": 8641.77, "stored_bytes": 169688, "stored_bytes_observed_at": "2025-12-14T19:08:38.747Z", "updated_at": "2024-12-25T05:25:42.032Z"}
+          application/json: {"accrued_cost_usd": 7909.28, "attachment_count": 626050, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-09-21T19:31:14.499Z", "current_storage_price_usd_hr": 1557.02, "data": [{"path": "/System", "resolved_revision": "<value>", "revision": "<value>", "type": "huggingface", "url": "https://trim-resolve.name/"}], "deleted_at": "2026-08-09T03:16:15.982Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "placement": {"provider": "<value>", "region": "<value>"}, "provisioned_at": "2024-12-02T22:18:55.168Z", "size_gb": 626050, "status": "deleted", "storage_rate_usd_per_gib_hour": 8641.77, "stored_bytes": 169688, "stored_bytes_observed_at": "2025-12-14T19:08:38.747Z", "updated_at": "2024-12-25T05:25:42.032Z"}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   getStandaloneVolume:
@@ -24704,7 +24704,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"accrued_cost_usd": 882.05, "attachment_count": 505778, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-03-25T15:29:30.971Z", "current_storage_price_usd_hr": 1919.88, "data": [], "deleted_at": "2026-05-04T15:47:11.894Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "provisioned_at": "2026-06-13T12:21:00.396Z", "status": "deleted", "storage_rate_usd_per_gib_hour": 7804.11, "stored_bytes": 81966, "stored_bytes_observed_at": "2025-12-19T14:47:31.759Z", "updated_at": "2024-02-23T02:02:45.019Z"}
+          application/json: {"accrued_cost_usd": 882.05, "attachment_count": 505778, "cleanup_failure": {"code": "<value>", "message": "<value>"}, "created_at": "2026-03-25T15:29:30.971Z", "current_storage_price_usd_hr": 1919.88, "data": [], "deleted_at": "2026-05-04T15:47:11.894Z", "failure": {"code": "<value>", "message": "<value>"}, "id": "<id>", "name": "<value>", "placement": {"provider": "<value>", "region": "<value>"}, "provisioned_at": "2026-06-13T12:21:00.396Z", "size_gb": null, "status": "deleted", "storage_rate_usd_per_gib_hour": 7804.11, "stored_bytes": 81966, "stored_bytes_observed_at": "2025-12-19T14:47:31.759Z", "updated_at": "2024-02-23T02:02:45.019Z"}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listStandaloneVolumeAttachments:
@@ -28426,7 +28426,7 @@ examples:
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `sdk.computePricing.putPricing()`: \n  *  `request.computePricingUpdate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `sdk.computePricing.getPricing()`:  `response` **Changed**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.computeServices.createService()`: \n  *  `request.computeResourceCreate.service.volume` **Removed** (Breaking ⚠️)\n  *  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeVolumes.deleteStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeCatalog.createComputeQuote()`: \n  *  `request.computeQuoteRequest.service.volume` **Removed** (Breaking ⚠️)\n  *  `response.priceBreakdownUsdHr` **Removed** (Breaking ⚠️)\n* `sdk.computePricing.getPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.computePricing.putPricing()`: \n  *  `request.computePricingUpdate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeServices.listServices()`:  `response.data[].volume` **Removed** (Breaking ⚠️)\n* `sdk.computeServices.updateServiceScaling()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeVolumes.getStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeServices.getService()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeServices.terminateService()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeVolumes.listStandaloneVolumes()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `sdk.computeVolumes.createStandaloneVolume()`: \n  *  `request.computeStandaloneVolumeCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeCatalog.listComputeProviders()`:  `response.data[].volumes` **Added**\n* `sdk.computeCatalog.listComputeOffers()`:  `response.data[].capabilities` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

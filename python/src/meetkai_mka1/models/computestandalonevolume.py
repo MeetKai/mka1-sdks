@@ -4,6 +4,10 @@ from __future__ import annotations
 from .computereason import ComputeReason, ComputeReasonTypedDict
 from .computestandalonevolumestate import ComputeStandaloneVolumeState
 from .computevolumedata import ComputeVolumeData, ComputeVolumeDataTypedDict
+from .computevolumeplacement import (
+    ComputeVolumePlacement,
+    ComputeVolumePlacementTypedDict,
+)
 from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
@@ -30,10 +34,15 @@ class ComputeStandaloneVolumeTypedDict(TypedDict):
     failure: Nullable[ComputeReasonTypedDict]
     id: str
     name: str
+    placement: ComputeVolumePlacementTypedDict
+    r"""Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes."""
     provisioned_at: Nullable[datetime]
+    size_gb: Nullable[int]
+    r"""A sized volume's size, which it never holds more than; null on an elastic volume."""
     status: ComputeStandaloneVolumeState
     storage_rate_usd_per_gib_hour: float
-    stored_bytes: int
+    stored_bytes: Nullable[int]
+    r"""What an elastic volume stores, as last measured; null on a sized volume, which reports its size and no figure for what it holds."""
     stored_bytes_observed_at: Nullable[datetime]
     updated_at: datetime
 
@@ -60,13 +69,20 @@ class ComputeStandaloneVolume(BaseModel):
 
     name: str
 
+    placement: ComputeVolumePlacement
+    r"""Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes."""
+
     provisioned_at: Nullable[datetime]
+
+    size_gb: Nullable[int]
+    r"""A sized volume's size, which it never holds more than; null on an elastic volume."""
 
     status: ComputeStandaloneVolumeState
 
     storage_rate_usd_per_gib_hour: float
 
-    stored_bytes: int
+    stored_bytes: Nullable[int]
+    r"""What an elastic volume stores, as last measured; null on a sized volume, which reports its size and no figure for what it holds."""
 
     stored_bytes_observed_at: Nullable[datetime]
 

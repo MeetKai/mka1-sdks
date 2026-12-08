@@ -8,14 +8,14 @@ import (
 )
 
 type ComputePricing struct {
-	// The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
+	// The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
 	CPUUsdPerVcpuHour map[string]float64 `json:"cpu_usd_per_vcpu_hour"`
 	EffectiveAt       time.Time          `json:"effective_at"`
-	// The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
+	// The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
 	GpuUsdPerGpuHour map[string]float64 `json:"gpu_usd_per_gpu_hour"`
 	Version          int64              `json:"version"`
-	// Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain.
-	VolumeStorageUsdPerGibHour float64 `json:"volume_storage_usd_per_gib_hour"`
+	// The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
+	VolumeUsdPerGibHour map[string]float64 `json:"volume_usd_per_gib_hour"`
 }
 
 func (c ComputePricing) MarshalJSON() ([]byte, error) {
@@ -57,9 +57,9 @@ func (c *ComputePricing) GetVersion() int64 {
 	return c.Version
 }
 
-func (c *ComputePricing) GetVolumeStorageUsdPerGibHour() float64 {
+func (c *ComputePricing) GetVolumeUsdPerGibHour() map[string]float64 {
 	if c == nil {
-		return 0.0
+		return map[string]float64{}
 	}
-	return c.VolumeStorageUsdPerGibHour
+	return c.VolumeUsdPerGibHour
 }

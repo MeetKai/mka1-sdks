@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -12,6 +13,12 @@ import {
   ComputeVolumeDataInput$Outbound,
   ComputeVolumeDataInput$outboundSchema,
 } from "./computevolumedatainput.js";
+import {
+  ComputeVolumePlacement,
+  ComputeVolumePlacement$inboundSchema,
+  ComputeVolumePlacement$Outbound,
+  ComputeVolumePlacement$outboundSchema,
+} from "./computevolumeplacement.js";
 
 export type ComputeStandaloneVolumeCreate = {
   /**
@@ -19,6 +26,14 @@ export type ComputeStandaloneVolumeCreate = {
    */
   data?: Array<ComputeVolumeDataInput> | undefined;
   name: string;
+  /**
+   * Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+   */
+  placement?: ComputeVolumePlacement | undefined;
+  /**
+   * The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
+   */
+  sizeGb?: number | undefined;
 };
 
 /** @internal */
@@ -30,12 +45,20 @@ export const ComputeStandaloneVolumeCreate$inboundSchema: z.ZodType<
   z.object({
     data: z.array(ComputeVolumeDataInput$inboundSchema).optional(),
     name: z.string(),
+    placement: ComputeVolumePlacement$inboundSchema.optional(),
+    size_gb: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "size_gb": "sizeGb",
+    });
   })
 );
 /** @internal */
 export type ComputeStandaloneVolumeCreate$Outbound = {
   data?: Array<ComputeVolumeDataInput$Outbound> | undefined;
   name: string;
+  placement?: ComputeVolumePlacement$Outbound | undefined;
+  size_gb?: number | undefined;
 };
 
 /** @internal */
@@ -47,6 +70,12 @@ export const ComputeStandaloneVolumeCreate$outboundSchema: z.ZodType<
   z.object({
     data: z.array(ComputeVolumeDataInput$outboundSchema).optional(),
     name: z.string(),
+    placement: ComputeVolumePlacement$outboundSchema.optional(),
+    sizeGb: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      sizeGb: "size_gb",
+    });
   })
 );
 

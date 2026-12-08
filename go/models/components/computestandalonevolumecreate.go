@@ -10,6 +10,10 @@ type ComputeStandaloneVolumeCreate struct {
 	// Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry.
 	Data []ComputeVolumeDataInput `json:"data,omitzero"`
 	Name string                   `json:"name"`
+	// Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
+	Placement *ComputeVolumePlacement `json:"placement,omitzero"`
+	// The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
+	SizeGb *int64 `json:"size_gb,omitzero"`
 }
 
 func (c ComputeStandaloneVolumeCreate) MarshalJSON() ([]byte, error) {
@@ -35,4 +39,18 @@ func (c *ComputeStandaloneVolumeCreate) GetName() string {
 		return ""
 	}
 	return c.Name
+}
+
+func (c *ComputeStandaloneVolumeCreate) GetPlacement() *ComputeVolumePlacement {
+	if c == nil {
+		return nil
+	}
+	return c.Placement
+}
+
+func (c *ComputeStandaloneVolumeCreate) GetSizeGb() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.SizeGb
 }

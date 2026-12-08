@@ -25,9 +25,6 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("observed_at")]
         public DateTime ObservedAt { get; set; } = default!;
 
-        [JsonProperty("price_breakdown_usd_hr")]
-        public PriceBreakdownUsdHr? PriceBreakdownUsdHr { get; set; }
-
         [JsonProperty("price_usd_hr", NullValueHandling = NullValueHandling.Include)]
         public ComputePriceRange? PriceUsdHr { get; set; }
     }
