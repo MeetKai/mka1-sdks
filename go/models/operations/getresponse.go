@@ -308,6 +308,14 @@ func (g *GetResponseResponseBody) GetDataResponseBrowserCallCompleted() *compone
 	return g.GetData().ResponseBrowserCallCompletedEvent
 }
 
+func (g *GetResponseResponseBody) GetDataResponseConnectAccountCallInProgress() *components.ResponseConnectAccountCallInProgressEvent {
+	return g.GetData().ResponseConnectAccountCallInProgressEvent
+}
+
+func (g *GetResponseResponseBody) GetDataResponseConnectAccountCallCompleted() *components.ResponseConnectAccountCallCompletedEvent {
+	return g.GetData().ResponseConnectAccountCallCompletedEvent
+}
+
 func (g *GetResponseResponseBody) GetDataResponseToolSearchCallInProgress() *components.ResponseToolSearchCallInProgressEvent {
 	return g.GetData().ResponseToolSearchCallInProgressEvent
 }

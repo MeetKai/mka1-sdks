@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.17.1 — 2026-12-08
+### Other changes
+* `sdk.llm.responses.create()`: `response.[].data` Changed
+* `sdk.llm.responses.get()`: `response.[].data` Changed
+
 ## v0.17.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `sdk.compute_jobs.list_jobs()`: `response.data[]` Changed

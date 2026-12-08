@@ -223,6 +223,16 @@ namespace MeetKai.MKA1.Types.Requests
             return Data.ResponseBrowserCallCompletedEvent;
         }
 
+        public ResponseConnectAccountCallInProgressEvent? GetDataResponseConnectAccountCallInProgress()
+        {
+            return Data.ResponseConnectAccountCallInProgressEvent;
+        }
+
+        public ResponseConnectAccountCallCompletedEvent? GetDataResponseConnectAccountCallCompleted()
+        {
+            return Data.ResponseConnectAccountCallCompletedEvent;
+        }
+
         public ResponseToolSearchCallInProgressEvent? GetDataResponseToolSearchCallInProgress()
         {
             return Data.ResponseToolSearchCallInProgressEvent;

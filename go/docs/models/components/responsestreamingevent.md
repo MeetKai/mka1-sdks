@@ -237,6 +237,18 @@ responseStreamingEvent := components.CreateResponseStreamingEventResponseBrowser
 responseStreamingEvent := components.CreateResponseStreamingEventResponseBrowserCallCompleted(components.ResponseBrowserCallCompletedEvent{/* values here */})
 ```
 
+### ResponseConnectAccountCallInProgressEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseConnectAccountCallInProgress(components.ResponseConnectAccountCallInProgressEvent{/* values here */})
+```
+
+### ResponseConnectAccountCallCompletedEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseConnectAccountCallCompleted(components.ResponseConnectAccountCallCompletedEvent{/* values here */})
+```
+
 ### ResponseToolSearchCallInProgressEvent
 
 ```go
@@ -579,6 +591,10 @@ switch responseStreamingEvent.Type {
 		// responseStreamingEvent.ResponseBrowserCallInProgressEvent is populated
 	case components.ResponseStreamingEventTypeResponseBrowserCallCompleted:
 		// responseStreamingEvent.ResponseBrowserCallCompletedEvent is populated
+	case components.ResponseStreamingEventTypeResponseConnectAccountCallInProgress:
+		// responseStreamingEvent.ResponseConnectAccountCallInProgressEvent is populated
+	case components.ResponseStreamingEventTypeResponseConnectAccountCallCompleted:
+		// responseStreamingEvent.ResponseConnectAccountCallCompletedEvent is populated
 	case components.ResponseStreamingEventTypeResponseToolSearchCallInProgress:
 		// responseStreamingEvent.ResponseToolSearchCallInProgressEvent is populated
 	case components.ResponseStreamingEventTypeResponseToolSearchCallSearching:

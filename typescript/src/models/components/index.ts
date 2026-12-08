@@ -763,6 +763,8 @@ export * from "./responsecodeinterpretercallinterpretingevent.js";
 export * from "./responsecompactionitem.js";
 export * from "./responsecompactionitemwithid.js";
 export * from "./responsecompletedevent.js";
+export * from "./responseconnectaccountcallcompletedevent.js";
+export * from "./responseconnectaccountcallinprogressevent.js";
 export * from "./responsecontentpartaddedevent.js";
 export * from "./responsecontentpartdoneevent.js";
 export * from "./responsecreatedevent.js";

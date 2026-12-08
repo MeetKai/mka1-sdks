@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.18.1 — 2026-12-08
+### Other changes
+* `Sdk.Llm.Responses.Create()`: `response.[].Data` Changed
+* `Sdk.Llm.Responses.Get()`: `response.[].Data` Changed
+
 ## v0.18.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `Sdk.ComputeJobs.ListJobs()`: `response.data[]` Changed

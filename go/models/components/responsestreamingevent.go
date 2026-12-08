@@ -51,6 +51,8 @@ const (
 	ResponseStreamingEventTypeResponseMessageCallCompleted            ResponseStreamingEventType = "response.message_call.completed"
 	ResponseStreamingEventTypeResponseBrowserCallInProgress           ResponseStreamingEventType = "response.browser_call.in_progress"
 	ResponseStreamingEventTypeResponseBrowserCallCompleted            ResponseStreamingEventType = "response.browser_call.completed"
+	ResponseStreamingEventTypeResponseConnectAccountCallInProgress    ResponseStreamingEventType = "response.connect_account_call.in_progress"
+	ResponseStreamingEventTypeResponseConnectAccountCallCompleted     ResponseStreamingEventType = "response.connect_account_call.completed"
 	ResponseStreamingEventTypeResponseToolSearchCallInProgress        ResponseStreamingEventType = "response.tool_search_call.in_progress"
 	ResponseStreamingEventTypeResponseToolSearchCallSearching         ResponseStreamingEventType = "response.tool_search_call.searching"
 	ResponseStreamingEventTypeResponseToolSearchCallCompleted         ResponseStreamingEventType = "response.tool_search_call.completed"
@@ -137,6 +139,8 @@ type ResponseStreamingEvent struct {
 	ResponseMessageCallCompletedEvent            *ResponseMessageCallCompletedEvent            `queryParam:"inline" union:"member"`
 	ResponseBrowserCallInProgressEvent           *ResponseBrowserCallInProgressEvent           `queryParam:"inline" union:"member"`
 	ResponseBrowserCallCompletedEvent            *ResponseBrowserCallCompletedEvent            `queryParam:"inline" union:"member"`
+	ResponseConnectAccountCallInProgressEvent    *ResponseConnectAccountCallInProgressEvent    `queryParam:"inline" union:"member"`
+	ResponseConnectAccountCallCompletedEvent     *ResponseConnectAccountCallCompletedEvent     `queryParam:"inline" union:"member"`
 	ResponseToolSearchCallInProgressEvent        *ResponseToolSearchCallInProgressEvent        `queryParam:"inline" union:"member"`
 	ResponseToolSearchCallSearchingEvent         *ResponseToolSearchCallSearchingEvent         `queryParam:"inline" union:"member"`
 	ResponseToolSearchCallCompletedEvent         *ResponseToolSearchCallCompletedEvent         `queryParam:"inline" union:"member"`
@@ -533,6 +537,24 @@ func CreateResponseStreamingEventResponseBrowserCallCompleted(responseBrowserCal
 	return ResponseStreamingEvent{
 		ResponseBrowserCallCompletedEvent: &responseBrowserCallCompleted,
 		Type:                              typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseConnectAccountCallInProgress(responseConnectAccountCallInProgress ResponseConnectAccountCallInProgressEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseConnectAccountCallInProgress
+
+	return ResponseStreamingEvent{
+		ResponseConnectAccountCallInProgressEvent: &responseConnectAccountCallInProgress,
+		Type: typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseConnectAccountCallCompleted(responseConnectAccountCallCompleted ResponseConnectAccountCallCompletedEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseConnectAccountCallCompleted
+
+	return ResponseStreamingEvent{
+		ResponseConnectAccountCallCompletedEvent: &responseConnectAccountCallCompleted,
+		Type:                                     typ,
 	}
 }
 
@@ -1319,6 +1341,24 @@ func (u *ResponseStreamingEvent) UnmarshalJSON(data []byte) (err error) {
 		u.ResponseBrowserCallCompletedEvent = responseBrowserCallCompletedEvent
 		u.Type = ResponseStreamingEventTypeResponseBrowserCallCompleted
 		return nil
+	case "response.connect_account_call.in_progress":
+		responseConnectAccountCallInProgressEvent := new(ResponseConnectAccountCallInProgressEvent)
+		if err := utils.UnmarshalJSON(data, &responseConnectAccountCallInProgressEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.connect_account_call.in_progress) type ResponseConnectAccountCallInProgressEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseConnectAccountCallInProgressEvent = responseConnectAccountCallInProgressEvent
+		u.Type = ResponseStreamingEventTypeResponseConnectAccountCallInProgress
+		return nil
+	case "response.connect_account_call.completed":
+		responseConnectAccountCallCompletedEvent := new(ResponseConnectAccountCallCompletedEvent)
+		if err := utils.UnmarshalJSON(data, &responseConnectAccountCallCompletedEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.connect_account_call.completed) type ResponseConnectAccountCallCompletedEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseConnectAccountCallCompletedEvent = responseConnectAccountCallCompletedEvent
+		u.Type = ResponseStreamingEventTypeResponseConnectAccountCallCompleted
+		return nil
 	case "response.tool_search_call.in_progress":
 		responseToolSearchCallInProgressEvent := new(ResponseToolSearchCallInProgressEvent)
 		if err := utils.UnmarshalJSON(data, &responseToolSearchCallInProgressEvent, "", true, nil); err != nil {
@@ -1869,6 +1909,14 @@ func (u ResponseStreamingEvent) MarshalJSON() ([]byte, error) {
 
 	if u.ResponseBrowserCallCompletedEvent != nil {
 		return utils.MarshalJSON(u.ResponseBrowserCallCompletedEvent, "", true)
+	}
+
+	if u.ResponseConnectAccountCallInProgressEvent != nil {
+		return utils.MarshalJSON(u.ResponseConnectAccountCallInProgressEvent, "", true)
+	}
+
+	if u.ResponseConnectAccountCallCompletedEvent != nil {
+		return utils.MarshalJSON(u.ResponseConnectAccountCallCompletedEvent, "", true)
 	}
 
 	if u.ResponseToolSearchCallInProgressEvent != nil {

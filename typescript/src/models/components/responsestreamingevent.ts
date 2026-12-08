@@ -105,6 +105,18 @@ import {
   ResponseCompletedEvent$outboundSchema,
 } from "./responsecompletedevent.js";
 import {
+  ResponseConnectAccountCallCompletedEvent,
+  ResponseConnectAccountCallCompletedEvent$inboundSchema,
+  ResponseConnectAccountCallCompletedEvent$Outbound,
+  ResponseConnectAccountCallCompletedEvent$outboundSchema,
+} from "./responseconnectaccountcallcompletedevent.js";
+import {
+  ResponseConnectAccountCallInProgressEvent,
+  ResponseConnectAccountCallInProgressEvent$inboundSchema,
+  ResponseConnectAccountCallInProgressEvent$Outbound,
+  ResponseConnectAccountCallInProgressEvent$outboundSchema,
+} from "./responseconnectaccountcallinprogressevent.js";
+import {
   ResponseContentPartAddedEvent,
   ResponseContentPartAddedEvent$inboundSchema,
   ResponseContentPartAddedEvent$Outbound,
@@ -541,6 +553,8 @@ export type ResponseStreamingEvent =
   | ResponseMessageCallCompletedEvent
   | ResponseBrowserCallInProgressEvent
   | ResponseBrowserCallCompletedEvent
+  | ResponseConnectAccountCallInProgressEvent
+  | ResponseConnectAccountCallCompletedEvent
   | ResponseToolSearchCallInProgressEvent
   | ResponseToolSearchCallSearchingEvent
   | ResponseToolSearchCallCompletedEvent
@@ -657,6 +671,10 @@ export const ResponseStreamingEvent$inboundSchema: z.ZodType<
       ResponseBrowserCallInProgressEvent$inboundSchema,
     ["response.browser_call.completed"]:
       ResponseBrowserCallCompletedEvent$inboundSchema,
+    ["response.connect_account_call.in_progress"]:
+      ResponseConnectAccountCallInProgressEvent$inboundSchema,
+    ["response.connect_account_call.completed"]:
+      ResponseConnectAccountCallCompletedEvent$inboundSchema,
     ["response.tool_search_call.in_progress"]:
       ResponseToolSearchCallInProgressEvent$inboundSchema,
     ["response.tool_search_call.searching"]:
@@ -783,6 +801,8 @@ export type ResponseStreamingEvent$Outbound =
   | ResponseMessageCallCompletedEvent$Outbound
   | ResponseBrowserCallInProgressEvent$Outbound
   | ResponseBrowserCallCompletedEvent$Outbound
+  | ResponseConnectAccountCallInProgressEvent$Outbound
+  | ResponseConnectAccountCallCompletedEvent$Outbound
   | ResponseToolSearchCallInProgressEvent$Outbound
   | ResponseToolSearchCallSearchingEvent$Outbound
   | ResponseToolSearchCallCompletedEvent$Outbound
@@ -873,6 +893,8 @@ export const ResponseStreamingEvent$outboundSchema: z.ZodType<
     ResponseMessageCallCompletedEvent$outboundSchema,
     ResponseBrowserCallInProgressEvent$outboundSchema,
     ResponseBrowserCallCompletedEvent$outboundSchema,
+    ResponseConnectAccountCallInProgressEvent$outboundSchema,
+    ResponseConnectAccountCallCompletedEvent$outboundSchema,
     ResponseToolSearchCallInProgressEvent$outboundSchema,
     ResponseToolSearchCallSearchingEvent$outboundSchema,
     ResponseToolSearchCallCompletedEvent$outboundSchema,

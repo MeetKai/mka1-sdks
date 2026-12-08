@@ -300,6 +300,20 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static ResponseStreamingEventType ResponseConnectAccountCallInProgress
+        {
+            get {
+                return new ResponseStreamingEventType("response.connect_account_call.in_progress");
+            }
+        }
+
+        public static ResponseStreamingEventType ResponseConnectAccountCallCompleted
+        {
+            get {
+                return new ResponseStreamingEventType("response.connect_account_call.completed");
+            }
+        }
+
         public static ResponseStreamingEventType ResponseToolSearchCallInProgress
         {
             get {
@@ -698,6 +712,10 @@ namespace MeetKai.MKA1.Types.Components
                     return ResponseBrowserCallInProgress;
                 case "response.browser_call.completed":
                     return ResponseBrowserCallCompleted;
+                case "response.connect_account_call.in_progress":
+                    return ResponseConnectAccountCallInProgress;
+                case "response.connect_account_call.completed":
+                    return ResponseConnectAccountCallCompleted;
                 case "response.tool_search_call.in_progress":
                     return ResponseToolSearchCallInProgress;
                 case "response.tool_search_call.searching":
@@ -929,6 +947,12 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public ResponseBrowserCallCompletedEvent? ResponseBrowserCallCompletedEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseConnectAccountCallInProgressEvent? ResponseConnectAccountCallInProgressEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseConnectAccountCallCompletedEvent? ResponseConnectAccountCallCompletedEvent { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
         public ResponseToolSearchCallInProgressEvent? ResponseToolSearchCallInProgressEvent { get; set; }
@@ -1385,6 +1409,22 @@ namespace MeetKai.MKA1.Types.Components
             ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseBrowserCallCompleted;
             ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
             res.ResponseBrowserCallCompletedEvent = responseBrowserCallCompleted;
+            return res;
+        }
+
+        public static ResponseStreamingEvent CreateResponseConnectAccountCallInProgress(ResponseConnectAccountCallInProgressEvent responseConnectAccountCallInProgress)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseConnectAccountCallInProgress;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseConnectAccountCallInProgressEvent = responseConnectAccountCallInProgress;
+            return res;
+        }
+
+        public static ResponseStreamingEvent CreateResponseConnectAccountCallCompleted(ResponseConnectAccountCallCompletedEvent responseConnectAccountCallCompleted)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseConnectAccountCallCompleted;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseConnectAccountCallCompletedEvent = responseConnectAccountCallCompleted;
             return res;
         }
 
@@ -1954,6 +1994,16 @@ namespace MeetKai.MKA1.Types.Components
                     ResponseBrowserCallCompletedEvent responseBrowserCallCompletedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseBrowserCallCompletedEvent>(jo.ToString());
                     return CreateResponseBrowserCallCompleted(responseBrowserCallCompletedEvent);
                 }
+                if (discriminator == ResponseStreamingEventType.ResponseConnectAccountCallInProgress.ToString())
+                {
+                    ResponseConnectAccountCallInProgressEvent responseConnectAccountCallInProgressEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseConnectAccountCallInProgressEvent>(jo.ToString());
+                    return CreateResponseConnectAccountCallInProgress(responseConnectAccountCallInProgressEvent);
+                }
+                if (discriminator == ResponseStreamingEventType.ResponseConnectAccountCallCompleted.ToString())
+                {
+                    ResponseConnectAccountCallCompletedEvent responseConnectAccountCallCompletedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseConnectAccountCallCompletedEvent>(jo.ToString());
+                    return CreateResponseConnectAccountCallCompleted(responseConnectAccountCallCompletedEvent);
+                }
                 if (discriminator == ResponseStreamingEventType.ResponseToolSearchCallInProgress.ToString())
                 {
                     ResponseToolSearchCallInProgressEvent responseToolSearchCallInProgressEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseToolSearchCallInProgressEvent>(jo.ToString());
@@ -2423,6 +2473,18 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.ResponseBrowserCallCompletedEvent != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseBrowserCallCompletedEvent));
+                    return;
+                }
+
+                if (res.ResponseConnectAccountCallInProgressEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseConnectAccountCallInProgressEvent));
+                    return;
+                }
+
+                if (res.ResponseConnectAccountCallCompletedEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseConnectAccountCallCompletedEvent));
                     return;
                 }
 

@@ -209,6 +209,14 @@ func (c *CreateResponseResponseBody) GetDataResponseBrowserCallCompleted() *comp
 	return c.GetData().ResponseBrowserCallCompletedEvent
 }
 
+func (c *CreateResponseResponseBody) GetDataResponseConnectAccountCallInProgress() *components.ResponseConnectAccountCallInProgressEvent {
+	return c.GetData().ResponseConnectAccountCallInProgressEvent
+}
+
+func (c *CreateResponseResponseBody) GetDataResponseConnectAccountCallCompleted() *components.ResponseConnectAccountCallCompletedEvent {
+	return c.GetData().ResponseConnectAccountCallCompletedEvent
+}
+
 func (c *CreateResponseResponseBody) GetDataResponseToolSearchCallInProgress() *components.ResponseToolSearchCallInProgressEvent {
 	return c.GetData().ResponseToolSearchCallInProgressEvent
 }

@@ -62,6 +62,14 @@ from .responsecompletedevent import (
     ResponseCompletedEvent,
     ResponseCompletedEventTypedDict,
 )
+from .responseconnectaccountcallcompletedevent import (
+    ResponseConnectAccountCallCompletedEvent,
+    ResponseConnectAccountCallCompletedEventTypedDict,
+)
+from .responseconnectaccountcallinprogressevent import (
+    ResponseConnectAccountCallInProgressEvent,
+    ResponseConnectAccountCallInProgressEventTypedDict,
+)
 from .responsecontentpartaddedevent import (
     ResponseContentPartAddedEvent,
     ResponseContentPartAddedEventTypedDict,
@@ -358,7 +366,7 @@ ResponseStreamingEventTypedDict = TypeAliasType(
         ResponseToolSearchCallSearchingEventTypedDict,
         ResponseOutputItemAddedEventTypedDict,
         ResponseToolSearchCallInProgressEventTypedDict,
-        ResponseReadFileCallCompletedEventTypedDict,
+        ResponseMCPCallArgumentsDoneEventTypedDict,
         ResponseApprovalCallInProgressEventTypedDict,
         ResponseSleepCallSleepingEventTypedDict,
         ResponseApprovalCallCompletedEventTypedDict,
@@ -368,6 +376,8 @@ ResponseStreamingEventTypedDict = TypeAliasType(
         ResponseMessageCallCompletedEventTypedDict,
         ResponseBrowserCallInProgressEventTypedDict,
         ResponseBrowserCallCompletedEventTypedDict,
+        ResponseConnectAccountCallInProgressEventTypedDict,
+        ResponseConnectAccountCallCompletedEventTypedDict,
         ResponseSleepCallInProgressEventTypedDict,
         ResponseHistoryCallCompletedEventTypedDict,
         ResponseToolSearchCallCompletedEventTypedDict,
@@ -383,7 +393,7 @@ ResponseStreamingEventTypedDict = TypeAliasType(
         ResponseImageGenerationCallFailedEventTypedDict,
         ResponseCodeInterpreterCallCodeDeltaEventTypedDict,
         ResponseMCPCallArgumentsDeltaEventTypedDict,
-        ResponseMCPCallArgumentsDoneEventTypedDict,
+        ResponseReadFileCallCompletedEventTypedDict,
         ResponseWebSearchCallCompletedEventTypedDict,
         ResponseWebSearchCallInProgressEventTypedDict,
         ResponseFileSearchCallFailedEventTypedDict,
@@ -465,6 +475,8 @@ _RESPONSE_STREAMING_EVENT_VARIANTS: dict[str, Any] = {
     "response.message_call.completed": ResponseMessageCallCompletedEvent,
     "response.browser_call.in_progress": ResponseBrowserCallInProgressEvent,
     "response.browser_call.completed": ResponseBrowserCallCompletedEvent,
+    "response.connect_account_call.in_progress": ResponseConnectAccountCallInProgressEvent,
+    "response.connect_account_call.completed": ResponseConnectAccountCallCompletedEvent,
     "response.tool_search_call.in_progress": ResponseToolSearchCallInProgressEvent,
     "response.tool_search_call.searching": ResponseToolSearchCallSearchingEvent,
     "response.tool_search_call.completed": ResponseToolSearchCallCompletedEvent,
@@ -552,6 +564,8 @@ ResponseStreamingEvent = Annotated[
         ResponseMessageCallCompletedEvent,
         ResponseBrowserCallInProgressEvent,
         ResponseBrowserCallCompletedEvent,
+        ResponseConnectAccountCallInProgressEvent,
+        ResponseConnectAccountCallCompletedEvent,
         ResponseToolSearchCallInProgressEvent,
         ResponseToolSearchCallSearchingEvent,
         ResponseToolSearchCallCompletedEvent,

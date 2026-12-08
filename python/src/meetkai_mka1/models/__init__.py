@@ -6231,6 +6231,16 @@ if TYPE_CHECKING:
         ResponseCompletedEvent,
         ResponseCompletedEventTypedDict,
     )
+    from .responseconnectaccountcallcompletedevent import (
+        ResponseConnectAccountCallCompletedEvent,
+        ResponseConnectAccountCallCompletedEventTypedDict,
+    )
+    from .responseconnectaccountcallinprogressevent import (
+        ResponseConnectAccountCallInProgressEvent,
+        ResponseConnectAccountCallInProgressEventArgs,
+        ResponseConnectAccountCallInProgressEventArgsTypedDict,
+        ResponseConnectAccountCallInProgressEventTypedDict,
+    )
     from .responsecontentpartaddedevent import (
         ResponseContentPartAddedEvent,
         ResponseContentPartAddedEventPart,
@@ -13177,6 +13187,12 @@ __all__ = [
     "ResponseCompactionItemWithIDTypedDict",
     "ResponseCompletedEvent",
     "ResponseCompletedEventTypedDict",
+    "ResponseConnectAccountCallCompletedEvent",
+    "ResponseConnectAccountCallCompletedEventTypedDict",
+    "ResponseConnectAccountCallInProgressEvent",
+    "ResponseConnectAccountCallInProgressEventArgs",
+    "ResponseConnectAccountCallInProgressEventArgsTypedDict",
+    "ResponseConnectAccountCallInProgressEventTypedDict",
     "ResponseContentPartAddedEvent",
     "ResponseContentPartAddedEventPart",
     "ResponseContentPartAddedEventPartTypedDict",
@@ -19624,6 +19640,12 @@ _dynamic_imports: dict[str, str] = {
     "ResponseCompactionItemWithIDTypedDict": ".responsecompactionitemwithid",
     "ResponseCompletedEvent": ".responsecompletedevent",
     "ResponseCompletedEventTypedDict": ".responsecompletedevent",
+    "ResponseConnectAccountCallCompletedEvent": ".responseconnectaccountcallcompletedevent",
+    "ResponseConnectAccountCallCompletedEventTypedDict": ".responseconnectaccountcallcompletedevent",
+    "ResponseConnectAccountCallInProgressEvent": ".responseconnectaccountcallinprogressevent",
+    "ResponseConnectAccountCallInProgressEventArgs": ".responseconnectaccountcallinprogressevent",
+    "ResponseConnectAccountCallInProgressEventArgsTypedDict": ".responseconnectaccountcallinprogressevent",
+    "ResponseConnectAccountCallInProgressEventTypedDict": ".responseconnectaccountcallinprogressevent",
     "ResponseContentPartAddedEvent": ".responsecontentpartaddedevent",
     "ResponseContentPartAddedEventPart": ".responsecontentpartaddedevent",
     "ResponseContentPartAddedEventPartTypedDict": ".responsecontentpartaddedevent",
