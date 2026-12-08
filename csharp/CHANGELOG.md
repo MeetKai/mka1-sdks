@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.21.1 — 2026-12-08
+No SDK method changes.
+
 ## v0.21.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `Sdk.Llm.McpVault.CreateServer()`: `request.body.Oauth` Changed

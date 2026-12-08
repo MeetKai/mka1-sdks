@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.20.1 — 2026-12-08
+No SDK method changes.
+
 ## v0.20.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `sdk.llm.mcp_vault.create_server()`: `request.oauth` Changed
