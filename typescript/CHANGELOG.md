@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.64.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `sdk.llm.mcpVault.createServer()`: `request.createMcpServerRequest.oauth` Changed
+* `sdk.llm.mcpVault.updateServer()`: `request.updateMcpServerRequest.oauth` Changed
+### Other changes
+* `sdk.llm.mcpVault.createServer()`: `response` Changed
+* `sdk.llm.mcpVault.updateServer()`: `response` Changed
+* `sdk.llm.evals.updateSuite()`: Added
+* `sdk.llm.mcpVault.listServers()`: `response.data[]` Changed
+* `sdk.llm.mcpVault.getServer()`: `response` Changed
+
 ## v0.63.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `sdk.computeServices.createService()`:

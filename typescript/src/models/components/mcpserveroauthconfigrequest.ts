@@ -15,6 +15,10 @@ import {
 
 export type McpServerOAuthConfigRequest = {
   /**
+   * Optional. A client entered by hand; see the "auto" form for automatic registration.
+   */
+  type?: "manual" | undefined;
+  /**
    * Authorization endpoint the end user's browser is sent to. Never called by the gateway.
    */
   authorizationUrl: string;
@@ -24,7 +28,7 @@ export type McpServerOAuthConfigRequest = {
   tokenUrl: string;
   clientId: string;
   /**
-   * Write-only. Omit on update to keep the stored secret; null clears it.
+   * Write-only. Omit on update to keep the stored secret, which applies only when client_id is unchanged and the stored client was entered by hand (not automatically registered); null clears it.
    */
   clientSecret?: string | null | undefined;
   scopes?: Array<string> | undefined;
@@ -39,6 +43,7 @@ export const McpServerOAuthConfigRequest$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    type: z.literal("manual").optional(),
     authorization_url: z.string(),
     token_url: z.string(),
     client_id: z.string(),
@@ -60,6 +65,7 @@ export const McpServerOAuthConfigRequest$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type McpServerOAuthConfigRequest$Outbound = {
+  type?: "manual" | undefined;
   authorization_url: string;
   token_url: string;
   client_id: string;
@@ -76,6 +82,7 @@ export const McpServerOAuthConfigRequest$outboundSchema: z.ZodType<
   McpServerOAuthConfigRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    type: z.literal("manual").optional(),
     authorizationUrl: z.string(),
     tokenUrl: z.string(),
     clientId: z.string(),

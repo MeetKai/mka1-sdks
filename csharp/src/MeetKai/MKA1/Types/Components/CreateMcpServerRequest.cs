@@ -43,7 +43,7 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("shared_with_end_users")]
         public bool? SharedWithEndUsers { get; set; } = false;
 
-        [JsonProperty("oauth")]
-        public McpServerOAuthConfigRequest? Oauth { get; set; } = null;
+        [JsonProperty("oauth", NullValueHandling = NullValueHandling.Include)]
+        public McpServerOAuthRequest? Oauth { get; set; } = null;
     }
 }

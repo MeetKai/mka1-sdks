@@ -3,7 +3,7 @@
 from .basesdk import BaseSDK
 from meetkai_mka1 import errors, models as models_, utils
 from meetkai_mka1._hooks import HookContext
-from meetkai_mka1.types import OptionalNullable, UNSET
+from meetkai_mka1.types import Nullable, OptionalNullable, UNSET
 from meetkai_mka1.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Union
 
@@ -5385,6 +5385,236 @@ class Evals(BaseSDK):
                 config=self.sdk_configuration,
                 base_url=base_url or "",
                 operation_id="getEvalSuite",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.EvalSuiteObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_suite(
+        self,
+        *,
+        suite_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
+        metadata: Optional[Mapping[str, Nullable[str]]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.EvalSuiteObject:
+        r"""Update an eval suite
+
+        Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param suite_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name:
+        :param description: Send null to clear the description.
+        :param metadata: Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.UpdateEvalSuiteRequestRequest(
+            suite_id=suite_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.UpdateEvalSuiteRequest(
+                name=name,
+                description=description,
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, Nullable[str]]]),
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/api/v1/llm/evals/suites/{suite_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.UpdateEvalSuiteRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateEvalSuite",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Evals"],
+                extensions={
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "user",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models_.EvalSuiteObject, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_suite_async(
+        self,
+        *,
+        suite_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
+        metadata: Optional[Mapping[str, Nullable[str]]] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models_.EvalSuiteObject:
+        r"""Update an eval suite
+
+        Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param suite_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name:
+        :param description: Send null to clear the description.
+        :param metadata: Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models_.UpdateEvalSuiteRequestRequest(
+            suite_id=suite_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models_.UpdateEvalSuiteRequest(
+                name=name,
+                description=description,
+                metadata=utils.unmarshal(metadata, Optional[Dict[str, Nullable[str]]]),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/api/v1/llm/evals/suites/{suite_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models_.UpdateEvalSuiteRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateEvalSuite",
                 oauth2_scopes=None,
                 security_source=self.sdk_configuration.security,
                 tags=["Evals"],

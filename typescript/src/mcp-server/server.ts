@@ -351,6 +351,7 @@ import { tool$llmEvalsTriggerSchedule } from "./tools/llmEvalsTriggerSchedule.js
 import { tool$llmEvalsUpdateQualityDriftAlert } from "./tools/llmEvalsUpdateQualityDriftAlert.js";
 import { tool$llmEvalsUpdateQualityMonitor } from "./tools/llmEvalsUpdateQualityMonitor.js";
 import { tool$llmEvalsUpdateSchedule } from "./tools/llmEvalsUpdateSchedule.js";
+import { tool$llmEvalsUpdateSuite } from "./tools/llmEvalsUpdateSuite.js";
 import { tool$llmEvalsUploadSampleTrajectory } from "./tools/llmEvalsUploadSampleTrajectory.js";
 import { tool$llmExtractCreateSchema } from "./tools/llmExtractCreateSchema.js";
 import { tool$llmExtractDeleteSchema } from "./tools/llmExtractDeleteSchema.js";
@@ -668,7 +669,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.63.0",
+    version: "0.64.0",
   });
 
   const client = new SDKCore({
@@ -948,6 +949,7 @@ export function createMCPServer(deps: {
   tool(tool$llmEvalsCreateSuite);
   tool(tool$llmEvalsListSuites);
   tool(tool$llmEvalsGetSuite);
+  tool(tool$llmEvalsUpdateSuite);
   tool(tool$llmEvalsDeleteSuite);
   tool(tool$llmEvalsCreateSuiteVersion);
   tool(tool$llmEvalsListSuiteVersions);

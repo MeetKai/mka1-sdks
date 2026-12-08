@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.20.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `sdk.llm.mcp_vault.create_server()`: `request.oauth` Changed
+* `sdk.llm.mcp_vault.update_server()`: `request.oauth` Changed
+### Other changes
+* `sdk.llm.mcp_vault.create_server()`: `response` Changed
+* `sdk.llm.mcp_vault.update_server()`: `response` Changed
+* `sdk.llm.evals.update_suite()`: Added
+* `sdk.llm.mcp_vault.list_servers()`: `response.data[]` Changed
+* `sdk.llm.mcp_vault.get_server()`: `response` Changed
+
 ## v0.19.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `sdk.compute_services.create_service()`:

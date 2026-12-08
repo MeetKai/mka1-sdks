@@ -3,10 +3,7 @@
 from __future__ import annotations
 from .mcpallowedtools_union import MCPAllowedToolsUnion, MCPAllowedToolsUnionTypedDict
 from .mcprequireapproval import MCPRequireApproval
-from .mcpserveroauthconfigrequest import (
-    McpServerOAuthConfigRequest,
-    McpServerOAuthConfigRequestTypedDict,
-)
+from .mcpserveroauthrequest import McpServerOAuthRequest, McpServerOAuthRequestTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -32,7 +29,7 @@ class CreateMcpServerRequestTypedDict(TypedDict):
     metadata: NotRequired[Dict[str, Any]]
     shared_with_end_users: NotRequired[bool]
     r"""Let the end users this server's owner calls on behalf of use it, each with their own credentials. Off by default. Never put secrets in server_url of a shared server."""
-    oauth: NotRequired[Nullable[McpServerOAuthConfigRequestTypedDict]]
+    oauth: NotRequired[Nullable[McpServerOAuthRequestTypedDict]]
 
 
 class CreateMcpServerRequest(BaseModel):
@@ -53,7 +50,7 @@ class CreateMcpServerRequest(BaseModel):
     shared_with_end_users: Optional[bool] = False
     r"""Let the end users this server's owner calls on behalf of use it, each with their own credentials. Off by default. Never put secrets in server_url of a shared server."""
 
-    oauth: OptionalNullable[McpServerOAuthConfigRequest] = UNSET
+    oauth: OptionalNullable[McpServerOAuthRequest] = UNSET
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

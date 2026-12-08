@@ -48,7 +48,7 @@ export type LlmMcpVaultCreateServerMutationError =
  * Create MCP server
  *
  * @remarks
- * Creates a user-owned MCP server configuration, optionally shared with the end users the owner calls on behalf of and with the OAuth client they connect through. Secret credentials are stored separately; the OAuth client secret is write-only.
+ * Creates a user-owned MCP server configuration, optionally shared with the end users the owner calls on behalf of and with the OAuth client they connect through. Secret credentials are stored separately; the OAuth client secret is write-only. With `oauth: {"type": "auto"}` the gateway discovers the server's OAuth provider and registers its own client there (RFC 7591), so only server_url is needed; it answers 422 when the server does not support that and 502 when the provider fails.
  */
 export function useLlmMcpVaultCreateServerMutation(
   options?: MutationHookOptions<

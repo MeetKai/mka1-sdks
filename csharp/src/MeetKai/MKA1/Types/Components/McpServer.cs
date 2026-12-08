@@ -32,6 +32,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("server_url")]
         public string ServerUrl { get; set; } = default!;
 
+        /// <summary>
+        /// The host of server_url, for telling end users who uses their account: with OAuth, their account at oauth.issuer is used by this host.
+        /// </summary>
+        [JsonProperty("server_host")]
+        public string ServerHost { get; set; } = default!;
+
         [JsonProperty("server_description", NullValueHandling = NullValueHandling.Include)]
         public string? ServerDescription { get; set; }
 

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: a89a1abc217b0117fca222908819bc33
+  docChecksum: 9f2d3760c659eaead0b0a0e1ab93a4da
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.63.0
-  configChecksum: 051efce60bc3f347b5092051cd9da8df
+  releaseVersion: 0.64.0
+  configChecksum: 93e7bddf21ab3f243b37a450319bc137
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 8b1a7bcf-f275-4dbd-950c-f86a6b08a1be
-  pristine_commit_hash: e9b809d6eb47918bd7996596a155b2d25c1d2f45
-  pristine_tree_hash: 78902609dbf86ac78a7db4ec0fd9c49134d4c2a5
+  generation_id: 381a1575-3360-4390-8d2f-6682623b831c
+  pristine_commit_hash: e9eda0ed1768830e49aed59ecb1ba1e77d5e3c0b
+  pristine_tree_hash: 792c835198a1b148ea1003b29f18c4d325014df6
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -91,12 +91,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:2d6cb04102a04fbb7ae3f9f9e2aa6550b1e44c0d
-    pristine_git_object: f723c3c5496e1699f4647cab5bbd731ad3251bfb
+    last_write_checksum: sha1:8fea36dfd7a8ba4bf34e73513cf4fa71f56fc27b
+    pristine_git_object: 47ab021ff51c37544bd9cf60c01d63223026b9f2
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:82a8896f01fffafd177e7451004c399661920ff3
-    pristine_git_object: 53e42c0df2cc890db352d9fc88d8f1e893d2f90b
+    last_write_checksum: sha1:632c5dd6814db658a19b4a76c964ee228d9f079e
+    pristine_git_object: 81061ea5e185febaa41301c9c3175527cb84a89a
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -1577,6 +1577,10 @@ trackedFiles:
     id: 18475cf562c1
     last_write_checksum: sha1:4cbb746249e1e1eddf50ac090bc33611904e39ad
     pristine_git_object: e6ffc48618bc271ce9953527789f1a421313373f
+  src/funcs/llmEvalsUpdateSuite.ts:
+    id: ca44d610c66e
+    last_write_checksum: sha1:c590a8c1d6791cd1224b183f7e134f801e580c34
+    pristine_git_object: a451f865615133fd00edca5e0d85d26e8ef486c8
   src/funcs/llmEvalsUploadSampleTrajectory.ts:
     id: af5e6dd8043d
     last_write_checksum: sha1:fad3d0bc1a9f5ffa82b7d930755d5717732537b9
@@ -1823,8 +1827,8 @@ trackedFiles:
     pristine_git_object: 3c7375869483a059cb8a9fcf9e14b0eb1039e30d
   src/funcs/llmMcpVaultCreateServer.ts:
     id: 46167d88b50e
-    last_write_checksum: sha1:8d14857a2e0298623609a9a021aa07a4af3d7456
-    pristine_git_object: eb958d70a48a9b2c7b30093acf678e97e8c1dc15
+    last_write_checksum: sha1:18d7bf91af90d76a59e04be0df512bf85209581d
+    pristine_git_object: 63a78330b944909bf97d910b8096c6bf46557af7
   src/funcs/llmMcpVaultDeleteCredential.ts:
     id: ce19de5c6cd3
     last_write_checksum: sha1:9fc5a437effc0c40536a81c9c180157e5746b3bc
@@ -1851,8 +1855,8 @@ trackedFiles:
     pristine_git_object: 603bee7a800aac590daf2edd8fe792f0c60bd967
   src/funcs/llmMcpVaultUpdateServer.ts:
     id: 010e3f43fe6f
-    last_write_checksum: sha1:c196dfa56d1eca20883ff27435b424df8a69030d
-    pristine_git_object: c7fde3af0bc46bcde87b83c59718a87f3b6e7b9d
+    last_write_checksum: sha1:034413b8e3c8e6cf37f63c719f411acd5a65cc3d
+    pristine_git_object: adc412a61966b9fd9bddd5526b0df2955d924a0e
   src/funcs/llmMemoryStoresCreate.ts:
     id: d32f06d73cda
     last_write_checksum: sha1:a9507a1bf81fdfc6a3cb19fb46b65271d13008d5
@@ -2835,8 +2839,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:f6869032abe4ef032f6c08f7504337113c6be4e2
-    pristine_git_object: 6247621d46cac98f26db05485a098a1f810a8be2
+    last_write_checksum: sha1:77c516acba4e29e96e8c09ed4d12b2b5d323fbfb
+    pristine_git_object: 5f031ad20a73bd578d2fa0a52300171cd4f3774b
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2911,8 +2915,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:a7575b4667df075588fd71cde780b23dc46e92e4
-    pristine_git_object: da92e6febb716a407eb18f9eb838237f31ba35e5
+    last_write_checksum: sha1:fc31274db1a5e33b755ac83780a9acd139e28c6a
+    pristine_git_object: f16c2d71462e7513e3962083f24fdb7f6a7d46e0
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2927,8 +2931,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:cdbe4df596656d9533342b9c5e613cb72f0925a4
-    pristine_git_object: 52f066ed7d4445709301d52809333fcb42cf7323
+    last_write_checksum: sha1:018acc5494ba4b59aa24b2c90b1275819a170a6c
+    pristine_git_object: 7086d239e84ce081f534b2886fbf21d3aa9e92a2
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -4289,6 +4293,10 @@ trackedFiles:
     id: bd1ff645bc0b
     last_write_checksum: sha1:2f21b17654f2bc41bdd6c3f369a2d1f4a3649e40
     pristine_git_object: 84b8c921b26ae65258b79fc8291552a2f0c868bc
+  src/mcp-server/tools/llmEvalsUpdateSuite.ts:
+    id: 7cf7e504f3b5
+    last_write_checksum: sha1:6025b38a0261cb550ea273c5fd20e46d1c323033
+    pristine_git_object: 900229dadf9e63f6c46ac69d29d75bc54da974bf
   src/mcp-server/tools/llmEvalsUploadSampleTrajectory.ts:
     id: dd88227e3276
     last_write_checksum: sha1:8fa187c3e6c62c75104a9e7e9e630cbfe5c90824
@@ -4535,8 +4543,8 @@ trackedFiles:
     pristine_git_object: 762791ee965a7dcbf4a7b620891c0aff51565eb0
   src/mcp-server/tools/llmMcpVaultCreateServer.ts:
     id: 8d24a5061ba2
-    last_write_checksum: sha1:3b54948cb7889ca1f6ec21832e7cc70b42773138
-    pristine_git_object: e389ecd4b41ea7a92c8845b6005be3b24727d381
+    last_write_checksum: sha1:de50233e8964904e12a9c1567f8ccae1bd3560e3
+    pristine_git_object: 7082f636ef2d2676fbd69f1721def95f1da48173
   src/mcp-server/tools/llmMcpVaultDeleteCredential.ts:
     id: e977668c6183
     last_write_checksum: sha1:33b3cf4804f0af53a4116d684cef5ea403a17c6a
@@ -4563,8 +4571,8 @@ trackedFiles:
     pristine_git_object: b213a67dc69c81599c10beb6c1b02f157d4ccc88
   src/mcp-server/tools/llmMcpVaultUpdateServer.ts:
     id: 9d73aca7279f
-    last_write_checksum: sha1:131fe3cd03f89c994193dec2857aeea3a4338a10
-    pristine_git_object: b77470f6e4fb2d75a5bae7fea44fb31140401f7e
+    last_write_checksum: sha1:f87b49d6da58d52bf1ea7a341b455e6c3526c1c5
+    pristine_git_object: 3815bef2cbcfa115a0f73839d161318eedccddeb
   src/mcp-server/tools/llmMemoryStoresCreate.ts:
     id: edac9a41ba83
     last_write_checksum: sha1:52b4528332478508af16869b2003dd86c72d3978
@@ -6539,8 +6547,8 @@ trackedFiles:
     pristine_git_object: 3a72c14eac1768b50e6290f8ea0f1b2223185c90
   src/models/components/createmcpserverrequest.ts:
     id: 4ad9f822a6d8
-    last_write_checksum: sha1:5c8c0a1379ee281bac014a3a4cfdb2047cdcdda7
-    pristine_git_object: 67deb68bc9623e6f021f03cbdb50f8c9172ae169
+    last_write_checksum: sha1:5ec01f37bf1fafce5a1d6e89182e2acf4b64ccff
+    pristine_git_object: 086cf8682c453c1469c5661e6b0f3f2f5c137d22
   src/models/components/creatememoryentryrequest.ts:
     id: ef9809704b65
     last_write_checksum: sha1:a83412d0a53cc1c1f1bec511918afb53a667be2c
@@ -7563,8 +7571,8 @@ trackedFiles:
     pristine_git_object: e65e585ecd91aaadf7c225cfe499f34924b4e56b
   src/models/components/index.ts:
     id: 0aa842dce54d
-    last_write_checksum: sha1:9fc6635fe3d6070e287322fb848ecd7ac157b10b
-    pristine_git_object: 0470154f9d0e84b48cabd5d5ae74815e6ab9561d
+    last_write_checksum: sha1:a6ed27a417c7c1f599b0edbd8a07268fdb685b24
+    pristine_git_object: bca5fab15c8300c04e29fde0f592d2c063146a7a
   src/models/components/inferencemetricsreport.ts:
     id: 8beea85186cc
     last_write_checksum: sha1:00b794fc1832a8de5316af95152917c2d435d8e3
@@ -7903,20 +7911,28 @@ trackedFiles:
     pristine_git_object: 3a4d3308455f07992f0026dbf1753f621c424509
   src/models/components/mcpserver.ts:
     id: 6c0ac2096a2f
-    last_write_checksum: sha1:834e2168883c4cd4f027188a0f4f2fd46895e9a3
-    pristine_git_object: e6a1dd802b7408c41c2a4a89dea64d7119d4922b
+    last_write_checksum: sha1:35d0d019e830f72fcc1bbeb0d8f82d993fc4037b
+    pristine_git_object: 6b542f2faa0a1136644e1cf376ed8beb7c884a2a
   src/models/components/mcpserverlist.ts:
     id: f993da385189
     last_write_checksum: sha1:2267acfa506ad6ec0abd9e9fe525aa87d369f9db
     pristine_git_object: efa01c234bedbebfea5e4b0384cc6c7790646749
+  src/models/components/mcpserveroauthautoconfigrequest.ts:
+    id: ff2f28345d30
+    last_write_checksum: sha1:336f41323e9de78986e13549a76e03edfe98e2b5
+    pristine_git_object: 70a85d124fff63d3cf5f57be8176da6c37930ca3
   src/models/components/mcpserveroauthconfig.ts:
     id: 384d9fe3ca98
-    last_write_checksum: sha1:a25b200f74ca64220f58e30288def8522f371884
-    pristine_git_object: e7aa07a23dc083bf439a3f22e9143553f24cb6fb
+    last_write_checksum: sha1:8c25a0ef593341e5ac2b5db82f61990de21be6d8
+    pristine_git_object: 5e4a9baaee7416104dae307e4a7c795c7583c522
   src/models/components/mcpserveroauthconfigrequest.ts:
     id: 754ffdd2d001
-    last_write_checksum: sha1:9887a0d66b5844b25da267dd9190e7b12a139dcb
-    pristine_git_object: 1b3afee2989eb874d9f7d31d35072f677c29d8cd
+    last_write_checksum: sha1:ed328df7b7cc2635de4de83d794c6e2c254a8e69
+    pristine_git_object: 9615525c67c030d01954495ffe66deacf086057c
+  src/models/components/mcpserveroauthrequest.ts:
+    id: 5c393d80b63e
+    last_write_checksum: sha1:a0f80b3fd03c84b268ceae21ab907c8bcdcf71b7
+    pristine_git_object: 5acd3cb9a3e969dea8749549daaca0a10d7b3bdd
   src/models/components/mcpservertest.ts:
     id: edd8e796214c
     last_write_checksum: sha1:1ff6cb4b78cab16a69fff997350bc1cdd0e8ad5f
@@ -9505,6 +9521,10 @@ trackedFiles:
     id: 3c547a70cfd3
     last_write_checksum: sha1:12c336bb68f8a77358446a0a73f51d82dbcd9500
     pristine_git_object: 0058e2725cce972ebddbb5c0cc010d1225c3be67
+  src/models/components/updateevalsuiterequest.ts:
+    id: eac03a52624c
+    last_write_checksum: sha1:1f51dad31a4effc84782ca8913f44dceb7932e6b
+    pristine_git_object: d8f6f9fb01947f0da6cb9505f98e9a8f40581433
   src/models/components/updatefeedbackresponse.ts:
     id: ab9500f38adc
     last_write_checksum: sha1:76c79b63111b27a9ac52ecfdefbf755279446e57
@@ -9523,8 +9543,8 @@ trackedFiles:
     pristine_git_object: 5281d43860d44d560a8d2098d577840e232bac92
   src/models/components/updatemcpserverrequest.ts:
     id: b05e1ddef955
-    last_write_checksum: sha1:e502369937caff24a59193dba5949005dbc2d369
-    pristine_git_object: da23f4c2c800dae7edce16f9b8dade1b721dfe14
+    last_write_checksum: sha1:f4442b990a8fe9bcdb77a08b20a93095a11b477d
+    pristine_git_object: 52f467fbf84457f20bd03fd2c1eb8f50b86ddb90
   src/models/components/updatememoryentryrequest.ts:
     id: 8230541c2e3d
     last_write_checksum: sha1:c1572d86c932951232f027d058542924174aada4
@@ -11691,8 +11711,8 @@ trackedFiles:
     pristine_git_object: 16576cdd8d2843cf7e056edfa06c44fc38bb81e5
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:ab93e2a934ce516869376a2bd2e7a1728accb0c1
-    pristine_git_object: 803216ea2d180088cba2c67ea756f9deda440eb6
+    last_write_checksum: sha1:48a9e4b3507e44ba022b14ecab7a604b2505f794
+    pristine_git_object: db57f9cff527efa6341dfd215cc24e5205932867
   src/models/operations/inviteclusterorgmembers.ts:
     id: fa38bd0dbee8
     last_write_checksum: sha1:d27ebc30bb0f45d27017a7b1401d13f5bd63aa12
@@ -12681,6 +12701,10 @@ trackedFiles:
     id: 2a940b557d35
     last_write_checksum: sha1:91a8223c9b73e9d1beb61d53aa9dd93139cb4849
     pristine_git_object: 7c384cbd4d24c75d46ad61d0854015d9443eef1d
+  src/models/operations/updateevalsuite.ts:
+    id: 39729d53be2a
+    last_write_checksum: sha1:be791f71ccd83aa12206f582044fa1d14a33c9a7
+    pristine_git_object: 30e317356a86cc1de01c25238e5ede3b8c5bb8e1
   src/models/operations/updateextractschema.ts:
     id: 9dd6deac652e
     last_write_checksum: sha1:3e177b7ef929e92be6d43f00607720353ff00d83
@@ -14543,8 +14567,8 @@ trackedFiles:
     pristine_git_object: 6e664d3fa1150796438e89c363280d143c903b28
   src/react-query/index.ts:
     id: 9e975471aa65
-    last_write_checksum: sha1:75b2ed47e39a2f5233a80f75cb1a2e2971d3dc70
-    pristine_git_object: 6538b0a25a7af9bc91c92a0dc0c878ce3acf51bb
+    last_write_checksum: sha1:7ced9c41c6c0b5eb82af5f2310a80a87acd82e73
+    pristine_git_object: 200ba56ea8f5611fb2ffc86950f128bdd869419d
   src/react-query/llmAudioTranscribe.ts:
     id: a6abde21a9cf
     last_write_checksum: sha1:1a7e3e4da591bb5ae7aa3080e93c600dbf2bdd0e
@@ -15017,6 +15041,10 @@ trackedFiles:
     id: 851f6f8e318c
     last_write_checksum: sha1:d8e7bb31b8dcd30e5eca5d8838fbe2fb4c4426d0
     pristine_git_object: 9a156b114e08af5d7dc991b4cf530b40895156ee
+  src/react-query/llmEvalsUpdateSuite.ts:
+    id: f972a88928c7
+    last_write_checksum: sha1:7d24b059ef355e522a14c8410afc573f38b9ca9c
+    pristine_git_object: 2e082f558fa0d02eb3afde032a28008812e1784c
   src/react-query/llmEvalsUploadSampleTrajectory.ts:
     id: c8274fbf97b7
     last_write_checksum: sha1:112ce0f4d7be5ce1790571170413f040715d470f
@@ -15367,8 +15395,8 @@ trackedFiles:
     pristine_git_object: 19aa1ce654aa767c8e0ef174d8736eae176f44fb
   src/react-query/llmMcpVaultCreateServer.ts:
     id: 0e44c5094d13
-    last_write_checksum: sha1:446043816f30cf231793513135556207928f6bf3
-    pristine_git_object: bc7ab5511948b3b907d35a3513cdefc294917b0a
+    last_write_checksum: sha1:2c84d34a35512b10903936286828cb0e61ee5882
+    pristine_git_object: 546494563e8ee3580079799a8b59c3d64ef98ee8
   src/react-query/llmMcpVaultDeleteCredential.ts:
     id: 7386bdd760eb
     last_write_checksum: sha1:e15327778d5aa6262be0b7e69bc84e22df9f2bef
@@ -15407,8 +15435,8 @@ trackedFiles:
     pristine_git_object: 919b2d3fb715edcd3f49bf56222df8950542a120
   src/react-query/llmMcpVaultUpdateServer.ts:
     id: 064495233dab
-    last_write_checksum: sha1:3c11faec353be30eac725e4963e2c5debf857491
-    pristine_git_object: c5fdd7653423e15de936df97491756edb13519ad
+    last_write_checksum: sha1:08cda6a2a3e1602b2b4f1a30f61653c501c9c6d1
+    pristine_git_object: d34ec02283a118bfa26ca2bd49e702abf7d29510
   src/react-query/llmMemoryStoresCreate.ts:
     id: ee2b495eaca0
     last_write_checksum: sha1:1a8aa3da984206d74ba595e76918c2f5c703d263
@@ -17075,12 +17103,12 @@ trackedFiles:
     pristine_git_object: 771dc62454cf1fa61efd3d1541f7ca38a8a19f09
   src/sdk/evals.lazy.ts:
     id: c65797b4029d
-    last_write_checksum: sha1:7e9e68c5a760cba4ae8b6c03d7117ef09c988e04
-    pristine_git_object: 67ae116b453bed3c8452b07eeae647d5f6c9b815
+    last_write_checksum: sha1:5d4f7b70a45994ff297a33375b9e316e271b4fe3
+    pristine_git_object: 2783e876c68f49719f2d3d1f25d57b115ee3224f
   src/sdk/evals.ts:
     id: 0d54ca611368
-    last_write_checksum: sha1:6004762e467d527172ef2f99bb3315a7e856c377
-    pristine_git_object: a8a34ced0830bce4b5d2fcb0544ef94f63f4efa0
+    last_write_checksum: sha1:9aa4e4d898c739a06a2d2ca4715d54e3a8c0f070
+    pristine_git_object: a12978095b2abad08b9274ecaf059a0bbca7f15d
   src/sdk/events.lazy.ts:
     id: 0a2368b196c5
     last_write_checksum: sha1:a2c7398514e16bb6c0b1ddcb3a863a1d9efd26c0
@@ -17223,12 +17251,12 @@ trackedFiles:
     pristine_git_object: 52b9cab5a5c3ee9a5e07bc639dd4ae1a36efd6ac
   src/sdk/mcpvault.lazy.ts:
     id: 757973bb6ccb
-    last_write_checksum: sha1:60c6c20e6ed1c6e3fc98082a1466c4978855a1c0
-    pristine_git_object: a71eed6e1f0083471d0ebebcb0eb6a9d834f9e46
+    last_write_checksum: sha1:6b0c7882a449044289306b6d028b6ba28b9969b1
+    pristine_git_object: 445ab860e18b1845f7dee4553dd7cb892722d4ad
   src/sdk/mcpvault.ts:
     id: b98bbf1d4641
-    last_write_checksum: sha1:8d3f144102889a65b135997670871eb595113c89
-    pristine_git_object: c949534aa18856bd0fd957ac9dbbff2a74752b3d
+    last_write_checksum: sha1:25c1183cb9272da462928c16dc8978f5a3d897b7
+    pristine_git_object: 7ec9cb9ecb517852228411f87ead81ce5dd5fb9d
   src/sdk/memorystores.lazy.ts:
     id: eb88433b87c2
     last_write_checksum: sha1:6b37f9b638e36d0f33c46c7ed6183f3b3c32d9b6
@@ -21101,7 +21129,7 @@ examples:
         application/json: {"name": "<value>", "server_label": "<value>", "server_url": "https://happy-skeleton.org/", "shared_with_end_users": false}
       responses:
         "201":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://webbed-fold.biz", "server_description": "<value>", "allowed_tools": ["<value 1>", "<value 2>"], "require_approval": "always", "metadata": {"key": "<value>", "key1": "<value>"}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://yellowish-midwife.org", "token_url": "https://enchanting-creator.biz/", "client_id": "<id>", "has_client_secret": true, "scopes": ["<value 1>", "<value 2>"], "token_endpoint_auth_method": "client_secret_basic", "redirect_uris": ["<value 1>", "<value 2>"]}, "created_at": "2026-10-06T10:11:26.934Z", "updated_at": "2026-03-10T18:46:29.613Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://webbed-fold.biz", "server_host": "<value>", "server_description": "<value>", "allowed_tools": ["<value 1>", "<value 2>"], "require_approval": "always", "metadata": {"key": "<value>", "key1": "<value>"}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://yellowish-midwife.org", "token_url": "https://enchanting-creator.biz/", "client_id": "<id>", "has_client_secret": true, "scopes": ["<value 1>", "<value 2>"], "token_endpoint_auth_method": "client_secret_basic", "redirect_uris": ["<value 1>", "<value 2>"], "type": "manual", "issuer": "mastercard", "client_secret_expires_at": "2025-09-18T19:56:04.797Z"}, "created_at": "2026-10-06T10:11:26.934Z", "updated_at": "2026-03-10T18:46:29.613Z"}
   listMcpServers:
     speakeasy-default-list-mcp-servers:
       parameters:
@@ -21118,7 +21146,7 @@ examples:
           server_id: "mcp_srv_aa87e2b1112a455b8deabed784372198"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://uneven-abacus.info/", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://inconsequential-petticoat.net/", "token_url": "https://vague-commodity.biz", "client_id": "<id>", "has_client_secret": false, "scopes": [], "token_endpoint_auth_method": "none", "redirect_uris": ["<value 1>", "<value 2>", "<value 3>"]}, "created_at": "2024-11-15T02:20:00.317Z", "updated_at": "2026-03-02T11:38:52.907Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://uneven-abacus.info/", "server_host": "<value>", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://inconsequential-petticoat.net/", "token_url": "https://vague-commodity.biz", "client_id": "<id>", "has_client_secret": false, "scopes": [], "token_endpoint_auth_method": "none", "redirect_uris": ["<value 1>", "<value 2>", "<value 3>"], "type": "manual", "issuer": "american_express", "client_secret_expires_at": "2025-12-27T05:14:11.496Z"}, "created_at": "2024-11-15T02:20:00.317Z", "updated_at": "2026-03-02T11:38:52.907Z"}
   updateMcpServer:
     speakeasy-default-update-mcp-server:
       parameters:
@@ -21128,7 +21156,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://broken-corral.net", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {"key": "<value>"}, "shared_with_end_users": false, "oauth": null, "created_at": "2024-05-21T08:20:18.208Z", "updated_at": "2026-12-13T03:10:13.986Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://broken-corral.net", "server_host": "<value>", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {"key": "<value>"}, "shared_with_end_users": false, "oauth": null, "created_at": "2024-05-21T08:20:18.208Z", "updated_at": "2026-12-13T03:10:13.986Z"}
   deleteMcpServer:
     speakeasy-default-delete-mcp-server:
       parameters:
@@ -28424,9 +28452,19 @@ examples:
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
         "503":
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
+  updateEvalSuite:
+    speakeasy-default-update-eval-suite:
+      parameters:
+        path:
+          suite_id: "eval_suite_aa87e2b1112a455b8deabed784372198"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `sdk.computeServices.createService()`: \n  *  `request.computeResourceCreate.service.volume` **Removed** (Breaking ⚠️)\n  *  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeVolumes.deleteStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeCatalog.createComputeQuote()`: \n  *  `request.computeQuoteRequest.service.volume` **Removed** (Breaking ⚠️)\n  *  `response.priceBreakdownUsdHr` **Removed** (Breaking ⚠️)\n* `sdk.computePricing.getPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.computePricing.putPricing()`: \n  *  `request.computePricingUpdate` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeServices.listServices()`:  `response.data[].volume` **Removed** (Breaking ⚠️)\n* `sdk.computeServices.updateServiceScaling()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeVolumes.getStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeServices.getService()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeServices.terminateService()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.computeVolumes.listStandaloneVolumes()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `sdk.computeVolumes.createStandaloneVolume()`: \n  *  `request.computeStandaloneVolumeCreate` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.computeCatalog.listComputeProviders()`:  `response.data[].volumes` **Added**\n* `sdk.computeCatalog.listComputeOffers()`:  `response.data[].capabilities` **Changed**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.llm.mcpVault.createServer()`: \n  *  `request.createMcpServerRequest.oauth` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `sdk.llm.mcpVault.updateServer()`: \n  *  `request.updateMcpServerRequest.oauth` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `sdk.llm.evals.updateSuite()`: **Added**\n* `sdk.llm.mcpVault.listServers()`:  `response.data[]` **Changed**\n* `sdk.llm.mcpVault.getServer()`:  `response` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

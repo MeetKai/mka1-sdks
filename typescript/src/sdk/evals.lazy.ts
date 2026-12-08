@@ -458,6 +458,23 @@ const llmEvalsGetSuite =
       )).then((module) => module.llmEvalsGetSuite(...args).$inspect()),
     )) as typeof import("../funcs/llmEvalsGetSuite.js").llmEvalsGetSuite;
 
+let llmEvalsUpdateSuite$module:
+  | Promise<typeof import("../funcs/llmEvalsUpdateSuite.js")>
+  | undefined;
+const llmEvalsUpdateSuite =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsUpdateSuite.js").llmEvalsUpdateSuite
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsUpdateSuite$module ??= import("../funcs/llmEvalsUpdateSuite.js")
+        .catch((error: unknown) => {
+          llmEvalsUpdateSuite$module = undefined;
+          throw error;
+        })).then((module) => module.llmEvalsUpdateSuite(...args).$inspect()),
+    )) as typeof import("../funcs/llmEvalsUpdateSuite.js").llmEvalsUpdateSuite;
+
 let llmEvalsDeleteSuite$module:
   | Promise<typeof import("../funcs/llmEvalsDeleteSuite.js")>
   | undefined;
@@ -1452,6 +1469,23 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.EvalSuiteObject> {
     return unwrapAsync(llmEvalsGetSuite(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an eval suite
+   *
+   * @remarks
+   * Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+   */
+  async updateSuite(
+    request: operations.UpdateEvalSuiteRequest,
+    options?: RequestOptions,
+  ): Promise<components.EvalSuiteObject> {
+    return unwrapAsync(llmEvalsUpdateSuite(
       this,
       request,
       options,

@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Update MCP server
  *
  * @remarks
- * Partially updates a user-owned MCP server configuration. An oauth object replaces the OAuth client configuration (omit client_secret to keep the stored secret); null removes it. Setting shared_with_end_users to false revokes every end user's credential on the server.
+ * Partially updates a user-owned MCP server configuration. An oauth object replaces the OAuth client configuration (omit client_secret to keep the stored secret of the same manually entered client_id); null removes it. `{"type": "auto"}` registers a client automatically, and changing server_url or redirect_uris of an automatically registered server registers a new one; a new client revokes the server's OAuth credentials. Setting shared_with_end_users to false revokes every end user's credential on the server.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

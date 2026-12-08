@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: a89a1abc217b0117fca222908819bc33
+  docChecksum: 9f2d3760c659eaead0b0a0e1ab93a4da
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.19.0
-  configChecksum: 92a1e0ab6f843f0d3e91e711fb4c65dc
+  releaseVersion: 0.20.0
+  configChecksum: d6683d8ef004349158908b4197f1f6dc
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 3c64ea7a-0cea-4805-80fc-d9ea5db4fe76
-  pristine_commit_hash: b209757548b6569b915e8cb61029eaff6c12b459
-  pristine_tree_hash: b1fa45fad7999f3327895940fae79cbe32762cdb
+  generation_id: bc027c28-6f0b-4d10-9807-a893db156258
+  pristine_commit_hash: 74d7061829726b0c09d528c74c49b26f1804b774
+  pristine_tree_hash: 963c59948e1bf5a767da3f735099b73aca1410c9
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:73f33e95661966938c20fb70b36920e7d26c9111
-    pristine_git_object: 439533114fec17ebf7b0bc5c6a50d2d3335afbfd
+    last_write_checksum: sha1:9d94ea18aaa71925ede3120e2b769b9a6202d0ef
+    pristine_git_object: 8ddf6770c7762046dba6d66b8fe1ace567766662
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:5c8f647e4d386b0297bba2a09b3056acdf5df7b4
-    pristine_git_object: bd36761688e697fd1190d31842cf9e40817491a6
+    last_write_checksum: sha1:733b6274e185122588937e1345b168a783825e69
+    pristine_git_object: ad6d590f930968971765703d3635381748892ca8
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:36eaf0633adcb6e67c1130b5c97d36ab68319648
@@ -621,8 +621,8 @@ trackedFiles:
     pristine_git_object: 2b76d3512b7cca4023bcfb80858b4e2464d083ba
   src/meetkai_mka1/evals.py:
     id: 59fe6374fc0b
-    last_write_checksum: sha1:bd63ad22e8d0d7c7e6112200ef56fe6939d6104b
-    pristine_git_object: a0b97744c1f1a31a88b5ad496457784dd9a1f132
+    last_write_checksum: sha1:a8464442054d13babf7ce182ef1ca9f418f70b49
+    pristine_git_object: 305f2ff70645e0181ee44321a8ba31488d99d5ef
   src/meetkai_mka1/events.py:
     id: 257e377bc9a0
     last_write_checksum: sha1:920a2eafd2f2bf398025922c0ad43d8fae1835ef
@@ -725,8 +725,8 @@ trackedFiles:
     pristine_git_object: b84ed8604442fd1e023c673cb1f175d2d5800d95
   src/meetkai_mka1/mcpvault.py:
     id: 671572e7a99a
-    last_write_checksum: sha1:e5b8448190e1eac42cb6937ff3db39ad1520de39
-    pristine_git_object: 4d5d5a8b26405a12db673052a8f86a72ffdcf1da
+    last_write_checksum: sha1:4d2139c7d5595353ac8396173ea1c3164a4e11f9
+    pristine_git_object: 36c20249483d5badcb40a9c217d54c1fe63d059e
   src/meetkai_mka1/memorystores.py:
     id: 9e93c370fd01
     last_write_checksum: sha1:d04516fbb9d5ffc31c3aef361bbf95ad120f90f5
@@ -741,8 +741,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:6319547c41b7dd1f5477bd9ec83b0e96f1f2f12a
-    pristine_git_object: 9483d64fbefb272173ab987a80fd6a2bc39b8807
+    last_write_checksum: sha1:797d851b12932b92abfe25159cd9980d167e6367
+    pristine_git_object: 4769d25c3b2d51ff50bb0691c97616190c1c74b5
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -2145,8 +2145,8 @@ trackedFiles:
     pristine_git_object: cb461240376bdece02cfb9cfa2bdb016b49d6753
   src/meetkai_mka1/models/createmcpserverrequest.py:
     id: 5a4e3268294d
-    last_write_checksum: sha1:9a2ebed0fcdc1740c2974568d3b20782b7601eb2
-    pristine_git_object: fb34b168f0a6e087ccfd66a7be3acbee85a6485d
+    last_write_checksum: sha1:d61853515fa8aeebd185b4dc121f170b2ac51e4e
+    pristine_git_object: 3d29ed334fc75bd0d01c196493b19387e6af682d
   src/meetkai_mka1/models/creatememoryentryop.py:
     id: 490aa416f877
     last_write_checksum: sha1:16b7b2fe01d05a34e97fc84be46b5b962f4b2cf4
@@ -5121,20 +5121,28 @@ trackedFiles:
     pristine_git_object: 74f5f1ee3dfcd9228a5716cf31c1e808cec20bef
   src/meetkai_mka1/models/mcpserver.py:
     id: 55970a5523f0
-    last_write_checksum: sha1:ad67e3fca54521d087aa44f190e0ca53fed2cd12
-    pristine_git_object: f7c8bfd72af1b2010525267260e7c60299d284d1
+    last_write_checksum: sha1:874cfe23e61fc69229d53826a58f93bd85b12e0c
+    pristine_git_object: b948447a0af90c0acd588e1d9e9dae72833dc928
   src/meetkai_mka1/models/mcpserverlist.py:
     id: 69e8259c6a1c
     last_write_checksum: sha1:64f35532de2d9557036644da59f0c618efb65128
     pristine_git_object: 2dfd974f5d9470b5258560be564a37a9e1f009df
+  src/meetkai_mka1/models/mcpserveroauthautoconfigrequest.py:
+    id: 785dee4f9bc7
+    last_write_checksum: sha1:122c41119607ec312609199218fc8761504b3582
+    pristine_git_object: cc158a2e8a6c46bbbcf762dcab47efb1d8bc71d0
   src/meetkai_mka1/models/mcpserveroauthconfig.py:
     id: c1ac39e4afc9
-    last_write_checksum: sha1:9ac9afcec0a1a003a44bea7d0007c59c35207fad
-    pristine_git_object: 62058a9defe4f497584edde383440dd5dbd1854a
+    last_write_checksum: sha1:e9e115908af71d5673b5765e26e74152595da611
+    pristine_git_object: 376f94100c75d89bfc1f58bc1023550275a8f000
   src/meetkai_mka1/models/mcpserveroauthconfigrequest.py:
     id: bc31119c0373
-    last_write_checksum: sha1:5e44a6cf17dd2f227e398ca1971d834efb44146d
-    pristine_git_object: c9cb9cdcea67a25cfb7bbbf522691331f53a572a
+    last_write_checksum: sha1:c0248f2882fbd6be957e82413c34d74d540dcdb4
+    pristine_git_object: 272ad81eeba23e8168464d5ad07c2d1ed67c78de
+  src/meetkai_mka1/models/mcpserveroauthrequest.py:
+    id: 57ce18ddf148
+    last_write_checksum: sha1:6d0db621cdedc1d0a1b34b65096d5f39b9964da3
+    pristine_git_object: 84f871a48ba424a2246d38b1cd68217b2c3b103e
   src/meetkai_mka1/models/mcpservertest.py:
     id: 4cfeea77085f
     last_write_checksum: sha1:8cf74be9c8e671ba293df7267f08badad91869c6
@@ -7171,6 +7179,14 @@ trackedFiles:
     id: bddd0e5697d7
     last_write_checksum: sha1:12f0887531db0945354e83ad718ce0e73a94b213
     pristine_git_object: 44b597d0393eeecbcdc94268ccee0bb3654e79a1
+  src/meetkai_mka1/models/updateevalsuiteop.py:
+    id: bae9000cb981
+    last_write_checksum: sha1:e6f0c4271cb17649dd413872b5f10bb58ff2002d
+    pristine_git_object: c92deac82ba390601b2b2bd315660f826e681d53
+  src/meetkai_mka1/models/updateevalsuiterequest.py:
+    id: 642249c3782c
+    last_write_checksum: sha1:21bd1be0be6bb7d1341e6015807d67a0e769c161
+    pristine_git_object: a6667782a1b7e73b71018ad21aeb5fb467524d32
   src/meetkai_mka1/models/updateextractschemaop.py:
     id: a4426282237b
     last_write_checksum: sha1:c435eb3461edf7c7bdbc12375f033c8314334753
@@ -7221,8 +7237,8 @@ trackedFiles:
     pristine_git_object: 1aae595121538e11511b5e2eea88613311b0976e
   src/meetkai_mka1/models/updatemcpserverrequest.py:
     id: f85934fa4691
-    last_write_checksum: sha1:ff03331394be73c5bb582acc599bcb2c64f41920
-    pristine_git_object: bbacb2e78eeaf8073724a5da5284701c1424ff81
+    last_write_checksum: sha1:2a0aab307827afa7c51a4e79a56b540d7c936d1a
+    pristine_git_object: a1a039348ef798680f2dd39ac14a0bc51251f3d8
   src/meetkai_mka1/models/updatememoryentryop.py:
     id: 5b7ea7149600
     last_write_checksum: sha1:b422ff52e925e4729b9295c14655fc605e14e573
@@ -9585,7 +9601,7 @@ examples:
         application/json: {"name": "<value>", "server_label": "<value>", "server_url": "https://happy-skeleton.org/", "shared_with_end_users": false}
       responses:
         "201":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://webbed-fold.biz", "server_description": "<value>", "allowed_tools": ["<value 1>", "<value 2>"], "require_approval": "always", "metadata": {"key": "<value>", "key1": "<value>"}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://yellowish-midwife.org", "token_url": "https://enchanting-creator.biz/", "client_id": "<id>", "has_client_secret": true, "scopes": ["<value 1>", "<value 2>"], "token_endpoint_auth_method": "client_secret_basic", "redirect_uris": ["<value 1>", "<value 2>"]}, "created_at": "2026-10-06T10:11:26.934Z", "updated_at": "2026-03-10T18:46:29.613Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://webbed-fold.biz", "server_host": "<value>", "server_description": "<value>", "allowed_tools": ["<value 1>", "<value 2>"], "require_approval": "always", "metadata": {"key": "<value>", "key1": "<value>"}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://yellowish-midwife.org", "token_url": "https://enchanting-creator.biz/", "client_id": "<id>", "has_client_secret": true, "scopes": ["<value 1>", "<value 2>"], "token_endpoint_auth_method": "client_secret_basic", "redirect_uris": ["<value 1>", "<value 2>"], "type": "manual", "issuer": "mastercard", "client_secret_expires_at": "2025-09-18T19:56:04.797Z"}, "created_at": "2026-10-06T10:11:26.934Z", "updated_at": "2026-03-10T18:46:29.613Z"}
   listMcpServers:
     speakeasy-default-list-mcp-servers:
       parameters:
@@ -9602,7 +9618,7 @@ examples:
           server_id: "mcp_srv_aa87e2b1112a455b8deabed784372198"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://uneven-abacus.info/", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://inconsequential-petticoat.net/", "token_url": "https://vague-commodity.biz", "client_id": "<id>", "has_client_secret": false, "scopes": [], "token_endpoint_auth_method": "none", "redirect_uris": ["<value 1>", "<value 2>", "<value 3>"]}, "created_at": "2024-11-15T02:20:00.317Z", "updated_at": "2026-03-02T11:38:52.907Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://uneven-abacus.info/", "server_host": "<value>", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://inconsequential-petticoat.net/", "token_url": "https://vague-commodity.biz", "client_id": "<id>", "has_client_secret": false, "scopes": [], "token_endpoint_auth_method": "none", "redirect_uris": ["<value 1>", "<value 2>", "<value 3>"], "type": "manual", "issuer": "american_express", "client_secret_expires_at": "2025-12-27T05:14:11.496Z"}, "created_at": "2024-11-15T02:20:00.317Z", "updated_at": "2026-03-02T11:38:52.907Z"}
   updateMcpServer:
     speakeasy-default-update-mcp-server:
       parameters:
@@ -9612,7 +9628,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://broken-corral.net", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {"key": "<value>"}, "shared_with_end_users": false, "oauth": null, "created_at": "2024-05-21T08:20:18.208Z", "updated_at": "2026-12-13T03:10:13.986Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://broken-corral.net", "server_host": "<value>", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {"key": "<value>"}, "shared_with_end_users": false, "oauth": null, "created_at": "2024-05-21T08:20:18.208Z", "updated_at": "2026-12-13T03:10:13.986Z"}
   deleteMcpServer:
     speakeasy-default-delete-mcp-server:
       parameters:
@@ -16908,5 +16924,15 @@ examples:
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
         "503":
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
+  updateEvalSuite:
+    speakeasy-default-update-eval-suite:
+      parameters:
+        path:
+          suite_id: "eval_suite_aa87e2b1112a455b8deabed784372198"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.compute_services.create_service()`: \n  *  `request.service.volume` **Removed** (Breaking ⚠️)\n  *  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.compute_volumes.delete_standalone_volume()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.compute_catalog.create_compute_quote()`: \n  *  `request.service.volume` **Removed** (Breaking ⚠️)\n  *  `response.price_breakdown_usd_hr` **Removed** (Breaking ⚠️)\n* `sdk.compute_pricing.get_pricing()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.compute_pricing.put_pricing()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.compute_services.list_services()`:  `response.data[].volume` **Removed** (Breaking ⚠️)\n* `sdk.compute_services.update_service_scaling()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.compute_volumes.get_standalone_volume()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.compute_services.get_service()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.compute_services.terminate_service()`:  `response.volume` **Removed** (Breaking ⚠️)\n* `sdk.compute_volumes.list_standalone_volumes()`:  `response.data[]` **Changed** (Breaking ⚠️)\n* `sdk.compute_volumes.create_standalone_volume()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `sdk.compute_catalog.list_compute_providers()`:  `response.data[].volumes` **Added**\n* `sdk.compute_catalog.list_compute_offers()`:  `response.data[].capabilities` **Changed**\n"
+releaseNotes: "## Python SDK Changes:\n* `sdk.llm.mcp_vault.create_server()`: \n  *  `request.oauth` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `sdk.llm.mcp_vault.update_server()`: \n  *  `request.oauth` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `sdk.llm.evals.update_suite()`: **Added**\n* `sdk.llm.mcp_vault.list_servers()`:  `response.data[]` **Changed**\n* `sdk.llm.mcp_vault.get_server()`:  `response` **Changed**\n"

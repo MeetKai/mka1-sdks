@@ -27,6 +27,7 @@
 * [CreateSuite](#createsuite) - Create an eval suite
 * [ListSuites](#listsuites) - List eval suites
 * [GetSuite](#getsuite) - Get an eval suite
+* [UpdateSuite](#updatesuite) - Update an eval suite
 * [DeleteSuite](#deletesuite) - Delete an eval suite
 * [CreateSuiteVersion](#createsuiteversion) - Create an eval suite version
 * [ListSuiteVersions](#listsuiteversions) - List eval suite versions
@@ -1346,6 +1347,66 @@ func main() {
 ### Response
 
 **[*operations.GetEvalSuiteResponse](../../models/operations/getevalsuiteresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## UpdateSuite
+
+Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateEvalSuite" method="patch" path="/api/v1/llm/evals/suites/{suite_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.UpdateSuite(ctx, "eval_suite_aa87e2b1112a455b8deabed784372198", components.UpdateEvalSuiteRequest{
+        Name: mka1.Pointer("Multilingual QA suite"),
+        Metadata: map[string]*string{
+            "language": mka1.Pointer("es"),
+            "tag": mka1.Pointer("qa"),
+        },
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.EvalSuiteObject != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            | Example                                                                                |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |                                                                                        |
+| `suiteID`                                                                              | `string`                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    | eval_suite_aa87e2b1112a455b8deabed784372198                                            |
+| `body`                                                                                 | [components.UpdateEvalSuiteRequest](../../models/components/updateevalsuiterequest.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |                                                                                        |
+| `xOnBehalfOf`                                                                          | `*string`                                                                              | :heavy_minus_sign:                                                                     | Optional external end-user identifier forwarded by the API gateway.                    |                                                                                        |
+| `opts`                                                                                 | [][operations.Option](../../models/operations/option.md)                               | :heavy_minus_sign:                                                                     | The options for this request.                                                          |                                                                                        |
+
+### Response
+
+**[*operations.UpdateEvalSuiteResponse](../../models/operations/updateevalsuiteresponse.md), error**
 
 ### Errors
 

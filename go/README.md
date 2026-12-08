@@ -632,6 +632,7 @@ func main() {
 * [CreateSuite](docs/sdks/evals/README.md#createsuite) - Create an eval suite
 * [ListSuites](docs/sdks/evals/README.md#listsuites) - List eval suites
 * [GetSuite](docs/sdks/evals/README.md#getsuite) - Get an eval suite
+* [UpdateSuite](docs/sdks/evals/README.md#updatesuite) - Update an eval suite
 * [DeleteSuite](docs/sdks/evals/README.md#deletesuite) - Delete an eval suite
 * [CreateSuiteVersion](docs/sdks/evals/README.md#createsuiteversion) - Create an eval suite version
 * [ListSuiteVersions](docs/sdks/evals/README.md#listsuiteversions) - List eval suite versions

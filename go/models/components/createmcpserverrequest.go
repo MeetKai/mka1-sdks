@@ -16,8 +16,8 @@ type CreateMcpServerRequest struct {
 	RequireApproval   *MCPRequireApproval                                     `json:"require_approval,omitzero"`
 	Metadata          map[string]any                                          `json:"metadata,omitzero"`
 	// Let the end users this server's owner calls on behalf of use it, each with their own credentials. Off by default. Never put secrets in server_url of a shared server.
-	SharedWithEndUsers *bool                                                          `default:"false" json:"shared_with_end_users"`
-	Oauth              optionalnullable.OptionalNullable[McpServerOAuthConfigRequest] `json:"oauth,omitzero"`
+	SharedWithEndUsers *bool                                                    `default:"false" json:"shared_with_end_users"`
+	Oauth              optionalnullable.OptionalNullable[McpServerOAuthRequest] `json:"oauth,omitzero"`
 }
 
 func (c CreateMcpServerRequest) MarshalJSON() ([]byte, error) {
@@ -87,7 +87,7 @@ func (c *CreateMcpServerRequest) GetSharedWithEndUsers() *bool {
 	return c.SharedWithEndUsers
 }
 
-func (c *CreateMcpServerRequest) GetOauth() optionalnullable.OptionalNullable[McpServerOAuthConfigRequest] {
+func (c *CreateMcpServerRequest) GetOauth() optionalnullable.OptionalNullable[McpServerOAuthRequest] {
 	if c == nil {
 		return nil
 	}

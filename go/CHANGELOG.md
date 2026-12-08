@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.9.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `Sdk.Llm.McpVault.CreateServer()`: `request.Body.Oauth` Changed
+* `Sdk.Llm.McpVault.UpdateServer()`: `request.Body.Oauth` Changed
+### Other changes
+* `Sdk.Llm.McpVault.CreateServer()`: `response` Changed
+* `Sdk.Llm.McpVault.UpdateServer()`: `response` Changed
+* `Sdk.Llm.Evals.UpdateSuite()`: Added
+* `Sdk.Llm.McpVault.ListServers()`: `response.Data[]` Changed
+* `Sdk.Llm.McpVault.GetServer()`: `response` Changed
+
 ## v0.8.0 — 2026-12-08
 ### ⚠️ Breaking changes
 * `Sdk.ComputeServices.CreateService()`:

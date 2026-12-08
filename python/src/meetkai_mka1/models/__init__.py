@@ -5352,13 +5352,22 @@ if TYPE_CHECKING:
     from .mcprequireapproval import MCPRequireApproval
     from .mcpserver import McpServer, McpServerTypedDict
     from .mcpserverlist import McpServerList, McpServerListTypedDict
+    from .mcpserveroauthautoconfigrequest import (
+        McpServerOAuthAutoConfigRequest,
+        McpServerOAuthAutoConfigRequestTypedDict,
+    )
     from .mcpserveroauthconfig import (
         McpServerOAuthConfig,
+        McpServerOAuthConfigType,
         McpServerOAuthConfigTypedDict,
     )
     from .mcpserveroauthconfigrequest import (
         McpServerOAuthConfigRequest,
         McpServerOAuthConfigRequestTypedDict,
+    )
+    from .mcpserveroauthrequest import (
+        McpServerOAuthRequest,
+        McpServerOAuthRequestTypedDict,
     )
     from .mcpservertest import McpServerTest, McpServerTestTypedDict
     from .mcptool import MCPTool, MCPToolTypedDict
@@ -7908,6 +7917,14 @@ if TYPE_CHECKING:
     from .updateevalschedulerequest import (
         UpdateEvalScheduleRequest,
         UpdateEvalScheduleRequestTypedDict,
+    )
+    from .updateevalsuiteop import (
+        UpdateEvalSuiteRequestRequest,
+        UpdateEvalSuiteRequestRequestTypedDict,
+    )
+    from .updateevalsuiterequest import (
+        UpdateEvalSuiteRequest,
+        UpdateEvalSuiteRequestTypedDict,
     )
     from .updateextractschemaop import (
         UpdateExtractSchemaRequest,
@@ -12540,10 +12557,15 @@ __all__ = [
     "McpServer",
     "McpServerList",
     "McpServerListTypedDict",
+    "McpServerOAuthAutoConfigRequest",
+    "McpServerOAuthAutoConfigRequestTypedDict",
     "McpServerOAuthConfig",
     "McpServerOAuthConfigRequest",
     "McpServerOAuthConfigRequestTypedDict",
+    "McpServerOAuthConfigType",
     "McpServerOAuthConfigTypedDict",
+    "McpServerOAuthRequest",
+    "McpServerOAuthRequestTypedDict",
     "McpServerTest",
     "McpServerTestTypedDict",
     "McpServerTypedDict",
@@ -14518,6 +14540,10 @@ __all__ = [
     "UpdateEvalScheduleStop",
     "UpdateEvalScheduleStopTypedDict",
     "UpdateEvalScheduleTruncation",
+    "UpdateEvalSuiteRequest",
+    "UpdateEvalSuiteRequestRequest",
+    "UpdateEvalSuiteRequestRequestTypedDict",
+    "UpdateEvalSuiteRequestTypedDict",
     "UpdateExtractSchemaRequest",
     "UpdateExtractSchemaRequestBody",
     "UpdateExtractSchemaRequestBodyTypedDict",
@@ -18943,10 +18969,15 @@ _dynamic_imports: dict[str, str] = {
     "McpServerTypedDict": ".mcpserver",
     "McpServerList": ".mcpserverlist",
     "McpServerListTypedDict": ".mcpserverlist",
+    "McpServerOAuthAutoConfigRequest": ".mcpserveroauthautoconfigrequest",
+    "McpServerOAuthAutoConfigRequestTypedDict": ".mcpserveroauthautoconfigrequest",
     "McpServerOAuthConfig": ".mcpserveroauthconfig",
+    "McpServerOAuthConfigType": ".mcpserveroauthconfig",
     "McpServerOAuthConfigTypedDict": ".mcpserveroauthconfig",
     "McpServerOAuthConfigRequest": ".mcpserveroauthconfigrequest",
     "McpServerOAuthConfigRequestTypedDict": ".mcpserveroauthconfigrequest",
+    "McpServerOAuthRequest": ".mcpserveroauthrequest",
+    "McpServerOAuthRequestTypedDict": ".mcpserveroauthrequest",
     "McpServerTest": ".mcpservertest",
     "McpServerTestTypedDict": ".mcpservertest",
     "MCPTool": ".mcptool",
@@ -20921,6 +20952,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateEvalScheduleTruncation": ".updateevalscheduleop",
     "UpdateEvalScheduleRequest": ".updateevalschedulerequest",
     "UpdateEvalScheduleRequestTypedDict": ".updateevalschedulerequest",
+    "UpdateEvalSuiteRequestRequest": ".updateevalsuiteop",
+    "UpdateEvalSuiteRequestRequestTypedDict": ".updateevalsuiteop",
+    "UpdateEvalSuiteRequest": ".updateevalsuiterequest",
+    "UpdateEvalSuiteRequestTypedDict": ".updateevalsuiterequest",
     "UpdateExtractSchemaRequest": ".updateextractschemaop",
     "UpdateExtractSchemaRequestBody": ".updateextractschemaop",
     "UpdateExtractSchemaRequestBodyTypedDict": ".updateextractschemaop",

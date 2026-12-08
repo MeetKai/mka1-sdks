@@ -5,15 +5,19 @@ package components
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/types"
 )
 
 type McpServerOAuthConfigRequest struct {
+	// Optional. A client entered by hand; see the "auto" form for automatic registration.
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ *string `const:"manual" json:"type,omitzero"`
 	// Authorization endpoint the end user's browser is sent to. Never called by the gateway.
 	AuthorizationURL string `json:"authorization_url"`
 	// Token endpoint the gateway calls to exchange and refresh tokens.
 	TokenURL string `json:"token_url"`
 	ClientID string `json:"client_id"`
-	// Write-only. Omit on update to keep the stored secret; null clears it.
+	// Write-only. Omit on update to keep the stored secret, which applies only when client_id is unchanged and the stored client was entered by hand (not automatically registered); null clears it.
 	ClientSecret            optionalnullable.OptionalNullable[string] `json:"client_secret,omitzero"`
 	Scopes                  []string                                  `json:"scopes,omitzero"`
 	TokenEndpointAuthMethod *MCPOAuthTokenEndpointAuthMethod          `json:"token_endpoint_auth_method,omitzero"`
@@ -29,6 +33,10 @@ func (m *McpServerOAuthConfigRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (m *McpServerOAuthConfigRequest) GetType() *string {
+	return types.Pointer("manual")
 }
 
 func (m *McpServerOAuthConfigRequest) GetAuthorizationURL() string {

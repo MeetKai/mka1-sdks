@@ -19,11 +19,11 @@ import {
   MCPRequireApproval$outboundSchema,
 } from "./mcprequireapproval.js";
 import {
-  McpServerOAuthConfigRequest,
-  McpServerOAuthConfigRequest$inboundSchema,
-  McpServerOAuthConfigRequest$Outbound,
-  McpServerOAuthConfigRequest$outboundSchema,
-} from "./mcpserveroauthconfigrequest.js";
+  McpServerOAuthRequest,
+  McpServerOAuthRequest$inboundSchema,
+  McpServerOAuthRequest$Outbound,
+  McpServerOAuthRequest$outboundSchema,
+} from "./mcpserveroauthrequest.js";
 
 export type UpdateMcpServerRequest = {
   name?: string | undefined;
@@ -37,7 +37,7 @@ export type UpdateMcpServerRequest = {
    * Turning sharing off revokes every end user's credential on the server.
    */
   sharedWithEndUsers?: boolean | undefined;
-  oauth?: McpServerOAuthConfigRequest | null | undefined;
+  oauth?: McpServerOAuthRequest | null | undefined;
 };
 
 /** @internal */
@@ -55,7 +55,7 @@ export const UpdateMcpServerRequest$inboundSchema: z.ZodType<
     require_approval: MCPRequireApproval$inboundSchema.optional(),
     metadata: z.record(z.any()).optional(),
     shared_with_end_users: z.boolean().optional(),
-    oauth: z.nullable(McpServerOAuthConfigRequest$inboundSchema).optional(),
+    oauth: z.nullable(McpServerOAuthRequest$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_label": "serverLabel",
@@ -77,7 +77,7 @@ export type UpdateMcpServerRequest$Outbound = {
   require_approval?: string | undefined;
   metadata?: { [k: string]: any } | undefined;
   shared_with_end_users?: boolean | undefined;
-  oauth?: McpServerOAuthConfigRequest$Outbound | null | undefined;
+  oauth?: McpServerOAuthRequest$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -95,7 +95,7 @@ export const UpdateMcpServerRequest$outboundSchema: z.ZodType<
     requireApproval: MCPRequireApproval$outboundSchema.optional(),
     metadata: z.record(z.any()).optional(),
     sharedWithEndUsers: z.boolean().optional(),
-    oauth: z.nullable(McpServerOAuthConfigRequest$outboundSchema).optional(),
+    oauth: z.nullable(McpServerOAuthRequest$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       serverLabel: "server_label",

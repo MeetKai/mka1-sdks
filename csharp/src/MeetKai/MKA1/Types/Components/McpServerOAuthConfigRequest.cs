@@ -17,6 +17,12 @@ namespace MeetKai.MKA1.Types.Components
     public class McpServerOAuthConfigRequest
     {
         /// <summary>
+        /// Optional. A client entered by hand; see the "auto" form for automatic registration.
+        /// </summary>
+        [JsonProperty("type")]
+        public string Type { get; } = "manual";
+
+        /// <summary>
         /// Authorization endpoint the end user's browser is sent to. Never called by the gateway.
         /// </summary>
         [JsonProperty("authorization_url")]
@@ -32,7 +38,7 @@ namespace MeetKai.MKA1.Types.Components
         public string ClientId { get; set; } = default!;
 
         /// <summary>
-        /// Write-only. Omit on update to keep the stored secret; null clears it.
+        /// Write-only. Omit on update to keep the stored secret, which applies only when client_id is unchanged and the stored client was entered by hand (not automatically registered); null clears it.
         /// </summary>
         [JsonProperty("client_secret")]
         public string? ClientSecret { get; set; } = null;

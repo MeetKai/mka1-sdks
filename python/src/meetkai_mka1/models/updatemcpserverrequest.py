@@ -3,10 +3,7 @@
 from __future__ import annotations
 from .mcpallowedtools_union import MCPAllowedToolsUnion, MCPAllowedToolsUnionTypedDict
 from .mcprequireapproval import MCPRequireApproval
-from .mcpserveroauthconfigrequest import (
-    McpServerOAuthConfigRequest,
-    McpServerOAuthConfigRequestTypedDict,
-)
+from .mcpserveroauthrequest import McpServerOAuthRequest, McpServerOAuthRequestTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
@@ -32,7 +29,7 @@ class UpdateMcpServerRequestTypedDict(TypedDict):
     metadata: NotRequired[Dict[str, Any]]
     shared_with_end_users: NotRequired[bool]
     r"""Turning sharing off revokes every end user's credential on the server."""
-    oauth: NotRequired[Nullable[McpServerOAuthConfigRequestTypedDict]]
+    oauth: NotRequired[Nullable[McpServerOAuthRequestTypedDict]]
 
 
 class UpdateMcpServerRequest(BaseModel):
@@ -53,7 +50,7 @@ class UpdateMcpServerRequest(BaseModel):
     shared_with_end_users: Optional[bool] = None
     r"""Turning sharing off revokes every end user's credential on the server."""
 
-    oauth: OptionalNullable[McpServerOAuthConfigRequest] = UNSET
+    oauth: OptionalNullable[McpServerOAuthRequest] = UNSET
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

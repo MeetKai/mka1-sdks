@@ -12,9 +12,12 @@ from meetkai_mka1.types import (
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
+from meetkai_mka1.utils import validate_const
+import pydantic
 from pydantic import model_serializer
-from typing import List, Optional
-from typing_extensions import NotRequired, TypedDict
+from pydantic.functional_validators import AfterValidator
+from typing import List, Literal, Optional
+from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class McpServerOAuthConfigRequestTypedDict(TypedDict):
@@ -24,8 +27,10 @@ class McpServerOAuthConfigRequestTypedDict(TypedDict):
     r"""Token endpoint the gateway calls to exchange and refresh tokens."""
     client_id: str
     redirect_uris: List[str]
+    type: Literal["manual"]
+    r"""Optional. A client entered by hand; see the \"auto\" form for automatic registration."""
     client_secret: NotRequired[Nullable[str]]
-    r"""Write-only. Omit on update to keep the stored secret; null clears it."""
+    r"""Write-only. Omit on update to keep the stored secret, which applies only when client_id is unchanged and the stored client was entered by hand (not automatically registered); null clears it."""
     scopes: NotRequired[List[str]]
     token_endpoint_auth_method: NotRequired[MCPOAuthTokenEndpointAuthMethod]
 
@@ -41,8 +46,16 @@ class McpServerOAuthConfigRequest(BaseModel):
 
     redirect_uris: List[str]
 
+    type: Annotated[
+        Annotated[
+            Optional[Literal["manual"]], AfterValidator(validate_const("manual"))
+        ],
+        pydantic.Field(alias="type"),
+    ] = "manual"
+    r"""Optional. A client entered by hand; see the \"auto\" form for automatic registration."""
+
     client_secret: OptionalNullable[str] = UNSET
-    r"""Write-only. Omit on update to keep the stored secret; null clears it."""
+    r"""Write-only. Omit on update to keep the stored secret, which applies only when client_id is unchanged and the stored client was entered by hand (not automatically registered); null clears it."""
 
     scopes: Optional[List[str]] = None
 
@@ -53,7 +66,9 @@ class McpServerOAuthConfigRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["client_secret", "scopes", "token_endpoint_auth_method"])
+        optional_fields = set(
+            ["type", "client_secret", "scopes", "token_endpoint_auth_method"]
+        )
         nullable_fields = set(["client_secret"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
@@ -79,3 +94,9 @@ class McpServerOAuthConfigRequest(BaseModel):
                     m[k] = val
 
         return m
+
+
+try:
+    McpServerOAuthConfigRequest.model_rebuild()
+except NameError:
+    pass

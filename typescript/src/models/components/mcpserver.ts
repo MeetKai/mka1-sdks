@@ -31,6 +31,10 @@ export type McpServer = {
   name: string;
   serverLabel: string;
   serverUrl: string;
+  /**
+   * The host of server_url, for telling end users who uses their account: with OAuth, their account at oauth.issuer is used by this host.
+   */
+  serverHost: string;
   serverDescription: string | null;
   allowedTools: MCPAllowedTools | null;
   requireApproval: MCPRequireApproval;
@@ -56,6 +60,7 @@ export const McpServer$inboundSchema: z.ZodType<
     name: z.string(),
     server_label: z.string(),
     server_url: z.string(),
+    server_host: z.string(),
     server_description: z.nullable(z.string()),
     allowed_tools: z.nullable(MCPAllowedTools$inboundSchema),
     require_approval: MCPRequireApproval$inboundSchema,
@@ -72,6 +77,7 @@ export const McpServer$inboundSchema: z.ZodType<
     return remap$(v, {
       "server_label": "serverLabel",
       "server_url": "serverUrl",
+      "server_host": "serverHost",
       "server_description": "serverDescription",
       "allowed_tools": "allowedTools",
       "require_approval": "requireApproval",
@@ -88,6 +94,7 @@ export type McpServer$Outbound = {
   name: string;
   server_label: string;
   server_url: string;
+  server_host: string;
   server_description: string | null;
   allowed_tools: MCPAllowedTools$Outbound | null;
   require_approval: string;
@@ -110,6 +117,7 @@ export const McpServer$outboundSchema: z.ZodType<
     name: z.string(),
     serverLabel: z.string(),
     serverUrl: z.string(),
+    serverHost: z.string(),
     serverDescription: z.nullable(z.string()),
     allowedTools: z.nullable(MCPAllowedTools$outboundSchema),
     requireApproval: MCPRequireApproval$outboundSchema,
@@ -122,6 +130,7 @@ export const McpServer$outboundSchema: z.ZodType<
     return remap$(v, {
       serverLabel: "server_label",
       serverUrl: "server_url",
+      serverHost: "server_host",
       serverDescription: "server_description",
       allowedTools: "allowed_tools",
       requireApproval: "require_approval",

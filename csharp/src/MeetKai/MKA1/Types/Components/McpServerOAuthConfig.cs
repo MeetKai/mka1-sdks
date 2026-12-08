@@ -12,6 +12,7 @@ namespace MeetKai.MKA1.Types.Components
     using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System;
     using System.Collections.Generic;
 
     public class McpServerOAuthConfig
@@ -36,5 +37,23 @@ namespace MeetKai.MKA1.Types.Components
 
         [JsonProperty("redirect_uris")]
         public List<string> RedirectUris { get; set; } = default!;
+
+        /// <summary>
+        /// auto when the gateway discovered the provider and registered this client itself.
+        /// </summary>
+        [JsonProperty("type")]
+        public McpServerOAuthConfigType Type { get; set; } = default!;
+
+        /// <summary>
+        /// auto only: the authorization server the client is registered with.
+        /// </summary>
+        [JsonProperty("issuer", NullValueHandling = NullValueHandling.Include)]
+        public string? Issuer { get; set; }
+
+        /// <summary>
+        /// auto only: when the registered client secret expires; null when it never does.
+        /// </summary>
+        [JsonProperty("client_secret_expires_at", NullValueHandling = NullValueHandling.Include)]
+        public DateTime? ClientSecretExpiresAt { get; set; }
     }
 }

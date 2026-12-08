@@ -5,6 +5,7 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -12,6 +13,20 @@ import {
   MCPOAuthTokenEndpointAuthMethod$inboundSchema,
   MCPOAuthTokenEndpointAuthMethod$outboundSchema,
 } from "./mcpoauthtokenendpointauthmethod.js";
+
+/**
+ * auto when the gateway discovered the provider and registered this client itself.
+ */
+export const McpServerOAuthConfigType = {
+  Manual: "manual",
+  Auto: "auto",
+} as const;
+/**
+ * auto when the gateway discovered the provider and registered this client itself.
+ */
+export type McpServerOAuthConfigType = ClosedEnum<
+  typeof McpServerOAuthConfigType
+>;
 
 export type McpServerOAuthConfig = {
   authorizationUrl: string;
@@ -21,7 +36,28 @@ export type McpServerOAuthConfig = {
   scopes: Array<string>;
   tokenEndpointAuthMethod: MCPOAuthTokenEndpointAuthMethod;
   redirectUris: Array<string>;
+  /**
+   * auto when the gateway discovered the provider and registered this client itself.
+   */
+  type: McpServerOAuthConfigType;
+  /**
+   * auto only: the authorization server the client is registered with.
+   */
+  issuer: string | null;
+  /**
+   * auto only: when the registered client secret expires; null when it never does.
+   */
+  clientSecretExpiresAt: Date | null;
 };
+
+/** @internal */
+export const McpServerOAuthConfigType$inboundSchema: z.ZodNativeEnum<
+  typeof McpServerOAuthConfigType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(McpServerOAuthConfigType));
+/** @internal */
+export const McpServerOAuthConfigType$outboundSchema: z.ZodNativeEnum<
+  typeof McpServerOAuthConfigType
+> = McpServerOAuthConfigType$inboundSchema;
 
 /** @internal */
 export const McpServerOAuthConfig$inboundSchema: z.ZodType<
@@ -37,6 +73,11 @@ export const McpServerOAuthConfig$inboundSchema: z.ZodType<
     scopes: z.array(z.string()),
     token_endpoint_auth_method: MCPOAuthTokenEndpointAuthMethod$inboundSchema,
     redirect_uris: z.array(z.string()),
+    type: McpServerOAuthConfigType$inboundSchema,
+    issuer: z.nullable(z.string()),
+    client_secret_expires_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ),
   }).transform((v) => {
     return remap$(v, {
       "authorization_url": "authorizationUrl",
@@ -45,6 +86,7 @@ export const McpServerOAuthConfig$inboundSchema: z.ZodType<
       "has_client_secret": "hasClientSecret",
       "token_endpoint_auth_method": "tokenEndpointAuthMethod",
       "redirect_uris": "redirectUris",
+      "client_secret_expires_at": "clientSecretExpiresAt",
     });
   })
 );
@@ -57,6 +99,9 @@ export type McpServerOAuthConfig$Outbound = {
   scopes: Array<string>;
   token_endpoint_auth_method: string;
   redirect_uris: Array<string>;
+  type: string;
+  issuer: string | null;
+  client_secret_expires_at: string | null;
 };
 
 /** @internal */
@@ -73,6 +118,9 @@ export const McpServerOAuthConfig$outboundSchema: z.ZodType<
     scopes: z.array(z.string()),
     tokenEndpointAuthMethod: MCPOAuthTokenEndpointAuthMethod$outboundSchema,
     redirectUris: z.array(z.string()),
+    type: McpServerOAuthConfigType$outboundSchema,
+    issuer: z.nullable(z.string()),
+    clientSecretExpiresAt: z.nullable(z.date().transform(v => v.toISOString())),
   }).transform((v) => {
     return remap$(v, {
       authorizationUrl: "authorization_url",
@@ -81,6 +129,7 @@ export const McpServerOAuthConfig$outboundSchema: z.ZodType<
       hasClientSecret: "has_client_secret",
       tokenEndpointAuthMethod: "token_endpoint_auth_method",
       redirectUris: "redirect_uris",
+      clientSecretExpiresAt: "client_secret_expires_at",
     });
   })
 );

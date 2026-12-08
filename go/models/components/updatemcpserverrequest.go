@@ -16,8 +16,8 @@ type UpdateMcpServerRequest struct {
 	RequireApproval   *MCPRequireApproval                                     `json:"require_approval,omitzero"`
 	Metadata          map[string]any                                          `json:"metadata,omitzero"`
 	// Turning sharing off revokes every end user's credential on the server.
-	SharedWithEndUsers *bool                                                          `json:"shared_with_end_users,omitzero"`
-	Oauth              optionalnullable.OptionalNullable[McpServerOAuthConfigRequest] `json:"oauth,omitzero"`
+	SharedWithEndUsers *bool                                                    `json:"shared_with_end_users,omitzero"`
+	Oauth              optionalnullable.OptionalNullable[McpServerOAuthRequest] `json:"oauth,omitzero"`
 }
 
 func (u UpdateMcpServerRequest) MarshalJSON() ([]byte, error) {
@@ -87,7 +87,7 @@ func (u *UpdateMcpServerRequest) GetSharedWithEndUsers() *bool {
 	return u.SharedWithEndUsers
 }
 
-func (u *UpdateMcpServerRequest) GetOauth() optionalnullable.OptionalNullable[McpServerOAuthConfigRequest] {
+func (u *UpdateMcpServerRequest) GetOauth() optionalnullable.OptionalNullable[McpServerOAuthRequest] {
 	if u == nil {
 		return nil
 	}

@@ -2,6 +2,42 @@
 
 package components
 
+import (
+	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"time"
+)
+
+// McpServerOAuthConfigType - auto when the gateway discovered the provider and registered this client itself.
+type McpServerOAuthConfigType string
+
+const (
+	McpServerOAuthConfigTypeManual McpServerOAuthConfigType = "manual"
+	McpServerOAuthConfigTypeAuto   McpServerOAuthConfigType = "auto"
+)
+
+func (e McpServerOAuthConfigType) ToPointer() *McpServerOAuthConfigType {
+	return &e
+}
+
+// McpServerOAuthConfigTypeValues returns every known McpServerOAuthConfigType value in schema order.
+func McpServerOAuthConfigTypeValues() []McpServerOAuthConfigType {
+	return []McpServerOAuthConfigType{
+		McpServerOAuthConfigTypeManual,
+		McpServerOAuthConfigTypeAuto,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *McpServerOAuthConfigType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "manual", "auto":
+			return true
+		}
+	}
+	return false
+}
+
 type McpServerOAuthConfig struct {
 	AuthorizationURL        string                          `json:"authorization_url"`
 	TokenURL                string                          `json:"token_url"`
@@ -10,6 +46,23 @@ type McpServerOAuthConfig struct {
 	Scopes                  []string                        `json:"scopes"`
 	TokenEndpointAuthMethod MCPOAuthTokenEndpointAuthMethod `json:"token_endpoint_auth_method"`
 	RedirectUris            []string                        `json:"redirect_uris"`
+	// auto when the gateway discovered the provider and registered this client itself.
+	Type McpServerOAuthConfigType `json:"type"`
+	// auto only: the authorization server the client is registered with.
+	Issuer *string `json:"issuer"`
+	// auto only: when the registered client secret expires; null when it never does.
+	ClientSecretExpiresAt *time.Time `json:"client_secret_expires_at"`
+}
+
+func (m McpServerOAuthConfig) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *McpServerOAuthConfig) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (m *McpServerOAuthConfig) GetAuthorizationURL() string {
@@ -59,4 +112,25 @@ func (m *McpServerOAuthConfig) GetRedirectUris() []string {
 		return []string{}
 	}
 	return m.RedirectUris
+}
+
+func (m *McpServerOAuthConfig) GetType() McpServerOAuthConfigType {
+	if m == nil {
+		return McpServerOAuthConfigType("")
+	}
+	return m.Type
+}
+
+func (m *McpServerOAuthConfig) GetIssuer() *string {
+	if m == nil {
+		return nil
+	}
+	return m.Issuer
+}
+
+func (m *McpServerOAuthConfig) GetClientSecretExpiresAt() *time.Time {
+	if m == nil {
+		return nil
+	}
+	return m.ClientSecretExpiresAt
 }

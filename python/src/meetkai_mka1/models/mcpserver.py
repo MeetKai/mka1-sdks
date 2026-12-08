@@ -26,6 +26,8 @@ class McpServerTypedDict(TypedDict):
     name: str
     server_label: str
     server_url: str
+    server_host: str
+    r"""The host of server_url, for telling end users who uses their account: with OAuth, their account at oauth.issuer is used by this host."""
     server_description: Nullable[str]
     allowed_tools: Nullable[MCPAllowedToolsUnionTypedDict]
     require_approval: MCPRequireApproval
@@ -46,6 +48,9 @@ class McpServer(BaseModel):
     server_label: str
 
     server_url: str
+
+    server_host: str
+    r"""The host of server_url, for telling end users who uses their account: with OAuth, their account at oauth.issuer is used by this host."""
 
     server_description: Nullable[str]
 

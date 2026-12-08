@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: a89a1abc217b0117fca222908819bc33
+  docChecksum: 9f2d3760c659eaead0b0a0e1ab93a4da
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.8.0
-  configChecksum: 64f95f179e876751acf634538f1e8d77
+  releaseVersion: 0.9.0
+  configChecksum: 2af1e13ad651a07a357d2f992d65e69f
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 405a6c45-fbe6-49b0-8209-db2efbd754a4
-  pristine_commit_hash: bc9fe4257da3d090ad061d8386b23f4a44650ae8
-  pristine_tree_hash: 9db323c94e3a001553f5a26c690911df35dfebe6
+  generation_id: f13ad36e-9d90-431f-adb6-d5a9d023b5b3
+  pristine_commit_hash: b3698642b659dac8c90215be7e3ce18177ddc7f0
+  pristine_tree_hash: 35c126712e11235337e8004f7bd30bfa57ef04b7
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4382,8 +4382,8 @@ trackedFiles:
     pristine_git_object: dd248a5882d4fd6b7ec0e8ee996a4c6b6356133b
   docs/models/components/createmcpserverrequest.md:
     id: 8c2865a46f6d
-    last_write_checksum: sha1:48cf47028e24159905fc55f440bc702d1d47d1b7
-    pristine_git_object: d23168e2d2d482ed56a0c0f59c07f8f74e5b6546
+    last_write_checksum: sha1:163482cf5e408210c49e09e0745087ea1c39a86d
+    pristine_git_object: ffb4ff71f1d9dafaa9b8b8cb25d4e8f019c45209
   docs/models/components/creatememoryentryrequest.md:
     id: 77344d5c2655
     last_write_checksum: sha1:145359cee57682f5c72556232056f8d69dd97c41
@@ -6698,20 +6698,32 @@ trackedFiles:
     pristine_git_object: 3c74d0e27f63641abd08d2210c74ea163f7b55a4
   docs/models/components/mcpserver.md:
     id: b30a8445312e
-    last_write_checksum: sha1:3e424b95e69505418c3f3afc17c3823dec6b472e
-    pristine_git_object: 7a649114c51e2b4e03c2581c67eebba3240d0dc7
+    last_write_checksum: sha1:e763f7527cb74006833326f467813bfd1f7d75ec
+    pristine_git_object: aa6ced626669af0893bf22b3423c7cdba2aabede
   docs/models/components/mcpserverlist.md:
     id: 7cbe54462a72
     last_write_checksum: sha1:3f0fb7b0af50b604807603ee6edab5264eec7167
     pristine_git_object: 0bc3b99388823f0404e446f4010ad5d87f2e3a51
+  docs/models/components/mcpserveroauthautoconfigrequest.md:
+    id: 587210c160fd
+    last_write_checksum: sha1:29abf80a955e5d73e5c8c398c61e322396fe31df
+    pristine_git_object: a60792c9595fb039e90461b3c0abbef02bce8584
   docs/models/components/mcpserveroauthconfig.md:
     id: "054696030536"
-    last_write_checksum: sha1:00a04aa36d6340317ca8ca7bf2ad0f1dfaf54d60
-    pristine_git_object: a3013e844e1af894b3d47ae99e527e581787aae8
+    last_write_checksum: sha1:08a6d7e3753ebae56cd971a6a4113d34187fee8f
+    pristine_git_object: 0be6ceb1654d3d1988422febdcbe01ce6b552cb6
   docs/models/components/mcpserveroauthconfigrequest.md:
     id: ef181f57a656
-    last_write_checksum: sha1:d9163007279683875fff97f3811cbe15811d38aa
-    pristine_git_object: cc828d3d0fe3aff4f437aba20a1d7611b7086590
+    last_write_checksum: sha1:13805583cb7de1664135fb3d4e22fcbcb46bf1c8
+    pristine_git_object: f27fb2ad4ab65a8f00eba65f7acfeff3af65871d
+  docs/models/components/mcpserveroauthconfigtype.md:
+    id: 0eab3021463b
+    last_write_checksum: sha1:7784298ec8812f166f5849ab10c1c9554f756a14
+    pristine_git_object: 43a59defc3b28fb76c4309ee18bcfd3a976e98a0
+  docs/models/components/mcpserveroauthrequest.md:
+    id: 937feb5e1672
+    last_write_checksum: sha1:13fee13fef73c6ab827d1f780d2b5237c63209cd
+    pristine_git_object: e5e7901d98fe3aeebf49c9dac3261eae3182be10
   docs/models/components/mcpservertest.md:
     id: 31acf5160fee
     last_write_checksum: sha1:afb35832692f34d173f80f781ae98c05455c132a
@@ -9672,6 +9684,10 @@ trackedFiles:
     id: f10a5564a936
     last_write_checksum: sha1:4e34ad4d158e2e705a7623db55548d8ae3251f62
     pristine_git_object: 445e278d10fd6e595a58ab3c9bac48f5d5633cc3
+  docs/models/components/updateevalsuiterequest.md:
+    id: 6f3160aff57d
+    last_write_checksum: sha1:c9cb2e91fec29ddba156333066bd48000d34eb71
+    pristine_git_object: 84e4cde73157f830279f49e0e72beaac1433ad09
   docs/models/components/updatefeedbackresponse.md:
     id: b5d5741d99a3
     last_write_checksum: sha1:0e264f44099c0316f74b3650f4ab984456d18892
@@ -9698,8 +9714,8 @@ trackedFiles:
     pristine_git_object: 9fa14ab405e2ea6df316868ecbda773078918dcc
   docs/models/components/updatemcpserverrequest.md:
     id: 0b20cb996201
-    last_write_checksum: sha1:257dbf9cf8d33bd56b30527480a63592c66872e9
-    pristine_git_object: 68e2b3f39b19e81c58253f6940f6e77f56156bcd
+    last_write_checksum: sha1:93bb13a2eba7a002236e0c9336277a165a0a9108
+    pristine_git_object: 86e731380a0a656375af37eb2130ad149c5f6c64
   docs/models/components/updatememoryentryrequest.md:
     id: af740130213a
     last_write_checksum: sha1:489211667a7b90f215a48c36314a67d2c880b0d9
@@ -18652,6 +18668,14 @@ trackedFiles:
     id: 1c8a91f2faae
     last_write_checksum: sha1:700429f109d7b7315eddcb784637dda6cb5e8246
     pristine_git_object: 59d4e6d00dd363bdf1e440965cf002691895c1e2
+  docs/models/operations/updateevalsuiterequest.md:
+    id: a34e9a74444f
+    last_write_checksum: sha1:8be4f46644464404be3310006ba728852f830978
+    pristine_git_object: ccf5405810181846d501f302f6b1cad3abd44ed6
+  docs/models/operations/updateevalsuiteresponse.md:
+    id: 7b717d66b79d
+    last_write_checksum: sha1:9eb5207368f334fcad753620f4d2bd1fef1705a3
+    pristine_git_object: 7fae988e0b0941dddd202b60fe4378e30375f93b
   docs/models/operations/updateextractschemarequest.md:
     id: 360cb3dab589
     last_write_checksum: sha1:3156ed768b5c5614c26c739d160706ffc6c6f544
@@ -19426,8 +19450,8 @@ trackedFiles:
     pristine_git_object: bf88d714892100303a4bc872da9ff8ebfcfe05b7
   docs/sdks/evals/README.md:
     id: cc25bab9f83e
-    last_write_checksum: sha1:51e192f9278aa24a378ab489a9f52b9800371c2d
-    pristine_git_object: e467e2db5e28ab65f2111b277de1d15a4ac5f1ba
+    last_write_checksum: sha1:7b4fc6a5835366eee6ab308d9722529e1c9cadfb
+    pristine_git_object: 25ff12b84c26eda891362ff61742033c0c5c55e2
   docs/sdks/events/README.md:
     id: cf45a4390b9b
     last_write_checksum: sha1:79906cec9903e359adc13a6aa72946d84b718afc
@@ -19510,8 +19534,8 @@ trackedFiles:
     pristine_git_object: 036854a5cbce24cb41a5ac4e179a7245a77494fa
   docs/sdks/mcpvault/README.md:
     id: cf14a897dce0
-    last_write_checksum: sha1:731f4214e11677430290614b04d72304a6a6d9b7
-    pristine_git_object: decfe358e4a9f8c31eff846e6137289e02ecbab1
+    last_write_checksum: sha1:01288fab4127685672c830ad8a4c5fb9a309dede
+    pristine_git_object: a4ff539db8216dd984eb4eb21f9c53cde12e6086
   docs/sdks/memorystores/README.md:
     id: 237e4f95b08b
     last_write_checksum: sha1:db386e836ecece8f06884426f76eed6bdbfb8bb3
@@ -19646,8 +19670,8 @@ trackedFiles:
     pristine_git_object: f5622a1e2019f47ddd887223f1f073a0b341b1c2
   evals.go:
     id: 69130328fa5d
-    last_write_checksum: sha1:faf6de2052425f45588783905b0f719b4c56e88f
-    pristine_git_object: a3c22e2ce41c7e9417e2a1592646608cca1694a7
+    last_write_checksum: sha1:768c7c4a742869df2ccc6b7047176908fd7d44f8
+    pristine_git_object: eaa8cd2a6134ba73f8653558e2f311dcc90761da
   events.go:
     id: fe26b3f87ab7
     last_write_checksum: sha1:3ca9ecc15188c1674c3db1915ccf889d0cd022e1
@@ -19802,8 +19826,8 @@ trackedFiles:
     pristine_git_object: ad52b665a0f3a4f660cf4199de3fe9e3b2108a3e
   mcpvault.go:
     id: ba2a9de9227b
-    last_write_checksum: sha1:7dee4060a128f6b0eadc7bd05031c56d0f0f90e0
-    pristine_git_object: f89183e643832c1fcaff7014a52358fe58e6e409
+    last_write_checksum: sha1:62bbbcc8f911ac1fd19faffa01d92f2ba1c341f3
+    pristine_git_object: ba8308a6f8f44a20fb8dc1e97cd90eb550105e75
   memorystores.go:
     id: 6028f2485a3e
     last_write_checksum: sha1:3d7e7c66b0a965187d529633a2eddc1a5e7dbb06
@@ -21234,8 +21258,8 @@ trackedFiles:
     pristine_git_object: ec34115d34d5bef98bac322d85b74a9a3a002090
   models/components/createmcpserverrequest.go:
     id: efe51107c2bb
-    last_write_checksum: sha1:5a1e4e8f13bbf70855e8c24fed7090a270b9e60c
-    pristine_git_object: 48eec6ade3c5a056d26ca77ff9e609a853e4bc6a
+    last_write_checksum: sha1:46c1d01bdb3f66ec180e998c692dacb0c4b236e7
+    pristine_git_object: bcc3c97ab6df805f925081c7012b8978e59a6766
   models/components/creatememoryentryrequest.go:
     id: f8f0e93b0785
     last_write_checksum: sha1:e36ae644aa4fc792cb301762ed2838700a230872
@@ -22606,20 +22630,28 @@ trackedFiles:
     pristine_git_object: 4b4db0481ba8ded96ebd1e572c23697d174c62c5
   models/components/mcpserver.go:
     id: d931c43a31a0
-    last_write_checksum: sha1:39b4cd083133805e156b1a0c776d2b593befd367
-    pristine_git_object: af9c4e712be5c434e5d1d7fba3046f39180b579b
+    last_write_checksum: sha1:17462ecf1f251da117d2cfd4b55524ab705e6266
+    pristine_git_object: 700154cad3c131d4d68c8c26cf4eaefcd50ecff5
   models/components/mcpserverlist.go:
     id: 3f9a42d453da
     last_write_checksum: sha1:ece99f2ef0ea4b8c6e1b82b2f2dc38ff0d134c79
     pristine_git_object: 7568b0c19d72b28b48498a2eaa12f714138e3834
+  models/components/mcpserveroauthautoconfigrequest.go:
+    id: aaddcefea282
+    last_write_checksum: sha1:eb64f211a8f1a431b112e01e0abd8987a856fbc5
+    pristine_git_object: 2df7d23ae265d94dea87bb546d53548e6e9f9b0a
   models/components/mcpserveroauthconfig.go:
     id: d430c6ee42f5
-    last_write_checksum: sha1:6a31806e17a3e5925246085936bb43929eb66ec9
-    pristine_git_object: 5514d4217f51e21cb56df93f58b197ea3da5f6cc
+    last_write_checksum: sha1:5442b58978001a38c0fc829df98615edbed11fdf
+    pristine_git_object: ce0b2cae20efa028b6dc0ddfbe31707e3539fa70
   models/components/mcpserveroauthconfigrequest.go:
     id: 7bf70efb1de1
-    last_write_checksum: sha1:fb3044b1c50eac472e49800e907ae57bd2a8c656
-    pristine_git_object: 8c6e3c19dbbb10a4cce9d73b816ca3e388d7aecb
+    last_write_checksum: sha1:e2e65dba4207618fa434b6ec85e728efe57f8a6f
+    pristine_git_object: dc2a618fb1c6c707c10038ad7deb0060ae3d23c8
+  models/components/mcpserveroauthrequest.go:
+    id: f20cc651aa3f
+    last_write_checksum: sha1:54d296b21d34386e195b76778645962eefb7ed96
+    pristine_git_object: 0479257cc186c062de2b9b93479ecef8b27d25f5
   models/components/mcpservertest.go:
     id: 32e239dc8ceb
     last_write_checksum: sha1:75d8a6bbc55a7c38a9f4ea13947c0cb24fd5a23c
@@ -24208,6 +24240,10 @@ trackedFiles:
     id: 84abebd33e6c
     last_write_checksum: sha1:96c9b079d7b908cb2811626eeaa2e6cfd60229ff
     pristine_git_object: bc518133a2f7f1439f9ea2bf2d8285c718ba7968
+  models/components/updateevalsuiterequest.go:
+    id: 176bd18bdee3
+    last_write_checksum: sha1:d37ce558dfa4aee2dd01d1c40d2178cd31d816e5
+    pristine_git_object: a4720ab72200cbc3b806c09302000e337f2d8150
   models/components/updatefeedbackresponse.go:
     id: c39ad98b1f30
     last_write_checksum: sha1:7cda13b61a697dcae150523a282586699bfb9128
@@ -24226,8 +24262,8 @@ trackedFiles:
     pristine_git_object: 24ccdf93d7602a6027bc55746ff3ee85b90b5c4f
   models/components/updatemcpserverrequest.go:
     id: 5dace2b32fea
-    last_write_checksum: sha1:71819cbef99fca30b96ef05ec838ed6a5be4acb3
-    pristine_git_object: 8632c9d681b015beac36fb8de8a938ad116ce2ad
+    last_write_checksum: sha1:7c75b731fed7c3db252aaaaef69304db2702a635
+    pristine_git_object: ed1943105f0b9c29791d56a30e229bd3f1577fd7
   models/components/updatememoryentryrequest.go:
     id: 59f09f4472f0
     last_write_checksum: sha1:462b4b7ef08e0ba807fe1e1025fc1214a0a05298
@@ -27072,6 +27108,10 @@ trackedFiles:
     id: d2d9f133ada6
     last_write_checksum: sha1:ae8c4e9b04a5db8fa28aedd616bdecb8a3260dcd
     pristine_git_object: 2f10abf9b16fa891959bd50564a11fff5f698355
+  models/operations/updateevalsuite.go:
+    id: d17f94f3a162
+    last_write_checksum: sha1:19463c6127f6fca1350cdb9682c2c670dfd5e446
+    pristine_git_object: b0d3a0023558ad457af0d9fe9bc556d7d4b1fe1f
   models/operations/updateextractschema.go:
     id: f8043561ff8b
     last_write_checksum: sha1:980912dbfeed9de34401ef3bf3aa63c0987215a4
@@ -27330,8 +27370,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:735581c8fc016b446e283e4e3164ca634f089caa
-    pristine_git_object: 02974f8795ed4be73bb9e0e5b098c5485df18192
+    last_write_checksum: sha1:8c87c374d43dd279fe5695361c318877647cec28
+    pristine_git_object: a99688d1029e47bb9bf19c309d0ed83502582d10
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -28194,7 +28234,7 @@ examples:
         application/json: {"name": "<value>", "server_label": "<value>", "server_url": "https://happy-skeleton.org/", "shared_with_end_users": false}
       responses:
         "201":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://webbed-fold.biz", "server_description": "<value>", "allowed_tools": ["<value 1>", "<value 2>"], "require_approval": "always", "metadata": {"key": "<value>", "key1": "<value>"}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://yellowish-midwife.org", "token_url": "https://enchanting-creator.biz/", "client_id": "<id>", "has_client_secret": true, "scopes": ["<value 1>", "<value 2>"], "token_endpoint_auth_method": "client_secret_basic", "redirect_uris": ["<value 1>", "<value 2>"]}, "created_at": "2026-10-06T10:11:26.934Z", "updated_at": "2026-03-10T18:46:29.613Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://webbed-fold.biz", "server_host": "<value>", "server_description": "<value>", "allowed_tools": ["<value 1>", "<value 2>"], "require_approval": "always", "metadata": {"key": "<value>", "key1": "<value>"}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://yellowish-midwife.org", "token_url": "https://enchanting-creator.biz/", "client_id": "<id>", "has_client_secret": true, "scopes": ["<value 1>", "<value 2>"], "token_endpoint_auth_method": "client_secret_basic", "redirect_uris": ["<value 1>", "<value 2>"], "type": "manual", "issuer": "mastercard", "client_secret_expires_at": "2025-09-18T19:56:04.797Z"}, "created_at": "2026-10-06T10:11:26.934Z", "updated_at": "2026-03-10T18:46:29.613Z"}
   listMcpServers:
     speakeasy-default-list-mcp-servers:
       parameters:
@@ -28211,7 +28251,7 @@ examples:
           server_id: "mcp_srv_aa87e2b1112a455b8deabed784372198"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://uneven-abacus.info/", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://inconsequential-petticoat.net/", "token_url": "https://vague-commodity.biz", "client_id": "<id>", "has_client_secret": false, "scopes": [], "token_endpoint_auth_method": "none", "redirect_uris": ["<value 1>", "<value 2>", "<value 3>"]}, "created_at": "2024-11-15T02:20:00.317Z", "updated_at": "2026-03-02T11:38:52.907Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://uneven-abacus.info/", "server_host": "<value>", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {}, "shared_with_end_users": true, "oauth": {"authorization_url": "https://inconsequential-petticoat.net/", "token_url": "https://vague-commodity.biz", "client_id": "<id>", "has_client_secret": false, "scopes": [], "token_endpoint_auth_method": "none", "redirect_uris": ["<value 1>", "<value 2>", "<value 3>"], "type": "manual", "issuer": "american_express", "client_secret_expires_at": "2025-12-27T05:14:11.496Z"}, "created_at": "2024-11-15T02:20:00.317Z", "updated_at": "2026-03-02T11:38:52.907Z"}
   updateMcpServer:
     speakeasy-default-update-mcp-server:
       parameters:
@@ -28221,7 +28261,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://broken-corral.net", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {"key": "<value>"}, "shared_with_end_users": false, "oauth": null, "created_at": "2024-05-21T08:20:18.208Z", "updated_at": "2026-12-13T03:10:13.986Z"}
+          application/json: {"id": "<id>", "object": "mcp.server", "name": "<value>", "server_label": "<value>", "server_url": "https://broken-corral.net", "server_host": "<value>", "server_description": "<value>", "allowed_tools": {}, "require_approval": "never", "metadata": {"key": "<value>"}, "shared_with_end_users": false, "oauth": null, "created_at": "2024-05-21T08:20:18.208Z", "updated_at": "2026-12-13T03:10:13.986Z"}
   deleteMcpServer:
     speakeasy-default-delete-mcp-server:
       parameters:
@@ -34944,5 +34984,15 @@ examples:
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
         "503":
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
+  updateEvalSuite:
+    speakeasy-default-update-eval-suite:
+      parameters:
+        path:
+          suite_id: "eval_suite_aa87e2b1112a455b8deabed784372198"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.ComputeServices.CreateService()`: \n  *  `request.Body.Service.Volume` **Removed** (Breaking ⚠️)\n  *  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.DeleteStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeCatalog.CreateComputeQuote()`: \n  *  `request.Body.Service.Volume` **Removed** (Breaking ⚠️)\n  *  `response.PriceBreakdownUsdHr` **Removed** (Breaking ⚠️)\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.Body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeServices.ListServices()`:  `response.Data[].Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeServices.UpdateServiceScaling()`:  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.GetStandaloneVolume()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeServices.GetService()`:  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeServices.TerminateService()`:  `response.Volume` **Removed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.ListStandaloneVolumes()`:  `response.Data[]` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeVolumes.CreateStandaloneVolume()`: \n  *  `request.Body` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputeCatalog.ListComputeProviders()`:  `response.Data[].Volumes` **Added**\n* `Sdk.ComputeCatalog.ListComputeOffers()`:  `response.Data[].Capabilities` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.McpVault.CreateServer()`: \n  *  `request.Body.Oauth` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `Sdk.Llm.McpVault.UpdateServer()`: \n  *  `request.Body.Oauth` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `Sdk.Llm.Evals.UpdateSuite()`: **Added**\n* `Sdk.Llm.McpVault.ListServers()`:  `response.Data[]` **Changed**\n* `Sdk.Llm.McpVault.GetServer()`:  `response` **Changed**\n"

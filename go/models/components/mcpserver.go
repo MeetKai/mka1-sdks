@@ -10,10 +10,12 @@ import (
 type McpServer struct {
 	ID string `json:"id"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object            string                `const:"mcp.server" json:"object"`
-	Name              string                `json:"name"`
-	ServerLabel       string                `json:"server_label"`
-	ServerURL         string                `json:"server_url"`
+	object      string `const:"mcp.server" json:"object"`
+	Name        string `json:"name"`
+	ServerLabel string `json:"server_label"`
+	ServerURL   string `json:"server_url"`
+	// The host of server_url, for telling end users who uses their account: with OAuth, their account at oauth.issuer is used by this host.
+	ServerHost        string                `json:"server_host"`
 	ServerDescription *string               `json:"server_description"`
 	AllowedTools      *MCPAllowedToolsUnion `json:"allowed_tools"`
 	RequireApproval   MCPRequireApproval    `json:"require_approval"`
@@ -66,6 +68,13 @@ func (m *McpServer) GetServerURL() string {
 		return ""
 	}
 	return m.ServerURL
+}
+
+func (m *McpServer) GetServerHost() string {
+	if m == nil {
+		return ""
+	}
+	return m.ServerHost
 }
 
 func (m *McpServer) GetServerDescription() *string {

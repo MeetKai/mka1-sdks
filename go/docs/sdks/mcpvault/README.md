@@ -18,7 +18,7 @@
 
 ## CreateServer
 
-Creates a user-owned MCP server configuration, optionally shared with the end users the owner calls on behalf of and with the OAuth client they connect through. Secret credentials are stored separately; the OAuth client secret is write-only.
+Creates a user-owned MCP server configuration, optionally shared with the end users the owner calls on behalf of and with the OAuth client they connect through. Secret credentials are stored separately; the OAuth client secret is write-only. With `oauth: {"type": "auto"}` the gateway discovers the server's OAuth provider and registers its own client there (RFC 7591), so only server_url is needed; it answers 422 when the server does not support that and 502 when the provider fails.
 
 ### Example Usage
 
@@ -52,19 +52,21 @@ func main() {
         ))),
         RequireApproval: components.MCPRequireApprovalAlways.ToPointer(),
         SharedWithEndUsers: mka1.Pointer(true),
-        Oauth: optionalnullable.From(&components.McpServerOAuthConfigRequest{
-            AuthorizationURL: "https://linear.app/oauth/authorize",
-            TokenURL: "https://api.linear.app/oauth/token",
-            ClientID: "linear-oauth-client",
-            ClientSecret: optionalnullable.From(mka1.Pointer("lin_oauth_xxx")),
-            Scopes: []string{
-                "read",
-                "write",
+        Oauth: optionalnullable.From(mka1.Pointer(components.CreateMcpServerOAuthRequestMcpServerOAuthConfigRequest(
+            components.McpServerOAuthConfigRequest{
+                AuthorizationURL: "https://linear.app/oauth/authorize",
+                TokenURL: "https://api.linear.app/oauth/token",
+                ClientID: "linear-oauth-client",
+                ClientSecret: optionalnullable.From(mka1.Pointer("lin_oauth_xxx")),
+                Scopes: []string{
+                    "read",
+                    "write",
+                },
+                RedirectUris: []string{
+                    "https://app.example.com/oauth/callback",
+                },
             },
-            RedirectUris: []string{
-                "https://app.example.com/oauth/callback",
-            },
-        }),
+        ))),
     }, nil)
     if err != nil {
         log.Fatal(err)
@@ -220,7 +222,7 @@ func main() {
 
 ## UpdateServer
 
-Partially updates a user-owned MCP server configuration. An oauth object replaces the OAuth client configuration (omit client_secret to keep the stored secret); null removes it. Setting shared_with_end_users to false revokes every end user's credential on the server.
+Partially updates a user-owned MCP server configuration. An oauth object replaces the OAuth client configuration (omit client_secret to keep the stored secret of the same manually entered client_id); null removes it. `{"type": "auto"}` registers a client automatically, and changing server_url or redirect_uris of an automatically registered server registers a new one; a new client revokes the server's OAuth credentials. Setting shared_with_end_users to false revokes every end user's credential on the server.
 
 ### Example Usage
 
@@ -250,18 +252,20 @@ func main() {
                 "issues.create",
             },
         ))),
-        Oauth: optionalnullable.From(&components.McpServerOAuthConfigRequest{
-            AuthorizationURL: "https://linear.app/oauth/authorize",
-            TokenURL: "https://api.linear.app/oauth/token",
-            ClientID: "linear-oauth-client",
-            Scopes: []string{
-                "read",
-                "write",
+        Oauth: optionalnullable.From(mka1.Pointer(components.CreateMcpServerOAuthRequestMcpServerOAuthConfigRequest(
+            components.McpServerOAuthConfigRequest{
+                AuthorizationURL: "https://linear.app/oauth/authorize",
+                TokenURL: "https://api.linear.app/oauth/token",
+                ClientID: "linear-oauth-client",
+                Scopes: []string{
+                    "read",
+                    "write",
+                },
+                RedirectUris: []string{
+                    "https://app.example.com/oauth/callback",
+                },
             },
-            RedirectUris: []string{
-                "https://app.example.com/oauth/callback",
-            },
-        }),
+        ))),
     }, nil)
     if err != nil {
         log.Fatal(err)
