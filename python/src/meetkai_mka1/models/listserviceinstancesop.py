@@ -31,8 +31,6 @@ class ListServiceInstancesRequestTypedDict(TypedDict):
     limit: NotRequired[int]
     order: NotRequired[ComputeOrder]
     r"""asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order."""
-    history: NotRequired[bool]
-    r"""Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations."""
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
 
@@ -63,12 +61,6 @@ class ListServiceInstancesRequest(BaseModel):
     ] = "asc"
     r"""asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order."""
 
-    history: Annotated[
-        Optional[bool],
-        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
-    ] = False
-    r"""Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations."""
-
     x_on_behalf_of: Annotated[
         Optional[str],
         pydantic.Field(alias="X-On-Behalf-Of"),
@@ -81,9 +73,7 @@ class ListServiceInstancesRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(
-            ["state", "cursor", "limit", "order", "history", "X-On-Behalf-Of"]
-        )
+        optional_fields = set(["state", "cursor", "limit", "order", "X-On-Behalf-Of"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

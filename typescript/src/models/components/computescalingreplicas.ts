@@ -5,41 +5,16 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export const ComputeScalingReplicasDecision = {
-  Create: "create",
-  Manual: "manual",
-  Autoscaler: "autoscaler",
-} as const;
-export type ComputeScalingReplicasDecision = ClosedEnum<
-  typeof ComputeScalingReplicasDecision
->;
-
 export type ComputeScalingReplicas = {
   allocated: number;
-  applied: number;
-  appliedGeneration: number;
-  decision: ComputeScalingReplicasDecision;
   desired: number;
-  desiredGeneration: number;
   draining: number;
   ready: number;
   updatedAt: Date;
 };
-
-/** @internal */
-export const ComputeScalingReplicasDecision$inboundSchema: z.ZodNativeEnum<
-  typeof ComputeScalingReplicasDecision
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(ComputeScalingReplicasDecision)
-);
-/** @internal */
-export const ComputeScalingReplicasDecision$outboundSchema: z.ZodNativeEnum<
-  typeof ComputeScalingReplicasDecision
-> = ComputeScalingReplicasDecision$inboundSchema;
 
 /** @internal */
 export const ComputeScalingReplicas$inboundSchema: z.ZodType<
@@ -49,11 +24,7 @@ export const ComputeScalingReplicas$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allocated: z.number().int(),
-    applied: z.number().int(),
-    applied_generation: z.number().int(),
-    decision: ComputeScalingReplicasDecision$inboundSchema,
     desired: z.number().int(),
-    desired_generation: z.number().int(),
     draining: z.number().int(),
     ready: z.number().int(),
     updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -61,8 +32,6 @@ export const ComputeScalingReplicas$inboundSchema: z.ZodType<
     ),
   }).transform((v) => {
     return remap$(v, {
-      "applied_generation": "appliedGeneration",
-      "desired_generation": "desiredGeneration",
       "updated_at": "updatedAt",
     });
   })
@@ -70,11 +39,7 @@ export const ComputeScalingReplicas$inboundSchema: z.ZodType<
 /** @internal */
 export type ComputeScalingReplicas$Outbound = {
   allocated: number;
-  applied: number;
-  applied_generation: number;
-  decision: string;
   desired: number;
-  desired_generation: number;
   draining: number;
   ready: number;
   updated_at: string;
@@ -88,18 +53,12 @@ export const ComputeScalingReplicas$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allocated: z.number().int(),
-    applied: z.number().int(),
-    appliedGeneration: z.number().int(),
-    decision: ComputeScalingReplicasDecision$outboundSchema,
     desired: z.number().int(),
-    desiredGeneration: z.number().int(),
     draining: z.number().int(),
     ready: z.number().int(),
     updatedAt: z.date().transform(v => v.toISOString()),
   }).transform((v) => {
     return remap$(v, {
-      appliedGeneration: "applied_generation",
-      desiredGeneration: "desired_generation",
       updatedAt: "updated_at",
     });
   })

@@ -13,22 +13,25 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
     using System;
 
-    public enum ComputeServicePricingModel
+    /// <summary>
+    /// approve lets the caller's continuation run the call; deny lets it only record the denial.
+    /// </summary>
+    public enum Decision
     {
-        [JsonProperty("instance_minutes")] InstanceMinutes,
-        [JsonProperty("instance_seconds")] InstanceSeconds,
+        [JsonProperty("approve")] Approve,
+        [JsonProperty("deny")] Deny,
     }
 
-    public static class ComputeServicePricingModelExtension
+    public static class DecisionExtension
     {
-        public static string Value(this ComputeServicePricingModel value)
+        public static string Value(this Decision value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static ComputeServicePricingModel ToEnum(this string value)
+        public static Decision ToEnum(this string value)
         {
-            foreach (var field in typeof(ComputeServicePricingModel).GetFields())
+            foreach (var field in typeof(Decision).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -41,14 +44,14 @@ namespace MeetKai.MKA1.Types.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is ComputeServicePricingModel)
+                    if (enumVal is Decision)
                     {
-                        return (ComputeServicePricingModel)enumVal;
+                        return (Decision)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum ComputeServicePricingModel");
+            throw new Exception($"Unknown value {value} for enum Decision");
         }
     }
 }

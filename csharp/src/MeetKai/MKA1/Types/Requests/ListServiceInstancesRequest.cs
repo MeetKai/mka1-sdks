@@ -33,12 +33,6 @@ namespace MeetKai.MKA1.Types.Requests
         public ComputeOrder? Order { get; set; } = MeetKai.MKA1.Types.Components.ComputeOrder.Asc;
 
         /// <summary>
-        /// Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations.
-        /// </summary>
-        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=history")]
-        public bool? History { get; set; } = false;
-
-        /// <summary>
         /// Optional external end-user identifier forwarded by the API gateway.
         /// </summary>
         [SpeakeasyMetadata("header:style=simple,explode=false,name=X-On-Behalf-Of")]

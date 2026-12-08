@@ -48,7 +48,6 @@ export function buildComputeServicesListServiceInstancesQuery(
       cursor: request.cursor,
       limit: request.limit,
       order: request.order,
-      history: request.history,
       xOnBehalfOf: request.xOnBehalfOf,
     }),
     queryFn: async function computeServicesListServiceInstancesQueryFn(
@@ -81,7 +80,6 @@ export function queryKeyComputeServicesListServiceInstances(
     cursor?: string | undefined;
     limit?: number | undefined;
     order?: components.ComputeOrder | undefined;
-    history?: boolean | undefined;
     xOnBehalfOf?: string | undefined;
   },
 ): QueryKey {

@@ -11,7 +11,6 @@ type ComputeServiceScaling struct {
 	Applied           *ComputeScalingInput   `json:"applied"`
 	AppliedAt         *time.Time             `json:"applied_at"`
 	AppliedGeneration int64                  `json:"applied_generation"`
-	Autoscaler        ComputeAutoscalerState `json:"autoscaler"`
 	Desired           ComputeScalingInput    `json:"desired"`
 	DesiredGeneration int64                  `json:"desired_generation"`
 	DesiredUpdatedAt  time.Time              `json:"desired_updated_at"`
@@ -48,13 +47,6 @@ func (c *ComputeServiceScaling) GetAppliedGeneration() int64 {
 		return 0
 	}
 	return c.AppliedGeneration
-}
-
-func (c *ComputeServiceScaling) GetAutoscaler() ComputeAutoscalerState {
-	if c == nil {
-		return ComputeAutoscalerState{}
-	}
-	return c.Autoscaler
 }
 
 func (c *ComputeServiceScaling) GetDesired() ComputeScalingInput {

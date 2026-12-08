@@ -141,7 +141,6 @@ export * from "./compoundfilter.js";
 export * from "./computeaccelerator.js";
 export * from "./computeacceleratorlist.js";
 export * from "./computeaccesscreate.js";
-export * from "./computeautoscalerstate.js";
 export * from "./computecontainercreate.js";
 export * from "./computeendpoint.js";
 export * from "./computeerror.js";

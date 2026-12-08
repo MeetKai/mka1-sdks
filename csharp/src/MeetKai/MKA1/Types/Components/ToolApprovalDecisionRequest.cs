@@ -19,7 +19,7 @@ namespace MeetKai.MKA1.Types.Components
         /// approve lets the caller's continuation run the call; deny lets it only record the denial.
         /// </summary>
         [JsonProperty("decision")]
-        public ToolApprovalDecisionRequestDecision Decision { get; set; } = default!;
+        public Decision Decision { get; set; } = default!;
 
         /// <summary>
         /// Why, shown to the requester and recorded in the audit ledger.

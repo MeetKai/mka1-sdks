@@ -949,7 +949,6 @@ class ComputeServices(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
-        history: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -965,7 +964,6 @@ class ComputeServices(BaseSDK):
         :param cursor:
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
-        :param history: Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -988,7 +986,6 @@ class ComputeServices(BaseSDK):
             cursor=cursor,
             limit=limit,
             order=order,
-            history=history,
             x_on_behalf_of=x_on_behalf_of,
         )
 
@@ -1064,7 +1061,6 @@ class ComputeServices(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
-        history: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1080,7 +1076,6 @@ class ComputeServices(BaseSDK):
         :param cursor:
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
-        :param history: Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1103,7 +1098,6 @@ class ComputeServices(BaseSDK):
             cursor=cursor,
             limit=limit,
             order=order,
-            history=history,
             x_on_behalf_of=x_on_behalf_of,
         )
 

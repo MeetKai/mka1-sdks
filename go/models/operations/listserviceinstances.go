@@ -14,8 +14,6 @@ type ListServiceInstancesRequest struct {
 	Limit  *int64                           `default:"50" queryParam:"style=form,explode=true,name=limit"`
 	// asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
 	Order *components.ComputeOrder `default:"asc" queryParam:"style=form,explode=true,name=order"`
-	// Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations.
-	History *bool `default:"false" queryParam:"style=form,explode=true,name=history"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
 }
@@ -64,13 +62,6 @@ func (l *ListServiceInstancesRequest) GetOrder() *components.ComputeOrder {
 		return nil
 	}
 	return l.Order
-}
-
-func (l *ListServiceInstancesRequest) GetHistory() *bool {
-	if l == nil {
-		return nil
-	}
-	return l.History
 }
 
 func (l *ListServiceInstancesRequest) GetXOnBehalfOf() *string {

@@ -25,9 +25,6 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("applied_generation")]
         public long AppliedGeneration { get; set; } = default!;
 
-        [JsonProperty("autoscaler")]
-        public ComputeAutoscalerState Autoscaler { get; set; } = default!;
-
         [JsonProperty("desired")]
         public ComputeScalingInput Desired { get; set; } = default!;
 

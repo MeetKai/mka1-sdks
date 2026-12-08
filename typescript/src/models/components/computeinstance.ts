@@ -39,9 +39,7 @@ import {
 
 export type ComputeInstance = {
   allocatedAt?: Date | undefined;
-  confirmedAbsentAt?: Date | undefined;
   createdAt?: Date | undefined;
-  drainingAt?: Date | undefined;
   endpoints: Array<ComputeEndpoint>;
   exitCode?: number | undefined;
   hardware: ComputeHardware;
@@ -59,10 +57,7 @@ export type ComputeInstance = {
   readyAt?: Date | undefined;
   reason?: ComputeReason | undefined;
   region?: string | undefined;
-  replicaActivationGeneration?: number | undefined;
-  replicaId?: string | undefined;
   replicaIndex?: number | undefined;
-  replicaOrdinal?: number | undefined;
   ssh?: ComputeSSH | undefined;
   startedAt?: Date | undefined;
   state: ComputeInstanceState;
@@ -79,13 +74,7 @@ export const ComputeInstance$inboundSchema: z.ZodType<
     allocated_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
-    confirmed_absent_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ).optional(),
     created_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
-    ).optional(),
-    draining_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ).optional(),
     endpoints: z.array(ComputeEndpoint$inboundSchema),
@@ -103,10 +92,7 @@ export const ComputeInstance$inboundSchema: z.ZodType<
       .optional(),
     reason: ComputeReason$inboundSchema.optional(),
     region: z.string().optional(),
-    replica_activation_generation: z.number().int().optional(),
-    replica_id: z.string().optional(),
     replica_index: z.number().int().optional(),
-    replica_ordinal: z.number().int().optional(),
     ssh: ComputeSSH$inboundSchema.optional(),
     started_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -118,19 +104,14 @@ export const ComputeInstance$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "allocated_at": "allocatedAt",
-      "confirmed_absent_at": "confirmedAbsentAt",
       "created_at": "createdAt",
-      "draining_at": "drainingAt",
       "exit_code": "exitCode",
       "price_usd_hr": "priceUsdHr",
       "private_host": "privateHost",
       "provider_id": "providerId",
       "provider_resource_type": "providerResourceType",
       "ready_at": "readyAt",
-      "replica_activation_generation": "replicaActivationGeneration",
-      "replica_id": "replicaId",
       "replica_index": "replicaIndex",
-      "replica_ordinal": "replicaOrdinal",
       "started_at": "startedAt",
       "terminal_at": "terminalAt",
     });
@@ -139,9 +120,7 @@ export const ComputeInstance$inboundSchema: z.ZodType<
 /** @internal */
 export type ComputeInstance$Outbound = {
   allocated_at?: string | undefined;
-  confirmed_absent_at?: string | undefined;
   created_at?: string | undefined;
-  draining_at?: string | undefined;
   endpoints: Array<ComputeEndpoint$Outbound>;
   exit_code?: number | undefined;
   hardware: ComputeHardware$Outbound;
@@ -156,10 +135,7 @@ export type ComputeInstance$Outbound = {
   ready_at?: string | undefined;
   reason?: ComputeReason$Outbound | undefined;
   region?: string | undefined;
-  replica_activation_generation?: number | undefined;
-  replica_id?: string | undefined;
   replica_index?: number | undefined;
-  replica_ordinal?: number | undefined;
   ssh?: ComputeSSH$Outbound | undefined;
   started_at?: string | undefined;
   state: string;
@@ -174,9 +150,7 @@ export const ComputeInstance$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     allocatedAt: z.date().transform(v => v.toISOString()).optional(),
-    confirmedAbsentAt: z.date().transform(v => v.toISOString()).optional(),
     createdAt: z.date().transform(v => v.toISOString()).optional(),
-    drainingAt: z.date().transform(v => v.toISOString()).optional(),
     endpoints: z.array(ComputeEndpoint$outboundSchema),
     exitCode: z.number().int().optional(),
     hardware: ComputeHardware$outboundSchema,
@@ -191,10 +165,7 @@ export const ComputeInstance$outboundSchema: z.ZodType<
     readyAt: z.date().transform(v => v.toISOString()).optional(),
     reason: ComputeReason$outboundSchema.optional(),
     region: z.string().optional(),
-    replicaActivationGeneration: z.number().int().optional(),
-    replicaId: z.string().optional(),
     replicaIndex: z.number().int().optional(),
-    replicaOrdinal: z.number().int().optional(),
     ssh: ComputeSSH$outboundSchema.optional(),
     startedAt: z.date().transform(v => v.toISOString()).optional(),
     state: ComputeInstanceState$outboundSchema,
@@ -202,19 +173,14 @@ export const ComputeInstance$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       allocatedAt: "allocated_at",
-      confirmedAbsentAt: "confirmed_absent_at",
       createdAt: "created_at",
-      drainingAt: "draining_at",
       exitCode: "exit_code",
       priceUsdHr: "price_usd_hr",
       privateHost: "private_host",
       providerId: "provider_id",
       providerResourceType: "provider_resource_type",
       readyAt: "ready_at",
-      replicaActivationGeneration: "replica_activation_generation",
-      replicaId: "replica_id",
       replicaIndex: "replica_index",
-      replicaOrdinal: "replica_ordinal",
       startedAt: "started_at",
       terminalAt: "terminal_at",
     });

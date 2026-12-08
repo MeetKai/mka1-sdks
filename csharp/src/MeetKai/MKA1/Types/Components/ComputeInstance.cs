@@ -20,14 +20,8 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("allocated_at")]
         public DateTime? AllocatedAt { get; set; }
 
-        [JsonProperty("confirmed_absent_at")]
-        public DateTime? ConfirmedAbsentAt { get; set; }
-
         [JsonProperty("created_at")]
         public DateTime? CreatedAt { get; set; }
-
-        [JsonProperty("draining_at")]
-        public DateTime? DrainingAt { get; set; }
 
         [JsonProperty("endpoints")]
         public List<ComputeEndpoint> Endpoints { get; set; } = default!;
@@ -74,17 +68,8 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("region")]
         public string? Region { get; set; }
 
-        [JsonProperty("replica_activation_generation")]
-        public long? ReplicaActivationGeneration { get; set; }
-
-        [JsonProperty("replica_id")]
-        public string? ReplicaId { get; set; }
-
         [JsonProperty("replica_index")]
         public long? ReplicaIndex { get; set; }
-
-        [JsonProperty("replica_ordinal")]
-        public long? ReplicaOrdinal { get; set; }
 
         [JsonProperty("ssh")]
         public ComputeSSH? Ssh { get; set; }

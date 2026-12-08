@@ -7,84 +7,20 @@ import (
 	"time"
 )
 
-type ComputeServicePricingModel string
-
-const (
-	ComputeServicePricingModelInstanceMinutes ComputeServicePricingModel = "instance_minutes"
-	ComputeServicePricingModelInstanceSeconds ComputeServicePricingModel = "instance_seconds"
-)
-
-func (e ComputeServicePricingModel) ToPointer() *ComputeServicePricingModel {
-	return &e
-}
-
-// ComputeServicePricingModelValues returns every known ComputeServicePricingModel value in schema order.
-func ComputeServicePricingModelValues() []ComputeServicePricingModel {
-	return []ComputeServicePricingModel{
-		ComputeServicePricingModelInstanceMinutes,
-		ComputeServicePricingModelInstanceSeconds,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ComputeServicePricingModel) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "instance_minutes", "instance_seconds":
-			return true
-		}
-	}
-	return false
-}
-
-type Health string
-
-const (
-	HealthHealthy  Health = "healthy"
-	HealthWarming  Health = "warming"
-	HealthDegraded Health = "degraded"
-)
-
-func (e Health) ToPointer() *Health {
-	return &e
-}
-
-// HealthValues returns every known Health value in schema order.
-func HealthValues() []Health {
-	return []Health{
-		HealthHealthy,
-		HealthWarming,
-		HealthDegraded,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Health) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "healthy", "warming", "degraded":
-			return true
-		}
-	}
-	return false
-}
-
 type ComputeService struct {
 	// Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. Where usage bills in whole minutes it includes the current minute, which is charged in full as soon as the meter records it. Provisional while the resource runs. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final.
-	AccruedUsd         float64                     `json:"accrued_usd"`
-	AllocatedAt        *time.Time                  `json:"allocated_at,omitzero"`
-	Compute            ComputeRequest              `json:"compute"`
-	CreatedAt          time.Time                   `json:"created_at"`
-	CurrentPriceUsdHr  *float64                    `json:"current_price_usd_hr,omitzero"`
-	Endpoints          []ComputeEndpoint           `json:"endpoints"`
-	Hardware           *ComputeHardware            `json:"hardware,omitzero"`
-	ID                 string                      `json:"id"`
-	InstancePriceUsdHr *float64                    `json:"instance_price_usd_hr,omitzero"`
-	Limits             ComputeLimits               `json:"limits"`
-	Name               *string                     `json:"name,omitzero"`
-	PriceUsdHr         *float64                    `json:"price_usd_hr,omitzero"`
-	PricingModel       *ComputeServicePricingModel `json:"pricing_model,omitzero"`
-	// The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+	AccruedUsd         float64           `json:"accrued_usd"`
+	AllocatedAt        *time.Time        `json:"allocated_at,omitzero"`
+	Compute            ComputeRequest    `json:"compute"`
+	CreatedAt          time.Time         `json:"created_at"`
+	Endpoints          []ComputeEndpoint `json:"endpoints"`
+	Hardware           *ComputeHardware  `json:"hardware,omitzero"`
+	ID                 string            `json:"id"`
+	InstancePriceUsdHr *float64          `json:"instance_price_usd_hr,omitzero"`
+	Limits             ComputeLimits     `json:"limits"`
+	Name               *string           `json:"name,omitzero"`
+	PriceUsdHr         *float64          `json:"price_usd_hr,omitzero"`
+	// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
 	Provider   *string                        `json:"provider,omitzero"`
 	Reason     *ComputeReason                 `json:"reason"`
 	SSH        *ComputeSSH                    `json:"ssh,omitzero"`
@@ -92,7 +28,6 @@ type ComputeService struct {
 	State      ComputeResourceState           `json:"state"`
 	TerminalAt *time.Time                     `json:"terminal_at"`
 	Volumes    []ComputeStandaloneVolumeMount `json:"volumes,omitzero"`
-	Health     *Health                        `json:"health,omitzero"`
 	Ready      bool                           `json:"ready"`
 	Scaling    *ComputeServiceScaling         `json:"scaling,omitzero"`
 	Volume     *ComputeVolume                 `json:"volume,omitzero"`
@@ -135,13 +70,6 @@ func (c *ComputeService) GetCreatedAt() time.Time {
 		return time.Time{}
 	}
 	return c.CreatedAt
-}
-
-func (c *ComputeService) GetCurrentPriceUsdHr() *float64 {
-	if c == nil {
-		return nil
-	}
-	return c.CurrentPriceUsdHr
 }
 
 func (c *ComputeService) GetEndpoints() []ComputeEndpoint {
@@ -193,13 +121,6 @@ func (c *ComputeService) GetPriceUsdHr() *float64 {
 	return c.PriceUsdHr
 }
 
-func (c *ComputeService) GetPricingModel() *ComputeServicePricingModel {
-	if c == nil {
-		return nil
-	}
-	return c.PricingModel
-}
-
 func (c *ComputeService) GetProvider() *string {
 	if c == nil {
 		return nil
@@ -247,13 +168,6 @@ func (c *ComputeService) GetVolumes() []ComputeStandaloneVolumeMount {
 		return nil
 	}
 	return c.Volumes
-}
-
-func (c *ComputeService) GetHealth() *Health {
-	if c == nil {
-		return nil
-	}
-	return c.Health
 }
 
 func (c *ComputeService) GetReady() bool {

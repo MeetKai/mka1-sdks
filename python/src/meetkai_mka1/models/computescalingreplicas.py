@@ -2,28 +2,13 @@
 
 from __future__ import annotations
 from datetime import datetime
-from meetkai_mka1.types import BaseModel, UnrecognizedStr
-from typing import Literal, Union
+from meetkai_mka1.types import BaseModel
 from typing_extensions import TypedDict
-
-
-ComputeScalingReplicasDecision = Union[
-    Literal[
-        "create",
-        "manual",
-        "autoscaler",
-    ],
-    UnrecognizedStr,
-]
 
 
 class ComputeScalingReplicasTypedDict(TypedDict):
     allocated: int
-    applied: int
-    applied_generation: int
-    decision: ComputeScalingReplicasDecision
     desired: int
-    desired_generation: int
     draining: int
     ready: int
     updated_at: datetime
@@ -32,15 +17,7 @@ class ComputeScalingReplicasTypedDict(TypedDict):
 class ComputeScalingReplicas(BaseModel):
     allocated: int
 
-    applied: int
-
-    applied_generation: int
-
-    decision: ComputeScalingReplicasDecision
-
     desired: int
-
-    desired_generation: int
 
     draining: int
 

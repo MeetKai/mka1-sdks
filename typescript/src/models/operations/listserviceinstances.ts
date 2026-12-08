@@ -19,10 +19,6 @@ export type ListServiceInstancesRequest = {
    */
   order?: components.ComputeOrder | undefined;
   /**
-   * Include retained terminal service-incarnation history. The default returns only current non-terminal incarnations.
-   */
-  history?: boolean | undefined;
-  /**
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
@@ -44,7 +40,6 @@ export const ListServiceInstancesRequest$inboundSchema: z.ZodType<
     cursor: z.string().optional(),
     limit: z.number().int().default(50),
     order: components.ComputeOrder$inboundSchema.default("asc"),
-    history: z.boolean().default(false),
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -59,7 +54,6 @@ export type ListServiceInstancesRequest$Outbound = {
   cursor?: string | undefined;
   limit: number;
   order: string;
-  history: boolean;
   "X-On-Behalf-Of"?: string | undefined;
 };
 
@@ -75,7 +69,6 @@ export const ListServiceInstancesRequest$outboundSchema: z.ZodType<
     cursor: z.string().optional(),
     limit: z.number().int().default(50),
     order: components.ComputeOrder$outboundSchema.default("asc"),
-    history: z.boolean().default(false),
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {

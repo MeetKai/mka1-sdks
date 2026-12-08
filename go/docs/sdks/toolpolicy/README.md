@@ -197,7 +197,7 @@ func main() {
     )
 
     res, err := s.ToolPolicy.DecideToolApproval(ctx, "tapr_0f1e2d3c4b5a69788796a5b4c3d2e1f0", components.ToolApprovalDecisionRequest{
-        Decision: components.ToolApprovalDecisionRequestDecisionApprove,
+        Decision: components.DecisionApprove,
         Comment: mka1.Pointer("Read-only, fine to run."),
     }, nil)
     if err != nil {

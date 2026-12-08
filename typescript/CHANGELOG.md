@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.61.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `sdk.computeJobs.listJobs()`: `response.data[]` Changed
+* `sdk.computeJobs.createJob()`: `response` Changed
+* `sdk.computeJobs.getJob()`: `response` Changed
+* `sdk.computeJobs.listJobInstances()`: `response.data[]` Changed
+* `sdk.computeJobs.terminateJob()`: `response` Changed
+* `sdk.computeServices.listServices()`: `response.data[]` Changed
+* `sdk.computeServices.createService()`: `response` Changed
+* `sdk.computeServices.getService()`: `response` Changed
+* `sdk.computeServices.listServiceInstances()`:
+  * `request.history` Removed
+  * `response.data[]` Changed
+* `sdk.computeServices.updateServiceScaling()`: `response` Changed
+* `sdk.computeServices.terminateService()`: `response` Changed
+
 ## v0.60.7 — 2026-12-07
 ### Other changes
 * `sdk.gdpr.orgExports.list()`: Added

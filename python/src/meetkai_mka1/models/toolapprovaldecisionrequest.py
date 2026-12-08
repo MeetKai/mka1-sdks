@@ -13,7 +13,7 @@ from typing import Literal, Optional
 from typing_extensions import NotRequired, TypedDict
 
 
-ToolApprovalDecisionRequestDecision = Literal[
+Decision = Literal[
     "approve",
     "deny",
 ]
@@ -21,14 +21,14 @@ r"""approve lets the caller's continuation run the call; deny lets it only recor
 
 
 class ToolApprovalDecisionRequestTypedDict(TypedDict):
-    decision: ToolApprovalDecisionRequestDecision
+    decision: Decision
     r"""approve lets the caller's continuation run the call; deny lets it only record the denial."""
     comment: NotRequired[str]
     r"""Why, shown to the requester and recorded in the audit ledger."""
 
 
 class ToolApprovalDecisionRequest(BaseModel):
-    decision: ToolApprovalDecisionRequestDecision
+    decision: Decision
     r"""approve lets the caller's continuation run the call; deny lets it only record the denial."""
 
     comment: Optional[str] = None

@@ -17,7 +17,7 @@ class ComputePlacementTypedDict(TypedDict):
     r"""Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one."""
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     capacity_wait_seconds: NotRequired[int]
     r"""How long after creation the backend keeps trying when it has no capacity for the workload. With 0, the default, the workload fails at once with no_capacity. Otherwise it fails with no_capacity once this many seconds have passed since creation without capacity. Only lack of capacity is retried. On the mka1 backend the cluster's node autoscaler decides: a node that is being added is not missing capacity. Time spent waiting comes before the startup deadline. A quote accepts the field and still reports what is available now."""
 
@@ -26,7 +26,7 @@ class ComputePlacement(BaseModel):
     r"""Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one."""
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     capacity_wait_seconds: Optional[int] = 0
     r"""How long after creation the backend keeps trying when it has no capacity for the workload. With 0, the default, the workload fails at once with no_capacity. Otherwise it fails with no_capacity once this many seconds have passed since creation without capacity. Only lack of capacity is retried. On the mka1 backend the cluster's node autoscaler decides: a node that is being added is not missing capacity. Time spent waiting comes before the startup deadline. A quote accepts the field and still reports what is available now."""

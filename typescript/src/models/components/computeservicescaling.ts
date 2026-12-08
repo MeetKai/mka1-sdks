@@ -8,12 +8,6 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
-  ComputeAutoscalerState,
-  ComputeAutoscalerState$inboundSchema,
-  ComputeAutoscalerState$Outbound,
-  ComputeAutoscalerState$outboundSchema,
-} from "./computeautoscalerstate.js";
-import {
   ComputeScalingInput,
   ComputeScalingInput$inboundSchema,
   ComputeScalingInput$Outbound,
@@ -30,7 +24,6 @@ export type ComputeServiceScaling = {
   applied: ComputeScalingInput | null;
   appliedAt: Date | null;
   appliedGeneration: number;
-  autoscaler: ComputeAutoscalerState;
   desired: ComputeScalingInput;
   desiredGeneration: number;
   desiredUpdatedAt: Date;
@@ -49,7 +42,6 @@ export const ComputeServiceScaling$inboundSchema: z.ZodType<
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
     applied_generation: z.number().int(),
-    autoscaler: ComputeAutoscalerState$inboundSchema,
     desired: ComputeScalingInput$inboundSchema,
     desired_generation: z.number().int(),
     desired_updated_at: z.string().datetime({ offset: true }).transform(v =>
@@ -70,7 +62,6 @@ export type ComputeServiceScaling$Outbound = {
   applied: ComputeScalingInput$Outbound | null;
   applied_at: string | null;
   applied_generation: number;
-  autoscaler: ComputeAutoscalerState$Outbound;
   desired: ComputeScalingInput$Outbound;
   desired_generation: number;
   desired_updated_at: string;
@@ -87,7 +78,6 @@ export const ComputeServiceScaling$outboundSchema: z.ZodType<
     applied: z.nullable(ComputeScalingInput$outboundSchema),
     appliedAt: z.nullable(z.date().transform(v => v.toISOString())),
     appliedGeneration: z.number().int(),
-    autoscaler: ComputeAutoscalerState$outboundSchema,
     desired: ComputeScalingInput$outboundSchema,
     desiredGeneration: z.number().int(),
     desiredUpdatedAt: z.date().transform(v => v.toISOString()),

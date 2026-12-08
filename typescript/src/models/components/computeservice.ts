@@ -5,7 +5,6 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
@@ -68,21 +67,6 @@ import {
   ComputeVolume$outboundSchema,
 } from "./computevolume.js";
 
-export const ComputeServicePricingModel = {
-  InstanceMinutes: "instance_minutes",
-  InstanceSeconds: "instance_seconds",
-} as const;
-export type ComputeServicePricingModel = ClosedEnum<
-  typeof ComputeServicePricingModel
->;
-
-export const Health = {
-  Healthy: "healthy",
-  Warming: "warming",
-  Degraded: "degraded",
-} as const;
-export type Health = ClosedEnum<typeof Health>;
-
 export type ComputeService = {
   /**
    * Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. Where usage bills in whole minutes it includes the current minute, which is charged in full as soon as the meter records it. Provisional while the resource runs. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final.
@@ -91,7 +75,6 @@ export type ComputeService = {
   allocatedAt?: Date | undefined;
   compute: ComputeRequest;
   createdAt: Date;
-  currentPriceUsdHr?: number | undefined;
   endpoints: Array<ComputeEndpoint>;
   hardware?: ComputeHardware | undefined;
   id: string;
@@ -99,9 +82,8 @@ export type ComputeService = {
   limits: ComputeLimits;
   name?: string | undefined;
   priceUsdHr?: number | undefined;
-  pricingModel?: ComputeServicePricingModel | undefined;
   /**
-   * The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+   * The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
    */
   provider?: string | undefined;
   reason: ComputeReason | null;
@@ -110,27 +92,10 @@ export type ComputeService = {
   state: ComputeResourceState;
   terminalAt: Date | null;
   volumes?: Array<ComputeStandaloneVolumeMount> | undefined;
-  health?: Health | undefined;
   ready: boolean;
   scaling?: ComputeServiceScaling | undefined;
   volume?: ComputeVolume | undefined;
 };
-
-/** @internal */
-export const ComputeServicePricingModel$inboundSchema: z.ZodNativeEnum<
-  typeof ComputeServicePricingModel
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ComputeServicePricingModel));
-/** @internal */
-export const ComputeServicePricingModel$outboundSchema: z.ZodNativeEnum<
-  typeof ComputeServicePricingModel
-> = ComputeServicePricingModel$inboundSchema;
-
-/** @internal */
-export const Health$inboundSchema: z.ZodNativeEnum<typeof Health> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Health));
-/** @internal */
-export const Health$outboundSchema: z.ZodNativeEnum<typeof Health> =
-  Health$inboundSchema;
 
 /** @internal */
 export const ComputeService$inboundSchema: z.ZodType<
@@ -147,7 +112,6 @@ export const ComputeService$inboundSchema: z.ZodType<
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
-    current_price_usd_hr: z.number().optional(),
     endpoints: z.array(ComputeEndpoint$inboundSchema),
     hardware: ComputeHardware$inboundSchema.optional(),
     id: z.string(),
@@ -155,7 +119,6 @@ export const ComputeService$inboundSchema: z.ZodType<
     limits: ComputeLimits$inboundSchema,
     name: z.string().optional(),
     price_usd_hr: z.number().optional(),
-    pricing_model: ComputeServicePricingModel$inboundSchema.optional(),
     provider: z.string().optional(),
     reason: z.nullable(ComputeReason$inboundSchema),
     ssh: ComputeSSH$inboundSchema.optional(),
@@ -167,7 +130,6 @@ export const ComputeService$inboundSchema: z.ZodType<
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
     volumes: z.array(ComputeStandaloneVolumeMount$inboundSchema).optional(),
-    health: Health$inboundSchema.optional(),
     ready: z.boolean(),
     scaling: ComputeServiceScaling$inboundSchema.optional(),
     volume: ComputeVolume$inboundSchema.optional(),
@@ -176,10 +138,8 @@ export const ComputeService$inboundSchema: z.ZodType<
       "accrued_usd": "accruedUsd",
       "allocated_at": "allocatedAt",
       "created_at": "createdAt",
-      "current_price_usd_hr": "currentPriceUsdHr",
       "instance_price_usd_hr": "instancePriceUsdHr",
       "price_usd_hr": "priceUsdHr",
-      "pricing_model": "pricingModel",
       "started_at": "startedAt",
       "terminal_at": "terminalAt",
     });
@@ -191,7 +151,6 @@ export type ComputeService$Outbound = {
   allocated_at?: string | undefined;
   compute: ComputeRequest$Outbound;
   created_at: string;
-  current_price_usd_hr?: number | undefined;
   endpoints: Array<ComputeEndpoint$Outbound>;
   hardware?: ComputeHardware$Outbound | undefined;
   id: string;
@@ -199,7 +158,6 @@ export type ComputeService$Outbound = {
   limits: ComputeLimits$Outbound;
   name?: string | undefined;
   price_usd_hr?: number | undefined;
-  pricing_model?: string | undefined;
   provider?: string | undefined;
   reason: ComputeReason$Outbound | null;
   ssh?: ComputeSSH$Outbound | undefined;
@@ -207,7 +165,6 @@ export type ComputeService$Outbound = {
   state: string;
   terminal_at: string | null;
   volumes?: Array<ComputeStandaloneVolumeMount$Outbound> | undefined;
-  health?: string | undefined;
   ready: boolean;
   scaling?: ComputeServiceScaling$Outbound | undefined;
   volume?: ComputeVolume$Outbound | undefined;
@@ -224,7 +181,6 @@ export const ComputeService$outboundSchema: z.ZodType<
     allocatedAt: z.date().transform(v => v.toISOString()).optional(),
     compute: ComputeRequest$outboundSchema,
     createdAt: z.date().transform(v => v.toISOString()),
-    currentPriceUsdHr: z.number().optional(),
     endpoints: z.array(ComputeEndpoint$outboundSchema),
     hardware: ComputeHardware$outboundSchema.optional(),
     id: z.string(),
@@ -232,7 +188,6 @@ export const ComputeService$outboundSchema: z.ZodType<
     limits: ComputeLimits$outboundSchema,
     name: z.string().optional(),
     priceUsdHr: z.number().optional(),
-    pricingModel: ComputeServicePricingModel$outboundSchema.optional(),
     provider: z.string().optional(),
     reason: z.nullable(ComputeReason$outboundSchema),
     ssh: ComputeSSH$outboundSchema.optional(),
@@ -240,7 +195,6 @@ export const ComputeService$outboundSchema: z.ZodType<
     state: ComputeResourceState$outboundSchema,
     terminalAt: z.nullable(z.date().transform(v => v.toISOString())),
     volumes: z.array(ComputeStandaloneVolumeMount$outboundSchema).optional(),
-    health: Health$outboundSchema.optional(),
     ready: z.boolean(),
     scaling: ComputeServiceScaling$outboundSchema.optional(),
     volume: ComputeVolume$outboundSchema.optional(),
@@ -249,10 +203,8 @@ export const ComputeService$outboundSchema: z.ZodType<
       accruedUsd: "accrued_usd",
       allocatedAt: "allocated_at",
       createdAt: "created_at",
-      currentPriceUsdHr: "current_price_usd_hr",
       instancePriceUsdHr: "instance_price_usd_hr",
       priceUsdHr: "price_usd_hr",
-      pricingModel: "pricing_model",
       startedAt: "started_at",
       terminalAt: "terminal_at",
     });

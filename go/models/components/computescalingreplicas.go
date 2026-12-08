@@ -7,48 +7,12 @@ import (
 	"time"
 )
 
-type ComputeScalingReplicasDecision string
-
-const (
-	ComputeScalingReplicasDecisionCreate     ComputeScalingReplicasDecision = "create"
-	ComputeScalingReplicasDecisionManual     ComputeScalingReplicasDecision = "manual"
-	ComputeScalingReplicasDecisionAutoscaler ComputeScalingReplicasDecision = "autoscaler"
-)
-
-func (e ComputeScalingReplicasDecision) ToPointer() *ComputeScalingReplicasDecision {
-	return &e
-}
-
-// ComputeScalingReplicasDecisionValues returns every known ComputeScalingReplicasDecision value in schema order.
-func ComputeScalingReplicasDecisionValues() []ComputeScalingReplicasDecision {
-	return []ComputeScalingReplicasDecision{
-		ComputeScalingReplicasDecisionCreate,
-		ComputeScalingReplicasDecisionManual,
-		ComputeScalingReplicasDecisionAutoscaler,
-	}
-}
-
-// IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ComputeScalingReplicasDecision) IsExact() bool {
-	if e != nil {
-		switch *e {
-		case "create", "manual", "autoscaler":
-			return true
-		}
-	}
-	return false
-}
-
 type ComputeScalingReplicas struct {
-	Allocated         int64                          `json:"allocated"`
-	Applied           int64                          `json:"applied"`
-	AppliedGeneration int64                          `json:"applied_generation"`
-	Decision          ComputeScalingReplicasDecision `json:"decision"`
-	Desired           int64                          `json:"desired"`
-	DesiredGeneration int64                          `json:"desired_generation"`
-	Draining          int64                          `json:"draining"`
-	Ready             int64                          `json:"ready"`
-	UpdatedAt         time.Time                      `json:"updated_at"`
+	Allocated int64     `json:"allocated"`
+	Desired   int64     `json:"desired"`
+	Draining  int64     `json:"draining"`
+	Ready     int64     `json:"ready"`
+	UpdatedAt time.Time `json:"updated_at"`
 }
 
 func (c ComputeScalingReplicas) MarshalJSON() ([]byte, error) {
@@ -69,39 +33,11 @@ func (c *ComputeScalingReplicas) GetAllocated() int64 {
 	return c.Allocated
 }
 
-func (c *ComputeScalingReplicas) GetApplied() int64 {
-	if c == nil {
-		return 0
-	}
-	return c.Applied
-}
-
-func (c *ComputeScalingReplicas) GetAppliedGeneration() int64 {
-	if c == nil {
-		return 0
-	}
-	return c.AppliedGeneration
-}
-
-func (c *ComputeScalingReplicas) GetDecision() ComputeScalingReplicasDecision {
-	if c == nil {
-		return ComputeScalingReplicasDecision("")
-	}
-	return c.Decision
-}
-
 func (c *ComputeScalingReplicas) GetDesired() int64 {
 	if c == nil {
 		return 0
 	}
 	return c.Desired
-}
-
-func (c *ComputeScalingReplicas) GetDesiredGeneration() int64 {
-	if c == nil {
-		return 0
-	}
-	return c.DesiredGeneration
 }
 
 func (c *ComputeScalingReplicas) GetDraining() int64 {

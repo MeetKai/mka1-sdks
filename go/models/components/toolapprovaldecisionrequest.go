@@ -7,26 +7,26 @@ import (
 	"fmt"
 )
 
-// ToolApprovalDecisionRequestDecision - approve lets the caller's continuation run the call; deny lets it only record the denial.
-type ToolApprovalDecisionRequestDecision string
+// Decision - approve lets the caller's continuation run the call; deny lets it only record the denial.
+type Decision string
 
 const (
-	ToolApprovalDecisionRequestDecisionApprove ToolApprovalDecisionRequestDecision = "approve"
-	ToolApprovalDecisionRequestDecisionDeny    ToolApprovalDecisionRequestDecision = "deny"
+	DecisionApprove Decision = "approve"
+	DecisionDeny    Decision = "deny"
 )
 
-func (e ToolApprovalDecisionRequestDecision) ToPointer() *ToolApprovalDecisionRequestDecision {
+func (e Decision) ToPointer() *Decision {
 	return &e
 }
 
-// ToolApprovalDecisionRequestDecisionValues returns every known ToolApprovalDecisionRequestDecision value in schema order.
-func ToolApprovalDecisionRequestDecisionValues() []ToolApprovalDecisionRequestDecision {
-	return []ToolApprovalDecisionRequestDecision{
-		ToolApprovalDecisionRequestDecisionApprove,
-		ToolApprovalDecisionRequestDecisionDeny,
+// DecisionValues returns every known Decision value in schema order.
+func DecisionValues() []Decision {
+	return []Decision{
+		DecisionApprove,
+		DecisionDeny,
 	}
 }
-func (e *ToolApprovalDecisionRequestDecision) UnmarshalJSON(data []byte) error {
+func (e *Decision) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -35,23 +35,23 @@ func (e *ToolApprovalDecisionRequestDecision) UnmarshalJSON(data []byte) error {
 	case "approve":
 		fallthrough
 	case "deny":
-		*e = ToolApprovalDecisionRequestDecision(v)
+		*e = Decision(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for ToolApprovalDecisionRequestDecision: %v", v)
+		return fmt.Errorf("invalid value for Decision: %v", v)
 	}
 }
 
 type ToolApprovalDecisionRequest struct {
 	// approve lets the caller's continuation run the call; deny lets it only record the denial.
-	Decision ToolApprovalDecisionRequestDecision `json:"decision"`
+	Decision Decision `json:"decision"`
 	// Why, shown to the requester and recorded in the audit ledger.
 	Comment *string `json:"comment,omitzero"`
 }
 
-func (t *ToolApprovalDecisionRequest) GetDecision() ToolApprovalDecisionRequestDecision {
+func (t *ToolApprovalDecisionRequest) GetDecision() Decision {
 	if t == nil {
-		return ToolApprovalDecisionRequestDecision("")
+		return Decision("")
 	}
 	return t.Decision
 }

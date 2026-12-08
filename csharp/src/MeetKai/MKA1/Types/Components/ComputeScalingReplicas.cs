@@ -9,7 +9,6 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Components
 {
-    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System;
@@ -19,20 +18,8 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("allocated")]
         public long Allocated { get; set; } = default!;
 
-        [JsonProperty("applied")]
-        public long Applied { get; set; } = default!;
-
-        [JsonProperty("applied_generation")]
-        public long AppliedGeneration { get; set; } = default!;
-
-        [JsonProperty("decision")]
-        public ComputeScalingReplicasDecision Decision { get; set; } = default!;
-
         [JsonProperty("desired")]
         public long Desired { get; set; } = default!;
-
-        [JsonProperty("desired_generation")]
-        public long DesiredGeneration { get; set; } = default!;
 
         [JsonProperty("draining")]
         public long Draining { get; set; } = default!;

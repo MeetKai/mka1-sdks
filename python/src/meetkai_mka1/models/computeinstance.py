@@ -28,9 +28,7 @@ class ComputeInstanceTypedDict(TypedDict):
     r"""Provider-native type, such as pod, instant_cluster_pod, or instance."""
     state: ComputeInstanceState
     allocated_at: NotRequired[datetime]
-    confirmed_absent_at: NotRequired[datetime]
     created_at: NotRequired[datetime]
-    draining_at: NotRequired[datetime]
     exit_code: NotRequired[int]
     host: NotRequired[str]
     price_usd_hr: NotRequired[float]
@@ -40,10 +38,7 @@ class ComputeInstanceTypedDict(TypedDict):
     ready_at: NotRequired[datetime]
     reason: NotRequired[ComputeReasonTypedDict]
     region: NotRequired[str]
-    replica_activation_generation: NotRequired[int]
-    replica_id: NotRequired[str]
     replica_index: NotRequired[int]
-    replica_ordinal: NotRequired[int]
     ssh: NotRequired[ComputeSSHTypedDict]
     started_at: NotRequired[datetime]
     terminal_at: NotRequired[datetime]
@@ -65,11 +60,7 @@ class ComputeInstance(BaseModel):
 
     allocated_at: Optional[datetime] = None
 
-    confirmed_absent_at: Optional[datetime] = None
-
     created_at: Optional[datetime] = None
-
-    draining_at: Optional[datetime] = None
 
     exit_code: Optional[int] = None
 
@@ -89,13 +80,7 @@ class ComputeInstance(BaseModel):
 
     region: Optional[str] = None
 
-    replica_activation_generation: Optional[int] = None
-
-    replica_id: Optional[str] = None
-
     replica_index: Optional[int] = None
-
-    replica_ordinal: Optional[int] = None
 
     ssh: Optional[ComputeSSH] = None
 
@@ -111,9 +96,7 @@ class ComputeInstance(BaseModel):
         optional_fields = set(
             [
                 "allocated_at",
-                "confirmed_absent_at",
                 "created_at",
-                "draining_at",
                 "exit_code",
                 "host",
                 "price_usd_hr",
@@ -123,10 +106,7 @@ class ComputeInstance(BaseModel):
                 "ready_at",
                 "reason",
                 "region",
-                "replica_activation_generation",
-                "replica_id",
                 "replica_index",
-                "replica_ordinal",
                 "ssh",
                 "started_at",
                 "terminal_at",

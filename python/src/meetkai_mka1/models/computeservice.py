@@ -19,33 +19,13 @@ from meetkai_mka1.types import (
     BaseModel,
     Nullable,
     UNSET_SENTINEL,
-    UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Literal, Optional, Union
+from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
-
-
-ComputeServicePricingModel = Union[
-    Literal[
-        "instance_minutes",
-        "instance_seconds",
-    ],
-    UnrecognizedStr,
-]
-
-
-Health = Union[
-    Literal[
-        "healthy",
-        "warming",
-        "degraded",
-    ],
-    UnrecognizedStr,
-]
 
 
 class ComputeServiceTypedDict(TypedDict):
@@ -62,17 +42,14 @@ class ComputeServiceTypedDict(TypedDict):
     terminal_at: Nullable[datetime]
     ready: bool
     allocated_at: NotRequired[datetime]
-    current_price_usd_hr: NotRequired[float]
     hardware: NotRequired[ComputeHardwareTypedDict]
     instance_price_usd_hr: NotRequired[float]
     name: NotRequired[str]
     price_usd_hr: NotRequired[float]
-    pricing_model: NotRequired[ComputeServicePricingModel]
     provider: NotRequired[str]
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     ssh: NotRequired[ComputeSSHTypedDict]
     volumes: NotRequired[List[ComputeStandaloneVolumeMountTypedDict]]
-    health: NotRequired[Health]
     scaling: NotRequired[ComputeServiceScalingTypedDict]
     volume: NotRequired[ComputeVolumeTypedDict]
 
@@ -103,8 +80,6 @@ class ComputeService(BaseModel):
 
     allocated_at: Optional[datetime] = None
 
-    current_price_usd_hr: Optional[float] = None
-
     hardware: Optional[ComputeHardware] = None
 
     instance_price_usd_hr: Optional[float] = None
@@ -113,16 +88,12 @@ class ComputeService(BaseModel):
 
     price_usd_hr: Optional[float] = None
 
-    pricing_model: Optional[ComputeServicePricingModel] = None
-
     provider: Optional[str] = None
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     ssh: Optional[ComputeSSH] = None
 
     volumes: Optional[List[ComputeStandaloneVolumeMount]] = None
-
-    health: Optional[Health] = None
 
     scaling: Optional[ComputeServiceScaling] = None
 
@@ -136,16 +107,13 @@ class ComputeService(BaseModel):
         optional_fields = set(
             [
                 "allocated_at",
-                "current_price_usd_hr",
                 "hardware",
                 "instance_price_usd_hr",
                 "name",
                 "price_usd_hr",
-                "pricing_model",
                 "provider",
                 "ssh",
                 "volumes",
-                "health",
                 "scaling",
                 "volume",
             ]

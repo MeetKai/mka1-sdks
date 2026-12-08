@@ -17,23 +17,13 @@ from meetkai_mka1.types import (
     BaseModel,
     Nullable,
     UNSET_SENTINEL,
-    UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Literal, Optional, Union
+from typing import List, Optional
 from typing_extensions import NotRequired, TypedDict
-
-
-ComputeJobPricingModel = Union[
-    Literal[
-        "instance_minutes",
-        "instance_seconds",
-    ],
-    UnrecognizedStr,
-]
 
 
 class ComputeJobTypedDict(TypedDict):
@@ -49,14 +39,12 @@ class ComputeJobTypedDict(TypedDict):
     state: ComputeResourceState
     terminal_at: Nullable[datetime]
     allocated_at: NotRequired[datetime]
-    current_price_usd_hr: NotRequired[float]
     hardware: NotRequired[ComputeHardwareTypedDict]
     instance_price_usd_hr: NotRequired[float]
     name: NotRequired[str]
     price_usd_hr: NotRequired[float]
-    pricing_model: NotRequired[ComputeJobPricingModel]
     provider: NotRequired[str]
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     ssh: NotRequired[ComputeSSHTypedDict]
     volumes: NotRequired[List[ComputeStandaloneVolumeMountTypedDict]]
     exit_code: NotRequired[int]
@@ -86,8 +74,6 @@ class ComputeJob(BaseModel):
 
     allocated_at: Optional[datetime] = None
 
-    current_price_usd_hr: Optional[float] = None
-
     hardware: Optional[ComputeHardware] = None
 
     instance_price_usd_hr: Optional[float] = None
@@ -96,10 +82,8 @@ class ComputeJob(BaseModel):
 
     price_usd_hr: Optional[float] = None
 
-    pricing_model: Optional[ComputeJobPricingModel] = None
-
     provider: Optional[str] = None
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), runai (the Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     ssh: Optional[ComputeSSH] = None
 
@@ -115,12 +99,10 @@ class ComputeJob(BaseModel):
         optional_fields = set(
             [
                 "allocated_at",
-                "current_price_usd_hr",
                 "hardware",
                 "instance_price_usd_hr",
                 "name",
                 "price_usd_hr",
-                "pricing_model",
                 "provider",
                 "ssh",
                 "volumes",

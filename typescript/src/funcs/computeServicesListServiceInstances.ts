@@ -102,7 +102,6 @@ async function $do(
 
   const query = encodeFormQuery({
     "cursor": payload.cursor,
-    "history": payload.history,
     "limit": payload.limit,
     "order": payload.order,
     "state": payload.state,

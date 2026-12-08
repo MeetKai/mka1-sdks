@@ -921,11 +921,6 @@ if TYPE_CHECKING:
         ComputeAcceleratorListTypedDict,
     )
     from .computeaccesscreate import ComputeAccessCreate, ComputeAccessCreateTypedDict
-    from .computeautoscalerstate import (
-        ComputeAutoscalerState,
-        ComputeAutoscalerStateStatus,
-        ComputeAutoscalerStateTypedDict,
-    )
     from .computecontainercreate_union import (
         ComputeContainerCreate1,
         ComputeContainerCreate1TypedDict,
@@ -946,7 +941,7 @@ if TYPE_CHECKING:
     from .computeinstance import ComputeInstance, ComputeInstanceTypedDict
     from .computeinstancelist import ComputeInstanceList, ComputeInstanceListTypedDict
     from .computeinstancestate import ComputeInstanceState
-    from .computejob import ComputeJob, ComputeJobPricingModel, ComputeJobTypedDict
+    from .computejob import ComputeJob, ComputeJobTypedDict
     from .computejobcreate import ComputeJobCreate, ComputeJobCreateTypedDict
     from .computejoblist import ComputeJobList, ComputeJobListTypedDict
     from .computelimits import ComputeLimits, ComputeLimitsTypedDict
@@ -1043,7 +1038,6 @@ if TYPE_CHECKING:
     from .computescalinginput import ComputeScalingInput, ComputeScalingInputTypedDict
     from .computescalingreplicas import (
         ComputeScalingReplicas,
-        ComputeScalingReplicasDecision,
         ComputeScalingReplicasTypedDict,
     )
     from .computesecret import ComputeSecret, ComputeSecretTypedDict
@@ -1054,12 +1048,7 @@ if TYPE_CHECKING:
         ComputeSecretReferenceTypedDict,
     )
     from .computesecretrotate import ComputeSecretRotate, ComputeSecretRotateTypedDict
-    from .computeservice import (
-        ComputeService,
-        ComputeServicePricingModel,
-        ComputeServiceTypedDict,
-        Health,
-    )
+    from .computeservice import ComputeService, ComputeServiceTypedDict
     from .computeserviceinput import ComputeServiceInput, ComputeServiceInputTypedDict
     from .computeservicelist import ComputeServiceList, ComputeServiceListTypedDict
     from .computeservicescaling import (
@@ -7422,8 +7411,8 @@ if TYPE_CHECKING:
     from .toolapproval import ToolApproval, ToolApprovalKind, ToolApprovalTypedDict
     from .toolapprovalcount import ToolApprovalCount, ToolApprovalCountTypedDict
     from .toolapprovaldecisionrequest import (
+        Decision,
         ToolApprovalDecisionRequest,
-        ToolApprovalDecisionRequestDecision,
         ToolApprovalDecisionRequestTypedDict,
     )
     from .toolapprovallist import ToolApprovalList, ToolApprovalListTypedDict
@@ -9255,9 +9244,6 @@ __all__ = [
     "ComputeAcceleratorTypedDict",
     "ComputeAccessCreate",
     "ComputeAccessCreateTypedDict",
-    "ComputeAutoscalerState",
-    "ComputeAutoscalerStateStatus",
-    "ComputeAutoscalerStateTypedDict",
     "ComputeContainerCreate1",
     "ComputeContainerCreate1TypedDict",
     "ComputeContainerCreate2",
@@ -9286,7 +9272,6 @@ __all__ = [
     "ComputeJobCreateTypedDict",
     "ComputeJobList",
     "ComputeJobListTypedDict",
-    "ComputeJobPricingModel",
     "ComputeJobTypedDict",
     "ComputeLimits",
     "ComputeLimitsTypedDict",
@@ -9348,7 +9333,6 @@ __all__ = [
     "ComputeScalingInput",
     "ComputeScalingInputTypedDict",
     "ComputeScalingReplicas",
-    "ComputeScalingReplicasDecision",
     "ComputeScalingReplicasTypedDict",
     "ComputeSecret",
     "ComputeSecretCreate",
@@ -9365,7 +9349,6 @@ __all__ = [
     "ComputeServiceInputTypedDict",
     "ComputeServiceList",
     "ComputeServiceListTypedDict",
-    "ComputeServicePricingModel",
     "ComputeServiceScaling",
     "ComputeServiceScalingTypedDict",
     "ComputeServiceTypedDict",
@@ -10022,6 +10005,7 @@ __all__ = [
     "DecideAgentRunMcpApprovalRequestTypedDict",
     "DecideToolApprovalRequest",
     "DecideToolApprovalRequestTypedDict",
+    "Decision",
     "DecisionsGroupBy",
     "Declaration",
     "DeclarationTypedDict",
@@ -11601,7 +11585,6 @@ __all__ = [
     "HTTPRequestResult",
     "HTTPRequestResultTypedDict",
     "HardwareClass",
-    "Health",
     "HistoryToolDefinition",
     "HistoryToolDefinitionTypedDict",
     "HostedToolChoice",
@@ -14092,7 +14075,6 @@ __all__ = [
     "ToolApprovalCount",
     "ToolApprovalCountTypedDict",
     "ToolApprovalDecisionRequest",
-    "ToolApprovalDecisionRequestDecision",
     "ToolApprovalDecisionRequestTypedDict",
     "ToolApprovalKind",
     "ToolApprovalList",
@@ -15657,9 +15639,6 @@ _dynamic_imports: dict[str, str] = {
     "ComputeAcceleratorListTypedDict": ".computeacceleratorlist",
     "ComputeAccessCreate": ".computeaccesscreate",
     "ComputeAccessCreateTypedDict": ".computeaccesscreate",
-    "ComputeAutoscalerState": ".computeautoscalerstate",
-    "ComputeAutoscalerStateStatus": ".computeautoscalerstate",
-    "ComputeAutoscalerStateTypedDict": ".computeautoscalerstate",
     "ComputeContainerCreate1": ".computecontainercreate_union",
     "ComputeContainerCreate1TypedDict": ".computecontainercreate_union",
     "ComputeContainerCreate2": ".computecontainercreate_union",
@@ -15684,7 +15663,6 @@ _dynamic_imports: dict[str, str] = {
     "ComputeInstanceListTypedDict": ".computeinstancelist",
     "ComputeInstanceState": ".computeinstancestate",
     "ComputeJob": ".computejob",
-    "ComputeJobPricingModel": ".computejob",
     "ComputeJobTypedDict": ".computejob",
     "ComputeJobCreate": ".computejobcreate",
     "ComputeJobCreateTypedDict": ".computejobcreate",
@@ -15771,7 +15749,6 @@ _dynamic_imports: dict[str, str] = {
     "ComputeScalingInput": ".computescalinginput",
     "ComputeScalingInputTypedDict": ".computescalinginput",
     "ComputeScalingReplicas": ".computescalingreplicas",
-    "ComputeScalingReplicasDecision": ".computescalingreplicas",
     "ComputeScalingReplicasTypedDict": ".computescalingreplicas",
     "ComputeSecret": ".computesecret",
     "ComputeSecretTypedDict": ".computesecret",
@@ -15784,9 +15761,7 @@ _dynamic_imports: dict[str, str] = {
     "ComputeSecretRotate": ".computesecretrotate",
     "ComputeSecretRotateTypedDict": ".computesecretrotate",
     "ComputeService": ".computeservice",
-    "ComputeServicePricingModel": ".computeservice",
     "ComputeServiceTypedDict": ".computeservice",
-    "Health": ".computeservice",
     "ComputeServiceInput": ".computeserviceinput",
     "ComputeServiceInputTypedDict": ".computeserviceinput",
     "ComputeServiceList": ".computeservicelist",
@@ -20523,8 +20498,8 @@ _dynamic_imports: dict[str, str] = {
     "ToolApprovalTypedDict": ".toolapproval",
     "ToolApprovalCount": ".toolapprovalcount",
     "ToolApprovalCountTypedDict": ".toolapprovalcount",
+    "Decision": ".toolapprovaldecisionrequest",
     "ToolApprovalDecisionRequest": ".toolapprovaldecisionrequest",
-    "ToolApprovalDecisionRequestDecision": ".toolapprovaldecisionrequest",
     "ToolApprovalDecisionRequestTypedDict": ".toolapprovaldecisionrequest",
     "ToolApprovalList": ".toolapprovallist",
     "ToolApprovalListTypedDict": ".toolapprovallist",

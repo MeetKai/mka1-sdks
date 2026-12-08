@@ -8,33 +8,28 @@ import (
 )
 
 type ComputeInstance struct {
-	AllocatedAt       *time.Time        `json:"allocated_at,omitzero"`
-	ConfirmedAbsentAt *time.Time        `json:"confirmed_absent_at,omitzero"`
-	CreatedAt         *time.Time        `json:"created_at,omitzero"`
-	DrainingAt        *time.Time        `json:"draining_at,omitzero"`
-	Endpoints         []ComputeEndpoint `json:"endpoints"`
-	ExitCode          *int64            `json:"exit_code,omitzero"`
-	Hardware          ComputeHardware   `json:"hardware"`
-	Host              *string           `json:"host,omitzero"`
-	ID                string            `json:"id"`
-	PriceUsdHr        *float64          `json:"price_usd_hr,omitzero"`
-	PrivateHost       *string           `json:"private_host,omitzero"`
-	ProviderID        string            `json:"provider_id"`
+	AllocatedAt *time.Time        `json:"allocated_at,omitzero"`
+	CreatedAt   *time.Time        `json:"created_at,omitzero"`
+	Endpoints   []ComputeEndpoint `json:"endpoints"`
+	ExitCode    *int64            `json:"exit_code,omitzero"`
+	Hardware    ComputeHardware   `json:"hardware"`
+	Host        *string           `json:"host,omitzero"`
+	ID          string            `json:"id"`
+	PriceUsdHr  *float64          `json:"price_usd_hr,omitzero"`
+	PrivateHost *string           `json:"private_host,omitzero"`
+	ProviderID  string            `json:"provider_id"`
 	// Provider-native type, such as pod, instant_cluster_pod, or instance.
-	ProviderResourceType        string               `json:"provider_resource_type"`
-	Rank                        *int64               `json:"rank,omitzero"`
-	Ready                       *bool                `json:"ready,omitzero"`
-	ReadyAt                     *time.Time           `json:"ready_at,omitzero"`
-	Reason                      *ComputeReason       `json:"reason,omitzero"`
-	Region                      *string              `json:"region,omitzero"`
-	ReplicaActivationGeneration *int64               `json:"replica_activation_generation,omitzero"`
-	ReplicaID                   *string              `json:"replica_id,omitzero"`
-	ReplicaIndex                *int64               `json:"replica_index,omitzero"`
-	ReplicaOrdinal              *int64               `json:"replica_ordinal,omitzero"`
-	SSH                         *ComputeSSH          `json:"ssh,omitzero"`
-	StartedAt                   *time.Time           `json:"started_at,omitzero"`
-	State                       ComputeInstanceState `json:"state"`
-	TerminalAt                  *time.Time           `json:"terminal_at,omitzero"`
+	ProviderResourceType string               `json:"provider_resource_type"`
+	Rank                 *int64               `json:"rank,omitzero"`
+	Ready                *bool                `json:"ready,omitzero"`
+	ReadyAt              *time.Time           `json:"ready_at,omitzero"`
+	Reason               *ComputeReason       `json:"reason,omitzero"`
+	Region               *string              `json:"region,omitzero"`
+	ReplicaIndex         *int64               `json:"replica_index,omitzero"`
+	SSH                  *ComputeSSH          `json:"ssh,omitzero"`
+	StartedAt            *time.Time           `json:"started_at,omitzero"`
+	State                ComputeInstanceState `json:"state"`
+	TerminalAt           *time.Time           `json:"terminal_at,omitzero"`
 }
 
 func (c ComputeInstance) MarshalJSON() ([]byte, error) {
@@ -55,25 +50,11 @@ func (c *ComputeInstance) GetAllocatedAt() *time.Time {
 	return c.AllocatedAt
 }
 
-func (c *ComputeInstance) GetConfirmedAbsentAt() *time.Time {
-	if c == nil {
-		return nil
-	}
-	return c.ConfirmedAbsentAt
-}
-
 func (c *ComputeInstance) GetCreatedAt() *time.Time {
 	if c == nil {
 		return nil
 	}
 	return c.CreatedAt
-}
-
-func (c *ComputeInstance) GetDrainingAt() *time.Time {
-	if c == nil {
-		return nil
-	}
-	return c.DrainingAt
 }
 
 func (c *ComputeInstance) GetEndpoints() []ComputeEndpoint {
@@ -174,32 +155,11 @@ func (c *ComputeInstance) GetRegion() *string {
 	return c.Region
 }
 
-func (c *ComputeInstance) GetReplicaActivationGeneration() *int64 {
-	if c == nil {
-		return nil
-	}
-	return c.ReplicaActivationGeneration
-}
-
-func (c *ComputeInstance) GetReplicaID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.ReplicaID
-}
-
 func (c *ComputeInstance) GetReplicaIndex() *int64 {
 	if c == nil {
 		return nil
 	}
 	return c.ReplicaIndex
-}
-
-func (c *ComputeInstance) GetReplicaOrdinal() *int64 {
-	if c == nil {
-		return nil
-	}
-	return c.ReplicaOrdinal
 }
 
 func (c *ComputeInstance) GetSSH() *ComputeSSH {
