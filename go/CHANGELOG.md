@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.6.2 — 2026-12-08
+No SDK method changes.
+
 ## v0.6.1 — 2026-12-08
 ### Other changes
 * `Sdk.Llm.Responses.Create()`: `response.[].Data` Changed
