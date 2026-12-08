@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 188dda81a91114a683e24be22eb26fbb
+  docChecksum: 9f2d3760c659eaead0b0a0e1ab93a4da
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.9.1
-  configChecksum: 9f742ea09ff3b0c79b41f01f88d61a5d
+  releaseVersion: 0.9.2
+  configChecksum: 899ee8583510fe90de435c48cd30c1d6
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: f5168481-73e0-4106-89df-c1a2e688fa95
-  pristine_commit_hash: d84f50be3b3c40d8a256ca00887918f93eab1580
-  pristine_tree_hash: 9364a2f0ee6df10ef7682add6348f9407a5e9bb1
+  generation_id: 1f2e8073-8a3e-4254-b09d-4b86fbd616c5
+  pristine_commit_hash: bfff8a896051c81303b5c79838e52315c263b378
+  pristine_tree_hash: e8ecc81c833c9b47a5685d367d344b97e94f2bce
 features:
   go:
     acceptHeaders: 2.81.2
@@ -27370,8 +27370,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:fd9b8e0f1e9e9ff3b91e6e2fed7afbe99833c61a
-    pristine_git_object: e29650229ceafa1561ad72ab5270e5520dc0dd76
+    last_write_checksum: sha1:1c33c1a6f5a53e7ad5e9d1947f726fc145214743
+    pristine_git_object: 9fc0e480f912ee92a428944b78c6754d8b87223a
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
