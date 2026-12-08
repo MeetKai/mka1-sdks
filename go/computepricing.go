@@ -31,7 +31,7 @@ func newComputePricing(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *h
 	}
 }
 
-// GetPricing - Get the latest committed storage price
+// GetPricing - Get the latest committed pricing version
 // The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
@@ -272,8 +272,8 @@ func (s *ComputePricing) GetPricing(ctx context.Context, xOnBehalfOf *string, op
 
 }
 
-// PutPricing - Create an immutable storage-price version
-// Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+// PutPricing - Create an immutable pricing version
+// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *ComputePricing) PutPricing(ctx context.Context, idempotencyKey string, ifMatch string, body components.ComputePricingUpdate, xOnBehalfOf *string, opts ...operations.Option) (*operations.PutPricingResponse, error) {

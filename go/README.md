@@ -437,8 +437,8 @@ func main() {
 
 ### [ComputePricing](docs/sdks/computepricing/README.md)
 
-* [GetPricing](docs/sdks/computepricing/README.md#getpricing) - Get the latest committed storage price
-* [PutPricing](docs/sdks/computepricing/README.md#putpricing) - Create an immutable storage-price version
+* [GetPricing](docs/sdks/computepricing/README.md#getpricing) - Get the latest committed pricing version
+* [PutPricing](docs/sdks/computepricing/README.md#putpricing) - Create an immutable pricing version
 
 ### [ComputeSecrets](docs/sdks/computesecrets/README.md)
 

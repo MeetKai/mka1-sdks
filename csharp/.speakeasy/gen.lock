@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: ffbad05543fdc0d0ffd7941dff7dfbd7
+  docChecksum: 7509d852be9d0781ef115992d3107aea
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.18.2
-  configChecksum: 28d00a795097d9ae5771b9e9c033bf61
+  releaseVersion: 0.19.0
+  configChecksum: ecbbc5c54f815fde3b029114d6a4c783
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: dad03338-5d58-4c15-87b1-c9b709c41eae
-  pristine_commit_hash: f2d22432d50b3521a90f969e3f55a646300aab5b
-  pristine_tree_hash: c49fa352ec3c9c49a45f17b7975d03326d8cf48f
+  generation_id: f520c810-1578-4d12-882f-6b50cd2b2796
+  pristine_commit_hash: dfa1a9eee92d94bdb673fc600d2aa9c5fc8cd5a3
+  pristine_tree_hash: c795e5212f271f8ef4584aaeb1eb24d1cd836a0d
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -141,8 +141,8 @@ trackedFiles:
     pristine_git_object: e894861be2777bd7cc871151f5dd836a37feeb88
   src/MeetKai/MKA1/ComputePricing.cs:
     id: 2c62fb2998fa
-    last_write_checksum: sha1:f1554ba0e9af0e2c3273b85bb3cba4fa9c36473c
-    pristine_git_object: 26be8df0d8376884964f19827ec399cbd24db2e2
+    last_write_checksum: sha1:df4fe3912aec4fb4bf5937d91c4a69084dba0238
+    pristine_git_object: b6511ab2d23b2d278dd2a1c070ed280cf40eea85
   src/MeetKai/MKA1/ComputeSecrets.cs:
     id: 8ee974332dd4
     last_write_checksum: sha1:9e1ec8afebdfe628efc4d4dd0de067524ac3b870
@@ -285,8 +285,8 @@ trackedFiles:
     pristine_git_object: c199dffa085870f2147de1b1bc0141dd1a9c1c60
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:639c2668a8c8eceff0bc8c792a770d956eb669de
-    pristine_git_object: b5f21990cfacbb9a80de6dbd00793e9cfbacd0c8
+    last_write_checksum: sha1:7e2e6d7e8e5b89d71246f269723d3147b9c34a7f
+    pristine_git_object: 3cb041d99ce6247a4dd9ed56dd9c625ef20471a8
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
@@ -353,8 +353,8 @@ trackedFiles:
     pristine_git_object: 4b7872a03c2728d085f779060c43f0138d6b6140
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:238ee25b8d4c5375a0eda5379afe6fe34858e299
-    pristine_git_object: a5278895790f92840eaa75b46d6925dc60c4dbed
+    last_write_checksum: sha1:d8460aca3e03d6bb395f301a6350397fa4caff27
+    pristine_git_object: 1e6672f89da149f54051a7ba6603c21d7b2f3c11
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
@@ -1697,12 +1697,12 @@ trackedFiles:
     pristine_git_object: 999e2b33f1d3d877fe75f2da84491ef25c540cdd
   src/MeetKai/MKA1/Types/Components/ComputePricing.cs:
     id: f309a14148cb
-    last_write_checksum: sha1:bbfedcbd5a79ca0bcf61c9205fdcda5ef7c26989
-    pristine_git_object: e26120621c6839d2cbd4f6e341462bfd7610e437
+    last_write_checksum: sha1:d615471eabaf0513e2f5a6a1e1f8ebc74b6a5126
+    pristine_git_object: f5998e836a2aa46253ceb9e199958709ca1f8ff9
   src/MeetKai/MKA1/Types/Components/ComputePricingUpdate.cs:
     id: 95e29d44ebb9
-    last_write_checksum: sha1:2d8c27eea754c7ebb085039dea19cd8c04c08566
-    pristine_git_object: c6da6daf5b0c400a8fe39de64cb538768ba03bf9
+    last_write_checksum: sha1:73660fbee24f1160e1f5cef94b4f7a4f9b31aead
+    pristine_git_object: 0bee19ff0ff00f3fa8d1366707f0a78ec145e8d1
   src/MeetKai/MKA1/Types/Components/ComputeProviderHealth.cs:
     id: 68311c096852
     last_write_checksum: sha1:aad67a05119a3f321c0b7bb71456330f8c321941
@@ -14369,8 +14369,8 @@ trackedFiles:
     pristine_git_object: 3e474774837e640a5a07b96dd14bf9ce26a4177b
   src/MeetKai/MKA1/Types/Requests/GetPricingResponse.cs:
     id: 74213bb4df82
-    last_write_checksum: sha1:4710aafc6a7ceab62c0d8fbbc9f712860397b75f
-    pristine_git_object: 741270f9b1e1465e4bb75f262a87fd5122cb36b6
+    last_write_checksum: sha1:ed0386342add74964110e2d659725d945da96760
+    pristine_git_object: a0c7edddf346a26302d10f5bc9e518f69b447630
   src/MeetKai/MKA1/Types/Requests/GetPrivacyRequestRequest.cs:
     id: 2f6f2f25768e
     last_write_checksum: sha1:8945e2f6852f61cf01de6103919a964fe18182a1
@@ -19569,8 +19569,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:7fc35001e8732323da44baa6f3c50e52c2f0ef77
-    pristine_git_object: 968c1d2f6a1cf10756effe678fdb20fd952378f7
+    last_write_checksum: sha1:91aadf2dfbcc5c7389524509c51b2eb8a2d8fb85
+    pristine_git_object: 1315814c57980c6d8c6b58e07416808923eb8dd9
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -24917,7 +24917,7 @@ examples:
     speakeasy-default-get-pricing:
       responses:
         "200":
-          application/json: {"effective_at": "2025-05-24T14:55:24.804Z", "version": 297075, "volume_storage_usd_per_gib_hour": 5493.95}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": 2970.75}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": 7602.08, "key1": 3980.76}, "version": 297075, "volume_storage_usd_per_gib_hour": 5493.95}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   putPricing:
@@ -24927,10 +24927,10 @@ examples:
           Idempotency-Key: "<value>"
           If-Match: "<value>"
       requestBody:
-        application/json: {"volume_storage_usd_per_gib_hour": 6479.35}
+        application/json: {"cpu_usd_per_vcpu_hour": {"key": 8369.02, "key1": 846.45}, "gpu_usd_per_gpu_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}, "volume_storage_usd_per_gib_hour": 6479.35}
       responses:
         "200":
-          application/json: {"effective_at": "2026-07-06T05:51:39.215Z", "version": 84645, "volume_storage_usd_per_gib_hour": 9555.7}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": 3987.78, "key1": 8910.55}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": 5664.62, "key1": 7829.91}, "version": 84645, "volume_storage_usd_per_gib_hour": 9555.7}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listStandaloneVolumes:
@@ -28693,3 +28693,4 @@ examples:
         "503":
           application/json: {"code": "<value>", "message": "<value>", "request_id": "c9ad5836-5c66-4633-8088-265d63b8eac6"}
 examplesVersion: 1.0.2
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed**\n"

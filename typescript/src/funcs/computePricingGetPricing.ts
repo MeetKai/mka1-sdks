@@ -26,7 +26,7 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Get the latest committed storage price
+ * Get the latest committed pricing version
  *
  * @remarks
  * The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.

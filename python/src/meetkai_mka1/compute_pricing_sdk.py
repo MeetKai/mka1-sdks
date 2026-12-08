@@ -5,7 +5,7 @@ from meetkai_mka1 import errors, models, utils
 from meetkai_mka1._hooks import HookContext
 from meetkai_mka1.types import OptionalNullable, UNSET
 from meetkai_mka1.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Mapping, Optional
+from typing import Dict, Mapping, Optional
 
 
 class ComputePricingSDK(BaseSDK):
@@ -18,7 +18,7 @@ class ComputePricingSDK(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.GetPricingResponse:
-        r"""Get the latest committed storage price
+        r"""Get the latest committed pricing version
 
         The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.
 
@@ -123,7 +123,7 @@ class ComputePricingSDK(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.GetPricingResponse:
-        r"""Get the latest committed storage price
+        r"""Get the latest committed pricing version
 
         The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.
 
@@ -224,6 +224,8 @@ class ComputePricingSDK(BaseSDK):
         *,
         idempotency_key: str,
         if_match: str,
+        cpu_usd_per_vcpu_hour: Mapping[str, float],
+        gpu_usd_per_gpu_hour: Mapping[str, float],
         volume_storage_usd_per_gib_hour: float,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -231,14 +233,16 @@ class ComputePricingSDK(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.PutPricingResponse:
-        r"""Create an immutable storage-price version
+        r"""Create an immutable pricing version
 
-        Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+        Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param idempotency_key:
         :param if_match: Current pricing version. Use 0 for the first write.
+        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
+        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
         :param volume_storage_usd_per_gib_hour: Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
@@ -261,6 +265,12 @@ class ComputePricingSDK(BaseSDK):
             if_match=if_match,
             x_on_behalf_of=x_on_behalf_of,
             body=models.ComputePricingUpdate(
+                cpu_usd_per_vcpu_hour=utils.unmarshal(
+                    cpu_usd_per_vcpu_hour, Dict[str, float]
+                ),
+                gpu_usd_per_gpu_hour=utils.unmarshal(
+                    gpu_usd_per_gpu_hour, Dict[str, float]
+                ),
                 volume_storage_usd_per_gib_hour=volume_storage_usd_per_gib_hour,
             ),
         )
@@ -343,6 +353,8 @@ class ComputePricingSDK(BaseSDK):
         *,
         idempotency_key: str,
         if_match: str,
+        cpu_usd_per_vcpu_hour: Mapping[str, float],
+        gpu_usd_per_gpu_hour: Mapping[str, float],
         volume_storage_usd_per_gib_hour: float,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -350,14 +362,16 @@ class ComputePricingSDK(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.PutPricingResponse:
-        r"""Create an immutable storage-price version
+        r"""Create an immutable pricing version
 
-        Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+        Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param idempotency_key:
         :param if_match: Current pricing version. Use 0 for the first write.
+        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
+        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
         :param volume_storage_usd_per_gib_hour: Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
@@ -380,6 +394,12 @@ class ComputePricingSDK(BaseSDK):
             if_match=if_match,
             x_on_behalf_of=x_on_behalf_of,
             body=models.ComputePricingUpdate(
+                cpu_usd_per_vcpu_hour=utils.unmarshal(
+                    cpu_usd_per_vcpu_hour, Dict[str, float]
+                ),
+                gpu_usd_per_gpu_hour=utils.unmarshal(
+                    gpu_usd_per_gpu_hour, Dict[str, float]
+                ),
                 volume_storage_usd_per_gib_hour=volume_storage_usd_per_gib_hour,
             ),
         )

@@ -22,7 +22,7 @@ namespace MeetKai.MKA1.Utils
         /// <summary>
         /// The version of the SDK.
         /// </summary>
-        public const string SdkVersion = "0.18.2";
+        public const string SdkVersion = "0.19.0";
 
         /// <summary>
         /// The version of the SDK generator used to create this SDK.

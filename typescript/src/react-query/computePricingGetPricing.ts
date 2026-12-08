@@ -51,7 +51,7 @@ export type ComputePricingGetPricingQueryError =
   | SDKValidationError;
 
 /**
- * Get the latest committed storage price
+ * Get the latest committed pricing version
  *
  * @remarks
  * The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.
@@ -78,7 +78,7 @@ export function useComputePricingGetPricing(
 }
 
 /**
- * Get the latest committed storage price
+ * Get the latest committed pricing version
  *
  * @remarks
  * The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.

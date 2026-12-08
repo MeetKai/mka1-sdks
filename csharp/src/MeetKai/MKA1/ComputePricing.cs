@@ -26,7 +26,7 @@ namespace MeetKai.MKA1
     public interface IComputePricing
     {
         /// <summary>
-        /// Get the latest committed storage price.
+        /// Get the latest committed pricing version.
         /// </summary>
         /// <remarks>
         /// The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.<br/>
@@ -47,10 +47,10 @@ namespace MeetKai.MKA1
         );
 
         /// <summary>
-        /// Create an immutable storage-price version.
+        /// Create an immutable pricing version.
         /// </summary>
         /// <remarks>
-        /// Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
+        /// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="idempotencyKey">Description not available.</param>
@@ -89,7 +89,7 @@ namespace MeetKai.MKA1
         }
 
         /// <summary>
-        /// Get the latest committed storage price.
+        /// Get the latest committed pricing version.
         /// </summary>
         /// <remarks>
         /// The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.<br/>
@@ -268,10 +268,10 @@ namespace MeetKai.MKA1
         }
 
         /// <summary>
-        /// Create an immutable storage-price version.
+        /// Create an immutable pricing version.
         /// </summary>
         /// <remarks>
-        /// Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
+        /// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="idempotencyKey">Description not available.</param>

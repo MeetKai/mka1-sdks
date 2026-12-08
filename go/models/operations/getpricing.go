@@ -21,7 +21,7 @@ func (g *GetPricingRequest) GetXOnBehalfOf() *string {
 
 type GetPricingResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// Latest immutable public storage price
+	// Latest immutable pricing version
 	ComputePricing *components.ComputePricing
 	// API error
 	ComputeErrorEnvelope *components.ComputeErrorEnvelope

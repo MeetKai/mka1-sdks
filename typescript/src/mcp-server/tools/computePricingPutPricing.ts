@@ -12,9 +12,9 @@ const args = {
 
 export const tool$computePricingPutPricing: ToolDefinition<typeof args> = {
   name: "compute-pricing-put-pricing",
-  description: `Create an immutable storage-price version
+  description: `Create an immutable pricing version
 
-Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.`,
+Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await computePricingPutPricing(

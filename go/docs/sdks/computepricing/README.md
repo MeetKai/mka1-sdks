@@ -4,8 +4,8 @@
 
 ### Available Operations
 
-* [GetPricing](#getpricing) - Get the latest committed storage price
-* [PutPricing](#putpricing) - Create an immutable storage-price version
+* [GetPricing](#getpricing) - Get the latest committed pricing version
+* [PutPricing](#putpricing) - Create an immutable pricing version
 
 ## GetPricing
 
@@ -60,7 +60,7 @@ func main() {
 
 ## PutPricing
 
-Cluster administrators only. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 
 ### Example Usage
 
@@ -83,6 +83,15 @@ func main() {
     )
 
     res, err := s.ComputePricing.PutPricing(ctx, "<value>", "<value>", components.ComputePricingUpdate{
+        CPUUsdPerVcpuHour: map[string]float64{
+            "key": 8369.02,
+            "key1": 846.45,
+        },
+        GpuUsdPerGpuHour: map[string]float64{
+            "key": 9195.51,
+            "key1": 2877.91,
+            "key2": 8725.9,
+        },
         VolumeStorageUsdPerGibHour: 6479.35,
     }, nil)
     if err != nil {

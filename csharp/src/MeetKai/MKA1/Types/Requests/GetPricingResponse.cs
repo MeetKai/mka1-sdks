@@ -20,7 +20,7 @@ namespace MeetKai.MKA1.Types.Requests
         public HTTPMetadata HttpMeta { get; set; } = default!;
 
         /// <summary>
-        /// Latest immutable public storage price.
+        /// Latest immutable pricing version.
         /// </summary>
         public Types.Components.ComputePricing? ComputePricing { get; set; }
 

@@ -12,11 +12,24 @@ namespace MeetKai.MKA1.Types.Components
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System;
+    using System.Collections.Generic;
 
     public class ComputePricing
     {
+        /// <summary>
+        /// The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered.
+        /// </summary>
+        [JsonProperty("cpu_usd_per_vcpu_hour")]
+        public Dictionary<string, double> CpuUsdPerVcpuHour { get; set; } = default!;
+
         [JsonProperty("effective_at")]
         public DateTime EffectiveAt { get; set; } = default!;
+
+        /// <summary>
+        /// The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered.
+        /// </summary>
+        [JsonProperty("gpu_usd_per_gpu_hour")]
+        public Dictionary<string, double> GpuUsdPerGpuHour { get; set; } = default!;
 
         [JsonProperty("version")]
         public long Version { get; set; } = default!;

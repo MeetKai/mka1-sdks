@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.7.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `Sdk.ComputePricing.PutPricing()`: `request.Body` Changed
+### Other changes
+* `Sdk.ComputePricing.PutPricing()`: `response` Changed
+* `Sdk.ComputePricing.GetPricing()`: `response` Changed
+
 ## v0.6.2 — 2026-12-08
 No SDK method changes.
 

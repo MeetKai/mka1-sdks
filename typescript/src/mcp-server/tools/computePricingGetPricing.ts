@@ -12,7 +12,7 @@ const args = {
 
 export const tool$computePricingGetPricing: ToolDefinition<typeof args> = {
   name: "compute-pricing-get-pricing",
-  description: `Get the latest committed storage price
+  description: `Get the latest committed pricing version
 
 The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.`,
   args,

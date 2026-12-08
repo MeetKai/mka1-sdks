@@ -3,18 +3,29 @@
 from __future__ import annotations
 from datetime import datetime
 from meetkai_mka1.types import BaseModel
+from typing import Dict
 from typing_extensions import TypedDict
 
 
 class ComputePricingTypedDict(TypedDict):
+    cpu_usd_per_vcpu_hour: Dict[str, float]
+    r"""The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered."""
     effective_at: datetime
+    gpu_usd_per_gpu_hour: Dict[str, float]
+    r"""The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered."""
     version: int
     volume_storage_usd_per_gib_hour: float
     r"""Exact USD-per-GiB-hour decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. This range is representable by the numeric(38,18) hourly ledger across the supported int64 stored-byte domain."""
 
 
 class ComputePricing(BaseModel):
+    cpu_usd_per_vcpu_hour: Dict[str, float]
+    r"""The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A family without a rate is not offered."""
+
     effective_at: datetime
+
+    gpu_usd_per_gpu_hour: Dict[str, float]
+    r"""The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of volume_storage_usd_per_gib_hour. A model without a rate is not offered."""
 
     version: int
 

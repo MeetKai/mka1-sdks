@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.18.0 — 2026-12-08
+### ⚠️ Breaking changes
+* `sdk.compute_pricing.put_pricing()`: `request` Changed
+### Other changes
+* `sdk.compute_pricing.put_pricing()`: `response` Changed
+* `sdk.compute_pricing.get_pricing()`: `response` Changed
+
 ## v0.17.2 — 2026-12-08
 No SDK method changes.
 
