@@ -44,7 +44,7 @@ class ComputeJobTypedDict(TypedDict):
     name: NotRequired[str]
     price_usd_hr: NotRequired[float]
     provider: NotRequired[str]
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     ssh: NotRequired[ComputeSSHTypedDict]
     volumes: NotRequired[List[ComputeStandaloneVolumeMountTypedDict]]
     exit_code: NotRequired[int]
@@ -83,7 +83,7 @@ class ComputeJob(BaseModel):
     price_usd_hr: Optional[float] = None
 
     provider: Optional[str] = None
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     ssh: Optional[ComputeSSH] = None
 

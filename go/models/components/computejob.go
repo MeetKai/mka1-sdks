@@ -20,7 +20,7 @@ type ComputeJob struct {
 	Limits             ComputeLimits     `json:"limits"`
 	Name               *string           `json:"name,omitzero"`
 	PriceUsdHr         *float64          `json:"price_usd_hr,omitzero"`
-	// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+	// The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
 	Provider   *string                        `json:"provider,omitzero"`
 	Reason     *ComputeReason                 `json:"reason"`
 	SSH        *ComputeSSH                    `json:"ssh,omitzero"`

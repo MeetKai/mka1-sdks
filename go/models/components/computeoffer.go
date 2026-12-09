@@ -201,7 +201,7 @@ type ComputeOffer struct {
 	ExpiresAt    *time.Time               `json:"expires_at"`
 	ObservedAt   time.Time                `json:"observed_at"`
 	PriceUsdHr   float64                  `json:"price_usd_hr"`
-	// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+	// The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
 	Provider    string `json:"provider"`
 	ProviderSku string `json:"provider_sku"`
 	Region      Region `json:"region"`

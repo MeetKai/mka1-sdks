@@ -23,12 +23,25 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class InviteClusterOrgMembersSecurityTypedDict(TypedDict):
-    session_cookie: str
+    bearer_auth: NotRequired[str]
+    session_cookie: NotRequired[str]
 
 
 class InviteClusterOrgMembersSecurity(BaseModel):
+    bearer_auth: Annotated[
+        Optional[str],
+        FieldMetadata(
+            security=SecurityMetadata(
+                scheme=True,
+                scheme_type="http",
+                sub_type="bearer",
+                field_name="Authorization",
+            )
+        ),
+    ] = None
+
     session_cookie: Annotated[
-        str,
+        Optional[str],
         FieldMetadata(
             security=SecurityMetadata(
                 scheme=True,
@@ -37,7 +50,30 @@ class InviteClusterOrgMembersSecurity(BaseModel):
                 field_name="__Secure-mka1-auth-v2.session_token",
             )
         ),
-    ]
+    ] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["bearerAuth", "sessionCookie"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
 
 
 InviteClusterOrgMembersRole = Literal[

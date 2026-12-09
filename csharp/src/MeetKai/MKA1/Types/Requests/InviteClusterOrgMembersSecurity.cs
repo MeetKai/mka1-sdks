@@ -13,7 +13,10 @@ namespace MeetKai.MKA1.Types.Requests
 
     public class InviteClusterOrgMembersSecurity
     {
+        [SpeakeasyMetadata("security:scheme=true,type=http,subType=bearer,name=Authorization")]
+        public string? BearerAuth { get; set; }
+
         [SpeakeasyMetadata("security:scheme=true,type=apiKey,subType=cookie,name=__Secure-mka1-auth-v2.session_token")]
-        public string SessionCookie { get; set; } = default!;
+        public string? SessionCookie { get; set; }
     }
 }

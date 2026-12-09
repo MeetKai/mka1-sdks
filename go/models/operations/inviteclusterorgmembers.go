@@ -10,12 +10,20 @@ import (
 )
 
 type InviteClusterOrgMembersSecurity struct {
-	SessionCookie string `security:"scheme,type=apiKey,subtype=cookie,name=__Secure-mka1-auth-v2.session_token"`
+	BearerAuth    *string `security:"scheme,type=http,subtype=bearer,name=Authorization"`
+	SessionCookie *string `security:"scheme,type=apiKey,subtype=cookie,name=__Secure-mka1-auth-v2.session_token"`
 }
 
-func (i *InviteClusterOrgMembersSecurity) GetSessionCookie() string {
+func (i *InviteClusterOrgMembersSecurity) GetBearerAuth() *string {
 	if i == nil {
-		return ""
+		return nil
+	}
+	return i.BearerAuth
+}
+
+func (i *InviteClusterOrgMembersSecurity) GetSessionCookie() *string {
+	if i == nil {
+		return nil
 	}
 	return i.SessionCookie
 }

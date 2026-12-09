@@ -5,4 +5,5 @@
 
 | Field              | Type               | Required           | Description        |
 | ------------------ | ------------------ | ------------------ | ------------------ |
-| `SessionCookie`    | `string`           | :heavy_check_mark: | N/A                |
+| `BearerAuth`       | `*string`          | :heavy_minus_sign: | N/A                |
+| `SessionCookie`    | `*string`          | :heavy_minus_sign: | N/A                |

@@ -14,7 +14,7 @@ type ComputeProviderHealth struct {
 	LastPollAt time.Time `json:"last_poll_at"`
 	LatencyMs  int64     `json:"latency_ms"`
 	OfferCount int64     `json:"offer_count"`
-	// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+	// The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
 	Provider string `json:"provider"`
 	// The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock.
 	Volumes *ComputeProviderVolumes `json:"volumes"`

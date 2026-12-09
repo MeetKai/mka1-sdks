@@ -18,7 +18,7 @@ namespace MeetKai.MKA1.Types.Components
     public class ComputeVolumePlacement
     {
         /// <summary>
-        /// The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+        /// The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
         /// </summary>
         [JsonProperty("provider")]
         public string Provider { get; set; } = default!;

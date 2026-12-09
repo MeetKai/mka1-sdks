@@ -3,7 +3,7 @@
   <PropertyGroup>
     <IsPackable>true</IsPackable>
     <PackageId>MeetKai.MKA1</PackageId>
-    <Version>0.21.4</Version>
+    <Version>0.21.5</Version>
     <TargetFramework>net8.0</TargetFramework>
     <Authors>MeetKai</Authors>
     <Copyright>Copyright (c) MeetKai 2026</Copyright>

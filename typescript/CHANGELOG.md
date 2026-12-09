@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.64.5 — 2026-12-09
+### Other changes
+* `sdk.auth.cluster.inviteOrgMembers()`: `request.security` Changed
+
 ## v0.64.4 — 2026-12-08
 No SDK method changes.
 

@@ -10,7 +10,8 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type InviteClusterOrgMembersSecurity = {
-  sessionCookie: string;
+  bearerAuth?: string | undefined;
+  sessionCookie?: string | undefined;
 };
 
 export const InviteClusterOrgMembersRole = {
@@ -72,12 +73,14 @@ export const InviteClusterOrgMembersSecurity$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    sessionCookie: z.string(),
+    bearerAuth: z.string().optional(),
+    sessionCookie: z.string().optional(),
   })
 );
 /** @internal */
 export type InviteClusterOrgMembersSecurity$Outbound = {
-  sessionCookie: string;
+  bearerAuth?: string | undefined;
+  sessionCookie?: string | undefined;
 };
 
 /** @internal */
@@ -87,7 +90,8 @@ export const InviteClusterOrgMembersSecurity$outboundSchema: z.ZodType<
   InviteClusterOrgMembersSecurity
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    sessionCookie: z.string(),
+    bearerAuth: z.string().optional(),
+    sessionCookie: z.string().optional(),
   })
 );
 

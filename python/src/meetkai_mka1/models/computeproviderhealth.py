@@ -26,7 +26,7 @@ class ComputeProviderHealthTypedDict(TypedDict):
     latency_ms: int
     offer_count: int
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
     volumes: Nullable[ComputeProviderVolumesTypedDict]
     r"""The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock."""
 
@@ -45,7 +45,7 @@ class ComputeProviderHealth(BaseModel):
     offer_count: int
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
 
     volumes: Nullable[ComputeProviderVolumes]
     r"""The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock."""

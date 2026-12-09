@@ -568,7 +568,7 @@ func main() {
 
 ## InviteOrgMembers
 
-Requires a cluster-admin session with Cluster as its active organization. The target must be active and cannot be Cluster. Sends up to 20 organization invitations without switching the admin's session or joining the target organization. Each row accepts role member or admin, defaulting to member; owner and custom roles are not supported. New invitations include the target's oldest team when one exists. Results follow input order; invalid emails, duplicates, existing members, pending invitations, and delivery failures are reported per row. An existing pending invitation must match the requested role, including when resend is false. An explicit resend reuses a matching pending invitation with no team or the target's oldest team, preserving its inviter, role, and team. Invitation expiry is 48 hours; at most 100 unexpired pending invitations are allowed per organization. API keys are not supported.
+Requires a Cluster owner/admin session with Cluster active and a trusted Origin, or an API key bound to an administrative Cluster service account with write:cluster. Service-account keys do not require Origin. The target must be active and cannot be Cluster. Sends up to 20 organization invitations without switching the admin's session or joining the target organization. Each row accepts role member or admin, defaulting to member; owner and custom roles are not supported. New invitations include the target's oldest team when one exists. Results follow input order; invalid emails, duplicates, existing members, pending invitations, and delivery failures are reported per row. An existing pending invitation must match the requested role, including when resend is false. An explicit resend reuses a matching pending invitation with no team or the target's oldest team, preserving its inviter, role, and team. Invitation expiry is 48 hours; at most 100 unexpired pending invitations are allowed per organization.
 
 ### Example Usage
 
@@ -589,7 +589,7 @@ func main() {
     s := mka1.New()
 
     res, err := s.Auth.Cluster.InviteOrgMembers(ctx, operations.InviteClusterOrgMembersSecurity{
-        SessionCookie: "<YOUR_API_KEY_HERE>",
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
     }, "<id>", operations.InviteClusterOrgMembersRequestBody{
         Invitations: []operations.InviteClusterOrgMembersInvitation{
             operations.InviteClusterOrgMembersInvitation{
