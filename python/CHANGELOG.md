@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.21.2 — 2026-12-09
+No SDK method changes.
+
 ## v0.21.1 — 2026-12-09
 ### Other changes
 * `sdk.usage.costs()`: `response.data[]` Changed

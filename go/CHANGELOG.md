@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.10.2 — 2026-12-09
+No SDK method changes.
+
 ## v0.10.1 — 2026-12-09
 ### Other changes
 * `Sdk.Usage.Costs()`: `response.Data[]` Changed
