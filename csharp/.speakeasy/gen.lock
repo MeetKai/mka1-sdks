@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 8881c72867815881035c8643b8819d46
+  docChecksum: 441502134923e7d7c563247b2c5c2254
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.21.6
-  configChecksum: 5f07f908d6043759df36a06e45cddf10
+  releaseVersion: 0.22.0
+  configChecksum: 45d03ee4b74f5e228782fd8d15b2bde8
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 774b1696-7116-4301-9695-327dfd7abe43
-  pristine_commit_hash: a3850956356398c6776c3a69dd80d27a11b4f89d
-  pristine_tree_hash: 3d3e9f409de5b4b7b906a2f8f66bd8aedb04f5d7
+  generation_id: 5f7c9b50-6ebf-44eb-be18-0309f8260cd7
+  pristine_commit_hash: 04ba34b3b5847371d54008ebaf2ad55cdd4ac7a5
+  pristine_tree_hash: 4624cbb5a1fd88ee89dea176a7600878efa917fc
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -141,8 +141,8 @@ trackedFiles:
     pristine_git_object: e894861be2777bd7cc871151f5dd836a37feeb88
   src/MeetKai/MKA1/ComputePricing.cs:
     id: 2c62fb2998fa
-    last_write_checksum: sha1:df4fe3912aec4fb4bf5937d91c4a69084dba0238
-    pristine_git_object: b6511ab2d23b2d278dd2a1c070ed280cf40eea85
+    last_write_checksum: sha1:b05518fa7d51bda512245a5f9bd14ca90dd55990
+    pristine_git_object: ee65eaf27f138bca0c90db5b57c347dde9c36f48
   src/MeetKai/MKA1/ComputeSecrets.cs:
     id: 8ee974332dd4
     last_write_checksum: sha1:9e1ec8afebdfe628efc4d4dd0de067524ac3b870
@@ -285,8 +285,8 @@ trackedFiles:
     pristine_git_object: 2fee766c5977aac470f1226cf4fcb14c00e0e5c1
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:14679e2b57ec4db574d233f6b742502932b700bd
-    pristine_git_object: c8899b95daf4f516c96374e6f2bfb261cdcfa01d
+    last_write_checksum: sha1:a0245c2fd8bfa613fc67a16dfdb213efea0f1c2d
+    pristine_git_object: 68d793d65acc2867b02abb44a53b5c97ba1bf01f
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
@@ -353,8 +353,8 @@ trackedFiles:
     pristine_git_object: 4b7872a03c2728d085f779060c43f0138d6b6140
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:1012f9d5a48ff341f5ff05b1af6ec1755ca0a1c0
-    pristine_git_object: ef6a913df0f6ef09d44c2e336429d5d4301f4ee1
+    last_write_checksum: sha1:e8b7756624ca9fc6b970f8bf3a26f892e56e8c8c
+    pristine_git_object: e8986d8c2e0ef43481b73310e2bf341762f9f4b7
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
@@ -1697,12 +1697,12 @@ trackedFiles:
     pristine_git_object: 999e2b33f1d3d877fe75f2da84491ef25c540cdd
   src/MeetKai/MKA1/Types/Components/ComputePricing.cs:
     id: f309a14148cb
-    last_write_checksum: sha1:1fd45711ab374b95658d0f8690602762d93b3d77
-    pristine_git_object: 8c72853dd6fd24728744b6cc36d0180bed0b5220
+    last_write_checksum: sha1:e602599a92138f5d3d195cdcb60bff124f7bab73
+    pristine_git_object: 0bd6255658ddd3b4f55787680511770bd595b32a
   src/MeetKai/MKA1/Types/Components/ComputePricingUpdate.cs:
     id: 95e29d44ebb9
-    last_write_checksum: sha1:f5f7a3a10d2f57cb69ae97cb98478819118fa6bb
-    pristine_git_object: ac047ea0e825a45ddc59bb362fb4bedd8c2be458
+    last_write_checksum: sha1:72935463035d4c0ee99538f584bd48ef34fc4625
+    pristine_git_object: 126df06166e2ce508286871fac31b2a9fa52e1c2
   src/MeetKai/MKA1/Types/Components/ComputeProviderHealth.cs:
     id: 68311c096852
     last_write_checksum: sha1:6d6197ec1b8f773da527a615747a47b73c431cf1
@@ -19593,8 +19593,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:3c9530a5bbbceddf03decf4371088091959485ce
-    pristine_git_object: 05066dd92ed1ba61b1f6087fb4acc01b67ee0c29
+    last_write_checksum: sha1:c8976d0e5a1146865172e7ae77327a175ca2e0bb
+    pristine_git_object: a48ca028b429947556fd0104ebb90e9915aed4cb
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -24941,7 +24941,7 @@ examples:
     speakeasy-default-get-pricing:
       responses:
         "200":
-          application/json: {"cpu_usd_per_vcpu_hour": {"key": 2970.75}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": 7602.08, "key1": 3980.76}, "version": 297075, "volume_usd_per_gib_hour": {"key": 2970.75}}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": {"key": 2970.75}}, "effective_at": "2025-05-24T14:55:24.804Z", "gpu_usd_per_gpu_hour": {"key": {"key": 7602.08, "key1": 3980.76}, "key1": {"key": 1261.15}}, "version": 297075, "volume_usd_per_gib_hour": {"key": 2970.75}}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   putPricing:
@@ -24951,10 +24951,10 @@ examples:
           Idempotency-Key: "<value>"
           If-Match: "<value>"
       requestBody:
-        application/json: {"cpu_usd_per_vcpu_hour": {"key": 8369.02, "key1": 846.45}, "gpu_usd_per_gpu_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}, "volume_usd_per_gib_hour": {"key": 8369.02, "key1": 846.45}}
+        application/json: {"cpu_usd_per_vcpu_hour": {"key": {"key": 8369.02, "key1": 846.45}, "key1": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}}, "gpu_usd_per_gpu_hour": {"key": {"key": 3987.78, "key1": 8910.55}, "key1": {"key": 5664.62, "key1": 7829.91}, "key2": {"key": 7869.23, "key1": 8968.95, "key2": 8181.94}}, "volume_usd_per_gib_hour": {"key": 8369.02, "key1": 846.45}}
       responses:
         "200":
-          application/json: {"cpu_usd_per_vcpu_hour": {"key": 3987.78, "key1": 8910.55}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": 5664.62, "key1": 7829.91}, "version": 84645, "volume_usd_per_gib_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}}
+          application/json: {"cpu_usd_per_vcpu_hour": {"key": {}, "key1": {"key": 759.4, "key1": 3120.51, "key2": 8599.06}}, "effective_at": "2026-07-06T05:51:39.215Z", "gpu_usd_per_gpu_hour": {"key": {"key": 3459.53}, "key1": {"key": 7905.58, "key1": 1932.61}}, "version": 84645, "volume_usd_per_gib_hour": {"key": 9195.51, "key1": 2877.91, "key2": 8725.9}}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listStandaloneVolumes:
@@ -28727,7 +28727,4 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.ComputeCatalog.ListComputeOffers()`:  `response.data[].Kind` **Added**
-  * `Sdk.ComputeCatalog.ListComputeProviders()`:  `response.data[].Kind` **Added**
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n"

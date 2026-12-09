@@ -10,13 +10,13 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type ComputePricingUpdate = {
   /**
-   * The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
+   * The hourly USD rate of one vCPU of each of a backend's CPU families: by the backend's name, such as mka1, and under it by the family's SKU in the catalog, such as cpu-4g. A rate belongs to one backend: two backends that offer the same family each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a family that has no rate under its own name.
    */
-  cpuUsdPerVcpuHour: { [k: string]: number };
+  cpuUsdPerVcpuHour: { [k: string]: { [k: string]: number } };
   /**
-   * The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
+   * The hourly USD rate of one GPU of each of a backend's models, with the vCPUs and memory that come with it: by the backend's name, such as mka1-runai, and under it by the model's name in the hardware catalogue, such as nvidia-h100-80gb. A rate belongs to one backend: two backends that offer the same model each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a model that has no rate under its own name.
    */
-  gpuUsdPerGpuHour: { [k: string]: number };
+  gpuUsdPerGpuHour: { [k: string]: { [k: string]: number } };
   /**
    * The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
    */
@@ -30,8 +30,8 @@ export const ComputePricingUpdate$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    cpu_usd_per_vcpu_hour: z.record(z.number()),
-    gpu_usd_per_gpu_hour: z.record(z.number()),
+    cpu_usd_per_vcpu_hour: z.record(z.record(z.number())),
+    gpu_usd_per_gpu_hour: z.record(z.record(z.number())),
     volume_usd_per_gib_hour: z.record(z.number()),
   }).transform((v) => {
     return remap$(v, {
@@ -43,8 +43,8 @@ export const ComputePricingUpdate$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type ComputePricingUpdate$Outbound = {
-  cpu_usd_per_vcpu_hour: { [k: string]: number };
-  gpu_usd_per_gpu_hour: { [k: string]: number };
+  cpu_usd_per_vcpu_hour: { [k: string]: { [k: string]: number } };
+  gpu_usd_per_gpu_hour: { [k: string]: { [k: string]: number } };
   volume_usd_per_gib_hour: { [k: string]: number };
 };
 
@@ -55,8 +55,8 @@ export const ComputePricingUpdate$outboundSchema: z.ZodType<
   ComputePricingUpdate
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    cpuUsdPerVcpuHour: z.record(z.number()),
-    gpuUsdPerGpuHour: z.record(z.number()),
+    cpuUsdPerVcpuHour: z.record(z.record(z.number())),
+    gpuUsdPerGpuHour: z.record(z.record(z.number())),
     volumeUsdPerGibHour: z.record(z.number()),
   }).transform((v) => {
     return remap$(v, {

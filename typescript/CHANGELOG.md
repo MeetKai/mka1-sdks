@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.65.0 — 2026-12-09
+### ⚠️ Breaking changes
+* `sdk.computePricing.getPricing()`: `response` Changed
+* `sdk.computePricing.putPricing()`:
+  * `request.computePricingUpdate` Changed
+  * `response` Changed
+
 ## v0.64.6 — 2026-12-09
 ### Other changes
 * `sdk.computeCatalog.listComputeOffers()`: `response.data[].kind` Added

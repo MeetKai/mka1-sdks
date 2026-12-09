@@ -60,7 +60,7 @@ func main() {
 
 ## PutPricing
 
-Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. Every rate belongs to one backend and is keyed by that backend's name; a compute rate is keyed by its backend, then by SKU. Refused with validation_failed: a rate under a name that is no registered backend, a compute rate under a backend whose compute rates Compute does not own, a rate for a GPU model the hardware catalogue does not hold, and a compute table keyed by SKU alone. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 
 ### Example Usage
 
@@ -83,14 +83,31 @@ func main() {
     )
 
     res, err := s.ComputePricing.PutPricing(ctx, "<value>", "<value>", components.ComputePricingUpdate{
-        CPUUsdPerVcpuHour: map[string]float64{
-            "key": 8369.02,
-            "key1": 846.45,
+        CPUUsdPerVcpuHour: map[string]map[string]float64{
+            "key": map[string]float64{
+                "key": 8369.02,
+                "key1": 846.45,
+            },
+            "key1": map[string]float64{
+                "key": 9195.51,
+                "key1": 2877.91,
+                "key2": 8725.9,
+            },
         },
-        GpuUsdPerGpuHour: map[string]float64{
-            "key": 9195.51,
-            "key1": 2877.91,
-            "key2": 8725.9,
+        GpuUsdPerGpuHour: map[string]map[string]float64{
+            "key": map[string]float64{
+                "key": 3987.78,
+                "key1": 8910.55,
+            },
+            "key1": map[string]float64{
+                "key": 5664.62,
+                "key1": 7829.91,
+            },
+            "key2": map[string]float64{
+                "key": 7869.23,
+                "key1": 8968.95,
+                "key2": 8181.94,
+            },
         },
         VolumeUsdPerGibHour: map[string]float64{
             "key": 8369.02,

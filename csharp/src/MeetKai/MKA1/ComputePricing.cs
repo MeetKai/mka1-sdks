@@ -50,7 +50,7 @@ namespace MeetKai.MKA1
         /// Create an immutable pricing version.
         /// </summary>
         /// <remarks>
-        /// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
+        /// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. Every rate belongs to one backend and is keyed by that backend's name; a compute rate is keyed by its backend, then by SKU. Refused with validation_failed: a rate under a name that is no registered backend, a compute rate under a backend whose compute rates Compute does not own, a rate for a GPU model the hardware catalogue does not hold, and a compute table keyed by SKU alone. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="idempotencyKey">Description not available.</param>
@@ -271,7 +271,7 @@ namespace MeetKai.MKA1
         /// Create an immutable pricing version.
         /// </summary>
         /// <remarks>
-        /// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
+        /// Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. Every rate belongs to one backend and is keyed by that backend's name; a compute rate is keyed by its backend, then by SKU. Refused with validation_failed: a rate under a name that is no registered backend, a compute rate under a backend whose compute rates Compute does not own, a rate for a GPU model the hardware catalogue does not hold, and a compute table keyed by SKU alone. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="idempotencyKey">Description not available.</param>

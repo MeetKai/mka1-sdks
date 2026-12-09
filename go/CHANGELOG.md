@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.10.0 — 2026-12-09
+### ⚠️ Breaking changes
+* `Sdk.ComputePricing.GetPricing()`: `response` Changed
+* `Sdk.ComputePricing.PutPricing()`:
+  * `request.Body` Changed
+  * `response` Changed
+
 ## v0.9.6 — 2026-12-09
 ### Other changes
 * `Sdk.ComputeCatalog.ListComputeOffers()`: `response.Data[].Kind` Added

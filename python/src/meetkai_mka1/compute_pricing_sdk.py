@@ -224,8 +224,8 @@ class ComputePricingSDK(BaseSDK):
         *,
         idempotency_key: str,
         if_match: str,
-        cpu_usd_per_vcpu_hour: Mapping[str, float],
-        gpu_usd_per_gpu_hour: Mapping[str, float],
+        cpu_usd_per_vcpu_hour: Mapping[str, Mapping[str, float]],
+        gpu_usd_per_gpu_hour: Mapping[str, Mapping[str, float]],
         volume_usd_per_gib_hour: Mapping[str, float],
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -235,14 +235,14 @@ class ComputePricingSDK(BaseSDK):
     ) -> models.PutPricingResponse:
         r"""Create an immutable pricing version
 
-        Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+        Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. Every rate belongs to one backend and is keyed by that backend's name; a compute rate is keyed by its backend, then by SKU. Refused with validation_failed: a rate under a name that is no registered backend, a compute rate under a backend whose compute rates Compute does not own, a rate for a GPU model the hardware catalogue does not hold, and a compute table keyed by SKU alone. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param idempotency_key:
         :param if_match: Current pricing version. Use 0 for the first write.
-        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
-        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
+        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each of a backend's CPU families: by the backend's name, such as mka1, and under it by the family's SKU in the catalog, such as cpu-4g. A rate belongs to one backend: two backends that offer the same family each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a family that has no rate under its own name.
+        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each of a backend's models, with the vCPUs and memory that come with it: by the backend's name, such as mka1-runai, and under it by the model's name in the hardware catalogue, such as nvidia-h100-80gb. A rate belongs to one backend: two backends that offer the same model each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a model that has no rate under its own name.
         :param volume_usd_per_gib_hour: The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
@@ -266,10 +266,10 @@ class ComputePricingSDK(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.ComputePricingUpdate(
                 cpu_usd_per_vcpu_hour=utils.unmarshal(
-                    cpu_usd_per_vcpu_hour, Dict[str, float]
+                    cpu_usd_per_vcpu_hour, Dict[str, Dict[str, float]]
                 ),
                 gpu_usd_per_gpu_hour=utils.unmarshal(
-                    gpu_usd_per_gpu_hour, Dict[str, float]
+                    gpu_usd_per_gpu_hour, Dict[str, Dict[str, float]]
                 ),
                 volume_usd_per_gib_hour=utils.unmarshal(
                     volume_usd_per_gib_hour, Dict[str, float]
@@ -355,8 +355,8 @@ class ComputePricingSDK(BaseSDK):
         *,
         idempotency_key: str,
         if_match: str,
-        cpu_usd_per_vcpu_hour: Mapping[str, float],
-        gpu_usd_per_gpu_hour: Mapping[str, float],
+        cpu_usd_per_vcpu_hour: Mapping[str, Mapping[str, float]],
+        gpu_usd_per_gpu_hour: Mapping[str, Mapping[str, float]],
         volume_usd_per_gib_hour: Mapping[str, float],
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -366,14 +366,14 @@ class ComputePricingSDK(BaseSDK):
     ) -> models.PutPricingResponse:
         r"""Create an immutable pricing version
 
-        Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
+        Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. Every rate belongs to one backend and is keyed by that backend's name; a compute rate is keyed by its backend, then by SKU. Refused with validation_failed: a rate under a name that is no registered backend, a compute rate under a backend whose compute rates Compute does not own, a rate for a GPU model the hardware catalogue does not hold, and a compute table keyed by SKU alone. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param idempotency_key:
         :param if_match: Current pricing version. Use 0 for the first write.
-        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
-        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
+        :param cpu_usd_per_vcpu_hour: The hourly USD rate of one vCPU of each of a backend's CPU families: by the backend's name, such as mka1, and under it by the family's SKU in the catalog, such as cpu-4g. A rate belongs to one backend: two backends that offer the same family each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a family that has no rate under its own name.
+        :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each of a backend's models, with the vCPUs and memory that come with it: by the backend's name, such as mka1-runai, and under it by the model's name in the hardware catalogue, such as nvidia-h100-80gb. A rate belongs to one backend: two backends that offer the same model each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a model that has no rate under its own name.
         :param volume_usd_per_gib_hour: The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
@@ -397,10 +397,10 @@ class ComputePricingSDK(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.ComputePricingUpdate(
                 cpu_usd_per_vcpu_hour=utils.unmarshal(
-                    cpu_usd_per_vcpu_hour, Dict[str, float]
+                    cpu_usd_per_vcpu_hour, Dict[str, Dict[str, float]]
                 ),
                 gpu_usd_per_gpu_hour=utils.unmarshal(
-                    gpu_usd_per_gpu_hour, Dict[str, float]
+                    gpu_usd_per_gpu_hour, Dict[str, Dict[str, float]]
                 ),
                 volume_usd_per_gib_hour=utils.unmarshal(
                     volume_usd_per_gib_hour, Dict[str, float]

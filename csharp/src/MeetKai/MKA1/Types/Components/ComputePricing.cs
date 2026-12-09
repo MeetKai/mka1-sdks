@@ -17,19 +17,19 @@ namespace MeetKai.MKA1.Types.Components
     public class ComputePricing
     {
         /// <summary>
-        /// The hourly USD rate of one vCPU of each CPU family, by the family's SKU in the catalog, such as cpu-4g. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A family without a rate is not offered.
+        /// The hourly USD rate of one vCPU of each of a backend's CPU families: by the backend's name, such as mka1, and under it by the family's SKU in the catalog, such as cpu-4g. A rate belongs to one backend: two backends that offer the same family each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a family that has no rate under its own name.
         /// </summary>
         [JsonProperty("cpu_usd_per_vcpu_hour")]
-        public Dictionary<string, double> CpuUsdPerVcpuHour { get; set; } = default!;
+        public Dictionary<string, Dictionary<string, double>> CpuUsdPerVcpuHour { get; set; } = default!;
 
         [JsonProperty("effective_at")]
         public DateTime EffectiveAt { get; set; } = default!;
 
         /// <summary>
-        /// The hourly USD rate of one GPU of each model, with the vCPUs and memory that come with it, by the model's name in the hardware catalogue, such as nvidia-h100-80gb. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A model without a rate is not offered.
+        /// The hourly USD rate of one GPU of each of a backend's models, with the vCPUs and memory that come with it: by the backend's name, such as mka1-runai, and under it by the model's name in the hardware catalogue, such as nvidia-h100-80gb. A rate belongs to one backend: two backends that offer the same model each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a model that has no rate under its own name.
         /// </summary>
         [JsonProperty("gpu_usd_per_gpu_hour")]
-        public Dictionary<string, double> GpuUsdPerGpuHour { get; set; } = default!;
+        public Dictionary<string, Dictionary<string, double>> GpuUsdPerGpuHour { get; set; } = default!;
 
         [JsonProperty("version")]
         public long Version { get; set; } = default!;
