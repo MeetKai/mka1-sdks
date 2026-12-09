@@ -168,6 +168,7 @@ export * from "./computepricing.js";
 export * from "./computepricingupdate.js";
 export * from "./computeproviderhealth.js";
 export * from "./computeproviderhealthlist.js";
+export * from "./computeproviderkind.js";
 export * from "./computeprovidervolumes.js";
 export * from "./computequote.js";
 export * from "./computequoterequest.js";

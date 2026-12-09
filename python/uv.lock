@@ -147,7 +147,7 @@ wheels = [
 
 [[package]]
 name = "meetkai-mka1"
-version = "0.20.5"
+version = "0.20.6"
 source = { editable = "." }
 dependencies = [
     { name = "httpcore" },

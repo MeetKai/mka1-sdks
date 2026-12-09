@@ -17,19 +17,19 @@ class ComputePlacementTypedDict(TypedDict):
     r"""Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one."""
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod)."""
     capacity_wait_seconds: NotRequired[int]
-    r"""How long after creation the backend keeps trying when it has no capacity for the workload. With 0, the default, the workload fails at once with no_capacity. Otherwise it fails with no_capacity once this many seconds have passed since creation without capacity. Only lack of capacity is retried. On the mka1 backend the cluster's node autoscaler decides: a node that is being added is not missing capacity. Time spent waiting comes before the startup deadline. A quote accepts the field and still reports what is available now."""
+    r"""How long after creation the backend keeps trying when it has no capacity for the workload. With 0, the default, the workload fails at once with no_capacity. Otherwise it fails with no_capacity once this many seconds have passed since creation without capacity. Only lack of capacity is retried. On the backend of kind kubernetes the cluster's node autoscaler decides: a node that is being added is not missing capacity. Time spent waiting comes before the startup deadline. A quote accepts the field and still reports what is available now."""
 
 
 class ComputePlacement(BaseModel):
     r"""Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one."""
 
     provider: str
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod)."""
 
     capacity_wait_seconds: Optional[int] = 0
-    r"""How long after creation the backend keeps trying when it has no capacity for the workload. With 0, the default, the workload fails at once with no_capacity. Otherwise it fails with no_capacity once this many seconds have passed since creation without capacity. Only lack of capacity is retried. On the mka1 backend the cluster's node autoscaler decides: a node that is being added is not missing capacity. Time spent waiting comes before the startup deadline. A quote accepts the field and still reports what is available now."""
+    r"""How long after creation the backend keeps trying when it has no capacity for the workload. With 0, the default, the workload fails at once with no_capacity. Otherwise it fails with no_capacity once this many seconds have passed since creation without capacity. Only lack of capacity is retried. On the backend of kind kubernetes the cluster's node autoscaler decides: a node that is being added is not missing capacity. Time spent waiting comes before the startup deadline. A quote accepts the field and still reports what is available now."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

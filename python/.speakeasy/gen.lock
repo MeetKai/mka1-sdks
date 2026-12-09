@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 3e177154f3bf88149c3f63115d79d4a1
+  docChecksum: 8881c72867815881035c8643b8819d46
   docVersion: 1.1.0
   speakeasyVersion: 1.813.4
   generationVersion: 2.969.7
-  releaseVersion: 0.20.5
-  configChecksum: 2c63696a378352ccc2e716f541089c57
+  releaseVersion: 0.20.6
+  configChecksum: d882a0a2fa24949127196564d358bf58
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 6d8c7269-0e2e-4901-a4b2-20bc603767d5
-  pristine_commit_hash: 4a946b2590fbe7a312845339fa0f906b5e208a5b
-  pristine_tree_hash: c40487827ad7fe16dd3edf600faec1a6d7a85022
+  generation_id: 8fd01cb6-f10e-4075-9bd6-303be20de26d
+  pristine_commit_hash: 57b7c5a0fb7358f8c9a3b514267bd3a5cab3ef17
+  pristine_tree_hash: 6521209ebb14a77987e4d69b25852f7e5c5aa179
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:10f93fc1ca819804c3e76418038e0e6caf6c1da0
-    pristine_git_object: be8b3a3ebb3142959cc0446c88f86c8e009b3f86
+    last_write_checksum: sha1:1071e0c47ce41e487b577252fd3bd15c71fcd17f
+    pristine_git_object: 884bbbddaf82a4723f800f0425a64c7a9e81f359
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:d09a3978971aa23f79854659e9d117939d31c925
-    pristine_git_object: 4d4beca143319e82e935494a374c6ce553305873
+    last_write_checksum: sha1:ce6d7440a7b37f767a01365b4082a721b87abcae
+    pristine_git_object: efea2a4fb8442c83cafe6c3345a789825c185d83
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:36eaf0633adcb6e67c1130b5c97d36ab68319648
@@ -741,8 +741,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:797d851b12932b92abfe25159cd9980d167e6367
-    pristine_git_object: 4769d25c3b2d51ff50bb0691c97616190c1c74b5
+    last_write_checksum: sha1:976af3b29d09f9afcae7dde8d46383114a303137
+    pristine_git_object: ac40ee7875cb48187cdd51e4f93f4212d1b72de9
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1521,8 +1521,8 @@ trackedFiles:
     pristine_git_object: 8d95f6cbbe917ef7c04a6e53ab850afd94df819f
   src/meetkai_mka1/models/computejob.py:
     id: ead80e41ac43
-    last_write_checksum: sha1:0079d2da3156d507aa1de59a47bd6ff16cd5d453
-    pristine_git_object: 25c8ab1433aca24f8e821858ad414b9818ef3f68
+    last_write_checksum: sha1:3d512bb2c6726dab5d1d235734bd07aeb073a075
+    pristine_git_object: 735743661653b28b3bb5f35e52da565b0d0b4655
   src/meetkai_mka1/models/computejobcreate.py:
     id: "811941781484"
     last_write_checksum: sha1:5bdf160daae80f165c0a667e623b7ee56ed703d6
@@ -1549,8 +1549,8 @@ trackedFiles:
     pristine_git_object: 811e01c4286539e1005b3248fd36c25b3be73407
   src/meetkai_mka1/models/computeoffer.py:
     id: 332c8d2a21b6
-    last_write_checksum: sha1:8952d8dcb82c21d11c06841cec2a139ad7f6d46b
-    pristine_git_object: 9f23713fb0b206bf19ade386b5803d505b0122fe
+    last_write_checksum: sha1:61e674a2e69c3bcdc9d87d54e139c1182b8edb31
+    pristine_git_object: dc75212170ea3c9897e1fec42a01ba6f4153a2df
   src/meetkai_mka1/models/computeofferlist.py:
     id: e9ea5509e5a8
     last_write_checksum: sha1:ae658bc0f82aa0fa8a9969d7c94fc48f86552e97
@@ -1561,8 +1561,8 @@ trackedFiles:
     pristine_git_object: 0999723f863c0b97d9fd724e6ffcd3897335e309
   src/meetkai_mka1/models/computeplacement.py:
     id: c2a626987b21
-    last_write_checksum: sha1:745f455e4b117efb1ed91d866b7dd16c58bb378e
-    pristine_git_object: f1f5faaf4031844367184badf7231ed017cba2c3
+    last_write_checksum: sha1:c421efe2d544376d82db8f5bff433548fe3f29a8
+    pristine_git_object: 4a556e79af14c1ba2bc43f79317c61b4f863e637
   src/meetkai_mka1/models/computeport.py:
     id: 0cdd495be0a2
     last_write_checksum: sha1:6128a9143381e59e8bf9139fab6174c32e2602a1
@@ -1581,12 +1581,16 @@ trackedFiles:
     pristine_git_object: 60b2cd0505cd29a5ba11c29475018afae66932af
   src/meetkai_mka1/models/computeproviderhealth.py:
     id: d022f005e26f
-    last_write_checksum: sha1:556a3bb1d62dc22ed5dbb9be230fcfce1531a06a
-    pristine_git_object: 58bf3a5d7f71c0c28f1f6281fcb3295ff11fed46
+    last_write_checksum: sha1:e6f1364bd5f77d6a3337d1b2f1760f051aa97b4b
+    pristine_git_object: ff5c3b8fb114de4e215c956b4ce4a36f2d6c23ce
   src/meetkai_mka1/models/computeproviderhealthlist.py:
     id: 8829bcff8dc8
     last_write_checksum: sha1:ccbfd5efcedc9d000e6be30447619fd24aac95e7
     pristine_git_object: ad9f0401536299de30b4be2b0d4343a6aa2e48d3
+  src/meetkai_mka1/models/computeproviderkind.py:
+    id: a878e626f47d
+    last_write_checksum: sha1:aeb9982c896b52f83b90973fc1185472fd708d4c
+    pristine_git_object: 2d5b3c587903c73b8d2e611757dbd3e6bb399926
   src/meetkai_mka1/models/computeprovidervolumes.py:
     id: 99684cca0e2d
     last_write_checksum: sha1:60b97371731d27a8abf85cdd57fc2aa43f1d9d6b
@@ -1685,8 +1689,8 @@ trackedFiles:
     pristine_git_object: b714ea4f9a05c6751f033e0a899ffe7251f13a6c
   src/meetkai_mka1/models/computeservice.py:
     id: 4fccc3312ecc
-    last_write_checksum: sha1:82bdf9a92cebd0bf2faab402bd32e780489d55e1
-    pristine_git_object: a4a47f4f201429c52b69f58a8a5a207ac55cb6ab
+    last_write_checksum: sha1:7a3bd0b6e441aa3af1e3c4af5a83d1d0b355557b
+    pristine_git_object: 99a5ceb4e606a08910d2d0908892d1da81db2cce
   src/meetkai_mka1/models/computeserviceinput.py:
     id: a68843c7d489
     last_write_checksum: sha1:3f55bde459593d0574a3f0b84f2b2bc9f22802af
@@ -1765,8 +1769,8 @@ trackedFiles:
     pristine_git_object: 9790301e6e7ae1554a78c534d1b7bea61a959fe1
   src/meetkai_mka1/models/computevolumeplacement.py:
     id: 36d25c45a607
-    last_write_checksum: sha1:8e4fd3fb19a9a0eb21e814672cfb7a53cffc283f
-    pristine_git_object: 2627f4cc1ef391b3736a6f2578cc51557d4ab418
+    last_write_checksum: sha1:151fe90cf44be24c48ece11066b2eebf8818e27b
+    pristine_git_object: dde3f12b21b7b5fcd4b179fecafce1feea6df3ab
   src/meetkai_mka1/models/connectconnectorrequest.py:
     id: e282c138ef71
     last_write_checksum: sha1:9c8c43eff211e02e52841bf087b0b8cd251b9eb8
@@ -12539,7 +12543,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"next_cursor": "<value>", "total": 929975, "data": [{"available": false, "capabilities": {"custom_image": false, "http_ports": false, "managed_service": false, "multi_node": false, "persistent_volume": false, "private_image": false, "scale_to_zero": false, "shared_volume": false, "ssh": false, "standalone_volume": false, "tcp_ports": true}, "compute": {"accelerator": "<value>", "ephemeral_disk_gb": 975600, "gpu_count": 26898, "gpu_memory_gb": 780962, "instance_count": 748969, "memory_gb": 818260, "vcpus": 740664}, "expires_at": "2026-02-03T13:51:34.036Z", "observed_at": "2026-01-12T02:59:32.582Z", "price_usd_hr": 6187.39, "provider": "vast", "provider_sku": "<value>", "region": {"name": "<value>"}}]}
+          application/json: {"next_cursor": "<value>", "total": 929975, "data": [{"available": false, "capabilities": {"custom_image": false, "http_ports": false, "managed_service": false, "multi_node": false, "persistent_volume": false, "private_image": false, "scale_to_zero": false, "shared_volume": false, "ssh": false, "standalone_volume": false, "tcp_ports": true}, "compute": {"accelerator": "<value>", "ephemeral_disk_gb": 975600, "gpu_count": 26898, "gpu_memory_gb": 780962, "instance_count": 748969, "memory_gb": 818260, "vcpus": 740664}, "expires_at": "2026-02-03T13:51:34.036Z", "kind": "runpod", "observed_at": "2026-01-12T02:59:32.582Z", "price_usd_hr": 6187.39, "provider": "vast", "provider_sku": "<value>", "region": {"name": "<value>"}}]}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   listComputeProviders:
@@ -12549,7 +12553,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"next_cursor": "<value>", "total": 813660, "data": [{"degraded": true, "error": "<value>", "healthy": false, "last_poll_at": "2025-08-27T05:19:32.094Z", "latency_ms": 921098, "offer_count": 698713, "provider": "shadeform", "volumes": {"kind": "sized", "max_per_workload": 286109, "max_size_gb": 817449, "min_size_gb": 921098, "regions": ["<value 1>", "<value 2>"]}}]}
+          application/json: {"next_cursor": "<value>", "total": 813660, "data": [{"degraded": true, "error": "<value>", "healthy": false, "kind": "runai", "last_poll_at": "2025-08-27T05:19:32.094Z", "latency_ms": 921098, "offer_count": 698713, "provider": "shadeform", "volumes": {"kind": "sized", "max_per_workload": 286109, "max_size_gb": 817449, "min_size_gb": 921098, "regions": ["<value 1>", "<value 2>"]}}]}
         default:
           application/json: {"error": {"code": "<value>", "message": "<value>", "request_id": "<id>"}}
   createComputeQuote:
@@ -16937,4 +16941,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `sdk.auth.cluster.invite_org_members()`:  `request.security` **Changed**
+  * `sdk.compute_catalog.list_compute_offers()`:  `response.data[].kind` **Added**
+  * `sdk.compute_catalog.list_compute_providers()`:  `response.data[].kind` **Added**

@@ -8,6 +8,11 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  ComputeProviderKind,
+  ComputeProviderKind$inboundSchema,
+  ComputeProviderKind$outboundSchema,
+} from "./computeproviderkind.js";
+import {
   ComputeProviderVolumes,
   ComputeProviderVolumes$inboundSchema,
   ComputeProviderVolumes$Outbound,
@@ -18,11 +23,15 @@ export type ComputeProviderHealth = {
   degraded: boolean;
   error: string | null;
   healthy: boolean;
+  /**
+   * What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
+   */
+  kind: ComputeProviderKind;
   lastPollAt: Date;
   latencyMs: number;
   offerCount: number;
   /**
-   * The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+   * The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod).
    */
   provider: string;
   /**
@@ -41,6 +50,7 @@ export const ComputeProviderHealth$inboundSchema: z.ZodType<
     degraded: z.boolean(),
     error: z.nullable(z.string()),
     healthy: z.boolean(),
+    kind: ComputeProviderKind$inboundSchema,
     last_poll_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
@@ -61,6 +71,7 @@ export type ComputeProviderHealth$Outbound = {
   degraded: boolean;
   error: string | null;
   healthy: boolean;
+  kind: string;
   last_poll_at: string;
   latency_ms: number;
   offer_count: number;
@@ -78,6 +89,7 @@ export const ComputeProviderHealth$outboundSchema: z.ZodType<
     degraded: z.boolean(),
     error: z.nullable(z.string()),
     healthy: z.boolean(),
+    kind: ComputeProviderKind$outboundSchema,
     lastPollAt: z.date().transform(v => v.toISOString()),
     latencyMs: z.number().int(),
     offerCount: z.number().int(),

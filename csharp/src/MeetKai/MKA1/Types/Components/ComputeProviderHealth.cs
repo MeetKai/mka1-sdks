@@ -25,6 +25,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("healthy")]
         public bool Healthy { get; set; } = default!;
 
+        /// <summary>
+        /// What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
+        /// </summary>
+        [JsonProperty("kind")]
+        public ComputeProviderKind Kind { get; set; } = default!;
+
         [JsonProperty("last_poll_at")]
         public DateTime LastPollAt { get; set; } = default!;
 
@@ -35,7 +41,7 @@ namespace MeetKai.MKA1.Types.Components
         public long OfferCount { get; set; } = default!;
 
         /// <summary>
-        /// The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+        /// The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod).
         /// </summary>
         [JsonProperty("provider")]
         public string Provider { get; set; } = default!;

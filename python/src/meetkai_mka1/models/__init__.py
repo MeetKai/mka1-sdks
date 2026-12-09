@@ -976,6 +976,7 @@ if TYPE_CHECKING:
         ComputeProviderHealthList,
         ComputeProviderHealthListTypedDict,
     )
+    from .computeproviderkind import ComputeProviderKind
     from .computeprovidervolumes import (
         ComputeProviderVolumes,
         ComputeProviderVolumesKind,
@@ -9329,6 +9330,7 @@ __all__ = [
     "ComputeProviderHealthList",
     "ComputeProviderHealthListTypedDict",
     "ComputeProviderHealthTypedDict",
+    "ComputeProviderKind",
     "ComputeProviderVolumes",
     "ComputeProviderVolumesKind",
     "ComputeProviderVolumesTypedDict",
@@ -15741,6 +15743,7 @@ _dynamic_imports: dict[str, str] = {
     "ComputeProviderHealthTypedDict": ".computeproviderhealth",
     "ComputeProviderHealthList": ".computeproviderhealthlist",
     "ComputeProviderHealthListTypedDict": ".computeproviderhealthlist",
+    "ComputeProviderKind": ".computeproviderkind",
     "ComputeProviderVolumes": ".computeprovidervolumes",
     "ComputeProviderVolumesKind": ".computeprovidervolumes",
     "ComputeProviderVolumesTypedDict": ".computeprovidervolumes",

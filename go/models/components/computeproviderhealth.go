@@ -8,13 +8,15 @@ import (
 )
 
 type ComputeProviderHealth struct {
-	Degraded   bool      `json:"degraded"`
-	Error      *string   `json:"error"`
-	Healthy    bool      `json:"healthy"`
-	LastPollAt time.Time `json:"last_poll_at"`
-	LatencyMs  int64     `json:"latency_ms"`
-	OfferCount int64     `json:"offer_count"`
-	// The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+	Degraded bool    `json:"degraded"`
+	Error    *string `json:"error"`
+	Healthy  bool    `json:"healthy"`
+	// What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
+	Kind       ComputeProviderKind `json:"kind"`
+	LastPollAt time.Time           `json:"last_poll_at"`
+	LatencyMs  int64               `json:"latency_ms"`
+	OfferCount int64               `json:"offer_count"`
+	// The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod).
 	Provider string `json:"provider"`
 	// The backend's standalone volumes, as of its last successful poll; null when it has none. Unlike offers, this does not change with stock.
 	Volumes *ComputeProviderVolumes `json:"volumes"`
@@ -50,6 +52,13 @@ func (c *ComputeProviderHealth) GetHealthy() bool {
 		return false
 	}
 	return c.Healthy
+}
+
+func (c *ComputeProviderHealth) GetKind() ComputeProviderKind {
+	if c == nil {
+		return ComputeProviderKind("")
+	}
+	return c.Kind
 }
 
 func (c *ComputeProviderHealth) GetLastPollAt() time.Time {

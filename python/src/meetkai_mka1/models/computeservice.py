@@ -46,7 +46,7 @@ class ComputeServiceTypedDict(TypedDict):
     name: NotRequired[str]
     price_usd_hr: NotRequired[float]
     provider: NotRequired[str]
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod)."""
     ssh: NotRequired[ComputeSSHTypedDict]
     volumes: NotRequired[List[ComputeStandaloneVolumeMountTypedDict]]
     scaling: NotRequired[ComputeServiceScalingTypedDict]
@@ -87,7 +87,7 @@ class ComputeService(BaseModel):
     price_usd_hr: Optional[float] = None
 
     provider: Optional[str] = None
-    r"""The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists."""
+    r"""The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod)."""
 
     ssh: Optional[ComputeSSH] = None
 

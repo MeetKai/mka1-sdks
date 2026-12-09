@@ -7,6 +7,11 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  ComputeProviderKind,
+  ComputeProviderKind$inboundSchema,
+  ComputeProviderKind$outboundSchema,
+} from "./computeproviderkind.js";
 
 export type ComputeOfferCapabilities = {
   customImage: boolean;
@@ -61,10 +66,14 @@ export type ComputeOffer = {
   capabilities: ComputeOfferCapabilities;
   compute: Compute;
   expiresAt: Date | null;
+  /**
+   * What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
+   */
+  kind: ComputeProviderKind;
   observedAt: Date;
   priceUsdHr: number;
   /**
-   * The backend a workload runs on: mka1 (the MKA1 cluster), mka1-runai (MKA1's Run:ai cluster) or runpod. A deployment accepts the ones it has configured, which GET /catalog/providers lists.
+   * The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod).
    */
   provider: string;
   providerSku: string;
@@ -295,6 +304,7 @@ export const ComputeOffer$inboundSchema: z.ZodType<
     expires_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
+    kind: ComputeProviderKind$inboundSchema,
     observed_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
@@ -317,6 +327,7 @@ export type ComputeOffer$Outbound = {
   capabilities: ComputeOfferCapabilities$Outbound;
   compute: Compute$Outbound;
   expires_at: string | null;
+  kind: string;
   observed_at: string;
   price_usd_hr: number;
   provider: string;
@@ -335,6 +346,7 @@ export const ComputeOffer$outboundSchema: z.ZodType<
     capabilities: z.lazy(() => ComputeOfferCapabilities$outboundSchema),
     compute: z.lazy(() => Compute$outboundSchema),
     expiresAt: z.nullable(z.date().transform(v => v.toISOString())),
+    kind: ComputeProviderKind$outboundSchema,
     observedAt: z.date().transform(v => v.toISOString()),
     priceUsdHr: z.number(),
     provider: z.string(),

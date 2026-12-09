@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.21.6 — 2026-12-09
+### Other changes
+* `Sdk.ComputeCatalog.ListComputeOffers()`: `response.data[].Kind` Added
+* `Sdk.ComputeCatalog.ListComputeProviders()`: `response.data[].Kind` Added
+
 ## v0.21.5 — 2026-12-09
 ### Other changes
 * `Sdk.Auth.Cluster.InviteOrgMembers()`: `request.security` Changed
