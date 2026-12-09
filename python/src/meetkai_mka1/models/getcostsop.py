@@ -83,6 +83,8 @@ class GetCostsDataTypedDict(TypedDict):
     team_id: Nullable[str]
     user_id: Nullable[str]
     external_user_id: Nullable[str]
+    agent_id: Nullable[str]
+    app_id: Nullable[str]
     org_id: Nullable[str]
     cost: float
 
@@ -101,6 +103,10 @@ class GetCostsData(BaseModel):
     user_id: Nullable[str]
 
     external_user_id: Nullable[str]
+
+    agent_id: Nullable[str]
+
+    app_id: Nullable[str]
 
     org_id: Nullable[str]
 

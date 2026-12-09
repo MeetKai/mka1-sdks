@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 441502134923e7d7c563247b2c5c2254
+  docChecksum: 6b0540f34d7a093ffe8ae8824ec1deaa
   docVersion: 1.1.0
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
-  releaseVersion: 0.21.0
-  configChecksum: 26b0a3934c5363c9cadfbdea6502b21f
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 0.21.1
+  configChecksum: 898e4cb502f072060b41763c8c41636e
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 13daf280-8f06-47a9-b1ae-d4a418aa952d
-  pristine_commit_hash: a29703d3fe1adee8d0b5321e57aab7cf21fb4638
-  pristine_tree_hash: 5690a33d9793460a404f56a76ddbcd6a8b8f755e
+  generation_id: 2f1af638-cd37-4217-9887-a35ac7f44e04
+  pristine_commit_hash: a4e1abc9047ee6d23cdc3e40872a7ed4abd93f46
+  pristine_tree_hash: 26d91a618e2c7a312b7151f268a76f014f6b39e3
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:06f31c42c6eb3f450b16e9a5974d5d49e551fb63
-    pristine_git_object: 5949c7e02a177a239f9b89526f0a3869166ce532
+    last_write_checksum: sha1:cd7d315c8d3eeb8e5092fd501b6d1e6e89598f00
+    pristine_git_object: 3e7ee391bed610059d7812ef8bb198ada55014d5
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,8 +93,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:6e9d633d40ac30747cfc085e892f0ff99726a629
-    pristine_git_object: bbd4f93d02b8f4be89a4d3ee1a5a2de6f37e7d45
+    last_write_checksum: sha1:015e92c47011cab63685efaa901a78a4431474f9
+    pristine_git_object: 63518f6e52c3bc485370be480f92a5194e8ae318
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:36eaf0633adcb6e67c1130b5c97d36ab68319648
@@ -3629,8 +3629,8 @@ trackedFiles:
     pristine_git_object: 38bf76993a568408d236196f3aa741029f1b139e
   src/meetkai_mka1/models/getcostsop.py:
     id: e2f42f9a4ad5
-    last_write_checksum: sha1:bec470fbd3fcc3db1a90ab437c77e0eea4fbcce3
-    pristine_git_object: 675ed500e8abb65dda41a8ebde840b21bafe85ba
+    last_write_checksum: sha1:ac907d905e67ff5d5ea1f80d9a75de6c56989a8b
+    pristine_git_object: 103171ec2a01ce736f5bd6127674677c98d79119
   src/meetkai_mka1/models/getcostsusageop.py:
     id: 9c2e7ba2c2d7
     last_write_checksum: sha1:41fb475832c827159a1b15879ce7bcd01adcdec6
@@ -7825,8 +7825,8 @@ trackedFiles:
     pristine_git_object: 5ca5fdd558ea6d8d8d39cb9ff7877984fd7d63da
   src/meetkai_mka1/usage_sdk.py:
     id: 10c5538b06dd
-    last_write_checksum: sha1:52d9922e70261b186300f6cc78d3c7849a2bef2e
-    pristine_git_object: 71be94bba3ad89d52acdad59176a74601e906bf3
+    last_write_checksum: sha1:e909f76face5213b7b462934f955ac86d83ec023
+    pristine_git_object: 34ccc51a357fd366098ca52288a57aaa01e90ac3
   src/meetkai_mka1/utils/__init__.py:
     id: ff43d6bd21e7
     last_write_checksum: sha1:16c69ce35c505b3f768dcb40a50814d719a2c195
@@ -16939,4 +16939,6 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.compute_pricing.get_pricing()`:  `response` **Changed** (Breaking ⚠️)\n* `sdk.compute_pricing.put_pricing()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n"
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.usage.costs()`:  `response.data[]` **Changed**

@@ -498,7 +498,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -536,7 +536,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     TranscriptionResponse obj;
                     try
                     {
@@ -557,18 +557,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -671,7 +671,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -716,22 +716,22 @@ namespace MeetKai.MKA1
                         },
                         Headers = Utilities.CollectHeaders(httpResponse.Headers)
                     };
-                    response.Bytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.Bytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -850,7 +850,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -895,7 +895,7 @@ namespace MeetKai.MKA1
                         },
                         Headers = Utilities.CollectHeaders(httpResponse.Headers)
                     };
-                    response.TwoHundredAudioMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/wav", contentType))
@@ -907,22 +907,22 @@ namespace MeetKai.MKA1
                         },
                         Headers = Utilities.CollectHeaders(httpResponse.Headers)
                     };
-                    response.TwoHundredAudioWavBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioWavBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1017,7 +1017,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1055,7 +1055,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     Types.Components.LivekitTokenResponse obj;
                     try
                     {
@@ -1076,18 +1076,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1166,7 +1166,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1204,7 +1204,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     TextToSpeechHistoryList obj;
                     try
                     {
@@ -1225,18 +1225,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1325,7 +1325,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1363,7 +1363,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     TextToSpeechHistoryObject obj;
                     try
                     {
@@ -1384,18 +1384,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1484,7 +1484,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1522,7 +1522,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     SpeechHistoryDeletionStatus obj;
                     try
                     {
@@ -1543,18 +1543,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1643,7 +1643,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1687,7 +1687,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioWavBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioWavBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/mpeg", contentType))
@@ -1698,22 +1698,22 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1792,7 +1792,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1830,7 +1830,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     SpeechToTextHistoryList obj;
                     try
                     {
@@ -1851,18 +1851,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -1951,7 +1951,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -1989,7 +1989,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     SpeechToTextHistoryObject obj;
                     try
                     {
@@ -2010,18 +2010,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -2110,7 +2110,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -2148,7 +2148,7 @@ namespace MeetKai.MKA1
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync();
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
                     SpeechHistoryDeletionStatus obj;
                     try
                     {
@@ -2169,18 +2169,18 @@ namespace MeetKai.MKA1
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
 
         /// <summary>
@@ -2269,7 +2269,7 @@ namespace MeetKai.MKA1
                 var _httpRequest = await SDKConfiguration.Client.CloneAsync(httpRequest);
                 return await SDKConfiguration.Client.SendAsync(_httpRequest, cancellationToken);
             };
-            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes);
+            var retries = new MeetKai.MKA1.Utils.Retries.Retries(retrySend, retryConfig, statusCodes, cancellationToken ?? CancellationToken.None);
 
             HttpResponseMessage httpResponse;
             try
@@ -2313,7 +2313,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioFlacBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioFlacBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/x-flac", contentType))
@@ -2324,7 +2324,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioXFlacBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioXFlacBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/mpeg", contentType))
@@ -2335,7 +2335,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/mp3", contentType))
@@ -2346,7 +2346,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioMp3Bytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioMp3Bytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/mp4", contentType))
@@ -2357,7 +2357,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioMp4Bytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioMp4Bytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/wav", contentType))
@@ -2368,7 +2368,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioWavBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioWavBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/x-wav", contentType))
@@ -2379,7 +2379,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioXWavBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioXWavBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/webm", contentType))
@@ -2390,7 +2390,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioWebmBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioWebmBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/ogg", contentType))
@@ -2401,7 +2401,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioOggBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioOggBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("video/mp4", contentType))
@@ -2412,7 +2412,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredVideoMp4Bytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredVideoMp4Bytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("video/mpeg", contentType))
@@ -2423,7 +2423,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredVideoMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredVideoMpegBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("video/webm", contentType))
@@ -2434,7 +2434,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredVideoWebmBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredVideoWebmBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/x-m4a", contentType))
@@ -2445,7 +2445,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioXM4aBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioXM4aBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("audio/mpga", contentType))
@@ -2456,7 +2456,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredAudioMpgaBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredAudioMpgaBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("application/octet-stream", contentType))
@@ -2467,22 +2467,22 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredApplicationOctetStreamBytes = await httpResponse.Content.ReadAsByteArrayAsync();
+                    response.TwoHundredApplicationOctetStreamBytes = await httpResponse.Content.ReadAsByteArrayAsync(cancellationToken ?? CancellationToken.None);
                     return response;
                 }
 
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
             else if (responseStatusCode >= 500 && responseStatusCode < 600)
             {
-                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+                throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
 
-            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync());
+            throw new Types.Errors.APIException("Unknown status code received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
         }
     }
 }

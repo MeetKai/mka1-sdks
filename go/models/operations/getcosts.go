@@ -70,6 +70,8 @@ type GetCostsData struct {
 	TeamID         *string `json:"team_id"`
 	UserID         *string `json:"user_id"`
 	ExternalUserID *string `json:"external_user_id"`
+	AgentID        *string `json:"agent_id"`
+	AppID          *string `json:"app_id"`
 	OrgID          *string `json:"org_id"`
 	Cost           float64 `json:"cost"`
 }
@@ -121,6 +123,20 @@ func (g *GetCostsData) GetExternalUserID() *string {
 		return nil
 	}
 	return g.ExternalUserID
+}
+
+func (g *GetCostsData) GetAgentID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.AgentID
+}
+
+func (g *GetCostsData) GetAppID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.AppID
 }
 
 func (g *GetCostsData) GetOrgID() *string {

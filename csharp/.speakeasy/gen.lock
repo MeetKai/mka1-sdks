@@ -1,25 +1,25 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 441502134923e7d7c563247b2c5c2254
+  docChecksum: 6b0540f34d7a093ffe8ae8824ec1deaa
   docVersion: 1.1.0
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
-  releaseVersion: 0.22.0
-  configChecksum: 45d03ee4b74f5e228782fd8d15b2bde8
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 0.22.1
+  configChecksum: 50fe05ef2f75ce511f81460ea9c52d7b
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 5f7c9b50-6ebf-44eb-be18-0309f8260cd7
-  pristine_commit_hash: 04ba34b3b5847371d54008ebaf2ad55cdd4ac7a5
-  pristine_tree_hash: 4624cbb5a1fd88ee89dea176a7600878efa917fc
+  generation_id: 13be7b4f-0bac-483a-8aba-11926d493e31
+  pristine_commit_hash: ae96b5c39541226462651ea4e3c0fa3b523f3683
+  pristine_tree_hash: 69a436496b8731cca1a9dfc36f4b12b7786cde1e
 features:
   csharp:
     additionalDependencies: 0.1.0
     additionalProperties: 0.0.3
     constsAndDefaults: 0.0.3
-    core: 3.15.33
+    core: 3.15.34
     deprecations: 2.81.2
     flattening: 2.81.3
     globalSecurity: 2.83.11
@@ -34,8 +34,8 @@ features:
     nameOverrides: 2.81.4
     nullables: 0.1.1
     responseFormat: 0.0.4
-    retries: 0.0.4
-    sdkHooks: 0.3.0
+    retries: 0.0.5
+    sdkHooks: 0.3.1
     serverEvents: 0.3.0
     unions: 1.2.5
 trackedFiles:
@@ -57,356 +57,356 @@ trackedFiles:
     pristine_git_object: ef3195af86a7d6ef1e34296c380fd52d85b696fd
   src/MeetKai/MKA1/AgentConnectors.cs:
     id: 31ba4d1c6804
-    last_write_checksum: sha1:1012a53093e24b03f5924b51fcf9f3ad36b5f5a2
-    pristine_git_object: b6c10290fa828b3ddbc118311e84223e797390e4
+    last_write_checksum: sha1:46d2f7dc4f6b4fabbcaa391a10e6388b8d6f522d
+    pristine_git_object: 41e4f5e3e7c3006b014ec1a5d9f84c116348d978
   src/MeetKai/MKA1/AgentRuns.cs:
     id: d095390b5db9
-    last_write_checksum: sha1:a016c5cfa6392d2c18776f7ae5669b39c9acd889
-    pristine_git_object: a9eca557487831f664168a335528bdb41d68885e
+    last_write_checksum: sha1:f5e1580b72343af1c0ab26b014b0926c84c3962c
+    pristine_git_object: 4f2972a3f18cff226da02804d0eb820b9b174537
   src/MeetKai/MKA1/AgentSchedules.cs:
     id: 54dce8f4664f
-    last_write_checksum: sha1:ea676d61348a7bd691135b7c1b08325b655b433c
-    pristine_git_object: 6af1061f83c03c00379c56d3f9bda27eee27f491
+    last_write_checksum: sha1:bfbbbe444617a489222e5e3ab912ec6ba1cc9230
+    pristine_git_object: b9297f95e6d3bcb264ab74eefce834c9fa9f00fe
   src/MeetKai/MKA1/AgentVersions.cs:
     id: 82fa4ecc1232
-    last_write_checksum: sha1:8161a5825dd6336383e9c270ee84ee1bd922b191
-    pristine_git_object: 898703902894bbde237193370e3c68fd7738fe73
+    last_write_checksum: sha1:a5e9c8633994bdc7e850c5845cfcebca0bc40e8a
+    pristine_git_object: 46f2ce5ddcc9f55f91fafebce02bb071c047d3b0
   src/MeetKai/MKA1/Agents.cs:
     id: a297dfbc78a4
-    last_write_checksum: sha1:bc6dbb7b9e40008b184b1c75445b0117840ae559
-    pristine_git_object: 26b2500a561d5d084036cf4283f146b713c36756
+    last_write_checksum: sha1:298741e58a8043aab1ccef23bcfb4ff16cbf06df
+    pristine_git_object: 8d91466ace9c1a925cf40be7e05362d8e683f566
   src/MeetKai/MKA1/Analytics.cs:
     id: 0705b4d10988
-    last_write_checksum: sha1:04def0483be9b9fd322e300d3f6cd7d1dc10f293
-    pristine_git_object: b8898d2402f878b49dc3c63a453243063fb8ddbd
+    last_write_checksum: sha1:9ebc1a7cb7e0c07fd47ae5d1abfab529b1231b50
+    pristine_git_object: 0a563b0e30f9a6be15eeb9cb0c621cf2707f0655
   src/MeetKai/MKA1/AnalyticsProjects.cs:
     id: 3dd2bc708398
-    last_write_checksum: sha1:1b71cd0f0d7f9e1ae1661d55e6fcea2db71d10a1
-    pristine_git_object: ca1c2513302e9b861c0fb941ef569d4530d21579
+    last_write_checksum: sha1:194677e7879434665d9ee34489081f7c20621d18
+    pristine_git_object: a0110de6646c32b6996f51072c1d487201b2ae81
   src/MeetKai/MKA1/ApiKey.cs:
     id: 0edff9678ebb
-    last_write_checksum: sha1:b4b2b8a0f78fdb717b2152e535547256b79c13a3
-    pristine_git_object: 740405231d7bedf45dc2f474e28a8dad238fe6af
+    last_write_checksum: sha1:2aa80830cc0bb12dd3d1ada61770a7bbc2eeb68a
+    pristine_git_object: a79d3bbdfae74883e572bf3a0ddde6a76280d3ab
   src/MeetKai/MKA1/ApiKeys.cs:
     id: 29d7299c7845
-    last_write_checksum: sha1:b2e39733b0b7aed12fe2bdb4088243f471d636d6
-    pristine_git_object: 9c6727f79e40edf27bfc2833a20e2518cfdfab50
+    last_write_checksum: sha1:45ae48ec14eb677238753b494240e65f3eafa017
+    pristine_git_object: 067120d655311a8247eaab62583cd80224ffb4a5
   src/MeetKai/MKA1/Audio.cs:
     id: 92efde2636cd
-    last_write_checksum: sha1:20f6d9a2bc7636437d98fada67ebbe306ae4a62f
-    pristine_git_object: 8445de58c3ddfc22e34e35dd057ef52ccfdba518
+    last_write_checksum: sha1:35f05c1866035db079282a8b8b0e643c2a5aec16
+    pristine_git_object: 6acf2a8fbd2077857bc309fcbf5b45bd8be21f6f
   src/MeetKai/MKA1/Audit.cs:
     id: f3e2475682f4
-    last_write_checksum: sha1:fc2890f9f530c482c7fc912b7a01bb3a3603c86a
-    pristine_git_object: 6d6873ef422c1a51d090bde8b11d25ac9a72819d
+    last_write_checksum: sha1:53a92c0df82eb84a8991ed8321cbb8cac33e96fc
+    pristine_git_object: eac3c392c33ae728b4cf6ee4829eaf59517afb98
   src/MeetKai/MKA1/Auth.cs:
     id: 86f3a1af5dd3
     last_write_checksum: sha1:989f20d1d4c02712a0deb7853da1d0386bbfd88f
     pristine_git_object: 2777cced1880c20cc8bef40d590e1194c6c178a4
   src/MeetKai/MKA1/Batches.cs:
     id: 852d87df3349
-    last_write_checksum: sha1:1d96c73b9392f4efc131df36980fa7f7e2993fa7
-    pristine_git_object: 5887290f524a8a8c21f9960b4786aa7f7e22a5df
+    last_write_checksum: sha1:ccb299028038868534e0cf8145fd3f6c79f3e47e
+    pristine_git_object: d766f62bfe32d2fdfb7cce6a51d0dc3fe930eb5c
   src/MeetKai/MKA1/Billing.cs:
     id: f1467f59f2cf
-    last_write_checksum: sha1:b8659eb9aa3d1d2ccb15374548cb843ae2c9e2fe
-    pristine_git_object: 8afaa52e34b46aa51f5fb66e773106a477adbd2a
+    last_write_checksum: sha1:1a1e1461558be736fdd84ead356d27983454b91e
+    pristine_git_object: e87e7108201e082769fcfa79f63331721894495c
   src/MeetKai/MKA1/Budgets.cs:
     id: d365687efa93
-    last_write_checksum: sha1:858bb627aef63c82708846537621c4714f9919f9
-    pristine_git_object: a972e66b5116b42d25f752541440916d6fda61c7
+    last_write_checksum: sha1:26478e06604576865a95e180f9618bc22ad4f8c2
+    pristine_git_object: ceab07e1163a11d9014b865e02936363fe33af8c
   src/MeetKai/MKA1/Cases.cs:
     id: 6502eb62beee
-    last_write_checksum: sha1:2905f53a77c309ba1514f6c279ccea5b73a365be
-    pristine_git_object: 4fb0dd98df6e7d1259e396a23789e01813054093
+    last_write_checksum: sha1:f51874797f241cadbf8203a14fa93b0858c64bf6
+    pristine_git_object: 4e5a9250afe24694833f77f37d644a397a876bfc
   src/MeetKai/MKA1/Chat.cs:
     id: fc3dda14ee92
-    last_write_checksum: sha1:836db6236ad77114769bc627f2f821ecb9b4897b
-    pristine_git_object: 84c6ac981aaff705d989f57d82dedfdff446d2e2
+    last_write_checksum: sha1:56327650639ba7ad194d31c65bb243502824cf3c
+    pristine_git_object: 84260aa9537ea69dd79d4578f919d2de37d51ef1
   src/MeetKai/MKA1/Classify.cs:
     id: 55855c6a36bc
-    last_write_checksum: sha1:51070eccfcb9269d2bb08237773963f087eb2d4b
-    pristine_git_object: 7ef7b7cc1364baf4f50c8e81efb4585a6042c99b
+    last_write_checksum: sha1:df7304af56764a09fd4fcc13a614f36b27b42cbc
+    pristine_git_object: c9a90fdc1f21abf70560c203566c55dfa89efcd3
   src/MeetKai/MKA1/Cluster.cs:
     id: 6a8f1171f594
-    last_write_checksum: sha1:91b107c2186793cb2e3921f02f3e7a8530794c39
-    pristine_git_object: f7f277cf327e83ef44ad09d75a9e8d80b1911bc7
+    last_write_checksum: sha1:ea81cb4108f817b7e0d44867fda72e97d453ae04
+    pristine_git_object: a39aeaf2ca4d3a7ef076f1d32f69e16a02701748
   src/MeetKai/MKA1/ComputeCatalog.cs:
     id: a5f8fcdd75cd
-    last_write_checksum: sha1:b23bea6e44bae6ed79d661bfbedc53c2397869c9
-    pristine_git_object: 893bbb6745845b22d0d1acae25def8e10d49bb9b
+    last_write_checksum: sha1:ce8adb52c991ef9e9b04a17908818c20c3aacdd8
+    pristine_git_object: 164ef23321af635001a892671309e17736d41bf4
   src/MeetKai/MKA1/ComputeJobs.cs:
     id: 7bda72530496
-    last_write_checksum: sha1:df13a0ebb435c5757bb10ba773ee74865da8cb40
-    pristine_git_object: e894861be2777bd7cc871151f5dd836a37feeb88
+    last_write_checksum: sha1:867a8ef13e5833d2e3c3d2b087bc7de3910cdda4
+    pristine_git_object: a2dcd299b24b390634d0e15ce57536c8ac6db341
   src/MeetKai/MKA1/ComputePricing.cs:
     id: 2c62fb2998fa
-    last_write_checksum: sha1:b05518fa7d51bda512245a5f9bd14ca90dd55990
-    pristine_git_object: ee65eaf27f138bca0c90db5b57c347dde9c36f48
+    last_write_checksum: sha1:ce7c487dca8f311d7526633111604caa9aa5efa6
+    pristine_git_object: 62ead5f8278c3612f249dd197fb219c1008dcfe0
   src/MeetKai/MKA1/ComputeSecrets.cs:
     id: 8ee974332dd4
-    last_write_checksum: sha1:9e1ec8afebdfe628efc4d4dd0de067524ac3b870
-    pristine_git_object: 9d97622a7aaeff76e994445ba68f63f435d546b3
+    last_write_checksum: sha1:8eb4c6502df90f8093c3386baf858b1c8b270c72
+    pristine_git_object: c9d7048461fb0104d142b4d883dff5e8863ef12e
   src/MeetKai/MKA1/ComputeServices.cs:
     id: a28d49c354f5
-    last_write_checksum: sha1:20011cde5cb8d14f9aed4f08c04e606079cf05f7
-    pristine_git_object: 020391676160497028d95c911ee55993f2962205
+    last_write_checksum: sha1:be848e611df7cf9dd339ae0528c034a0f47280bf
+    pristine_git_object: 362d5352c3506025e2542ed07f2a059921ece7a8
   src/MeetKai/MKA1/ComputeTenants.cs:
     id: 6e7e8ef553cd
-    last_write_checksum: sha1:b2ae7ffee454d5daba1d6069e7d95b02e5a68024
-    pristine_git_object: 897e07777fb3b36e14f09e3d7bc2d0c2fd91e4e2
+    last_write_checksum: sha1:40e61384c7627d8bc4c427ad0d0e9651243bd466
+    pristine_git_object: c4c6474e5e61262bd3b4427a90eddfb8175c51ea
   src/MeetKai/MKA1/ComputeUsage.cs:
     id: 784b4e4ffdc4
-    last_write_checksum: sha1:6c75e2802b6a8bfc0feb65ccbbad1546164d0254
-    pristine_git_object: 3858f4e21f19f72d0485177832bb2dcc60a025b9
+    last_write_checksum: sha1:1801aeed523c6fdb5a22cd0a058c1c553aec831d
+    pristine_git_object: 3e370a908f40f94a0fab4d6a055537da86dfb436
   src/MeetKai/MKA1/ComputeVolumes.cs:
     id: 13cd8b6fcfff
-    last_write_checksum: sha1:1fff6ed7345a88a8ed77e858772510f37b0b8246
-    pristine_git_object: 6d207cdbcf31840e70b891ceb2fbb8e092c05ae0
+    last_write_checksum: sha1:825ff9b8300f890633ef7c19eeb8533a617f63ac
+    pristine_git_object: 6223f0814c9be7d22a64e7ee03571f415280d536
   src/MeetKai/MKA1/ContentMarking.cs:
     id: 6a39d8c09d72
-    last_write_checksum: sha1:54e513d258598cc27463938cf75565be20cf13f3
-    pristine_git_object: 28b126bf0f7125d3e221303396c9ff1e94fce0e3
+    last_write_checksum: sha1:ff29682a2a6eb3c90c5169db7b31a510015d419e
+    pristine_git_object: 60cb547f991c55ab3f97b50c34c01414ec1133be
   src/MeetKai/MKA1/Conversations.cs:
     id: 85a3c0805cc1
-    last_write_checksum: sha1:0c1cd48c196bd409a34c8ad12bd0959de6963029
-    pristine_git_object: 4afb4e38d7b585a4c5c2ca13f913ca89743197fa
+    last_write_checksum: sha1:c1d400e2a6c2d0ae19e78c3b9afa762c7805975c
+    pristine_git_object: 2486d04a2382e724eacede03c5f98895769641bd
   src/MeetKai/MKA1/Datasets.cs:
     id: 739c1b513610
-    last_write_checksum: sha1:78e086df1f4cd80f365d3dd2947452db8e0d3545
-    pristine_git_object: aac25ef18febd85e06d0242a0e4ac65737f18495
+    last_write_checksum: sha1:a1d23ee879a65131359b0416dac8c3625dc0260a
+    pristine_git_object: 1f22940427771e5e8b6f777f8c90bc5c2eed0f3a
   src/MeetKai/MKA1/Embeddings.cs:
     id: ebc1fe107b89
-    last_write_checksum: sha1:e56f46a878fb04a45b78d676d6803d19c2ebdcdd
-    pristine_git_object: 71ac9dacbf80a7f0fc6153ae03f1aefaf398d2e8
+    last_write_checksum: sha1:c01c3283c91d3f8b72fddfee255b85abe33700c9
+    pristine_git_object: 7c28eba0f70775ae406c6b992d9d5db267fb6fc2
   src/MeetKai/MKA1/Evals.cs:
     id: 3212edff9db2
-    last_write_checksum: sha1:aa551e8c6e888824c8d0c338819fb252c6fb66a1
-    pristine_git_object: 97a17b2ddf5e3bacd97f72fd15ffa353d432ddc1
+    last_write_checksum: sha1:9d0aaa21750e36aba59d59ebb2201a238fb85f66
+    pristine_git_object: 8a76ad4badf0dd4c84ea684387fff0f47eccce89
   src/MeetKai/MKA1/Events.cs:
     id: 49dad1563c72
-    last_write_checksum: sha1:2d69023b9086997488b667894934af975305631f
-    pristine_git_object: 74aa13df98d7fdb1690dadc9d6445b844c242686
+    last_write_checksum: sha1:dde54fbcf8fcc0e88c0db131d90e5935c42e1712
+    pristine_git_object: a881bab08115d4b17c9cbe56611e598ae50633a4
   src/MeetKai/MKA1/Experiments.cs:
     id: 1106ae1765eb
-    last_write_checksum: sha1:3066dc68522a32f3ff435e8d980cdfdc06d9b09f
-    pristine_git_object: 44963486ae881df5e51f75dad8c9f98229b9dac7
+    last_write_checksum: sha1:1be9281c74e7f8c861a5f9d27024a1583b1a1268
+    pristine_git_object: 8053ceab9366ea4cd78419488893de6209f8b757
   src/MeetKai/MKA1/Extract.cs:
     id: 628add613e75
-    last_write_checksum: sha1:36a52ebefd45ac372b9439b0185e0a6e33ef546e
-    pristine_git_object: c2e60d783d7abb370834fb38892d350da644ce10
+    last_write_checksum: sha1:ec947327b02a45d90f56cafe72f1846b7b778cca
+    pristine_git_object: f6ca7ab30c5c043adc1d54b2c4e82549a0917566
   src/MeetKai/MKA1/Feedback.cs:
     id: 8b4ca5efa1c6
-    last_write_checksum: sha1:02c17c8a7770af360cad45b57a331de4b5618ada
-    pristine_git_object: 7949353cba38862de4e20dd82ae5c59848d489f0
+    last_write_checksum: sha1:ba492c19bdae27a8295e993a73b9a1be060e9617
+    pristine_git_object: 436d2428551f862531b0b218c2976eeb4a0a8c77
   src/MeetKai/MKA1/Files.cs:
     id: 384c5ad3b31b
-    last_write_checksum: sha1:284b5076a1126f0aac9d627db731558e38961811
-    pristine_git_object: afa8dbaf192a569221a81946117f7c547bfd9ae7
+    last_write_checksum: sha1:534e7393427de1b52a24715ea3e80c04e3e53394
+    pristine_git_object: 7190c08069a84ff1cd55104fa076b55321efbe91
   src/MeetKai/MKA1/FineTuning.cs:
     id: f6275c869f7d
-    last_write_checksum: sha1:6264d6b5ec1ecbdcaa8f37d8577f27ade180004d
-    pristine_git_object: 2a2ce3c73ee1777ae6f663121a2b86ad8d046a27
+    last_write_checksum: sha1:00834081dd45eb7f2c651a6502c0c6fcffb1d796
+    pristine_git_object: 06629808e3b084057909f5ebc4a0d49f134dd80b
   src/MeetKai/MKA1/Flags.cs:
     id: d24813a44705
-    last_write_checksum: sha1:da3e726d860782f5ba6019355aa40a171b85019c
-    pristine_git_object: e12c171142367a4df59a8aad81cd7815772028e3
+    last_write_checksum: sha1:a32fa25f56e62c0251c68b00a575901f00a409cf
+    pristine_git_object: 9e363a8def6c6853c4a46d88898e1d2dc5b14d70
   src/MeetKai/MKA1/FlagsAudit.cs:
     id: e6f6ce2d64da
-    last_write_checksum: sha1:e80061840d9e5c817883907a3f1177ccee9f3de8
-    pristine_git_object: c3b24823c06bbe7134cb7b982035396d6f0826e7
+    last_write_checksum: sha1:dca18c135cbada8b50116c767dccbe40fe5bbd60
+    pristine_git_object: 76512deabee2349fd87bb2bfd1cdc92a35dc23cf
   src/MeetKai/MKA1/FlagsEnvironments.cs:
     id: f3c4692c6da0
-    last_write_checksum: sha1:2ce0cf7acb9e02d1da5827d87027c10a1444b2c3
-    pristine_git_object: 0ed0e54804bce9c6698aaf22960c823daecb0860
+    last_write_checksum: sha1:f9b2409ca00a2c1070fb0227ec88d587c1b8207d
+    pristine_git_object: e950aacf5e7ef2034e40cfbce38cbab0d87632f8
   src/MeetKai/MKA1/FlagsProjects.cs:
     id: 21cb3d32a8c9
-    last_write_checksum: sha1:da2ee786fc0ccf27231c6e5cc451246a37ea3fd1
-    pristine_git_object: 3dd24e17fa0ddaddca167e6488514352773f610a
+    last_write_checksum: sha1:c0976b2770034443a99f65b9d9fc50f23142fbbf
+    pristine_git_object: a9ca70eac11b2a90b2fe11a2f2aa9468571a5fb2
   src/MeetKai/MKA1/Gdpr.cs:
     id: 3ba230684933
     last_write_checksum: sha1:ab906591b7f43df1aebda21a2939fcaf48a02096
     pristine_git_object: fbebf219b34911c198f49d4f8fd32062628a198b
   src/MeetKai/MKA1/Github.cs:
     id: e29e7dfb3e1a
-    last_write_checksum: sha1:4cc2a692cb6617d933c45f93d75d5f1658e8caa8
-    pristine_git_object: d3239ff57594b39fb752c6687ce68c5c0846f1c0
+    last_write_checksum: sha1:93c17ef0a5e306153c603c6e38f50f128072019a
+    pristine_git_object: e22529414208814ccacb092ed16a25d365bbf7ac
   src/MeetKai/MKA1/Groups.cs:
     id: 4fd4c314719c
-    last_write_checksum: sha1:50756dfb177b33f3279928f1d0122777993683b3
-    pristine_git_object: df5f96cbe58e95142bfbedddb56c66c5dadfd738
+    last_write_checksum: sha1:35e5c47aa003506822aa9a754db92c641ce8d77e
+    pristine_git_object: 59923cfada64a03b32a4ddf19e00e2da992694e2
   src/MeetKai/MKA1/Guardrails.cs:
     id: 3691537e2200
-    last_write_checksum: sha1:900d5e665381e2517c6766f2b7642effe6d01987
-    pristine_git_object: c3978e919ca3d61018a6efd0a0c47210a79e30d1
+    last_write_checksum: sha1:021a0c6066e6a0aa34abdc5249b0acb04c5e176e
+    pristine_git_object: 5338ca1fca2bc7aff340c0ca81179b6ec732d1f4
   src/MeetKai/MKA1/Hooks/HookTypes.cs:
     id: 284baae7348a
     last_write_checksum: sha1:a15beecec72f252aaf7354f1b03303b6f2f9d11b
     pristine_git_object: 29a2772593ce4c151d7e9b26be250ac9cea4da48
   src/MeetKai/MKA1/Hooks/SDKHooks.cs:
     id: d39053e0e3f2
-    last_write_checksum: sha1:a28b14029bdf58744a9eebff828e8ec659e91231
-    pristine_git_object: aba7f7203880d8592a56411369f2984ade4c30ee
+    last_write_checksum: sha1:f6eaa25f6afb91aab3af764340891bc6291b9093
+    pristine_git_object: bd2f4b0a07f6d9f51d09b57c8d7b9d06da822d12
   src/MeetKai/MKA1/HttpRequests.cs:
     id: d30c2fd0e13f
-    last_write_checksum: sha1:280c0d2b9f0b8dccf87f664df6f47b5d209d2e18
-    pristine_git_object: 8a796d50fdebda985d1aee9903366f47908cfce1
+    last_write_checksum: sha1:2cc0a2b5ad6471c73a42e149402e4d3690022cb2
+    pristine_git_object: 4ad8acb7f3f267d2eec6e4f2e7139cb6e64812c1
   src/MeetKai/MKA1/Images.cs:
     id: 0c71a0afbc60
-    last_write_checksum: sha1:26800c676e953161fb4a34204d77302c3d4fd2e1
-    pristine_git_object: 27f6355ad67596dfd81f1f5c466e80b8121e19bf
+    last_write_checksum: sha1:a6334631c1de32b5bda14895d61bd2f4da241dcc
+    pristine_git_object: b321c7af650fdbec4369ef38ac4ea0f3a5c74935
   src/MeetKai/MKA1/Incidents.cs:
     id: ac372e884ff5
-    last_write_checksum: sha1:dcc013886b199ee29b4ed7d831a750836c4d9e39
-    pristine_git_object: 81cb623a061b4e888b8a958ac7dd6804ea0c96ab
+    last_write_checksum: sha1:b4f3f4d637ed715da1cd8cd5b0ebb26b43fb8d70
+    pristine_git_object: e74b8df73eeec3df5fe6fa48a2f7bc6f7d16f475
   src/MeetKai/MKA1/Keys.cs:
     id: 1849be6d7ee0
-    last_write_checksum: sha1:90d512bf3a554804a80333e883f9f42867c302e1
-    pristine_git_object: a161a258fa24831f0f4bc1da7d5f53f0636eadd9
+    last_write_checksum: sha1:c1ca5040dba6e4c58ffdebbe6e94b08190c4c8d4
+    pristine_git_object: a8570bfaa17bf988532fb7dcf7be96a7fec887e4
   src/MeetKai/MKA1/Labelling.cs:
     id: 3a51b9783f6e
-    last_write_checksum: sha1:0c61da9187c2f20297a9286168f4f660ce588cc6
-    pristine_git_object: 4219eb838a1bac5b4f557c1f6b1755f3e54a1fff
+    last_write_checksum: sha1:cce75f93152930b12abea74e975d2f26f63b12b9
+    pristine_git_object: 1dddf24474c7747563a0e6a10642a178c8cb46bd
   src/MeetKai/MKA1/Llm.cs:
     id: 95f4c8f3b51e
     last_write_checksum: sha1:8a5eb2a0528091d8472abd45effc23256b5a5544
     pristine_git_object: 8a02ddc7c8dd4e32fd184e8ffcbb40c3415d6ec2
   src/MeetKai/MKA1/LlmAudit.cs:
     id: 69201382c260
-    last_write_checksum: sha1:1cf3c09512c37bb3bab125554f19e6862f65503b
-    pristine_git_object: ee23bbce9833d1c1dba25ef771e5ab79f6db19d4
+    last_write_checksum: sha1:1678505a69e50d51f30f6ab016163fb0eec4eed9
+    pristine_git_object: 240c8d30b90862354b3f575e3557c385d862c8d7
   src/MeetKai/MKA1/LlmUsage.cs:
     id: 2f035d9c01ad
-    last_write_checksum: sha1:4a9ae739fce60f5580232783dff7b89f80ab13d9
-    pristine_git_object: 1f2ddaea44690e25908a9b1d2ee6d7ccb9296871
+    last_write_checksum: sha1:c3e229bdf50da4dee0fea49a953b0444f81312ef
+    pristine_git_object: 0267fc1b5c94cfe27fc39f931a78d171de8c6fbb
   src/MeetKai/MKA1/McpVault.cs:
     id: 601d49af3528
-    last_write_checksum: sha1:38a39a2f9e99aa098507706f2140fe67b54625a2
-    pristine_git_object: 2fee766c5977aac470f1226cf4fcb14c00e0e5c1
+    last_write_checksum: sha1:4cf6c9915863fdf449cc0800722ca826038b2903
+    pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:a0245c2fd8bfa613fc67a16dfdb213efea0f1c2d
-    pristine_git_object: 68d793d65acc2867b02abb44a53b5c97ba1bf01f
+    last_write_checksum: sha1:31e29e90b50f7d03d4ad49c4af4d8fea8e06c78c
+    pristine_git_object: 6444f897942621e99047449c85296c8957b9e982
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
-    last_write_checksum: sha1:df19c83ca7dc4e526d472221f62c9e2056757ee9
-    pristine_git_object: fca93df90ce7c5ab80b84d6c4ba62170b7494dd3
+    last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
+    pristine_git_object: bb952fa9d2c18943b7c4d66876a891d180768d9b
   src/MeetKai/MKA1/Metrics.cs:
     id: 7d11ad02790c
-    last_write_checksum: sha1:de1f8dd962ea6ce8924ac9f94104d1726185ac3f
-    pristine_git_object: 2cc95e650ba5131b979b350de310fdcdac95c64b
+    last_write_checksum: sha1:7f7be351a8e2d0fe5206f318d0a098c6e6aacf82
+    pristine_git_object: 265bddb9e21814b0c2ba8f33ba5b444f0f131cd8
   src/MeetKai/MKA1/ModelAccess.cs:
     id: c8b45eb84abd
-    last_write_checksum: sha1:e0a6d940b55f3138ed913aedba4e36ca815601cb
-    pristine_git_object: 1d996a0c4392c6a856d45149f2fcbf4d083aa29e
+    last_write_checksum: sha1:2580c74e1c048d77834c7cdb89c2075a0ec4020a
+    pristine_git_object: 450099ff7b6a055aa418a88c282696e60c7d37d0
   src/MeetKai/MKA1/Models.cs:
     id: 14e66a8d6b69
-    last_write_checksum: sha1:119bbd0dc11e3183137044bb59ad437c2ed9dbfd
-    pristine_git_object: 0bac8019dd4cc5edd0a57e0791ef502b8d411b5d
+    last_write_checksum: sha1:cb26dbbd0a970e82ae82357de0f6117584929d35
+    pristine_git_object: 44ec07c04b16eb342d526a82473dad827f5e532a
   src/MeetKai/MKA1/NetworkPolicies.cs:
     id: f6d3ea904ba7
-    last_write_checksum: sha1:af103a1fef87484dc9adc241acb1c601ad195a5c
-    pristine_git_object: 26085e3bc8aee8f0631a2530ffcc21aaa961bfec
+    last_write_checksum: sha1:0d5d52a1edd9c1e4c80636459fb9a65820781625
+    pristine_git_object: 53ebc983bbdbe659343a27aefff54babc4ce7a48
   src/MeetKai/MKA1/Oauth.cs:
     id: 8555ee84b861
-    last_write_checksum: sha1:3a5d33ff747d8af666a0411938b4c318f96a94dd
-    pristine_git_object: 899ace721df69b5f66f422282ee39ced6cbd3799
+    last_write_checksum: sha1:c2e154948afb1a3d49e4d81487d93c9b11b5ef6b
+    pristine_git_object: 74518f71f7473fd1f4924232cb6caff65392d7ca
   src/MeetKai/MKA1/OrgExports.cs:
     id: b42de912ac14
-    last_write_checksum: sha1:b78dabd8c618c6fc20b0c9cc19cd7eb2357f3606
-    pristine_git_object: 3772c0b18c0d6d7e466eb3318f20fef240a8b13a
+    last_write_checksum: sha1:0a172e410a17712b2de7fa2333392d4ecf4f3036
+    pristine_git_object: 016f84dee4bbf30aeff4fd408d8a916c518ab6ac
   src/MeetKai/MKA1/Orgs.cs:
     id: c455b3d1284e
-    last_write_checksum: sha1:3c69e659a58774ef5f7ac93e286d1a25be94e843
-    pristine_git_object: 9576a678741a34249f784e76894667f9fcc071b0
+    last_write_checksum: sha1:029ef712af49b95e218749d71e93b96b4e27ba58
+    pristine_git_object: 39b774e59fd53e8dfbdcafd7cc8252502d598bce
   src/MeetKai/MKA1/PrivacyRequests.cs:
     id: 299684faf2dd
-    last_write_checksum: sha1:11f3d845546f85880bd4dca325d02d70b11ca6f2
-    pristine_git_object: fdc6b55882478d54462ed2962ddba2f46eb8e990
+    last_write_checksum: sha1:7ffa27d30c5c2990264b9d2bba436cc41f880572
+    pristine_git_object: 492b1aa8b09c7f32a863e9044e30af93dcbcdc28
   src/MeetKai/MKA1/Prompts.cs:
     id: 45c49823d63f
-    last_write_checksum: sha1:34877ca980298b05774c3f4ea67b0f92ee85e996
-    pristine_git_object: d3f4baf27e555f9ce294f9da4c6350653f536ec1
+    last_write_checksum: sha1:8900bc805bec5155077935e38f72b8284446ce91
+    pristine_git_object: b6f8300d90d3afbbde51abc18825a2909092a18e
   src/MeetKai/MKA1/Repos.cs:
     id: 07a7f390d1c4
-    last_write_checksum: sha1:e715c4712113cda14a1014f7c777191f5f430cb9
-    pristine_git_object: 25e960d6c1bf3d403e9eeb75ae0a930e0591d45e
+    last_write_checksum: sha1:4abed5f884254242576bc32d100716b3ba8be400
+    pristine_git_object: 0dbbe93671393355a07480a5f580b1f9f0adae3b
   src/MeetKai/MKA1/ResourcePolicies.cs:
     id: 7a07abce7010
-    last_write_checksum: sha1:72fb84dac0a69ef385376e8eb1b9c0158ba4fe94
-    pristine_git_object: 55d9806937362e2667c440044192a5a824a587d9
+    last_write_checksum: sha1:84cd1043026e46a33b4acfc7759841e7fa64b5fd
+    pristine_git_object: 8aed130abc302bbd5e01edbbaa82c0be9967069b
   src/MeetKai/MKA1/Responses.cs:
     id: 67abafc6a45e
-    last_write_checksum: sha1:3bccb837eb0d0d2a88735eaa2628f32e4e2784a3
-    pristine_git_object: 2964f3e831958eabeba531bdf8315ed9289b3b39
+    last_write_checksum: sha1:4a4368056ae5c71d9d24537a4421a0add3b976ee
+    pristine_git_object: c4419255564fe9c837e9a2c76d34a2f679200fb7
   src/MeetKai/MKA1/Retention.cs:
     id: b6e084994c6f
-    last_write_checksum: sha1:e867d30bc950792f3baf73460c6f5394d56a3842
-    pristine_git_object: e3f5fb4a3a2b950e4774872ca7a0a9a2620fa65f
+    last_write_checksum: sha1:f1da9622bc24bba0cef64ddc5db655e5bdd64a2f
+    pristine_git_object: e868c146ed988e8741072edfa3ece75b6dbf488f
   src/MeetKai/MKA1/Runs.cs:
     id: 571e8e7642f0
-    last_write_checksum: sha1:27327d2b31922081e86020f29f6e67f3b83694ba
-    pristine_git_object: da289c2f7b39187c25cdca53805a7f5df380c085
+    last_write_checksum: sha1:061f4645fcc3d3c1e37580de2731e616b7ea8f27
+    pristine_git_object: 8a2f3733a4a3d80451b23fcaceb8e7ab799d9714
   src/MeetKai/MKA1/SDK.cs:
     id: b7fe4e93362b
     last_write_checksum: sha1:7257e7f0f1d3e067abda91e433204880609bbe73
     pristine_git_object: 4b7872a03c2728d085f779060c43f0138d6b6140
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:e8b7756624ca9fc6b970f8bf3a26f892e56e8c8c
-    pristine_git_object: e8986d8c2e0ef43481b73310e2bf341762f9f4b7
+    last_write_checksum: sha1:f0923da2cd2cb2234814cee60cf4d12c1fdee204
+    pristine_git_object: 4cadb46e8f84ba9dbe04ccd2322474605f29dda1
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
-    last_write_checksum: sha1:e3f50e8c505ed4128ebdc87570d81bdd45b7992e
-    pristine_git_object: e132a6e9260ded1526217132817c965f71d43c0c
+    last_write_checksum: sha1:5e41b359526bfc2a6bef65bdf44e3d8205c2eb5d
+    pristine_git_object: 044be28dcd10cd92ca5cba2fc5906319d4f671d7
   src/MeetKai/MKA1/SandboxConnectors.cs:
     id: ac739f6437e3
-    last_write_checksum: sha1:5cc7504eccc30b99c3eeb7dd48eb82b52ed8374c
-    pristine_git_object: b856c044631f79c6fe56d3e6c425d2c50a799e0f
+    last_write_checksum: sha1:8f5b0747c7026b34b015bf84f6a27d3f0ab11174
+    pristine_git_object: e6f7a5af7e2fc2afb605790cba7aff65853b02a1
   src/MeetKai/MKA1/SandboxEnvironments.cs:
     id: 7eea71291413
-    last_write_checksum: sha1:daf24a5bd29b9638879de92bf057814f75930596
-    pristine_git_object: 626de0ae34785e9fe6f10a0375e47d1a8665a51e
+    last_write_checksum: sha1:a53c7c14835b9a0dd6f3d3e5448c37005c2b20bc
+    pristine_git_object: d36e394c68c8cfad96e2e3f9964173519d277983
   src/MeetKai/MKA1/Secrets.cs:
     id: 145c6f35c70b
-    last_write_checksum: sha1:741e47ba4125ceee1f3f4d2eb27e9b3454554cc2
-    pristine_git_object: 4d3e66d7ac265e871193cee4caeb32f5009d9b38
+    last_write_checksum: sha1:94f3814dfd5122566c3f2f8eb617b2affca9ed29
+    pristine_git_object: 60250626568da05ca45b95d3c5ac32edb07830b2
   src/MeetKai/MKA1/ServiceAccounts.cs:
     id: 8b163f718e2c
-    last_write_checksum: sha1:e58629743106369dcb3755af6ebb6d6fb72c7b4e
-    pristine_git_object: 54a547144037cb616f0e46cdfc69ec9ac5be3ada
+    last_write_checksum: sha1:c1e017cac452154932637f5a5269bfaaa7ef47a7
+    pristine_git_object: 5a1c153e441035c93b53a387955efb8981da6640
   src/MeetKai/MKA1/Session.cs:
     id: fccb05f39b99
-    last_write_checksum: sha1:adb0faca5aef7aab0e81315a5ef265fd56d3e857
-    pristine_git_object: 111edf38422a4fd1e094161f474033dbd723e79c
+    last_write_checksum: sha1:188884e3da6c4ab5fc6292adb8b2f3e0153cc439
+    pristine_git_object: a40567e6f4ce56dc094399d205c6c1774c420fa3
   src/MeetKai/MKA1/Skills.cs:
     id: 9112f66fab68
-    last_write_checksum: sha1:a139246ff55b8400ac33517d24fb4929c41e088a
-    pristine_git_object: 9f8145f6f82315b2efebad35e6b4e0686c43224a
+    last_write_checksum: sha1:9c51789241c002e2bfd123efb10b0323d94d11c4
+    pristine_git_object: 805a72dc36fb3979d716255e4787f0bb9052f899
   src/MeetKai/MKA1/Speech.cs:
     id: 2bc62d72660a
-    last_write_checksum: sha1:7fbc0704cb748453977fd0b1dbd9531e2619c757
-    pristine_git_object: 31ecff9203cce801adadd44679a3e7d1ecec6cc6
+    last_write_checksum: sha1:d1a9bf27091d702b20b5a827cb12033f6016e79d
+    pristine_git_object: 8bfc75f676746900d1f710e2a071be40357e7640
   src/MeetKai/MKA1/Status.cs:
     id: e0be30387d20
-    last_write_checksum: sha1:6df081390ae50af293f0b3295c0d1cea5c232541
-    pristine_git_object: 488e269c6f69a06d81118b425eb1d7bcf74e3ee9
+    last_write_checksum: sha1:aa165e0c98814690f8e4cff75157a48cee705139
+    pristine_git_object: 241eae23e7570e8d64fb2ce646906c4f30f55d60
   src/MeetKai/MKA1/Support.cs:
     id: 788c011b9d33
     last_write_checksum: sha1:09afec002f0af071e794b972bee8be90b909a303
     pristine_git_object: 2fd249abfacff48f94bf067a9ae571d148432e88
   src/MeetKai/MKA1/Tags.cs:
     id: dbc41d7c16b2
-    last_write_checksum: sha1:9b44e357445835d819c8207f43c30e5cb9bd5221
-    pristine_git_object: 7b44f5f9860f3550c8ae6fd6a8d084166e6a50a3
+    last_write_checksum: sha1:7f20f747364cb669d7e171474cab73d73e8f36d0
+    pristine_git_object: b2b4583e6e942d0f906852b17f1c5a7c86801cea
   src/MeetKai/MKA1/Teams.cs:
     id: 02eb658746aa
-    last_write_checksum: sha1:e9c6aff36bc44496ad2a3b261885c7e235faa90e
-    pristine_git_object: 4bc0f6d8b525f08a5293036a3bb6af6f64b87191
+    last_write_checksum: sha1:88dcbcf503185cb235409f838d31c5256254761b
+    pristine_git_object: 39971ed9d601cb770a7c71ef97c049c2aa8148fc
   src/MeetKai/MKA1/ToolPolicy.cs:
     id: 5997ae802cdc
-    last_write_checksum: sha1:330b3b42a68b18309b1748b61345d0c99e84eab5
-    pristine_git_object: 8fa097561b8dbf90bbe93a96f5044bd14dd126e7
+    last_write_checksum: sha1:ebb8578418e3899fd19b50dd0f62448aab7cc053
+    pristine_git_object: dcdc9082d4f277e132e17be1e1c0c907c66f735b
   src/MeetKai/MKA1/Tracking.cs:
     id: 746678c1db04
     last_write_checksum: sha1:2534fffa453ee4be7188f92d164547cee4d90a37
@@ -13373,8 +13373,8 @@ trackedFiles:
     pristine_git_object: 3b7914ae47c8f41d0ebd13429edc3e9dabe7f145
   src/MeetKai/MKA1/Types/Requests/GetCostsData.cs:
     id: 5368c60b08bf
-    last_write_checksum: sha1:b4dc6b149741f4cbfedaa285c03e9d43e7e8e41e
-    pristine_git_object: 64725964600b6e3b953d64fdb1e16c3eb23dcbed
+    last_write_checksum: sha1:8530207fb772ce238e8795f1091830a0077832fb
+    pristine_git_object: 34c077483b77b01cbca1028e59c76ddd985a0c03
   src/MeetKai/MKA1/Types/Requests/GetCostsRequest.cs:
     id: d44ef63cb8b4
     last_write_checksum: sha1:7d49e6718a9b8092b68548682f3550a525d950e6
@@ -19581,8 +19581,8 @@ trackedFiles:
     pristine_git_object: 4ed23db8ddc37be9943be02c32a6ac41bdebe012
   src/MeetKai/MKA1/Usage.cs:
     id: 70a21c657fb0
-    last_write_checksum: sha1:c6480dddb1ad4793360b640b6208d4483b4e845b
-    pristine_git_object: 1509ea35442c201504d813d0cf71dae398c0ea57
+    last_write_checksum: sha1:287be2879b846267201659f1b3d1720f4c154854
+    pristine_git_object: 1493eeea5bb3faf70074da14dc3a1a69ac017a97
   src/MeetKai/MKA1/Utils/AnyDeserializer.cs:
     id: aad4c1e0f039
     last_write_checksum: sha1:016133e36efef4a426c60e583eeb5d126e4f3959
@@ -19593,8 +19593,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:c8976d0e5a1146865172e7ae77327a175ca2e0bb
-    pristine_git_object: a48ca028b429947556fd0104ebb90e9915aed4cb
+    last_write_checksum: sha1:e3d48f2661fd9bf80d62f613b4ecf2ea65f5bc1d
+    pristine_git_object: 9c3b811977fff009bfd22e608a596228d12cbb62
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -19641,16 +19641,16 @@ trackedFiles:
     pristine_git_object: 1816a53816c5e76dc624a7e8dbb732f3a7ec0115
   src/MeetKai/MKA1/Utils/Retries/Retries.cs:
     id: 1ef5819be319
-    last_write_checksum: sha1:e6ecf25932f72c7ae502e21c3ced47494578dd94
-    pristine_git_object: 72640c055da3f0bee67575436122229a43d37ba7
+    last_write_checksum: sha1:65c3a9e2dd505c341e00598daeb8ca5e768e6912
+    pristine_git_object: 413efd779326704654c094efa698ced0b0dd9c0f
   src/MeetKai/MKA1/Utils/Retries/RetryConfig.cs:
     id: d4631f3e05dc
     last_write_checksum: sha1:3137453881d4adfa87185345b0d4b88875b76167
     pristine_git_object: dd9b64b0b53cc74f3c1dc1bc3b5b48c00dba2e29
   src/MeetKai/MKA1/Utils/SDKHttpClient.cs:
     id: 336dada98c0a
-    last_write_checksum: sha1:93dd3006e194b46eab0903c3385d27af008d2a4c
-    pristine_git_object: 91835178c3dcfc7076180cbc1e7d1dfc1bea92ce
+    last_write_checksum: sha1:f3f986c54e8fc94dc50f700b91cfd802e16918b9
+    pristine_git_object: 7d66c7025efe47b41cee589a03bc4a5676452c19
   src/MeetKai/MKA1/Utils/SecurityMetadata.cs:
     id: 783a08b63d5a
     last_write_checksum: sha1:66068d73b94d352a759fae33d22fc502bd6d51bc
@@ -19681,24 +19681,24 @@ trackedFiles:
     pristine_git_object: 8495b7d3801193d5a8c695288ad3f8e93664f972
   src/MeetKai/MKA1/Utils/URLBuilder.cs:
     id: c4257264b035
-    last_write_checksum: sha1:5bccabffcd7e41e8a1dca8955d008c7ebc8228e9
-    pristine_git_object: eccc908b917c8e8f11ed68a7fa01f533d8463589
+    last_write_checksum: sha1:e092fa6e147f76cc72e0e82c9d97c9a5f29dc2d8
+    pristine_git_object: 72d26671dd99a2fac3ea822fa1fc846bbc7c43b2
   src/MeetKai/MKA1/Utils/Utilities.cs:
     id: 939403889f8d
     last_write_checksum: sha1:9c27548f0a345df8f31cf06f877e08836a4f12a6
     pristine_git_object: a8702d9fa608f59461ed8b51b9810906e747665d
   src/MeetKai/MKA1/VectorStores.cs:
     id: 67d09ae3ba90
-    last_write_checksum: sha1:1d8cceb145b8fb9aebceb44c5c3b0a403d4ac95d
-    pristine_git_object: 35a74b45fa1e3c5cd7b6a40bb8e0e969a55cf8f7
+    last_write_checksum: sha1:762e896d98413746cd834467ef6445d713ec5af3
+    pristine_git_object: 58287ed71154910115185977f379b0f73e4c66ff
   src/MeetKai/MKA1/VectorStoresConnectors.cs:
     id: ca3fa6dfa7e7
-    last_write_checksum: sha1:637a7f876a93424b93fb9acba7019817711195d2
-    pristine_git_object: bfa07373279cd0f4018db0eb8707687d67e1711d
+    last_write_checksum: sha1:0df2189664365b379d6519e4828dc50156ff3e21
+    pristine_git_object: e3e271744bd8fe6668a12b30d02be1a3bf57675a
   src/MeetKai/MKA1/Visitors.cs:
     id: c4c026594119
-    last_write_checksum: sha1:72deefe9e61ac0e419e930f7a884ed007c399be5
-    pristine_git_object: c1f262e95f53bc3b2e57ccb804561204f3e7ffb9
+    last_write_checksum: sha1:3c1ea0004b11103ab742adb37125eb85c8025bd3
+    pristine_git_object: 5ff1b9a2fdcff61d782f88c0889751b7aa9e5c9a
 examples:
   llm.grant:
     speakeasy-default-llm-grant:
@@ -28727,4 +28727,6 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n"
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Usage.Costs()`:  `response.data[]` **Changed**

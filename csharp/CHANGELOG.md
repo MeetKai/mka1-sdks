@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.22.1 — 2026-12-09
+### Other changes
+* `Sdk.Usage.Costs()`: `response.data[]` Changed
+
 ## v0.22.0 — 2026-12-09
 ### ⚠️ Breaking changes
 * `Sdk.ComputePricing.GetPricing()`: `response` Changed

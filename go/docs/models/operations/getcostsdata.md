@@ -12,5 +12,7 @@
 | `TeamID`           | `*string`          | :heavy_check_mark: | N/A                |
 | `UserID`           | `*string`          | :heavy_check_mark: | N/A                |
 | `ExternalUserID`   | `*string`          | :heavy_check_mark: | N/A                |
+| `AgentID`          | `*string`          | :heavy_check_mark: | N/A                |
+| `AppID`            | `*string`          | :heavy_check_mark: | N/A                |
 | `OrgID`            | `*string`          | :heavy_check_mark: | N/A                |
 | `Cost`             | `float64`          | :heavy_check_mark: | N/A                |

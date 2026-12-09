@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 441502134923e7d7c563247b2c5c2254
+  docChecksum: 6b0540f34d7a093ffe8ae8824ec1deaa
   docVersion: 1.1.0
-  speakeasyVersion: 1.813.4
-  generationVersion: 2.969.7
-  releaseVersion: 0.10.0
-  configChecksum: 84b3f87835ae161ddc6221eb263136ce
+  speakeasyVersion: 1.814.2
+  generationVersion: 2.970.2
+  releaseVersion: 0.10.1
+  configChecksum: f891727878d4cd76ac75eef9444a88ea
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 9b018413-cf79-4407-96dc-01053c612e53
-  pristine_commit_hash: 31dab0e112abdba629b91e6aea3de0a0800b9527
-  pristine_tree_hash: 31efcc08f3a1bfbe104c80342bba06e1ea0ec242
+  generation_id: 3d3a027e-4dfc-44a3-a7b7-3e2bee762b56
+  pristine_commit_hash: 159307737f231a98957317b2a20b331dfa4815b8
+  pristine_tree_hash: 69239dc74f2333b35c1e0fb7c59bd43dd8add05e
 features:
   go:
     acceptHeaders: 2.81.2
@@ -13122,8 +13122,8 @@ trackedFiles:
     pristine_git_object: deb9bdcb29d060c40337d7a63c2a7fe6b51b526b
   docs/models/operations/getcostsdata.md:
     id: 031f16ddacc3
-    last_write_checksum: sha1:3a51bb3854fc394ba4942a5588fc50682d939cd9
-    pristine_git_object: f655cab67e0b40e252d88fac198878ceccfbd73c
+    last_write_checksum: sha1:dee6af60428c359bd3a04cf6953119715bc7bd4c
+    pristine_git_object: 4604ce2f224c58df117e049d10dd05ed2962ec55
   docs/models/operations/getcostsrequest.md:
     id: fa5b68f4aa5e
     last_write_checksum: sha1:43a7985a6bea74c4e5c94de1b0797931c02d23bb
@@ -19650,8 +19650,8 @@ trackedFiles:
     pristine_git_object: c8d543747256a22fb9bcb93421b6cc145a30a26c
   docs/sdks/usage/README.md:
     id: 631af2d7ce26
-    last_write_checksum: sha1:581b4f72a5d5a67eaf7baf32b80f2774504f2c07
-    pristine_git_object: fae09f8d31689586cd546b40717b2764fce52e05
+    last_write_checksum: sha1:169bf049674dbfc648ffe5e68d2d0679977f8c04
+    pristine_git_object: 8d28b0ae09decb5afc671c9b9632246b551138f8
   docs/sdks/vectorstores/README.md:
     id: 795d47c30312
     last_write_checksum: sha1:b9ada44e672bd62c467e8dca4a14d58a059851be
@@ -25582,8 +25582,8 @@ trackedFiles:
     pristine_git_object: d5f472ef617dc3908d66b86058111fddad0bb835
   models/operations/getcosts.go:
     id: b119969fa10b
-    last_write_checksum: sha1:19d9cd7cfbe517f7d33a979143e8a0e180faf301
-    pristine_git_object: 6b98238b1d72feca7471a7dbacff7eebc544340c
+    last_write_checksum: sha1:4aab130bcb07b295da6d0d7bba873c59c804bbc8
+    pristine_git_object: 6c4a4615f5d3a2242edf352df1dcba694195d9f1
   models/operations/getcostsusage.go:
     id: 21bcfcc70321
     last_write_checksum: sha1:2b8590038e4b2956312210af13451d7615d3f32b
@@ -27378,8 +27378,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:e37e4759babb3808a53aafeeb653297cf8e83ae7
-    pristine_git_object: e061620f5ec0d41a5f7dcdb7cccac17549d3dea2
+    last_write_checksum: sha1:43935be12cb0c0b295b178cae42ade2e90791636
+    pristine_git_object: 6347ec97a7a05462cd88be83ad4cc9d3368b8fce
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -27446,8 +27446,8 @@ trackedFiles:
     pristine_git_object: 3d0f9f9b32ff6bfaca3b8016db6d97859f37e202
   usage.go:
     id: e9e818ead741
-    last_write_checksum: sha1:00d0b913121b908035dd85123dd68ba7ec9917a6
-    pristine_git_object: b1e3b5b0a0750112d5970653d2802022fe07edf2
+    last_write_checksum: sha1:9fbfde8cb50d3ce87c97fed3b1d3e413bc49f14e
+    pristine_git_object: 18d4274111338ac2ef95e7bf3776471c3f544b07
   vectorstores.go:
     id: 9e4e3023f1e9
     last_write_checksum: sha1:6ea328afd7a7543d572f0e4a5b3dc2ec7385d5e7
@@ -35003,4 +35003,6 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.ComputePricing.GetPricing()`:  `response` **Changed** (Breaking ⚠️)\n* `Sdk.ComputePricing.PutPricing()`: \n  *  `request.Body` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Usage.Costs()`:  `response.Data[]` **Changed**

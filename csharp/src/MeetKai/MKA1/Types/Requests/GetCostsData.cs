@@ -35,6 +35,12 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("external_user_id", NullValueHandling = NullValueHandling.Include)]
         public string? ExternalUserId { get; set; }
 
+        [JsonProperty("agent_id", NullValueHandling = NullValueHandling.Include)]
+        public string? AgentId { get; set; }
+
+        [JsonProperty("app_id", NullValueHandling = NullValueHandling.Include)]
+        public string? AppId { get; set; }
+
         [JsonProperty("org_id", NullValueHandling = NullValueHandling.Include)]
         public string? OrgId { get; set; }
 

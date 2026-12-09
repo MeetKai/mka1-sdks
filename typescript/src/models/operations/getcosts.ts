@@ -27,6 +27,8 @@ export type GetCostsData = {
   teamId: string | null;
   userId: string | null;
   externalUserId: string | null;
+  agentId: string | null;
+  appId: string | null;
   orgId: string | null;
   cost: number;
 };
@@ -154,6 +156,8 @@ export const GetCostsData$inboundSchema: z.ZodType<
     team_id: z.nullable(z.string()),
     user_id: z.nullable(z.string()),
     external_user_id: z.nullable(z.string()),
+    agent_id: z.nullable(z.string()),
+    app_id: z.nullable(z.string()),
     org_id: z.nullable(z.string()),
     cost: z.number(),
   }).transform((v) => {
@@ -163,6 +167,8 @@ export const GetCostsData$inboundSchema: z.ZodType<
       "team_id": "teamId",
       "user_id": "userId",
       "external_user_id": "externalUserId",
+      "agent_id": "agentId",
+      "app_id": "appId",
       "org_id": "orgId",
     });
   })
@@ -176,6 +182,8 @@ export type GetCostsData$Outbound = {
   team_id: string | null;
   user_id: string | null;
   external_user_id: string | null;
+  agent_id: string | null;
+  app_id: string | null;
   org_id: string | null;
   cost: number;
 };
@@ -194,6 +202,8 @@ export const GetCostsData$outboundSchema: z.ZodType<
     teamId: z.nullable(z.string()),
     userId: z.nullable(z.string()),
     externalUserId: z.nullable(z.string()),
+    agentId: z.nullable(z.string()),
+    appId: z.nullable(z.string()),
     orgId: z.nullable(z.string()),
     cost: z.number(),
   }).transform((v) => {
@@ -203,6 +213,8 @@ export const GetCostsData$outboundSchema: z.ZodType<
       teamId: "team_id",
       userId: "user_id",
       externalUserId: "external_user_id",
+      agentId: "agent_id",
+      appId: "app_id",
       orgId: "org_id",
     });
   })

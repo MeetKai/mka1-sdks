@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.21.1 — 2026-12-09
+### Other changes
+* `sdk.usage.costs()`: `response.data[]` Changed
+
 ## v0.21.0 — 2026-12-09
 ### ⚠️ Breaking changes
 * `sdk.compute_pricing.get_pricing()`: `response` Changed
