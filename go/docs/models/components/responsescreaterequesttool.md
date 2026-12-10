@@ -93,6 +93,12 @@ responsesCreateRequestTool := components.CreateResponsesCreateRequestToolHistory
 responsesCreateRequestTool := components.CreateResponsesCreateRequestToolAgentToolDefinition(components.AgentToolDefinition{/* values here */})
 ```
 
+### HelpersToolDefinition
+
+```go
+responsesCreateRequestTool := components.CreateResponsesCreateRequestToolHelpersToolDefinition(components.HelpersToolDefinition{/* values here */})
+```
+
 ### ApprovalToolDefinition
 
 ```go
@@ -159,6 +165,8 @@ switch responsesCreateRequestTool.Type {
 		// responsesCreateRequestTool.HistoryToolDefinition is populated
 	case components.ResponsesCreateRequestToolTypeAgentToolDefinition:
 		// responsesCreateRequestTool.AgentToolDefinition is populated
+	case components.ResponsesCreateRequestToolTypeHelpersToolDefinition:
+		// responsesCreateRequestTool.HelpersToolDefinition is populated
 	case components.ResponsesCreateRequestToolTypeApprovalToolDefinition:
 		// responsesCreateRequestTool.ApprovalToolDefinition is populated
 	case components.ResponsesCreateRequestToolTypeScheduleToolDefinition:

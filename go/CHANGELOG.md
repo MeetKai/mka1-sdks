@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.11.1 — 2026-12-10
+### Other changes
+* `Sdk.Llm.Responses.Create()`:
+  * `request.Body.Tools[].union(HelpersToolDefinition)` Added
+  * `response` Changed
+* `Sdk.Llm.Responses.List()`: `response.Data[].Tools[].union(HelpersToolDefinition)` Added
+* `Sdk.Llm.Responses.Get()`: `response` Changed
+* `Sdk.Llm.Responses.Update()`: `response.Tools[].union(HelpersToolDefinition)` Added
+* `Sdk.Llm.Responses.Cancel()`: `response.Tools[].union(HelpersToolDefinition)` Added
+* `Sdk.Llm.Speech.LivekitToken()`: `request.Body.Llm.Tools[].union(HelpersToolDefinition)` Added
+* `Sdk.ToolPolicy.UpdateToolPolicy()`: `request.Request.Rules[].Type.Enum(helpers)` Added
+
 ## v0.11.0 — 2026-12-10
 ### ⚠️ Breaking changes
 * `Sdk.AgentVersions.ListAgentVersions()`: `response.Data[].Tools[]` Changed

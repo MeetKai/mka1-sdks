@@ -7,7 +7,7 @@ import (
 	"fmt"
 )
 
-// PolicyToolType - The tool type the rule governs. web_search covers every web_search and web_search_preview variant. function, custom and local_shell tools run in the caller's application, and history, sleep, approval and schedule are not held for review, so the policy can deny them but not require approval for them.
+// PolicyToolType - The tool type the rule governs. web_search covers every web_search and web_search_preview variant. function, custom and local_shell tools run in the caller's application, and history, sleep, approval, schedule and helpers are not held for review (a helper's own calls are, under the same policy), so the policy can deny them but not require approval for them.
 type PolicyToolType string
 
 const (
@@ -28,6 +28,7 @@ const (
 	PolicyToolTypeSchedule        PolicyToolType = "schedule"
 	PolicyToolTypeBrowser         PolicyToolType = "browser"
 	PolicyToolTypeMessage         PolicyToolType = "message"
+	PolicyToolTypeHelpers         PolicyToolType = "helpers"
 )
 
 func (e PolicyToolType) ToPointer() *PolicyToolType {
@@ -54,6 +55,7 @@ func PolicyToolTypeValues() []PolicyToolType {
 		PolicyToolTypeSchedule,
 		PolicyToolTypeBrowser,
 		PolicyToolTypeMessage,
+		PolicyToolTypeHelpers,
 	}
 }
 func (e *PolicyToolType) UnmarshalJSON(data []byte) error {
@@ -95,6 +97,8 @@ func (e *PolicyToolType) UnmarshalJSON(data []byte) error {
 	case "browser":
 		fallthrough
 	case "message":
+		fallthrough
+	case "helpers":
 		*e = PolicyToolType(v)
 		return nil
 	default:

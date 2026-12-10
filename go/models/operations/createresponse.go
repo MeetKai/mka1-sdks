@@ -305,6 +305,18 @@ func (c *CreateResponseResponseBody) GetDataResponseAgentCallFailed() *component
 	return c.GetData().ResponseAgentCallFailedEvent
 }
 
+func (c *CreateResponseResponseBody) GetDataResponseHelpersCallInProgress() *components.ResponseHelpersCallInProgressEvent {
+	return c.GetData().ResponseHelpersCallInProgressEvent
+}
+
+func (c *CreateResponseResponseBody) GetDataResponseHelpersCallCompleted() *components.ResponseHelpersCallCompletedEvent {
+	return c.GetData().ResponseHelpersCallCompletedEvent
+}
+
+func (c *CreateResponseResponseBody) GetDataResponseHelpersCallFailed() *components.ResponseHelpersCallFailedEvent {
+	return c.GetData().ResponseHelpersCallFailedEvent
+}
+
 func (c *CreateResponseResponseBody) GetDataResponseOpenapiCallInProgress() *components.ResponseOpenAPICallInProgressEvent {
 	return c.GetData().ResponseOpenAPICallInProgressEvent
 }

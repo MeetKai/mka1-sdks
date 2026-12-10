@@ -189,6 +189,24 @@ import {
   ResponseFunctionCallArgumentsDoneEvent$outboundSchema,
 } from "./responsefunctioncallargumentsdoneevent.js";
 import {
+  ResponseHelpersCallCompletedEvent,
+  ResponseHelpersCallCompletedEvent$inboundSchema,
+  ResponseHelpersCallCompletedEvent$Outbound,
+  ResponseHelpersCallCompletedEvent$outboundSchema,
+} from "./responsehelperscallcompletedevent.js";
+import {
+  ResponseHelpersCallFailedEvent,
+  ResponseHelpersCallFailedEvent$inboundSchema,
+  ResponseHelpersCallFailedEvent$Outbound,
+  ResponseHelpersCallFailedEvent$outboundSchema,
+} from "./responsehelperscallfailedevent.js";
+import {
+  ResponseHelpersCallInProgressEvent,
+  ResponseHelpersCallInProgressEvent$inboundSchema,
+  ResponseHelpersCallInProgressEvent$Outbound,
+  ResponseHelpersCallInProgressEvent$outboundSchema,
+} from "./responsehelperscallinprogressevent.js";
+import {
   ResponseHistoryCallCompletedEvent,
   ResponseHistoryCallCompletedEvent$inboundSchema,
   ResponseHistoryCallCompletedEvent$Outbound,
@@ -577,6 +595,9 @@ export type ResponseStreamingEvent =
   | ResponseAgentCallInProgressEvent
   | ResponseAgentCallCompletedEvent
   | ResponseAgentCallFailedEvent
+  | ResponseHelpersCallInProgressEvent
+  | ResponseHelpersCallCompletedEvent
+  | ResponseHelpersCallFailedEvent
   | ResponseOpenApiCallInProgressEvent
   | ResponseOpenApiCallCompletedEvent
   | ResponseOpenApiCallFailedEvent
@@ -717,6 +738,12 @@ export const ResponseStreamingEvent$inboundSchema: z.ZodType<
     ["response.agent_call.completed"]:
       ResponseAgentCallCompletedEvent$inboundSchema,
     ["response.agent_call.failed"]: ResponseAgentCallFailedEvent$inboundSchema,
+    ["response.helpers_call.in_progress"]:
+      ResponseHelpersCallInProgressEvent$inboundSchema,
+    ["response.helpers_call.completed"]:
+      ResponseHelpersCallCompletedEvent$inboundSchema,
+    ["response.helpers_call.failed"]:
+      ResponseHelpersCallFailedEvent$inboundSchema,
     ["response.openapi_call.in_progress"]:
       ResponseOpenApiCallInProgressEvent$inboundSchema,
     ["response.openapi_call.completed"]:
@@ -825,6 +852,9 @@ export type ResponseStreamingEvent$Outbound =
   | ResponseAgentCallInProgressEvent$Outbound
   | ResponseAgentCallCompletedEvent$Outbound
   | ResponseAgentCallFailedEvent$Outbound
+  | ResponseHelpersCallInProgressEvent$Outbound
+  | ResponseHelpersCallCompletedEvent$Outbound
+  | ResponseHelpersCallFailedEvent$Outbound
   | ResponseOpenApiCallInProgressEvent$Outbound
   | ResponseOpenApiCallCompletedEvent$Outbound
   | ResponseOpenApiCallFailedEvent$Outbound
@@ -917,6 +947,9 @@ export const ResponseStreamingEvent$outboundSchema: z.ZodType<
     ResponseAgentCallInProgressEvent$outboundSchema,
     ResponseAgentCallCompletedEvent$outboundSchema,
     ResponseAgentCallFailedEvent$outboundSchema,
+    ResponseHelpersCallInProgressEvent$outboundSchema,
+    ResponseHelpersCallCompletedEvent$outboundSchema,
+    ResponseHelpersCallFailedEvent$outboundSchema,
     ResponseOpenApiCallInProgressEvent$outboundSchema,
     ResponseOpenApiCallCompletedEvent$outboundSchema,
     ResponseOpenApiCallFailedEvent$outboundSchema,

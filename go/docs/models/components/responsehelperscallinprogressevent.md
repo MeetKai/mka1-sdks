@@ -1,0 +1,14 @@
+# ResponseHelpersCallInProgressEvent
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Type`                                                                       | `string`                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `SequenceNumber`                                                             | `int64`                                                                      | :heavy_check_mark:                                                           | N/A                                                                          |
+| `ItemID`                                                                     | `string`                                                                     | :heavy_check_mark:                                                           | N/A                                                                          |
+| `OutputIndex`                                                                | `int64`                                                                      | :heavy_check_mark:                                                           | N/A                                                                          |
+| `AgentID`                                                                    | `string`                                                                     | :heavy_check_mark:                                                           | The saved agent the helpers are runs of.                                     |
+| `Helpers`                                                                    | []`string`                                                                   | :heavy_check_mark:                                                           | The helpers' names, in the order the model listed them.                      |
+| `Background`                                                                 | `*bool`                                                                      | :heavy_minus_sign:                                                           | Whether the helpers run in the background: the call returns once they start. |

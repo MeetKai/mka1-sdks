@@ -4117,6 +4117,10 @@ if TYPE_CHECKING:
         GuardrailsResourceTargetResourceType,
         GuardrailsResourceTargetTypedDict,
     )
+    from .helperstooldefinition import (
+        HelpersToolDefinition,
+        HelpersToolDefinitionTypedDict,
+    )
     from .historytooldefinition import (
         HistoryToolDefinition,
         HistoryToolDefinitionTypedDict,
@@ -6316,6 +6320,18 @@ if TYPE_CHECKING:
     from .responsefunctioncallargumentsdoneevent import (
         ResponseFunctionCallArgumentsDoneEvent,
         ResponseFunctionCallArgumentsDoneEventTypedDict,
+    )
+    from .responsehelperscallcompletedevent import (
+        ResponseHelpersCallCompletedEvent,
+        ResponseHelpersCallCompletedEventTypedDict,
+    )
+    from .responsehelperscallfailedevent import (
+        ResponseHelpersCallFailedEvent,
+        ResponseHelpersCallFailedEventTypedDict,
+    )
+    from .responsehelperscallinprogressevent import (
+        ResponseHelpersCallInProgressEvent,
+        ResponseHelpersCallInProgressEventTypedDict,
     )
     from .responsehistorycallcompletedevent import (
         ResponseHistoryCallCompletedEvent,
@@ -11627,6 +11643,8 @@ __all__ = [
     "HTTPRequestResult",
     "HTTPRequestResultTypedDict",
     "HardwareClass",
+    "HelpersToolDefinition",
+    "HelpersToolDefinitionTypedDict",
     "HistoryToolDefinition",
     "HistoryToolDefinitionTypedDict",
     "HostedToolChoice",
@@ -13260,6 +13278,12 @@ __all__ = [
     "ResponseFunctionCallArgumentsDeltaEventTypedDict",
     "ResponseFunctionCallArgumentsDoneEvent",
     "ResponseFunctionCallArgumentsDoneEventTypedDict",
+    "ResponseHelpersCallCompletedEvent",
+    "ResponseHelpersCallCompletedEventTypedDict",
+    "ResponseHelpersCallFailedEvent",
+    "ResponseHelpersCallFailedEventTypedDict",
+    "ResponseHelpersCallInProgressEvent",
+    "ResponseHelpersCallInProgressEventTypedDict",
     "ResponseHistoryCallCompletedEvent",
     "ResponseHistoryCallCompletedEventTypedDict",
     "ResponseHistoryCallInProgressEvent",
@@ -18071,6 +18095,8 @@ _dynamic_imports: dict[str, str] = {
     "GuardrailsResourceTarget": ".guardrailsresourcetarget",
     "GuardrailsResourceTargetResourceType": ".guardrailsresourcetarget",
     "GuardrailsResourceTargetTypedDict": ".guardrailsresourcetarget",
+    "HelpersToolDefinition": ".helperstooldefinition",
+    "HelpersToolDefinitionTypedDict": ".helperstooldefinition",
     "HistoryToolDefinition": ".historytooldefinition",
     "HistoryToolDefinitionTypedDict": ".historytooldefinition",
     "HostedToolChoice": ".hostedtoolchoice",
@@ -19731,6 +19757,12 @@ _dynamic_imports: dict[str, str] = {
     "ResponseFunctionCallArgumentsDeltaEventTypedDict": ".responsefunctioncallargumentsdeltaevent",
     "ResponseFunctionCallArgumentsDoneEvent": ".responsefunctioncallargumentsdoneevent",
     "ResponseFunctionCallArgumentsDoneEventTypedDict": ".responsefunctioncallargumentsdoneevent",
+    "ResponseHelpersCallCompletedEvent": ".responsehelperscallcompletedevent",
+    "ResponseHelpersCallCompletedEventTypedDict": ".responsehelperscallcompletedevent",
+    "ResponseHelpersCallFailedEvent": ".responsehelperscallfailedevent",
+    "ResponseHelpersCallFailedEventTypedDict": ".responsehelperscallfailedevent",
+    "ResponseHelpersCallInProgressEvent": ".responsehelperscallinprogressevent",
+    "ResponseHelpersCallInProgressEventTypedDict": ".responsehelperscallinprogressevent",
     "ResponseHistoryCallCompletedEvent": ".responsehistorycallcompletedevent",
     "ResponseHistoryCallCompletedEventTypedDict": ".responsehistorycallcompletedevent",
     "ResponseHistoryCallInProgressEvent": ".responsehistorycallinprogressevent",

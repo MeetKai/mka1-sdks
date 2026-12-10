@@ -404,6 +404,18 @@ func (g *GetResponseResponseBody) GetDataResponseAgentCallFailed() *components.R
 	return g.GetData().ResponseAgentCallFailedEvent
 }
 
+func (g *GetResponseResponseBody) GetDataResponseHelpersCallInProgress() *components.ResponseHelpersCallInProgressEvent {
+	return g.GetData().ResponseHelpersCallInProgressEvent
+}
+
+func (g *GetResponseResponseBody) GetDataResponseHelpersCallCompleted() *components.ResponseHelpersCallCompletedEvent {
+	return g.GetData().ResponseHelpersCallCompletedEvent
+}
+
+func (g *GetResponseResponseBody) GetDataResponseHelpersCallFailed() *components.ResponseHelpersCallFailedEvent {
+	return g.GetData().ResponseHelpersCallFailedEvent
+}
+
 func (g *GetResponseResponseBody) GetDataResponseOpenapiCallInProgress() *components.ResponseOpenAPICallInProgressEvent {
 	return g.GetData().ResponseOpenAPICallInProgressEvent
 }

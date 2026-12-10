@@ -69,6 +69,12 @@ import {
   FunctionToolDefinition$outboundSchema,
 } from "./functiontooldefinition.js";
 import {
+  HelpersToolDefinition,
+  HelpersToolDefinition$inboundSchema,
+  HelpersToolDefinition$Outbound,
+  HelpersToolDefinition$outboundSchema,
+} from "./helperstooldefinition.js";
+import {
   HistoryToolDefinition,
   HistoryToolDefinition$inboundSchema,
   HistoryToolDefinition$Outbound,
@@ -208,6 +214,7 @@ export type Tools =
   | CodeInterpreterToolRequest
   | CustomToolDefinition
   | AgentToolDefinition
+  | HelpersToolDefinition
   | ScheduleToolDefinition
   | MessageToolDefinition
   | WebSearchToolDefinition
@@ -377,6 +384,7 @@ export type ResponsesCreateRequest = {
       | CodeInterpreterToolRequest
       | CustomToolDefinition
       | AgentToolDefinition
+      | HelpersToolDefinition
       | ScheduleToolDefinition
       | MessageToolDefinition
       | WebSearchToolDefinition
@@ -663,6 +671,7 @@ export const Tools$inboundSchema: z.ZodType<Tools, z.ZodTypeDef, unknown> =
       CodeInterpreterToolRequest$inboundSchema,
       CustomToolDefinition$inboundSchema,
       AgentToolDefinition$inboundSchema,
+      HelpersToolDefinition$inboundSchema,
       ScheduleToolDefinition$inboundSchema,
       MessageToolDefinition$inboundSchema,
       WebSearchToolDefinition$inboundSchema,
@@ -687,6 +696,7 @@ export type Tools$Outbound =
   | CodeInterpreterToolRequest$Outbound
   | CustomToolDefinition$Outbound
   | AgentToolDefinition$Outbound
+  | HelpersToolDefinition$Outbound
   | ScheduleToolDefinition$Outbound
   | MessageToolDefinition$Outbound
   | WebSearchToolDefinition$Outbound
@@ -715,6 +725,7 @@ export const Tools$outboundSchema: z.ZodType<
     CodeInterpreterToolRequest$outboundSchema,
     CustomToolDefinition$outboundSchema,
     AgentToolDefinition$outboundSchema,
+    HelpersToolDefinition$outboundSchema,
     ScheduleToolDefinition$outboundSchema,
     MessageToolDefinition$outboundSchema,
     WebSearchToolDefinition$outboundSchema,
@@ -932,6 +943,7 @@ export const ResponsesCreateRequest$inboundSchema: z.ZodType<
         CodeInterpreterToolRequest$inboundSchema,
         CustomToolDefinition$inboundSchema,
         AgentToolDefinition$inboundSchema,
+        HelpersToolDefinition$inboundSchema,
         ScheduleToolDefinition$inboundSchema,
         MessageToolDefinition$inboundSchema,
         WebSearchToolDefinition$inboundSchema,
@@ -1041,6 +1053,7 @@ export type ResponsesCreateRequest$Outbound = {
       | CodeInterpreterToolRequest$Outbound
       | CustomToolDefinition$Outbound
       | AgentToolDefinition$Outbound
+      | HelpersToolDefinition$Outbound
       | ScheduleToolDefinition$Outbound
       | MessageToolDefinition$Outbound
       | WebSearchToolDefinition$Outbound
@@ -1122,6 +1135,7 @@ export const ResponsesCreateRequest$outboundSchema: z.ZodType<
         CodeInterpreterToolRequest$outboundSchema,
         CustomToolDefinition$outboundSchema,
         AgentToolDefinition$outboundSchema,
+        HelpersToolDefinition$outboundSchema,
         ScheduleToolDefinition$outboundSchema,
         MessageToolDefinition$outboundSchema,
         WebSearchToolDefinition$outboundSchema,

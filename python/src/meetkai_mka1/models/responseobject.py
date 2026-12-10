@@ -28,6 +28,7 @@ from .functiontooldefinition import (
     FunctionToolDefinitionTypedDict,
 )
 from .groundednessverdict import GroundednessVerdict, GroundednessVerdictTypedDict
+from .helperstooldefinition import HelpersToolDefinition, HelpersToolDefinitionTypedDict
 from .historytooldefinition import HistoryToolDefinition, HistoryToolDefinitionTypedDict
 from .hostedtooldefinition import HostedToolDefinition, HostedToolDefinitionTypedDict
 from .imagegenerationtooldefinition import (
@@ -313,14 +314,15 @@ ResponseObjectToolTypedDict = TypeAliasType(
         HistoryToolDefinitionTypedDict,
         SleepToolDefinitionTypedDict,
         HostedToolDefinitionTypedDict,
+        HelpersToolDefinitionTypedDict,
         CodeInterpreterToolDefinitionTypedDict,
-        ScheduleToolDefinitionTypedDict,
         ShellToolDefinitionTypedDict,
         MessageToolDefinitionTypedDict,
-        WebSearchPreviewToolDefinitionTypedDict,
+        ScheduleToolDefinitionTypedDict,
         WebSearchToolDefinitionTypedDict,
         AgentToolDefinitionTypedDict,
         ComputerUseToolDefinitionTypedDict,
+        WebSearchPreviewToolDefinitionTypedDict,
         CustomToolDefinitionTypedDict,
         ResponseObjectFileSearchToolDefinitionTypedDict,
         FunctionToolDefinitionTypedDict,
@@ -340,14 +342,15 @@ ResponseObjectTool = TypeAliasType(
         HistoryToolDefinition,
         SleepToolDefinition,
         HostedToolDefinition,
+        HelpersToolDefinition,
         CodeInterpreterToolDefinition,
-        ScheduleToolDefinition,
         ShellToolDefinition,
         MessageToolDefinition,
-        WebSearchPreviewToolDefinition,
+        ScheduleToolDefinition,
         WebSearchToolDefinition,
         AgentToolDefinition,
         ComputerUseToolDefinition,
+        WebSearchPreviewToolDefinition,
         CustomToolDefinition,
         ResponseObjectFileSearchToolDefinition,
         FunctionToolDefinition,

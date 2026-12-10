@@ -75,6 +75,9 @@ const (
 	ResponseStreamingEventTypeResponseAgentCallInProgress             ResponseStreamingEventType = "response.agent_call.in_progress"
 	ResponseStreamingEventTypeResponseAgentCallCompleted              ResponseStreamingEventType = "response.agent_call.completed"
 	ResponseStreamingEventTypeResponseAgentCallFailed                 ResponseStreamingEventType = "response.agent_call.failed"
+	ResponseStreamingEventTypeResponseHelpersCallInProgress           ResponseStreamingEventType = "response.helpers_call.in_progress"
+	ResponseStreamingEventTypeResponseHelpersCallCompleted            ResponseStreamingEventType = "response.helpers_call.completed"
+	ResponseStreamingEventTypeResponseHelpersCallFailed               ResponseStreamingEventType = "response.helpers_call.failed"
 	ResponseStreamingEventTypeResponseOpenapiCallInProgress           ResponseStreamingEventType = "response.openapi_call.in_progress"
 	ResponseStreamingEventTypeResponseOpenapiCallCompleted            ResponseStreamingEventType = "response.openapi_call.completed"
 	ResponseStreamingEventTypeResponseOpenapiCallFailed               ResponseStreamingEventType = "response.openapi_call.failed"
@@ -163,6 +166,9 @@ type ResponseStreamingEvent struct {
 	ResponseAgentCallInProgressEvent             *ResponseAgentCallInProgressEvent             `queryParam:"inline" union:"member"`
 	ResponseAgentCallCompletedEvent              *ResponseAgentCallCompletedEvent              `queryParam:"inline" union:"member"`
 	ResponseAgentCallFailedEvent                 *ResponseAgentCallFailedEvent                 `queryParam:"inline" union:"member"`
+	ResponseHelpersCallInProgressEvent           *ResponseHelpersCallInProgressEvent           `queryParam:"inline" union:"member"`
+	ResponseHelpersCallCompletedEvent            *ResponseHelpersCallCompletedEvent            `queryParam:"inline" union:"member"`
+	ResponseHelpersCallFailedEvent               *ResponseHelpersCallFailedEvent               `queryParam:"inline" union:"member"`
 	ResponseOpenAPICallInProgressEvent           *ResponseOpenAPICallInProgressEvent           `queryParam:"inline" union:"member"`
 	ResponseOpenAPICallCompletedEvent            *ResponseOpenAPICallCompletedEvent            `queryParam:"inline" union:"member"`
 	ResponseOpenAPICallFailedEvent               *ResponseOpenAPICallFailedEvent               `queryParam:"inline" union:"member"`
@@ -753,6 +759,33 @@ func CreateResponseStreamingEventResponseAgentCallFailed(responseAgentCallFailed
 	return ResponseStreamingEvent{
 		ResponseAgentCallFailedEvent: &responseAgentCallFailed,
 		Type:                         typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseHelpersCallInProgress(responseHelpersCallInProgress ResponseHelpersCallInProgressEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseHelpersCallInProgress
+
+	return ResponseStreamingEvent{
+		ResponseHelpersCallInProgressEvent: &responseHelpersCallInProgress,
+		Type:                               typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseHelpersCallCompleted(responseHelpersCallCompleted ResponseHelpersCallCompletedEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseHelpersCallCompleted
+
+	return ResponseStreamingEvent{
+		ResponseHelpersCallCompletedEvent: &responseHelpersCallCompleted,
+		Type:                              typ,
+	}
+}
+
+func CreateResponseStreamingEventResponseHelpersCallFailed(responseHelpersCallFailed ResponseHelpersCallFailedEvent) ResponseStreamingEvent {
+	typ := ResponseStreamingEventTypeResponseHelpersCallFailed
+
+	return ResponseStreamingEvent{
+		ResponseHelpersCallFailedEvent: &responseHelpersCallFailed,
+		Type:                           typ,
 	}
 }
 
@@ -1557,6 +1590,33 @@ func (u *ResponseStreamingEvent) UnmarshalJSON(data []byte) (err error) {
 		u.ResponseAgentCallFailedEvent = responseAgentCallFailedEvent
 		u.Type = ResponseStreamingEventTypeResponseAgentCallFailed
 		return nil
+	case "response.helpers_call.in_progress":
+		responseHelpersCallInProgressEvent := new(ResponseHelpersCallInProgressEvent)
+		if err := utils.UnmarshalJSON(data, &responseHelpersCallInProgressEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.helpers_call.in_progress) type ResponseHelpersCallInProgressEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseHelpersCallInProgressEvent = responseHelpersCallInProgressEvent
+		u.Type = ResponseStreamingEventTypeResponseHelpersCallInProgress
+		return nil
+	case "response.helpers_call.completed":
+		responseHelpersCallCompletedEvent := new(ResponseHelpersCallCompletedEvent)
+		if err := utils.UnmarshalJSON(data, &responseHelpersCallCompletedEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.helpers_call.completed) type ResponseHelpersCallCompletedEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseHelpersCallCompletedEvent = responseHelpersCallCompletedEvent
+		u.Type = ResponseStreamingEventTypeResponseHelpersCallCompleted
+		return nil
+	case "response.helpers_call.failed":
+		responseHelpersCallFailedEvent := new(ResponseHelpersCallFailedEvent)
+		if err := utils.UnmarshalJSON(data, &responseHelpersCallFailedEvent, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == response.helpers_call.failed) type ResponseHelpersCallFailedEvent within ResponseStreamingEvent: %w", string(data), err)
+		}
+
+		u.ResponseHelpersCallFailedEvent = responseHelpersCallFailedEvent
+		u.Type = ResponseStreamingEventTypeResponseHelpersCallFailed
+		return nil
 	case "response.openapi_call.in_progress":
 		responseOpenAPICallInProgressEvent := new(ResponseOpenAPICallInProgressEvent)
 		if err := utils.UnmarshalJSON(data, &responseOpenAPICallInProgressEvent, "", true, nil); err != nil {
@@ -2005,6 +2065,18 @@ func (u ResponseStreamingEvent) MarshalJSON() ([]byte, error) {
 
 	if u.ResponseAgentCallFailedEvent != nil {
 		return utils.MarshalJSON(u.ResponseAgentCallFailedEvent, "", true)
+	}
+
+	if u.ResponseHelpersCallInProgressEvent != nil {
+		return utils.MarshalJSON(u.ResponseHelpersCallInProgressEvent, "", true)
+	}
+
+	if u.ResponseHelpersCallCompletedEvent != nil {
+		return utils.MarshalJSON(u.ResponseHelpersCallCompletedEvent, "", true)
+	}
+
+	if u.ResponseHelpersCallFailedEvent != nil {
+		return utils.MarshalJSON(u.ResponseHelpersCallFailedEvent, "", true)
 	}
 
 	if u.ResponseOpenAPICallInProgressEvent != nil {

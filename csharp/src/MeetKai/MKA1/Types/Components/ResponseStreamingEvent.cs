@@ -468,6 +468,27 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static ResponseStreamingEventType ResponseHelpersCallInProgress
+        {
+            get {
+                return new ResponseStreamingEventType("response.helpers_call.in_progress");
+            }
+        }
+
+        public static ResponseStreamingEventType ResponseHelpersCallCompleted
+        {
+            get {
+                return new ResponseStreamingEventType("response.helpers_call.completed");
+            }
+        }
+
+        public static ResponseStreamingEventType ResponseHelpersCallFailed
+        {
+            get {
+                return new ResponseStreamingEventType("response.helpers_call.failed");
+            }
+        }
+
         public static ResponseStreamingEventType ResponseOpenapiCallInProgress
         {
             get {
@@ -760,6 +781,12 @@ namespace MeetKai.MKA1.Types.Components
                     return ResponseAgentCallCompleted;
                 case "response.agent_call.failed":
                     return ResponseAgentCallFailed;
+                case "response.helpers_call.in_progress":
+                    return ResponseHelpersCallInProgress;
+                case "response.helpers_call.completed":
+                    return ResponseHelpersCallCompleted;
+                case "response.helpers_call.failed":
+                    return ResponseHelpersCallFailed;
                 case "response.openapi_call.in_progress":
                     return ResponseOpenapiCallInProgress;
                 case "response.openapi_call.completed":
@@ -1019,6 +1046,15 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public ResponseAgentCallFailedEvent? ResponseAgentCallFailedEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseHelpersCallInProgressEvent? ResponseHelpersCallInProgressEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseHelpersCallCompletedEvent? ResponseHelpersCallCompletedEvent { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ResponseHelpersCallFailedEvent? ResponseHelpersCallFailedEvent { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
         public ResponseOpenApiCallInProgressEvent? ResponseOpenApiCallInProgressEvent { get; set; }
@@ -1604,6 +1640,30 @@ namespace MeetKai.MKA1.Types.Components
             return res;
         }
 
+        public static ResponseStreamingEvent CreateResponseHelpersCallInProgress(ResponseHelpersCallInProgressEvent responseHelpersCallInProgress)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseHelpersCallInProgress;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseHelpersCallInProgressEvent = responseHelpersCallInProgress;
+            return res;
+        }
+
+        public static ResponseStreamingEvent CreateResponseHelpersCallCompleted(ResponseHelpersCallCompletedEvent responseHelpersCallCompleted)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseHelpersCallCompleted;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseHelpersCallCompletedEvent = responseHelpersCallCompleted;
+            return res;
+        }
+
+        public static ResponseStreamingEvent CreateResponseHelpersCallFailed(ResponseHelpersCallFailedEvent responseHelpersCallFailed)
+        {
+            ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseHelpersCallFailed;
+            ResponseStreamingEvent res = new ResponseStreamingEvent(typ);
+            res.ResponseHelpersCallFailedEvent = responseHelpersCallFailed;
+            return res;
+        }
+
         public static ResponseStreamingEvent CreateResponseOpenapiCallInProgress(ResponseOpenApiCallInProgressEvent responseOpenapiCallInProgress)
         {
             ResponseStreamingEventType typ = ResponseStreamingEventType.ResponseOpenapiCallInProgress;
@@ -2114,6 +2174,21 @@ namespace MeetKai.MKA1.Types.Components
                     ResponseAgentCallFailedEvent responseAgentCallFailedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseAgentCallFailedEvent>(jo.ToString());
                     return CreateResponseAgentCallFailed(responseAgentCallFailedEvent);
                 }
+                if (discriminator == ResponseStreamingEventType.ResponseHelpersCallInProgress.ToString())
+                {
+                    ResponseHelpersCallInProgressEvent responseHelpersCallInProgressEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseHelpersCallInProgressEvent>(jo.ToString());
+                    return CreateResponseHelpersCallInProgress(responseHelpersCallInProgressEvent);
+                }
+                if (discriminator == ResponseStreamingEventType.ResponseHelpersCallCompleted.ToString())
+                {
+                    ResponseHelpersCallCompletedEvent responseHelpersCallCompletedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseHelpersCallCompletedEvent>(jo.ToString());
+                    return CreateResponseHelpersCallCompleted(responseHelpersCallCompletedEvent);
+                }
+                if (discriminator == ResponseStreamingEventType.ResponseHelpersCallFailed.ToString())
+                {
+                    ResponseHelpersCallFailedEvent responseHelpersCallFailedEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseHelpersCallFailedEvent>(jo.ToString());
+                    return CreateResponseHelpersCallFailed(responseHelpersCallFailedEvent);
+                }
                 if (discriminator == ResponseStreamingEventType.ResponseOpenapiCallInProgress.ToString())
                 {
                     ResponseOpenApiCallInProgressEvent responseOpenAPICallInProgressEvent = ResponseBodyDeserializer.DeserializeNotNull<ResponseOpenApiCallInProgressEvent>(jo.ToString());
@@ -2617,6 +2692,24 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.ResponseAgentCallFailedEvent != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseAgentCallFailedEvent));
+                    return;
+                }
+
+                if (res.ResponseHelpersCallInProgressEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseHelpersCallInProgressEvent));
+                    return;
+                }
+
+                if (res.ResponseHelpersCallCompletedEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseHelpersCallCompletedEvent));
+                    return;
+                }
+
+                if (res.ResponseHelpersCallFailedEvent != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ResponseHelpersCallFailedEvent));
                     return;
                 }
 

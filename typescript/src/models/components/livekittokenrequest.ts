@@ -69,6 +69,12 @@ import {
   FunctionToolDefinition$outboundSchema,
 } from "./functiontooldefinition.js";
 import {
+  HelpersToolDefinition,
+  HelpersToolDefinition$inboundSchema,
+  HelpersToolDefinition$Outbound,
+  HelpersToolDefinition$outboundSchema,
+} from "./helperstooldefinition.js";
+import {
   HistoryToolDefinition,
   HistoryToolDefinition$inboundSchema,
   HistoryToolDefinition$Outbound,
@@ -181,6 +187,7 @@ export type LivekitTokenRequestTools =
   | CodeInterpreterToolRequest
   | CustomToolDefinition
   | AgentToolDefinition
+  | HelpersToolDefinition
   | ScheduleToolDefinition
   | MessageToolDefinition
   | WebSearchToolDefinition
@@ -258,6 +265,7 @@ export type Llm = {
       | CodeInterpreterToolRequest
       | CustomToolDefinition
       | AgentToolDefinition
+      | HelpersToolDefinition
       | ScheduleToolDefinition
       | MessageToolDefinition
       | WebSearchToolDefinition
@@ -432,6 +440,7 @@ export const LivekitTokenRequestTools$inboundSchema: z.ZodType<
     CodeInterpreterToolRequest$inboundSchema,
     CustomToolDefinition$inboundSchema,
     AgentToolDefinition$inboundSchema,
+    HelpersToolDefinition$inboundSchema,
     ScheduleToolDefinition$inboundSchema,
     MessageToolDefinition$inboundSchema,
     WebSearchToolDefinition$inboundSchema,
@@ -456,6 +465,7 @@ export type LivekitTokenRequestTools$Outbound =
   | CodeInterpreterToolRequest$Outbound
   | CustomToolDefinition$Outbound
   | AgentToolDefinition$Outbound
+  | HelpersToolDefinition$Outbound
   | ScheduleToolDefinition$Outbound
   | MessageToolDefinition$Outbound
   | WebSearchToolDefinition$Outbound
@@ -484,6 +494,7 @@ export const LivekitTokenRequestTools$outboundSchema: z.ZodType<
     CodeInterpreterToolRequest$outboundSchema,
     CustomToolDefinition$outboundSchema,
     AgentToolDefinition$outboundSchema,
+    HelpersToolDefinition$outboundSchema,
     ScheduleToolDefinition$outboundSchema,
     MessageToolDefinition$outboundSchema,
     WebSearchToolDefinition$outboundSchema,
@@ -559,6 +570,7 @@ export const Llm$inboundSchema: z.ZodType<Llm, z.ZodTypeDef, unknown> =
           CodeInterpreterToolRequest$inboundSchema,
           CustomToolDefinition$inboundSchema,
           AgentToolDefinition$inboundSchema,
+          HelpersToolDefinition$inboundSchema,
           ScheduleToolDefinition$inboundSchema,
           MessageToolDefinition$inboundSchema,
           WebSearchToolDefinition$inboundSchema,
@@ -622,6 +634,7 @@ export type Llm$Outbound = {
       | CodeInterpreterToolRequest$Outbound
       | CustomToolDefinition$Outbound
       | AgentToolDefinition$Outbound
+      | HelpersToolDefinition$Outbound
       | ScheduleToolDefinition$Outbound
       | MessageToolDefinition$Outbound
       | WebSearchToolDefinition$Outbound
@@ -673,6 +686,7 @@ export const Llm$outboundSchema: z.ZodType<Llm$Outbound, z.ZodTypeDef, Llm> =
           CodeInterpreterToolRequest$outboundSchema,
           CustomToolDefinition$outboundSchema,
           AgentToolDefinition$outboundSchema,
+          HelpersToolDefinition$outboundSchema,
           ScheduleToolDefinition$outboundSchema,
           MessageToolDefinition$outboundSchema,
           WebSearchToolDefinition$outboundSchema,

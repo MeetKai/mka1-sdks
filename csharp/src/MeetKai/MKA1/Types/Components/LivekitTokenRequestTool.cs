@@ -132,6 +132,13 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static LivekitTokenRequestToolType HelpersToolDefinition
+        {
+            get {
+                return new LivekitTokenRequestToolType("HelpersToolDefinition");
+            }
+        }
+
         public static LivekitTokenRequestToolType ApprovalToolDefinition
         {
             get {
@@ -209,6 +216,8 @@ namespace MeetKai.MKA1.Types.Components
                     return HistoryToolDefinition;
                 case "AgentToolDefinition":
                     return AgentToolDefinition;
+                case "HelpersToolDefinition":
+                    return HelpersToolDefinition;
                 case "ApprovalToolDefinition":
                     return ApprovalToolDefinition;
                 case "ScheduleToolDefinition":
@@ -290,6 +299,9 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public AgentToolDefinition? AgentToolDefinition { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public HelpersToolDefinition? HelpersToolDefinition { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
         public ApprovalToolDefinition? ApprovalToolDefinition { get; set; }
@@ -425,6 +437,14 @@ namespace MeetKai.MKA1.Types.Components
 
             LivekitTokenRequestTool res = new LivekitTokenRequestTool(typ);
             res.AgentToolDefinition = agentToolDefinition;
+            return res;
+        }
+        public static LivekitTokenRequestTool CreateHelpersToolDefinition(HelpersToolDefinition helpersToolDefinition)
+        {
+            LivekitTokenRequestToolType typ = LivekitTokenRequestToolType.HelpersToolDefinition;
+
+            LivekitTokenRequestTool res = new LivekitTokenRequestTool(typ);
+            res.HelpersToolDefinition = helpersToolDefinition;
             return res;
         }
         public static LivekitTokenRequestTool CreateApprovalToolDefinition(ApprovalToolDefinition approvalToolDefinition)
@@ -600,13 +620,13 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.CodeInterpreterToolRequest) {
-                        CodeInterpreterToolRequest = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<CodeInterpreterToolRequest>(json)
+                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.HelpersToolDefinition) {
+                        HelpersToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<HelpersToolDefinition>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(CodeInterpreterToolRequest), new LivekitTokenRequestTool(LivekitTokenRequestToolType.CodeInterpreterToolRequest), "CodeInterpreterToolRequest"));
+                    fallbackCandidates.Add((typeof(HelpersToolDefinition), new LivekitTokenRequestTool(LivekitTokenRequestToolType.HelpersToolDefinition), "HelpersToolDefinition"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -619,13 +639,13 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.ScheduleToolDefinition) {
-                        ScheduleToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ScheduleToolDefinition>(json)
+                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.CodeInterpreterToolRequest) {
+                        CodeInterpreterToolRequest = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<CodeInterpreterToolRequest>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(ScheduleToolDefinition), new LivekitTokenRequestTool(LivekitTokenRequestToolType.ScheduleToolDefinition), "ScheduleToolDefinition"));
+                    fallbackCandidates.Add((typeof(CodeInterpreterToolRequest), new LivekitTokenRequestTool(LivekitTokenRequestToolType.CodeInterpreterToolRequest), "CodeInterpreterToolRequest"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -676,13 +696,13 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.WebSearchPreviewToolDefinition) {
-                        WebSearchPreviewToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<WebSearchPreviewToolDefinition>(json)
+                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.ScheduleToolDefinition) {
+                        ScheduleToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ScheduleToolDefinition>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(WebSearchPreviewToolDefinition), new LivekitTokenRequestTool(LivekitTokenRequestToolType.WebSearchPreviewToolDefinition), "WebSearchPreviewToolDefinition"));
+                    fallbackCandidates.Add((typeof(ScheduleToolDefinition), new LivekitTokenRequestTool(LivekitTokenRequestToolType.ScheduleToolDefinition), "ScheduleToolDefinition"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -740,6 +760,25 @@ namespace MeetKai.MKA1.Types.Components
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
                     fallbackCandidates.Add((typeof(ComputerUseToolDefinition), new LivekitTokenRequestTool(LivekitTokenRequestToolType.ComputerUseToolDefinition), "ComputerUseToolDefinition"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new LivekitTokenRequestTool(LivekitTokenRequestToolType.WebSearchPreviewToolDefinition) {
+                        WebSearchPreviewToolDefinition = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<WebSearchPreviewToolDefinition>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(WebSearchPreviewToolDefinition), new LivekitTokenRequestTool(LivekitTokenRequestToolType.WebSearchPreviewToolDefinition), "WebSearchPreviewToolDefinition"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -983,6 +1022,12 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.AgentToolDefinition != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.AgentToolDefinition));
+                    return;
+                }
+
+                if (res.HelpersToolDefinition != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.HelpersToolDefinition));
                     return;
                 }
 

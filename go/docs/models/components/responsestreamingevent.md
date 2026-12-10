@@ -381,6 +381,24 @@ responseStreamingEvent := components.CreateResponseStreamingEventResponseAgentCa
 responseStreamingEvent := components.CreateResponseStreamingEventResponseAgentCallFailed(components.ResponseAgentCallFailedEvent{/* values here */})
 ```
 
+### ResponseHelpersCallInProgressEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseHelpersCallInProgress(components.ResponseHelpersCallInProgressEvent{/* values here */})
+```
+
+### ResponseHelpersCallCompletedEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseHelpersCallCompleted(components.ResponseHelpersCallCompletedEvent{/* values here */})
+```
+
+### ResponseHelpersCallFailedEvent
+
+```go
+responseStreamingEvent := components.CreateResponseStreamingEventResponseHelpersCallFailed(components.ResponseHelpersCallFailedEvent{/* values here */})
+```
+
 ### ResponseOpenAPICallInProgressEvent
 
 ```go
@@ -639,6 +657,12 @@ switch responseStreamingEvent.Type {
 		// responseStreamingEvent.ResponseAgentCallCompletedEvent is populated
 	case components.ResponseStreamingEventTypeResponseAgentCallFailed:
 		// responseStreamingEvent.ResponseAgentCallFailedEvent is populated
+	case components.ResponseStreamingEventTypeResponseHelpersCallInProgress:
+		// responseStreamingEvent.ResponseHelpersCallInProgressEvent is populated
+	case components.ResponseStreamingEventTypeResponseHelpersCallCompleted:
+		// responseStreamingEvent.ResponseHelpersCallCompletedEvent is populated
+	case components.ResponseStreamingEventTypeResponseHelpersCallFailed:
+		// responseStreamingEvent.ResponseHelpersCallFailedEvent is populated
 	case components.ResponseStreamingEventTypeResponseOpenapiCallInProgress:
 		// responseStreamingEvent.ResponseOpenAPICallInProgressEvent is populated
 	case components.ResponseStreamingEventTypeResponseOpenapiCallCompleted:

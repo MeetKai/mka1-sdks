@@ -930,6 +930,7 @@ const (
 	ResponseObjectToolTypeSleepToolDefinition                    ResponseObjectToolType = "SleepToolDefinition"
 	ResponseObjectToolTypeHistoryToolDefinition                  ResponseObjectToolType = "HistoryToolDefinition"
 	ResponseObjectToolTypeAgentToolDefinition                    ResponseObjectToolType = "AgentToolDefinition"
+	ResponseObjectToolTypeHelpersToolDefinition                  ResponseObjectToolType = "HelpersToolDefinition"
 	ResponseObjectToolTypeApprovalToolDefinition                 ResponseObjectToolType = "ApprovalToolDefinition"
 	ResponseObjectToolTypeScheduleToolDefinition                 ResponseObjectToolType = "ScheduleToolDefinition"
 	ResponseObjectToolTypeMessageToolDefinition                  ResponseObjectToolType = "MessageToolDefinition"
@@ -954,6 +955,7 @@ type ResponseObjectTool struct {
 	SleepToolDefinition                    *SleepToolDefinition                    `queryParam:"inline" union:"member"`
 	HistoryToolDefinition                  *HistoryToolDefinition                  `queryParam:"inline" union:"member"`
 	AgentToolDefinition                    *AgentToolDefinition                    `queryParam:"inline" union:"member"`
+	HelpersToolDefinition                  *HelpersToolDefinition                  `queryParam:"inline" union:"member"`
 	ApprovalToolDefinition                 *ApprovalToolDefinition                 `queryParam:"inline" union:"member"`
 	ScheduleToolDefinition                 *ScheduleToolDefinition                 `queryParam:"inline" union:"member"`
 	MessageToolDefinition                  *MessageToolDefinition                  `queryParam:"inline" union:"member"`
@@ -1096,6 +1098,15 @@ func CreateResponseObjectToolAgentToolDefinition(agentToolDefinition AgentToolDe
 	return ResponseObjectTool{
 		AgentToolDefinition: &agentToolDefinition,
 		Type:                typ,
+	}
+}
+
+func CreateResponseObjectToolHelpersToolDefinition(helpersToolDefinition HelpersToolDefinition) ResponseObjectTool {
+	typ := ResponseObjectToolTypeHelpersToolDefinition
+
+	return ResponseObjectTool{
+		HelpersToolDefinition: &helpersToolDefinition,
+		Type:                  typ,
 	}
 }
 
@@ -1285,6 +1296,14 @@ func (u *ResponseObjectTool) UnmarshalJSON(data []byte) error {
 		})
 	}
 
+	var helpersToolDefinition HelpersToolDefinition = HelpersToolDefinition{}
+	if err := utils.UnmarshalJSON(data, &helpersToolDefinition, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ResponseObjectToolTypeHelpersToolDefinition,
+			Value: &helpersToolDefinition,
+		})
+	}
+
 	var approvalToolDefinition ApprovalToolDefinition = ApprovalToolDefinition{}
 	if err := utils.UnmarshalJSON(data, &approvalToolDefinition, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -1390,6 +1409,9 @@ func (u *ResponseObjectTool) UnmarshalJSON(data []byte) error {
 	case ResponseObjectToolTypeAgentToolDefinition:
 		u.AgentToolDefinition = best.Value.(*AgentToolDefinition)
 		return nil
+	case ResponseObjectToolTypeHelpersToolDefinition:
+		u.HelpersToolDefinition = best.Value.(*HelpersToolDefinition)
+		return nil
 	case ResponseObjectToolTypeApprovalToolDefinition:
 		u.ApprovalToolDefinition = best.Value.(*ApprovalToolDefinition)
 		return nil
@@ -1474,6 +1496,10 @@ func (u ResponseObjectTool) MarshalJSON() ([]byte, error) {
 
 	if u.AgentToolDefinition != nil {
 		return utils.MarshalJSON(u.AgentToolDefinition, "", true)
+	}
+
+	if u.HelpersToolDefinition != nil {
+		return utils.MarshalJSON(u.HelpersToolDefinition, "", true)
 	}
 
 	if u.ApprovalToolDefinition != nil {

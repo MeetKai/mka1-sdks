@@ -124,6 +124,7 @@ const (
 	LivekitTokenRequestToolTypeSleepToolDefinition            LivekitTokenRequestToolType = "SleepToolDefinition"
 	LivekitTokenRequestToolTypeHistoryToolDefinition          LivekitTokenRequestToolType = "HistoryToolDefinition"
 	LivekitTokenRequestToolTypeAgentToolDefinition            LivekitTokenRequestToolType = "AgentToolDefinition"
+	LivekitTokenRequestToolTypeHelpersToolDefinition          LivekitTokenRequestToolType = "HelpersToolDefinition"
 	LivekitTokenRequestToolTypeApprovalToolDefinition         LivekitTokenRequestToolType = "ApprovalToolDefinition"
 	LivekitTokenRequestToolTypeScheduleToolDefinition         LivekitTokenRequestToolType = "ScheduleToolDefinition"
 	LivekitTokenRequestToolTypeMessageToolDefinition          LivekitTokenRequestToolType = "MessageToolDefinition"
@@ -147,6 +148,7 @@ type LivekitTokenRequestTool struct {
 	SleepToolDefinition            *SleepToolDefinition            `queryParam:"inline" union:"member"`
 	HistoryToolDefinition          *HistoryToolDefinition          `queryParam:"inline" union:"member"`
 	AgentToolDefinition            *AgentToolDefinition            `queryParam:"inline" union:"member"`
+	HelpersToolDefinition          *HelpersToolDefinition          `queryParam:"inline" union:"member"`
 	ApprovalToolDefinition         *ApprovalToolDefinition         `queryParam:"inline" union:"member"`
 	ScheduleToolDefinition         *ScheduleToolDefinition         `queryParam:"inline" union:"member"`
 	MessageToolDefinition          *MessageToolDefinition          `queryParam:"inline" union:"member"`
@@ -288,6 +290,15 @@ func CreateLivekitTokenRequestToolAgentToolDefinition(agentToolDefinition AgentT
 	return LivekitTokenRequestTool{
 		AgentToolDefinition: &agentToolDefinition,
 		Type:                typ,
+	}
+}
+
+func CreateLivekitTokenRequestToolHelpersToolDefinition(helpersToolDefinition HelpersToolDefinition) LivekitTokenRequestTool {
+	typ := LivekitTokenRequestToolTypeHelpersToolDefinition
+
+	return LivekitTokenRequestTool{
+		HelpersToolDefinition: &helpersToolDefinition,
+		Type:                  typ,
 	}
 }
 
@@ -468,6 +479,14 @@ func (u *LivekitTokenRequestTool) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var helpersToolDefinition HelpersToolDefinition = HelpersToolDefinition{}
+	if err := utils.UnmarshalJSON(data, &helpersToolDefinition, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  LivekitTokenRequestToolTypeHelpersToolDefinition,
+			Value: &helpersToolDefinition,
+		})
+	}
+
 	var approvalToolDefinition ApprovalToolDefinition = ApprovalToolDefinition{}
 	if err := utils.UnmarshalJSON(data, &approvalToolDefinition, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -566,6 +585,9 @@ func (u *LivekitTokenRequestTool) UnmarshalJSON(data []byte) (err error) {
 	case LivekitTokenRequestToolTypeAgentToolDefinition:
 		u.AgentToolDefinition = best.Value.(*AgentToolDefinition)
 		return nil
+	case LivekitTokenRequestToolTypeHelpersToolDefinition:
+		u.HelpersToolDefinition = best.Value.(*HelpersToolDefinition)
+		return nil
 	case LivekitTokenRequestToolTypeApprovalToolDefinition:
 		u.ApprovalToolDefinition = best.Value.(*ApprovalToolDefinition)
 		return nil
@@ -645,6 +667,10 @@ func (u LivekitTokenRequestTool) MarshalJSON() ([]byte, error) {
 
 	if u.AgentToolDefinition != nil {
 		return utils.MarshalJSON(u.AgentToolDefinition, "", true)
+	}
+
+	if u.HelpersToolDefinition != nil {
+		return utils.MarshalJSON(u.HelpersToolDefinition, "", true)
 	}
 
 	if u.ApprovalToolDefinition != nil {

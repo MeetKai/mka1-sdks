@@ -93,6 +93,12 @@ livekitTokenRequestTool := components.CreateLivekitTokenRequestToolHistoryToolDe
 livekitTokenRequestTool := components.CreateLivekitTokenRequestToolAgentToolDefinition(components.AgentToolDefinition{/* values here */})
 ```
 
+### HelpersToolDefinition
+
+```go
+livekitTokenRequestTool := components.CreateLivekitTokenRequestToolHelpersToolDefinition(components.HelpersToolDefinition{/* values here */})
+```
+
 ### ApprovalToolDefinition
 
 ```go
@@ -159,6 +165,8 @@ switch livekitTokenRequestTool.Type {
 		// livekitTokenRequestTool.HistoryToolDefinition is populated
 	case components.LivekitTokenRequestToolTypeAgentToolDefinition:
 		// livekitTokenRequestTool.AgentToolDefinition is populated
+	case components.LivekitTokenRequestToolTypeHelpersToolDefinition:
+		// livekitTokenRequestTool.HelpersToolDefinition is populated
 	case components.LivekitTokenRequestToolTypeApprovalToolDefinition:
 		// livekitTokenRequestTool.ApprovalToolDefinition is populated
 	case components.LivekitTokenRequestToolTypeScheduleToolDefinition:

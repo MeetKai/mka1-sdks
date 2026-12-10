@@ -83,6 +83,12 @@ import {
   GroundednessVerdict$outboundSchema,
 } from "./groundednessverdict.js";
 import {
+  HelpersToolDefinition,
+  HelpersToolDefinition$inboundSchema,
+  HelpersToolDefinition$Outbound,
+  HelpersToolDefinition$outboundSchema,
+} from "./helperstooldefinition.js";
+import {
   HistoryToolDefinition,
   HistoryToolDefinition$inboundSchema,
   HistoryToolDefinition$Outbound,
@@ -302,6 +308,7 @@ export type ResponseObjectTools =
   | CodeInterpreterToolDefinition
   | CustomToolDefinition
   | AgentToolDefinition
+  | HelpersToolDefinition
   | ScheduleToolDefinition
   | MessageToolDefinition
   | WebSearchToolDefinition
@@ -381,6 +388,7 @@ export type ResponseObject = {
     | CodeInterpreterToolDefinition
     | CustomToolDefinition
     | AgentToolDefinition
+    | HelpersToolDefinition
     | ScheduleToolDefinition
     | MessageToolDefinition
     | WebSearchToolDefinition
@@ -883,6 +891,7 @@ export const ResponseObjectTools$inboundSchema: z.ZodType<
     CodeInterpreterToolDefinition$inboundSchema,
     CustomToolDefinition$inboundSchema,
     AgentToolDefinition$inboundSchema,
+    HelpersToolDefinition$inboundSchema,
     ScheduleToolDefinition$inboundSchema,
     MessageToolDefinition$inboundSchema,
     WebSearchToolDefinition$inboundSchema,
@@ -907,6 +916,7 @@ export type ResponseObjectTools$Outbound =
   | CodeInterpreterToolDefinition$Outbound
   | CustomToolDefinition$Outbound
   | AgentToolDefinition$Outbound
+  | HelpersToolDefinition$Outbound
   | ScheduleToolDefinition$Outbound
   | MessageToolDefinition$Outbound
   | WebSearchToolDefinition$Outbound
@@ -935,6 +945,7 @@ export const ResponseObjectTools$outboundSchema: z.ZodType<
     CodeInterpreterToolDefinition$outboundSchema,
     CustomToolDefinition$outboundSchema,
     AgentToolDefinition$outboundSchema,
+    HelpersToolDefinition$outboundSchema,
     ScheduleToolDefinition$outboundSchema,
     MessageToolDefinition$outboundSchema,
     WebSearchToolDefinition$outboundSchema,
@@ -1029,6 +1040,7 @@ export const ResponseObject$inboundSchema: z.ZodType<
           CodeInterpreterToolDefinition$inboundSchema,
           CustomToolDefinition$inboundSchema,
           AgentToolDefinition$inboundSchema,
+          HelpersToolDefinition$inboundSchema,
           ScheduleToolDefinition$inboundSchema,
           MessageToolDefinition$inboundSchema,
           WebSearchToolDefinition$inboundSchema,
@@ -1120,6 +1132,7 @@ export type ResponseObject$Outbound = {
     | CodeInterpreterToolDefinition$Outbound
     | CustomToolDefinition$Outbound
     | AgentToolDefinition$Outbound
+    | HelpersToolDefinition$Outbound
     | ScheduleToolDefinition$Outbound
     | MessageToolDefinition$Outbound
     | WebSearchToolDefinition$Outbound
@@ -1195,6 +1208,7 @@ export const ResponseObject$outboundSchema: z.ZodType<
           CodeInterpreterToolDefinition$outboundSchema,
           CustomToolDefinition$outboundSchema,
           AgentToolDefinition$outboundSchema,
+          HelpersToolDefinition$outboundSchema,
           ScheduleToolDefinition$outboundSchema,
           MessageToolDefinition$outboundSchema,
           WebSearchToolDefinition$outboundSchema,

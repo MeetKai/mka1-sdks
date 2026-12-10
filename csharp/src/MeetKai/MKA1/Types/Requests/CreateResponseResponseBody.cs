@@ -343,6 +343,21 @@ namespace MeetKai.MKA1.Types.Requests
             return Data.ResponseAgentCallFailedEvent;
         }
 
+        public ResponseHelpersCallInProgressEvent? GetDataResponseHelpersCallInProgress()
+        {
+            return Data.ResponseHelpersCallInProgressEvent;
+        }
+
+        public ResponseHelpersCallCompletedEvent? GetDataResponseHelpersCallCompleted()
+        {
+            return Data.ResponseHelpersCallCompletedEvent;
+        }
+
+        public ResponseHelpersCallFailedEvent? GetDataResponseHelpersCallFailed()
+        {
+            return Data.ResponseHelpersCallFailedEvent;
+        }
+
         public ResponseOpenApiCallInProgressEvent? GetDataResponseOpenapiCallInProgress()
         {
             return Data.ResponseOpenApiCallInProgressEvent;
