@@ -25,6 +25,7 @@ namespace MeetKai.MKA1.Hooks
             hooks.RegisterBeforeRequestHook(new NullFieldStripHook());
             hooks.RegisterBeforeRequestHook(new AdditionalPropertiesFlattenHook());
             hooks.RegisterAfterSuccessHook(new ItemListResponseFixHook());
+            hooks.RegisterBeforeRequestHook(new AppIdHook());
         }
     }
 }
