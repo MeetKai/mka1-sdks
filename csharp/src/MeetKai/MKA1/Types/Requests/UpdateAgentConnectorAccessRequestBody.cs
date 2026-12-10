@@ -9,6 +9,7 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Requests
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
@@ -16,9 +17,15 @@ namespace MeetKai.MKA1.Types.Requests
     public class UpdateAgentConnectorAccessRequestBody
     {
         /// <summary>
-        /// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
+        /// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
         /// </summary>
         [JsonProperty("access")]
-        public Access Access { get; set; } = default!;
+        public Access? Access { get; set; }
+
+        /// <summary>
+        /// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+        /// </summary>
+        [JsonProperty("bot_setup")]
+        public BotSetupSettings? BotSetup { get; set; }
     }
 }

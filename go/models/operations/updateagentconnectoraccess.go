@@ -7,20 +7,40 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
-// Access - The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
+// Access - The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
 type Access struct {
 }
 
 type UpdateAgentConnectorAccessRequestBody struct {
-	// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
-	Access Access `json:"access"`
+	// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+	Access *Access `json:"access,omitzero"`
+	// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+	BotSetup *components.BotSetupSettings `json:"bot_setup,omitzero"`
 }
 
-func (u *UpdateAgentConnectorAccessRequestBody) GetAccess() Access {
+func (u UpdateAgentConnectorAccessRequestBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateAgentConnectorAccessRequestBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateAgentConnectorAccessRequestBody) GetAccess() *Access {
 	if u == nil {
-		return Access{}
+		return nil
 	}
 	return u.Access
+}
+
+func (u *UpdateAgentConnectorAccessRequestBody) GetBotSetup() *components.BotSetupSettings {
+	if u == nil {
+		return nil
+	}
+	return u.BotSetup
 }
 
 type UpdateAgentConnectorAccessRequest struct {

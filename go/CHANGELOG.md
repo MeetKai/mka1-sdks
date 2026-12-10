@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.1 — 2026-12-10
+### Other changes
+* `Sdk.AgentConnectors.CreateAgentConnector()`: `request.Body.union(telegram)` Changed
+* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: `request.Body` Changed
+
 ## v0.13.0 — 2026-12-10
 ### ⚠️ Breaking changes
 * `Sdk.Llm.Audio.Transcribe()`: `request.XAppId` Removed

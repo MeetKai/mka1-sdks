@@ -92,7 +92,7 @@ func (e *CreateTelegramAgentConnectorRequestMode) UnmarshalJSON(data []byte) err
 	}
 }
 
-// CreateTelegramAgentConnectorRequestAccess - The explicit Telegram chat allowlist permitted to invoke the agent.
+// CreateTelegramAgentConnectorRequestAccess - The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
 type CreateTelegramAgentConnectorRequestAccess struct {
 	Mode    CreateTelegramAgentConnectorRequestMode `json:"mode"`
 	ChatIds []int64                                 `json:"chat_ids"`
@@ -123,14 +123,49 @@ func (c *CreateTelegramAgentConnectorRequestAccess) GetChatIds() []int64 {
 	return c.ChatIds
 }
 
+// CreateTelegramAgentConnectorRequestRole - bot_setup makes this bot a setup bot: it never runs the agent itself. Anyone may message it in a private chat to create their own Telegram bot (a managed bot), which is connected to this agent, answers only its owner, and runs as this connector's identity. Turn on bot management for the bot in BotFather first; the connector also enables it with setMySettings.
+type CreateTelegramAgentConnectorRequestRole string
+
+const (
+	CreateTelegramAgentConnectorRequestRoleBotSetup CreateTelegramAgentConnectorRequestRole = "bot_setup"
+)
+
+func (e CreateTelegramAgentConnectorRequestRole) ToPointer() *CreateTelegramAgentConnectorRequestRole {
+	return &e
+}
+
+// CreateTelegramAgentConnectorRequestRoleValues returns every known CreateTelegramAgentConnectorRequestRole value in schema order.
+func CreateTelegramAgentConnectorRequestRoleValues() []CreateTelegramAgentConnectorRequestRole {
+	return []CreateTelegramAgentConnectorRequestRole{
+		CreateTelegramAgentConnectorRequestRoleBotSetup,
+	}
+}
+func (e *CreateTelegramAgentConnectorRequestRole) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "bot_setup":
+		*e = CreateTelegramAgentConnectorRequestRole(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateTelegramAgentConnectorRequestRole: %v", v)
+	}
+}
+
 // CreateTelegramAgentConnectorRequest - Telegram connector configuration. Creating or activating a connector always discards pending Telegram updates so events from a previous bot binding cannot be delivered to this agent.
 type CreateTelegramAgentConnectorRequest struct {
 	// Telegram Bot API connector. Supports text, photos up to the Bot API's 20 MiB download limit, gateway-supported documents, and response feedback through native thumbs reactions.
 	Provider    CreateTelegramAgentConnectorRequestProvider    `json:"provider"`
 	Name        *string                                        `json:"name,omitzero"`
 	Credentials CreateTelegramAgentConnectorRequestCredentials `json:"credentials"`
-	// The explicit Telegram chat allowlist permitted to invoke the agent.
-	Access CreateTelegramAgentConnectorRequestAccess `json:"access"`
+	// The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
+	Access *CreateTelegramAgentConnectorRequestAccess `json:"access,omitzero"`
+	// bot_setup makes this bot a setup bot: it never runs the agent itself. Anyone may message it in a private chat to create their own Telegram bot (a managed bot), which is connected to this agent, answers only its owner, and runs as this connector's identity. Turn on bot management for the bot in BotFather first; the connector also enables it with setMySettings.
+	Role *CreateTelegramAgentConnectorRequestRole `json:"role,omitzero"`
+	// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+	BotSetup *BotSetupSettings `json:"bot_setup,omitzero"`
 }
 
 func (c CreateTelegramAgentConnectorRequest) MarshalJSON() ([]byte, error) {
@@ -165,9 +200,23 @@ func (c *CreateTelegramAgentConnectorRequest) GetCredentials() CreateTelegramAge
 	return c.Credentials
 }
 
-func (c *CreateTelegramAgentConnectorRequest) GetAccess() CreateTelegramAgentConnectorRequestAccess {
+func (c *CreateTelegramAgentConnectorRequest) GetAccess() *CreateTelegramAgentConnectorRequestAccess {
 	if c == nil {
-		return CreateTelegramAgentConnectorRequestAccess{}
+		return nil
 	}
 	return c.Access
+}
+
+func (c *CreateTelegramAgentConnectorRequest) GetRole() *CreateTelegramAgentConnectorRequestRole {
+	if c == nil {
+		return nil
+	}
+	return c.Role
+}
+
+func (c *CreateTelegramAgentConnectorRequest) GetBotSetup() *BotSetupSettings {
+	if c == nil {
+		return nil
+	}
+	return c.BotSetup
 }

@@ -1396,11 +1396,16 @@ class AgentConnectors(BaseSDK):
         *,
         id: str,
         connector_id: str,
-        access: Union[
-            models.UpdateAgentConnectorAccessAccess,
-            models.UpdateAgentConnectorAccessAccessTypedDict,
-        ],
         x_on_behalf_of: Optional[str] = None,
+        access: Optional[
+            Union[
+                models.UpdateAgentConnectorAccessAccess,
+                models.UpdateAgentConnectorAccessAccessTypedDict,
+            ]
+        ] = None,
+        bot_setup: Optional[
+            Union[models.BotSetupSettings, models.BotSetupSettingsTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1408,14 +1413,15 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnector:
         r"""Change who a connector answers
 
-        Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+        Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id: The agent ID.
         :param connector_id: The connector ID.
-        :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+        :param bot_setup: A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1437,7 +1443,10 @@ class AgentConnectors(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.UpdateAgentConnectorAccessRequestBody(
                 access=utils.get_pydantic_model(
-                    access, models.UpdateAgentConnectorAccessAccess
+                    access, Optional[models.UpdateAgentConnectorAccessAccess]
+                ),
+                bot_setup=utils.get_pydantic_model(
+                    bot_setup, Optional[models.BotSetupSettings]
                 ),
             ),
         )
@@ -1516,11 +1525,16 @@ class AgentConnectors(BaseSDK):
         *,
         id: str,
         connector_id: str,
-        access: Union[
-            models.UpdateAgentConnectorAccessAccess,
-            models.UpdateAgentConnectorAccessAccessTypedDict,
-        ],
         x_on_behalf_of: Optional[str] = None,
+        access: Optional[
+            Union[
+                models.UpdateAgentConnectorAccessAccess,
+                models.UpdateAgentConnectorAccessAccessTypedDict,
+            ]
+        ] = None,
+        bot_setup: Optional[
+            Union[models.BotSetupSettings, models.BotSetupSettingsTypedDict]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1528,14 +1542,15 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnector:
         r"""Change who a connector answers
 
-        Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+        Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id: The agent ID.
         :param connector_id: The connector ID.
-        :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+        :param bot_setup: A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1557,7 +1572,10 @@ class AgentConnectors(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.UpdateAgentConnectorAccessRequestBody(
                 access=utils.get_pydantic_model(
-                    access, models.UpdateAgentConnectorAccessAccess
+                    access, Optional[models.UpdateAgentConnectorAccessAccess]
+                ),
+                bot_setup=utils.get_pydantic_model(
+                    bot_setup, Optional[models.BotSetupSettings]
                 ),
             ),
         )

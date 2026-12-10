@@ -31,9 +31,21 @@ namespace MeetKai.MKA1.Types.Components
         public CreateTelegramAgentConnectorRequestCredentials Credentials { get; set; } = default!;
 
         /// <summary>
-        /// The explicit Telegram chat allowlist permitted to invoke the agent.
+        /// The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
         /// </summary>
         [JsonProperty("access")]
-        public CreateTelegramAgentConnectorRequestAccess Access { get; set; } = default!;
+        public CreateTelegramAgentConnectorRequestAccess? Access { get; set; }
+
+        /// <summary>
+        /// bot_setup makes this bot a setup bot: it never runs the agent itself. Anyone may message it in a private chat to create their own Telegram bot (a managed bot), which is connected to this agent, answers only its owner, and runs as this connector's identity. Turn on bot management for the bot in BotFather first; the connector also enables it with setMySettings.
+        /// </summary>
+        [JsonProperty("role")]
+        public CreateTelegramAgentConnectorRequestRole? Role { get; set; }
+
+        /// <summary>
+        /// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+        /// </summary>
+        [JsonProperty("bot_setup")]
+        public BotSetupSettings? BotSetup { get; set; }
     }
 }

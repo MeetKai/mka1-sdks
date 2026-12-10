@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.25.1 — 2026-12-10
+### Other changes
+* `sdk.agent_connectors.create_agent_connector()`: `request.body.union(telegram)` Changed
+* `sdk.agent_connectors.update_agent_connector_access()`: `request` Changed
+
 ## v0.25.0 — 2026-12-10
 ### ⚠️ Breaking changes
 * `sdk.llm.audio.transcribe()`: `request.x_app_id` Removed

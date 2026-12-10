@@ -1,6 +1,6 @@
 # CreateTelegramAgentConnectorRequestAccess
 
-The explicit Telegram chat allowlist permitted to invoke the agent.
+The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
 
 
 ## Fields

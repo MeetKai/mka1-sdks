@@ -26,9 +26,9 @@ CreateAgentConnectorRequestTypedDict = TypeAliasType(
     "CreateAgentConnectorRequestTypedDict",
     Union[
         CreateWebAgentConnectorRequestTypedDict,
-        CreateTelegramAgentConnectorRequestTypedDict,
         CreateSlackAgentConnectorRequestTypedDict,
         CreateWhatsAppAgentConnectorRequestTypedDict,
+        CreateTelegramAgentConnectorRequestTypedDict,
     ],
 )
 

@@ -15,7 +15,7 @@ namespace MeetKai.MKA1.Types.Components
     using System.Collections.Generic;
 
     /// <summary>
-    /// The explicit Telegram chat allowlist permitted to invoke the agent.
+    /// The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
     /// </summary>
     public class CreateTelegramAgentConnectorRequestAccess
     {

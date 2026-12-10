@@ -1700,7 +1700,7 @@ func (s *AgentConnectors) GetAgentConnector(ctx context.Context, id string, conn
 }
 
 // UpdateAgentConnectorAccess - Change who a connector answers
-// Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+// Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *AgentConnectors) UpdateAgentConnectorAccess(ctx context.Context, id string, connectorID string, body operations.UpdateAgentConnectorAccessRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateAgentConnectorAccessResponse, error) {

@@ -103,7 +103,7 @@ func main() {
             Credentials: components.CreateTelegramAgentConnectorRequestCredentials{
                 BotToken: "123456789:replace-with-telegram-bot-token",
             },
-            Access: components.CreateTelegramAgentConnectorRequestAccess{
+            Access: &components.CreateTelegramAgentConnectorRequestAccess{
                 Mode: components.CreateTelegramAgentConnectorRequestModeAllowlist,
                 ChatIds: []int64{
                     123456789,
@@ -374,7 +374,7 @@ func main() {
 
 ## UpdateAgentConnectorAccess
 
-Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
 
 ### Example Usage
 
@@ -396,9 +396,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentConnectors.UpdateAgentConnectorAccess(ctx, "<id>", "<id>", operations.UpdateAgentConnectorAccessRequestBody{
-        Access: operations.Access{},
-    }, nil)
+    res, err := s.AgentConnectors.UpdateAgentConnectorAccess(ctx, "<id>", "<id>", operations.UpdateAgentConnectorAccessRequestBody{}, nil)
     if err != nil {
         log.Fatal(err)
     }

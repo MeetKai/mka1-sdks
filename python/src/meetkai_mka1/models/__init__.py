@@ -653,6 +653,7 @@ if TYPE_CHECKING:
         BatchGetResponseFeedbackRequestTypedDict,
     )
     from .batchobject import BatchObject, BatchObjectStatus, BatchObjectTypedDict
+    from .botsetupsettings import BotSetupSettings, BotSetupSettingsTypedDict
     from .browsertooldefinition import (
         BrowserToolDefinition,
         BrowserToolDefinitionTypedDict,
@@ -1871,6 +1872,7 @@ if TYPE_CHECKING:
         CreateTelegramAgentConnectorRequestCredentials,
         CreateTelegramAgentConnectorRequestCredentialsTypedDict,
         CreateTelegramAgentConnectorRequestMode,
+        CreateTelegramAgentConnectorRequestRole,
         CreateTelegramAgentConnectorRequestTypedDict,
     )
     from .createvectorstoreconnectorop import (
@@ -9096,6 +9098,8 @@ __all__ = [
     "BetaTypedDict",
     "Block",
     "BlockTypedDict",
+    "BotSetupSettings",
+    "BotSetupSettingsTypedDict",
     "BrowseVectorStoreConnectorRequest",
     "BrowseVectorStoreConnectorRequestTypedDict",
     "BrowserToolDefinition",
@@ -9974,6 +9978,7 @@ __all__ = [
     "CreateTelegramAgentConnectorRequestCredentials",
     "CreateTelegramAgentConnectorRequestCredentialsTypedDict",
     "CreateTelegramAgentConnectorRequestMode",
+    "CreateTelegramAgentConnectorRequestRole",
     "CreateTelegramAgentConnectorRequestTypedDict",
     "CreateVectorStoreConnectorRequest",
     "CreateVectorStoreConnectorRequestBody",
@@ -15528,6 +15533,8 @@ _dynamic_imports: dict[str, str] = {
     "BatchObject": ".batchobject",
     "BatchObjectStatus": ".batchobject",
     "BatchObjectTypedDict": ".batchobject",
+    "BotSetupSettings": ".botsetupsettings",
+    "BotSetupSettingsTypedDict": ".botsetupsettings",
     "BrowserToolDefinition": ".browsertooldefinition",
     "BrowserToolDefinitionTypedDict": ".browsertooldefinition",
     "BrowseVectorStoreConnectorRequest": ".browsevectorstoreconnectorop",
@@ -16420,6 +16427,7 @@ _dynamic_imports: dict[str, str] = {
     "CreateTelegramAgentConnectorRequestCredentials": ".createtelegramagentconnectorrequest",
     "CreateTelegramAgentConnectorRequestCredentialsTypedDict": ".createtelegramagentconnectorrequest",
     "CreateTelegramAgentConnectorRequestMode": ".createtelegramagentconnectorrequest",
+    "CreateTelegramAgentConnectorRequestRole": ".createtelegramagentconnectorrequest",
     "CreateTelegramAgentConnectorRequestTypedDict": ".createtelegramagentconnectorrequest",
     "CreateVectorStoreConnectorRequest": ".createvectorstoreconnectorop",
     "CreateVectorStoreConnectorRequestBody": ".createvectorstoreconnectorop",

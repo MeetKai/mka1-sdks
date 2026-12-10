@@ -12,7 +12,7 @@ namespace MeetKai.MKA1.Types.Requests
     using MeetKai.MKA1.Utils;
 
     /// <summary>
-    /// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
+    /// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
     /// </summary>
     public class Access
     {
