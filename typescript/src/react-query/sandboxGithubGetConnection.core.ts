@@ -45,6 +45,7 @@ export function buildSandboxGithubGetConnectionQuery(
     queryKey: queryKeySandboxGithubGetConnection({
       verify: request.verify,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxGithubGetConnectionQueryFn(
       ctx,
@@ -73,6 +74,7 @@ export function queryKeySandboxGithubGetConnection(
   parameters: {
     verify?: boolean | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "github", "getConnection", parameters];

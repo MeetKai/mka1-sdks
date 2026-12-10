@@ -36,7 +36,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Flags.Environments.List(ctx, nil)
+    res, err := s.Flags.Environments.List(ctx, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -48,11 +48,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -92,7 +93,7 @@ func main() {
     res, err := s.Flags.Environments.Create(ctx, components.FeatureFlagEnvironmentCreateRequest{
         Key: "<key>",
         Name: "<value>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -109,6 +110,7 @@ func main() {
 | `ctx`                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                            | :heavy_check_mark:                                                                                               | The context to use for the request.                                                                              |
 | `body`                                                                                                           | [components.FeatureFlagEnvironmentCreateRequest](../../models/components/featureflagenvironmentcreaterequest.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
 | `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
+| `xAppID`                                                                                                         | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.                   |
 | `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
 
 ### Response
@@ -145,7 +147,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Flags.Environments.Delete(ctx, "<value>", nil)
+    res, err := s.Flags.Environments.Delete(ctx, "<value>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -157,12 +159,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `env`                                                               | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `env`                                                                                          | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -201,7 +204,7 @@ func main() {
 
     res, err := s.Flags.Environments.Update(ctx, "<value>", components.FeatureFlagEnvironmentUpdateRequest{
         Name: "<value>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -219,6 +222,7 @@ func main() {
 | `env`                                                                                                            | `string`                                                                                                         | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
 | `body`                                                                                                           | [components.FeatureFlagEnvironmentUpdateRequest](../../models/components/featureflagenvironmentupdaterequest.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
 | `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
+| `xAppID`                                                                                                         | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.                   |
 | `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
 
 ### Response
@@ -256,7 +260,7 @@ func main() {
 
     res, err := s.Flags.Environments.Evaluate(ctx, operations.EvaluateFeatureFlagsSecurity{
         EvaluationKeyAuth: "<YOUR_BEARER_TOKEN_HERE>",
-    }, "<value>", nil, nil)
+    }, "<value>", nil, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -275,6 +279,7 @@ func main() {
 | `env`                                                                                              | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
 | `identity`                                                                                         | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Stable identifier of the caller; enables rollouts and overrides.                                   |
 | `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
+| `xAppID`                                                                                           | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.     |
 | `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
 
 ### Response
@@ -313,7 +318,7 @@ func main() {
 
     res, err := s.Flags.Environments.EvaluateWithTraits(ctx, operations.EvaluateFeatureFlagsWithTraitsSecurity{
         EvaluationKeyAuth: "<YOUR_BEARER_TOKEN_HERE>",
-    }, "<value>", components.FeatureFlagEvaluateRequest{}, nil)
+    }, "<value>", components.FeatureFlagEvaluateRequest{}, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -332,6 +337,7 @@ func main() {
 | `env`                                                                                                                  | `string`                                                                                                               | :heavy_check_mark:                                                                                                     | N/A                                                                                                                    |
 | `body`                                                                                                                 | [components.FeatureFlagEvaluateRequest](../../models/components/featureflagevaluaterequest.md)                         | :heavy_check_mark:                                                                                                     | N/A                                                                                                                    |
 | `xOnBehalfOf`                                                                                                          | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                                    |
+| `xAppID`                                                                                                               | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.                         |
 | `opts`                                                                                                                 | [][operations.Option](../../models/operations/option.md)                                                               | :heavy_minus_sign:                                                                                                     | The options for this request.                                                                                          |
 
 ### Response
@@ -368,7 +374,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Flags.Environments.RevokeEvaluationKey(ctx, "<value>", nil)
+    res, err := s.Flags.Environments.RevokeEvaluationKey(ctx, "<value>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -380,12 +386,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `env`                                                               | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `env`                                                                                          | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -421,7 +428,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Flags.Environments.GenerateEvaluationKey(ctx, "<value>", nil)
+    res, err := s.Flags.Environments.GenerateEvaluationKey(ctx, "<value>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -433,12 +440,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `env`                                                               | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `env`                                                                                          | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 

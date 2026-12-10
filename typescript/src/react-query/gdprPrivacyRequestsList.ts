@@ -114,6 +114,7 @@ export function setGdprPrivacyRequestsListData(
       orgId?: string | undefined;
       status?: components.GdprPrivacyRequestStatus | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: GdprPrivacyRequestsListQueryData,
@@ -130,6 +131,7 @@ export function invalidateGdprPrivacyRequestsList(
       orgId?: string | undefined;
       status?: components.GdprPrivacyRequestStatus | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

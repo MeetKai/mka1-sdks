@@ -19,6 +19,7 @@ class ToolPolicySDK(BaseSDK):
         limit: Optional[int] = 100,
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -35,6 +36,7 @@ class ToolPolicySDK(BaseSDK):
         :param limit:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -56,6 +58,7 @@ class ToolPolicySDK(BaseSDK):
             limit=limit,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -128,6 +131,7 @@ class ToolPolicySDK(BaseSDK):
         limit: Optional[int] = 100,
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -144,6 +148,7 @@ class ToolPolicySDK(BaseSDK):
         :param limit:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -165,6 +170,7 @@ class ToolPolicySDK(BaseSDK):
             limit=limit,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -233,6 +239,7 @@ class ToolPolicySDK(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -245,6 +252,7 @@ class ToolPolicySDK(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -262,6 +270,7 @@ class ToolPolicySDK(BaseSDK):
 
         request = models.CountToolApprovalsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -330,6 +339,7 @@ class ToolPolicySDK(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -342,6 +352,7 @@ class ToolPolicySDK(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -359,6 +370,7 @@ class ToolPolicySDK(BaseSDK):
 
         request = models.CountToolApprovalsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -428,6 +440,7 @@ class ToolPolicySDK(BaseSDK):
         *,
         approval_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -441,6 +454,7 @@ class ToolPolicySDK(BaseSDK):
 
         :param approval_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -459,6 +473,7 @@ class ToolPolicySDK(BaseSDK):
         request = models.GetToolApprovalRequest(
             approval_id=approval_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -528,6 +543,7 @@ class ToolPolicySDK(BaseSDK):
         *,
         approval_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -541,6 +557,7 @@ class ToolPolicySDK(BaseSDK):
 
         :param approval_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -559,6 +576,7 @@ class ToolPolicySDK(BaseSDK):
         request = models.GetToolApprovalRequest(
             approval_id=approval_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -629,6 +647,7 @@ class ToolPolicySDK(BaseSDK):
         approval_id: str,
         decision: models.Decision,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         comment: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -644,6 +663,7 @@ class ToolPolicySDK(BaseSDK):
         :param approval_id:
         :param decision: approve lets the caller's continuation run the call; deny lets it only record the denial.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param comment: Why, shown to the requester and recorded in the audit ledger.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -663,6 +683,7 @@ class ToolPolicySDK(BaseSDK):
         request = models.DecideToolApprovalRequest(
             approval_id=approval_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ToolApprovalDecisionRequest(
                 decision=decision,
                 comment=comment,
@@ -740,6 +761,7 @@ class ToolPolicySDK(BaseSDK):
         approval_id: str,
         decision: models.Decision,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         comment: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -755,6 +777,7 @@ class ToolPolicySDK(BaseSDK):
         :param approval_id:
         :param decision: approve lets the caller's continuation run the call; deny lets it only record the denial.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param comment: Why, shown to the requester and recorded in the audit ledger.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -774,6 +797,7 @@ class ToolPolicySDK(BaseSDK):
         request = models.DecideToolApprovalRequest(
             approval_id=approval_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ToolApprovalDecisionRequest(
                 decision=decision,
                 comment=comment,
@@ -849,6 +873,7 @@ class ToolPolicySDK(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -861,6 +886,7 @@ class ToolPolicySDK(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -878,6 +904,7 @@ class ToolPolicySDK(BaseSDK):
 
         request = models.GetToolPolicyRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -946,6 +973,7 @@ class ToolPolicySDK(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -958,6 +986,7 @@ class ToolPolicySDK(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -975,6 +1004,7 @@ class ToolPolicySDK(BaseSDK):
 
         request = models.GetToolPolicyRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

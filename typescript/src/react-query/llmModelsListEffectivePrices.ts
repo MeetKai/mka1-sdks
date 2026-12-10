@@ -106,7 +106,12 @@ export function useLlmModelsListEffectivePricesSuspense(
 
 export function setLlmModelsListEffectivePricesData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: LlmModelsListEffectivePricesQueryData,
 ): LlmModelsListEffectivePricesQueryData | undefined {
   const key = queryKeyLlmModelsListEffectivePrices(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setLlmModelsListEffectivePricesData(
 export function invalidateLlmModelsListEffectivePrices(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

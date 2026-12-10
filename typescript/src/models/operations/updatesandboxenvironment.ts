@@ -15,6 +15,10 @@ export type UpdateSandboxEnvironmentRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   saveEnvironmentRequest: components.SaveEnvironmentRequest;
 };
 
@@ -27,11 +31,13 @@ export const UpdateSandboxEnvironmentRequest$inboundSchema: z.ZodType<
   z.object({
     environment_id: z.number().int(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     SaveEnvironmentRequest: components.SaveEnvironmentRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "environment_id": "environmentId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "SaveEnvironmentRequest": "saveEnvironmentRequest",
     });
   })
@@ -40,6 +46,7 @@ export const UpdateSandboxEnvironmentRequest$inboundSchema: z.ZodType<
 export type UpdateSandboxEnvironmentRequest$Outbound = {
   environment_id: number;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   SaveEnvironmentRequest: components.SaveEnvironmentRequest$Outbound;
 };
 
@@ -52,11 +59,13 @@ export const UpdateSandboxEnvironmentRequest$outboundSchema: z.ZodType<
   z.object({
     environmentId: z.number().int(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     saveEnvironmentRequest: components.SaveEnvironmentRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       environmentId: "environment_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       saveEnvironmentRequest: "SaveEnvironmentRequest",
     });
   })

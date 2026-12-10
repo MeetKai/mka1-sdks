@@ -46,7 +46,7 @@ export function buildLlmEvalsGetErrorAnalysisQuery(
     queryKey: queryKeyLlmEvalsGetErrorAnalysis(
       request.suiteId,
       request.analysisId,
-      { xOnBehalfOf: request.xOnBehalfOf },
+      { xOnBehalfOf: request.xOnBehalfOf, xAppID: request.xAppID },
     ),
     queryFn: async function llmEvalsGetErrorAnalysisQueryFn(
       ctx,
@@ -74,7 +74,7 @@ export function buildLlmEvalsGetErrorAnalysisQuery(
 export function queryKeyLlmEvalsGetErrorAnalysis(
   suiteId: string,
   analysisId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

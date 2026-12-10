@@ -105,7 +105,10 @@ export function setLlmExtractGetSchemaData(
   client: QueryClient,
   queryKeyBase: [
     schemaId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmExtractGetSchemaQueryData,
 ): LlmExtractGetSchemaQueryData | undefined {
@@ -117,7 +120,13 @@ export function setLlmExtractGetSchemaData(
 export function invalidateLlmExtractGetSchema(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [schemaId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      schemaId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

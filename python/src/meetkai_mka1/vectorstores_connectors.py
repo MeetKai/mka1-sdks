@@ -17,6 +17,7 @@ class VectorStoresConnectors(BaseSDK):
             models.CreateVectorStoreConnectorRequestBodyTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -30,6 +31,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -47,6 +49,7 @@ class VectorStoresConnectors(BaseSDK):
 
         request = models.CreateVectorStoreConnectorRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateVectorStoreConnectorRequestBody
             ),
@@ -125,6 +128,7 @@ class VectorStoresConnectors(BaseSDK):
             models.CreateVectorStoreConnectorRequestBodyTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -138,6 +142,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -155,6 +160,7 @@ class VectorStoresConnectors(BaseSDK):
 
         request = models.CreateVectorStoreConnectorRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateVectorStoreConnectorRequestBody
             ),
@@ -233,6 +239,7 @@ class VectorStoresConnectors(BaseSDK):
         after: Optional[str] = None,
         vector_store_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -249,6 +256,7 @@ class VectorStoresConnectors(BaseSDK):
         :param after:
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -270,6 +278,7 @@ class VectorStoresConnectors(BaseSDK):
             after=after,
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -338,6 +347,7 @@ class VectorStoresConnectors(BaseSDK):
         after: Optional[str] = None,
         vector_store_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -354,6 +364,7 @@ class VectorStoresConnectors(BaseSDK):
         :param after:
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -375,6 +386,7 @@ class VectorStoresConnectors(BaseSDK):
             after=after,
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -440,6 +452,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -451,6 +464,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -469,6 +483,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.GetVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -534,6 +549,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -545,6 +561,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -563,6 +580,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.GetVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -628,6 +646,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         credentials: Optional[
             Union[
@@ -652,6 +671,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param credentials: Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
         :param include_patterns:
@@ -676,6 +696,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.UpdateVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateVectorStoreConnectorRequestBody(
                 name=name,
                 credentials=utils.get_pydantic_model(
@@ -758,6 +779,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         credentials: Optional[
             Union[
@@ -782,6 +804,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param credentials: Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
         :param include_patterns:
@@ -806,6 +829,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.UpdateVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateVectorStoreConnectorRequestBody(
                 name=name,
                 credentials=utils.get_pydantic_model(
@@ -888,6 +912,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -901,6 +926,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -919,6 +945,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.DeleteVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -984,6 +1011,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -997,6 +1025,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1015,6 +1044,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.DeleteVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1080,6 +1110,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1093,6 +1124,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1111,6 +1143,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.SyncVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1178,6 +1211,7 @@ class VectorStoresConnectors(BaseSDK):
         *,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1191,6 +1225,7 @@ class VectorStoresConnectors(BaseSDK):
 
         :param connector_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1209,6 +1244,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.SyncVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1277,6 +1313,7 @@ class VectorStoresConnectors(BaseSDK):
         connector_id: str,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1291,6 +1328,7 @@ class VectorStoresConnectors(BaseSDK):
         :param connector_id:
         :param vector_store_id: The store to link. The connector's current files are attached to it at once.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1309,6 +1347,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.LinkVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.LinkVectorStoreConnectorRequestBody(
                 vector_store_id=vector_store_id,
             ),
@@ -1385,6 +1424,7 @@ class VectorStoresConnectors(BaseSDK):
         connector_id: str,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1399,6 +1439,7 @@ class VectorStoresConnectors(BaseSDK):
         :param connector_id:
         :param vector_store_id: The store to link. The connector's current files are attached to it at once.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1417,6 +1458,7 @@ class VectorStoresConnectors(BaseSDK):
         request = models.LinkVectorStoreConnectorRequest(
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.LinkVectorStoreConnectorRequestBody(
                 vector_store_id=vector_store_id,
             ),
@@ -1493,6 +1535,7 @@ class VectorStoresConnectors(BaseSDK):
         connector_id: str,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1507,6 +1550,7 @@ class VectorStoresConnectors(BaseSDK):
         :param connector_id:
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1526,6 +1570,7 @@ class VectorStoresConnectors(BaseSDK):
             connector_id=connector_id,
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1592,6 +1637,7 @@ class VectorStoresConnectors(BaseSDK):
         connector_id: str,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1606,6 +1652,7 @@ class VectorStoresConnectors(BaseSDK):
         :param connector_id:
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1625,6 +1672,7 @@ class VectorStoresConnectors(BaseSDK):
             connector_id=connector_id,
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1693,6 +1741,7 @@ class VectorStoresConnectors(BaseSDK):
         order: Optional[models.ListVectorStoreConnectorRunsOrder] = "desc",
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1707,6 +1756,7 @@ class VectorStoresConnectors(BaseSDK):
         :param order:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1728,6 +1778,7 @@ class VectorStoresConnectors(BaseSDK):
             order=order,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1796,6 +1847,7 @@ class VectorStoresConnectors(BaseSDK):
         order: Optional[models.ListVectorStoreConnectorRunsOrder] = "desc",
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1810,6 +1862,7 @@ class VectorStoresConnectors(BaseSDK):
         :param order:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1831,6 +1884,7 @@ class VectorStoresConnectors(BaseSDK):
             order=order,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1899,6 +1953,7 @@ class VectorStoresConnectors(BaseSDK):
         items_limit: Optional[int] = 100,
         items_after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1913,6 +1968,7 @@ class VectorStoresConnectors(BaseSDK):
         :param items_limit:
         :param items_after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1934,6 +1990,7 @@ class VectorStoresConnectors(BaseSDK):
             items_limit=items_limit,
             items_after=items_after,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2002,6 +2059,7 @@ class VectorStoresConnectors(BaseSDK):
         items_limit: Optional[int] = 100,
         items_after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2016,6 +2074,7 @@ class VectorStoresConnectors(BaseSDK):
         :param items_limit:
         :param items_after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2037,6 +2096,7 @@ class VectorStoresConnectors(BaseSDK):
             items_limit=items_limit,
             items_after=items_after,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2105,6 +2165,7 @@ class VectorStoresConnectors(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models.VectorStoreConnectorObjectStatus] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2121,6 +2182,7 @@ class VectorStoresConnectors(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2142,6 +2204,7 @@ class VectorStoresConnectors(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2212,6 +2275,7 @@ class VectorStoresConnectors(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models.VectorStoreConnectorObjectStatus] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2228,6 +2292,7 @@ class VectorStoresConnectors(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2249,6 +2314,7 @@ class VectorStoresConnectors(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2319,6 +2385,7 @@ class VectorStoresConnectors(BaseSDK):
         limit: Optional[int] = 20,
         cursor: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2335,6 +2402,7 @@ class VectorStoresConnectors(BaseSDK):
         :param limit:
         :param cursor:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2356,6 +2424,7 @@ class VectorStoresConnectors(BaseSDK):
             limit=limit,
             cursor=cursor,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2426,6 +2495,7 @@ class VectorStoresConnectors(BaseSDK):
         limit: Optional[int] = 20,
         cursor: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2442,6 +2512,7 @@ class VectorStoresConnectors(BaseSDK):
         :param limit:
         :param cursor:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2463,6 +2534,7 @@ class VectorStoresConnectors(BaseSDK):
             limit=limit,
             cursor=cursor,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

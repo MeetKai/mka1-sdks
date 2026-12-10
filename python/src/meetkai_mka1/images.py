@@ -14,6 +14,7 @@ class Images(BaseSDK):
         *,
         prompt: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         model: Optional[str] = "auto",
         n: Optional[int] = 1,
         quality: Optional[models.ImageGenerationRequestQuality] = "auto",
@@ -35,6 +36,7 @@ class Images(BaseSDK):
 
         :param prompt: A text description of the desired image(s). The maximum length is 1000 characters.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param model: The model to use for image generation. Defaults to 'auto'.
         :param n: The number of images to generate. Must be between 1 and 10. Defaults to 1.
         :param quality: The quality tier of the generated image. Higher tiers may incur higher latency or cost. 'auto' lets the gateway pick a sensible value per model. 'standard' and 'hd' are accepted as legacy aliases.
@@ -60,6 +62,7 @@ class Images(BaseSDK):
 
         request = models.CreateImageRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ImageGenerationRequest(
                 model=model,
                 prompt=prompt,
@@ -143,6 +146,7 @@ class Images(BaseSDK):
         *,
         prompt: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         model: Optional[str] = "auto",
         n: Optional[int] = 1,
         quality: Optional[models.ImageGenerationRequestQuality] = "auto",
@@ -164,6 +168,7 @@ class Images(BaseSDK):
 
         :param prompt: A text description of the desired image(s). The maximum length is 1000 characters.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param model: The model to use for image generation. Defaults to 'auto'.
         :param n: The number of images to generate. Must be between 1 and 10. Defaults to 1.
         :param quality: The quality tier of the generated image. Higher tiers may incur higher latency or cost. 'auto' lets the gateway pick a sensible value per model. 'standard' and 'hd' are accepted as legacy aliases.
@@ -189,6 +194,7 @@ class Images(BaseSDK):
 
         request = models.CreateImageRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ImageGenerationRequest(
                 model=model,
                 prompt=prompt,

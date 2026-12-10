@@ -103,8 +103,10 @@ func (u *UploadFileRequestBody) GetPurpose() UploadFilePurpose {
 
 type UploadFileRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string               `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        UploadFileRequestBody `request:"mediaType=multipart/form-data"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string               `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   UploadFileRequestBody `request:"mediaType=multipart/form-data"`
 }
 
 func (u *UploadFileRequest) GetXOnBehalfOf() *string {
@@ -112,6 +114,13 @@ func (u *UploadFileRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UploadFileRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UploadFileRequest) GetBody() UploadFileRequestBody {

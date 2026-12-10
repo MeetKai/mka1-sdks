@@ -20,8 +20,10 @@ func (t *TrackingRunsDeleteRequestBody) GetRunID() string {
 
 type TrackingRunsDeleteRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                       `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        TrackingRunsDeleteRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                       `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   TrackingRunsDeleteRequestBody `request:"mediaType=application/json"`
 }
 
 func (t *TrackingRunsDeleteRequest) GetXOnBehalfOf() *string {
@@ -29,6 +31,13 @@ func (t *TrackingRunsDeleteRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
+}
+
+func (t *TrackingRunsDeleteRequest) GetXAppID() *string {
+	if t == nil {
+		return nil
+	}
+	return t.XAppID
 }
 
 func (t *TrackingRunsDeleteRequest) GetBody() TrackingRunsDeleteRequestBody {

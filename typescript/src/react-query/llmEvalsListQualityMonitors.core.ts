@@ -50,6 +50,7 @@ export function buildLlmEvalsListQualityMonitorsQuery(
       targetAgentId: request.targetAgentId,
       targetModel: request.targetModel,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListQualityMonitorsQueryFn(
       ctx,
@@ -82,6 +83,7 @@ export function queryKeyLlmEvalsListQualityMonitors(
     targetAgentId?: string | undefined;
     targetModel?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "listQualityMonitors", parameters];

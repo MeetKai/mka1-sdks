@@ -112,6 +112,7 @@ export function setLlmEvalsListErrorAnalysesData(
       model?: string | undefined;
       suiteVersion?: number | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListErrorAnalysesQueryData,
@@ -130,6 +131,7 @@ export function invalidateLlmEvalsListErrorAnalyses(
         model?: string | undefined;
         suiteVersion?: number | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

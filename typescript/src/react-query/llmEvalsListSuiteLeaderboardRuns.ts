@@ -114,6 +114,7 @@ export function setLlmEvalsListSuiteLeaderboardRunsData(
       model?: string | undefined;
       cursor?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListSuiteLeaderboardRunsQueryData,
@@ -137,6 +138,7 @@ export function invalidateLlmEvalsListSuiteLeaderboardRuns(
         model?: string | undefined;
         cursor?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

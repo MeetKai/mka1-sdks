@@ -50,6 +50,7 @@ export function buildLlmVectorStoresConnectorsListObjectsQuery(
         after: request.after,
         status: request.status,
         xOnBehalfOf: request.xOnBehalfOf,
+        xAppID: request.xAppID,
       },
     ),
     queryFn: async function llmVectorStoresConnectorsListObjectsQueryFn(
@@ -82,6 +83,7 @@ export function queryKeyLlmVectorStoresConnectorsListObjects(
     after?: string | undefined;
     status?: components.VectorStoreConnectorObjectStatus | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

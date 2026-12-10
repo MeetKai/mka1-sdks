@@ -40,6 +40,10 @@ export type ListFilesRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -73,9 +77,11 @@ export const ListFilesRequest$inboundSchema: z.ZodType<
     purpose: QueryParamPurpose$inboundSchema.optional(),
     sha256: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -87,6 +93,7 @@ export type ListFilesRequest$Outbound = {
   purpose?: string | undefined;
   sha256?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -104,9 +111,11 @@ export const ListFilesRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^[0-9a-f]{64}$",
     }).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

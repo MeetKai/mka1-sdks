@@ -100,7 +100,13 @@ export function useComputeServicesGetServiceSuspense(
 
 export function setComputeServicesGetServiceData(
   client: QueryClient,
-  queryKeyBase: [id: string, parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    id: string,
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: ComputeServicesGetServiceQueryData,
 ): ComputeServicesGetServiceQueryData | undefined {
   const key = queryKeyComputeServicesGetService(...queryKeyBase);
@@ -111,7 +117,13 @@ export function setComputeServicesGetServiceData(
 export function invalidateComputeServicesGetService(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [id: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      id: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

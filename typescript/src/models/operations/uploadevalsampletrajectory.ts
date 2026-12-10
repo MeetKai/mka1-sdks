@@ -18,6 +18,10 @@ export type UploadEvalSampleTrajectoryRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   uploadEvalSampleTrajectoryRequest:
     components.UploadEvalSampleTrajectoryRequest;
 };
@@ -34,6 +38,7 @@ export const UploadEvalSampleTrajectoryRequest$inboundSchema: z.ZodType<
     task_id: z.string().optional(),
     model: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     UploadEvalSampleTrajectoryRequest:
       components.UploadEvalSampleTrajectoryRequest$inboundSchema,
   }).transform((v) => {
@@ -42,6 +47,7 @@ export const UploadEvalSampleTrajectoryRequest$inboundSchema: z.ZodType<
       "sample_index": "sampleIndex",
       "task_id": "taskId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "UploadEvalSampleTrajectoryRequest": "uploadEvalSampleTrajectoryRequest",
     });
   })
@@ -53,6 +59,7 @@ export type UploadEvalSampleTrajectoryRequest$Outbound = {
   task_id?: string | undefined;
   model?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   UploadEvalSampleTrajectoryRequest:
     components.UploadEvalSampleTrajectoryRequest$Outbound;
 };
@@ -69,6 +76,7 @@ export const UploadEvalSampleTrajectoryRequest$outboundSchema: z.ZodType<
     taskId: z.string().optional(),
     model: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     uploadEvalSampleTrajectoryRequest:
       components.UploadEvalSampleTrajectoryRequest$outboundSchema,
   }).transform((v) => {
@@ -77,6 +85,7 @@ export const UploadEvalSampleTrajectoryRequest$outboundSchema: z.ZodType<
       sampleIndex: "sample_index",
       taskId: "task_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       uploadEvalSampleTrajectoryRequest: "UploadEvalSampleTrajectoryRequest",
     });
   })

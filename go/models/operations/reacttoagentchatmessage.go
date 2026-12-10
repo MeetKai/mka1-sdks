@@ -40,8 +40,10 @@ type ReactToAgentChatMessageRequest struct {
 	// The agent ID.
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                            `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        ReactToAgentChatMessageRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                            `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   ReactToAgentChatMessageRequestBody `request:"mediaType=application/json"`
 }
 
 func (r *ReactToAgentChatMessageRequest) GetID() string {
@@ -56,6 +58,13 @@ func (r *ReactToAgentChatMessageRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return r.XOnBehalfOf
+}
+
+func (r *ReactToAgentChatMessageRequest) GetXAppID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.XAppID
 }
 
 func (r *ReactToAgentChatMessageRequest) GetBody() ReactToAgentChatMessageRequestBody {

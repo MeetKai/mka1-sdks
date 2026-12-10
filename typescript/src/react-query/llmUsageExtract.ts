@@ -115,6 +115,7 @@ export function setLlmUsageExtractData(
       groupBy?: Array<components.ExtractGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageExtractQueryData,
@@ -140,6 +141,7 @@ export function invalidateLlmUsageExtract(
       groupBy?: Array<components.ExtractGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

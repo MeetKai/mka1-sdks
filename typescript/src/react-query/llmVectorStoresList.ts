@@ -110,6 +110,7 @@ export function setLlmVectorStoresListData(
       after?: string | undefined;
       before?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresListQueryData,
@@ -128,6 +129,7 @@ export function invalidateLlmVectorStoresList(
       after?: string | undefined;
       before?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -38,9 +38,10 @@ func newVectorStores(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hoo
 // Creates a new vector store for storing and searching through document embeddings. With file_ids, two files of the same content in the request are refused with 409 before the store is created.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) Create(ctx context.Context, body components.CreateVectorStoreRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateVectorStoreResponse, error) {
+func (s *VectorStores) Create(ctx context.Context, body components.CreateVectorStoreRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateVectorStoreResponse, error) {
 	request := operations.CreateVectorStoreRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -494,10 +495,11 @@ func (s *VectorStores) List(ctx context.Context, request operations.ListVectorSt
 // Retrieves a vector store by its ID. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) Get(ctx context.Context, vectorStoreID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreResponse, error) {
+func (s *VectorStores) Get(ctx context.Context, vectorStoreID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetVectorStoreResponse, error) {
 	request := operations.GetVectorStoreRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -719,10 +721,11 @@ func (s *VectorStores) Get(ctx context.Context, vectorStoreID string, xOnBehalfO
 // Updates the name, description, expiration policy or metadata of an existing vector store. The embedding model, embedding dimensions, retrieval mode, extraction model and max hops are fixed when a store is created, and chunking is set per attached file: sending any of them returns 400 with a message that says what to do instead (a new store from the same file IDs; re-attaching the file). Unknown fields are rejected the same way. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) Update(ctx context.Context, vectorStoreID string, body components.ModifyVectorStoreRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ModifyVectorStoreResponse, error) {
+func (s *VectorStores) Update(ctx context.Context, vectorStoreID string, body components.ModifyVectorStoreRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ModifyVectorStoreResponse, error) {
 	request := operations.ModifyVectorStoreRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -952,10 +955,11 @@ func (s *VectorStores) Update(ctx context.Context, vectorStoreID string, body co
 // Permanently deletes a vector store and its associated embeddings.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) Delete(ctx context.Context, vectorStoreID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteVectorStoreResponse, error) {
+func (s *VectorStores) Delete(ctx context.Context, vectorStoreID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteVectorStoreResponse, error) {
 	request := operations.DeleteVectorStoreRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -1177,10 +1181,11 @@ func (s *VectorStores) Delete(ctx context.Context, vectorStoreID string, xOnBeha
 // Performs semantic search within a vector store to find the most relevant document chunks for a query. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) Search(ctx context.Context, vectorStoreID string, body components.SearchVectorStoreRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.SearchVectorStoreResponse, error) {
+func (s *VectorStores) Search(ctx context.Context, vectorStoreID string, body components.SearchVectorStoreRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SearchVectorStoreResponse, error) {
 	request := operations.SearchVectorStoreRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -1410,10 +1415,11 @@ func (s *VectorStores) Search(ctx context.Context, vectorStoreID string, body co
 // Adds a file to a vector store for semantic search indexing. Returns 409 when the store already holds a file with the same content (the error names that file; the store indexes each content once), 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) CreateFile(ctx context.Context, vectorStoreID string, body components.CreateVectorStoreFileRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateVectorStoreFileResponse, error) {
+func (s *VectorStores) CreateFile(ctx context.Context, vectorStoreID string, body components.CreateVectorStoreFileRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateVectorStoreFileResponse, error) {
 	request := operations.CreateVectorStoreFileRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -1867,14 +1873,7 @@ func (s *VectorStores) ListFiles(ctx context.Context, request operations.ListVec
 // Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) GetFile(ctx context.Context, vectorStoreID string, fileID string, failedPagesAfter *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreFileResponse, error) {
-	request := operations.GetVectorStoreFileRequest{
-		VectorStoreID:    vectorStoreID,
-		FileID:           fileID,
-		FailedPagesAfter: failedPagesAfter,
-		XOnBehalfOf:      xOnBehalfOf,
-	}
-
+func (s *VectorStores) GetFile(ctx context.Context, request operations.GetVectorStoreFileRequest, opts ...operations.Option) (*operations.GetVectorStoreFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2098,14 +2097,7 @@ func (s *VectorStores) GetFile(ctx context.Context, vectorStoreID string, fileID
 // Updates the metadata attributes attached to a file within a vector store. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) UpdateFile(ctx context.Context, vectorStoreID string, fileID string, body components.UpdateVectorStoreFileAttributesRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateVectorStoreFileAttributesResponse, error) {
-	request := operations.UpdateVectorStoreFileAttributesRequest{
-		VectorStoreID: vectorStoreID,
-		FileID:        fileID,
-		XOnBehalfOf:   xOnBehalfOf,
-		Body:          body,
-	}
-
+func (s *VectorStores) UpdateFile(ctx context.Context, request operations.UpdateVectorStoreFileAttributesRequest, opts ...operations.Option) (*operations.UpdateVectorStoreFileAttributesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2332,11 +2324,12 @@ func (s *VectorStores) UpdateFile(ctx context.Context, vectorStoreID string, fil
 // Removes a file from a vector store and deletes its associated embeddings. If the file is no longer attached but the vector store still holds embeddings for it (for example, left behind by an earlier file deletion), those embeddings are deleted and the request succeeds, provided the file was deleted or you can read it; otherwise, and when there is nothing to remove, returns 404. Returns 409 if the file keeps being added back to the vector store while it is being removed; retrying completes the removal. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) DeleteFile(ctx context.Context, vectorStoreID string, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteVectorStoreFileResponse, error) {
+func (s *VectorStores) DeleteFile(ctx context.Context, vectorStoreID string, fileID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteVectorStoreFileResponse, error) {
 	request := operations.DeleteVectorStoreFileRequest{
 		VectorStoreID: vectorStoreID,
 		FileID:        fileID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -2558,11 +2551,12 @@ func (s *VectorStores) DeleteFile(ctx context.Context, vectorStoreID string, fil
 // Retrieves the complete parsed contents of a file within a vector store. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) GetFileContent(ctx context.Context, vectorStoreID string, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreFileContentResponse, error) {
+func (s *VectorStores) GetFileContent(ctx context.Context, vectorStoreID string, fileID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetVectorStoreFileContentResponse, error) {
 	request := operations.GetVectorStoreFileContentRequest{
 		VectorStoreID: vectorStoreID,
 		FileID:        fileID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -2784,10 +2778,11 @@ func (s *VectorStores) GetFileContent(ctx context.Context, vectorStoreID string,
 // Adds multiple files to a vector store in a single batch operation. A file with the same content as one the store already holds, or as an earlier file in the batch, fails the batch with 409 unless skip_duplicates is set, in which case it is recorded as cancelled with duplicate_file and the rest are attached. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) CreateFileBatch(ctx context.Context, vectorStoreID string, body components.CreateVectorStoreFileBatchRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateVectorStoreFileBatchResponse, error) {
+func (s *VectorStores) CreateFileBatch(ctx context.Context, vectorStoreID string, body components.CreateVectorStoreFileBatchRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateVectorStoreFileBatchResponse, error) {
 	request := operations.CreateVectorStoreFileBatchRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -3017,11 +3012,12 @@ func (s *VectorStores) CreateFileBatch(ctx context.Context, vectorStoreID string
 // Retrieves the status of a specific file batch operation within a vector store. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) GetFileBatch(ctx context.Context, vectorStoreID string, batchID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreFileBatchResponse, error) {
+func (s *VectorStores) GetFileBatch(ctx context.Context, vectorStoreID string, batchID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetVectorStoreFileBatchResponse, error) {
 	request := operations.GetVectorStoreFileBatchRequest{
 		VectorStoreID: vectorStoreID,
 		BatchID:       batchID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -3243,11 +3239,12 @@ func (s *VectorStores) GetFileBatch(ctx context.Context, vectorStoreID string, b
 // Cancels an in-progress file batch operation. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) CancelFileBatch(ctx context.Context, vectorStoreID string, batchID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CancelVectorStoreFileBatchResponse, error) {
+func (s *VectorStores) CancelFileBatch(ctx context.Context, vectorStoreID string, batchID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CancelVectorStoreFileBatchResponse, error) {
 	request := operations.CancelVectorStoreFileBatchRequest{
 		VectorStoreID: vectorStoreID,
 		BatchID:       batchID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -3693,10 +3690,11 @@ func (s *VectorStores) ListFilesInBatch(ctx context.Context, request operations.
 // Lists who holds a role on the vector store: its owner, then its team when that permission is set, then individual principals. Only the store's owner or an admin of its organization can list them (403 otherwise). Admins of the store's organization can always read it and are not listed. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) ListPermissions(ctx context.Context, vectorStoreID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListVectorStorePermissionsResponse, error) {
+func (s *VectorStores) ListPermissions(ctx context.Context, vectorStoreID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListVectorStorePermissionsResponse, error) {
 	request := operations.ListVectorStorePermissionsRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -3918,10 +3916,11 @@ func (s *VectorStores) ListPermissions(ctx context.Context, vectorStoreID string
 // Grants `reader` or `writer` on the vector store to one principal, or to every member of the store's team (`grantee_type: team`), replacing any role that principal already held. Only the store's owner or an admin of its organization can grant (403 otherwise). The owner's role is fixed at creation and cannot be granted or changed. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) CreatePermission(ctx context.Context, vectorStoreID string, body components.CreateVectorStorePermissionRequestUnion, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateVectorStorePermissionResponse, error) {
+func (s *VectorStores) CreatePermission(ctx context.Context, vectorStoreID string, body components.CreateVectorStorePermissionRequestUnion, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateVectorStorePermissionResponse, error) {
 	request := operations.CreateVectorStorePermissionRequest{
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -4151,11 +4150,12 @@ func (s *VectorStores) CreatePermission(ctx context.Context, vectorStoreID strin
 // Returns the role a principal effectively holds on the vector store and where it comes from: `owner`, a permission granted to it (`grant`), the store's `team` permission, or `none`. A principal with `none` can still reach the store as an admin of its organization; that comes from the organization membership the authorization service holds, not from a grant. Only the store's owner or an admin of its organization can retrieve another principal's permission (403 otherwise). Any caller who can read the store can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. For a caller who is neither the owner nor an organization admin that answer is `reader` or `writer`, which is how it learns whether it may write. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) GetPermission(ctx context.Context, vectorStoreID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStorePermissionResponse, error) {
+func (s *VectorStores) GetPermission(ctx context.Context, vectorStoreID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetVectorStorePermissionResponse, error) {
 	request := operations.GetVectorStorePermissionRequest{
 		VectorStoreID: vectorStoreID,
 		UserID:        userID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -4377,11 +4377,12 @@ func (s *VectorStores) GetPermission(ctx context.Context, vectorStoreID string, 
 // Removes every role the principal holds on the vector store, or the `team` permission. Only the store's owner or an admin of its organization can remove permissions (403 otherwise); the owner's own permission cannot be removed. 404 when the principal holds no permission. Returns 410 once the vector store has expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStores) DeletePermission(ctx context.Context, vectorStoreID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteVectorStorePermissionResponse, error) {
+func (s *VectorStores) DeletePermission(ctx context.Context, vectorStoreID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteVectorStorePermissionResponse, error) {
 	request := operations.DeleteVectorStorePermissionRequest{
 		VectorStoreID: vectorStoreID,
 		UserID:        userID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}

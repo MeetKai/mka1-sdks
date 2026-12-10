@@ -14,6 +14,8 @@ type TriggerEvalScheduleRequest struct {
 	ScheduleID string `pathParam:"style=simple,explode=false,name=schedule_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (t *TriggerEvalScheduleRequest) GetScheduleID() string {
@@ -28,6 +30,13 @@ func (t *TriggerEvalScheduleRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
+}
+
+func (t *TriggerEvalScheduleRequest) GetXAppID() *string {
+	if t == nil {
+		return nil
+	}
+	return t.XAppID
 }
 
 type TriggerEvalScheduleStopType string

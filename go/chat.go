@@ -38,9 +38,10 @@ func newChat(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 // If set, this operation will use [Security.BearerAuth] from the global security.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-func (s *Chat) CreateChat(ctx context.Context, body components.OpenAIChatCompletionRequestParams, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateChatCompletionResponse, error) {
+func (s *Chat) CreateChat(ctx context.Context, body components.OpenAIChatCompletionRequestParams, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateChatCompletionResponse, error) {
 	request := operations.CreateChatCompletionRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -286,9 +287,10 @@ func (s *Chat) CreateChat(ctx context.Context, body components.OpenAIChatComplet
 // If set, this operation will use [Security.BearerAuth] from the global security.
 //
 // Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
-func (s *Chat) Stream(ctx context.Context, body components.OpenAIChatCompletionRequestParams, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateChatCompletionStreamResponse, error) {
+func (s *Chat) Stream(ctx context.Context, body components.OpenAIChatCompletionRequestParams, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateChatCompletionStreamResponse, error) {
 	request := operations.CreateChatCompletionStreamRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

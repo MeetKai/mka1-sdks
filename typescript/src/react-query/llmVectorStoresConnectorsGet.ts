@@ -102,7 +102,10 @@ export function setLlmVectorStoresConnectorsGetData(
   client: QueryClient,
   queryKeyBase: [
     connectorId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmVectorStoresConnectorsGetQueryData,
 ): LlmVectorStoresConnectorsGetQueryData | undefined {
@@ -114,7 +117,13 @@ export function setLlmVectorStoresConnectorsGetData(
 export function invalidateLlmVectorStoresConnectorsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [connectorId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      connectorId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

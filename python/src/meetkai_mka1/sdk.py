@@ -135,6 +135,7 @@ class SDK(BaseSDK):
     def __init__(
         self,
         bearer_auth: Optional[Union[Optional[str], Callable[[], Optional[str]]]] = None,
+        app_id: Optional[str] = None,
         server_idx: Optional[int] = None,
         url_params: Optional[Dict[str, str]] = None,
         server_url: Optional[str] = None,
@@ -147,6 +148,7 @@ class SDK(BaseSDK):
         r"""Instantiates the SDK configuring it with the provided parameters.
 
         :param bearer_auth: The bearer_auth required for authentication
+        :param app_id: Configures the app_id parameter for all supported operations
         :param server_idx: The index of the server to use for all methods
         :param server_url: The server URL to use for all methods
         :param url_params: Parameters to optionally template the server URL with
@@ -189,6 +191,10 @@ class SDK(BaseSDK):
             if url_params is not None:
                 server_url = utils.template_url(server_url, url_params)
 
+        _globals = models.internal.Globals(
+            app_id=utils.get_global_from_env(app_id, "APP_ID", str),
+        )
+
         BaseSDK.__init__(
             self,
             SDKConfiguration(
@@ -196,6 +202,7 @@ class SDK(BaseSDK):
                 client_supplied=client_supplied,
                 async_client=async_client,
                 async_client_supplied=async_client_supplied,
+                globals=_globals,
                 security=security,
                 server_url=server_url,
                 server_idx=server_idx,

@@ -115,6 +115,7 @@ export function setLlmEvalsListQualityMonitorsData(
       targetAgentId?: string | undefined;
       targetModel?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListQualityMonitorsQueryData,
@@ -134,6 +135,7 @@ export function invalidateLlmEvalsListQualityMonitors(
       targetAgentId?: string | undefined;
       targetModel?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -113,6 +113,7 @@ export function setAuditVerifyCaseLedgerData(
     parameters: {
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuditVerifyCaseLedgerQueryData,
@@ -130,6 +131,7 @@ export function invalidateAuditVerifyCaseLedger(
       parameters: {
         orgId?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

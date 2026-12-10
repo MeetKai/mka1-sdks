@@ -14,6 +14,8 @@ type ProxyBrowserPortRequestRequest struct {
 	SessionToken optionalnullable.OptionalNullable[string] `queryParam:"style=form,explode=true,name=session_token"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (p *ProxyBrowserPortRequestRequest) GetSessionID() string {
@@ -49,6 +51,13 @@ func (p *ProxyBrowserPortRequestRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return p.XOnBehalfOf
+}
+
+func (p *ProxyBrowserPortRequestRequest) GetXAppID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.XAppID
 }
 
 type ProxyBrowserPortRequestResponse struct {

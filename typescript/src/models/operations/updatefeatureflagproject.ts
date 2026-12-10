@@ -18,6 +18,10 @@ export type UpdateFeatureFlagProjectRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   featureFlagProjectUpdateRequest: components.FeatureFlagProjectUpdateRequest;
 };
 
@@ -30,11 +34,13 @@ export const UpdateFeatureFlagProjectRequest$inboundSchema: z.ZodType<
   z.object({
     project: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     FeatureFlagProjectUpdateRequest:
       components.FeatureFlagProjectUpdateRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "FeatureFlagProjectUpdateRequest": "featureFlagProjectUpdateRequest",
     });
   })
@@ -43,6 +49,7 @@ export const UpdateFeatureFlagProjectRequest$inboundSchema: z.ZodType<
 export type UpdateFeatureFlagProjectRequest$Outbound = {
   project: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   FeatureFlagProjectUpdateRequest:
     components.FeatureFlagProjectUpdateRequest$Outbound;
 };
@@ -58,11 +65,13 @@ export const UpdateFeatureFlagProjectRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^[a-z0-9][a-z0-9-]{0,62}$",
     }),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     featureFlagProjectUpdateRequest:
       components.FeatureFlagProjectUpdateRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       featureFlagProjectUpdateRequest: "FeatureFlagProjectUpdateRequest",
     });
   })

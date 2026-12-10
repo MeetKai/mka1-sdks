@@ -18,6 +18,10 @@ export type ResolveSupportCaseRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   supportCaseResolveRequest?: components.SupportCaseResolveRequest | undefined;
 };
 
@@ -30,12 +34,14 @@ export const ResolveSupportCaseRequest$inboundSchema: z.ZodType<
   z.object({
     case_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     SupportCaseResolveRequest: components
       .SupportCaseResolveRequest$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "case_id": "caseId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "SupportCaseResolveRequest": "supportCaseResolveRequest",
     });
   })
@@ -44,6 +50,7 @@ export const ResolveSupportCaseRequest$inboundSchema: z.ZodType<
 export type ResolveSupportCaseRequest$Outbound = {
   case_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   SupportCaseResolveRequest?:
     | components.SupportCaseResolveRequest$Outbound
     | undefined;
@@ -58,12 +65,14 @@ export const ResolveSupportCaseRequest$outboundSchema: z.ZodType<
   z.object({
     caseId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     supportCaseResolveRequest: components
       .SupportCaseResolveRequest$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       caseId: "case_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       supportCaseResolveRequest: "SupportCaseResolveRequest",
     });
   })

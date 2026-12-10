@@ -15,6 +15,10 @@ export type ConversationsItemsDeleteRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -27,11 +31,13 @@ export const ConversationsItemsDeleteRequest$inboundSchema: z.ZodType<
     conversation_id: z.string(),
     item_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "conversation_id": "conversationId",
       "item_id": "itemId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -40,6 +46,7 @@ export type ConversationsItemsDeleteRequest$Outbound = {
   conversation_id: string;
   item_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -52,11 +59,13 @@ export const ConversationsItemsDeleteRequest$outboundSchema: z.ZodType<
     conversationId: z.string(),
     itemId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       conversationId: "conversation_id",
       itemId: "item_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

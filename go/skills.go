@@ -35,9 +35,10 @@ func newSkills(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // Create a new skill by uploading files. The uploaded files must include a SKILL.md manifest. Accepts multipart form data with individual files or a single zip archive.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) Create(ctx context.Context, body operations.CreateSkillRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSkillResponse, error) {
+func (s *Skills) Create(ctx context.Context, body operations.CreateSkillRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSkillResponse, error) {
 	request := operations.CreateSkillRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -267,14 +268,7 @@ func (s *Skills) Create(ctx context.Context, body operations.CreateSkillRequestB
 // Returns a paginated list of skills.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) List(ctx context.Context, after *string, limit *int64, order *operations.ListSkillsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSkillsResponse, error) {
-	request := operations.ListSkillsRequest{
-		After:       after,
-		Limit:       limit,
-		Order:       order,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *Skills) List(ctx context.Context, request operations.ListSkillsRequest, opts ...operations.Option) (*operations.ListSkillsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -498,10 +492,11 @@ func (s *Skills) List(ctx context.Context, after *string, limit *int64, order *o
 // Returns information about a specific skill.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) Get(ctx context.Context, skillID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSkillResponse, error) {
+func (s *Skills) Get(ctx context.Context, skillID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSkillResponse, error) {
 	request := operations.GetSkillRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -723,10 +718,11 @@ func (s *Skills) Get(ctx context.Context, skillID string, xOnBehalfOf *string, o
 // Update the default version pointer for a skill.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) Update(ctx context.Context, skillID string, body components.SkillUpdateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateSkillResponse, error) {
+func (s *Skills) Update(ctx context.Context, skillID string, body components.SkillUpdateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateSkillResponse, error) {
 	request := operations.UpdateSkillRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -956,10 +952,11 @@ func (s *Skills) Update(ctx context.Context, skillID string, body components.Ski
 // Delete a skill and all its versions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) Delete(ctx context.Context, skillID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteSkillResponse, error) {
+func (s *Skills) Delete(ctx context.Context, skillID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteSkillResponse, error) {
 	request := operations.DeleteSkillRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1181,10 +1178,11 @@ func (s *Skills) Delete(ctx context.Context, skillID string, xOnBehalfOf *string
 // Download the zip bundle for a skill's default version.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) Content(ctx context.Context, skillID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSkillContentResponse, error) {
+func (s *Skills) Content(ctx context.Context, skillID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSkillContentResponse, error) {
 	request := operations.GetSkillContentRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1407,10 +1405,11 @@ func (s *Skills) Content(ctx context.Context, skillID string, xOnBehalfOf *strin
 // Create a new immutable version of a skill by uploading files. The uploaded files must include a SKILL.md manifest.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) CreateVersion(ctx context.Context, skillID string, body operations.CreateSkillVersionRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSkillVersionResponse, error) {
+func (s *Skills) CreateVersion(ctx context.Context, skillID string, body operations.CreateSkillVersionRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSkillVersionResponse, error) {
 	request := operations.CreateSkillVersionRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1864,11 +1863,12 @@ func (s *Skills) ListVersions(ctx context.Context, request operations.ListSkillV
 // Returns information about a specific skill version.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) GetVersion(ctx context.Context, skillID string, version string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSkillVersionResponse, error) {
+func (s *Skills) GetVersion(ctx context.Context, skillID string, version string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSkillVersionResponse, error) {
 	request := operations.GetSkillVersionRequest{
 		SkillID:     skillID,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2090,11 +2090,12 @@ func (s *Skills) GetVersion(ctx context.Context, skillID string, version string,
 // Delete a specific version of a skill.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) DeleteVersion(ctx context.Context, skillID string, version string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteSkillVersionResponse, error) {
+func (s *Skills) DeleteVersion(ctx context.Context, skillID string, version string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteSkillVersionResponse, error) {
 	request := operations.DeleteSkillVersionRequest{
 		SkillID:     skillID,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2316,11 +2317,12 @@ func (s *Skills) DeleteVersion(ctx context.Context, skillID string, version stri
 // Download the zip bundle for a specific skill version.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) VersionContent(ctx context.Context, skillID string, version string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSkillVersionContentResponse, error) {
+func (s *Skills) VersionContent(ctx context.Context, skillID string, version string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSkillVersionContentResponse, error) {
 	request := operations.GetSkillVersionContentRequest{
 		SkillID:     skillID,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2543,9 +2545,10 @@ func (s *Skills) VersionContent(ctx context.Context, skillID string, version str
 // Returns the list of preconfigured skills that ship with the gateway. These can be referenced in shell tool definitions as { type: 'preconfigured', name: '...' }.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) ListPreconfigured(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListPreconfiguredSkillsResponse, error) {
+func (s *Skills) ListPreconfigured(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListPreconfiguredSkillsResponse, error) {
 	request := operations.ListPreconfiguredSkillsRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2767,10 +2770,11 @@ func (s *Skills) ListPreconfigured(ctx context.Context, xOnBehalfOf *string, opt
 // Lists who holds a role on the skill: its owner, then its team when that permission is set, then individual principals. Only the skill's owner or an admin of its organization can list them (403 otherwise). Admins of the skill's organization can always read it and are not listed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) ListPermissions(ctx context.Context, skillID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSkillPermissionsResponse, error) {
+func (s *Skills) ListPermissions(ctx context.Context, skillID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListSkillPermissionsResponse, error) {
 	request := operations.ListSkillPermissionsRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2992,10 +2996,11 @@ func (s *Skills) ListPermissions(ctx context.Context, skillID string, xOnBehalfO
 // Grants `reader` or `writer` on the skill to one principal, or to every member of the skill's team (`grantee_type: team`), replacing any role that principal already held. Only the skill's owner or an admin of its organization can grant (403 otherwise). The owner's role is fixed at creation and cannot be granted or changed. The `user_id` is not checked against a directory: an id that names no member of the organization is stored as an end-user id, so a mistyped id is accepted and listed until it is removed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) CreatePermission(ctx context.Context, skillID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSkillPermissionResponse, error) {
+func (s *Skills) CreatePermission(ctx context.Context, skillID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSkillPermissionResponse, error) {
 	request := operations.CreateSkillPermissionRequest{
 		SkillID:     skillID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -3225,11 +3230,12 @@ func (s *Skills) CreatePermission(ctx context.Context, skillID string, body comp
 // Returns the role a principal effectively holds on the skill and where it comes from: `owner`, a permission granted to it (`grant`), the skill's `team` permission, or `none`. A principal with `none` can still reach the skill as an admin of its organization; that comes from the organization membership the authorization service holds, not from a grant. Only the skill's owner or an admin of its organization can retrieve another principal's permission (403 otherwise). Any caller who can read the skill can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. For a caller who is neither the owner nor an organization admin that answer is `reader` or `writer`, which is how it learns whether it may write.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) GetPermission(ctx context.Context, skillID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSkillPermissionResponse, error) {
+func (s *Skills) GetPermission(ctx context.Context, skillID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSkillPermissionResponse, error) {
 	request := operations.GetSkillPermissionRequest{
 		SkillID:     skillID,
 		UserID:      userID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -3451,11 +3457,12 @@ func (s *Skills) GetPermission(ctx context.Context, skillID string, userID strin
 // Removes every role the principal holds on the skill, or the `team` permission. Only the skill's owner or an admin of its organization can remove permissions (403 otherwise); the owner's own permission cannot be removed. 404 when the principal holds no permission.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Skills) DeletePermission(ctx context.Context, skillID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteSkillPermissionResponse, error) {
+func (s *Skills) DeletePermission(ctx context.Context, skillID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteSkillPermissionResponse, error) {
 	request := operations.DeleteSkillPermissionRequest{
 		SkillID:     skillID,
 		UserID:      userID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -20,6 +20,10 @@ export type DeleteMemoryEntryRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   deleteMemoryEntryRequest?: components.DeleteMemoryEntryRequest | undefined;
 };
 
@@ -34,6 +38,7 @@ export const DeleteMemoryEntryRequest$inboundSchema: z.ZodType<
     entry_id: z.string(),
     if_match: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     DeleteMemoryEntryRequest: components.DeleteMemoryEntryRequest$inboundSchema
       .optional(),
   }).transform((v) => {
@@ -42,6 +47,7 @@ export const DeleteMemoryEntryRequest$inboundSchema: z.ZodType<
       "entry_id": "entryId",
       "if_match": "ifMatch",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "DeleteMemoryEntryRequest": "deleteMemoryEntryRequest",
     });
   })
@@ -52,6 +58,7 @@ export type DeleteMemoryEntryRequest$Outbound = {
   entry_id: string;
   if_match?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   DeleteMemoryEntryRequest?:
     | components.DeleteMemoryEntryRequest$Outbound
     | undefined;
@@ -70,6 +77,7 @@ export const DeleteMemoryEntryRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^[a-f0-9]{64}$",
     }).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     deleteMemoryEntryRequest: components.DeleteMemoryEntryRequest$outboundSchema
       .optional(),
   }).transform((v) => {
@@ -78,6 +86,7 @@ export const DeleteMemoryEntryRequest$outboundSchema: z.ZodType<
       entryId: "entry_id",
       ifMatch: "if_match",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       deleteMemoryEntryRequest: "DeleteMemoryEntryRequest",
     });
   })

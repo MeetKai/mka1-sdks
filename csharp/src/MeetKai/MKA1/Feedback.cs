@@ -34,6 +34,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -45,6 +46,7 @@ namespace MeetKai.MKA1
         public Task<CreateCompletionFeedbackResponse> CreateCompletionFeedbackAsync(
             CreateFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -79,6 +81,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -90,6 +93,7 @@ namespace MeetKai.MKA1
         public Task<GetCompletionFeedbackResponse> GetCompletionFeedbackAsync(
             string id,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -104,6 +108,7 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdateCompletionFeedbackRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -116,6 +121,7 @@ namespace MeetKai.MKA1
             string id,
             UpdateCompletionFeedbackRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -129,6 +135,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="BatchGetFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="BatchGetCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -140,6 +147,7 @@ namespace MeetKai.MKA1
         public Task<BatchGetCompletionFeedbackResponse> BatchGetCompletionFeedbackAsync(
             BatchGetFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -153,6 +161,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -164,6 +173,7 @@ namespace MeetKai.MKA1
         public Task<CreateResponseFeedbackResponse> CreateResponseFeedbackAsync(
             CreateFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -198,6 +208,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -209,6 +220,7 @@ namespace MeetKai.MKA1
         public Task<GetResponseFeedbackResponse> GetResponseFeedbackAsync(
             string id,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -223,6 +235,7 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdateResponseFeedbackRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -235,6 +248,7 @@ namespace MeetKai.MKA1
             string id,
             UpdateResponseFeedbackRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -248,6 +262,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="BatchGetFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="BatchGetResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -259,6 +274,7 @@ namespace MeetKai.MKA1
         public Task<BatchGetResponseFeedbackResponse> BatchGetResponseFeedbackAsync(
             BatchGetFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -410,6 +426,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -421,6 +438,7 @@ namespace MeetKai.MKA1
         public async Task<CreateCompletionFeedbackResponse> CreateCompletionFeedbackAsync(
             CreateFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -430,6 +448,7 @@ namespace MeetKai.MKA1
             var request = new CreateCompletionFeedbackRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -724,6 +743,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -735,6 +755,7 @@ namespace MeetKai.MKA1
         public async Task<GetCompletionFeedbackResponse> GetCompletionFeedbackAsync(
             string id,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -744,6 +765,7 @@ namespace MeetKai.MKA1
             var request = new GetCompletionFeedbackRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -884,6 +906,7 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdateCompletionFeedbackRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -896,6 +919,7 @@ namespace MeetKai.MKA1
             string id,
             UpdateCompletionFeedbackRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -907,6 +931,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1052,6 +1077,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="BatchGetFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="BatchGetCompletionFeedbackResponse"/> response envelope when completed.</returns>
@@ -1063,6 +1089,7 @@ namespace MeetKai.MKA1
         public async Task<BatchGetCompletionFeedbackResponse> BatchGetCompletionFeedbackAsync(
             BatchGetFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1072,6 +1099,7 @@ namespace MeetKai.MKA1
             var request = new BatchGetCompletionFeedbackRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1217,6 +1245,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -1228,6 +1257,7 @@ namespace MeetKai.MKA1
         public async Task<CreateResponseFeedbackResponse> CreateResponseFeedbackAsync(
             CreateFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1237,6 +1267,7 @@ namespace MeetKai.MKA1
             var request = new CreateResponseFeedbackRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1531,6 +1562,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -1542,6 +1574,7 @@ namespace MeetKai.MKA1
         public async Task<GetResponseFeedbackResponse> GetResponseFeedbackAsync(
             string id,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1551,6 +1584,7 @@ namespace MeetKai.MKA1
             var request = new GetResponseFeedbackRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1691,6 +1725,7 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdateResponseFeedbackRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -1703,6 +1738,7 @@ namespace MeetKai.MKA1
             string id,
             UpdateResponseFeedbackRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1714,6 +1750,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1859,6 +1896,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="BatchGetFeedbackRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="BatchGetResponseFeedbackResponse"/> response envelope when completed.</returns>
@@ -1870,6 +1908,7 @@ namespace MeetKai.MKA1
         public async Task<BatchGetResponseFeedbackResponse> BatchGetResponseFeedbackAsync(
             BatchGetFeedbackRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1879,6 +1918,7 @@ namespace MeetKai.MKA1
             var request = new BatchGetResponseFeedbackRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

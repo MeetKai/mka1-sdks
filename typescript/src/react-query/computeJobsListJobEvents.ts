@@ -108,6 +108,7 @@ export function setComputeJobsListJobEventsData(
       limit?: number | undefined;
       order?: components.ComputeOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: ComputeJobsListJobEventsQueryData,
@@ -127,6 +128,7 @@ export function invalidateComputeJobsListJobEvents(
         limit?: number | undefined;
         order?: components.ComputeOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

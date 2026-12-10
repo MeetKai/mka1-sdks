@@ -127,6 +127,7 @@ export function setAuthOrgsListInvitationHistoryData(
       query?: string | undefined;
       invitationId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuthOrgsListInvitationHistoryQueryData,
@@ -148,6 +149,7 @@ export function invalidateAuthOrgsListInvitationHistory(
         query?: string | undefined;
         invitationId?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

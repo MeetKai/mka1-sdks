@@ -101,7 +101,10 @@ export function setFlagsProjectsGetData(
   client: QueryClient,
   queryKeyBase: [
     project: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: FlagsProjectsGetQueryData,
 ): FlagsProjectsGetQueryData | undefined {
@@ -113,7 +116,13 @@ export function setFlagsProjectsGetData(
 export function invalidateFlagsProjectsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [project: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      project: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

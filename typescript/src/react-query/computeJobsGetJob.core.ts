@@ -43,6 +43,7 @@ export function buildComputeJobsGetJobQuery(
   return {
     queryKey: queryKeyComputeJobsGetJob(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeJobsGetJobQueryFn(
       ctx,
@@ -69,7 +70,7 @@ export function buildComputeJobsGetJobQuery(
 
 export function queryKeyComputeJobsGetJob(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Jobs", "getJob", id, parameters];
 }

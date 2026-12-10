@@ -45,6 +45,7 @@ export function buildLlmEvalsGetQualityMonitorQuery(
   return {
     queryKey: queryKeyLlmEvalsGetQualityMonitor(request.monitorId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsGetQualityMonitorQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmEvalsGetQualityMonitorQuery(
 
 export function queryKeyLlmEvalsGetQualityMonitor(
   monitorId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "getQualityMonitor", monitorId, parameters];
 }

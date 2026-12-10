@@ -43,6 +43,7 @@ export function buildLlmSkillsContentQuery(
   return {
     queryKey: queryKeyLlmSkillsContent(request.skillId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmSkillsContentQueryFn(
       ctx,
@@ -69,7 +70,7 @@ export function buildLlmSkillsContentQuery(
 
 export function queryKeyLlmSkillsContent(
   skillId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "skills", "content", skillId, parameters];
 }

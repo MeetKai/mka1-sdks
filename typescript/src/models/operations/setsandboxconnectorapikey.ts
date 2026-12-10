@@ -15,6 +15,10 @@ export type SetSandboxConnectorApiKeyRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   setConnectorApiKeyRequest: components.SetConnectorApiKeyRequest;
 };
 
@@ -27,12 +31,14 @@ export const SetSandboxConnectorApiKeyRequest$inboundSchema: z.ZodType<
   z.object({
     connector_key: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     SetConnectorApiKeyRequest:
       components.SetConnectorApiKeyRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "connector_key": "connectorKey",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "SetConnectorApiKeyRequest": "setConnectorApiKeyRequest",
     });
   })
@@ -41,6 +47,7 @@ export const SetSandboxConnectorApiKeyRequest$inboundSchema: z.ZodType<
 export type SetSandboxConnectorApiKeyRequest$Outbound = {
   connector_key: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   SetConnectorApiKeyRequest: components.SetConnectorApiKeyRequest$Outbound;
 };
 
@@ -53,12 +60,14 @@ export const SetSandboxConnectorApiKeyRequest$outboundSchema: z.ZodType<
   z.object({
     connectorKey: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     setConnectorApiKeyRequest:
       components.SetConnectorApiKeyRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       connectorKey: "connector_key",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       setConnectorApiKeyRequest: "SetConnectorApiKeyRequest",
     });
   })

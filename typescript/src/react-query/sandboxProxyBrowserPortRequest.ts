@@ -115,6 +115,7 @@ export function setSandboxProxyBrowserPortRequestData(
     parameters: {
       sessionToken?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: SandboxProxyBrowserPortRequestQueryData,
@@ -137,6 +138,7 @@ export function invalidateSandboxProxyBrowserPortRequest(
       parameters: {
         sessionToken?: string | null | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

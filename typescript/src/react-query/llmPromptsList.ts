@@ -103,6 +103,7 @@ export function setLlmPromptsListData(
       after?: string | undefined;
       order?: operations.ListPromptsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmPromptsListQueryData,
@@ -120,6 +121,7 @@ export function invalidateLlmPromptsList(
       after?: string | undefined;
       order?: operations.ListPromptsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

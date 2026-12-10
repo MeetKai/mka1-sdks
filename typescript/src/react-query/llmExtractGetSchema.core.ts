@@ -44,6 +44,7 @@ export function buildLlmExtractGetSchemaQuery(
   return {
     queryKey: queryKeyLlmExtractGetSchema(request.schemaId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmExtractGetSchemaQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmExtractGetSchemaQuery(
 
 export function queryKeyLlmExtractGetSchema(
   schemaId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "extract", "getSchema", schemaId, parameters];
 }

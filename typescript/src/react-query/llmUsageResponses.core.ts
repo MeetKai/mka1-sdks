@@ -57,6 +57,7 @@ export function buildLlmUsageResponsesQuery(
       models: request.models,
       background: request.background,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageResponsesQueryFn(
       ctx,
@@ -96,6 +97,7 @@ export function queryKeyLlmUsageResponses(
     models?: Array<string> | undefined;
     background?: boolean | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "responses", parameters];

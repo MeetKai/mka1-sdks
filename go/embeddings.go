@@ -35,9 +35,10 @@ func newEmbeddings(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks
 // Returns a list of available embedding models with their limits. Use this endpoint to discover which models are available and their constraints (batch size, input length) before making embedding requests.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Embeddings) ListModels(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEmbeddingModelsResponse, error) {
+func (s *Embeddings) ListModels(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListEmbeddingModelsResponse, error) {
 	request := operations.ListEmbeddingModelsRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -259,9 +260,10 @@ func (s *Embeddings) ListModels(ctx context.Context, xOnBehalfOf *string, opts .
 // Generates vector embeddings for single or multiple text inputs. Returns floating-point vectors along with token usage statistics.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Embeddings) Embed(ctx context.Context, body components.EmbeddingsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.EmbedResponse, error) {
+func (s *Embeddings) Embed(ctx context.Context, body components.EmbeddingsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.EmbedResponse, error) {
 	request := operations.EmbedRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

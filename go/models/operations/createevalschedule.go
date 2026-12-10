@@ -12,8 +12,10 @@ import (
 
 type CreateEvalScheduleRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                              `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.CreateEvalScheduleRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                              `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.CreateEvalScheduleRequest `request:"mediaType=application/json"`
 }
 
 func (c *CreateEvalScheduleRequest) GetXOnBehalfOf() *string {
@@ -21,6 +23,13 @@ func (c *CreateEvalScheduleRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
+}
+
+func (c *CreateEvalScheduleRequest) GetXAppID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.XAppID
 }
 
 func (c *CreateEvalScheduleRequest) GetBody() components.CreateEvalScheduleRequest {

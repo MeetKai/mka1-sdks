@@ -15,6 +15,10 @@ export type CreateAgentHelperRunRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createHelperRunRequest: components.CreateHelperRunRequest;
 };
 
@@ -27,11 +31,13 @@ export const CreateAgentHelperRunRequest$inboundSchema: z.ZodType<
   z.object({
     agent_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     CreateHelperRunRequest: components.CreateHelperRunRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "agent_id": "agentId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "CreateHelperRunRequest": "createHelperRunRequest",
     });
   })
@@ -40,6 +46,7 @@ export const CreateAgentHelperRunRequest$inboundSchema: z.ZodType<
 export type CreateAgentHelperRunRequest$Outbound = {
   agent_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateHelperRunRequest: components.CreateHelperRunRequest$Outbound;
 };
 
@@ -52,11 +59,13 @@ export const CreateAgentHelperRunRequest$outboundSchema: z.ZodType<
   z.object({
     agentId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     createHelperRunRequest: components.CreateHelperRunRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       agentId: "agent_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       createHelperRunRequest: "CreateHelperRunRequest",
     });
   })

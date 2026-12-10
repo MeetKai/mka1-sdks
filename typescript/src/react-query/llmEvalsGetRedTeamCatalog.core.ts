@@ -45,6 +45,7 @@ export function buildLlmEvalsGetRedTeamCatalogQuery(
   return {
     queryKey: queryKeyLlmEvalsGetRedTeamCatalog({
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsGetRedTeamCatalogQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmEvalsGetRedTeamCatalogQuery(
 }
 
 export function queryKeyLlmEvalsGetRedTeamCatalog(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "getRedTeamCatalog", parameters];
 }

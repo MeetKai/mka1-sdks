@@ -16,6 +16,10 @@ export type GetSessionUrlRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -29,11 +33,13 @@ export const GetSessionUrlRequest$inboundSchema: z.ZodType<
     session_token: z.nullable(z.string()).optional(),
     port: z.nullable(z.number().int()).optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "session_id": "sessionId",
       "session_token": "sessionToken",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -43,6 +49,7 @@ export type GetSessionUrlRequest$Outbound = {
   session_token?: string | null | undefined;
   port?: number | null | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -56,11 +63,13 @@ export const GetSessionUrlRequest$outboundSchema: z.ZodType<
     sessionToken: z.nullable(z.string()).optional(),
     port: z.nullable(z.number().int()).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionId: "session_id",
       sessionToken: "session_token",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

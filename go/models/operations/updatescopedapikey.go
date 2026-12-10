@@ -81,8 +81,10 @@ func (u *UpdateScopedAPIKeyRequestBody) GetExpiresAt() optionalnullable.Optional
 
 type UpdateScopedAPIKeyRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                        `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        *UpdateScopedAPIKeyRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                        `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   *UpdateScopedAPIKeyRequestBody `request:"mediaType=application/json"`
 }
 
 func (u UpdateScopedAPIKeyRequest) MarshalJSON() ([]byte, error) {
@@ -101,6 +103,13 @@ func (u *UpdateScopedAPIKeyRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateScopedAPIKeyRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateScopedAPIKeyRequest) GetBody() *UpdateScopedAPIKeyRequestBody {

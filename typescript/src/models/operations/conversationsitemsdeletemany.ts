@@ -21,6 +21,10 @@ export type ConversationsItemsDeleteManyRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   requestBody: ConversationsItemsDeleteManyRequestBody;
 };
 
@@ -93,6 +97,7 @@ export const ConversationsItemsDeleteManyRequest$inboundSchema: z.ZodType<
   z.object({
     conversation_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() =>
       ConversationsItemsDeleteManyRequestBody$inboundSchema
     ),
@@ -100,6 +105,7 @@ export const ConversationsItemsDeleteManyRequest$inboundSchema: z.ZodType<
     return remap$(v, {
       "conversation_id": "conversationId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -108,6 +114,7 @@ export const ConversationsItemsDeleteManyRequest$inboundSchema: z.ZodType<
 export type ConversationsItemsDeleteManyRequest$Outbound = {
   conversation_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RequestBody: ConversationsItemsDeleteManyRequestBody$Outbound;
 };
 
@@ -120,6 +127,7 @@ export const ConversationsItemsDeleteManyRequest$outboundSchema: z.ZodType<
   z.object({
     conversationId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     requestBody: z.lazy(() =>
       ConversationsItemsDeleteManyRequestBody$outboundSchema
     ),
@@ -127,6 +135,7 @@ export const ConversationsItemsDeleteManyRequest$outboundSchema: z.ZodType<
     return remap$(v, {
       conversationId: "conversation_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

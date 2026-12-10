@@ -61,8 +61,10 @@ func (u *UpdateExtractSchemaRequestBody) GetMetadata() map[string]any {
 type UpdateExtractSchemaRequest struct {
 	SchemaID string `pathParam:"style=simple,explode=false,name=schema_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                        `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        UpdateExtractSchemaRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                        `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   UpdateExtractSchemaRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateExtractSchemaRequest) GetSchemaID() string {
@@ -77,6 +79,13 @@ func (u *UpdateExtractSchemaRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateExtractSchemaRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateExtractSchemaRequest) GetBody() UpdateExtractSchemaRequestBody {

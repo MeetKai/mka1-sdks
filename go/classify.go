@@ -35,9 +35,10 @@ func newClassify(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.H
 // Classifies text content into one of the provided predefined labels.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Classify) Classify(ctx context.Context, body components.ClassificationRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ClassifyTextResponse, error) {
+func (s *Classify) Classify(ctx context.Context, body components.ClassificationRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ClassifyTextResponse, error) {
 	request := operations.ClassifyTextRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

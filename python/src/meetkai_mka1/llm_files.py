@@ -53,6 +53,7 @@ class LlmFiles(BaseSDK):
         file: Union[models.UploadFileFile, models.UploadFileFileTypedDict],
         purpose: models.UploadFilePurpose,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -67,6 +68,7 @@ class LlmFiles(BaseSDK):
         :param file: The file to upload. Multipart file parts must include a nonblank filename; the lowercase WHATWG placeholder filename \"blob\" is treated as missing.
         :param purpose: The intended purpose of the file
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -84,6 +86,7 @@ class LlmFiles(BaseSDK):
 
         request = models.UploadFileRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UploadFileRequestBody(
                 file=utils.get_pydantic_model(file, models.UploadFileFile),
                 purpose=purpose,
@@ -161,6 +164,7 @@ class LlmFiles(BaseSDK):
         file: Union[models.UploadFileFile, models.UploadFileFileTypedDict],
         purpose: models.UploadFilePurpose,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -175,6 +179,7 @@ class LlmFiles(BaseSDK):
         :param file: The file to upload. Multipart file parts must include a nonblank filename; the lowercase WHATWG placeholder filename \"blob\" is treated as missing.
         :param purpose: The intended purpose of the file
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -192,6 +197,7 @@ class LlmFiles(BaseSDK):
 
         request = models.UploadFileRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UploadFileRequestBody(
                 file=utils.get_pydantic_model(file, models.UploadFileFile),
                 purpose=purpose,
@@ -272,6 +278,7 @@ class LlmFiles(BaseSDK):
         purpose: Optional[models.ListFilesPurpose] = None,
         sha256: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -289,6 +296,7 @@ class LlmFiles(BaseSDK):
         :param purpose:
         :param sha256:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -311,6 +319,7 @@ class LlmFiles(BaseSDK):
             purpose=purpose,
             sha256=sha256,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -384,6 +393,7 @@ class LlmFiles(BaseSDK):
         purpose: Optional[models.ListFilesPurpose] = None,
         sha256: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -401,6 +411,7 @@ class LlmFiles(BaseSDK):
         :param purpose:
         :param sha256:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -423,6 +434,7 @@ class LlmFiles(BaseSDK):
             purpose=purpose,
             sha256=sha256,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -492,6 +504,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -505,6 +518,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -523,6 +537,7 @@ class LlmFiles(BaseSDK):
         request = models.GetFileRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -592,6 +607,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -605,6 +621,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -623,6 +640,7 @@ class LlmFiles(BaseSDK):
         request = models.GetFileRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -692,6 +710,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -705,6 +724,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -723,6 +743,7 @@ class LlmFiles(BaseSDK):
         request = models.DeleteFileRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -792,6 +813,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -805,6 +827,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -823,6 +846,7 @@ class LlmFiles(BaseSDK):
         request = models.DeleteFileRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -892,6 +916,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ContentAcceptEnum] = None,
@@ -906,6 +931,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -925,6 +951,7 @@ class LlmFiles(BaseSDK):
         request = models.GetFileContentRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1099,6 +1126,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ContentAcceptEnum] = None,
@@ -1113,6 +1141,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1132,6 +1161,7 @@ class LlmFiles(BaseSDK):
         request = models.GetFileContentRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1306,6 +1336,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1319,6 +1350,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1337,6 +1369,7 @@ class LlmFiles(BaseSDK):
         request = models.ListFilePermissionsRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1406,6 +1439,7 @@ class LlmFiles(BaseSDK):
         *,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1419,6 +1453,7 @@ class LlmFiles(BaseSDK):
 
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1437,6 +1472,7 @@ class LlmFiles(BaseSDK):
         request = models.ListFilePermissionsRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1510,6 +1546,7 @@ class LlmFiles(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1524,6 +1561,7 @@ class LlmFiles(BaseSDK):
         :param file_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1542,6 +1580,7 @@ class LlmFiles(BaseSDK):
         request = models.CreateFilePermissionRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -1625,6 +1664,7 @@ class LlmFiles(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1639,6 +1679,7 @@ class LlmFiles(BaseSDK):
         :param file_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1657,6 +1698,7 @@ class LlmFiles(BaseSDK):
         request = models.CreateFilePermissionRequest(
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -1737,6 +1779,7 @@ class LlmFiles(BaseSDK):
         file_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1751,6 +1794,7 @@ class LlmFiles(BaseSDK):
         :param file_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1770,6 +1814,7 @@ class LlmFiles(BaseSDK):
             file_id=file_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1840,6 +1885,7 @@ class LlmFiles(BaseSDK):
         file_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1854,6 +1900,7 @@ class LlmFiles(BaseSDK):
         :param file_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1873,6 +1920,7 @@ class LlmFiles(BaseSDK):
             file_id=file_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1943,6 +1991,7 @@ class LlmFiles(BaseSDK):
         file_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1957,6 +2006,7 @@ class LlmFiles(BaseSDK):
         :param file_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1976,6 +2026,7 @@ class LlmFiles(BaseSDK):
             file_id=file_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2046,6 +2097,7 @@ class LlmFiles(BaseSDK):
         file_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2060,6 +2112,7 @@ class LlmFiles(BaseSDK):
         :param file_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2079,6 +2132,7 @@ class LlmFiles(BaseSDK):
             file_id=file_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

@@ -46,6 +46,7 @@ export function buildAuditExportCaseQuery(
       format: request.format,
       orgId: request.orgId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function auditExportCaseQueryFn(
       ctx,
@@ -76,6 +77,7 @@ export function queryKeyAuditExportCase(
     format?: operations.QueryParamFormat | undefined;
     orgId?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "exportCase", responseId, parameters];

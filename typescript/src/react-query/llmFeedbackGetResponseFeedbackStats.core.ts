@@ -50,6 +50,7 @@ export function buildLlmFeedbackGetResponseFeedbackStatsQuery(
       agentId: request.agentId,
       groupBy: request.groupBy,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmFeedbackGetResponseFeedbackStatsQueryFn(
       ctx,
@@ -82,6 +83,7 @@ export function queryKeyLlmFeedbackGetResponseFeedbackStats(
     agentId?: string | undefined;
     groupBy?: operations.GroupBy | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "feedback", "getResponseFeedbackStats", parameters];

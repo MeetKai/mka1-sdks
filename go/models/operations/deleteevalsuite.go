@@ -11,6 +11,8 @@ type DeleteEvalSuiteRequest struct {
 	SuiteID string `pathParam:"style=simple,explode=false,name=suite_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (d *DeleteEvalSuiteRequest) GetSuiteID() string {
@@ -25,6 +27,13 @@ func (d *DeleteEvalSuiteRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
+}
+
+func (d *DeleteEvalSuiteRequest) GetXAppID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.XAppID
 }
 
 type DeleteEvalSuiteResponse struct {

@@ -112,6 +112,7 @@ export function setLlmPromptsListVersionsData(
       limit?: number | undefined;
       order?: operations.ListPromptVersionsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmPromptsListVersionsQueryData,
@@ -130,6 +131,7 @@ export function invalidateLlmPromptsListVersions(
         limit?: number | undefined;
         order?: operations.ListPromptVersionsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

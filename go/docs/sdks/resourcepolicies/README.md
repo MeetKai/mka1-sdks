@@ -31,7 +31,11 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.ResourcePolicies.Get(ctx, operations.GetTenantResourcePolicyScopeTeam, "<id>", "<id>", nil)
+    res, err := s.Sandbox.ResourcePolicies.Get(ctx, operations.GetTenantResourcePolicyRequest{
+        Scope: operations.GetTenantResourcePolicyScopeTeam,
+        ExpectedOrganizationID: "<id>",
+        ExpectedTeamID: "<id>",
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -43,14 +47,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
-| `scope`                                                                                            | [operations.GetTenantResourcePolicyScope](../../models/operations/gettenantresourcepolicyscope.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `expectedOrganizationID`                                                                           | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `expectedTeamID`                                                                                   | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
-| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `request`                                                                                              | [operations.GetTenantResourcePolicyRequest](../../models/operations/gettenantresourcepolicyrequest.md) | :heavy_check_mark:                                                                                     | The request object to use for the request.                                                             |
+| `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
 
 ### Response
 

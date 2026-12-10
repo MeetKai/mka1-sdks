@@ -42,6 +42,7 @@ export function buildReposGetQuery(
   return {
     queryKey: queryKeyReposGet(request.org, request.name, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function reposGetQueryFn(ctx): Promise<ReposGetQueryData> {
       const sig = combineSignals(
@@ -67,7 +68,7 @@ export function buildReposGetQuery(
 export function queryKeyReposGet(
   org: string,
   name: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "repos", "get", org, name, parameters];
 }

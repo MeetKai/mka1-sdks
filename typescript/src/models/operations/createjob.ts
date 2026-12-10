@@ -15,6 +15,10 @@ export type CreateJobRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   computeJobCreate: components.ComputeJobCreate;
 };
 
@@ -31,11 +35,13 @@ export const CreateJobRequest$inboundSchema: z.ZodType<
   z.object({
     "Idempotency-Key": z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ComputeJobCreate: components.ComputeJobCreate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "Idempotency-Key": "idempotencyKey",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ComputeJobCreate": "computeJobCreate",
     });
   })
@@ -44,6 +50,7 @@ export const CreateJobRequest$inboundSchema: z.ZodType<
 export type CreateJobRequest$Outbound = {
   "Idempotency-Key": string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ComputeJobCreate: components.ComputeJobCreate$Outbound;
 };
 
@@ -56,11 +63,13 @@ export const CreateJobRequest$outboundSchema: z.ZodType<
   z.object({
     idempotencyKey: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     computeJobCreate: components.ComputeJobCreate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       idempotencyKey: "Idempotency-Key",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       computeJobCreate: "ComputeJobCreate",
     });
   })

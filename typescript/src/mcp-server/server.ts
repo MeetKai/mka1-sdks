@@ -666,15 +666,17 @@ export function createMCPServer(deps: {
   scopes?: MCPScope[] | undefined;
   serverURL?: string | undefined;
   bearerAuth?: SDKOptions["bearerAuth"] | undefined;
+  appId?: SDKOptions["appId"] | undefined;
   serverIdx?: SDKOptions["serverIdx"] | undefined;
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.67.0",
+    version: "0.68.0",
   });
 
   const client = new SDKCore({
     bearerAuth: deps.bearerAuth,
+    appId: deps.appId,
     serverURL: deps.serverURL,
     serverIdx: deps.serverIdx,
   });

@@ -45,6 +45,7 @@ export function buildLlmEmbeddingsListModelsQuery(
   return {
     queryKey: queryKeyLlmEmbeddingsListModels({
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEmbeddingsListModelsQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmEmbeddingsListModelsQuery(
 }
 
 export function queryKeyLlmEmbeddingsListModels(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "embeddings", "listModels", parameters];
 }

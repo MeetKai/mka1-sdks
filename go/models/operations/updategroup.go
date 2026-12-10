@@ -22,8 +22,10 @@ type UpdateGroupRequest struct {
 	OrgID   string `pathParam:"style=simple,explode=false,name=orgId"`
 	GroupID string `pathParam:"style=simple,explode=false,name=groupId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        UpdateGroupRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   UpdateGroupRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateGroupRequest) GetOrgID() string {
@@ -45,6 +47,13 @@ func (u *UpdateGroupRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateGroupRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateGroupRequest) GetBody() UpdateGroupRequestBody {

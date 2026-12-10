@@ -47,9 +47,10 @@ func newSandbox(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Create a sandbox session and return its public session metadata, session token, and provider. Set `session_kind` to `browser` to start a browser-backed session instead of a standard command/code sandbox. Set `queue_if_full` to `true` to queue the request instead of failing when runner capacity is temporarily unavailable. It does not queue requests for session kinds the deployment does not support. Browser sessions require a Firecracker-backed deployment; standard-only deployments reject them immediately with `browser_sessions_not_enabled`. An optional caller `network_policy` restricts outbound hostnames and is intersected with the organization, team and operator policies. An empty allowlist denies outbound access.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) Create(ctx context.Context, body components.CreateSessionRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSessionResponse, error) {
+func (s *Sandbox) Create(ctx context.Context, body components.CreateSessionRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSessionResponse, error) {
 	request := operations.CreateSessionRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -308,10 +309,11 @@ func (s *Sandbox) Create(ctx context.Context, body components.CreateSessionReque
 // List sandbox sessions visible to the authenticated caller.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) List(ctx context.Context, sessionKey optionalnullable.OptionalNullable[string], xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSessionsResponse, error) {
+func (s *Sandbox) List(ctx context.Context, sessionKey optionalnullable.OptionalNullable[string], xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListSessionsResponse, error) {
 	request := operations.ListSessionsRequest{
 		SessionKey:  sessionKey,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -562,10 +564,11 @@ func (s *Sandbox) List(ctx context.Context, sessionKey optionalnullable.Optional
 // Return the current state, configuration, and resource allocation for a sandbox session.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) Get(ctx context.Context, sessionID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSessionResponse, error) {
+func (s *Sandbox) Get(ctx context.Context, sessionID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSessionResponse, error) {
 	request := operations.GetSessionRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1280,11 +1283,12 @@ func (s *Sandbox) SetPricing(ctx context.Context, request components.SandboxPric
 // Return the public gateway URL for a browser session's Chrome DevTools Protocol endpoint. Playwright can use this HTTP endpoint directly. For clients that require a WebSocket endpoint, request `json/version` and use its rewritten `webSocketDebuggerUrl`. Insert subpaths before the query string; for example, use `/ports/9222/json/version?session_token=...`. Send the same MKA1 API-key authorization header on the HTTP and WebSocket requests. Standard sessions do not expose a public URL; use the command, code, and workspace operations instead.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) GetBrowserURL(ctx context.Context, sessionID string, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, opts ...operations.Option) (*operations.GetBrowserSessionURLResponse, error) {
+func (s *Sandbox) GetBrowserURL(ctx context.Context, sessionID string, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetBrowserSessionURLResponse, error) {
 	request := operations.GetBrowserSessionURLRequest{
 		SessionID:    sessionID,
 		SessionToken: sessionToken,
 		XOnBehalfOf:  xOnBehalfOf,
+		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -1539,14 +1543,7 @@ func (s *Sandbox) GetBrowserURL(ctx context.Context, sessionID string, sessionTo
 // If set, this operation will use [Security.BearerAuth] from the global security.
 //
 // Deprecated: Use sandbox.getBrowserUrl instead.. Use GetBrowserURL instead.
-func (s *Sandbox) GetURL(ctx context.Context, sessionID string, sessionToken optionalnullable.OptionalNullable[string], port optionalnullable.OptionalNullable[int64], xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSessionURLResponse, error) {
-	request := operations.GetSessionURLRequest{
-		SessionID:    sessionID,
-		SessionToken: sessionToken,
-		Port:         port,
-		XOnBehalfOf:  xOnBehalfOf,
-	}
-
+func (s *Sandbox) GetURL(ctx context.Context, request operations.GetSessionURLRequest, opts ...operations.Option) (*operations.GetSessionURLResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2046,10 +2043,11 @@ func (s *Sandbox) ProxyBrowserPortRequest(ctx context.Context, request operation
 // Run a command in the session workspace and return stdout, stderr, exit code, and changed files.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) RunCommand(ctx context.Context, sessionID string, body components.CommandRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.RunCommandResponse, error) {
+func (s *Sandbox) RunCommand(ctx context.Context, sessionID string, body components.CommandRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RunCommandResponse, error) {
 	request := operations.RunCommandRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2304,10 +2302,11 @@ func (s *Sandbox) RunCommand(ctx context.Context, sessionID string, body compone
 // Execute source code in the session workspace using a supported runtime and return the execution result.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) RunCode(ctx context.Context, sessionID string, body components.CodeRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.RunCodeResponse, error) {
+func (s *Sandbox) RunCode(ctx context.Context, sessionID string, body components.CodeRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RunCodeResponse, error) {
 	request := operations.RunCodeRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2562,10 +2561,11 @@ func (s *Sandbox) RunCode(ctx context.Context, sessionID string, body components
 // Stop a sandbox session and release the backing sandbox resources.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) Terminate(ctx context.Context, sessionID string, body components.TerminateSessionRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.TerminateSessionResponse, error) {
+func (s *Sandbox) Terminate(ctx context.Context, sessionID string, body components.TerminateSessionRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TerminateSessionResponse, error) {
 	request := operations.TerminateSessionRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2820,11 +2820,12 @@ func (s *Sandbox) Terminate(ctx context.Context, sessionID string, body componen
 // List files currently stored in the session workspace, including paths, sizes, and etags.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) GetWorkspace(ctx context.Context, sessionID string, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, opts ...operations.Option) (*operations.GetWorkspaceResponse, error) {
+func (s *Sandbox) GetWorkspace(ctx context.Context, sessionID string, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetWorkspaceResponse, error) {
 	request := operations.GetWorkspaceRequest{
 		SessionID:    sessionID,
 		SessionToken: sessionToken,
 		XOnBehalfOf:  xOnBehalfOf,
+		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -3075,14 +3076,7 @@ func (s *Sandbox) GetWorkspace(ctx context.Context, sessionID string, sessionTok
 // Download raw bytes from a file in the session workspace.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) DownloadFile(ctx context.Context, sessionID string, filePath string, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, opts ...operations.Option) (*operations.DownloadWorkspaceFileResponse, error) {
-	request := operations.DownloadWorkspaceFileRequest{
-		SessionID:    sessionID,
-		FilePath:     filePath,
-		SessionToken: sessionToken,
-		XOnBehalfOf:  xOnBehalfOf,
-	}
-
+func (s *Sandbox) DownloadFile(ctx context.Context, request operations.DownloadWorkspaceFileRequest, opts ...operations.Option) (*operations.DownloadWorkspaceFileResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -3588,14 +3582,7 @@ func (s *Sandbox) UploadFile(ctx context.Context, request operations.UploadWorks
 // Download a zip archive containing the selected workspace paths.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) DownloadArchive(ctx context.Context, sessionID string, body components.WorkspaceArchiveRequest, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, opts ...operations.Option) (*operations.DownloadWorkspaceArchiveResponse, error) {
-	request := operations.DownloadWorkspaceArchiveRequest{
-		SessionID:    sessionID,
-		SessionToken: sessionToken,
-		XOnBehalfOf:  xOnBehalfOf,
-		Body:         body,
-	}
-
+func (s *Sandbox) DownloadArchive(ctx context.Context, request operations.DownloadWorkspaceArchiveRequest, opts ...operations.Option) (*operations.DownloadWorkspaceArchiveResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -3852,14 +3839,7 @@ func (s *Sandbox) DownloadArchive(ctx context.Context, sessionID string, body co
 // Upload a zip archive and extract its files into the session workspace.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Sandbox) UploadArchive(ctx context.Context, sessionID string, sessionToken optionalnullable.OptionalNullable[string], xOnBehalfOf *string, body *any, opts ...operations.Option) (*operations.UploadWorkspaceArchiveResponse, error) {
-	request := operations.UploadWorkspaceArchiveRequest{
-		SessionID:    sessionID,
-		SessionToken: sessionToken,
-		XOnBehalfOf:  xOnBehalfOf,
-		Body:         body,
-	}
-
+func (s *Sandbox) UploadArchive(ctx context.Context, request operations.UploadWorkspaceArchiveRequest, opts ...operations.Option) (*operations.UploadWorkspaceArchiveResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

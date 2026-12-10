@@ -34,14 +34,7 @@ func newResourcePolicies(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks 
 // Read organization or team resource limits for standard sandbox sessions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ResourcePolicies) Get(ctx context.Context, scope operations.GetTenantResourcePolicyScope, expectedOrganizationID string, expectedTeamID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetTenantResourcePolicyResponse, error) {
-	request := operations.GetTenantResourcePolicyRequest{
-		Scope:                  scope,
-		ExpectedOrganizationID: expectedOrganizationID,
-		ExpectedTeamID:         expectedTeamID,
-		XOnBehalfOf:            xOnBehalfOf,
-	}
-
+func (s *ResourcePolicies) Get(ctx context.Context, request operations.GetTenantResourcePolicyRequest, opts ...operations.Option) (*operations.GetTenantResourcePolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

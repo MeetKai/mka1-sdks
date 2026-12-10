@@ -44,6 +44,7 @@ export function buildAuthClusterListInvitesQuery(
   return {
     queryKey: queryKeyAuthClusterListInvites({
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authClusterListInvitesQueryFn(
       ctx,
@@ -69,7 +70,7 @@ export function buildAuthClusterListInvitesQuery(
 }
 
 export function queryKeyAuthClusterListInvites(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "cluster", "listInvites", parameters];
 }

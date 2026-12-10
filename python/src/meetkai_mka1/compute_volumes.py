@@ -16,6 +16,7 @@ class ComputeVolumes(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -31,6 +32,7 @@ class ComputeVolumes(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -51,6 +53,7 @@ class ComputeVolumes(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -124,6 +127,7 @@ class ComputeVolumes(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -139,6 +143,7 @@ class ComputeVolumes(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -159,6 +164,7 @@ class ComputeVolumes(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -231,6 +237,7 @@ class ComputeVolumes(BaseSDK):
         idempotency_key: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         data: Optional[
             Union[
                 Iterable[models.ComputeVolumeDataInput],
@@ -253,6 +260,7 @@ class ComputeVolumes(BaseSDK):
         :param idempotency_key:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param data: Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry.
         :param placement: Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
         :param size_gb: The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
@@ -274,6 +282,7 @@ class ComputeVolumes(BaseSDK):
         request = models.CreateStandaloneVolumeRequest(
             idempotency_key=idempotency_key,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeStandaloneVolumeCreate(
                 data=utils.get_pydantic_model(
                     data, Optional[List[models.ComputeVolumeDataInput]]
@@ -359,6 +368,7 @@ class ComputeVolumes(BaseSDK):
         idempotency_key: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         data: Optional[
             Union[
                 Iterable[models.ComputeVolumeDataInput],
@@ -381,6 +391,7 @@ class ComputeVolumes(BaseSDK):
         :param idempotency_key:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param data: Repositories downloaded into the volume once, before it becomes ready. Each entry needs its own path. Entries on the organization's repositories are read with a short-lived token for the creating credential, which must carry read:repos; other sources are fetched anonymously. A failed download fails the volume, naming the entry; create a new volume to retry.
         :param placement: Where a volume lives for its whole life: one backend, in one of the regions GET /catalog/providers lists for that backend's volumes.
         :param size_gb: The size of a volume on a backend whose volumes are sized, within the bounds GET /catalog/providers lists; the volume never holds more. Refused with 422 unsupported_configuration on a backend whose volumes are elastic.
@@ -402,6 +413,7 @@ class ComputeVolumes(BaseSDK):
         request = models.CreateStandaloneVolumeRequest(
             idempotency_key=idempotency_key,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeStandaloneVolumeCreate(
                 data=utils.get_pydantic_model(
                     data, Optional[List[models.ComputeVolumeDataInput]]
@@ -486,6 +498,7 @@ class ComputeVolumes(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -499,6 +512,7 @@ class ComputeVolumes(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -517,6 +531,7 @@ class ComputeVolumes(BaseSDK):
         request = models.DeleteStandaloneVolumeRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -588,6 +603,7 @@ class ComputeVolumes(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -601,6 +617,7 @@ class ComputeVolumes(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -619,6 +636,7 @@ class ComputeVolumes(BaseSDK):
         request = models.DeleteStandaloneVolumeRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -690,6 +708,7 @@ class ComputeVolumes(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -701,6 +720,7 @@ class ComputeVolumes(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -719,6 +739,7 @@ class ComputeVolumes(BaseSDK):
         request = models.GetStandaloneVolumeRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -790,6 +811,7 @@ class ComputeVolumes(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -801,6 +823,7 @@ class ComputeVolumes(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -819,6 +842,7 @@ class ComputeVolumes(BaseSDK):
         request = models.GetStandaloneVolumeRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -893,6 +917,7 @@ class ComputeVolumes(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -907,6 +932,7 @@ class ComputeVolumes(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -928,6 +954,7 @@ class ComputeVolumes(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1004,6 +1031,7 @@ class ComputeVolumes(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1018,6 +1046,7 @@ class ComputeVolumes(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1039,6 +1068,7 @@ class ComputeVolumes(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

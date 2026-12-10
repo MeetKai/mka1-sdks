@@ -55,6 +55,14 @@ WithSecuritySource configures the SDK to invoke the provided function on each me
 mka1.WithSecuritySource(/* ... */)
 ```
 
+### WithAppID
+
+WithAppID allows setting the AppID parameter for all supported operations.
+
+```go
+mka1.WithAppID(/* ... */)
+```
+
 ### WithRetryConfig
 
 WithRetryConfig allows setting the default retry configuration used by the SDK for all supported operations.

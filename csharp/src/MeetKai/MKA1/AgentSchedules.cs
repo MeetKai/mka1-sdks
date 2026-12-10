@@ -60,6 +60,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateAgentScheduleRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -73,6 +74,7 @@ namespace MeetKai.MKA1
             string agentId,
             Types.Components.CreateAgentScheduleRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -86,6 +88,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -99,6 +102,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -109,24 +113,18 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="agentId">Description not available.</param>
-        /// <param name="scheduleId">Description not available.</param>
-        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateAgentScheduleRequest"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateAgentScheduleRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentScheduleResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="agentId"/>, <paramref name="scheduleId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 404 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateAgentScheduleResponse> UpdateAgentScheduleAsync(
-            string agentId,
-            string scheduleId,
-            Types.Components.UpdateAgentScheduleRequest body,
-            string? xOnBehalfOf = null,
+            Types.Requests.UpdateAgentScheduleRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -140,6 +138,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -153,6 +152,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -166,6 +166,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PauseAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -179,6 +180,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -192,6 +194,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ResumeAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -205,6 +208,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -413,6 +417,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateAgentScheduleRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -426,6 +431,7 @@ namespace MeetKai.MKA1
             string agentId,
             Types.Components.CreateAgentScheduleRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -437,6 +443,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -632,6 +639,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -645,6 +653,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -656,6 +665,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -817,38 +827,23 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="agentId">Description not available.</param>
-        /// <param name="scheduleId">Description not available.</param>
-        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateAgentScheduleRequest"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateAgentScheduleRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentScheduleResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="agentId"/>, <paramref name="scheduleId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 404 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateAgentScheduleResponse> UpdateAgentScheduleAsync(
-            string agentId,
-            string scheduleId,
-            Types.Components.UpdateAgentScheduleRequest body,
-            string? xOnBehalfOf = null,
+            Types.Requests.UpdateAgentScheduleRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (agentId == null) throw new ArgumentNullException(nameof(agentId));
-            if (scheduleId == null) throw new ArgumentNullException(nameof(scheduleId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new Types.Requests.UpdateAgentScheduleRequest() {
-                AgentId = agentId,
-                ScheduleId = scheduleId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/{agent_id}/schedules/{schedule_id}", request, null);
@@ -1043,6 +1038,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -1056,6 +1052,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1067,6 +1064,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1231,6 +1229,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PauseAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -1244,6 +1243,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1255,6 +1255,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1419,6 +1420,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ResumeAgentScheduleResponse"/> response envelope when completed.</returns>
@@ -1432,6 +1434,7 @@ namespace MeetKai.MKA1
             string agentId,
             string scheduleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1443,6 +1446,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

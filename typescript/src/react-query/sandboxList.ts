@@ -103,6 +103,7 @@ export function setSandboxListData(
     parameters: {
       sessionKey?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: SandboxListQueryData,
@@ -118,6 +119,7 @@ export function invalidateSandboxList(
     [parameters: {
       sessionKey?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

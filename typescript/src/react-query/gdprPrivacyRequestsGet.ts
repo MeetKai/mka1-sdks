@@ -107,6 +107,7 @@ export function setGdprPrivacyRequestsGetData(
     parameters: {
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: GdprPrivacyRequestsGetQueryData,
@@ -124,6 +125,7 @@ export function invalidateGdprPrivacyRequestsGet(
       parameters: {
         orgId?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

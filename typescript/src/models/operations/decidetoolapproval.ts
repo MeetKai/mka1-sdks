@@ -15,6 +15,10 @@ export type DecideToolApprovalRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   toolApprovalDecisionRequest: components.ToolApprovalDecisionRequest;
 };
 
@@ -27,12 +31,14 @@ export const DecideToolApprovalRequest$inboundSchema: z.ZodType<
   z.object({
     approval_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ToolApprovalDecisionRequest:
       components.ToolApprovalDecisionRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "approval_id": "approvalId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ToolApprovalDecisionRequest": "toolApprovalDecisionRequest",
     });
   })
@@ -41,6 +47,7 @@ export const DecideToolApprovalRequest$inboundSchema: z.ZodType<
 export type DecideToolApprovalRequest$Outbound = {
   approval_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ToolApprovalDecisionRequest: components.ToolApprovalDecisionRequest$Outbound;
 };
 
@@ -53,12 +60,14 @@ export const DecideToolApprovalRequest$outboundSchema: z.ZodType<
   z.object({
     approvalId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     toolApprovalDecisionRequest:
       components.ToolApprovalDecisionRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       approvalId: "approval_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       toolApprovalDecisionRequest: "ToolApprovalDecisionRequest",
     });
   })

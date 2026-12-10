@@ -106,7 +106,12 @@ export function useLlmEvalsListBuiltinEvaluatorsSuspense(
 
 export function setLlmEvalsListBuiltinEvaluatorsData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: LlmEvalsListBuiltinEvaluatorsQueryData,
 ): LlmEvalsListBuiltinEvaluatorsQueryData | undefined {
   const key = queryKeyLlmEvalsListBuiltinEvaluators(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setLlmEvalsListBuiltinEvaluatorsData(
 export function invalidateLlmEvalsListBuiltinEvaluators(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

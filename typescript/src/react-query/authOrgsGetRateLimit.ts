@@ -110,7 +110,10 @@ export function setAuthOrgsGetRateLimitData(
   client: QueryClient,
   queryKeyBase: [
     orgId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AuthOrgsGetRateLimitQueryData,
 ): AuthOrgsGetRateLimitQueryData | undefined {
@@ -122,7 +125,13 @@ export function setAuthOrgsGetRateLimitData(
 export function invalidateAuthOrgsGetRateLimit(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [orgId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      orgId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

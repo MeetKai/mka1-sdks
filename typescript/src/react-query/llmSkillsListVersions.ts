@@ -113,6 +113,7 @@ export function setLlmSkillsListVersionsData(
       limit?: number | undefined;
       order?: operations.ListSkillVersionsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmSkillsListVersionsQueryData,
@@ -132,6 +133,7 @@ export function invalidateLlmSkillsListVersions(
         limit?: number | undefined;
         order?: operations.ListSkillVersionsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

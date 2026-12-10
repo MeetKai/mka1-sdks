@@ -15,6 +15,10 @@ export type UpdateSecretRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   updateSecretRequest: components.UpdateSecretRequest;
 };
 
@@ -27,11 +31,13 @@ export const UpdateSecretRequest$inboundSchema: z.ZodType<
   z.object({
     secret_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     UpdateSecretRequest: components.UpdateSecretRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "secret_id": "secretId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "UpdateSecretRequest": "updateSecretRequest",
     });
   })
@@ -40,6 +46,7 @@ export const UpdateSecretRequest$inboundSchema: z.ZodType<
 export type UpdateSecretRequest$Outbound = {
   secret_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   UpdateSecretRequest: components.UpdateSecretRequest$Outbound;
 };
 
@@ -52,11 +59,13 @@ export const UpdateSecretRequest$outboundSchema: z.ZodType<
   z.object({
     secretId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     updateSecretRequest: components.UpdateSecretRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       secretId: "secret_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       updateSecretRequest: "UpdateSecretRequest",
     });
   })

@@ -111,6 +111,7 @@ export function setGdprOrgExportsListData(
       orgId?: string | undefined;
       scope?: components.GdprExportScope | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: GdprOrgExportsListQueryData,
@@ -127,6 +128,7 @@ export function invalidateGdprOrgExportsList(
       orgId?: string | undefined;
       scope?: components.GdprExportScope | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

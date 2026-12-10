@@ -16,6 +16,7 @@ class ComputeJobs(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -29,6 +30,7 @@ class ComputeJobs(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -49,6 +51,7 @@ class ComputeJobs(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -122,6 +125,7 @@ class ComputeJobs(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -135,6 +139,7 @@ class ComputeJobs(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -155,6 +160,7 @@ class ComputeJobs(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -232,6 +238,7 @@ class ComputeJobs(BaseSDK):
         ],
         placement: Union[models.ComputePlacement, models.ComputePlacementTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         access: Optional[
             Union[models.ComputeAccessCreate, models.ComputeAccessCreateTypedDict]
         ] = None,
@@ -259,6 +266,7 @@ class ComputeJobs(BaseSDK):
         :param container:
         :param placement: Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param access:
         :param limits:
         :param name:
@@ -281,6 +289,7 @@ class ComputeJobs(BaseSDK):
         request = models.CreateJobRequest(
             idempotency_key=idempotency_key,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeJobCreate(
                 access=utils.get_pydantic_model(
                     access, Optional[models.ComputeAccessCreate]
@@ -376,6 +385,7 @@ class ComputeJobs(BaseSDK):
         ],
         placement: Union[models.ComputePlacement, models.ComputePlacementTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         access: Optional[
             Union[models.ComputeAccessCreate, models.ComputeAccessCreateTypedDict]
         ] = None,
@@ -403,6 +413,7 @@ class ComputeJobs(BaseSDK):
         :param container:
         :param placement: Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param access:
         :param limits:
         :param name:
@@ -425,6 +436,7 @@ class ComputeJobs(BaseSDK):
         request = models.CreateJobRequest(
             idempotency_key=idempotency_key,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeJobCreate(
                 access=utils.get_pydantic_model(
                     access, Optional[models.ComputeAccessCreate]
@@ -514,6 +526,7 @@ class ComputeJobs(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -525,6 +538,7 @@ class ComputeJobs(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -543,6 +557,7 @@ class ComputeJobs(BaseSDK):
         request = models.GetJobRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -614,6 +629,7 @@ class ComputeJobs(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -625,6 +641,7 @@ class ComputeJobs(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -643,6 +660,7 @@ class ComputeJobs(BaseSDK):
         request = models.GetJobRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -717,6 +735,7 @@ class ComputeJobs(BaseSDK):
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -731,6 +750,7 @@ class ComputeJobs(BaseSDK):
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -752,6 +772,7 @@ class ComputeJobs(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -826,6 +847,7 @@ class ComputeJobs(BaseSDK):
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -840,6 +862,7 @@ class ComputeJobs(BaseSDK):
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -861,6 +884,7 @@ class ComputeJobs(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -936,6 +960,7 @@ class ComputeJobs(BaseSDK):
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -951,6 +976,7 @@ class ComputeJobs(BaseSDK):
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -973,6 +999,7 @@ class ComputeJobs(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1048,6 +1075,7 @@ class ComputeJobs(BaseSDK):
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1063,6 +1091,7 @@ class ComputeJobs(BaseSDK):
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1085,6 +1114,7 @@ class ComputeJobs(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1160,6 +1190,7 @@ class ComputeJobs(BaseSDK):
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1175,6 +1206,7 @@ class ComputeJobs(BaseSDK):
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1197,6 +1229,7 @@ class ComputeJobs(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1272,6 +1305,7 @@ class ComputeJobs(BaseSDK):
         limit: Optional[int] = 50,
         order: Optional[models.ComputeOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1287,6 +1321,7 @@ class ComputeJobs(BaseSDK):
         :param limit:
         :param order: asc pages oldest-first (default); desc pages newest-first. A cursor is only valid within a traversal that keeps the same order.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1309,6 +1344,7 @@ class ComputeJobs(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1380,6 +1416,7 @@ class ComputeJobs(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1391,6 +1428,7 @@ class ComputeJobs(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1409,6 +1447,7 @@ class ComputeJobs(BaseSDK):
         request = models.TerminateJobRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1480,6 +1519,7 @@ class ComputeJobs(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1491,6 +1531,7 @@ class ComputeJobs(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1509,6 +1550,7 @@ class ComputeJobs(BaseSDK):
         request = models.TerminateJobRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

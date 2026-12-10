@@ -103,6 +103,7 @@ export function setLlmSkillsListData(
       limit?: number | undefined;
       order?: operations.ListSkillsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmSkillsListQueryData,
@@ -120,6 +121,7 @@ export function invalidateLlmSkillsList(
       limit?: number | undefined;
       order?: operations.ListSkillsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

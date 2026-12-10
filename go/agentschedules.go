@@ -285,10 +285,11 @@ func (s *AgentSchedules) ListAgentSchedules(ctx context.Context, request operati
 // Creates a Temporal-backed one-time, interval, or cron schedule that starts normal saved agent runs.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentSchedules) CreateAgentSchedule(ctx context.Context, agentID string, body components.CreateAgentScheduleRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentScheduleResponse, error) {
+func (s *AgentSchedules) CreateAgentSchedule(ctx context.Context, agentID string, body components.CreateAgentScheduleRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAgentScheduleResponse, error) {
 	request := operations.CreateAgentScheduleRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -571,11 +572,12 @@ func (s *AgentSchedules) CreateAgentSchedule(ctx context.Context, agentID string
 // GetAgentSchedule - Retrieve an agent schedule
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentSchedules) GetAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAgentScheduleResponse, error) {
+func (s *AgentSchedules) GetAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAgentScheduleResponse, error) {
 	request := operations.GetAgentScheduleRequest{
 		AgentID:     agentID,
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -823,14 +825,7 @@ func (s *AgentSchedules) GetAgentSchedule(ctx context.Context, agentID string, s
 // UpdateAgentSchedule - Update an agent schedule
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentSchedules) UpdateAgentSchedule(ctx context.Context, agentID string, scheduleID string, body components.UpdateAgentScheduleRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateAgentScheduleResponse, error) {
-	request := operations.UpdateAgentScheduleRequest{
-		AgentID:     agentID,
-		ScheduleID:  scheduleID,
-		XOnBehalfOf: xOnBehalfOf,
-		Body:        body,
-	}
-
+func (s *AgentSchedules) UpdateAgentSchedule(ctx context.Context, request operations.UpdateAgentScheduleRequest, opts ...operations.Option) (*operations.UpdateAgentScheduleResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1110,11 +1105,12 @@ func (s *AgentSchedules) UpdateAgentSchedule(ctx context.Context, agentID string
 // DeleteAgentSchedule - Delete an agent schedule
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentSchedules) DeleteAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteAgentScheduleResponse, error) {
+func (s *AgentSchedules) DeleteAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteAgentScheduleResponse, error) {
 	request := operations.DeleteAgentScheduleRequest{
 		AgentID:     agentID,
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1362,11 +1358,12 @@ func (s *AgentSchedules) DeleteAgentSchedule(ctx context.Context, agentID string
 // PauseAgentSchedule - Pause an agent schedule
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentSchedules) PauseAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.PauseAgentScheduleResponse, error) {
+func (s *AgentSchedules) PauseAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.PauseAgentScheduleResponse, error) {
 	request := operations.PauseAgentScheduleRequest{
 		AgentID:     agentID,
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1616,11 +1613,12 @@ func (s *AgentSchedules) PauseAgentSchedule(ctx context.Context, agentID string,
 // ResumeAgentSchedule - Resume an agent schedule
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentSchedules) ResumeAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ResumeAgentScheduleResponse, error) {
+func (s *AgentSchedules) ResumeAgentSchedule(ctx context.Context, agentID string, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ResumeAgentScheduleResponse, error) {
 	request := operations.ResumeAgentScheduleRequest{
 		AgentID:     agentID,
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

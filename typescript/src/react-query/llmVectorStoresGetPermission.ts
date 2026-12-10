@@ -109,7 +109,10 @@ export function setLlmVectorStoresGetPermissionData(
   queryKeyBase: [
     vectorStoreId: string,
     userId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmVectorStoresGetPermissionQueryData,
 ): LlmVectorStoresGetPermissionQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmVectorStoresGetPermission(
     [
       vectorStoreId: string,
       userId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

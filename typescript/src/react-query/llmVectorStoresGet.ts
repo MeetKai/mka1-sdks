@@ -105,7 +105,10 @@ export function setLlmVectorStoresGetData(
   client: QueryClient,
   queryKeyBase: [
     vectorStoreId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmVectorStoresGetQueryData,
 ): LlmVectorStoresGetQueryData | undefined {
@@ -117,7 +120,13 @@ export function setLlmVectorStoresGetData(
 export function invalidateLlmVectorStoresGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [vectorStoreId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      vectorStoreId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

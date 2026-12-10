@@ -33,10 +33,11 @@ func newOauth(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 
 // GetClientConfiguration - Read public native OAuth client configuration
 // Returns the built-in Code registration, or the selected public native client. Available when OAuth is enabled. Does not register clients or grant access.
-func (s *Oauth) GetClientConfiguration(ctx context.Context, clientID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOAuthClientConfigurationResponse, error) {
+func (s *Oauth) GetClientConfiguration(ctx context.Context, clientID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOAuthClientConfigurationResponse, error) {
 	request := operations.GetOAuthClientConfigurationRequest{
 		ClientID:    clientID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -260,9 +261,10 @@ func (s *Oauth) GetClientConfiguration(ctx context.Context, clientID *string, xO
 // Requires an OAuth API access token for this issuer resource. Rechecks the parent session, client policy and workspace membership, returning current effective API scopes. Browser cookies, API keys and ID tokens cannot authenticate this endpoint. No additional permission scope is required. Available when OAuth is enabled.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Oauth) GetContext(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOAuthContextResponse, error) {
+func (s *Oauth) GetContext(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOAuthContextResponse, error) {
 	request := operations.GetOAuthContextRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

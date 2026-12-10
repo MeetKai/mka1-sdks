@@ -48,6 +48,7 @@ export function buildLlmResponsesListQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmResponsesListQueryFn(
       ctx,
@@ -79,6 +80,7 @@ export function queryKeyLlmResponsesList(
     limit?: number | undefined;
     order?: operations.ListResponsesQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "responses", "list", parameters];

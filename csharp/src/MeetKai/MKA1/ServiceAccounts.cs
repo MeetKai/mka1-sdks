@@ -34,6 +34,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="CreateServiceAccountRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -53,6 +54,7 @@ namespace MeetKai.MKA1
         public Task<CreateServiceAccountResponse> CreateAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             CreateServiceAccountRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -66,6 +68,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListServiceAccountsResponse"/> response envelope when completed.</returns>
@@ -84,6 +87,7 @@ namespace MeetKai.MKA1
         public Task<ListServiceAccountsResponse> ListAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -95,14 +99,11 @@ namespace MeetKai.MKA1
         /// Only a current human organization owner/admin with write:service-accounts may grant or revoke admin. Service accounts cannot promote themselves or other accounts. The organization-bound flag is rechecked on each administrative request; revocation blocks new requests immediately. Browser writes require a fresh session and trusted Origin.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="saId">Description not available.</param>
-        /// <param name="body">A <see cref="UpdateServiceAccountRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateServiceAccountRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateServiceAccountResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="saId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -115,10 +116,7 @@ namespace MeetKai.MKA1
         /// <exception cref="UpdateServiceAccountTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateServiceAccountResponse> UpdateAsync(
-            string orgId,
-            string saId,
-            UpdateServiceAccountRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateServiceAccountRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -132,6 +130,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="saId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetServiceAccountResponse"/> response envelope when completed.</returns>
@@ -151,6 +150,7 @@ namespace MeetKai.MKA1
             string orgId,
             string saId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -164,6 +164,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="saId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteServiceAccountResponse"/> response envelope when completed.</returns>
@@ -183,6 +184,7 @@ namespace MeetKai.MKA1
             string orgId,
             string saId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -196,6 +198,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="saId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListServiceAccountApiKeysResponse"/> response envelope when completed.</returns>
@@ -215,6 +218,7 @@ namespace MeetKai.MKA1
             string orgId,
             string saId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -253,14 +257,11 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="saId">Description not available.</param>
-        /// <param name="keyId">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DeleteServiceAccountApiKeyRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteServiceAccountApiKeyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="saId"/> or <paramref name="keyId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -273,10 +274,7 @@ namespace MeetKai.MKA1
         /// <exception cref="DeleteServiceAccountApiKeyTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteServiceAccountApiKeyResponse> DeleteApiKeyAsync(
-            string orgId,
-            string saId,
-            string keyId,
-            string? xOnBehalfOf = null,
+            DeleteServiceAccountApiKeyRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -287,14 +285,11 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="saId">Description not available.</param>
-        /// <param name="keyId">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="RegenerateServiceAccountApiKeyRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RegenerateServiceAccountApiKeyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="saId"/> or <paramref name="keyId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -307,10 +302,7 @@ namespace MeetKai.MKA1
         /// <exception cref="RegenerateServiceAccountApiKeyTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<RegenerateServiceAccountApiKeyResponse> RegenerateApiKeyAsync(
-            string orgId,
-            string saId,
-            string keyId,
-            string? xOnBehalfOf = null,
+            RegenerateServiceAccountApiKeyRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -338,6 +330,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="CreateServiceAccountRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -357,6 +350,7 @@ namespace MeetKai.MKA1
         public async Task<CreateServiceAccountResponse> CreateAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             CreateServiceAccountRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -367,6 +361,7 @@ namespace MeetKai.MKA1
             var request = new CreateServiceAccountRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
                 Body = body,
             };
 
@@ -687,6 +682,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListServiceAccountsResponse"/> response envelope when completed.</returns>
@@ -705,6 +701,7 @@ namespace MeetKai.MKA1
         public async Task<ListServiceAccountsResponse> ListAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -714,6 +711,7 @@ namespace MeetKai.MKA1
             var request = new ListServiceAccountsRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1026,14 +1024,11 @@ namespace MeetKai.MKA1
         /// Only a current human organization owner/admin with write:service-accounts may grant or revoke admin. Service accounts cannot promote themselves or other accounts. The organization-bound flag is rechecked on each administrative request; revocation blocks new requests immediately. Browser writes require a fresh session and trusted Origin.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="saId">Description not available.</param>
-        /// <param name="body">A <see cref="UpdateServiceAccountRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateServiceAccountRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateServiceAccountResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="saId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -1046,24 +1041,12 @@ namespace MeetKai.MKA1
         /// <exception cref="UpdateServiceAccountTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateServiceAccountResponse> UpdateAsync(
-            string orgId,
-            string saId,
-            UpdateServiceAccountRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateServiceAccountRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-            if (saId == null) throw new ArgumentNullException(nameof(saId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new UpdateServiceAccountRequest() {
-                OrgId = orgId,
-                SaId = saId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/service-accounts/{saId}", request, null);
@@ -1383,6 +1366,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="saId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetServiceAccountResponse"/> response envelope when completed.</returns>
@@ -1402,6 +1386,7 @@ namespace MeetKai.MKA1
             string orgId,
             string saId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1413,6 +1398,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 SaId = saId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1727,6 +1713,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="saId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteServiceAccountResponse"/> response envelope when completed.</returns>
@@ -1746,6 +1733,7 @@ namespace MeetKai.MKA1
             string orgId,
             string saId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1757,6 +1745,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 SaId = saId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2071,6 +2060,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="saId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListServiceAccountApiKeysResponse"/> response envelope when completed.</returns>
@@ -2090,6 +2080,7 @@ namespace MeetKai.MKA1
             string orgId,
             string saId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2101,6 +2092,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 SaId = saId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2751,14 +2743,11 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="saId">Description not available.</param>
-        /// <param name="keyId">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DeleteServiceAccountApiKeyRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteServiceAccountApiKeyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="saId"/> or <paramref name="keyId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -2771,24 +2760,12 @@ namespace MeetKai.MKA1
         /// <exception cref="DeleteServiceAccountApiKeyTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteServiceAccountApiKeyResponse> DeleteApiKeyAsync(
-            string orgId,
-            string saId,
-            string keyId,
-            string? xOnBehalfOf = null,
+            DeleteServiceAccountApiKeyRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-            if (saId == null) throw new ArgumentNullException(nameof(saId));
-            if (keyId == null) throw new ArgumentNullException(nameof(keyId));
-
-            var request = new DeleteServiceAccountApiKeyRequest() {
-                OrgId = orgId,
-                SaId = saId,
-                KeyId = keyId,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/service-accounts/{saId}/api-keys/{keyId}", request, null);
@@ -3099,14 +3076,11 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="saId">Description not available.</param>
-        /// <param name="keyId">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="RegenerateServiceAccountApiKeyRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RegenerateServiceAccountApiKeyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="saId"/> or <paramref name="keyId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -3119,24 +3093,12 @@ namespace MeetKai.MKA1
         /// <exception cref="RegenerateServiceAccountApiKeyTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<RegenerateServiceAccountApiKeyResponse> RegenerateApiKeyAsync(
-            string orgId,
-            string saId,
-            string keyId,
-            string? xOnBehalfOf = null,
+            RegenerateServiceAccountApiKeyRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-            if (saId == null) throw new ArgumentNullException(nameof(saId));
-            if (keyId == null) throw new ArgumentNullException(nameof(keyId));
-
-            var request = new RegenerateServiceAccountApiKeyRequest() {
-                OrgId = orgId,
-                SaId = saId,
-                KeyId = keyId,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/service-accounts/{saId}/api-keys/{keyId}/regenerate", request, null);

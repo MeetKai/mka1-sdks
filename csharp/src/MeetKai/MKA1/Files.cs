@@ -34,6 +34,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="UploadFileRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UploadFileResponse"/> response envelope when completed.</returns>
@@ -45,6 +46,7 @@ namespace MeetKai.MKA1
         public Task<UploadFileResponse> UploadAsync(
             UploadFileRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -79,6 +81,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFileResponse"/> response envelope when completed.</returns>
@@ -90,6 +93,7 @@ namespace MeetKai.MKA1
         public Task<GetFileResponse> GetAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -103,6 +107,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFileResponse"/> response envelope when completed.</returns>
@@ -114,6 +119,7 @@ namespace MeetKai.MKA1
         public Task<DeleteFileResponse> DeleteAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -127,6 +133,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFileContentResponse"/> response envelope when completed.</returns>
@@ -142,6 +149,7 @@ namespace MeetKai.MKA1
         public Task<GetFileContentResponse> ContentAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -155,6 +163,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFilePermissionsResponse"/> response envelope when completed.</returns>
@@ -166,6 +175,7 @@ namespace MeetKai.MKA1
         public Task<ListFilePermissionsResponse> ListPermissionsAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -180,6 +190,7 @@ namespace MeetKai.MKA1
         /// <param name="fileId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateFilePermissionResponse"/> response envelope when completed.</returns>
@@ -192,6 +203,7 @@ namespace MeetKai.MKA1
             string fileId,
             CreateResourcePermissionRequestUnion body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -206,6 +218,7 @@ namespace MeetKai.MKA1
         /// <param name="fileId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFilePermissionResponse"/> response envelope when completed.</returns>
@@ -218,6 +231,7 @@ namespace MeetKai.MKA1
             string fileId,
             string userId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -232,6 +246,7 @@ namespace MeetKai.MKA1
         /// <param name="fileId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFilePermissionResponse"/> response envelope when completed.</returns>
@@ -244,6 +259,7 @@ namespace MeetKai.MKA1
             string fileId,
             string userId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -271,6 +287,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="UploadFileRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UploadFileResponse"/> response envelope when completed.</returns>
@@ -282,6 +299,7 @@ namespace MeetKai.MKA1
         public async Task<UploadFileResponse> UploadAsync(
             UploadFileRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -291,6 +309,7 @@ namespace MeetKai.MKA1
             var request = new UploadFileRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -585,6 +604,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFileResponse"/> response envelope when completed.</returns>
@@ -596,6 +616,7 @@ namespace MeetKai.MKA1
         public async Task<GetFileResponse> GetAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -605,6 +626,7 @@ namespace MeetKai.MKA1
             var request = new GetFileRequest() {
                 FileId = fileId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -744,6 +766,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFileResponse"/> response envelope when completed.</returns>
@@ -755,6 +778,7 @@ namespace MeetKai.MKA1
         public async Task<DeleteFileResponse> DeleteAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -764,6 +788,7 @@ namespace MeetKai.MKA1
             var request = new DeleteFileRequest() {
                 FileId = fileId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -903,6 +928,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFileContentResponse"/> response envelope when completed.</returns>
@@ -918,6 +944,7 @@ namespace MeetKai.MKA1
         public async Task<GetFileContentResponse> ContentAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -927,6 +954,7 @@ namespace MeetKai.MKA1
             var request = new GetFileContentRequest() {
                 FileId = fileId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1452,6 +1480,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFilePermissionsResponse"/> response envelope when completed.</returns>
@@ -1463,6 +1492,7 @@ namespace MeetKai.MKA1
         public async Task<ListFilePermissionsResponse> ListPermissionsAsync(
             string fileId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1472,6 +1502,7 @@ namespace MeetKai.MKA1
             var request = new ListFilePermissionsRequest() {
                 FileId = fileId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1612,6 +1643,7 @@ namespace MeetKai.MKA1
         /// <param name="fileId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateFilePermissionResponse"/> response envelope when completed.</returns>
@@ -1624,6 +1656,7 @@ namespace MeetKai.MKA1
             string fileId,
             CreateResourcePermissionRequestUnion body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1635,6 +1668,7 @@ namespace MeetKai.MKA1
                 FileId = fileId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1781,6 +1815,7 @@ namespace MeetKai.MKA1
         /// <param name="fileId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFilePermissionResponse"/> response envelope when completed.</returns>
@@ -1793,6 +1828,7 @@ namespace MeetKai.MKA1
             string fileId,
             string userId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1804,6 +1840,7 @@ namespace MeetKai.MKA1
                 FileId = fileId,
                 UserId = userId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1944,6 +1981,7 @@ namespace MeetKai.MKA1
         /// <param name="fileId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFilePermissionResponse"/> response envelope when completed.</returns>
@@ -1956,6 +1994,7 @@ namespace MeetKai.MKA1
             string fileId,
             string userId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1967,6 +2006,7 @@ namespace MeetKai.MKA1
                 FileId = fileId,
                 UserId = userId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

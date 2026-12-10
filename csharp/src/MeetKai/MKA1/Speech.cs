@@ -95,6 +95,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.TextToSpeechRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TextToSpeechResponse"/> response envelope when completed.</returns>
@@ -106,6 +107,7 @@ namespace MeetKai.MKA1
         public Task<TextToSpeechResponse> SpeakAsync(
             Types.Components.TextToSpeechRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -143,6 +145,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.TextToSpeechStreamingRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TextToSpeechStreamingResponse"/> response envelope when completed.</returns>
@@ -154,6 +157,7 @@ namespace MeetKai.MKA1
         public Task<TextToSpeechStreamingResponse> SpeakStreamingAsync(
             Types.Components.TextToSpeechStreamingRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -167,6 +171,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.LivekitTokenRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.LivekitTokenResponse"/> response envelope when completed.</returns>
@@ -178,6 +183,7 @@ namespace MeetKai.MKA1
         public Task<Types.Requests.LivekitTokenResponse> LivekitTokenAsync(
             Types.Components.LivekitTokenRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -212,6 +218,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="ttsId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTextToSpeechHistoryResponse"/> response envelope when completed.</returns>
@@ -223,6 +230,7 @@ namespace MeetKai.MKA1
         public Task<GetTextToSpeechHistoryResponse> GetTtsHistoryAsync(
             string ttsId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -236,6 +244,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="ttsId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteTextToSpeechHistoryResponse"/> response envelope when completed.</returns>
@@ -247,6 +256,7 @@ namespace MeetKai.MKA1
         public Task<DeleteTextToSpeechHistoryResponse> DeleteTtsHistoryAsync(
             string ttsId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -260,6 +270,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="ttsId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTextToSpeechHistoryContentResponse"/> response envelope when completed.</returns>
@@ -271,6 +282,7 @@ namespace MeetKai.MKA1
         public Task<GetTextToSpeechHistoryContentResponse> GetTtsHistoryContentAsync(
             string ttsId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -305,6 +317,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sttId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSpeechToTextHistoryResponse"/> response envelope when completed.</returns>
@@ -316,6 +329,7 @@ namespace MeetKai.MKA1
         public Task<GetSpeechToTextHistoryResponse> GetTranscriptionHistoryAsync(
             string sttId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -329,6 +343,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sttId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSpeechToTextHistoryResponse"/> response envelope when completed.</returns>
@@ -340,6 +355,7 @@ namespace MeetKai.MKA1
         public Task<DeleteSpeechToTextHistoryResponse> DeleteTranscriptionHistoryAsync(
             string sttId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -353,6 +369,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sttId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSpeechToTextHistoryContentResponse"/> response envelope when completed.</returns>
@@ -364,6 +381,7 @@ namespace MeetKai.MKA1
         public Task<GetSpeechToTextHistoryContentResponse> GetTranscriptionHistoryContentAsync(
             string sttId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -588,6 +606,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.TextToSpeechRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TextToSpeechResponse"/> response envelope when completed.</returns>
@@ -599,6 +618,7 @@ namespace MeetKai.MKA1
         public async Task<TextToSpeechResponse> SpeakAsync(
             Types.Components.TextToSpeechRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -608,6 +628,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.TextToSpeechRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -767,6 +788,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.TextToSpeechStreamingRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TextToSpeechStreamingResponse"/> response envelope when completed.</returns>
@@ -778,6 +800,7 @@ namespace MeetKai.MKA1
         public async Task<TextToSpeechStreamingResponse> SpeakStreamingAsync(
             Types.Components.TextToSpeechStreamingRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -787,6 +810,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.TextToSpeechStreamingRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -934,6 +958,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.LivekitTokenRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.LivekitTokenResponse"/> response envelope when completed.</returns>
@@ -945,6 +970,7 @@ namespace MeetKai.MKA1
         public async Task<Types.Requests.LivekitTokenResponse> LivekitTokenAsync(
             Types.Components.LivekitTokenRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -954,6 +980,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.LivekitTokenRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1248,6 +1275,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="ttsId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTextToSpeechHistoryResponse"/> response envelope when completed.</returns>
@@ -1259,6 +1287,7 @@ namespace MeetKai.MKA1
         public async Task<GetTextToSpeechHistoryResponse> GetTtsHistoryAsync(
             string ttsId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1268,6 +1297,7 @@ namespace MeetKai.MKA1
             var request = new GetTextToSpeechHistoryRequest() {
                 TtsId = ttsId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1407,6 +1437,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="ttsId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteTextToSpeechHistoryResponse"/> response envelope when completed.</returns>
@@ -1418,6 +1449,7 @@ namespace MeetKai.MKA1
         public async Task<DeleteTextToSpeechHistoryResponse> DeleteTtsHistoryAsync(
             string ttsId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1427,6 +1459,7 @@ namespace MeetKai.MKA1
             var request = new DeleteTextToSpeechHistoryRequest() {
                 TtsId = ttsId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1566,6 +1599,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="ttsId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTextToSpeechHistoryContentResponse"/> response envelope when completed.</returns>
@@ -1577,6 +1611,7 @@ namespace MeetKai.MKA1
         public async Task<GetTextToSpeechHistoryContentResponse> GetTtsHistoryContentAsync(
             string ttsId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1586,6 +1621,7 @@ namespace MeetKai.MKA1
             var request = new GetTextToSpeechHistoryContentRequest() {
                 TtsId = ttsId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1874,6 +1910,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sttId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSpeechToTextHistoryResponse"/> response envelope when completed.</returns>
@@ -1885,6 +1922,7 @@ namespace MeetKai.MKA1
         public async Task<GetSpeechToTextHistoryResponse> GetTranscriptionHistoryAsync(
             string sttId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1894,6 +1932,7 @@ namespace MeetKai.MKA1
             var request = new GetSpeechToTextHistoryRequest() {
                 SttId = sttId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2033,6 +2072,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sttId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSpeechToTextHistoryResponse"/> response envelope when completed.</returns>
@@ -2044,6 +2084,7 @@ namespace MeetKai.MKA1
         public async Task<DeleteSpeechToTextHistoryResponse> DeleteTranscriptionHistoryAsync(
             string sttId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2053,6 +2094,7 @@ namespace MeetKai.MKA1
             var request = new DeleteSpeechToTextHistoryRequest() {
                 SttId = sttId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2192,6 +2234,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sttId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSpeechToTextHistoryContentResponse"/> response envelope when completed.</returns>
@@ -2203,6 +2246,7 @@ namespace MeetKai.MKA1
         public async Task<GetSpeechToTextHistoryContentResponse> GetTranscriptionHistoryContentAsync(
             string sttId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2212,6 +2256,7 @@ namespace MeetKai.MKA1
             var request = new GetSpeechToTextHistoryContentRequest() {
                 SttId = sttId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

@@ -49,6 +49,7 @@ class Speech(BaseSDK):
         temperature: Optional[float] = None,
         store: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -110,6 +111,7 @@ class Speech(BaseSDK):
         :param temperature: 
         :param store: 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -133,6 +135,7 @@ class Speech(BaseSDK):
             temperature=temperature,
             store=store,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TranscribeRequestBody(
                 file=utils.get_pydantic_model(file, models.TranscribeFile),
             ),
@@ -214,6 +217,7 @@ class Speech(BaseSDK):
         temperature: Optional[float] = None,
         store: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -275,6 +279,7 @@ class Speech(BaseSDK):
         :param temperature: 
         :param store: 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -298,6 +303,7 @@ class Speech(BaseSDK):
             temperature=temperature,
             store=store,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TranscribeRequestBody(
                 file=utils.get_pydantic_model(file, models.TranscribeFile),
             ),
@@ -373,6 +379,7 @@ class Speech(BaseSDK):
         *,
         text: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         voice: Optional[str] = None,
         language: Optional[models.TextToSpeechRequestLanguage] = "auto",
         model: Optional[str] = "auto",
@@ -398,6 +405,7 @@ class Speech(BaseSDK):
 
         :param text: Input text to convert to speech
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param voice: Public voice ID from model discovery. Overrides the model's language default. With language=auto, the selected voice determines the language; an explicit conflicting language is rejected.
         :param language: Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
         :param model: TTS model identifier. Defaults to 'auto', which selects the default provider. Registry-resolvable ids dispatch to the matching provider.
@@ -419,6 +427,7 @@ class Speech(BaseSDK):
 
         request = models.TextToSpeechRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TextToSpeechRequest(
                 text=text,
                 voice=voice,
@@ -504,6 +513,7 @@ class Speech(BaseSDK):
         *,
         text: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         voice: Optional[str] = None,
         language: Optional[models.TextToSpeechRequestLanguage] = "auto",
         model: Optional[str] = "auto",
@@ -529,6 +539,7 @@ class Speech(BaseSDK):
 
         :param text: Input text to convert to speech
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param voice: Public voice ID from model discovery. Overrides the model's language default. With language=auto, the selected voice determines the language; an explicit conflicting language is rejected.
         :param language: Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
         :param model: TTS model identifier. Defaults to 'auto', which selects the default provider. Registry-resolvable ids dispatch to the matching provider.
@@ -550,6 +561,7 @@ class Speech(BaseSDK):
 
         request = models.TextToSpeechRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TextToSpeechRequest(
                 text=text,
                 voice=voice,
@@ -635,6 +647,7 @@ class Speech(BaseSDK):
         *,
         text: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         voice: Optional[str] = None,
         language: Optional[models.TextToSpeechStreamingRequestLanguage] = "auto",
         model: Optional[str] = "auto",
@@ -678,6 +691,7 @@ class Speech(BaseSDK):
 
         :param text: Input text to convert to speech
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param voice: Public voice ID from model discovery. Overrides the model's language default. With language=auto, the selected voice determines the language; an explicit conflicting language is rejected.
         :param language: Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
         :param model: TTS model identifier. Defaults to 'auto', which selects the default provider. Registry-resolvable ids dispatch to the matching provider.
@@ -701,6 +715,7 @@ class Speech(BaseSDK):
 
         request = models.TextToSpeechStreamingRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TextToSpeechStreamingRequest(
                 text=text,
                 voice=voice,
@@ -793,6 +808,7 @@ class Speech(BaseSDK):
         *,
         text: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         voice: Optional[str] = None,
         language: Optional[models.TextToSpeechStreamingRequestLanguage] = "auto",
         model: Optional[str] = "auto",
@@ -836,6 +852,7 @@ class Speech(BaseSDK):
 
         :param text: Input text to convert to speech
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param voice: Public voice ID from model discovery. Overrides the model's language default. With language=auto, the selected voice determines the language; an explicit conflicting language is rejected.
         :param language: Language code: 'auto' for automatic detection, or ISO 639-1 language codes. With 'auto', text confidently detected as a language without a voice is rejected with a 400 naming it.
         :param model: TTS model identifier. Defaults to 'auto', which selects the default provider. Registry-resolvable ids dispatch to the matching provider.
@@ -859,6 +876,7 @@ class Speech(BaseSDK):
 
         request = models.TextToSpeechStreamingRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TextToSpeechStreamingRequest(
                 text=text,
                 voice=voice,
@@ -951,6 +969,7 @@ class Speech(BaseSDK):
         *,
         llm: Union[models.Llm, models.LlmTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         stt: Optional[Union[models.SttConfig, models.SttConfigTypedDict]] = None,
         language: Optional[models.LivekitTokenRequestLanguage] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -966,6 +985,7 @@ class Speech(BaseSDK):
 
         :param llm: LLM configuration for the voice session. Uses a subset of the responses create schema — fields like input, stream, background, webhooks, and store are excluded since the voice agent manages those. WARNING: This object is serialized into the LiveKit JWT metadata which is transmitted via HTTP headers. Keep payloads small — large tools arrays can exceed the ~8KB header size limit imposed by most servers and proxies.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param stt: Optional STT (speech-to-text) VAD configuration for the voice session.
         :param language: Optional ISO 639-1 language code (for example 'en' or 'uk') for the voice session; must be one of the languages supported by text-to-speech. Carried in the participant metadata so the voice agent uses it for speech recognition and synthesis instead of auto-detecting. Omit to let the agent auto-detect.
         :param retries: Override the default retry configuration for this method
@@ -985,6 +1005,7 @@ class Speech(BaseSDK):
 
         request = models.LivekitTokenRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.LivekitTokenRequest(
                 llm=utils.get_pydantic_model(llm, models.Llm),
                 stt=utils.get_pydantic_model(stt, Optional[models.SttConfig]),
@@ -1062,6 +1083,7 @@ class Speech(BaseSDK):
         *,
         llm: Union[models.Llm, models.LlmTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         stt: Optional[Union[models.SttConfig, models.SttConfigTypedDict]] = None,
         language: Optional[models.LivekitTokenRequestLanguage] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1077,6 +1099,7 @@ class Speech(BaseSDK):
 
         :param llm: LLM configuration for the voice session. Uses a subset of the responses create schema — fields like input, stream, background, webhooks, and store are excluded since the voice agent manages those. WARNING: This object is serialized into the LiveKit JWT metadata which is transmitted via HTTP headers. Keep payloads small — large tools arrays can exceed the ~8KB header size limit imposed by most servers and proxies.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param stt: Optional STT (speech-to-text) VAD configuration for the voice session.
         :param language: Optional ISO 639-1 language code (for example 'en' or 'uk') for the voice session; must be one of the languages supported by text-to-speech. Carried in the participant metadata so the voice agent uses it for speech recognition and synthesis instead of auto-detecting. Omit to let the agent auto-detect.
         :param retries: Override the default retry configuration for this method
@@ -1096,6 +1119,7 @@ class Speech(BaseSDK):
 
         request = models.LivekitTokenRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.LivekitTokenRequest(
                 llm=utils.get_pydantic_model(llm, models.Llm),
                 stt=utils.get_pydantic_model(stt, Optional[models.SttConfig]),
@@ -1176,6 +1200,7 @@ class Speech(BaseSDK):
         order: Optional[models.ListTextToSpeechHistoryOrder] = "desc",
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1192,6 +1217,7 @@ class Speech(BaseSDK):
         :param order: Sort order by creation time. Defaults to 'desc' (newest first).
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1213,6 +1239,7 @@ class Speech(BaseSDK):
             order=order,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1285,6 +1312,7 @@ class Speech(BaseSDK):
         order: Optional[models.ListTextToSpeechHistoryOrder] = "desc",
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1301,6 +1329,7 @@ class Speech(BaseSDK):
         :param order: Sort order by creation time. Defaults to 'desc' (newest first).
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1322,6 +1351,7 @@ class Speech(BaseSDK):
             order=order,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1391,6 +1421,7 @@ class Speech(BaseSDK):
         *,
         tts_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1404,6 +1435,7 @@ class Speech(BaseSDK):
 
         :param tts_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1422,6 +1454,7 @@ class Speech(BaseSDK):
         request = models.GetTextToSpeechHistoryRequest(
             tts_id=tts_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1491,6 +1524,7 @@ class Speech(BaseSDK):
         *,
         tts_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1504,6 +1538,7 @@ class Speech(BaseSDK):
 
         :param tts_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1522,6 +1557,7 @@ class Speech(BaseSDK):
         request = models.GetTextToSpeechHistoryRequest(
             tts_id=tts_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1591,6 +1627,7 @@ class Speech(BaseSDK):
         *,
         tts_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1604,6 +1641,7 @@ class Speech(BaseSDK):
 
         :param tts_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1622,6 +1660,7 @@ class Speech(BaseSDK):
         request = models.DeleteTextToSpeechHistoryRequest(
             tts_id=tts_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1691,6 +1730,7 @@ class Speech(BaseSDK):
         *,
         tts_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1704,6 +1744,7 @@ class Speech(BaseSDK):
 
         :param tts_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1722,6 +1763,7 @@ class Speech(BaseSDK):
         request = models.DeleteTextToSpeechHistoryRequest(
             tts_id=tts_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1791,6 +1833,7 @@ class Speech(BaseSDK):
         *,
         tts_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[GetTtsHistoryContentAcceptEnum] = None,
@@ -1805,6 +1848,7 @@ class Speech(BaseSDK):
 
         :param tts_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1824,6 +1868,7 @@ class Speech(BaseSDK):
         request = models.GetTextToSpeechHistoryContentRequest(
             tts_id=tts_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1901,6 +1946,7 @@ class Speech(BaseSDK):
         *,
         tts_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[GetTtsHistoryContentAcceptEnum] = None,
@@ -1915,6 +1961,7 @@ class Speech(BaseSDK):
 
         :param tts_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1934,6 +1981,7 @@ class Speech(BaseSDK):
         request = models.GetTextToSpeechHistoryContentRequest(
             tts_id=tts_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2014,6 +2062,7 @@ class Speech(BaseSDK):
         order: Optional[models.ListSpeechToTextHistoryOrder] = "desc",
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2030,6 +2079,7 @@ class Speech(BaseSDK):
         :param order: Sort order by creation time. Defaults to 'desc' (newest first).
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2051,6 +2101,7 @@ class Speech(BaseSDK):
             order=order,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2123,6 +2174,7 @@ class Speech(BaseSDK):
         order: Optional[models.ListSpeechToTextHistoryOrder] = "desc",
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2139,6 +2191,7 @@ class Speech(BaseSDK):
         :param order: Sort order by creation time. Defaults to 'desc' (newest first).
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2160,6 +2213,7 @@ class Speech(BaseSDK):
             order=order,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2229,6 +2283,7 @@ class Speech(BaseSDK):
         *,
         stt_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2242,6 +2297,7 @@ class Speech(BaseSDK):
 
         :param stt_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2260,6 +2316,7 @@ class Speech(BaseSDK):
         request = models.GetSpeechToTextHistoryRequest(
             stt_id=stt_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2329,6 +2386,7 @@ class Speech(BaseSDK):
         *,
         stt_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2342,6 +2400,7 @@ class Speech(BaseSDK):
 
         :param stt_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2360,6 +2419,7 @@ class Speech(BaseSDK):
         request = models.GetSpeechToTextHistoryRequest(
             stt_id=stt_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2429,6 +2489,7 @@ class Speech(BaseSDK):
         *,
         stt_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2442,6 +2503,7 @@ class Speech(BaseSDK):
 
         :param stt_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2460,6 +2522,7 @@ class Speech(BaseSDK):
         request = models.DeleteSpeechToTextHistoryRequest(
             stt_id=stt_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2529,6 +2592,7 @@ class Speech(BaseSDK):
         *,
         stt_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2542,6 +2606,7 @@ class Speech(BaseSDK):
 
         :param stt_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2560,6 +2625,7 @@ class Speech(BaseSDK):
         request = models.DeleteSpeechToTextHistoryRequest(
             stt_id=stt_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2629,6 +2695,7 @@ class Speech(BaseSDK):
         *,
         stt_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[
@@ -2645,6 +2712,7 @@ class Speech(BaseSDK):
 
         :param stt_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2664,6 +2732,7 @@ class Speech(BaseSDK):
         request = models.GetSpeechToTextHistoryContentRequest(
             stt_id=stt_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2767,6 +2836,7 @@ class Speech(BaseSDK):
         *,
         stt_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[
@@ -2783,6 +2853,7 @@ class Speech(BaseSDK):
 
         :param stt_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2802,6 +2873,7 @@ class Speech(BaseSDK):
         request = models.GetSpeechToTextHistoryContentRequest(
             stt_id=stt_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

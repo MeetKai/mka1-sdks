@@ -42,6 +42,7 @@ export function buildSupportCasesGetQuery(
   return {
     queryKey: queryKeySupportCasesGet(request.caseId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function supportCasesGetQueryFn(
       ctx,
@@ -68,7 +69,7 @@ export function buildSupportCasesGetQuery(
 
 export function queryKeySupportCasesGet(
   caseId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "cases", "get", caseId, parameters];
 }

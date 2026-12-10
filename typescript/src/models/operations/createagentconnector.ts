@@ -18,6 +18,10 @@ export type CreateAgentConnectorRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createAgentConnectorRequest: components.CreateAgentConnectorRequest;
 };
 
@@ -30,11 +34,13 @@ export const CreateAgentConnectorRequest$inboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     CreateAgentConnectorRequest:
       components.CreateAgentConnectorRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "CreateAgentConnectorRequest": "createAgentConnectorRequest",
     });
   })
@@ -43,6 +49,7 @@ export const CreateAgentConnectorRequest$inboundSchema: z.ZodType<
 export type CreateAgentConnectorRequest$Outbound = {
   id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateAgentConnectorRequest: components.CreateAgentConnectorRequest$Outbound;
 };
 
@@ -55,11 +62,13 @@ export const CreateAgentConnectorRequest$outboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     createAgentConnectorRequest:
       components.CreateAgentConnectorRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       createAgentConnectorRequest: "CreateAgentConnectorRequest",
     });
   })

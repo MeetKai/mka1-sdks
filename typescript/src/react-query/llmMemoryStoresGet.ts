@@ -99,7 +99,10 @@ export function setLlmMemoryStoresGetData(
   client: QueryClient,
   queryKeyBase: [
     memoryStoreId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmMemoryStoresGetQueryData,
 ): LlmMemoryStoresGetQueryData | undefined {
@@ -111,7 +114,13 @@ export function setLlmMemoryStoresGetData(
 export function invalidateLlmMemoryStoresGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [memoryStoreId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      memoryStoreId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

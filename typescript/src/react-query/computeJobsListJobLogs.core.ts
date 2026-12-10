@@ -48,6 +48,7 @@ export function buildComputeJobsListJobLogsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeJobsListJobLogsQueryFn(
       ctx,
@@ -80,6 +81,7 @@ export function queryKeyComputeJobsListJobLogs(
     limit?: number | undefined;
     order?: components.ComputeOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Jobs", "listJobLogs", id, parameters];

@@ -20,6 +20,10 @@ export type RetryFailedEvalRunRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 export type RetryFailedEvalRunStop = string | Array<string>;
@@ -175,10 +179,12 @@ export const RetryFailedEvalRunRequest$inboundSchema: z.ZodType<
   z.object({
     run_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "run_id": "runId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -186,6 +192,7 @@ export const RetryFailedEvalRunRequest$inboundSchema: z.ZodType<
 export type RetryFailedEvalRunRequest$Outbound = {
   run_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -197,10 +204,12 @@ export const RetryFailedEvalRunRequest$outboundSchema: z.ZodType<
   z.object({
     runId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       runId: "run_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

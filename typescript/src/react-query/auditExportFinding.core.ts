@@ -44,6 +44,7 @@ export function buildAuditExportFindingQuery(
     queryKey: queryKeyAuditExportFinding(request.findingId, {
       orgId: request.orgId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function auditExportFindingQueryFn(
       ctx,
@@ -70,7 +71,11 @@ export function buildAuditExportFindingQuery(
 
 export function queryKeyAuditExportFinding(
   findingId: string,
-  parameters: { orgId?: string | undefined; xOnBehalfOf?: string | undefined },
+  parameters: {
+    orgId?: string | undefined;
+    xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
+  },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "exportFinding", findingId, parameters];
 }

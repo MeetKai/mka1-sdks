@@ -45,6 +45,7 @@ export function buildLlmVectorStoresListPermissionsQuery(
   return {
     queryKey: queryKeyLlmVectorStoresListPermissions(request.vectorStoreId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmVectorStoresListPermissionsQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmVectorStoresListPermissionsQuery(
 
 export function queryKeyLlmVectorStoresListPermissions(
   vectorStoreId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

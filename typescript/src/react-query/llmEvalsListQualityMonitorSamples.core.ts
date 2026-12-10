@@ -48,6 +48,7 @@ export function buildLlmEvalsListQualityMonitorSamplesQuery(
       after: request.after,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListQualityMonitorSamplesQueryFn(
       ctx,
@@ -79,6 +80,7 @@ export function queryKeyLlmEvalsListQualityMonitorSamples(
     after?: string | undefined;
     status?: components.QualityMonitorSampleStatus | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

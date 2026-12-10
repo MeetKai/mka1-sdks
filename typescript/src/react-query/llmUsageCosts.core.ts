@@ -46,6 +46,7 @@ export function buildLlmUsageCostsQuery(
       orgId: request.orgId,
       groupBy: request.groupBy,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageCostsQueryFn(
       ctx,
@@ -77,6 +78,7 @@ export function queryKeyLlmUsageCosts(
     orgId?: string | undefined;
     groupBy?: operations.GetCostsUsageQueryParamGroupBy | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "costs", parameters];

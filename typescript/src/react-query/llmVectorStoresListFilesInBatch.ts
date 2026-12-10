@@ -116,6 +116,7 @@ export function setLlmVectorStoresListFilesInBatchData(
       before?: string | undefined;
       filter?: operations.QueryParamFilter | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresListFilesInBatchQueryData,
@@ -143,6 +144,7 @@ export function invalidateLlmVectorStoresListFilesInBatch(
         before?: string | undefined;
         filter?: operations.QueryParamFilter | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

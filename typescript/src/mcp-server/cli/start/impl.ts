@@ -18,6 +18,7 @@ interface StartCommandFlags {
   readonly port: number;
   readonly tool?: string[];
   readonly "bearer-auth"?: string | undefined;
+  readonly "app-id"?: SDKOptions["appId"] | undefined;
   readonly "server-url"?: string;
   readonly "server-index"?: SDKOptions["serverIdx"];
   readonly "log-level": ConsoleLoggerLevel;
@@ -48,6 +49,7 @@ async function startStdio(flags: StartCommandFlags) {
     allowedTools: flags.tool,
     bearerAuth: flags["bearer-auth"] ?? "",
 
+    appId: flags["app-id"],
     serverURL: flags["server-url"],
     serverIdx: flags["server-index"],
   });
@@ -75,6 +77,7 @@ async function startSSE(flags: StartCommandFlags) {
     allowedTools: flags.tool,
     bearerAuth: flags["bearer-auth"] ?? "",
 
+    appId: flags["app-id"],
     serverURL: flags["server-url"],
     serverIdx: flags["server-index"],
   });

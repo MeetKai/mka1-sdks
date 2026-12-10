@@ -41,10 +41,11 @@ func newRepos(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 // only.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Repos) List(ctx context.Context, kind *components.RepoKind, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListReposResponse, error) {
+func (s *Repos) List(ctx context.Context, kind *components.RepoKind, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListReposResponse, error) {
 	request := operations.ListReposRequest{
 		Kind:        kind,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -330,9 +331,10 @@ func (s *Repos) List(ctx context.Context, kind *components.RepoKind, xOnBehalfOf
 // name (see the `Repo` schema).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Repos) Create(ctx context.Context, body components.CreateRepoRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateRepoResponse, error) {
+func (s *Repos) Create(ctx context.Context, body components.CreateRepoRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateRepoResponse, error) {
 	request := operations.CreateRepoRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -623,11 +625,12 @@ func (s *Repos) Create(ctx context.Context, body components.CreateRepoRequest, x
 // authoritative; the contents are cleaned up best-effort.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Repos) Delete(ctx context.Context, org string, name string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteRepoResponse, error) {
+func (s *Repos) Delete(ctx context.Context, org string, name string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteRepoResponse, error) {
 	request := operations.DeleteRepoRequest{
 		Org:         org,
 		Name:        name,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -885,11 +888,12 @@ func (s *Repos) Delete(ctx context.Context, org string, name string, xOnBehalfOf
 // owner/admin of the repository's org only).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Repos) Get(ctx context.Context, org string, name string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetRepoResponse, error) {
+func (s *Repos) Get(ctx context.Context, org string, name string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetRepoResponse, error) {
 	request := operations.GetRepoRequest{
 		Org:         org,
 		Name:        name,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1154,14 +1158,7 @@ func (s *Repos) Get(ctx context.Context, org string, name string, xOnBehalfOf *s
 // blocks it. A kind is never un-set.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Repos) Update(ctx context.Context, org string, name string, body components.PatchRepoRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.PatchRepoResponse, error) {
-	request := operations.PatchRepoRequest{
-		Org:         org,
-		Name:        name,
-		XOnBehalfOf: xOnBehalfOf,
-		Body:        body,
-	}
-
+func (s *Repos) Update(ctx context.Context, request operations.PatchRepoRequest, opts ...operations.Option) (*operations.PatchRepoResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

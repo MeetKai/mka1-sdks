@@ -45,6 +45,7 @@ export function buildLlmResponsesListPermissionsQuery(
   return {
     queryKey: queryKeyLlmResponsesListPermissions(request.responseId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmResponsesListPermissionsQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmResponsesListPermissionsQuery(
 
 export function queryKeyLlmResponsesListPermissions(
   responseId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

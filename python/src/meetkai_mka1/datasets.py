@@ -14,6 +14,7 @@ class Datasets(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -24,6 +25,7 @@ class Datasets(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -41,6 +43,7 @@ class Datasets(BaseSDK):
 
         request = models.ListGeneratorsAPIV1DatasetsGeneratorsGetRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -109,6 +112,7 @@ class Datasets(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -119,6 +123,7 @@ class Datasets(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -136,6 +141,7 @@ class Datasets(BaseSDK):
 
         request = models.ListGeneratorsAPIV1DatasetsGeneratorsGetRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -205,6 +211,7 @@ class Datasets(BaseSDK):
         *,
         generator_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -216,6 +223,7 @@ class Datasets(BaseSDK):
 
         :param generator_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -234,6 +242,7 @@ class Datasets(BaseSDK):
         request = models.GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest(
             generator_id=generator_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -309,6 +318,7 @@ class Datasets(BaseSDK):
         *,
         generator_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -320,6 +330,7 @@ class Datasets(BaseSDK):
 
         :param generator_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -338,6 +349,7 @@ class Datasets(BaseSDK):
         request = models.GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest(
             generator_id=generator_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -414,6 +426,7 @@ class Datasets(BaseSDK):
         generator_id: str,
         params: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -426,6 +439,7 @@ class Datasets(BaseSDK):
         :param generator_id:
         :param params:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -445,6 +459,7 @@ class Datasets(BaseSDK):
             models.QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest(
                 generator_id=generator_id,
                 x_on_behalf_of=x_on_behalf_of,
+                x_app_id=x_app_id,
                 body=models.QuoteRequest(
                     params=utils.unmarshal(params, Dict[str, Any]),
                 ),
@@ -528,6 +543,7 @@ class Datasets(BaseSDK):
         generator_id: str,
         params: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -540,6 +556,7 @@ class Datasets(BaseSDK):
         :param generator_id:
         :param params:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -559,6 +576,7 @@ class Datasets(BaseSDK):
             models.QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest(
                 generator_id=generator_id,
                 x_on_behalf_of=x_on_behalf_of,
+                x_app_id=x_app_id,
                 body=models.QuoteRequest(
                     params=utils.unmarshal(params, Dict[str, Any]),
                 ),
@@ -650,6 +668,7 @@ class Datasets(BaseSDK):
             models.ListGenerationsAPIV1DatasetsGenerationsGetOrder
         ] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -668,6 +687,7 @@ class Datasets(BaseSDK):
         :param cursor:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -693,6 +713,7 @@ class Datasets(BaseSDK):
             cursor=cursor,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -777,6 +798,7 @@ class Datasets(BaseSDK):
             models.ListGenerationsAPIV1DatasetsGenerationsGetOrder
         ] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -795,6 +817,7 @@ class Datasets(BaseSDK):
         :param cursor:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -820,6 +843,7 @@ class Datasets(BaseSDK):
             cursor=cursor,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -898,6 +922,7 @@ class Datasets(BaseSDK):
         params: Mapping[str, Any],
         output: Union[models.OutputSpec, models.OutputSpecTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         inputs: Optional[Mapping[str, str]] = None,
         limits: OptionalNullable[
             Union[models.LimitsRequest, models.LimitsRequestTypedDict]
@@ -922,6 +947,7 @@ class Datasets(BaseSDK):
         :param params:
         :param output:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param inputs:
         :param limits:
         :param name:
@@ -944,6 +970,7 @@ class Datasets(BaseSDK):
         request = models.CreateGenerationAPIV1DatasetsGenerationsPostRequest(
             idempotency_key=idempotency_key,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateGeneration(
                 generator_id=generator_id,
                 params=utils.unmarshal(params, Dict[str, Any]),
@@ -1036,6 +1063,7 @@ class Datasets(BaseSDK):
         params: Mapping[str, Any],
         output: Union[models.OutputSpec, models.OutputSpecTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         inputs: Optional[Mapping[str, str]] = None,
         limits: OptionalNullable[
             Union[models.LimitsRequest, models.LimitsRequestTypedDict]
@@ -1060,6 +1088,7 @@ class Datasets(BaseSDK):
         :param params:
         :param output:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param inputs:
         :param limits:
         :param name:
@@ -1082,6 +1111,7 @@ class Datasets(BaseSDK):
         request = models.CreateGenerationAPIV1DatasetsGenerationsPostRequest(
             idempotency_key=idempotency_key,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateGeneration(
                 generator_id=generator_id,
                 params=utils.unmarshal(params, Dict[str, Any]),
@@ -1171,6 +1201,7 @@ class Datasets(BaseSDK):
         *,
         generation_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1182,6 +1213,7 @@ class Datasets(BaseSDK):
 
         :param generation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1200,6 +1232,7 @@ class Datasets(BaseSDK):
         request = models.GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest(
             generation_id=generation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1275,6 +1308,7 @@ class Datasets(BaseSDK):
         *,
         generation_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1286,6 +1320,7 @@ class Datasets(BaseSDK):
 
         :param generation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1304,6 +1339,7 @@ class Datasets(BaseSDK):
         request = models.GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest(
             generation_id=generation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1387,6 +1423,7 @@ class Datasets(BaseSDK):
             models.GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder
         ] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1402,6 +1439,7 @@ class Datasets(BaseSDK):
         :param cursor:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1424,6 +1462,7 @@ class Datasets(BaseSDK):
             cursor=cursor,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1507,6 +1546,7 @@ class Datasets(BaseSDK):
             models.GetLogsAPIV1DatasetsGenerationsGenerationIDLogsGetOrder
         ] = "asc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1522,6 +1562,7 @@ class Datasets(BaseSDK):
         :param cursor:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1544,6 +1585,7 @@ class Datasets(BaseSDK):
             cursor=cursor,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1619,6 +1661,7 @@ class Datasets(BaseSDK):
         *,
         generation_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1630,6 +1673,7 @@ class Datasets(BaseSDK):
 
         :param generation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1648,6 +1692,7 @@ class Datasets(BaseSDK):
         request = models.GetEventsAPIV1DatasetsGenerationsGenerationIDEventsGetRequest(
             generation_id=generation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1723,6 +1768,7 @@ class Datasets(BaseSDK):
         *,
         generation_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1734,6 +1780,7 @@ class Datasets(BaseSDK):
 
         :param generation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1752,6 +1799,7 @@ class Datasets(BaseSDK):
         request = models.GetEventsAPIV1DatasetsGenerationsGenerationIDEventsGetRequest(
             generation_id=generation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1827,6 +1875,7 @@ class Datasets(BaseSDK):
         *,
         generation_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1841,6 +1890,7 @@ class Datasets(BaseSDK):
 
         :param generation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1859,6 +1909,7 @@ class Datasets(BaseSDK):
         request = models.CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest(
             generation_id=generation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1934,6 +1985,7 @@ class Datasets(BaseSDK):
         *,
         generation_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1948,6 +2000,7 @@ class Datasets(BaseSDK):
 
         :param generation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1966,6 +2019,7 @@ class Datasets(BaseSDK):
         request = models.CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest(
             generation_id=generation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2040,6 +2094,7 @@ class Datasets(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2050,6 +2105,7 @@ class Datasets(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2067,6 +2123,7 @@ class Datasets(BaseSDK):
 
         request = models.ListFormatsAPIV1DatasetsFormatsGetRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2135,6 +2192,7 @@ class Datasets(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2145,6 +2203,7 @@ class Datasets(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2162,6 +2221,7 @@ class Datasets(BaseSDK):
 
         request = models.ListFormatsAPIV1DatasetsFormatsGetRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2231,6 +2291,7 @@ class Datasets(BaseSDK):
         *,
         format_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2242,6 +2303,7 @@ class Datasets(BaseSDK):
 
         :param format_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2260,6 +2322,7 @@ class Datasets(BaseSDK):
         request = models.GetFormatAPIV1DatasetsFormatsFormatIDGetRequest(
             format_id=format_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2335,6 +2398,7 @@ class Datasets(BaseSDK):
         *,
         format_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2346,6 +2410,7 @@ class Datasets(BaseSDK):
 
         :param format_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2364,6 +2429,7 @@ class Datasets(BaseSDK):
         request = models.GetFormatAPIV1DatasetsFormatsFormatIDGetRequest(
             format_id=format_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

@@ -19,6 +19,7 @@ class Agents(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListFunctionToolsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -32,6 +33,7 @@ class Agents(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -52,6 +54,7 @@ class Agents(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -117,6 +120,7 @@ class Agents(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListFunctionToolsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -130,6 +134,7 @@ class Agents(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -150,6 +155,7 @@ class Agents(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -215,6 +221,7 @@ class Agents(BaseSDK):
         name: str,
         parameters: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         strict: Optional[bool] = True,
         defer_loading: Optional[bool] = None,
@@ -231,6 +238,7 @@ class Agents(BaseSDK):
         :param name:
         :param parameters:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param strict:
         :param defer_loading:
@@ -251,6 +259,7 @@ class Agents(BaseSDK):
 
         request = models.CreateFunctionToolRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AgentsFunctionToolDefinition(
                 type=type_,
                 name=name,
@@ -327,6 +336,7 @@ class Agents(BaseSDK):
         name: str,
         parameters: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         strict: Optional[bool] = True,
         defer_loading: Optional[bool] = None,
@@ -343,6 +353,7 @@ class Agents(BaseSDK):
         :param name:
         :param parameters:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param strict:
         :param defer_loading:
@@ -363,6 +374,7 @@ class Agents(BaseSDK):
 
         request = models.CreateFunctionToolRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AgentsFunctionToolDefinition(
                 type=type_,
                 name=name,
@@ -437,6 +449,7 @@ class Agents(BaseSDK):
         *,
         tool_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -448,6 +461,7 @@ class Agents(BaseSDK):
 
         :param tool_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -466,6 +480,7 @@ class Agents(BaseSDK):
         request = models.GetFunctionToolRequest(
             tool_id=tool_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -529,6 +544,7 @@ class Agents(BaseSDK):
         *,
         tool_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -540,6 +556,7 @@ class Agents(BaseSDK):
 
         :param tool_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -558,6 +575,7 @@ class Agents(BaseSDK):
         request = models.GetFunctionToolRequest(
             tool_id=tool_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -624,6 +642,7 @@ class Agents(BaseSDK):
         name: str,
         parameters: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         strict: Optional[bool] = True,
         defer_loading: Optional[bool] = None,
@@ -643,6 +662,7 @@ class Agents(BaseSDK):
         :param name:
         :param parameters:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param strict:
         :param defer_loading:
@@ -664,6 +684,7 @@ class Agents(BaseSDK):
         request = models.UpdateFunctionToolRequest(
             tool_id=tool_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AgentsFunctionToolDefinition(
                 type=type_,
                 name=name,
@@ -741,6 +762,7 @@ class Agents(BaseSDK):
         name: str,
         parameters: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         strict: Optional[bool] = True,
         defer_loading: Optional[bool] = None,
@@ -760,6 +782,7 @@ class Agents(BaseSDK):
         :param name:
         :param parameters:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param strict:
         :param defer_loading:
@@ -781,6 +804,7 @@ class Agents(BaseSDK):
         request = models.UpdateFunctionToolRequest(
             tool_id=tool_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AgentsFunctionToolDefinition(
                 type=type_,
                 name=name,
@@ -855,6 +879,7 @@ class Agents(BaseSDK):
         *,
         tool_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -868,6 +893,7 @@ class Agents(BaseSDK):
 
         :param tool_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -886,6 +912,7 @@ class Agents(BaseSDK):
         request = models.DeleteFunctionToolRequest(
             tool_id=tool_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -949,6 +976,7 @@ class Agents(BaseSDK):
         *,
         tool_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -962,6 +990,7 @@ class Agents(BaseSDK):
 
         :param tool_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -980,6 +1009,7 @@ class Agents(BaseSDK):
         request = models.DeleteFunctionToolRequest(
             tool_id=tool_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1045,6 +1075,7 @@ class Agents(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListOpenAPIToolSetsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1058,6 +1089,7 @@ class Agents(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1078,6 +1110,7 @@ class Agents(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1143,6 +1176,7 @@ class Agents(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListOpenAPIToolSetsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1156,6 +1190,7 @@ class Agents(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1176,6 +1211,7 @@ class Agents(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1239,6 +1275,7 @@ class Agents(BaseSDK):
         *,
         spec: Union[models.Spec, models.SpecTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
@@ -1257,6 +1294,7 @@ class Agents(BaseSDK):
 
         :param spec: The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
@@ -1279,6 +1317,7 @@ class Agents(BaseSDK):
 
         request = models.ImportOpenAPIToolSetRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ImportOpenAPIToolSetRequest(
                 name=name,
                 spec=utils.unmarshal(spec, models.Spec),
@@ -1353,6 +1392,7 @@ class Agents(BaseSDK):
         *,
         spec: Union[models.Spec, models.SpecTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
@@ -1371,6 +1411,7 @@ class Agents(BaseSDK):
 
         :param spec: The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
@@ -1393,6 +1434,7 @@ class Agents(BaseSDK):
 
         request = models.ImportOpenAPIToolSetRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ImportOpenAPIToolSetRequest(
                 name=name,
                 spec=utils.unmarshal(spec, models.Spec),
@@ -1467,6 +1509,7 @@ class Agents(BaseSDK):
         *,
         tool_set_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1478,6 +1521,7 @@ class Agents(BaseSDK):
 
         :param tool_set_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1496,6 +1540,7 @@ class Agents(BaseSDK):
         request = models.GetOpenAPIToolSetRequest(
             tool_set_id=tool_set_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1559,6 +1604,7 @@ class Agents(BaseSDK):
         *,
         tool_set_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1570,6 +1616,7 @@ class Agents(BaseSDK):
 
         :param tool_set_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1588,6 +1635,7 @@ class Agents(BaseSDK):
         request = models.GetOpenAPIToolSetRequest(
             tool_set_id=tool_set_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1652,6 +1700,7 @@ class Agents(BaseSDK):
         tool_set_id: str,
         spec: Union[models.Spec, models.SpecTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
@@ -1671,6 +1720,7 @@ class Agents(BaseSDK):
         :param tool_set_id:
         :param spec: The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
@@ -1694,6 +1744,7 @@ class Agents(BaseSDK):
         request = models.ReimportOpenAPIToolSetRequest(
             tool_set_id=tool_set_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ImportOpenAPIToolSetRequest(
                 name=name,
                 spec=utils.unmarshal(spec, models.Spec),
@@ -1769,6 +1820,7 @@ class Agents(BaseSDK):
         tool_set_id: str,
         spec: Union[models.Spec, models.SpecTypedDict],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
@@ -1788,6 +1840,7 @@ class Agents(BaseSDK):
         :param tool_set_id:
         :param spec: The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
@@ -1811,6 +1864,7 @@ class Agents(BaseSDK):
         request = models.ReimportOpenAPIToolSetRequest(
             tool_set_id=tool_set_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ImportOpenAPIToolSetRequest(
                 name=name,
                 spec=utils.unmarshal(spec, models.Spec),
@@ -1885,6 +1939,7 @@ class Agents(BaseSDK):
         *,
         tool_set_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1898,6 +1953,7 @@ class Agents(BaseSDK):
 
         :param tool_set_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1916,6 +1972,7 @@ class Agents(BaseSDK):
         request = models.DeleteOpenAPIToolSetRequest(
             tool_set_id=tool_set_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1981,6 +2038,7 @@ class Agents(BaseSDK):
         *,
         tool_set_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1994,6 +2052,7 @@ class Agents(BaseSDK):
 
         :param tool_set_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2012,6 +2071,7 @@ class Agents(BaseSDK):
         request = models.DeleteOpenAPIToolSetRequest(
             tool_set_id=tool_set_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2080,6 +2140,7 @@ class Agents(BaseSDK):
         deleted: Optional[bool] = False,
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentsOrder] = "desc",
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2094,6 +2155,7 @@ class Agents(BaseSDK):
         :param deleted: Return soft-deleted agents for audit instead of active agents.
         :param limit:
         :param order:
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2115,6 +2177,7 @@ class Agents(BaseSDK):
             deleted=deleted,
             limit=limit,
             order=order,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2185,6 +2248,7 @@ class Agents(BaseSDK):
         deleted: Optional[bool] = False,
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentsOrder] = "desc",
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2199,6 +2263,7 @@ class Agents(BaseSDK):
         :param deleted: Return soft-deleted agents for audit instead of active agents.
         :param limit:
         :param order:
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2220,6 +2285,7 @@ class Agents(BaseSDK):
             deleted=deleted,
             limit=limit,
             order=order,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2288,6 +2354,7 @@ class Agents(BaseSDK):
         name: str,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         instructions: OptionalNullable[str] = UNSET,
         tools: Optional[
@@ -2327,6 +2394,7 @@ class Agents(BaseSDK):
         :param name:
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param instructions:
         :param tools:
@@ -2357,6 +2425,7 @@ class Agents(BaseSDK):
 
         request = models.CreateAgentRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateAgentRequest(
                 name=name,
                 description=description,
@@ -2451,6 +2520,7 @@ class Agents(BaseSDK):
         name: str,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         instructions: OptionalNullable[str] = UNSET,
         tools: Optional[
@@ -2490,6 +2560,7 @@ class Agents(BaseSDK):
         :param name:
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param instructions:
         :param tools:
@@ -2520,6 +2591,7 @@ class Agents(BaseSDK):
 
         request = models.CreateAgentRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateAgentRequest(
                 name=name,
                 description=description,
@@ -2613,6 +2685,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2624,6 +2697,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2642,6 +2716,7 @@ class Agents(BaseSDK):
         request = models.GetAgentRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2709,6 +2784,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2720,6 +2796,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2738,6 +2815,7 @@ class Agents(BaseSDK):
         request = models.GetAgentRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2805,6 +2883,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         model: Optional[str] = None,
@@ -2845,6 +2924,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param model:
@@ -2878,6 +2958,7 @@ class Agents(BaseSDK):
         request = models.UpdateAgentRequestRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateAgentRequest(
                 name=name,
                 description=description,
@@ -2971,6 +3052,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         model: Optional[str] = None,
@@ -3011,6 +3093,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param model:
@@ -3044,6 +3127,7 @@ class Agents(BaseSDK):
         request = models.UpdateAgentRequestRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateAgentRequest(
                 name=name,
                 description=description,
@@ -3137,6 +3221,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3150,6 +3235,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3168,6 +3254,7 @@ class Agents(BaseSDK):
         request = models.DeleteAgentRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3235,6 +3322,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3248,6 +3336,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3266,6 +3355,7 @@ class Agents(BaseSDK):
         request = models.DeleteAgentRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3333,6 +3423,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3346,6 +3437,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3364,6 +3456,7 @@ class Agents(BaseSDK):
         request = models.RestoreAgentRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3433,6 +3526,7 @@ class Agents(BaseSDK):
         *,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3446,6 +3540,7 @@ class Agents(BaseSDK):
 
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3464,6 +3559,7 @@ class Agents(BaseSDK):
         request = models.RestoreAgentRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3533,6 +3629,7 @@ class Agents(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3546,6 +3643,7 @@ class Agents(BaseSDK):
 
         :param id: The agent ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3564,6 +3662,7 @@ class Agents(BaseSDK):
         request = models.ListAgentSecretsRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3636,6 +3735,7 @@ class Agents(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3649,6 +3749,7 @@ class Agents(BaseSDK):
 
         :param id: The agent ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3667,6 +3768,7 @@ class Agents(BaseSDK):
         request = models.ListAgentSecretsRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3742,6 +3844,7 @@ class Agents(BaseSDK):
         domain: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -3760,6 +3863,7 @@ class Agents(BaseSDK):
         :param domain: The host the secret may be sent to.
         :param value:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param expires_at:
         :param retries: Override the default retry configuration for this method
@@ -3780,6 +3884,7 @@ class Agents(BaseSDK):
         request = models.CreateAgentSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateAgentSecretRequestBody(
                 name=name,
                 domain=domain,
@@ -3865,6 +3970,7 @@ class Agents(BaseSDK):
         domain: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -3883,6 +3989,7 @@ class Agents(BaseSDK):
         :param domain: The host the secret may be sent to.
         :param value:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param expires_at:
         :param retries: Override the default retry configuration for this method
@@ -3903,6 +4010,7 @@ class Agents(BaseSDK):
         request = models.CreateAgentSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateAgentSecretRequestBody(
                 name=name,
                 domain=domain,
@@ -3986,6 +4094,7 @@ class Agents(BaseSDK):
         id: str,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4000,6 +4109,7 @@ class Agents(BaseSDK):
         :param id: The agent ID.
         :param secret_id: The secret ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4019,6 +4129,7 @@ class Agents(BaseSDK):
             id=id,
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4092,6 +4203,7 @@ class Agents(BaseSDK):
         id: str,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4106,6 +4218,7 @@ class Agents(BaseSDK):
         :param id: The agent ID.
         :param secret_id: The secret ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4125,6 +4238,7 @@ class Agents(BaseSDK):
             id=id,
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4198,6 +4312,7 @@ class Agents(BaseSDK):
         id: str,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4212,6 +4327,7 @@ class Agents(BaseSDK):
         :param id: The agent ID.
         :param secret_id: The secret ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4231,6 +4347,7 @@ class Agents(BaseSDK):
             id=id,
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4304,6 +4421,7 @@ class Agents(BaseSDK):
         id: str,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4318,6 +4436,7 @@ class Agents(BaseSDK):
         :param id: The agent ID.
         :param secret_id: The secret ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4337,6 +4456,7 @@ class Agents(BaseSDK):
             id=id,
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4410,6 +4530,7 @@ class Agents(BaseSDK):
         id: str,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4424,6 +4545,7 @@ class Agents(BaseSDK):
         :param id: The agent ID.
         :param secret_id: The secret ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4443,6 +4565,7 @@ class Agents(BaseSDK):
             id=id,
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4516,6 +4639,7 @@ class Agents(BaseSDK):
         id: str,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4530,6 +4654,7 @@ class Agents(BaseSDK):
         :param id: The agent ID.
         :param secret_id: The secret ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4549,6 +4674,7 @@ class Agents(BaseSDK):
             id=id,
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

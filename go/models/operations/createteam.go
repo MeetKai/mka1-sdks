@@ -21,8 +21,10 @@ func (c *CreateTeamRequestBody) GetName() string {
 type CreateTeamRequest struct {
 	OrgID string `pathParam:"style=simple,explode=false,name=orgId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        *CreateTeamRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   *CreateTeamRequestBody `request:"mediaType=application/json"`
 }
 
 func (c CreateTeamRequest) MarshalJSON() ([]byte, error) {
@@ -48,6 +50,13 @@ func (c *CreateTeamRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
+}
+
+func (c *CreateTeamRequest) GetXAppID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.XAppID
 }
 
 func (c *CreateTeamRequest) GetBody() *CreateTeamRequestBody {

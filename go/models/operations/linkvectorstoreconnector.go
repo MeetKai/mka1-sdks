@@ -22,8 +22,10 @@ func (l *LinkVectorStoreConnectorRequestBody) GetVectorStoreID() string {
 type LinkVectorStoreConnectorRequest struct {
 	ConnectorID string `pathParam:"style=simple,explode=false,name=connector_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                             `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        LinkVectorStoreConnectorRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                             `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   LinkVectorStoreConnectorRequestBody `request:"mediaType=application/json"`
 }
 
 func (l *LinkVectorStoreConnectorRequest) GetConnectorID() string {
@@ -38,6 +40,13 @@ func (l *LinkVectorStoreConnectorRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return l.XOnBehalfOf
+}
+
+func (l *LinkVectorStoreConnectorRequest) GetXAppID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.XAppID
 }
 
 func (l *LinkVectorStoreConnectorRequest) GetBody() LinkVectorStoreConnectorRequestBody {

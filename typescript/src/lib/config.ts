@@ -24,6 +24,11 @@ export const ServerList = [
 export type SDKOptions = {
   bearerAuth?: string | (() => Promise<string>) | undefined;
 
+  /**
+   * Allows setting the appId parameter for all supported operations
+   */
+  appId?: string | undefined;
+
   httpClient?: HTTPClient;
   /**
    * Allows overriding the default server used by the SDK
@@ -65,7 +70,7 @@ export function serverURLFromOptions(options: SDKOptions): URL | null {
 export const SDK_METADATA = {
   language: "typescript",
   openapiDocVersion: "1.1.0",
-  sdkVersion: "0.67.0",
+  sdkVersion: "0.68.0",
   genVersion: "2.970.2",
-  userAgent: "speakeasy-sdk/typescript 0.67.0 2.970.2 1.1.0 @meetkai/mka1",
+  userAgent: "speakeasy-sdk/typescript 0.68.0 2.970.2 1.1.0 @meetkai/mka1",
 } as const;

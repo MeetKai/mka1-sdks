@@ -16,6 +16,10 @@ export type DismissSessionGitHubRepositoryRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   dismissSessionRepositoryRequest: components.DismissSessionRepositoryRequest;
 };
 
@@ -29,6 +33,7 @@ export const DismissSessionGitHubRepositoryRequest$inboundSchema: z.ZodType<
     session_id: z.string(),
     repository_id: z.number().int(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     DismissSessionRepositoryRequest:
       components.DismissSessionRepositoryRequest$inboundSchema,
   }).transform((v) => {
@@ -36,6 +41,7 @@ export const DismissSessionGitHubRepositoryRequest$inboundSchema: z.ZodType<
       "session_id": "sessionId",
       "repository_id": "repositoryId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "DismissSessionRepositoryRequest": "dismissSessionRepositoryRequest",
     });
   })
@@ -45,6 +51,7 @@ export type DismissSessionGitHubRepositoryRequest$Outbound = {
   session_id: string;
   repository_id: number;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   DismissSessionRepositoryRequest:
     components.DismissSessionRepositoryRequest$Outbound;
 };
@@ -59,6 +66,7 @@ export const DismissSessionGitHubRepositoryRequest$outboundSchema: z.ZodType<
     sessionId: z.string(),
     repositoryId: z.number().int(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     dismissSessionRepositoryRequest:
       components.DismissSessionRepositoryRequest$outboundSchema,
   }).transform((v) => {
@@ -66,6 +74,7 @@ export const DismissSessionGitHubRepositoryRequest$outboundSchema: z.ZodType<
       sessionId: "session_id",
       repositoryId: "repository_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       dismissSessionRepositoryRequest: "DismissSessionRepositoryRequest",
     });
   })

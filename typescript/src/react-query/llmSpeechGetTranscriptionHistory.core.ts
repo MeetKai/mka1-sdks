@@ -45,6 +45,7 @@ export function buildLlmSpeechGetTranscriptionHistoryQuery(
   return {
     queryKey: queryKeyLlmSpeechGetTranscriptionHistory(request.sttId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmSpeechGetTranscriptionHistoryQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmSpeechGetTranscriptionHistoryQuery(
 
 export function queryKeyLlmSpeechGetTranscriptionHistory(
   sttId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

@@ -45,6 +45,7 @@ export function buildAuthOauthGetClientConfigurationQuery(
     queryKey: queryKeyAuthOauthGetClientConfiguration({
       clientId: request.clientId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authOauthGetClientConfigurationQueryFn(
       ctx,
@@ -73,6 +74,7 @@ export function queryKeyAuthOauthGetClientConfiguration(
   parameters: {
     clientId?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "oauth", "getClientConfiguration", parameters];

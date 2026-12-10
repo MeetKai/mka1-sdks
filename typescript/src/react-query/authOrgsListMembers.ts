@@ -121,6 +121,7 @@ export function setAuthOrgsListMembersData(
       limit?: string | undefined;
       offset?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuthOrgsListMembersQueryData,
@@ -139,6 +140,7 @@ export function invalidateAuthOrgsListMembers(
         limit?: string | undefined;
         offset?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

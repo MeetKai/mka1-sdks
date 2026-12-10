@@ -108,6 +108,7 @@ export function setComputeServicesListServiceEventsData(
       limit?: number | undefined;
       order?: components.ComputeOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: ComputeServicesListServiceEventsQueryData,
@@ -130,6 +131,7 @@ export function invalidateComputeServicesListServiceEvents(
         limit?: number | undefined;
         order?: components.ComputeOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

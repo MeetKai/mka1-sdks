@@ -105,7 +105,10 @@ export function setLlmEvalsGetSuiteData(
   client: QueryClient,
   queryKeyBase: [
     suiteId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmEvalsGetSuiteQueryData,
 ): LlmEvalsGetSuiteQueryData | undefined {
@@ -117,7 +120,13 @@ export function setLlmEvalsGetSuiteData(
 export function invalidateLlmEvalsGetSuite(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [suiteId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      suiteId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

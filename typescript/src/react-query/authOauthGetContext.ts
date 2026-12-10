@@ -103,7 +103,12 @@ export function useAuthOauthGetContextSuspense(
 
 export function setAuthOauthGetContextData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: AuthOauthGetContextQueryData,
 ): AuthOauthGetContextQueryData | undefined {
   const key = queryKeyAuthOauthGetContext(...queryKeyBase);
@@ -114,7 +119,10 @@ export function setAuthOauthGetContextData(
 export function invalidateAuthOauthGetContext(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

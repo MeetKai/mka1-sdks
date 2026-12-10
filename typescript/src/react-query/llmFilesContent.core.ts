@@ -44,6 +44,7 @@ export function buildLlmFilesContentQuery(
   return {
     queryKey: queryKeyLlmFilesContent(request.fileId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmFilesContentQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmFilesContentQuery(
 
 export function queryKeyLlmFilesContent(
   fileId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "files", "content", fileId, parameters];
 }

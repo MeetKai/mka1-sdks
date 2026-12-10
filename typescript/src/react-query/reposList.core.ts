@@ -43,6 +43,7 @@ export function buildReposListQuery(
     queryKey: queryKeyReposList({
       kind: request.kind,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function reposListQueryFn(ctx): Promise<ReposListQueryData> {
       const sig = combineSignals(
@@ -69,6 +70,7 @@ export function queryKeyReposList(
   parameters: {
     kind?: components.RepoKind | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "repos", "list", parameters];

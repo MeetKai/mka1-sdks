@@ -34,6 +34,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateBatchRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateBatchResponse"/> response envelope when completed.</returns>
@@ -45,6 +46,7 @@ namespace MeetKai.MKA1
         public Task<CreateBatchResponse> CreateAsync(
             Types.Components.CreateBatchRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -59,6 +61,7 @@ namespace MeetKai.MKA1
         /// <param name="after">Description not available.</param>
         /// <param name="limit">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ListBatchesResponse"/> response envelope when completed.</returns>
@@ -70,6 +73,7 @@ namespace MeetKai.MKA1
             string? after = null,
             long? limit = 20,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -83,6 +87,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetBatchResponse"/> response envelope when completed.</returns>
@@ -94,6 +99,7 @@ namespace MeetKai.MKA1
         public Task<GetBatchResponse> GetAsync(
             string batchId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -107,6 +113,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelBatchResponse"/> response envelope when completed.</returns>
@@ -118,6 +125,7 @@ namespace MeetKai.MKA1
         public Task<CancelBatchResponse> CancelAsync(
             string batchId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -145,6 +153,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateBatchRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateBatchResponse"/> response envelope when completed.</returns>
@@ -156,6 +165,7 @@ namespace MeetKai.MKA1
         public async Task<CreateBatchResponse> CreateAsync(
             Types.Components.CreateBatchRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -165,6 +175,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateBatchRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -311,6 +322,7 @@ namespace MeetKai.MKA1
         /// <param name="after">Description not available.</param>
         /// <param name="limit">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ListBatchesResponse"/> response envelope when completed.</returns>
@@ -322,6 +334,7 @@ namespace MeetKai.MKA1
             string? after = null,
             long? limit = 20,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -330,6 +343,7 @@ namespace MeetKai.MKA1
                 After = after,
                 Limit = limit,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -469,6 +483,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetBatchResponse"/> response envelope when completed.</returns>
@@ -480,6 +495,7 @@ namespace MeetKai.MKA1
         public async Task<GetBatchResponse> GetAsync(
             string batchId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -489,6 +505,7 @@ namespace MeetKai.MKA1
             var request = new GetBatchRequest() {
                 BatchId = batchId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -628,6 +645,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelBatchResponse"/> response envelope when completed.</returns>
@@ -639,6 +657,7 @@ namespace MeetKai.MKA1
         public async Task<CancelBatchResponse> CancelAsync(
             string batchId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -648,6 +667,7 @@ namespace MeetKai.MKA1
             var request = new CancelBatchRequest() {
                 BatchId = batchId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

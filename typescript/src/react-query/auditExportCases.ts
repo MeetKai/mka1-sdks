@@ -125,6 +125,7 @@ export function setAuditExportCasesData(
       guardrailTriggered?: string | undefined;
       reviewRequired?: operations.ReviewRequired | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuditExportCasesQueryData,
@@ -154,6 +155,7 @@ export function invalidateAuditExportCases(
       guardrailTriggered?: string | undefined;
       reviewRequired?: operations.ReviewRequired | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

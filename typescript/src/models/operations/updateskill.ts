@@ -15,6 +15,10 @@ export type UpdateSkillRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   skillUpdateRequest: components.SkillUpdateRequest;
 };
 
@@ -27,11 +31,13 @@ export const UpdateSkillRequest$inboundSchema: z.ZodType<
   z.object({
     skill_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     SkillUpdateRequest: components.SkillUpdateRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "skill_id": "skillId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "SkillUpdateRequest": "skillUpdateRequest",
     });
   })
@@ -40,6 +46,7 @@ export const UpdateSkillRequest$inboundSchema: z.ZodType<
 export type UpdateSkillRequest$Outbound = {
   skill_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   SkillUpdateRequest: components.SkillUpdateRequest$Outbound;
 };
 
@@ -52,11 +59,13 @@ export const UpdateSkillRequest$outboundSchema: z.ZodType<
   z.object({
     skillId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     skillUpdateRequest: components.SkillUpdateRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       skillId: "skill_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       skillUpdateRequest: "SkillUpdateRequest",
     });
   })

@@ -45,6 +45,7 @@ export function buildLlmSkillsListPreconfiguredQuery(
   return {
     queryKey: queryKeyLlmSkillsListPreconfigured({
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmSkillsListPreconfiguredQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmSkillsListPreconfiguredQuery(
 }
 
 export function queryKeyLlmSkillsListPreconfigured(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "skills", "listPreconfigured", parameters];
 }

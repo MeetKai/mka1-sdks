@@ -113,6 +113,7 @@ export function setSandboxGetBrowserUrlData(
     parameters: {
       sessionToken?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: SandboxGetBrowserUrlQueryData,
@@ -130,6 +131,7 @@ export function invalidateSandboxGetBrowserUrl(
       parameters: {
         sessionToken?: string | null | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

@@ -10,8 +10,10 @@ import (
 type CreateSkillPermissionRequest struct {
 	SkillID string `pathParam:"style=simple,explode=false,name=skill_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                                         `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.CreateResourcePermissionRequestUnion `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                                         `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.CreateResourcePermissionRequestUnion `request:"mediaType=application/json"`
 }
 
 func (c *CreateSkillPermissionRequest) GetSkillID() string {
@@ -26,6 +28,13 @@ func (c *CreateSkillPermissionRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
+}
+
+func (c *CreateSkillPermissionRequest) GetXAppID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.XAppID
 }
 
 func (c *CreateSkillPermissionRequest) GetBody() components.CreateResourcePermissionRequestUnion {

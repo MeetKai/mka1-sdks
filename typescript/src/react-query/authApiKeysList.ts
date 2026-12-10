@@ -113,6 +113,7 @@ export function setAuthApiKeysListData(
       orgId?: string | undefined;
       teamId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuthApiKeysListQueryData,
@@ -129,6 +130,7 @@ export function invalidateAuthApiKeysList(
       orgId?: string | undefined;
       teamId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

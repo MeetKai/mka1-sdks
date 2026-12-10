@@ -98,6 +98,8 @@ type ListVectorStoreFilesRequest struct {
 	Filter *ListVectorStoreFilesFilter `queryParam:"style=form,explode=true,name=filter"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (l ListVectorStoreFilesRequest) MarshalJSON() ([]byte, error) {
@@ -158,6 +160,13 @@ func (l *ListVectorStoreFilesRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return l.XOnBehalfOf
+}
+
+func (l *ListVectorStoreFilesRequest) GetXAppID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.XAppID
 }
 
 type ListVectorStoreFilesResponse struct {

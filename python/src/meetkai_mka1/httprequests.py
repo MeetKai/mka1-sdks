@@ -15,6 +15,7 @@ class HTTPRequests(BaseSDK):
         method: models.SendHTTPRequestRequestMethod,
         url: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         headers: Optional[Mapping[str, str]] = None,
         body: Optional[str] = None,
         content_type: Optional[str] = None,
@@ -38,6 +39,7 @@ class HTTPRequests(BaseSDK):
         :param method: HTTP method of the request.
         :param url: Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param headers: Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be.
         :param body: Request body, sent exactly as given. Not allowed with GET.
         :param content_type: Content-Type of body. Defaults to application/json when there is a body.
@@ -64,6 +66,7 @@ class HTTPRequests(BaseSDK):
 
         request = models.SendHTTPRequestRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SendHTTPRequestRequest(
                 method=method,
                 url=url,
@@ -150,6 +153,7 @@ class HTTPRequests(BaseSDK):
         method: models.SendHTTPRequestRequestMethod,
         url: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         headers: Optional[Mapping[str, str]] = None,
         body: Optional[str] = None,
         content_type: Optional[str] = None,
@@ -173,6 +177,7 @@ class HTTPRequests(BaseSDK):
         :param method: HTTP method of the request.
         :param url: Where the request is sent, query included. It must resolve to a public address. With mcp_server_id, it must have the same origin as that vault server's server_url. With secret_id, it must be an https URL on the default port whose host is the secret's domain.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param headers: Request headers. A vault credential's headers, and the header a stored secret is sent in, replace any of the same name. Do not put secrets here: they are the caller's to store, and the vault and stored secrets exist so they need not be.
         :param body: Request body, sent exactly as given. Not allowed with GET.
         :param content_type: Content-Type of body. Defaults to application/json when there is a body.
@@ -199,6 +204,7 @@ class HTTPRequests(BaseSDK):
 
         request = models.SendHTTPRequestRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SendHTTPRequestRequest(
                 method=method,
                 url=url,

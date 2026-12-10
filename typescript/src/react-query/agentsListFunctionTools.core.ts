@@ -47,6 +47,7 @@ export function buildAgentsListFunctionToolsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function agentsListFunctionToolsQueryFn(
       ctx,
@@ -77,6 +78,7 @@ export function queryKeyAgentsListFunctionTools(
     limit?: number | undefined;
     order?: operations.ListFunctionToolsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Agents", "listFunctionTools", parameters];

@@ -48,6 +48,7 @@ export function buildLlmEvalsListQualityMonitorAlertsQuery(
       after: request.after,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListQualityMonitorAlertsQueryFn(
       ctx,
@@ -79,6 +80,7 @@ export function queryKeyLlmEvalsListQualityMonitorAlerts(
     after?: string | undefined;
     status?: components.QualityDriftAlertStatus | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

@@ -120,7 +120,10 @@ export function setAuthOrgsGetServicedByData(
   client: QueryClient,
   queryKeyBase: [
     orgId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AuthOrgsGetServicedByQueryData,
 ): AuthOrgsGetServicedByQueryData | undefined {
@@ -132,7 +135,13 @@ export function setAuthOrgsGetServicedByData(
 export function invalidateAuthOrgsGetServicedBy(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [orgId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      orgId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

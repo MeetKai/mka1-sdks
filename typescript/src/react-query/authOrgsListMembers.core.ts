@@ -49,6 +49,7 @@ export function buildAuthOrgsListMembersQuery(
       limit: request.limit,
       offset: request.offset,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authOrgsListMembersQueryFn(
       ctx,
@@ -80,6 +81,7 @@ export function queryKeyAuthOrgsListMembers(
     limit?: string | undefined;
     offset?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "orgs", "listMembers", orgId, parameters];

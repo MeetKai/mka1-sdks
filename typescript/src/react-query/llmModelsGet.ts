@@ -99,7 +99,10 @@ export function setLlmModelsGetData(
   client: QueryClient,
   queryKeyBase: [
     modelId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmModelsGetQueryData,
 ): LlmModelsGetQueryData | undefined {
@@ -111,7 +114,13 @@ export function setLlmModelsGetData(
 export function invalidateLlmModelsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [modelId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      modelId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

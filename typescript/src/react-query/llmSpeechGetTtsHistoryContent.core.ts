@@ -51,6 +51,7 @@ export function buildLlmSpeechGetTtsHistoryContentQuery(
   return {
     queryKey: queryKeyLlmSpeechGetTtsHistoryContent(request.ttsId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmSpeechGetTtsHistoryContentQueryFn(
       ctx,
@@ -77,7 +78,7 @@ export function buildLlmSpeechGetTtsHistoryContentQuery(
 
 export function queryKeyLlmSpeechGetTtsHistoryContent(
   ttsId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "speech", "getTtsHistoryContent", ttsId, parameters];
 }

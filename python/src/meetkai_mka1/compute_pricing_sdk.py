@@ -13,6 +13,7 @@ class ComputePricingSDK(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -25,6 +26,7 @@ class ComputePricingSDK(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -42,6 +44,7 @@ class ComputePricingSDK(BaseSDK):
 
         request = models.GetPricingRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -118,6 +121,7 @@ class ComputePricingSDK(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -130,6 +134,7 @@ class ComputePricingSDK(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -147,6 +152,7 @@ class ComputePricingSDK(BaseSDK):
 
         request = models.GetPricingRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -228,6 +234,7 @@ class ComputePricingSDK(BaseSDK):
         gpu_usd_per_gpu_hour: Mapping[str, Mapping[str, float]],
         volume_usd_per_gib_hour: Mapping[str, float],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -245,6 +252,7 @@ class ComputePricingSDK(BaseSDK):
         :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each of a backend's models, with the vCPUs and memory that come with it: by the backend's name, such as mka1-runai, and under it by the model's name in the hardware catalogue, such as nvidia-h100-80gb. A rate belongs to one backend: two backends that offer the same model each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a model that has no rate under its own name.
         :param volume_usd_per_gib_hour: The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -264,6 +272,7 @@ class ComputePricingSDK(BaseSDK):
             idempotency_key=idempotency_key,
             if_match=if_match,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputePricingUpdate(
                 cpu_usd_per_vcpu_hour=utils.unmarshal(
                     cpu_usd_per_vcpu_hour, Dict[str, Dict[str, float]]
@@ -359,6 +368,7 @@ class ComputePricingSDK(BaseSDK):
         gpu_usd_per_gpu_hour: Mapping[str, Mapping[str, float]],
         volume_usd_per_gib_hour: Mapping[str, float],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -376,6 +386,7 @@ class ComputePricingSDK(BaseSDK):
         :param gpu_usd_per_gpu_hour: The hourly USD rate of one GPU of each of a backend's models, with the vCPUs and memory that come with it: by the backend's name, such as mka1-runai, and under it by the model's name in the hardware catalogue, such as nvidia-h100-80gb. A rate belongs to one backend: two backends that offer the same model each have their own, and neither's applies to the other. Each rate is an exact decimal with the bounds of a volume_usd_per_gib_hour rate. A backend does not offer a model that has no rate under its own name.
         :param volume_usd_per_gib_hour: The hourly USD rate of one GiB of a standalone volume on each backend, by the backend's name, such as mka1. Each rate is an exact decimal from 0.000000000000000001 through 10000000000 inclusive, in increments of 0.000000000000000001, with at most 38 mantissa digits, 64 JSON-number characters, and exponent magnitude 128. A backend without a rate has no standalone volumes; a volume that exists when its backend's rate is removed keeps the last one.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -395,6 +406,7 @@ class ComputePricingSDK(BaseSDK):
             idempotency_key=idempotency_key,
             if_match=if_match,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputePricingUpdate(
                 cpu_usd_per_vcpu_hour=utils.unmarshal(
                     cpu_usd_per_vcpu_hour, Dict[str, Dict[str, float]]

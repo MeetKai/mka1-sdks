@@ -102,7 +102,10 @@ export function setAgentsGetFunctionToolData(
   client: QueryClient,
   queryKeyBase: [
     toolId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AgentsGetFunctionToolQueryData,
 ): AgentsGetFunctionToolQueryData | undefined {
@@ -114,7 +117,13 @@ export function setAgentsGetFunctionToolData(
 export function invalidateAgentsGetFunctionTool(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [toolId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      toolId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

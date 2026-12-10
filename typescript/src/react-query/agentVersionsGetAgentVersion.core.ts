@@ -45,7 +45,7 @@ export function buildAgentVersionsGetAgentVersionQuery(
     queryKey: queryKeyAgentVersionsGetAgentVersion(
       request.agentId,
       request.version,
-      { xOnBehalfOf: request.xOnBehalfOf },
+      { xOnBehalfOf: request.xOnBehalfOf, xAppID: request.xAppID },
     ),
     queryFn: async function agentVersionsGetAgentVersionQueryFn(
       ctx,
@@ -73,7 +73,7 @@ export function buildAgentVersionsGetAgentVersionQuery(
 export function queryKeyAgentVersionsGetAgentVersion(
   agentId: string,
   version: number,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

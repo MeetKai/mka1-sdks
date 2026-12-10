@@ -17,6 +17,10 @@ export type ListSessionsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -28,10 +32,12 @@ export const ListSessionsRequest$inboundSchema: z.ZodType<
   z.object({
     session_key: z.nullable(z.string()).optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "session_key": "sessionKey",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -39,6 +45,7 @@ export const ListSessionsRequest$inboundSchema: z.ZodType<
 export type ListSessionsRequest$Outbound = {
   session_key?: string | null | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -50,10 +57,12 @@ export const ListSessionsRequest$outboundSchema: z.ZodType<
   z.object({
     sessionKey: z.nullable(z.string()).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionKey: "session_key",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

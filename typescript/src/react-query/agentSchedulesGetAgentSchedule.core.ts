@@ -45,7 +45,7 @@ export function buildAgentSchedulesGetAgentScheduleQuery(
     queryKey: queryKeyAgentSchedulesGetAgentSchedule(
       request.agentId,
       request.scheduleId,
-      { xOnBehalfOf: request.xOnBehalfOf },
+      { xOnBehalfOf: request.xOnBehalfOf, xAppID: request.xAppID },
     ),
     queryFn: async function agentSchedulesGetAgentScheduleQueryFn(
       ctx,
@@ -73,7 +73,7 @@ export function buildAgentSchedulesGetAgentScheduleQuery(
 export function queryKeyAgentSchedulesGetAgentSchedule(
   agentId: string,
   scheduleId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

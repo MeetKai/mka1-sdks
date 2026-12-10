@@ -32,6 +32,10 @@ export type ListAgentsRequest = {
   deleted?: boolean | undefined;
   limit?: number | undefined;
   order?: ListAgentsQueryParamOrder | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -55,9 +59,11 @@ export const ListAgentsRequest$inboundSchema: z.ZodType<
     deleted: z.boolean().default(false),
     limit: z.number().int().default(20),
     order: ListAgentsQueryParamOrder$inboundSchema.default("desc"),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -68,6 +74,7 @@ export type ListAgentsRequest$Outbound = {
   deleted: boolean;
   limit: number;
   order: string;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -82,9 +89,11 @@ export const ListAgentsRequest$outboundSchema: z.ZodType<
     deleted: z.boolean().default(false),
     limit: z.number().int().default(20),
     order: ListAgentsQueryParamOrder$outboundSchema.default("desc"),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

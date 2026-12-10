@@ -45,6 +45,7 @@ export function buildLlmLabellingGetExportSchemasQuery(
   return {
     queryKey: queryKeyLlmLabellingGetExportSchemas(request.exportId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmLabellingGetExportSchemasQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmLabellingGetExportSchemasQuery(
 
 export function queryKeyLlmLabellingGetExportSchemas(
   exportId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

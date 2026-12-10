@@ -113,6 +113,7 @@ export function setLlmVectorStoresConnectorsListData(
       after?: string | undefined;
       vectorStoreId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresConnectorsListQueryData,
@@ -131,6 +132,7 @@ export function invalidateLlmVectorStoresConnectorsList(
       after?: string | undefined;
       vectorStoreId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

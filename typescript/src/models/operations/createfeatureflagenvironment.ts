@@ -14,6 +14,10 @@ export type CreateFeatureFlagEnvironmentRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   featureFlagEnvironmentCreateRequest:
     components.FeatureFlagEnvironmentCreateRequest;
 };
@@ -26,11 +30,13 @@ export const CreateFeatureFlagEnvironmentRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     FeatureFlagEnvironmentCreateRequest:
       components.FeatureFlagEnvironmentCreateRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "FeatureFlagEnvironmentCreateRequest":
         "featureFlagEnvironmentCreateRequest",
     });
@@ -39,6 +45,7 @@ export const CreateFeatureFlagEnvironmentRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateFeatureFlagEnvironmentRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   FeatureFlagEnvironmentCreateRequest:
     components.FeatureFlagEnvironmentCreateRequest$Outbound;
 };
@@ -51,11 +58,13 @@ export const CreateFeatureFlagEnvironmentRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     featureFlagEnvironmentCreateRequest:
       components.FeatureFlagEnvironmentCreateRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       featureFlagEnvironmentCreateRequest:
         "FeatureFlagEnvironmentCreateRequest",
     });

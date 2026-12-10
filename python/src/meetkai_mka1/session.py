@@ -17,6 +17,7 @@ class Session(BaseSDK):
             models.GetPendingInvitationSecurityTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -28,6 +29,7 @@ class Session(BaseSDK):
 
         :param security:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -45,6 +47,7 @@ class Session(BaseSDK):
 
         request = models.GetPendingInvitationRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -125,6 +128,7 @@ class Session(BaseSDK):
             models.GetPendingInvitationSecurityTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -136,6 +140,7 @@ class Session(BaseSDK):
 
         :param security:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -153,6 +158,7 @@ class Session(BaseSDK):
 
         request = models.GetPendingInvitationRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -234,6 +240,7 @@ class Session(BaseSDK):
         ],
         audience: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -246,6 +253,7 @@ class Session(BaseSDK):
         :param security:
         :param audience: Exact configured HTTPS gateway audience that will accept the session-derived token.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -263,6 +271,7 @@ class Session(BaseSDK):
 
         request = models.ExchangeSessionTokenRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ExchangeSessionTokenRequestBody(
                 audience=audience,
             ),
@@ -383,6 +392,7 @@ class Session(BaseSDK):
         ],
         audience: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -395,6 +405,7 @@ class Session(BaseSDK):
         :param security:
         :param audience: Exact configured HTTPS gateway audience that will accept the session-derived token.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -412,6 +423,7 @@ class Session(BaseSDK):
 
         request = models.ExchangeSessionTokenRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ExchangeSessionTokenRequestBody(
                 audience=audience,
             ),

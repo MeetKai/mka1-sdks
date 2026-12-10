@@ -45,6 +45,7 @@ export function buildLlmResponsesGetQuery(
       startingAfter: request.startingAfter,
       stream: request.stream,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmResponsesGetQueryFn(
       ctx,
@@ -77,6 +78,7 @@ export function queryKeyLlmResponsesGet(
     startingAfter?: number | undefined;
     stream?: boolean | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "responses", "get", responseId, parameters];

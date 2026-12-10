@@ -109,6 +109,7 @@ export function setAgentRunsListAgentRunsData(
       limit?: number | undefined;
       order?: operations.ListAgentRunsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AgentRunsListAgentRunsQueryData,
@@ -128,6 +129,7 @@ export function invalidateAgentRunsListAgentRuns(
         limit?: number | undefined;
         order?: operations.ListAgentRunsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

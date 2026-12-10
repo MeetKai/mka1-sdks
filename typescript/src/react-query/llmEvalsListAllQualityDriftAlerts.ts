@@ -113,6 +113,7 @@ export function setLlmEvalsListAllQualityDriftAlertsData(
       after?: string | undefined;
       status?: components.QualityDriftAlertStatus | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListAllQualityDriftAlertsQueryData,
@@ -133,6 +134,7 @@ export function invalidateLlmEvalsListAllQualityDriftAlerts(
       after?: string | undefined;
       status?: components.QualityDriftAlertStatus | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

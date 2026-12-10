@@ -101,7 +101,10 @@ export function setDatasetsGetFormatData(
   client: QueryClient,
   queryKeyBase: [
     formatId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: DatasetsGetFormatQueryData,
 ): DatasetsGetFormatQueryData | undefined {
@@ -113,7 +116,13 @@ export function setDatasetsGetFormatData(
 export function invalidateDatasetsGetFormat(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [formatId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      formatId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

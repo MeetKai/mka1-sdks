@@ -52,6 +52,7 @@ export function buildAuditDownloadExportQuery(
     queryKey: queryKeyAuditDownloadExport(request.exportId, {
       orgId: request.orgId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function auditDownloadExportQueryFn(
       ctx,
@@ -78,7 +79,11 @@ export function buildAuditDownloadExportQuery(
 
 export function queryKeyAuditDownloadExport(
   exportId: string,
-  parameters: { orgId?: string | undefined; xOnBehalfOf?: string | undefined },
+  parameters: {
+    orgId?: string | undefined;
+    xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
+  },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "downloadExport", exportId, parameters];
 }

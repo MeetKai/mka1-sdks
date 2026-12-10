@@ -18,6 +18,10 @@ export type TrackingRunsGetMetricHistoryRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /**
@@ -40,6 +44,7 @@ export const TrackingRunsGetMetricHistoryRequest$inboundSchema: z.ZodType<
     max_results: z.number().int().optional(),
     page_token: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "run_id": "runId",
@@ -47,6 +52,7 @@ export const TrackingRunsGetMetricHistoryRequest$inboundSchema: z.ZodType<
       "max_results": "maxResults",
       "page_token": "pageToken",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -57,6 +63,7 @@ export type TrackingRunsGetMetricHistoryRequest$Outbound = {
   max_results?: number | undefined;
   page_token?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -71,6 +78,7 @@ export const TrackingRunsGetMetricHistoryRequest$outboundSchema: z.ZodType<
     maxResults: z.number().int().optional(),
     pageToken: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       runId: "run_id",
@@ -78,6 +86,7 @@ export const TrackingRunsGetMetricHistoryRequest$outboundSchema: z.ZodType<
       maxResults: "max_results",
       pageToken: "page_token",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

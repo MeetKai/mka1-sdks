@@ -106,6 +106,7 @@ export function setAgentsListFunctionToolsData(
       limit?: number | undefined;
       order?: operations.ListFunctionToolsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AgentsListFunctionToolsQueryData,
@@ -123,6 +124,7 @@ export function invalidateAgentsListFunctionTools(
       limit?: number | undefined;
       order?: operations.ListFunctionToolsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

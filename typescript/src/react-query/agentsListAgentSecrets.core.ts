@@ -43,6 +43,7 @@ export function buildAgentsListAgentSecretsQuery(
   return {
     queryKey: queryKeyAgentsListAgentSecrets(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function agentsListAgentSecretsQueryFn(
       ctx,
@@ -69,7 +70,7 @@ export function buildAgentsListAgentSecretsQuery(
 
 export function queryKeyAgentsListAgentSecrets(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Agents", "listAgentSecrets", id, parameters];
 }

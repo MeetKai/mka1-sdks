@@ -47,6 +47,7 @@ export function buildAuthOrgsGetInboundRulesQuery(
   return {
     queryKey: queryKeyAuthOrgsGetInboundRules(request.orgId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authOrgsGetInboundRulesQueryFn(
       ctx,
@@ -74,7 +75,7 @@ export function buildAuthOrgsGetInboundRulesQuery(
 
 export function queryKeyAuthOrgsGetInboundRules(
   orgId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "orgs", "getInboundRules", orgId, parameters];
 }

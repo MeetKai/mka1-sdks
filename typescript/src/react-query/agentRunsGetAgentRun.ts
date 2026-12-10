@@ -105,7 +105,10 @@ export function setAgentRunsGetAgentRunData(
   queryKeyBase: [
     agentId: string,
     runId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AgentRunsGetAgentRunQueryData,
 ): AgentRunsGetAgentRunQueryData | undefined {
@@ -120,7 +123,10 @@ export function invalidateAgentRunsGetAgentRun(
     [
       agentId: string,
       runId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

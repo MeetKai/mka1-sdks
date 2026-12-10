@@ -328,14 +328,7 @@ func (s *Audit) ExportCases(ctx context.Context, request operations.ExportAuditC
 // One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Audit) ExportCase(ctx context.Context, responseID string, format *operations.ExportAuditCaseFormat, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExportAuditCaseResponse, error) {
-	request := operations.ExportAuditCaseRequest{
-		ResponseID:  responseID,
-		Format:      format,
-		OrgID:       orgID,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *Audit) ExportCase(ctx context.Context, request operations.ExportAuditCaseRequest, opts ...operations.Option) (*operations.ExportAuditCaseResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -620,11 +613,12 @@ func (s *Audit) ExportCase(ctx context.Context, responseID string, format *opera
 // Recomputes the hash chain of every ledger chain the case's entries belong to. A changed, missing or reordered entry makes the chain invalid. Chains are checked from the last entry retention deleted, if any.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Audit) VerifyCaseLedger(ctx context.Context, responseID string, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.VerifyAuditCaseLedgerResponse, error) {
+func (s *Audit) VerifyCaseLedger(ctx context.Context, responseID string, orgID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.VerifyAuditCaseLedgerResponse, error) {
 	request := operations.VerifyAuditCaseLedgerRequest{
 		ResponseID:  responseID,
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1461,11 +1455,12 @@ func (s *Audit) ExportFindings(ctx context.Context, request operations.ExportMis
 // One finding with its actions and ledger events, as CSV.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Audit) ExportFinding(ctx context.Context, findingID string, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExportMisuseFindingResponse, error) {
+func (s *Audit) ExportFinding(ctx context.Context, findingID string, orgID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ExportMisuseFindingResponse, error) {
 	request := operations.ExportMisuseFindingRequest{
 		FindingID:   findingID,
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1718,11 +1713,12 @@ func (s *Audit) ExportFinding(ctx context.Context, findingID string, orgID *stri
 // The status of a list export that was queued because it matched more rows than one response returns.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Audit) GetExport(ctx context.Context, exportID string, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAuditExportResponse, error) {
+func (s *Audit) GetExport(ctx context.Context, exportID string, orgID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAuditExportResponse, error) {
 	request := operations.GetAuditExportRequest{
 		ExportID:    exportID,
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1979,11 +1975,12 @@ func (s *Audit) GetExport(ctx context.Context, exportID string, orgID *string, x
 // The file of a completed export, with every matching row in the format the export was requested in. Files are deleted seven days after they complete.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Audit) DownloadExport(ctx context.Context, exportID string, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DownloadAuditExportResponse, error) {
+func (s *Audit) DownloadExport(ctx context.Context, exportID string, orgID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DownloadAuditExportResponse, error) {
 	request := operations.DownloadAuditExportRequest{
 		ExportID:    exportID,
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

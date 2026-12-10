@@ -106,7 +106,12 @@ export function useLlmSkillsListPreconfiguredSuspense(
 
 export function setLlmSkillsListPreconfiguredData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: LlmSkillsListPreconfiguredQueryData,
 ): LlmSkillsListPreconfiguredQueryData | undefined {
   const key = queryKeyLlmSkillsListPreconfigured(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setLlmSkillsListPreconfiguredData(
 export function invalidateLlmSkillsListPreconfigured(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

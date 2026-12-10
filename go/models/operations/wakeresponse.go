@@ -22,8 +22,10 @@ func (w *WakeResponseRequestBody) GetInput() string {
 type WakeResponseRequest struct {
 	ResponseID string `pathParam:"style=simple,explode=false,name=response_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                 `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        WakeResponseRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                 `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   WakeResponseRequestBody `request:"mediaType=application/json"`
 }
 
 func (w *WakeResponseRequest) GetResponseID() string {
@@ -38,6 +40,13 @@ func (w *WakeResponseRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return w.XOnBehalfOf
+}
+
+func (w *WakeResponseRequest) GetXAppID() *string {
+	if w == nil {
+		return nil
+	}
+	return w.XAppID
 }
 
 func (w *WakeResponseRequest) GetBody() WakeResponseRequestBody {

@@ -44,6 +44,7 @@ export function buildAuthOrgsGetRateLimitQuery(
   return {
     queryKey: queryKeyAuthOrgsGetRateLimit(request.orgId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authOrgsGetRateLimitQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildAuthOrgsGetRateLimitQuery(
 
 export function queryKeyAuthOrgsGetRateLimit(
   orgId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "orgs", "getRateLimit", orgId, parameters];
 }

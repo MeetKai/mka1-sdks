@@ -50,6 +50,7 @@ export function buildComputeUsageGetComputeUsageQuery(
       cursor: request.cursor,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeUsageGetComputeUsageQueryFn(
       ctx,
@@ -82,6 +83,7 @@ export function queryKeyComputeUsageGetComputeUsage(
     cursor?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Usage", "getComputeUsage", parameters];

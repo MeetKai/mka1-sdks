@@ -14,6 +14,10 @@ export type ResolveGitHubReferenceRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   resolveReferenceRequest: components.ResolveReferenceRequest;
 };
 
@@ -25,10 +29,12 @@ export const ResolveGitHubReferenceRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ResolveReferenceRequest: components.ResolveReferenceRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ResolveReferenceRequest": "resolveReferenceRequest",
     });
   })
@@ -36,6 +42,7 @@ export const ResolveGitHubReferenceRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type ResolveGitHubReferenceRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ResolveReferenceRequest: components.ResolveReferenceRequest$Outbound;
 };
 
@@ -47,10 +54,12 @@ export const ResolveGitHubReferenceRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     resolveReferenceRequest: components.ResolveReferenceRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       resolveReferenceRequest: "ResolveReferenceRequest",
     });
   })

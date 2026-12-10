@@ -50,6 +50,8 @@ type ListSecretsRequest struct {
 	Domain *string           `queryParam:"style=form,explode=true,name=domain"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (l ListSecretsRequest) MarshalJSON() ([]byte, error) {
@@ -96,6 +98,13 @@ func (l *ListSecretsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return l.XOnBehalfOf
+}
+
+func (l *ListSecretsRequest) GetXAppID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.XAppID
 }
 
 type ListSecretsResponse struct {

@@ -118,6 +118,7 @@ export function setLlmUsageEmbeddingsData(
       groupBy?: Array<components.EmbeddingsGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageEmbeddingsQueryData,
@@ -143,6 +144,7 @@ export function invalidateLlmUsageEmbeddings(
       groupBy?: Array<components.EmbeddingsGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

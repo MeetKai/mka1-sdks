@@ -22,8 +22,10 @@ func (r *RollbackPromptRequestBody) GetVersion() int64 {
 type RollbackPromptRequest struct {
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                   `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        RollbackPromptRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                   `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   RollbackPromptRequestBody `request:"mediaType=application/json"`
 }
 
 func (r *RollbackPromptRequest) GetID() string {
@@ -38,6 +40,13 @@ func (r *RollbackPromptRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return r.XOnBehalfOf
+}
+
+func (r *RollbackPromptRequest) GetXAppID() *string {
+	if r == nil {
+		return nil
+	}
+	return r.XAppID
 }
 
 func (r *RollbackPromptRequest) GetBody() RollbackPromptRequestBody {

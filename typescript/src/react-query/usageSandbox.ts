@@ -109,6 +109,7 @@ export function setUsageSandboxData(
       allOrgs?: boolean | undefined;
       orgIds?: Array<string> | null | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: UsageSandboxQueryData,
@@ -129,6 +130,7 @@ export function invalidateUsageSandbox(
       allOrgs?: boolean | undefined;
       orgIds?: Array<string> | null | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

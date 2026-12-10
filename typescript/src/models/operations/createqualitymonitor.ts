@@ -14,6 +14,10 @@ export type CreateQualityMonitorRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createQualityMonitorRequest: components.CreateQualityMonitorRequest;
 };
 
@@ -25,11 +29,13 @@ export const CreateQualityMonitorRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     CreateQualityMonitorRequest:
       components.CreateQualityMonitorRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "CreateQualityMonitorRequest": "createQualityMonitorRequest",
     });
   })
@@ -37,6 +43,7 @@ export const CreateQualityMonitorRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateQualityMonitorRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateQualityMonitorRequest: components.CreateQualityMonitorRequest$Outbound;
 };
 
@@ -48,11 +55,13 @@ export const CreateQualityMonitorRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     createQualityMonitorRequest:
       components.CreateQualityMonitorRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       createQualityMonitorRequest: "CreateQualityMonitorRequest",
     });
   })

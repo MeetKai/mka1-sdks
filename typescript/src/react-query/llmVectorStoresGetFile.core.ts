@@ -48,6 +48,7 @@ export function buildLlmVectorStoresGetFileQuery(
       {
         failedPagesAfter: request.failedPagesAfter,
         xOnBehalfOf: request.xOnBehalfOf,
+        xAppID: request.xAppID,
       },
     ),
     queryFn: async function llmVectorStoresGetFileQueryFn(
@@ -79,6 +80,7 @@ export function queryKeyLlmVectorStoresGetFile(
   parameters: {
     failedPagesAfter?: number | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

@@ -49,6 +49,7 @@ export function buildLlmSpeechListTtsHistoryQuery(
       order: request.order,
       model: request.model,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmSpeechListTtsHistoryQueryFn(
       ctx,
@@ -80,6 +81,7 @@ export function queryKeyLlmSpeechListTtsHistory(
     order?: operations.ListTextToSpeechHistoryQueryParamOrder | undefined;
     model?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "speech", "listTtsHistory", parameters];

@@ -27,6 +27,10 @@ export type UpdateOrgQuotaRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   requestBody?: UpdateOrgQuotaRequestBody | undefined;
 };
 
@@ -113,11 +117,13 @@ export const UpdateOrgQuotaRequest$inboundSchema: z.ZodType<
   z.object({
     orgId: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => UpdateOrgQuotaRequestBody$inboundSchema)
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -126,6 +132,7 @@ export const UpdateOrgQuotaRequest$inboundSchema: z.ZodType<
 export type UpdateOrgQuotaRequest$Outbound = {
   orgId: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RequestBody?: UpdateOrgQuotaRequestBody$Outbound | undefined;
 };
 
@@ -138,11 +145,13 @@ export const UpdateOrgQuotaRequest$outboundSchema: z.ZodType<
   z.object({
     orgId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     requestBody: z.lazy(() => UpdateOrgQuotaRequestBody$outboundSchema)
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

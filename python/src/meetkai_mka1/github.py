@@ -13,6 +13,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -25,6 +26,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -42,6 +44,7 @@ class Github(BaseSDK):
 
         request = models.CreateGitHubAuthorizationIntentRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -110,6 +113,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -122,6 +126,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -139,6 +144,7 @@ class Github(BaseSDK):
 
         request = models.CreateGitHubAuthorizationIntentRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -209,6 +215,7 @@ class Github(BaseSDK):
         code: str,
         state: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -223,6 +230,7 @@ class Github(BaseSDK):
         :param code:
         :param state:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -240,6 +248,7 @@ class Github(BaseSDK):
 
         request = models.ConnectGitHubAccountRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ConnectRequest(
                 code=code,
                 state=state,
@@ -323,6 +332,7 @@ class Github(BaseSDK):
         code: str,
         state: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -337,6 +347,7 @@ class Github(BaseSDK):
         :param code:
         :param state:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -354,6 +365,7 @@ class Github(BaseSDK):
 
         request = models.ConnectGitHubAccountRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ConnectRequest(
                 code=code,
                 state=state,
@@ -436,6 +448,7 @@ class Github(BaseSDK):
         *,
         verify: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -449,6 +462,7 @@ class Github(BaseSDK):
 
         :param verify:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -467,6 +481,7 @@ class Github(BaseSDK):
         request = models.GetGitHubConnectionRequest(
             verify=verify,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -542,6 +557,7 @@ class Github(BaseSDK):
         *,
         verify: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -555,6 +571,7 @@ class Github(BaseSDK):
 
         :param verify:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -573,6 +590,7 @@ class Github(BaseSDK):
         request = models.GetGitHubConnectionRequest(
             verify=verify,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -647,6 +665,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -659,6 +678,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -676,6 +696,7 @@ class Github(BaseSDK):
 
         request = models.DisconnectGitHubAccountRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -744,6 +765,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -756,6 +778,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -773,6 +796,7 @@ class Github(BaseSDK):
 
         request = models.DisconnectGitHubAccountRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -841,6 +865,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -853,6 +878,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -870,6 +896,7 @@ class Github(BaseSDK):
 
         request = models.ListGitHubRepositoriesRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -938,6 +965,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -950,6 +978,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -967,6 +996,7 @@ class Github(BaseSDK):
 
         request = models.ListGitHubRepositoriesRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1035,6 +1065,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1047,6 +1078,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1064,6 +1096,7 @@ class Github(BaseSDK):
 
         request = models.RefreshGitHubRepositoriesRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1132,6 +1165,7 @@ class Github(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1144,6 +1178,7 @@ class Github(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1161,6 +1196,7 @@ class Github(BaseSDK):
 
         request = models.RefreshGitHubRepositoriesRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1230,6 +1266,7 @@ class Github(BaseSDK):
         *,
         repository_id: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         ref: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1244,6 +1281,7 @@ class Github(BaseSDK):
 
         :param repository_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param ref:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1262,6 +1300,7 @@ class Github(BaseSDK):
 
         request = models.ResolveGitHubReferenceRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ResolveReferenceRequest(
                 repository_id=repository_id,
                 ref=ref,
@@ -1344,6 +1383,7 @@ class Github(BaseSDK):
         *,
         repository_id: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         ref: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1358,6 +1398,7 @@ class Github(BaseSDK):
 
         :param repository_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param ref:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1376,6 +1417,7 @@ class Github(BaseSDK):
 
         request = models.ResolveGitHubReferenceRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ResolveReferenceRequest(
                 repository_id=repository_id,
                 ref=ref,
@@ -1463,6 +1505,7 @@ class Github(BaseSDK):
         repository: str,
         base_sha: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1481,6 +1524,7 @@ class Github(BaseSDK):
         :param repository:
         :param base_sha:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1499,6 +1543,7 @@ class Github(BaseSDK):
         request = models.CloneGitHubRepositoryIntoSessionRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GitHubReadCloneRequest(
                 assignment_generation=assignment_generation,
                 repository_id=repository_id,
@@ -1589,6 +1634,7 @@ class Github(BaseSDK):
         repository: str,
         base_sha: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1607,6 +1653,7 @@ class Github(BaseSDK):
         :param repository:
         :param base_sha:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1625,6 +1672,7 @@ class Github(BaseSDK):
         request = models.CloneGitHubRepositoryIntoSessionRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GitHubReadCloneRequest(
                 assignment_generation=assignment_generation,
                 repository_id=repository_id,
@@ -1710,6 +1758,7 @@ class Github(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1723,6 +1772,7 @@ class Github(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1741,6 +1791,7 @@ class Github(BaseSDK):
         request = models.ListSessionGitHubRepositoriesRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1816,6 +1867,7 @@ class Github(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1829,6 +1881,7 @@ class Github(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1847,6 +1900,7 @@ class Github(BaseSDK):
         request = models.ListSessionGitHubRepositoriesRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1924,6 +1978,7 @@ class Github(BaseSDK):
         repository_id: int,
         assignment_generation: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         ref: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1940,6 +1995,7 @@ class Github(BaseSDK):
         :param repository_id:
         :param assignment_generation:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param ref:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1960,6 +2016,7 @@ class Github(BaseSDK):
             session_id=session_id,
             repository_id=repository_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.PutSessionRepositoryRequest(
                 assignment_generation=assignment_generation,
                 ref=ref,
@@ -2044,6 +2101,7 @@ class Github(BaseSDK):
         repository_id: int,
         assignment_generation: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         ref: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2060,6 +2118,7 @@ class Github(BaseSDK):
         :param repository_id:
         :param assignment_generation:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param ref:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2080,6 +2139,7 @@ class Github(BaseSDK):
             session_id=session_id,
             repository_id=repository_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.PutSessionRepositoryRequest(
                 assignment_generation=assignment_generation,
                 ref=ref,
@@ -2164,6 +2224,7 @@ class Github(BaseSDK):
         repository_id: int,
         assignment_generation: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2179,6 +2240,7 @@ class Github(BaseSDK):
         :param repository_id:
         :param assignment_generation:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2198,6 +2260,7 @@ class Github(BaseSDK):
             session_id=session_id,
             repository_id=repository_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.DismissSessionRepositoryRequest(
                 assignment_generation=assignment_generation,
             ),
@@ -2285,6 +2348,7 @@ class Github(BaseSDK):
         repository_id: int,
         assignment_generation: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2300,6 +2364,7 @@ class Github(BaseSDK):
         :param repository_id:
         :param assignment_generation:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2319,6 +2384,7 @@ class Github(BaseSDK):
             session_id=session_id,
             repository_id=repository_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.DismissSessionRepositoryRequest(
                 assignment_generation=assignment_generation,
             ),
@@ -2406,6 +2472,7 @@ class Github(BaseSDK):
         assignment_generation: int,
         branch: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         checkout_path: Optional[str] = "",
         force: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2423,6 +2490,7 @@ class Github(BaseSDK):
         :param assignment_generation:
         :param branch:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param checkout_path:
         :param force:
         :param retries: Override the default retry configuration for this method
@@ -2443,6 +2511,7 @@ class Github(BaseSDK):
         request = models.PushSessionToGitHubRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GitHubPushRequest(
                 assignment_generation=assignment_generation,
                 branch=branch,
@@ -2529,6 +2598,7 @@ class Github(BaseSDK):
         assignment_generation: int,
         branch: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         checkout_path: Optional[str] = "",
         force: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2546,6 +2616,7 @@ class Github(BaseSDK):
         :param assignment_generation:
         :param branch:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param checkout_path:
         :param force:
         :param retries: Override the default retry configuration for this method
@@ -2566,6 +2637,7 @@ class Github(BaseSDK):
         request = models.PushSessionToGitHubRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GitHubPushRequest(
                 assignment_generation=assignment_generation,
                 branch=branch,
@@ -2652,6 +2724,7 @@ class Github(BaseSDK):
         branch: str,
         title: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         body: Optional[str] = "",
         base: OptionalNullable[str] = UNSET,
         draft: Optional[bool] = False,
@@ -2671,6 +2744,7 @@ class Github(BaseSDK):
         :param branch:
         :param title:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param base:
         :param draft:
@@ -2693,6 +2767,7 @@ class Github(BaseSDK):
         request = models.CreateOrUpdateSessionPullRequestRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GitHubPullRequestRequest(
                 branch=branch,
                 title=title,
@@ -2781,6 +2856,7 @@ class Github(BaseSDK):
         branch: str,
         title: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         body: Optional[str] = "",
         base: OptionalNullable[str] = UNSET,
         draft: Optional[bool] = False,
@@ -2800,6 +2876,7 @@ class Github(BaseSDK):
         :param branch:
         :param title:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param base:
         :param draft:
@@ -2822,6 +2899,7 @@ class Github(BaseSDK):
         request = models.CreateOrUpdateSessionPullRequestRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GitHubPullRequestRequest(
                 branch=branch,
                 title=title,

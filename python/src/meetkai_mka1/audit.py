@@ -71,6 +71,7 @@ class Audit(BaseSDK):
         guardrail_triggered: Optional[str] = None,
         review_required: Optional[models.ReviewRequired] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportCasesAcceptEnum] = None,
@@ -99,6 +100,7 @@ class Audit(BaseSDK):
         :param guardrail_triggered: Comma-separated; cases whose triggered guardrail contains any of them.
         :param review_required: Only cases that need review, or only cases that don't.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -132,6 +134,7 @@ class Audit(BaseSDK):
             guardrail_triggered=guardrail_triggered,
             review_required=review_required,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -232,6 +235,7 @@ class Audit(BaseSDK):
         guardrail_triggered: Optional[str] = None,
         review_required: Optional[models.ReviewRequired] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportCasesAcceptEnum] = None,
@@ -260,6 +264,7 @@ class Audit(BaseSDK):
         :param guardrail_triggered: Comma-separated; cases whose triggered guardrail contains any of them.
         :param review_required: Only cases that need review, or only cases that don't.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -293,6 +298,7 @@ class Audit(BaseSDK):
             guardrail_triggered=guardrail_triggered,
             review_required=review_required,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -381,6 +387,7 @@ class Audit(BaseSDK):
         format_: Optional[models.ExportAuditCaseFormat] = "json",
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportCaseAcceptEnum] = None,
@@ -397,6 +404,7 @@ class Audit(BaseSDK):
         :param format_:
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -418,6 +426,7 @@ class Audit(BaseSDK):
             format_=format_,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -499,6 +508,7 @@ class Audit(BaseSDK):
         format_: Optional[models.ExportAuditCaseFormat] = "json",
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportCaseAcceptEnum] = None,
@@ -515,6 +525,7 @@ class Audit(BaseSDK):
         :param format_:
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -536,6 +547,7 @@ class Audit(BaseSDK):
             format_=format_,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -616,6 +628,7 @@ class Audit(BaseSDK):
         response_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -630,6 +643,7 @@ class Audit(BaseSDK):
         :param response_id: The response id of the case.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -649,6 +663,7 @@ class Audit(BaseSDK):
             response_id=response_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -721,6 +736,7 @@ class Audit(BaseSDK):
         response_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -735,6 +751,7 @@ class Audit(BaseSDK):
         :param response_id: The response id of the case.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -754,6 +771,7 @@ class Audit(BaseSDK):
             response_id=response_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -839,6 +857,7 @@ class Audit(BaseSDK):
         method: Optional[str] = None,
         status: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportRequestsAcceptEnum] = None,
@@ -867,6 +886,7 @@ class Audit(BaseSDK):
         :param method: Comma-separated HTTP methods.
         :param status: Comma-separated status codes or classes, for example 429,5xx.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -900,6 +920,7 @@ class Audit(BaseSDK):
             method=method,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1000,6 +1021,7 @@ class Audit(BaseSDK):
         method: Optional[str] = None,
         status: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportRequestsAcceptEnum] = None,
@@ -1028,6 +1050,7 @@ class Audit(BaseSDK):
         :param method: Comma-separated HTTP methods.
         :param status: Comma-separated status codes or classes, for example 429,5xx.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1061,6 +1084,7 @@ class Audit(BaseSDK):
             method=method,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1151,6 +1175,7 @@ class Audit(BaseSDK):
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportFindingsAcceptEnum] = None,
@@ -1169,6 +1194,7 @@ class Audit(BaseSDK):
         :param date_from: Only records at or after this time.
         :param date_to: Only records at or before this time.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1192,6 +1218,7 @@ class Audit(BaseSDK):
             date_from=date_from,
             date_to=date_to,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1282,6 +1309,7 @@ class Audit(BaseSDK):
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[ExportFindingsAcceptEnum] = None,
@@ -1300,6 +1328,7 @@ class Audit(BaseSDK):
         :param date_from: Only records at or after this time.
         :param date_to: Only records at or before this time.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1323,6 +1352,7 @@ class Audit(BaseSDK):
             date_from=date_from,
             date_to=date_to,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1410,6 +1440,7 @@ class Audit(BaseSDK):
         finding_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1424,6 +1455,7 @@ class Audit(BaseSDK):
         :param finding_id: The finding id.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1443,6 +1475,7 @@ class Audit(BaseSDK):
             finding_id=finding_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1515,6 +1548,7 @@ class Audit(BaseSDK):
         finding_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1529,6 +1563,7 @@ class Audit(BaseSDK):
         :param finding_id: The finding id.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1548,6 +1583,7 @@ class Audit(BaseSDK):
             finding_id=finding_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1620,6 +1656,7 @@ class Audit(BaseSDK):
         export_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1634,6 +1671,7 @@ class Audit(BaseSDK):
         :param export_id: The export_id a list export returned with 202.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1653,6 +1691,7 @@ class Audit(BaseSDK):
             export_id=export_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1725,6 +1764,7 @@ class Audit(BaseSDK):
         export_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1739,6 +1779,7 @@ class Audit(BaseSDK):
         :param export_id: The export_id a list export returned with 202.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1758,6 +1799,7 @@ class Audit(BaseSDK):
             export_id=export_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1830,6 +1872,7 @@ class Audit(BaseSDK):
         export_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[DownloadExportAcceptEnum] = None,
@@ -1845,6 +1888,7 @@ class Audit(BaseSDK):
         :param export_id: The export_id a list export returned with 202.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1865,6 +1909,7 @@ class Audit(BaseSDK):
             export_id=export_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1949,6 +1994,7 @@ class Audit(BaseSDK):
         export_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[DownloadExportAcceptEnum] = None,
@@ -1964,6 +2010,7 @@ class Audit(BaseSDK):
         :param export_id: The export_id a list export returned with 202.
         :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1984,6 +2031,7 @@ class Audit(BaseSDK):
             export_id=export_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

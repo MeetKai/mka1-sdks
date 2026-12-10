@@ -13,6 +13,7 @@ class SandboxEnvironments(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -25,6 +26,7 @@ class SandboxEnvironments(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -42,6 +44,7 @@ class SandboxEnvironments(BaseSDK):
 
         request = models.ListSandboxEnvironmentsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -110,6 +113,7 @@ class SandboxEnvironments(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -122,6 +126,7 @@ class SandboxEnvironments(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -139,6 +144,7 @@ class SandboxEnvironments(BaseSDK):
 
         request = models.ListSandboxEnvironmentsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -208,6 +214,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         environment_variables: Optional[Mapping[str, str]] = None,
         setup_script: OptionalNullable[str] = UNSET,
         repositories: Optional[
@@ -231,6 +238,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param environment_variables:
         :param setup_script:
         :param repositories:
@@ -253,6 +261,7 @@ class SandboxEnvironments(BaseSDK):
 
         request = models.CreateSandboxEnvironmentRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveEnvironmentRequest(
                 name=name,
                 environment_variables=utils.unmarshal(
@@ -343,6 +352,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         environment_variables: Optional[Mapping[str, str]] = None,
         setup_script: OptionalNullable[str] = UNSET,
         repositories: Optional[
@@ -366,6 +376,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param environment_variables:
         :param setup_script:
         :param repositories:
@@ -388,6 +399,7 @@ class SandboxEnvironments(BaseSDK):
 
         request = models.CreateSandboxEnvironmentRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveEnvironmentRequest(
                 name=name,
                 environment_variables=utils.unmarshal(
@@ -478,6 +490,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         environment_id: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -491,6 +504,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param environment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -509,6 +523,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.GetSandboxEnvironmentRequest(
             environment_id=environment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -584,6 +599,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         environment_id: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -597,6 +613,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param environment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -615,6 +632,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.GetSandboxEnvironmentRequest(
             environment_id=environment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -691,6 +709,7 @@ class SandboxEnvironments(BaseSDK):
         environment_id: int,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         environment_variables: Optional[Mapping[str, str]] = None,
         setup_script: OptionalNullable[str] = UNSET,
         repositories: Optional[
@@ -715,6 +734,7 @@ class SandboxEnvironments(BaseSDK):
         :param environment_id:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param environment_variables:
         :param setup_script:
         :param repositories:
@@ -738,6 +758,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.UpdateSandboxEnvironmentRequest(
             environment_id=environment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveEnvironmentRequest(
                 name=name,
                 environment_variables=utils.unmarshal(
@@ -829,6 +850,7 @@ class SandboxEnvironments(BaseSDK):
         environment_id: int,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         environment_variables: Optional[Mapping[str, str]] = None,
         setup_script: OptionalNullable[str] = UNSET,
         repositories: Optional[
@@ -853,6 +875,7 @@ class SandboxEnvironments(BaseSDK):
         :param environment_id:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param environment_variables:
         :param setup_script:
         :param repositories:
@@ -876,6 +899,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.UpdateSandboxEnvironmentRequest(
             environment_id=environment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveEnvironmentRequest(
                 name=name,
                 environment_variables=utils.unmarshal(
@@ -966,6 +990,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         environment_id: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -979,6 +1004,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param environment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -997,6 +1023,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.DeleteSandboxEnvironmentRequest(
             environment_id=environment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1072,6 +1099,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         environment_id: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1085,6 +1113,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param environment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1103,6 +1132,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.DeleteSandboxEnvironmentRequest(
             environment_id=environment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1178,6 +1208,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1191,6 +1222,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1209,6 +1241,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.RunSandboxEnvironmentSetupRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1284,6 +1317,7 @@ class SandboxEnvironments(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1297,6 +1331,7 @@ class SandboxEnvironments(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1315,6 +1350,7 @@ class SandboxEnvironments(BaseSDK):
         request = models.RunSandboxEnvironmentSetupRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

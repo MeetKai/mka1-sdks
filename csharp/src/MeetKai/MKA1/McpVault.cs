@@ -34,6 +34,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMcpServerRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMcpServerResponse"/> response envelope when completed.</returns>
@@ -45,6 +46,7 @@ namespace MeetKai.MKA1
         public Task<CreateMcpServerResponse> CreateServerAsync(
             Types.Components.CreateMcpServerRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -56,10 +58,7 @@ namespace MeetKai.MKA1
         /// Lists MCP server configurations owned by the authenticated user context.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="after">Description not available.</param>
-        /// <param name="order">A <see cref="ListMcpServersOrder"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListMcpServersRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListMcpServersResponse"/> response envelope when completed.</returns>
@@ -68,10 +67,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListMcpServersResponse> ListServersAsync(
-            long? limit = 20,
-            string? after = null,
-            ListMcpServersOrder? order = MeetKai.MKA1.Types.Requests.ListMcpServersOrder.Desc,
-            string? xOnBehalfOf = null,
+            ListMcpServersRequest? request = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -85,6 +81,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="serverId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetMcpServerResponse"/> response envelope when completed.</returns>
@@ -96,6 +93,7 @@ namespace MeetKai.MKA1
         public Task<GetMcpServerResponse> GetServerAsync(
             string serverId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -110,6 +108,7 @@ namespace MeetKai.MKA1
         /// <param name="serverId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateMcpServerRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateMcpServerResponse"/> response envelope when completed.</returns>
@@ -122,6 +121,7 @@ namespace MeetKai.MKA1
             string serverId,
             Types.Components.UpdateMcpServerRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -135,6 +135,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="serverId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteMcpServerResponse"/> response envelope when completed.</returns>
@@ -146,6 +147,7 @@ namespace MeetKai.MKA1
         public Task<DeleteMcpServerResponse> DeleteServerAsync(
             string serverId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -160,6 +162,7 @@ namespace MeetKai.MKA1
         /// <param name="serverId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMcpCredentialRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMcpCredentialResponse"/> response envelope when completed.</returns>
@@ -172,6 +175,7 @@ namespace MeetKai.MKA1
             string serverId,
             Types.Components.CreateMcpCredentialRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -207,6 +211,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="credentialId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteMcpCredentialResponse"/> response envelope when completed.</returns>
@@ -218,6 +223,7 @@ namespace MeetKai.MKA1
         public Task<DeleteMcpCredentialResponse> DeleteCredentialAsync(
             string credentialId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -231,6 +237,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="serverId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TestMcpServerResponse"/> response envelope when completed.</returns>
@@ -242,6 +249,7 @@ namespace MeetKai.MKA1
         public Task<TestMcpServerResponse> TestServerAsync(
             string serverId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -256,6 +264,7 @@ namespace MeetKai.MKA1
         /// <param name="serverId">Description not available.</param>
         /// <param name="body">A <see cref="McpOAuthAuthorizeRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AuthorizeMcpServerOAuthResponse"/> response envelope when completed.</returns>
@@ -268,6 +277,7 @@ namespace MeetKai.MKA1
             string serverId,
             McpOAuthAuthorizeRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -281,6 +291,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="McpOAuthCompleteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CompleteMcpOAuthResponse"/> response envelope when completed.</returns>
@@ -292,6 +303,7 @@ namespace MeetKai.MKA1
         public Task<CompleteMcpOAuthResponse> CompleteOAuthAsync(
             McpOAuthCompleteRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -319,6 +331,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMcpServerRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMcpServerResponse"/> response envelope when completed.</returns>
@@ -330,6 +343,7 @@ namespace MeetKai.MKA1
         public async Task<CreateMcpServerResponse> CreateServerAsync(
             Types.Components.CreateMcpServerRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -339,6 +353,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateMcpServerRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -482,10 +497,7 @@ namespace MeetKai.MKA1
         /// Lists MCP server configurations owned by the authenticated user context.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="after">Description not available.</param>
-        /// <param name="order">A <see cref="ListMcpServersOrder"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListMcpServersRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListMcpServersResponse"/> response envelope when completed.</returns>
@@ -494,21 +506,11 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListMcpServersResponse> ListServersAsync(
-            long? limit = 20,
-            string? after = null,
-            ListMcpServersOrder? order = MeetKai.MKA1.Types.Requests.ListMcpServersOrder.Desc,
-            string? xOnBehalfOf = null,
+            ListMcpServersRequest? request = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            var request = new ListMcpServersRequest() {
-                Limit = limit,
-                After = after,
-                Order = order,
-                XOnBehalfOf = xOnBehalfOf,
-            };
-
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/mcp/servers", request, null);
 
@@ -646,6 +648,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="serverId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetMcpServerResponse"/> response envelope when completed.</returns>
@@ -657,6 +660,7 @@ namespace MeetKai.MKA1
         public async Task<GetMcpServerResponse> GetServerAsync(
             string serverId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -666,6 +670,7 @@ namespace MeetKai.MKA1
             var request = new GetMcpServerRequest() {
                 ServerId = serverId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -806,6 +811,7 @@ namespace MeetKai.MKA1
         /// <param name="serverId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateMcpServerRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateMcpServerResponse"/> response envelope when completed.</returns>
@@ -818,6 +824,7 @@ namespace MeetKai.MKA1
             string serverId,
             Types.Components.UpdateMcpServerRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -829,6 +836,7 @@ namespace MeetKai.MKA1
                 ServerId = serverId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -974,6 +982,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="serverId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteMcpServerResponse"/> response envelope when completed.</returns>
@@ -985,6 +994,7 @@ namespace MeetKai.MKA1
         public async Task<DeleteMcpServerResponse> DeleteServerAsync(
             string serverId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -994,6 +1004,7 @@ namespace MeetKai.MKA1
             var request = new DeleteMcpServerRequest() {
                 ServerId = serverId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1134,6 +1145,7 @@ namespace MeetKai.MKA1
         /// <param name="serverId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMcpCredentialRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMcpCredentialResponse"/> response envelope when completed.</returns>
@@ -1146,6 +1158,7 @@ namespace MeetKai.MKA1
             string serverId,
             Types.Components.CreateMcpCredentialRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1157,6 +1170,7 @@ namespace MeetKai.MKA1
                 ServerId = serverId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1454,6 +1468,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="credentialId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteMcpCredentialResponse"/> response envelope when completed.</returns>
@@ -1465,6 +1480,7 @@ namespace MeetKai.MKA1
         public async Task<DeleteMcpCredentialResponse> DeleteCredentialAsync(
             string credentialId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1474,6 +1490,7 @@ namespace MeetKai.MKA1
             var request = new DeleteMcpCredentialRequest() {
                 CredentialId = credentialId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1613,6 +1630,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="serverId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TestMcpServerResponse"/> response envelope when completed.</returns>
@@ -1624,6 +1642,7 @@ namespace MeetKai.MKA1
         public async Task<TestMcpServerResponse> TestServerAsync(
             string serverId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1633,6 +1652,7 @@ namespace MeetKai.MKA1
             var request = new TestMcpServerRequest() {
                 ServerId = serverId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1773,6 +1793,7 @@ namespace MeetKai.MKA1
         /// <param name="serverId">Description not available.</param>
         /// <param name="body">A <see cref="McpOAuthAuthorizeRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AuthorizeMcpServerOAuthResponse"/> response envelope when completed.</returns>
@@ -1785,6 +1806,7 @@ namespace MeetKai.MKA1
             string serverId,
             McpOAuthAuthorizeRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1796,6 +1818,7 @@ namespace MeetKai.MKA1
                 ServerId = serverId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1941,6 +1964,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="McpOAuthCompleteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CompleteMcpOAuthResponse"/> response envelope when completed.</returns>
@@ -1952,6 +1976,7 @@ namespace MeetKai.MKA1
         public async Task<CompleteMcpOAuthResponse> CompleteOAuthAsync(
             McpOAuthCompleteRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1961,6 +1986,7 @@ namespace MeetKai.MKA1
             var request = new CompleteMcpOAuthRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

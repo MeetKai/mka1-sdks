@@ -55,7 +55,7 @@ func main() {
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
     }, "<id>", operations.AddOrgMemberRequestBody{
         Email: "Juwan_Gleichner@gmail.com",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -67,14 +67,15 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
-| `security`                                                                               | [operations.AddOrgMemberSecurity](../../models/operations/addorgmembersecurity.md)       | :heavy_check_mark:                                                                       | The security requirements to use for the request.                                        |
-| `orgID`                                                                                  | `string`                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `body`                                                                                   | [operations.AddOrgMemberRequestBody](../../models/operations/addorgmemberrequestbody.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `xOnBehalfOf`                                                                            | `*string`                                                                                | :heavy_minus_sign:                                                                       | Optional external end-user identifier forwarded by the API gateway.                      |
-| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.AddOrgMemberSecurity](../../models/operations/addorgmembersecurity.md)             | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `body`                                                                                         | [operations.AddOrgMemberRequestBody](../../models/operations/addorgmemberrequestbody.md)       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -115,9 +116,11 @@ func main() {
 
     s := mka1.New()
 
-    res, err := s.Auth.Orgs.ListMembers(ctx, operations.ListOrgMembersSecurity{
+    res, err := s.Auth.Orgs.ListMembers(ctx, operations.ListOrgMembersRequest{
+        OrgID: "<id>",
+    }, operations.ListOrgMembersSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", nil, nil, nil)
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -132,11 +135,8 @@ func main() {
 | Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
 | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |
+| `request`                                                                              | [operations.ListOrgMembersRequest](../../models/operations/listorgmembersrequest.md)   | :heavy_check_mark:                                                                     | The request object to use for the request.                                             |
 | `security`                                                                             | [operations.ListOrgMembersSecurity](../../models/operations/listorgmemberssecurity.md) | :heavy_check_mark:                                                                     | The security requirements to use for the request.                                      |
-| `orgID`                                                                                | `string`                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
-| `limit`                                                                                | `*string`                                                                              | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `offset`                                                                               | `*string`                                                                              | :heavy_minus_sign:                                                                     | N/A                                                                                    |
-| `xOnBehalfOf`                                                                          | `*string`                                                                              | :heavy_minus_sign:                                                                     | Optional external end-user identifier forwarded by the API gateway.                    |
 | `opts`                                                                                 | [][operations.Option](../../models/operations/option.md)                               | :heavy_minus_sign:                                                                     | The options for this request.                                                          |
 
 ### Response
@@ -244,7 +244,7 @@ func main() {
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
     }, "<id>", operations.InviteOrgMemberRequestBody{
         Email: "Justen94@gmail.com",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -263,6 +263,7 @@ func main() {
 | `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `body`                                                                                         | [operations.InviteOrgMemberRequestBody](../../models/operations/inviteorgmemberrequestbody.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
 | `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
@@ -304,11 +305,15 @@ func main() {
 
     s := mka1.New()
 
-    res, err := s.Auth.Orgs.UpdateMember(ctx, operations.UpdateOrgMemberSecurity{
+    res, err := s.Auth.Orgs.UpdateMember(ctx, operations.UpdateOrgMemberRequest{
+        OrgID: "<id>",
+        MemberID: "<id>",
+        Body: operations.UpdateOrgMemberRequestBody{
+            Role: operations.UpdateOrgMemberRoleAdmin,
+        },
+    }, operations.UpdateOrgMemberSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", "<id>", operations.UpdateOrgMemberRequestBody{
-        Role: operations.UpdateOrgMemberRoleAdmin,
-    }, nil)
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -320,15 +325,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
-| `security`                                                                                     | [operations.UpdateOrgMemberSecurity](../../models/operations/updateorgmembersecurity.md)       | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
-| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
-| `memberID`                                                                                     | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
-| `body`                                                                                         | [operations.UpdateOrgMemberRequestBody](../../models/operations/updateorgmemberrequestbody.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
+| `request`                                                                                | [operations.UpdateOrgMemberRequest](../../models/operations/updateorgmemberrequest.md)   | :heavy_check_mark:                                                                       | The request object to use for the request.                                               |
+| `security`                                                                               | [operations.UpdateOrgMemberSecurity](../../models/operations/updateorgmembersecurity.md) | :heavy_check_mark:                                                                       | The security requirements to use for the request.                                        |
+| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
 
 ### Response
 
@@ -371,7 +373,7 @@ func main() {
 
     res, err := s.Auth.Orgs.RemoveMember(ctx, operations.RemoveOrgMemberSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", "<id>", nil)
+    }, "<id>", "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -383,14 +385,15 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
-| `security`                                                                               | [operations.RemoveOrgMemberSecurity](../../models/operations/removeorgmembersecurity.md) | :heavy_check_mark:                                                                       | The security requirements to use for the request.                                        |
-| `orgID`                                                                                  | `string`                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `memberID`                                                                               | `string`                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      |
-| `xOnBehalfOf`                                                                            | `*string`                                                                                | :heavy_minus_sign:                                                                       | Optional external end-user identifier forwarded by the API gateway.                      |
-| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.RemoveOrgMemberSecurity](../../models/operations/removeorgmembersecurity.md)       | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `memberID`                                                                                     | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -433,7 +436,7 @@ func main() {
 
     res, err := s.Auth.Orgs.ListRoles(ctx, operations.ListOrgRolesSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", nil)
+    }, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -445,13 +448,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
-| `security`                                                                         | [operations.ListOrgRolesSecurity](../../models/operations/listorgrolessecurity.md) | :heavy_check_mark:                                                                 | The security requirements to use for the request.                                  |
-| `orgID`                                                                            | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
-| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |
-| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.ListOrgRolesSecurity](../../models/operations/listorgrolessecurity.md)             | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -501,7 +505,7 @@ func main() {
             "<value 2>",
             "<value 3>",
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -513,14 +517,15 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
-| `security`                                                                                 | [operations.CreateOrgRoleSecurity](../../models/operations/createorgrolesecurity.md)       | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
-| `orgID`                                                                                    | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `body`                                                                                     | [operations.CreateOrgRoleRequestBody](../../models/operations/createorgrolerequestbody.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
-| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.CreateOrgRoleSecurity](../../models/operations/createorgrolesecurity.md)           | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `body`                                                                                         | [operations.CreateOrgRoleRequestBody](../../models/operations/createorgrolerequestbody.md)     | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -561,9 +566,13 @@ func main() {
 
     s := mka1.New()
 
-    res, err := s.Auth.Orgs.UpdateRole(ctx, operations.UpdateOrgRoleSecurity{
+    res, err := s.Auth.Orgs.UpdateRole(ctx, operations.UpdateOrgRoleRequest{
+        OrgID: "<id>",
+        RoleID: "<id>",
+        Body: operations.UpdateOrgRoleRequestBody{},
+    }, operations.UpdateOrgRoleSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", "<id>", operations.UpdateOrgRoleRequestBody{}, nil)
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -575,15 +584,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
-| `security`                                                                                 | [operations.UpdateOrgRoleSecurity](../../models/operations/updateorgrolesecurity.md)       | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
-| `orgID`                                                                                    | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `roleID`                                                                                   | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `body`                                                                                     | [operations.UpdateOrgRoleRequestBody](../../models/operations/updateorgrolerequestbody.md) | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
-| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `ctx`                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                | :heavy_check_mark:                                                                   | The context to use for the request.                                                  |
+| `request`                                                                            | [operations.UpdateOrgRoleRequest](../../models/operations/updateorgrolerequest.md)   | :heavy_check_mark:                                                                   | The request object to use for the request.                                           |
+| `security`                                                                           | [operations.UpdateOrgRoleSecurity](../../models/operations/updateorgrolesecurity.md) | :heavy_check_mark:                                                                   | The security requirements to use for the request.                                    |
+| `opts`                                                                               | [][operations.Option](../../models/operations/option.md)                             | :heavy_minus_sign:                                                                   | The options for this request.                                                        |
 
 ### Response
 
@@ -626,7 +632,7 @@ func main() {
 
     res, err := s.Auth.Orgs.DeleteRole(ctx, operations.DeleteOrgRoleSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", "<id>", nil)
+    }, "<id>", "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -638,14 +644,15 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
-| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| `ctx`                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                | :heavy_check_mark:                                                                   | The context to use for the request.                                                  |
-| `security`                                                                           | [operations.DeleteOrgRoleSecurity](../../models/operations/deleteorgrolesecurity.md) | :heavy_check_mark:                                                                   | The security requirements to use for the request.                                    |
-| `orgID`                                                                              | `string`                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `roleID`                                                                             | `string`                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
-| `xOnBehalfOf`                                                                        | `*string`                                                                            | :heavy_minus_sign:                                                                   | Optional external end-user identifier forwarded by the API gateway.                  |
-| `opts`                                                                               | [][operations.Option](../../models/operations/option.md)                             | :heavy_minus_sign:                                                                   | The options for this request.                                                        |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.DeleteOrgRoleSecurity](../../models/operations/deleteorgrolesecurity.md)           | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `roleID`                                                                                       | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -686,15 +693,19 @@ func main() {
 
     s := mka1.New()
 
-    res, err := s.Auth.Orgs.SetMemberRoles(ctx, operations.SetOrgMemberRolesSecurity{
-        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", "<id>", operations.SetOrgMemberRolesRequestBody{
-        RoleIds: []string{
-            "<value 1>",
-            "<value 2>",
-            "<value 3>",
+    res, err := s.Auth.Orgs.SetMemberRoles(ctx, operations.SetOrgMemberRolesRequest{
+        OrgID: "<id>",
+        MemberID: "<id>",
+        Body: operations.SetOrgMemberRolesRequestBody{
+            RoleIds: []string{
+                "<value 1>",
+                "<value 2>",
+                "<value 3>",
+            },
         },
-    }, nil)
+    }, operations.SetOrgMemberRolesSecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -706,15 +717,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
-| `security`                                                                                         | [operations.SetOrgMemberRolesSecurity](../../models/operations/setorgmemberrolessecurity.md)       | :heavy_check_mark:                                                                                 | The security requirements to use for the request.                                                  |
-| `orgID`                                                                                            | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `memberID`                                                                                         | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `body`                                                                                             | [operations.SetOrgMemberRolesRequestBody](../../models/operations/setorgmemberrolesrequestbody.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
-| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
-| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.SetOrgMemberRolesRequest](../../models/operations/setorgmemberrolesrequest.md)   | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `security`                                                                                   | [operations.SetOrgMemberRolesSecurity](../../models/operations/setorgmemberrolessecurity.md) | :heavy_check_mark:                                                                           | The security requirements to use for the request.                                            |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
 
 ### Response
 
@@ -757,7 +765,7 @@ func main() {
 
     res, err := s.Auth.Orgs.GetMe(ctx, operations.GetOrgMeSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", nil)
+    }, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -769,13 +777,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                  | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `ctx`                                                                      | [context.Context](https://pkg.go.dev/context#Context)                      | :heavy_check_mark:                                                         | The context to use for the request.                                        |
-| `security`                                                                 | [operations.GetOrgMeSecurity](../../models/operations/getorgmesecurity.md) | :heavy_check_mark:                                                         | The security requirements to use for the request.                          |
-| `orgID`                                                                    | `string`                                                                   | :heavy_check_mark:                                                         | N/A                                                                        |
-| `xOnBehalfOf`                                                              | `*string`                                                                  | :heavy_minus_sign:                                                         | Optional external end-user identifier forwarded by the API gateway.        |
-| `opts`                                                                     | [][operations.Option](../../models/operations/option.md)                   | :heavy_minus_sign:                                                         | The options for this request.                                              |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.GetOrgMeSecurity](../../models/operations/getorgmesecurity.md)                     | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -818,7 +827,7 @@ func main() {
 
     res, err := s.Auth.Orgs.GetSsoPolicy(ctx, operations.GetSsoPolicySecurity{
         SessionCookie: "<YOUR_API_KEY_HERE>",
-    }, "<id>", nil)
+    }, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -830,13 +839,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
-| `security`                                                                         | [operations.GetSsoPolicySecurity](../../models/operations/getssopolicysecurity.md) | :heavy_check_mark:                                                                 | The security requirements to use for the request.                                  |
-| `providerID`                                                                       | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
-| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |
-| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.GetSsoPolicySecurity](../../models/operations/getssopolicysecurity.md)             | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `providerID`                                                                                   | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -889,7 +899,7 @@ func main() {
                 Role: operations.UpdateSsoPolicyRoleRequestMember,
             },
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -907,6 +917,7 @@ func main() {
 | `security`                                                                                     | [operations.UpdateSsoPolicySecurity](../../models/operations/updatessopolicysecurity.md)       | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
 | `body`                                                                                         | [operations.UpdateSsoPolicyRequestBody](../../models/operations/updatessopolicyrequestbody.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
 | `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
@@ -950,7 +961,7 @@ func main() {
 
     res, err := s.Auth.Orgs.GetByID(ctx, operations.GetOrgByIDSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", nil)
+    }, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -962,13 +973,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                      | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `ctx`                                                                          | [context.Context](https://pkg.go.dev/context#Context)                          | :heavy_check_mark:                                                             | The context to use for the request.                                            |
-| `security`                                                                     | [operations.GetOrgByIDSecurity](../../models/operations/getorgbyidsecurity.md) | :heavy_check_mark:                                                             | The security requirements to use for the request.                              |
-| `orgID`                                                                        | `string`                                                                       | :heavy_check_mark:                                                             | N/A                                                                            |
-| `xOnBehalfOf`                                                                  | `*string`                                                                      | :heavy_minus_sign:                                                             | Optional external end-user identifier forwarded by the API gateway.            |
-| `opts`                                                                         | [][operations.Option](../../models/operations/option.md)                       | :heavy_minus_sign:                                                             | The options for this request.                                                  |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.GetOrgByIDSecurity](../../models/operations/getorgbyidsecurity.md)                 | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -1015,7 +1027,7 @@ func main() {
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
     }, "<id>", components.UpdateOrganizationBody{
         Metadata: components.OrganizationMetadata{},
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1034,6 +1046,7 @@ func main() {
 | `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `body`                                                                                         | [components.UpdateOrganizationBody](../../models/components/updateorganizationbody.md)         | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
 | `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
@@ -1078,7 +1091,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Auth.Orgs.GetQuota(ctx, "<id>", nil)
+    res, err := s.Auth.Orgs.GetQuota(ctx, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1090,12 +1103,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `orgID`                                                             | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -1137,7 +1151,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Auth.Orgs.UpdateQuota(ctx, "<id>", nil, nil)
+    res, err := s.Auth.Orgs.UpdateQuota(ctx, "<id>", nil, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1149,13 +1163,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                     | Type                                                                                          | Required                                                                                      | Description                                                                                   |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                         | [context.Context](https://pkg.go.dev/context#Context)                                         | :heavy_check_mark:                                                                            | The context to use for the request.                                                           |
-| `orgID`                                                                                       | `string`                                                                                      | :heavy_check_mark:                                                                            | N/A                                                                                           |
-| `xOnBehalfOf`                                                                                 | `*string`                                                                                     | :heavy_minus_sign:                                                                            | Optional external end-user identifier forwarded by the API gateway.                           |
-| `body`                                                                                        | [*operations.UpdateOrgQuotaRequestBody](../../models/operations/updateorgquotarequestbody.md) | :heavy_minus_sign:                                                                            | N/A                                                                                           |
-| `opts`                                                                                        | [][operations.Option](../../models/operations/option.md)                                      | :heavy_minus_sign:                                                                            | The options for this request.                                                                 |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `body`                                                                                         | [*operations.UpdateOrgQuotaRequestBody](../../models/operations/updateorgquotarequestbody.md)  | :heavy_minus_sign:                                                                             | N/A                                                                                            |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -1197,7 +1212,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Auth.Orgs.GetRateLimit(ctx, "<id>", nil)
+    res, err := s.Auth.Orgs.GetRateLimit(ctx, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1209,12 +1224,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `orgID`                                                             | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -1256,7 +1272,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Auth.Orgs.UpdateRateLimit(ctx, "<id>", nil, nil)
+    res, err := s.Auth.Orgs.UpdateRateLimit(ctx, "<id>", nil, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1273,6 +1289,7 @@ func main() {
 | `ctx`                                                                                                 | [context.Context](https://pkg.go.dev/context#Context)                                                 | :heavy_check_mark:                                                                                    | The context to use for the request.                                                                   |
 | `orgID`                                                                                               | `string`                                                                                              | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
 | `xOnBehalfOf`                                                                                         | `*string`                                                                                             | :heavy_minus_sign:                                                                                    | Optional external end-user identifier forwarded by the API gateway.                                   |
+| `xAppID`                                                                                              | `*string`                                                                                             | :heavy_minus_sign:                                                                                    | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.        |
 | `body`                                                                                                | [*operations.UpdateOrgRateLimitRequestBody](../../models/operations/updateorgratelimitrequestbody.md) | :heavy_minus_sign:                                                                                    | N/A                                                                                                   |
 | `opts`                                                                                                | [][operations.Option](../../models/operations/option.md)                                              | :heavy_minus_sign:                                                                                    | The options for this request.                                                                         |
 
@@ -1317,7 +1334,7 @@ func main() {
 
     res, err := s.Auth.Orgs.GetInboundRules(ctx, operations.GetOrgInboundRulesSecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", nil)
+    }, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1335,6 +1352,7 @@ func main() {
 | `security`                                                                                     | [operations.GetOrgInboundRulesSecurity](../../models/operations/getorginboundrulessecurity.md) | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
 | `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
 | `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
@@ -1385,7 +1403,7 @@ func main() {
                 Cidr: "<value>",
             },
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1404,6 +1422,7 @@ func main() {
 | `orgID`                                                                                                    | `string`                                                                                                   | :heavy_check_mark:                                                                                         | N/A                                                                                                        |
 | `body`                                                                                                     | [operations.UpdateOrgInboundRulesRequestBody](../../models/operations/updateorginboundrulesrequestbody.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |
 | `xOnBehalfOf`                                                                                              | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional external end-user identifier forwarded by the API gateway.                                        |
+| `xAppID`                                                                                                   | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.             |
 | `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
 
 ### Response
@@ -1447,7 +1466,7 @@ func main() {
 
     res, err := s.Auth.Orgs.GetServicedBy(ctx, operations.GetOrgServicedBySecurity{
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
-    }, "<id>", nil)
+    }, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1459,13 +1478,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
-| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
-| `security`                                                                                 | [operations.GetOrgServicedBySecurity](../../models/operations/getorgservicedbysecurity.md) | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
-| `orgID`                                                                                    | `string`                                                                                   | :heavy_check_mark:                                                                         | N/A                                                                                        |
-| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
-| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.GetOrgServicedBySecurity](../../models/operations/getorgservicedbysecurity.md)     | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `orgID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -1510,7 +1530,7 @@ func main() {
         BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
     }, "<id>", operations.UpdateOrgServicedByRequestBody{
         ServicedByOrgID: nil,
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -1529,6 +1549,7 @@ func main() {
 | `orgID`                                                                                                | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
 | `body`                                                                                                 | [operations.UpdateOrgServicedByRequestBody](../../models/operations/updateorgservicedbyrequestbody.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
 | `xOnBehalfOf`                                                                                          | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                    |
+| `xAppID`                                                                                               | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.         |
 | `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
 
 ### Response

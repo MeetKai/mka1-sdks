@@ -8588,10 +8588,8 @@ if TYPE_CHECKING:
     )
     from .workspacefile import WorkspaceFile, WorkspaceFileTypedDict
     from .workspacemanifest import WorkspaceManifest, WorkspaceManifestTypedDict
-    from .writablepricerates import (
-        WritablePriceRates,
-        WritablePriceRatesTypedDict,
-    )  # Pydantic models with forward references
+    from .writablepricerates import WritablePriceRates, WritablePriceRatesTypedDict
+    from . import internal  # Pydantic models with forward references
 CompoundFilter.model_rebuild()
 FileSearchCompoundFilter.model_rebuild()
 
@@ -21461,12 +21459,17 @@ _dynamic_imports: dict[str, str] = {
     "WritablePriceRatesTypedDict": ".writablepricerates",
 }
 
+_sub_packages = ["internal"]
+
 
 def __getattr__(attr_name: str) -> Any:
     return lazy_getattr(
-        attr_name, package=__package__, dynamic_imports=_dynamic_imports
+        attr_name,
+        package=__package__,
+        dynamic_imports=_dynamic_imports,
+        sub_packages=_sub_packages,
     )
 
 
 def __dir__():
-    return lazy_dir(dynamic_imports=_dynamic_imports)
+    return lazy_dir(dynamic_imports=_dynamic_imports, sub_packages=_sub_packages)

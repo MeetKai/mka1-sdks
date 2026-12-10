@@ -11,8 +11,10 @@ type CommentOnSupportCaseRequest struct {
 	// The support case id.
 	CaseID string `pathParam:"style=simple,explode=false,name=case_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                              `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.SupportCaseCommentRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                              `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.SupportCaseCommentRequest `request:"mediaType=application/json"`
 }
 
 func (c *CommentOnSupportCaseRequest) GetCaseID() string {
@@ -27,6 +29,13 @@ func (c *CommentOnSupportCaseRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
+}
+
+func (c *CommentOnSupportCaseRequest) GetXAppID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.XAppID
 }
 
 func (c *CommentOnSupportCaseRequest) GetBody() components.SupportCaseCommentRequest {

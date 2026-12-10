@@ -77,8 +77,10 @@ func (e *ExtractRequestBody) GetPrompt() *string {
 
 type ExtractRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string            `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        ExtractRequestBody `request:"mediaType=multipart/form-data"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string            `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   ExtractRequestBody `request:"mediaType=multipart/form-data"`
 }
 
 func (e *ExtractRequest) GetXOnBehalfOf() *string {
@@ -86,6 +88,13 @@ func (e *ExtractRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return e.XOnBehalfOf
+}
+
+func (e *ExtractRequest) GetXAppID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.XAppID
 }
 
 func (e *ExtractRequest) GetBody() ExtractRequestBody {

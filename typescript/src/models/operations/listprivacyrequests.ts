@@ -19,6 +19,10 @@ export type ListPrivacyRequestsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 export type ListPrivacyRequestsResponse = {
@@ -36,9 +40,11 @@ export const ListPrivacyRequestsRequest$inboundSchema: z.ZodType<
     orgId: z.string().optional(),
     status: components.GdprPrivacyRequestStatus$inboundSchema.optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -47,6 +53,7 @@ export type ListPrivacyRequestsRequest$Outbound = {
   orgId?: string | undefined;
   status?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -59,9 +66,11 @@ export const ListPrivacyRequestsRequest$outboundSchema: z.ZodType<
     orgId: z.string().optional(),
     status: components.GdprPrivacyRequestStatus$outboundSchema.optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

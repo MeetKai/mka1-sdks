@@ -43,6 +43,7 @@ export function buildSandboxListQuery(
     queryKey: queryKeySandboxList({
       sessionKey: request.sessionKey,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxListQueryFn(
       ctx,
@@ -71,6 +72,7 @@ export function queryKeySandboxList(
   parameters: {
     sessionKey?: string | null | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "sandbox", "list", parameters];

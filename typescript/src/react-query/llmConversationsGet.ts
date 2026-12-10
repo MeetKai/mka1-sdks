@@ -105,7 +105,10 @@ export function setLlmConversationsGetData(
   client: QueryClient,
   queryKeyBase: [
     conversationId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmConversationsGetQueryData,
 ): LlmConversationsGetQueryData | undefined {
@@ -117,7 +120,13 @@ export function setLlmConversationsGetData(
 export function invalidateLlmConversationsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [conversationId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      conversationId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

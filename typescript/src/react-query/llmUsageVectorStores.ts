@@ -120,6 +120,7 @@ export function setLlmUsageVectorStoresData(
       orgIds?: Array<string> | undefined;
       groupBy?: Array<components.VectorStoresGroupBy> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageVectorStoresQueryData,
@@ -144,6 +145,7 @@ export function invalidateLlmUsageVectorStores(
       orgIds?: Array<string> | undefined;
       groupBy?: Array<components.VectorStoresGroupBy> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

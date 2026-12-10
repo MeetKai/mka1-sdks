@@ -49,6 +49,7 @@ export function buildLlmResponsesListInputItemsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmResponsesListInputItemsQueryFn(
       ctx,
@@ -81,6 +82,7 @@ export function queryKeyLlmResponsesListInputItems(
     limit?: number | undefined;
     order?: operations.ListInputItemsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

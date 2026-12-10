@@ -10,8 +10,10 @@ import (
 type SaveLabellingLabelRequest struct {
 	SlotID string `pathParam:"style=simple,explode=false,name=slot_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                              `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.SaveLabellingLabelRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                              `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.SaveLabellingLabelRequest `request:"mediaType=application/json"`
 }
 
 func (s *SaveLabellingLabelRequest) GetSlotID() string {
@@ -26,6 +28,13 @@ func (s *SaveLabellingLabelRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return s.XOnBehalfOf
+}
+
+func (s *SaveLabellingLabelRequest) GetXAppID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.XAppID
 }
 
 func (s *SaveLabellingLabelRequest) GetBody() components.SaveLabellingLabelRequest {

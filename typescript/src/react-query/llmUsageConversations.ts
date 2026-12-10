@@ -120,6 +120,7 @@ export function setLlmUsageConversationsData(
       orgIds?: Array<string> | undefined;
       groupBy?: Array<components.ConversationsGroupBy> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageConversationsQueryData,
@@ -144,6 +145,7 @@ export function invalidateLlmUsageConversations(
       orgIds?: Array<string> | undefined;
       groupBy?: Array<components.ConversationsGroupBy> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

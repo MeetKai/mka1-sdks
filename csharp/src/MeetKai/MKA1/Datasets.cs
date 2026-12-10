@@ -32,6 +32,7 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGeneratorsApiV1DatasetsGeneratorsGetResponse"/> response envelope when completed.</returns>
@@ -41,6 +42,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListGeneratorsApiV1DatasetsGeneratorsGetResponse> ListGeneratorsAsync(
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -53,6 +55,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generatorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGeneratorApiV1DatasetsGeneratorsGeneratorIdGetResponse"/> response envelope when completed.</returns>
@@ -65,6 +68,7 @@ namespace MeetKai.MKA1
         public Task<GetGeneratorApiV1DatasetsGeneratorsGeneratorIdGetResponse> GetGeneratorAsync(
             string generatorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -78,6 +82,7 @@ namespace MeetKai.MKA1
         /// <param name="generatorId">Description not available.</param>
         /// <param name="body">A <see cref="QuoteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="QuoteGeneratorApiV1DatasetsGeneratorsGeneratorIdQuotePostResponse"/> response envelope when completed.</returns>
@@ -91,6 +96,7 @@ namespace MeetKai.MKA1
             string generatorId,
             QuoteRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -128,6 +134,7 @@ namespace MeetKai.MKA1
         /// <param name="idempotencyKey">Description not available.</param>
         /// <param name="body">A <see cref="CreateGeneration"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateGenerationApiV1DatasetsGenerationsPostResponse"/> response envelope when completed.</returns>
@@ -141,6 +148,7 @@ namespace MeetKai.MKA1
             string idempotencyKey,
             CreateGeneration body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -153,6 +161,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generationId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGenerationApiV1DatasetsGenerationsGenerationIdGetResponse"/> response envelope when completed.</returns>
@@ -165,6 +174,7 @@ namespace MeetKai.MKA1
         public Task<GetGenerationApiV1DatasetsGenerationsGenerationIdGetResponse> GetGenerationAsync(
             string generationId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -199,6 +209,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generationId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEventsApiV1DatasetsGenerationsGenerationIdEventsGetResponse"/> response envelope when completed.</returns>
@@ -211,6 +222,7 @@ namespace MeetKai.MKA1
         public Task<GetEventsApiV1DatasetsGenerationsGenerationIdEventsGetResponse> GetGenerationEventsAsync(
             string generationId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -225,6 +237,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generationId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelGenerationApiV1DatasetsGenerationsGenerationIdCancelPostResponse"/> response envelope when completed.</returns>
@@ -237,6 +250,7 @@ namespace MeetKai.MKA1
         public Task<CancelGenerationApiV1DatasetsGenerationsGenerationIdCancelPostResponse> CancelGenerationAsync(
             string generationId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -248,6 +262,7 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFormatsApiV1DatasetsFormatsGetResponse"/> response envelope when completed.</returns>
@@ -257,6 +272,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListFormatsApiV1DatasetsFormatsGetResponse> ListFormatsAsync(
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -269,6 +285,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="formatId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFormatApiV1DatasetsFormatsFormatIdGetResponse"/> response envelope when completed.</returns>
@@ -281,6 +298,7 @@ namespace MeetKai.MKA1
         public Task<GetFormatApiV1DatasetsFormatsFormatIdGetResponse> GetFormatAsync(
             string formatId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -306,6 +324,7 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGeneratorsApiV1DatasetsGeneratorsGetResponse"/> response envelope when completed.</returns>
@@ -315,12 +334,14 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListGeneratorsApiV1DatasetsGeneratorsGetResponse> ListGeneratorsAsync(
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListGeneratorsApiV1DatasetsGeneratorsGetRequest() {
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -459,6 +480,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generatorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGeneratorApiV1DatasetsGeneratorsGeneratorIdGetResponse"/> response envelope when completed.</returns>
@@ -471,6 +493,7 @@ namespace MeetKai.MKA1
         public async Task<GetGeneratorApiV1DatasetsGeneratorsGeneratorIdGetResponse> GetGeneratorAsync(
             string generatorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -480,6 +503,7 @@ namespace MeetKai.MKA1
             var request = new GetGeneratorApiV1DatasetsGeneratorsGeneratorIdGetRequest() {
                 GeneratorId = generatorId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -644,6 +668,7 @@ namespace MeetKai.MKA1
         /// <param name="generatorId">Description not available.</param>
         /// <param name="body">A <see cref="QuoteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="QuoteGeneratorApiV1DatasetsGeneratorsGeneratorIdQuotePostResponse"/> response envelope when completed.</returns>
@@ -657,6 +682,7 @@ namespace MeetKai.MKA1
             string generatorId,
             QuoteRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -668,6 +694,7 @@ namespace MeetKai.MKA1
                 GeneratorId = generatorId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1015,6 +1042,7 @@ namespace MeetKai.MKA1
         /// <param name="idempotencyKey">Description not available.</param>
         /// <param name="body">A <see cref="CreateGeneration"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateGenerationApiV1DatasetsGenerationsPostResponse"/> response envelope when completed.</returns>
@@ -1028,6 +1056,7 @@ namespace MeetKai.MKA1
             string idempotencyKey,
             CreateGeneration body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1039,6 +1068,7 @@ namespace MeetKai.MKA1
                 IdempotencyKey = idempotencyKey,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1208,6 +1238,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generationId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGenerationApiV1DatasetsGenerationsGenerationIdGetResponse"/> response envelope when completed.</returns>
@@ -1220,6 +1251,7 @@ namespace MeetKai.MKA1
         public async Task<GetGenerationApiV1DatasetsGenerationsGenerationIdGetResponse> GetGenerationAsync(
             string generationId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1229,6 +1261,7 @@ namespace MeetKai.MKA1
             var request = new GetGenerationApiV1DatasetsGenerationsGenerationIdGetRequest() {
                 GenerationId = generationId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1569,6 +1602,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generationId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEventsApiV1DatasetsGenerationsGenerationIdEventsGetResponse"/> response envelope when completed.</returns>
@@ -1581,6 +1615,7 @@ namespace MeetKai.MKA1
         public async Task<GetEventsApiV1DatasetsGenerationsGenerationIdEventsGetResponse> GetGenerationEventsAsync(
             string generationId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1590,6 +1625,7 @@ namespace MeetKai.MKA1
             var request = new GetEventsApiV1DatasetsGenerationsGenerationIdEventsGetRequest() {
                 GenerationId = generationId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1755,6 +1791,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="generationId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelGenerationApiV1DatasetsGenerationsGenerationIdCancelPostResponse"/> response envelope when completed.</returns>
@@ -1767,6 +1804,7 @@ namespace MeetKai.MKA1
         public async Task<CancelGenerationApiV1DatasetsGenerationsGenerationIdCancelPostResponse> CancelGenerationAsync(
             string generationId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1776,6 +1814,7 @@ namespace MeetKai.MKA1
             var request = new CancelGenerationApiV1DatasetsGenerationsGenerationIdCancelPostRequest() {
                 GenerationId = generationId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1938,6 +1977,7 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFormatsApiV1DatasetsFormatsGetResponse"/> response envelope when completed.</returns>
@@ -1947,12 +1987,14 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListFormatsApiV1DatasetsFormatsGetResponse> ListFormatsAsync(
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListFormatsApiV1DatasetsFormatsGetRequest() {
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2091,6 +2133,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="formatId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFormatApiV1DatasetsFormatsFormatIdGetResponse"/> response envelope when completed.</returns>
@@ -2103,6 +2146,7 @@ namespace MeetKai.MKA1
         public async Task<GetFormatApiV1DatasetsFormatsFormatIdGetResponse> GetFormatAsync(
             string formatId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2112,6 +2156,7 @@ namespace MeetKai.MKA1
             var request = new GetFormatApiV1DatasetsFormatsFormatIdGetRequest() {
                 FormatId = formatId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

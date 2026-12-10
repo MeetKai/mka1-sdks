@@ -60,6 +60,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateAgentRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentRunResponse"/> response envelope when completed.</returns>
@@ -73,6 +74,7 @@ namespace MeetKai.MKA1
             string agentId,
             Types.Components.CreateAgentRunRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -87,6 +89,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="CreateHelperRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentHelperRunResponse"/> response envelope when completed.</returns>
@@ -100,6 +103,7 @@ namespace MeetKai.MKA1
             string agentId,
             CreateHelperRunRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -114,6 +118,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="StreamAgentRunEventsResponse"/> response envelope when completed.</returns>
@@ -127,6 +132,7 @@ namespace MeetKai.MKA1
             string agentId,
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -141,6 +147,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelAgentRunResponse"/> response envelope when completed.</returns>
@@ -154,6 +161,7 @@ namespace MeetKai.MKA1
             string agentId,
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -165,24 +173,18 @@ namespace MeetKai.MKA1
         /// Interrupts a short sleep tool call on a background run by forwarding follow-up input to the gateway response.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="agentId">Description not available.</param>
-        /// <param name="runId">Description not available.</param>
-        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.WakeAgentRunRequest"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.WakeAgentRunRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="WakeAgentRunResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="agentId"/>, <paramref name="runId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 404, 409 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<WakeAgentRunResponse> WakeAgentRunAsync(
-            string agentId,
-            string runId,
-            Types.Components.WakeAgentRunRequest body,
-            string? xOnBehalfOf = null,
+            Types.Requests.WakeAgentRunRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -194,24 +196,18 @@ namespace MeetKai.MKA1
         /// Answers the approval requests a run stopped for and creates the run that continues it. A run that stopped for approval has status completed and lists the held calls in pending_approvals: an mcp_approval_request for an MCP tool call, a tool_approval_request for a built-in tool call the organization's tool policy holds. Send one decision as the body itself, or several under decisions. One request must decide every pending approval of the run, because the calls left out can never be answered afterwards; otherwise the answer is 409 with error code approvals_incomplete. An expired approval needs no decision and is left out of the continuation. The decision is single-use and bound to the original tool and arguments; a denied call never runs. When the tool policy names approvers for a call, only they decide it, in the approval queue: until one has, the answer is 409 with error code tool_approval_pending, and a decision that differs from the approver's is 409 with error code tool_approval_decision_mismatch. Decisions that pass these checks and are still refused show as a failed continuation run whose error.code is one of those two codes. A run whose approvals were already answered returns 409 with error code approvals_already_answered. Only the caller whose run was held can answer it; a teammate who can read the run gets 403 with error code not_run_caller. API-key callers also need read:responses, which reading the approvals requires.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="agentId">Description not available.</param>
-        /// <param name="runId">Description not available.</param>
-        /// <param name="body">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.DecideAgentRunMcpApprovalRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DecideAgentRunMcpApprovalResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="agentId"/>, <paramref name="runId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 403, 404, 409 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DecideAgentRunMcpApprovalResponse> DecideAgentRunMcpApprovalAsync(
-            string agentId,
-            string runId,
-            DecideAgentRunMcpApprovalRequestBody body,
-            string? xOnBehalfOf = null,
+            Types.Requests.DecideAgentRunMcpApprovalRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -225,6 +221,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="approvalRequestId">ID of a held tool call, as the approval queue lists it.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ResumeAgentRunToolApprovalResponse"/> response envelope when completed.</returns>
@@ -237,6 +234,7 @@ namespace MeetKai.MKA1
         public Task<ResumeAgentRunToolApprovalResponse> ResumeAgentRunToolApprovalAsync(
             string approvalRequestId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -250,6 +248,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentRunResponse"/> response envelope when completed.</returns>
@@ -263,6 +262,7 @@ namespace MeetKai.MKA1
             string agentId,
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -471,6 +471,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateAgentRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentRunResponse"/> response envelope when completed.</returns>
@@ -484,6 +485,7 @@ namespace MeetKai.MKA1
             string agentId,
             Types.Components.CreateAgentRunRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -495,6 +497,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -691,6 +694,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="CreateHelperRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentHelperRunResponse"/> response envelope when completed.</returns>
@@ -704,6 +708,7 @@ namespace MeetKai.MKA1
             string agentId,
             CreateHelperRunRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -715,6 +720,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -911,6 +917,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="StreamAgentRunEventsResponse"/> response envelope when completed.</returns>
@@ -924,6 +931,7 @@ namespace MeetKai.MKA1
             string agentId,
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -935,6 +943,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1114,6 +1123,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelAgentRunResponse"/> response envelope when completed.</returns>
@@ -1127,6 +1137,7 @@ namespace MeetKai.MKA1
             string agentId,
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1138,6 +1149,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1325,38 +1337,23 @@ namespace MeetKai.MKA1
         /// Interrupts a short sleep tool call on a background run by forwarding follow-up input to the gateway response.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="agentId">Description not available.</param>
-        /// <param name="runId">Description not available.</param>
-        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.WakeAgentRunRequest"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.WakeAgentRunRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="WakeAgentRunResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="agentId"/>, <paramref name="runId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 404, 409 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<WakeAgentRunResponse> WakeAgentRunAsync(
-            string agentId,
-            string runId,
-            Types.Components.WakeAgentRunRequest body,
-            string? xOnBehalfOf = null,
+            Types.Requests.WakeAgentRunRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (agentId == null) throw new ArgumentNullException(nameof(agentId));
-            if (runId == null) throw new ArgumentNullException(nameof(runId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new Types.Requests.WakeAgentRunRequest() {
-                AgentId = agentId,
-                RunId = runId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/{agent_id}/runs/{run_id}/wake", request, null);
@@ -1549,38 +1546,23 @@ namespace MeetKai.MKA1
         /// Answers the approval requests a run stopped for and creates the run that continues it. A run that stopped for approval has status completed and lists the held calls in pending_approvals: an mcp_approval_request for an MCP tool call, a tool_approval_request for a built-in tool call the organization's tool policy holds. Send one decision as the body itself, or several under decisions. One request must decide every pending approval of the run, because the calls left out can never be answered afterwards; otherwise the answer is 409 with error code approvals_incomplete. An expired approval needs no decision and is left out of the continuation. The decision is single-use and bound to the original tool and arguments; a denied call never runs. When the tool policy names approvers for a call, only they decide it, in the approval queue: until one has, the answer is 409 with error code tool_approval_pending, and a decision that differs from the approver's is 409 with error code tool_approval_decision_mismatch. Decisions that pass these checks and are still refused show as a failed continuation run whose error.code is one of those two codes. A run whose approvals were already answered returns 409 with error code approvals_already_answered. Only the caller whose run was held can answer it; a teammate who can read the run gets 403 with error code not_run_caller. API-key callers also need read:responses, which reading the approvals requires.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="agentId">Description not available.</param>
-        /// <param name="runId">Description not available.</param>
-        /// <param name="body">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.DecideAgentRunMcpApprovalRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DecideAgentRunMcpApprovalResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="agentId"/>, <paramref name="runId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 403, 404, 409 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DecideAgentRunMcpApprovalResponse> DecideAgentRunMcpApprovalAsync(
-            string agentId,
-            string runId,
-            DecideAgentRunMcpApprovalRequestBody body,
-            string? xOnBehalfOf = null,
+            Types.Requests.DecideAgentRunMcpApprovalRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (agentId == null) throw new ArgumentNullException(nameof(agentId));
-            if (runId == null) throw new ArgumentNullException(nameof(runId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new Types.Requests.DecideAgentRunMcpApprovalRequest() {
-                AgentId = agentId,
-                RunId = runId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/{agent_id}/runs/{run_id}/mcp-approvals", request, null);
@@ -1775,6 +1757,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="approvalRequestId">ID of a held tool call, as the approval queue lists it.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ResumeAgentRunToolApprovalResponse"/> response envelope when completed.</returns>
@@ -1787,6 +1770,7 @@ namespace MeetKai.MKA1
         public async Task<ResumeAgentRunToolApprovalResponse> ResumeAgentRunToolApprovalAsync(
             string approvalRequestId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1796,6 +1780,7 @@ namespace MeetKai.MKA1
             var request = new ResumeAgentRunToolApprovalRequest() {
                 ApprovalRequestId = approvalRequestId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1985,6 +1970,7 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentRunResponse"/> response envelope when completed.</returns>
@@ -1998,6 +1984,7 @@ namespace MeetKai.MKA1
             string agentId,
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2009,6 +1996,7 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

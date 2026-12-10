@@ -14,6 +14,8 @@ type TrackingRunsGetMetricHistoryRequest struct {
 	PageToken  *string `queryParam:"style=form,explode=true,name=page_token"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (t *TrackingRunsGetMetricHistoryRequest) GetRunID() string {
@@ -49,6 +51,13 @@ func (t *TrackingRunsGetMetricHistoryRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
+}
+
+func (t *TrackingRunsGetMetricHistoryRequest) GetXAppID() *string {
+	if t == nil {
+		return nil
+	}
+	return t.XAppID
 }
 
 // TrackingRunsGetMetricHistoryResponseBody - Success

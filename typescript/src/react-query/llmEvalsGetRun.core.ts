@@ -41,6 +41,7 @@ export function buildLlmEvalsGetRunQuery(
   return {
     queryKey: queryKeyLlmEvalsGetRun(request.runId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsGetRunQueryFn(
       ctx,
@@ -67,7 +68,7 @@ export function buildLlmEvalsGetRunQuery(
 
 export function queryKeyLlmEvalsGetRun(
   runId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "getRun", runId, parameters];
 }

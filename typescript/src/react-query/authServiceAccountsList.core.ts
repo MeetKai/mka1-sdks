@@ -44,6 +44,7 @@ export function buildAuthServiceAccountsListQuery(
   return {
     queryKey: queryKeyAuthServiceAccountsList(request.orgId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authServiceAccountsListQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildAuthServiceAccountsListQuery(
 
 export function queryKeyAuthServiceAccountsList(
   orgId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "serviceAccounts", "list", orgId, parameters];
 }

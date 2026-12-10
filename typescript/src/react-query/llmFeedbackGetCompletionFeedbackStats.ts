@@ -114,6 +114,7 @@ export function setLlmFeedbackGetCompletionFeedbackStatsData(
       agentId?: string | undefined;
       groupBy?: operations.QueryParamGroupBy | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmFeedbackGetCompletionFeedbackStatsQueryData,
@@ -136,6 +137,7 @@ export function invalidateLlmFeedbackGetCompletionFeedbackStats(
       agentId?: string | undefined;
       groupBy?: operations.QueryParamGroupBy | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

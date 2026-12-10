@@ -35,9 +35,10 @@ func newExperiments(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hook
 // Create a namespaced experiment. Artifact locations are managed by the service. Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Experiments) Create(ctx context.Context, body operations.TrackingExperimentsCreateRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingExperimentsCreateResponse, error) {
+func (s *Experiments) Create(ctx context.Context, body operations.TrackingExperimentsCreateRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingExperimentsCreateResponse, error) {
 	request := operations.TrackingExperimentsCreateRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -278,9 +279,10 @@ func (s *Experiments) Create(ctx context.Context, body operations.TrackingExperi
 //	Requires `read:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Experiments) Search(ctx context.Context, body operations.TrackingExperimentsSearchRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingExperimentsSearchResponse, error) {
+func (s *Experiments) Search(ctx context.Context, body operations.TrackingExperimentsSearchRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingExperimentsSearchResponse, error) {
 	request := operations.TrackingExperimentsSearchRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -521,10 +523,11 @@ func (s *Experiments) Search(ctx context.Context, body operations.TrackingExperi
 //	Requires `read:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Experiments) Get(ctx context.Context, experimentID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingExperimentsGetResponse, error) {
+func (s *Experiments) Get(ctx context.Context, experimentID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingExperimentsGetResponse, error) {
 	request := operations.TrackingExperimentsGetRequest{
 		ExperimentID: experimentID,
 		XOnBehalfOf:  xOnBehalfOf,
+		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -761,10 +764,11 @@ func (s *Experiments) Get(ctx context.Context, experimentID string, xOnBehalfOf 
 //	Requires `read:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Experiments) GetByName(ctx context.Context, experimentName string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingExperimentsGetByNameResponse, error) {
+func (s *Experiments) GetByName(ctx context.Context, experimentName string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingExperimentsGetByNameResponse, error) {
 	request := operations.TrackingExperimentsGetByNameRequest{
 		ExperimentName: experimentName,
 		XOnBehalfOf:    xOnBehalfOf,
+		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -1001,9 +1005,10 @@ func (s *Experiments) GetByName(ctx context.Context, experimentName string, xOnB
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Experiments) Delete(ctx context.Context, body operations.TrackingExperimentsDeleteRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingExperimentsDeleteResponse, error) {
+func (s *Experiments) Delete(ctx context.Context, body operations.TrackingExperimentsDeleteRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingExperimentsDeleteResponse, error) {
 	request := operations.TrackingExperimentsDeleteRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

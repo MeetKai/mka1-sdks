@@ -16,6 +16,10 @@ export type UpdateAgentScheduleRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   updateAgentScheduleRequest: components.UpdateAgentScheduleRequest;
 };
 
@@ -29,6 +33,7 @@ export const UpdateAgentScheduleRequest$inboundSchema: z.ZodType<
     agent_id: z.string(),
     schedule_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     UpdateAgentScheduleRequest:
       components.UpdateAgentScheduleRequest$inboundSchema,
   }).transform((v) => {
@@ -36,6 +41,7 @@ export const UpdateAgentScheduleRequest$inboundSchema: z.ZodType<
       "agent_id": "agentId",
       "schedule_id": "scheduleId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "UpdateAgentScheduleRequest": "updateAgentScheduleRequest",
     });
   })
@@ -45,6 +51,7 @@ export type UpdateAgentScheduleRequest$Outbound = {
   agent_id: string;
   schedule_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   UpdateAgentScheduleRequest: components.UpdateAgentScheduleRequest$Outbound;
 };
 
@@ -58,6 +65,7 @@ export const UpdateAgentScheduleRequest$outboundSchema: z.ZodType<
     agentId: z.string(),
     scheduleId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     updateAgentScheduleRequest:
       components.UpdateAgentScheduleRequest$outboundSchema,
   }).transform((v) => {
@@ -65,6 +73,7 @@ export const UpdateAgentScheduleRequest$outboundSchema: z.ZodType<
       agentId: "agent_id",
       scheduleId: "schedule_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       updateAgentScheduleRequest: "UpdateAgentScheduleRequest",
     });
   })

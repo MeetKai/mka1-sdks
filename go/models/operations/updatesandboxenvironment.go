@@ -10,8 +10,10 @@ import (
 type UpdateSandboxEnvironmentRequest struct {
 	EnvironmentID int64 `pathParam:"style=simple,explode=false,name=environment_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                           `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.SaveEnvironmentRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                           `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.SaveEnvironmentRequest `request:"mediaType=application/json"`
 }
 
 func (u *UpdateSandboxEnvironmentRequest) GetEnvironmentID() int64 {
@@ -26,6 +28,13 @@ func (u *UpdateSandboxEnvironmentRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateSandboxEnvironmentRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateSandboxEnvironmentRequest) GetBody() components.SaveEnvironmentRequest {

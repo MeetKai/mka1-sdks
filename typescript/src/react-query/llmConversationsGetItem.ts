@@ -109,7 +109,10 @@ export function setLlmConversationsGetItemData(
   queryKeyBase: [
     conversationId: string,
     itemId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmConversationsGetItemQueryData,
 ): LlmConversationsGetItemQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmConversationsGetItem(
     [
       conversationId: string,
       itemId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

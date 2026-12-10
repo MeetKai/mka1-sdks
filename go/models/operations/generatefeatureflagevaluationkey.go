@@ -11,6 +11,8 @@ type GenerateFeatureFlagEvaluationKeyRequest struct {
 	Env string `pathParam:"style=simple,explode=false,name=env"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GenerateFeatureFlagEvaluationKeyRequest) GetEnv() string {
@@ -25,6 +27,13 @@ func (g *GenerateFeatureFlagEvaluationKeyRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
+}
+
+func (g *GenerateFeatureFlagEvaluationKeyRequest) GetXAppID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.XAppID
 }
 
 type GenerateFeatureFlagEvaluationKeyResponse struct {

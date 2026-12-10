@@ -45,6 +45,7 @@ export function buildLlmModelsGetQuotaQuery(
       apiKeyId: request.apiKeyId,
       serviceAccountId: request.serviceAccountId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmModelsGetQuotaQueryFn(
       ctx,
@@ -75,6 +76,7 @@ export function queryKeyLlmModelsGetQuota(
     apiKeyId?: string | undefined;
     serviceAccountId?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "models", "getQuota", modelId, parameters];

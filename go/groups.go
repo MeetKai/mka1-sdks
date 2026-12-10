@@ -34,10 +34,11 @@ func newGroups(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // Organization owner/admin only; API keys and OAuth tokens need write:groups. A group is a named set of the organization's users. Its name is unique within the organization, ignoring capitals: a clash answers 409 with code group_name_taken.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) Create(ctx context.Context, orgID string, body operations.CreateGroupRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateGroupResponse, error) {
+func (s *Groups) Create(ctx context.Context, orgID string, body operations.CreateGroupRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateGroupResponse, error) {
 	request := operations.CreateGroupRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -442,10 +443,11 @@ func (s *Groups) Create(ctx context.Context, orgID string, body operations.Creat
 // Any organization member; API keys and OAuth tokens need read:groups.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) List(ctx context.Context, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListGroupsResponse, error) {
+func (s *Groups) List(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListGroupsResponse, error) {
 	request := operations.ListGroupsRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -842,11 +844,12 @@ func (s *Groups) List(ctx context.Context, orgID string, xOnBehalfOf *string, op
 // Any organization member; API keys and OAuth tokens need read:groups. `teams` lists the teams the group is attached to.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) Get(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetGroupResponse, error) {
+func (s *Groups) Get(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetGroupResponse, error) {
 	request := operations.GetGroupRequest{
 		OrgID:       orgID,
 		GroupID:     groupID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1243,14 +1246,7 @@ func (s *Groups) Get(ctx context.Context, orgID string, groupID string, xOnBehal
 // Organization owner/admin only; API keys and OAuth tokens need write:groups. A clash with another group's name answers 409 with code group_name_taken.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) Update(ctx context.Context, orgID string, groupID string, body operations.UpdateGroupRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateGroupResponse, error) {
-	request := operations.UpdateGroupRequest{
-		OrgID:       orgID,
-		GroupID:     groupID,
-		XOnBehalfOf: xOnBehalfOf,
-		Body:        body,
-	}
-
+func (s *Groups) Update(ctx context.Context, request operations.UpdateGroupRequest, opts ...operations.Option) (*operations.UpdateGroupResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1652,11 +1648,12 @@ func (s *Groups) Update(ctx context.Context, orgID string, groupID string, body 
 // Organization owner/admin only; API keys and OAuth tokens need write:groups. The group is removed permanently.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) Delete(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteGroupResponse, error) {
+func (s *Groups) Delete(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteGroupResponse, error) {
 	request := operations.DeleteGroupRequest{
 		OrgID:       orgID,
 		GroupID:     groupID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2053,14 +2050,7 @@ func (s *Groups) Delete(ctx context.Context, orgID string, groupID string, xOnBe
 // Organization owner/admin only; API keys and OAuth tokens need write:groups. The user must be a human member of the group's organization: a service account answers 400 with code group_user_not_human, and a user who is not a member of the organization answers 404. Adding a user who is already in the group changes nothing and answers 200 with the existing membership.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) AddUser(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, body *operations.AddGroupUserRequestBody, opts ...operations.Option) (*operations.AddGroupUserResponse, error) {
-	request := operations.AddGroupUserRequest{
-		OrgID:       orgID,
-		GroupID:     groupID,
-		XOnBehalfOf: xOnBehalfOf,
-		Body:        body,
-	}
-
+func (s *Groups) AddUser(ctx context.Context, request operations.AddGroupUserRequest, opts ...operations.Option) (*operations.AddGroupUserResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2483,11 +2473,12 @@ func (s *Groups) AddUser(ctx context.Context, orgID string, groupID string, xOnB
 // Any organization member; API keys and OAuth tokens need read:groups.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) ListUsers(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListGroupUsersResponse, error) {
+func (s *Groups) ListUsers(ctx context.Context, orgID string, groupID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListGroupUsersResponse, error) {
 	request := operations.ListGroupUsersRequest{
 		OrgID:       orgID,
 		GroupID:     groupID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2884,14 +2875,7 @@ func (s *Groups) ListUsers(ctx context.Context, orgID string, groupID string, xO
 // Organization owner/admin only; API keys and OAuth tokens need write:groups. The returned id is the user's.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Groups) RemoveUser(ctx context.Context, orgID string, groupID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RemoveGroupUserResponse, error) {
-	request := operations.RemoveGroupUserRequest{
-		OrgID:       orgID,
-		GroupID:     groupID,
-		UserID:      userID,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *Groups) RemoveUser(ctx context.Context, request operations.RemoveGroupUserRequest, opts ...operations.Option) (*operations.RemoveGroupUserResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

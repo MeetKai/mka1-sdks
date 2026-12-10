@@ -114,6 +114,7 @@ export function setAuditMetricsInferenceData(
       from?: Date | undefined;
       to?: Date | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuditMetricsInferenceQueryData,
@@ -131,6 +132,7 @@ export function invalidateAuditMetricsInference(
       from?: Date | undefined;
       to?: Date | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -99,7 +99,10 @@ export function setLlmBatchesGetData(
   client: QueryClient,
   queryKeyBase: [
     batchId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmBatchesGetQueryData,
 ): LlmBatchesGetQueryData | undefined {
@@ -111,7 +114,13 @@ export function setLlmBatchesGetData(
 export function invalidateLlmBatchesGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [batchId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      batchId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

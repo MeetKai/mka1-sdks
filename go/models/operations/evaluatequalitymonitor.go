@@ -11,6 +11,8 @@ type EvaluateQualityMonitorRequest struct {
 	MonitorID string `pathParam:"style=simple,explode=false,name=monitor_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (e *EvaluateQualityMonitorRequest) GetMonitorID() string {
@@ -25,6 +27,13 @@ func (e *EvaluateQualityMonitorRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return e.XOnBehalfOf
+}
+
+func (e *EvaluateQualityMonitorRequest) GetXAppID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.XAppID
 }
 
 type EvaluateQualityMonitorResponse struct {

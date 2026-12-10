@@ -29,6 +29,10 @@ export type UpdatePromptRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   requestBody: UpdatePromptRequestBody;
 };
 
@@ -90,10 +94,12 @@ export const UpdatePromptRequest$inboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => UpdatePromptRequestBody$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -102,6 +108,7 @@ export const UpdatePromptRequest$inboundSchema: z.ZodType<
 export type UpdatePromptRequest$Outbound = {
   id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RequestBody: UpdatePromptRequestBody$Outbound;
 };
 
@@ -114,10 +121,12 @@ export const UpdatePromptRequest$outboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     requestBody: z.lazy(() => UpdatePromptRequestBody$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

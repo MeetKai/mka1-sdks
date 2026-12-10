@@ -35,9 +35,10 @@ func newVectorStoresConnectors(rootSDK *SDK, sdkConfig config.SDKConfiguration, 
 // Creates a connector to an external location. The location and credential are validated by listing once. With auto_sync on and stores given, the first sync starts at once. Requires an API key: the connector keeps running after a console session ends, and every sync runs as that key's principal.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Create(ctx context.Context, body operations.CreateVectorStoreConnectorRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Create(ctx context.Context, body operations.CreateVectorStoreConnectorRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateVectorStoreConnectorResponse, error) {
 	request := operations.CreateVectorStoreConnectorRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -490,10 +491,11 @@ func (s *VectorStoresConnectors) List(ctx context.Context, request operations.Li
 // Get a vector store connector
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Get(ctx context.Context, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Get(ctx context.Context, connectorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetVectorStoreConnectorResponse, error) {
 	request := operations.GetVectorStoreConnectorRequest{
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -715,10 +717,11 @@ func (s *VectorStoresConnectors) Get(ctx context.Context, connectorID string, xO
 // Changes name, credential, selection rules or sync settings. A rule change starts a sync at once while auto_sync is on. Made with an API key of the connector's principal, the call also moves the connector to that key.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Update(ctx context.Context, connectorID string, body operations.UpdateVectorStoreConnectorRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Update(ctx context.Context, connectorID string, body operations.UpdateVectorStoreConnectorRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateVectorStoreConnectorResponse, error) {
 	request := operations.UpdateVectorStoreConnectorRequest{
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -948,10 +951,11 @@ func (s *VectorStoresConnectors) Update(ctx context.Context, connectorID string,
 // Unsyncs the connector from every linked store and deletes its files, with the caller's own access. The removal runs in the background and is returned; the connector shows status `removing` until it is gone.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Delete(ctx context.Context, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Delete(ctx context.Context, connectorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteVectorStoreConnectorResponse, error) {
 	request := operations.DeleteVectorStoreConnectorRequest{
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1173,10 +1177,11 @@ func (s *VectorStoresConnectors) Delete(ctx context.Context, connectorID string,
 // Runs the sync once, whether auto_sync is on or off. A request made while a run is in progress returns that run. Refused when no store is linked.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Sync(ctx context.Context, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.SyncVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Sync(ctx context.Context, connectorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SyncVectorStoreConnectorResponse, error) {
 	request := operations.SyncVectorStoreConnectorRequest{
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1398,10 +1403,11 @@ func (s *VectorStoresConnectors) Sync(ctx context.Context, connectorID string, x
 // The connector's current files are attached to the store at once, without downloading again. A connector that has never synced starts its first sync if auto_sync is on.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Link(ctx context.Context, connectorID string, body operations.LinkVectorStoreConnectorRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.LinkVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Link(ctx context.Context, connectorID string, body operations.LinkVectorStoreConnectorRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.LinkVectorStoreConnectorResponse, error) {
 	request := operations.LinkVectorStoreConnectorRequest{
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1631,11 +1637,12 @@ func (s *VectorStoresConnectors) Link(ctx context.Context, connectorID string, b
 // Unlinks the store and removes the connector's files from it, with the caller's own access. When the last store is unlinked the connector's files are deleted. The removal runs in the background and is returned.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *VectorStoresConnectors) Unlink(ctx context.Context, connectorID string, vectorStoreID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.UnlinkVectorStoreConnectorResponse, error) {
+func (s *VectorStoresConnectors) Unlink(ctx context.Context, connectorID string, vectorStoreID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UnlinkVectorStoreConnectorResponse, error) {
 	request := operations.UnlinkVectorStoreConnectorRequest{
 		ConnectorID:   connectorID,
 		VectorStoreID: vectorStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}

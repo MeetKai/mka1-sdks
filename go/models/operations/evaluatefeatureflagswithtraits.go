@@ -21,8 +21,10 @@ func (e *EvaluateFeatureFlagsWithTraitsSecurity) GetEvaluationKeyAuth() string {
 type EvaluateFeatureFlagsWithTraitsRequest struct {
 	Env string `pathParam:"style=simple,explode=false,name=env"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                               `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.FeatureFlagEvaluateRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                               `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.FeatureFlagEvaluateRequest `request:"mediaType=application/json"`
 }
 
 func (e *EvaluateFeatureFlagsWithTraitsRequest) GetEnv() string {
@@ -37,6 +39,13 @@ func (e *EvaluateFeatureFlagsWithTraitsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return e.XOnBehalfOf
+}
+
+func (e *EvaluateFeatureFlagsWithTraitsRequest) GetXAppID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.XAppID
 }
 
 func (e *EvaluateFeatureFlagsWithTraitsRequest) GetBody() components.FeatureFlagEvaluateRequest {

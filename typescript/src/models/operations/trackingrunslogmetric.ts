@@ -21,6 +21,10 @@ export type TrackingRunsLogMetricRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   requestBody: TrackingRunsLogMetricRequestBody;
 };
 
@@ -102,10 +106,12 @@ export const TrackingRunsLogMetricRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => TrackingRunsLogMetricRequestBody$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -113,6 +119,7 @@ export const TrackingRunsLogMetricRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type TrackingRunsLogMetricRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RequestBody: TrackingRunsLogMetricRequestBody$Outbound;
 };
 
@@ -124,10 +131,12 @@ export const TrackingRunsLogMetricRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     requestBody: z.lazy(() => TrackingRunsLogMetricRequestBody$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

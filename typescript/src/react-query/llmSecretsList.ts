@@ -104,6 +104,7 @@ export function setLlmSecretsListData(
       order?: operations.ListSecretsQueryParamOrder | undefined;
       domain?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmSecretsListQueryData,
@@ -122,6 +123,7 @@ export function invalidateLlmSecretsList(
       order?: operations.ListSecretsQueryParamOrder | undefined;
       domain?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

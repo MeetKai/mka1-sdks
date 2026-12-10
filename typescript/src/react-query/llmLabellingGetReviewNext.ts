@@ -108,7 +108,10 @@ export function setLlmLabellingGetReviewNextData(
   client: QueryClient,
   queryKeyBase: [
     projectId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmLabellingGetReviewNextQueryData,
 ): LlmLabellingGetReviewNextQueryData | undefined {
@@ -120,7 +123,13 @@ export function setLlmLabellingGetReviewNextData(
 export function invalidateLlmLabellingGetReviewNext(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [projectId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      projectId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

@@ -30,6 +30,8 @@ class SetFeatureFlagEnvironmentStateRequestTypedDict(TypedDict):
     r"""The `version` of the state you read and edited. When supplied, the write is refused with `412` if anyone changed the state in the meantime, instead of silently overwriting them. `*` matches the current state unconditionally."""
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
+    x_app_id: NotRequired[str]
+    r"""Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports."""
 
 
 class SetFeatureFlagEnvironmentStateRequest(BaseModel):
@@ -60,12 +62,19 @@ class SetFeatureFlagEnvironmentStateRequest(BaseModel):
     ] = None
     r"""Optional external end-user identifier forwarded by the API gateway."""
 
+    x_app_id: Annotated[
+        Optional[str],
+        pydantic.Field(alias="X-App-ID"),
+        FieldMetadata(header=HeaderMetadata(style="simple", explode=False)),
+    ] = None
+    r"""Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["If-Match", "X-On-Behalf-Of"])
+        optional_fields = set(["If-Match", "X-On-Behalf-Of", "X-App-ID"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

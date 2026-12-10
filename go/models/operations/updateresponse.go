@@ -10,8 +10,10 @@ import (
 type UpdateResponseRequest struct {
 	ResponseID string `pathParam:"style=simple,explode=false,name=response_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                          `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.UpdateResponseRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                          `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.UpdateResponseRequest `request:"mediaType=application/json"`
 }
 
 func (u *UpdateResponseRequest) GetResponseID() string {
@@ -26,6 +28,13 @@ func (u *UpdateResponseRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateResponseRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateResponseRequest) GetBody() components.UpdateResponseRequest {

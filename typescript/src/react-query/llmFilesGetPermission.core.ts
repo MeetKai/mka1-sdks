@@ -44,6 +44,7 @@ export function buildLlmFilesGetPermissionQuery(
   return {
     queryKey: queryKeyLlmFilesGetPermission(request.fileId, request.userId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmFilesGetPermissionQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmFilesGetPermissionQuery(
 export function queryKeyLlmFilesGetPermission(
   fileId: string,
   userId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

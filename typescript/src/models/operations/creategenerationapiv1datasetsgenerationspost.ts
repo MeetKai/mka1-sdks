@@ -15,6 +15,10 @@ export type CreateGenerationApiV1DatasetsGenerationsPostRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createGeneration: components.CreateGeneration;
 };
 
@@ -28,11 +32,13 @@ export const CreateGenerationApiV1DatasetsGenerationsPostRequest$inboundSchema:
     z.object({
       "Idempotency-Key": z.string(),
       "X-On-Behalf-Of": z.string().optional(),
+      "X-App-ID": z.string().optional(),
       CreateGeneration: components.CreateGeneration$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "Idempotency-Key": "idempotencyKey",
         "X-On-Behalf-Of": "xOnBehalfOf",
+        "X-App-ID": "xAppID",
         "CreateGeneration": "createGeneration",
       });
     })
@@ -41,6 +47,7 @@ export const CreateGenerationApiV1DatasetsGenerationsPostRequest$inboundSchema:
 export type CreateGenerationApiV1DatasetsGenerationsPostRequest$Outbound = {
   "Idempotency-Key": string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateGeneration: components.CreateGeneration$Outbound;
 };
 
@@ -54,11 +61,13 @@ export const CreateGenerationApiV1DatasetsGenerationsPostRequest$outboundSchema:
     z.object({
       idempotencyKey: z.string(),
       xOnBehalfOf: z.string().optional(),
+      xAppID: z.string().optional(),
       createGeneration: components.CreateGeneration$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         idempotencyKey: "Idempotency-Key",
         xOnBehalfOf: "X-On-Behalf-Of",
+        xAppID: "X-App-ID",
         createGeneration: "CreateGeneration",
       });
     })

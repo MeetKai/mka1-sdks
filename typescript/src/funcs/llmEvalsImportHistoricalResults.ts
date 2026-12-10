@@ -97,6 +97,10 @@ async function $do(
   const headers = new Headers(compactMap({
     "Content-Type": "application/json",
     Accept: "application/json",
+    "X-App-ID": encodeSimple("X-App-ID", payload["X-App-ID"], {
+      explode: false,
+      charEncoding: "none",
+    }),
     "X-HuggingFace-Token": encodeSimple(
       "X-HuggingFace-Token",
       payload["X-HuggingFace-Token"],

@@ -33,6 +33,10 @@ export type UpdateAgentConnectorAccessRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   requestBody: UpdateAgentConnectorAccessRequestBody;
 };
 
@@ -118,12 +122,14 @@ export const UpdateAgentConnectorAccessRequest$inboundSchema: z.ZodType<
     id: z.string(),
     connectorId: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() =>
       UpdateAgentConnectorAccessRequestBody$inboundSchema
     ),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -133,6 +139,7 @@ export type UpdateAgentConnectorAccessRequest$Outbound = {
   id: string;
   connectorId: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RequestBody: UpdateAgentConnectorAccessRequestBody$Outbound;
 };
 
@@ -146,12 +153,14 @@ export const UpdateAgentConnectorAccessRequest$outboundSchema: z.ZodType<
     id: z.string(),
     connectorId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     requestBody: z.lazy(() =>
       UpdateAgentConnectorAccessRequestBody$outboundSchema
     ),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

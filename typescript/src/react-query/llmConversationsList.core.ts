@@ -49,6 +49,7 @@ export function buildLlmConversationsListQuery(
       metadata: request.metadata,
       search: request.search,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmConversationsListQueryFn(
       ctx,
@@ -81,6 +82,7 @@ export function queryKeyLlmConversationsList(
     metadata?: operations.Metadata | undefined;
     search?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "conversations", "list", parameters];

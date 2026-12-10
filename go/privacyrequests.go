@@ -35,11 +35,12 @@ func newPrivacyRequests(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *
 // Returns at most the 200 newest erase requests of the organization, however they were filed. Organization purge requests are not listed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *PrivacyRequests) List(ctx context.Context, orgID *string, status *components.GdprPrivacyRequestStatus, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListPrivacyRequestsResponse, error) {
+func (s *PrivacyRequests) List(ctx context.Context, orgID *string, status *components.GdprPrivacyRequestStatus, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListPrivacyRequestsResponse, error) {
 	request := operations.ListPrivacyRequestsRequest{
 		OrgID:       orgID,
 		Status:      status,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -325,10 +326,11 @@ func (s *PrivacyRequests) List(ctx context.Context, orgID *string, status *compo
 // Files an erase request for the subject. When the subject already has a pending or in-progress request, that request is returned unchanged with 200 instead of a new one.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *PrivacyRequests) Create(ctx context.Context, body components.GdprCreatePrivacyRequest, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreatePrivacyRequestResponse, error) {
+func (s *PrivacyRequests) Create(ctx context.Context, body components.GdprCreatePrivacyRequest, orgID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreatePrivacyRequestResponse, error) {
 	request := operations.CreatePrivacyRequestRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -627,11 +629,12 @@ func (s *PrivacyRequests) Create(ctx context.Context, body components.GdprCreate
 // Get - Read one erase request
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *PrivacyRequests) Get(ctx context.Context, id string, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetPrivacyRequestResponse, error) {
+func (s *PrivacyRequests) Get(ctx context.Context, id string, orgID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetPrivacyRequestResponse, error) {
 	request := operations.GetPrivacyRequestRequest{
 		ID:          id,
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

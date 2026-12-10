@@ -34,14 +34,7 @@ func newComputeCatalog(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *h
 // ListAccelerators - List accelerators
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeCatalog) ListAccelerators(ctx context.Context, vendor *operations.Vendor, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListAcceleratorsResponse, error) {
-	request := operations.ListAcceleratorsRequest{
-		Vendor:      vendor,
-		Cursor:      cursor,
-		Limit:       limit,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *ComputeCatalog) ListAccelerators(ctx context.Context, request operations.ListAcceleratorsRequest, opts ...operations.Option) (*operations.ListAcceleratorsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -279,10 +272,11 @@ func (s *ComputeCatalog) ListAccelerators(ctx context.Context, vendor *operation
 // GetAccelerator - Get an accelerator
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeCatalog) GetAccelerator(ctx context.Context, name string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAcceleratorResponse, error) {
+func (s *ComputeCatalog) GetAccelerator(ctx context.Context, name string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAcceleratorResponse, error) {
 	request := operations.GetAcceleratorRequest{
 		Name:        name,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -756,11 +750,12 @@ func (s *ComputeCatalog) ListComputeOffers(ctx context.Context, request operatio
 // ListComputeProviders - List provider health
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeCatalog) ListComputeProviders(ctx context.Context, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListComputeProvidersResponse, error) {
+func (s *ComputeCatalog) ListComputeProviders(ctx context.Context, cursor *string, limit *int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListComputeProvidersResponse, error) {
 	request := operations.ListComputeProvidersRequest{
 		Cursor:      cursor,
 		Limit:       limit,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1000,9 +995,10 @@ func (s *ComputeCatalog) ListComputeProviders(ctx context.Context, cursor *strin
 // CreateComputeQuote - Create a quote
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeCatalog) CreateComputeQuote(ctx context.Context, body components.ComputeQuoteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateComputeQuoteResponse, error) {
+func (s *ComputeCatalog) CreateComputeQuote(ctx context.Context, body components.ComputeQuoteRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateComputeQuoteResponse, error) {
 	request := operations.CreateComputeQuoteRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

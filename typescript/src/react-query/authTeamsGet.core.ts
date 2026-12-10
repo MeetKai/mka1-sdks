@@ -41,6 +41,7 @@ export function buildAuthTeamsGetQuery(
   return {
     queryKey: queryKeyAuthTeamsGet(request.orgId, request.teamId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authTeamsGetQueryFn(
       ctx,
@@ -68,7 +69,7 @@ export function buildAuthTeamsGetQuery(
 export function queryKeyAuthTeamsGet(
   orgId: string,
   teamId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "teams", "get", orgId, teamId, parameters];
 }

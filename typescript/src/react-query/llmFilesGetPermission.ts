@@ -109,7 +109,10 @@ export function setLlmFilesGetPermissionData(
   queryKeyBase: [
     fileId: string,
     userId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmFilesGetPermissionQueryData,
 ): LlmFilesGetPermissionQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmFilesGetPermission(
     [
       fileId: string,
       userId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

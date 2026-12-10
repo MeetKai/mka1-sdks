@@ -19,6 +19,7 @@ class UsageSDK(BaseSDK):
         all_orgs: Optional[bool] = False,
         org_ids: OptionalNullable[Iterable[str]] = UNSET,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -37,6 +38,7 @@ class UsageSDK(BaseSDK):
         :param all_orgs: Aggregate usage across all organizations (cluster admins only).
         :param org_ids: Filter by organization IDs (cluster admins only, implies cluster scope).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -60,6 +62,7 @@ class UsageSDK(BaseSDK):
             all_orgs=all_orgs,
             org_ids=utils.unmarshal(org_ids, OptionalNullable[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -140,6 +143,7 @@ class UsageSDK(BaseSDK):
         all_orgs: Optional[bool] = False,
         org_ids: OptionalNullable[Iterable[str]] = UNSET,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -158,6 +162,7 @@ class UsageSDK(BaseSDK):
         :param all_orgs: Aggregate usage across all organizations (cluster admins only).
         :param org_ids: Filter by organization IDs (cluster admins only, implies cluster scope).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -181,6 +186,7 @@ class UsageSDK(BaseSDK):
             all_orgs=all_orgs,
             org_ids=utils.unmarshal(org_ids, OptionalNullable[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -259,6 +265,7 @@ class UsageSDK(BaseSDK):
         group_by: Optional[str] = "",
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -275,6 +282,7 @@ class UsageSDK(BaseSDK):
         :param group_by:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -296,6 +304,7 @@ class UsageSDK(BaseSDK):
             group_by=group_by,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -369,6 +378,7 @@ class UsageSDK(BaseSDK):
         group_by: Optional[str] = "",
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -385,6 +395,7 @@ class UsageSDK(BaseSDK):
         :param group_by:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -406,6 +417,7 @@ class UsageSDK(BaseSDK):
             group_by=group_by,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

@@ -109,6 +109,7 @@ export function setComputeServicesListServiceLogsData(
       limit?: number | undefined;
       order?: components.ComputeOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: ComputeServicesListServiceLogsQueryData,
@@ -132,6 +133,7 @@ export function invalidateComputeServicesListServiceLogs(
         limit?: number | undefined;
         order?: components.ComputeOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

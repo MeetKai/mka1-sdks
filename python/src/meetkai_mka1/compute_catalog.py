@@ -16,6 +16,7 @@ class ComputeCatalog(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -29,6 +30,7 @@ class ComputeCatalog(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -49,6 +51,7 @@ class ComputeCatalog(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -122,6 +125,7 @@ class ComputeCatalog(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -135,6 +139,7 @@ class ComputeCatalog(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -155,6 +160,7 @@ class ComputeCatalog(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -226,6 +232,7 @@ class ComputeCatalog(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -237,6 +244,7 @@ class ComputeCatalog(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -255,6 +263,7 @@ class ComputeCatalog(BaseSDK):
         request = models.GetAcceleratorRequest(
             name=name,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -326,6 +335,7 @@ class ComputeCatalog(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -337,6 +347,7 @@ class ComputeCatalog(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -355,6 +366,7 @@ class ComputeCatalog(BaseSDK):
         request = models.GetAcceleratorRequest(
             name=name,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -433,6 +445,7 @@ class ComputeCatalog(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -451,6 +464,7 @@ class ComputeCatalog(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -476,6 +490,7 @@ class ComputeCatalog(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -554,6 +569,7 @@ class ComputeCatalog(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -572,6 +588,7 @@ class ComputeCatalog(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -597,6 +614,7 @@ class ComputeCatalog(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -669,6 +687,7 @@ class ComputeCatalog(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -681,6 +700,7 @@ class ComputeCatalog(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -700,6 +720,7 @@ class ComputeCatalog(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -772,6 +793,7 @@ class ComputeCatalog(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -784,6 +806,7 @@ class ComputeCatalog(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -803,6 +826,7 @@ class ComputeCatalog(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -880,6 +904,7 @@ class ComputeCatalog(BaseSDK):
         placement: Union[models.ComputePlacement, models.ComputePlacementTypedDict],
         resource_type: models.ComputeResourceType,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         access: Optional[
             Union[
                 models.ComputeQuoteRequestAccess,
@@ -907,6 +932,7 @@ class ComputeCatalog(BaseSDK):
         :param placement: Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one.
         :param resource_type:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param access:
         :param service:
         :param volumes:
@@ -927,6 +953,7 @@ class ComputeCatalog(BaseSDK):
 
         request = models.CreateComputeQuoteRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeQuoteRequest(
                 access=utils.get_pydantic_model(
                     access, Optional[models.ComputeQuoteRequestAccess]
@@ -1022,6 +1049,7 @@ class ComputeCatalog(BaseSDK):
         placement: Union[models.ComputePlacement, models.ComputePlacementTypedDict],
         resource_type: models.ComputeResourceType,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         access: Optional[
             Union[
                 models.ComputeQuoteRequestAccess,
@@ -1049,6 +1077,7 @@ class ComputeCatalog(BaseSDK):
         :param placement: Where the request runs. The caller chooses the backend; the request is never placed on, or moved to, another one.
         :param resource_type:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param access:
         :param service:
         :param volumes:
@@ -1069,6 +1098,7 @@ class ComputeCatalog(BaseSDK):
 
         request = models.CreateComputeQuoteRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeQuoteRequest(
                 access=utils.get_pydantic_model(
                     access, Optional[models.ComputeQuoteRequestAccess]

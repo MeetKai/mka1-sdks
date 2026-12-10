@@ -95,7 +95,10 @@ export function setAgentsGetAgentData(
   client: QueryClient,
   queryKeyBase: [
     agentId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AgentsGetAgentQueryData,
 ): AgentsGetAgentQueryData | undefined {
@@ -107,7 +110,13 @@ export function setAgentsGetAgentData(
 export function invalidateAgentsGetAgent(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [agentId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      agentId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

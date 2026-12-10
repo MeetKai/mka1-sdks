@@ -47,6 +47,7 @@ export function buildSandboxResourcePoliciesGetQuery(
       expectedOrganizationId: request.expectedOrganizationId,
       expectedTeamId: request.expectedTeamId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxResourcePoliciesGetQueryFn(
       ctx,
@@ -77,6 +78,7 @@ export function queryKeySandboxResourcePoliciesGet(
     expectedOrganizationId: string;
     expectedTeamId: string;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "resourcePolicies", "get", scope, parameters];

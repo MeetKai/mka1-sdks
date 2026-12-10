@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/config"
+	"github.com/MeetKai/mka1-sdks/go/internal/globals"
 	"github.com/MeetKai/mka1-sdks/go/internal/hooks"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
@@ -156,6 +157,13 @@ func WithSecuritySource(security func(context.Context) (components.Security, err
 	}
 }
 
+// WithAppID allows setting the AppID parameter for all supported operations
+func WithAppID(appID string) SDKOption {
+	return func(sdk *SDK) {
+		sdk.sdkConfiguration.Globals.AppID = &appID
+	}
+}
+
 func WithRetryConfig(retryConfig retry.Config) SDKOption {
 	return func(sdk *SDK) {
 		sdk.sdkConfiguration.RetryConfig = &retryConfig
@@ -172,12 +180,13 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *SDK {
 	sdk := &SDK{
-		SDKVersion: "0.11.1",
+		SDKVersion: "0.12.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/go 0.11.1 2.970.2 1.1.0 github.com/MeetKai/mka1-sdks/go",
-			SDKVersion:        "0.11.1",
+			UserAgent:         "speakeasy-sdk/go 0.12.0 2.970.2 1.1.0 github.com/MeetKai/mka1-sdks/go",
+			SDKVersion:        "0.12.0",
 			GenVersion:        "2.970.2",
 			OpenAPIDocVersion: "1.1.0",
+			Globals:           globals.Globals{},
 			ServerList:        ServerList,
 		},
 		hooks: hooks.New(),

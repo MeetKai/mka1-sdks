@@ -106,7 +106,12 @@ export function useSandboxEnvironmentsListSuspense(
 
 export function setSandboxEnvironmentsListData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: SandboxEnvironmentsListQueryData,
 ): SandboxEnvironmentsListQueryData | undefined {
   const key = queryKeySandboxEnvironmentsList(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setSandboxEnvironmentsListData(
 export function invalidateSandboxEnvironmentsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

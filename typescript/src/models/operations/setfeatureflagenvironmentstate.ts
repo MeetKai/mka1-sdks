@@ -23,6 +23,10 @@ export type SetFeatureFlagEnvironmentStateRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   featureFlagStateInput: components.FeatureFlagStateInput;
 };
 
@@ -42,11 +46,13 @@ export const SetFeatureFlagEnvironmentStateRequest$inboundSchema: z.ZodType<
     env: z.string(),
     "If-Match": z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     FeatureFlagStateInput: components.FeatureFlagStateInput$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "If-Match": "ifMatch",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "FeatureFlagStateInput": "featureFlagStateInput",
     });
   })
@@ -57,6 +63,7 @@ export type SetFeatureFlagEnvironmentStateRequest$Outbound = {
   env: string;
   "If-Match"?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   FeatureFlagStateInput: components.FeatureFlagStateInput$Outbound;
 };
 
@@ -75,11 +82,13 @@ export const SetFeatureFlagEnvironmentStateRequest$outboundSchema: z.ZodType<
     }),
     ifMatch: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     featureFlagStateInput: components.FeatureFlagStateInput$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       ifMatch: "If-Match",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       featureFlagStateInput: "FeatureFlagStateInput",
     });
   })

@@ -19,6 +19,7 @@ class AgentRuns(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentRunsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -33,6 +34,7 @@ class AgentRuns(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -54,6 +56,7 @@ class AgentRuns(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -124,6 +127,7 @@ class AgentRuns(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentRunsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -138,6 +142,7 @@ class AgentRuns(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -159,6 +164,7 @@ class AgentRuns(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -230,6 +236,7 @@ class AgentRuns(BaseSDK):
             models.CreateAgentRunRequestInputUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         idempotency_key: Optional[str] = None,
         agent_version: Optional[int] = None,
         conversation: Optional[Any] = None,
@@ -256,6 +263,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param idempotency_key: Caller-scoped key for retrying the same submission without starting another run. Reusing a key with a different request returns 409.
         :param agent_version: Immutable saved-agent configuration version to execute. Omit to use the current version. Explicit versions remain pinned while queued.
         :param conversation: Arbitrary JSON value.
@@ -281,6 +289,7 @@ class AgentRuns(BaseSDK):
         request = models.CreateAgentRunRequestRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateAgentRunRequest(
                 idempotency_key=idempotency_key,
                 agent_version=agent_version,
@@ -375,6 +384,7 @@ class AgentRuns(BaseSDK):
             models.CreateAgentRunRequestInputUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         idempotency_key: Optional[str] = None,
         agent_version: Optional[int] = None,
         conversation: Optional[Any] = None,
@@ -401,6 +411,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param idempotency_key: Caller-scoped key for retrying the same submission without starting another run. Reusing a key with a different request returns 409.
         :param agent_version: Immutable saved-agent configuration version to execute. Omit to use the current version. Explicit versions remain pinned while queued.
         :param conversation: Arbitrary JSON value.
@@ -426,6 +437,7 @@ class AgentRuns(BaseSDK):
         request = models.CreateAgentRunRequestRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateAgentRunRequest(
                 idempotency_key=idempotency_key,
                 agent_version=agent_version,
@@ -523,6 +535,7 @@ class AgentRuns(BaseSDK):
         helper_index: int,
         delegation_depth: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         background: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -545,6 +558,7 @@ class AgentRuns(BaseSDK):
         :param helper_index: The helper's place among the helpers of that tool call.
         :param delegation_depth:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: What the helper is called; labels a background helper's result in the chat.
         :param background: Do not wait for the helper: when it ends, its result comes back to the parent run's private chat as a new turn of the agent. The parent must be a run of a private Telegram or Slack chat of the caller's (otherwise 400 helper_background_needs_chat); the browser cannot be selected (400 helper_background_browser). A background helper is cancelled after 30 minutes.
         :param retries: Override the default retry configuration for this method
@@ -565,6 +579,7 @@ class AgentRuns(BaseSDK):
         request = models.CreateAgentHelperRunRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateHelperRunRequest(
                 instructions=instructions,
                 tools=utils.unmarshal(tools, List[str]),
@@ -660,6 +675,7 @@ class AgentRuns(BaseSDK):
         helper_index: int,
         delegation_depth: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         background: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -682,6 +698,7 @@ class AgentRuns(BaseSDK):
         :param helper_index: The helper's place among the helpers of that tool call.
         :param delegation_depth:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: What the helper is called; labels a background helper's result in the chat.
         :param background: Do not wait for the helper: when it ends, its result comes back to the parent run's private chat as a new turn of the agent. The parent must be a run of a private Telegram or Slack chat of the caller's (otherwise 400 helper_background_needs_chat); the browser cannot be selected (400 helper_background_browser). A background helper is cancelled after 30 minutes.
         :param retries: Override the default retry configuration for this method
@@ -702,6 +719,7 @@ class AgentRuns(BaseSDK):
         request = models.CreateAgentHelperRunRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateHelperRunRequest(
                 instructions=instructions,
                 tools=utils.unmarshal(tools, List[str]),
@@ -791,6 +809,7 @@ class AgentRuns(BaseSDK):
         agent_id: str,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -805,6 +824,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -824,6 +844,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -895,6 +916,7 @@ class AgentRuns(BaseSDK):
         agent_id: str,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -909,6 +931,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -928,6 +951,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -999,6 +1023,7 @@ class AgentRuns(BaseSDK):
         agent_id: str,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1013,6 +1038,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1032,6 +1058,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1105,6 +1132,7 @@ class AgentRuns(BaseSDK):
         agent_id: str,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1119,6 +1147,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1138,6 +1167,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1215,6 +1245,7 @@ class AgentRuns(BaseSDK):
             models.WakeAgentRunRequestInputUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1230,6 +1261,7 @@ class AgentRuns(BaseSDK):
         :param run_id:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1249,6 +1281,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.WakeAgentRunRequest(
                 input=utils.get_pydantic_model(
                     input, models.WakeAgentRunRequestInputUnion
@@ -1334,6 +1367,7 @@ class AgentRuns(BaseSDK):
             models.WakeAgentRunRequestInputUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1349,6 +1383,7 @@ class AgentRuns(BaseSDK):
         :param run_id:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1368,6 +1403,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.WakeAgentRunRequest(
                 input=utils.get_pydantic_model(
                     input, models.WakeAgentRunRequestInputUnion
@@ -1453,6 +1489,7 @@ class AgentRuns(BaseSDK):
             models.DecideAgentRunMcpApprovalRequestBodyTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1468,6 +1505,7 @@ class AgentRuns(BaseSDK):
         :param run_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1487,6 +1525,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.DecideAgentRunMcpApprovalRequestBody
             ),
@@ -1574,6 +1613,7 @@ class AgentRuns(BaseSDK):
             models.DecideAgentRunMcpApprovalRequestBodyTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1589,6 +1629,7 @@ class AgentRuns(BaseSDK):
         :param run_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1608,6 +1649,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.DecideAgentRunMcpApprovalRequestBody
             ),
@@ -1690,6 +1732,7 @@ class AgentRuns(BaseSDK):
         *,
         approval_request_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1703,6 +1746,7 @@ class AgentRuns(BaseSDK):
 
         :param approval_request_id: ID of a held tool call, as the approval queue lists it.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1721,6 +1765,7 @@ class AgentRuns(BaseSDK):
         request = models.ResumeAgentRunToolApprovalRequest(
             approval_request_id=approval_request_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1793,6 +1838,7 @@ class AgentRuns(BaseSDK):
         *,
         approval_request_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1806,6 +1852,7 @@ class AgentRuns(BaseSDK):
 
         :param approval_request_id: ID of a held tool call, as the approval queue lists it.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1824,6 +1871,7 @@ class AgentRuns(BaseSDK):
         request = models.ResumeAgentRunToolApprovalRequest(
             approval_request_id=approval_request_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1897,6 +1945,7 @@ class AgentRuns(BaseSDK):
         agent_id: str,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1909,6 +1958,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1928,6 +1978,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1996,6 +2047,7 @@ class AgentRuns(BaseSDK):
         agent_id: str,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2008,6 +2060,7 @@ class AgentRuns(BaseSDK):
         :param agent_id:
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2027,6 +2080,7 @@ class AgentRuns(BaseSDK):
             agent_id=agent_id,
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

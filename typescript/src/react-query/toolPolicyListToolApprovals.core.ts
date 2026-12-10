@@ -48,6 +48,7 @@ export function buildToolPolicyListToolApprovalsQuery(
       limit: request.limit,
       after: request.after,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function toolPolicyListToolApprovalsQueryFn(
       ctx,
@@ -79,6 +80,7 @@ export function queryKeyToolPolicyListToolApprovals(
     limit?: number | undefined;
     after?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Tool Policy", "listToolApprovals", parameters];

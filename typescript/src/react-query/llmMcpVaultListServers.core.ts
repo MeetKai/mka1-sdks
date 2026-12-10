@@ -47,6 +47,7 @@ export function buildLlmMcpVaultListServersQuery(
       after: request.after,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmMcpVaultListServersQueryFn(
       ctx,
@@ -77,6 +78,7 @@ export function queryKeyLlmMcpVaultListServers(
     after?: string | undefined;
     order?: operations.ListMcpServersQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "mcpVault", "listServers", parameters];

@@ -9,8 +9,10 @@ import (
 
 type ImportOpenAPIToolSetRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.ImportOpenAPIToolSetRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                                `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.ImportOpenAPIToolSetRequest `request:"mediaType=application/json"`
 }
 
 func (i *ImportOpenAPIToolSetRequest) GetXOnBehalfOf() *string {
@@ -18,6 +20,13 @@ func (i *ImportOpenAPIToolSetRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return i.XOnBehalfOf
+}
+
+func (i *ImportOpenAPIToolSetRequest) GetXAppID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.XAppID
 }
 
 func (i *ImportOpenAPIToolSetRequest) GetBody() components.ImportOpenAPIToolSetRequest {

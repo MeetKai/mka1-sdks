@@ -35,6 +35,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
         /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOrgExportsResponse"/> response envelope when completed.</returns>
@@ -47,6 +48,7 @@ namespace MeetKai.MKA1
             string? orgId = null,
             GdprExportScope? scope = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -61,6 +63,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
         /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateOrgExportResponse"/> response envelope when completed.</returns>
@@ -73,6 +76,7 @@ namespace MeetKai.MKA1
             string? orgId = null,
             GdprExportScope? scope = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -83,24 +87,18 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="id">Description not available.</param>
-        /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
-        /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="GetOrgExportRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgExportResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="GdprProblemException">The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Thrown when the API returns a 400, 401, 403, 404 or 503 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetOrgExportResponse> GetAsync(
-            string id,
-            string? orgId = null,
-            GdprExportScope? scope = null,
-            string? xOnBehalfOf = null,
+            GetOrgExportRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -111,24 +109,18 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="id">Description not available.</param>
-        /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
-        /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DownloadOrgExportRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DownloadOrgExportResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="GdprProblemException">The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Thrown when the API returns a 400, 401, 403, 404, 409 or 503 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DownloadOrgExportResponse> DownloadAsync(
-            string id,
-            string? orgId = null,
-            GdprExportScope? scope = null,
-            string? xOnBehalfOf = null,
+            DownloadOrgExportRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -157,6 +149,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
         /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOrgExportsResponse"/> response envelope when completed.</returns>
@@ -169,6 +162,7 @@ namespace MeetKai.MKA1
             string? orgId = null,
             GdprExportScope? scope = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -177,6 +171,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Scope = scope,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -368,6 +363,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
         /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateOrgExportResponse"/> response envelope when completed.</returns>
@@ -380,6 +376,7 @@ namespace MeetKai.MKA1
             string? orgId = null,
             GdprExportScope? scope = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -388,6 +385,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Scope = scope,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -575,36 +573,23 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="id">Description not available.</param>
-        /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
-        /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="GetOrgExportRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgExportResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="GdprProblemException">The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Thrown when the API returns a 400, 401, 403, 404 or 503 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetOrgExportResponse> GetAsync(
-            string id,
-            string? orgId = null,
-            GdprExportScope? scope = null,
-            string? xOnBehalfOf = null,
+            GetOrgExportRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (id == null) throw new ArgumentNullException(nameof(id));
-
-            var request = new GetOrgExportRequest() {
-                Id = id,
-                OrgId = orgId,
-                Scope = scope,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/gdpr/org-exports/{id}", request, null);
@@ -791,36 +776,23 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="id">Description not available.</param>
-        /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.</param>
-        /// <param name="scope">Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DownloadOrgExportRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DownloadOrgExportResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="GdprProblemException">The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Thrown when the API returns a 400, 401, 403, 404, 409 or 503 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DownloadOrgExportResponse> DownloadAsync(
-            string id,
-            string? orgId = null,
-            GdprExportScope? scope = null,
-            string? xOnBehalfOf = null,
+            DownloadOrgExportRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (id == null) throw new ArgumentNullException(nameof(id));
-
-            var request = new DownloadOrgExportRequest() {
-                Id = id,
-                OrgId = orgId,
-                Scope = scope,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/gdpr/org-exports/{id}/download", request, null);

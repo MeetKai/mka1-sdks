@@ -15,6 +15,10 @@ export type PublishLabellingExportRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   publishLabellingExportRequest: components.PublishLabellingExportRequest;
 };
 
@@ -27,12 +31,14 @@ export const PublishLabellingExportRequest$inboundSchema: z.ZodType<
   z.object({
     export_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     PublishLabellingExportRequest:
       components.PublishLabellingExportRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "export_id": "exportId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "PublishLabellingExportRequest": "publishLabellingExportRequest",
     });
   })
@@ -41,6 +47,7 @@ export const PublishLabellingExportRequest$inboundSchema: z.ZodType<
 export type PublishLabellingExportRequest$Outbound = {
   export_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   PublishLabellingExportRequest:
     components.PublishLabellingExportRequest$Outbound;
 };
@@ -54,12 +61,14 @@ export const PublishLabellingExportRequest$outboundSchema: z.ZodType<
   z.object({
     exportId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     publishLabellingExportRequest:
       components.PublishLabellingExportRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       exportId: "export_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       publishLabellingExportRequest: "PublishLabellingExportRequest",
     });
   })

@@ -97,7 +97,12 @@ export function useLlmModelsListSuspense(
 
 export function setLlmModelsListData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: LlmModelsListQueryData,
 ): LlmModelsListQueryData | undefined {
   const key = queryKeyLlmModelsList(...queryKeyBase);
@@ -108,7 +113,10 @@ export function setLlmModelsListData(
 export function invalidateLlmModelsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

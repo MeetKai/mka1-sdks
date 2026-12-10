@@ -130,7 +130,10 @@ export function setReposTagsListData(
   queryKeyBase: [
     org: string,
     name: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: ReposTagsListQueryData,
 ): ReposTagsListQueryData | undefined {
@@ -145,7 +148,10 @@ export function invalidateReposTagsList(
     [
       org: string,
       name: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

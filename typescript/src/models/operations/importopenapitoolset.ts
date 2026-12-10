@@ -14,6 +14,10 @@ export type ImportOpenApiToolSetRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   importOpenApiToolSetRequest: components.ImportOpenApiToolSetRequest;
 };
 
@@ -25,11 +29,13 @@ export const ImportOpenApiToolSetRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ImportOpenApiToolSetRequest:
       components.ImportOpenApiToolSetRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ImportOpenApiToolSetRequest": "importOpenApiToolSetRequest",
     });
   })
@@ -37,6 +43,7 @@ export const ImportOpenApiToolSetRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type ImportOpenApiToolSetRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ImportOpenApiToolSetRequest: components.ImportOpenApiToolSetRequest$Outbound;
 };
 
@@ -48,11 +55,13 @@ export const ImportOpenApiToolSetRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     importOpenApiToolSetRequest:
       components.ImportOpenApiToolSetRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       importOpenApiToolSetRequest: "ImportOpenApiToolSetRequest",
     });
   })

@@ -10,8 +10,10 @@ import (
 type UpdateEvalSuiteRequest struct {
 	SuiteID string `pathParam:"style=simple,explode=false,name=suite_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                           `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.UpdateEvalSuiteRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                           `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.UpdateEvalSuiteRequest `request:"mediaType=application/json"`
 }
 
 func (u *UpdateEvalSuiteRequest) GetSuiteID() string {
@@ -26,6 +28,13 @@ func (u *UpdateEvalSuiteRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateEvalSuiteRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateEvalSuiteRequest) GetBody() components.UpdateEvalSuiteRequest {

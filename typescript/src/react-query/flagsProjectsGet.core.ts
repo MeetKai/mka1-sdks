@@ -44,6 +44,7 @@ export function buildFlagsProjectsGetQuery(
   return {
     queryKey: queryKeyFlagsProjectsGet(request.project, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function flagsProjectsGetQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildFlagsProjectsGetQuery(
 
 export function queryKeyFlagsProjectsGet(
   project: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "projects", "get", project, parameters];
 }

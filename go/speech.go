@@ -309,9 +309,10 @@ func (s *Speech) Transcribe(ctx context.Context, request operations.TranscribeRe
 // **Response:** Returns audio file in WAV format with X-Language-Code header. When `store` is `true`, the generation is persisted before the response returns and the new history record id is included in the X-Tts-Id header.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) Speak(ctx context.Context, body components.TextToSpeechRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.TextToSpeechResponse, error) {
+func (s *Speech) Speak(ctx context.Context, body components.TextToSpeechRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TextToSpeechResponse, error) {
 	request := operations.TextToSpeechRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -568,9 +569,10 @@ func (s *Speech) Speak(ctx context.Context, body components.TextToSpeechRequest,
 // - Low-latency text-to-speech scenarios
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) SpeakStreaming(ctx context.Context, body components.TextToSpeechStreamingRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.TextToSpeechStreamingResponse, error) {
+func (s *Speech) SpeakStreaming(ctx context.Context, body components.TextToSpeechStreamingRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TextToSpeechStreamingResponse, error) {
 	request := operations.TextToSpeechStreamingRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -815,9 +817,10 @@ func (s *Speech) SpeakStreaming(ctx context.Context, body components.TextToSpeec
 // Generates a LiveKit access token for joining a real-time voice room. The token includes encrypted credentials and model configuration for the voice agent.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) LivekitToken(ctx context.Context, body components.LivekitTokenRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.LivekitTokenResponse, error) {
+func (s *Speech) LivekitToken(ctx context.Context, body components.LivekitTokenRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.LivekitTokenResponse, error) {
 	request := operations.LivekitTokenRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1271,10 +1274,11 @@ func (s *Speech) ListTtsHistory(ctx context.Context, request operations.ListText
 // Returns metadata for a stored text-to-speech generation.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) GetTtsHistory(ctx context.Context, ttsID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetTextToSpeechHistoryResponse, error) {
+func (s *Speech) GetTtsHistory(ctx context.Context, ttsID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetTextToSpeechHistoryResponse, error) {
 	request := operations.GetTextToSpeechHistoryRequest{
 		TtsID:       ttsID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1496,10 +1500,11 @@ func (s *Speech) GetTtsHistory(ctx context.Context, ttsID string, xOnBehalfOf *s
 // Deletes a stored text-to-speech generation and its audio.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) DeleteTtsHistory(ctx context.Context, ttsID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteTextToSpeechHistoryResponse, error) {
+func (s *Speech) DeleteTtsHistory(ctx context.Context, ttsID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteTextToSpeechHistoryResponse, error) {
 	request := operations.DeleteTextToSpeechHistoryRequest{
 		TtsID:       ttsID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1721,10 +1726,11 @@ func (s *Speech) DeleteTtsHistory(ctx context.Context, ttsID string, xOnBehalfOf
 // Returns the stored audio for a text-to-speech generation as a binary response.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) GetTtsHistoryContent(ctx context.Context, ttsID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetTextToSpeechHistoryContentResponse, error) {
+func (s *Speech) GetTtsHistoryContent(ctx context.Context, ttsID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetTextToSpeechHistoryContentResponse, error) {
 	request := operations.GetTextToSpeechHistoryContentRequest{
 		TtsID:       ttsID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2183,10 +2189,11 @@ func (s *Speech) ListTranscriptionHistory(ctx context.Context, request operation
 // Returns metadata for a stored transcription.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) GetTranscriptionHistory(ctx context.Context, sttID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSpeechToTextHistoryResponse, error) {
+func (s *Speech) GetTranscriptionHistory(ctx context.Context, sttID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSpeechToTextHistoryResponse, error) {
 	request := operations.GetSpeechToTextHistoryRequest{
 		SttID:       sttID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2408,10 +2415,11 @@ func (s *Speech) GetTranscriptionHistory(ctx context.Context, sttID string, xOnB
 // Deletes a stored transcription and its input audio.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) DeleteTranscriptionHistory(ctx context.Context, sttID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteSpeechToTextHistoryResponse, error) {
+func (s *Speech) DeleteTranscriptionHistory(ctx context.Context, sttID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteSpeechToTextHistoryResponse, error) {
 	request := operations.DeleteSpeechToTextHistoryRequest{
 		SttID:       sttID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2633,10 +2641,11 @@ func (s *Speech) DeleteTranscriptionHistory(ctx context.Context, sttID string, x
 // Returns the stored input audio for a transcription as a binary response.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Speech) GetTranscriptionHistoryContent(ctx context.Context, sttID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSpeechToTextHistoryContentResponse, error) {
+func (s *Speech) GetTranscriptionHistoryContent(ctx context.Context, sttID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSpeechToTextHistoryContentResponse, error) {
 	request := operations.GetSpeechToTextHistoryContentRequest{
 		SttID:       sttID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

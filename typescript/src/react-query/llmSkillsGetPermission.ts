@@ -109,7 +109,10 @@ export function setLlmSkillsGetPermissionData(
   queryKeyBase: [
     skillId: string,
     userId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmSkillsGetPermissionQueryData,
 ): LlmSkillsGetPermissionQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmSkillsGetPermission(
     [
       skillId: string,
       userId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

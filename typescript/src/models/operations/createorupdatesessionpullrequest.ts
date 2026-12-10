@@ -15,6 +15,10 @@ export type CreateOrUpdateSessionPullRequestRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   gitHubPullRequestRequest: components.GitHubPullRequestRequest;
 };
 
@@ -27,11 +31,13 @@ export const CreateOrUpdateSessionPullRequestRequest$inboundSchema: z.ZodType<
   z.object({
     session_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     GitHubPullRequestRequest: components.GitHubPullRequestRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "session_id": "sessionId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "GitHubPullRequestRequest": "gitHubPullRequestRequest",
     });
   })
@@ -40,6 +46,7 @@ export const CreateOrUpdateSessionPullRequestRequest$inboundSchema: z.ZodType<
 export type CreateOrUpdateSessionPullRequestRequest$Outbound = {
   session_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   GitHubPullRequestRequest: components.GitHubPullRequestRequest$Outbound;
 };
 
@@ -52,12 +59,14 @@ export const CreateOrUpdateSessionPullRequestRequest$outboundSchema: z.ZodType<
   z.object({
     sessionId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     gitHubPullRequestRequest:
       components.GitHubPullRequestRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       sessionId: "session_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       gitHubPullRequestRequest: "GitHubPullRequestRequest",
     });
   })

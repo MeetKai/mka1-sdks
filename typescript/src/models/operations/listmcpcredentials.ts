@@ -29,6 +29,10 @@ export type ListMcpCredentialsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -84,11 +88,13 @@ export const ListMcpCredentialsRequest$inboundSchema: z.ZodType<
     order: ListMcpCredentialsQueryParamOrder$inboundSchema.default("desc"),
     include_revoked: z.union([z.boolean(), z.string()]).optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_id": "serverId",
       "include_revoked": "includeRevoked",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -100,6 +106,7 @@ export type ListMcpCredentialsRequest$Outbound = {
   order: string;
   include_revoked?: boolean | string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -115,11 +122,13 @@ export const ListMcpCredentialsRequest$outboundSchema: z.ZodType<
     order: ListMcpCredentialsQueryParamOrder$outboundSchema.default("desc"),
     includeRevoked: z.union([z.boolean(), z.string()]).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       serverId: "server_id",
       includeRevoked: "include_revoked",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

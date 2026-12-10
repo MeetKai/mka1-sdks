@@ -32,6 +32,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -133,6 +134,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -190,6 +192,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -291,6 +294,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -348,6 +352,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -452,6 +457,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -508,6 +514,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -612,6 +619,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -677,6 +685,7 @@ class Responses(BaseSDK):
 
         request = models.CreateResponseRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ResponsesCreateRequest(
                 model=model,
                 guardrail_agent_id=guardrail_agent_id,
@@ -838,6 +847,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -939,6 +949,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -996,6 +1007,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -1097,6 +1109,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -1154,6 +1167,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -1258,6 +1272,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -1314,6 +1329,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
         input: Optional[
@@ -1418,6 +1434,7 @@ class Responses(BaseSDK):
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
@@ -1483,6 +1500,7 @@ class Responses(BaseSDK):
 
         request = models.CreateResponseRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ResponsesCreateRequest(
                 model=model,
                 guardrail_agent_id=guardrail_agent_id,
@@ -1646,6 +1664,7 @@ class Responses(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListResponsesOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1662,6 +1681,7 @@ class Responses(BaseSDK):
         :param limit:
         :param order: The order to return the responses in by creation date. 'asc' returns oldest responses first, 'desc' returns newest responses first. Defaults to 'desc' (newest first).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1683,6 +1703,7 @@ class Responses(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1755,6 +1776,7 @@ class Responses(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListResponsesOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1771,6 +1793,7 @@ class Responses(BaseSDK):
         :param limit:
         :param order: The order to return the responses in by creation date. 'asc' returns oldest responses first, 'desc' returns newest responses first. Defaults to 'desc' (newest first).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1792,6 +1815,7 @@ class Responses(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1865,6 +1889,7 @@ class Responses(BaseSDK):
         starting_after: Optional[int] = None,
         stream: Optional[bool] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[GetAcceptEnum] = None,
@@ -1883,6 +1908,7 @@ class Responses(BaseSDK):
         :param starting_after:
         :param stream:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1906,6 +1932,7 @@ class Responses(BaseSDK):
             starting_after=starting_after,
             stream=stream,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1996,6 +2023,7 @@ class Responses(BaseSDK):
         starting_after: Optional[int] = None,
         stream: Optional[bool] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         accept_header_override: Optional[GetAcceptEnum] = None,
@@ -2014,6 +2042,7 @@ class Responses(BaseSDK):
         :param starting_after:
         :param stream:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2037,6 +2066,7 @@ class Responses(BaseSDK):
             starting_after=starting_after,
             stream=stream,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2124,6 +2154,7 @@ class Responses(BaseSDK):
         response_id: str,
         metadata: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2138,6 +2169,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param metadata: Set of 16 key-value pairs to update. Keys must be strings up to 64 characters, values must be strings up to 512 characters.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2156,6 +2188,7 @@ class Responses(BaseSDK):
         request = models.UpdateResponseRequestRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateResponseRequest(
                 metadata=utils.unmarshal(metadata, Dict[str, str]),
             ),
@@ -2232,6 +2265,7 @@ class Responses(BaseSDK):
         response_id: str,
         metadata: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2246,6 +2280,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param metadata: Set of 16 key-value pairs to update. Keys must be strings up to 64 characters, values must be strings up to 512 characters.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2264,6 +2299,7 @@ class Responses(BaseSDK):
         request = models.UpdateResponseRequestRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateResponseRequest(
                 metadata=utils.unmarshal(metadata, Dict[str, str]),
             ),
@@ -2339,6 +2375,7 @@ class Responses(BaseSDK):
         *,
         response_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2352,6 +2389,7 @@ class Responses(BaseSDK):
 
         :param response_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2370,6 +2408,7 @@ class Responses(BaseSDK):
         request = models.DeleteResponseRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2439,6 +2478,7 @@ class Responses(BaseSDK):
         *,
         response_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2452,6 +2492,7 @@ class Responses(BaseSDK):
 
         :param response_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2470,6 +2511,7 @@ class Responses(BaseSDK):
         request = models.DeleteResponseRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2539,6 +2581,7 @@ class Responses(BaseSDK):
         *,
         response_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2552,6 +2595,7 @@ class Responses(BaseSDK):
 
         :param response_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2570,6 +2614,7 @@ class Responses(BaseSDK):
         request = models.CancelResponseRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2639,6 +2684,7 @@ class Responses(BaseSDK):
         *,
         response_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2652,6 +2698,7 @@ class Responses(BaseSDK):
 
         :param response_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2670,6 +2717,7 @@ class Responses(BaseSDK):
         request = models.CancelResponseRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2740,6 +2788,7 @@ class Responses(BaseSDK):
         response_id: str,
         input: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2754,6 +2803,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2772,6 +2822,7 @@ class Responses(BaseSDK):
         request = models.WakeResponseRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.WakeResponseRequestBody(
                 input=input,
             ),
@@ -2849,6 +2900,7 @@ class Responses(BaseSDK):
         response_id: str,
         input: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2863,6 +2915,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2881,6 +2934,7 @@ class Responses(BaseSDK):
         request = models.WakeResponseRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.WakeResponseRequestBody(
                 input=input,
             ),
@@ -2961,6 +3015,7 @@ class Responses(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListInputItemsOrder] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2978,6 +3033,7 @@ class Responses(BaseSDK):
         :param limit:
         :param order: The order to return the input items in. 'asc' returns oldest items first, 'desc' returns newest items first. Defaults to 'desc' (newest first).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3002,6 +3058,7 @@ class Responses(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3075,6 +3132,7 @@ class Responses(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListInputItemsOrder] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3092,6 +3150,7 @@ class Responses(BaseSDK):
         :param limit:
         :param order: The order to return the input items in. 'asc' returns oldest items first, 'desc' returns newest items first. Defaults to 'desc' (newest first).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3116,6 +3175,7 @@ class Responses(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3185,6 +3245,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         input: Optional[
             Union[
                 models.CompactResponseRequestInput,
@@ -3205,6 +3266,7 @@ class Responses(BaseSDK):
 
         :param model: The model to use for generating the compaction summary.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param input: Text, image, or file inputs to the model, used to generate a response.
         :param previous_response_id: The ID of a previous response whose conversation history should be compacted. If omitted, only the provided input is compacted.
         :param retries: Override the default retry configuration for this method
@@ -3224,6 +3286,7 @@ class Responses(BaseSDK):
 
         request = models.CompactResponseRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CompactResponseRequest(
                 model=model,
                 input=utils.get_pydantic_model(
@@ -3303,6 +3366,7 @@ class Responses(BaseSDK):
         *,
         model: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         input: Optional[
             Union[
                 models.CompactResponseRequestInput,
@@ -3323,6 +3387,7 @@ class Responses(BaseSDK):
 
         :param model: The model to use for generating the compaction summary.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param input: Text, image, or file inputs to the model, used to generate a response.
         :param previous_response_id: The ID of a previous response whose conversation history should be compacted. If omitted, only the provided input is compacted.
         :param retries: Override the default retry configuration for this method
@@ -3342,6 +3407,7 @@ class Responses(BaseSDK):
 
         request = models.CompactResponseRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CompactResponseRequest(
                 model=model,
                 input=utils.get_pydantic_model(
@@ -3421,6 +3487,7 @@ class Responses(BaseSDK):
         *,
         response_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3434,6 +3501,7 @@ class Responses(BaseSDK):
 
         :param response_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3452,6 +3520,7 @@ class Responses(BaseSDK):
         request = models.ListResponsePermissionsRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3521,6 +3590,7 @@ class Responses(BaseSDK):
         *,
         response_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3534,6 +3604,7 @@ class Responses(BaseSDK):
 
         :param response_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3552,6 +3623,7 @@ class Responses(BaseSDK):
         request = models.ListResponsePermissionsRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3625,6 +3697,7 @@ class Responses(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3639,6 +3712,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3657,6 +3731,7 @@ class Responses(BaseSDK):
         request = models.CreateResponsePermissionRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -3740,6 +3815,7 @@ class Responses(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3754,6 +3830,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3772,6 +3849,7 @@ class Responses(BaseSDK):
         request = models.CreateResponsePermissionRequest(
             response_id=response_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -3852,6 +3930,7 @@ class Responses(BaseSDK):
         response_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3866,6 +3945,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3885,6 +3965,7 @@ class Responses(BaseSDK):
             response_id=response_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3955,6 +4036,7 @@ class Responses(BaseSDK):
         response_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3969,6 +4051,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3988,6 +4071,7 @@ class Responses(BaseSDK):
             response_id=response_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4058,6 +4142,7 @@ class Responses(BaseSDK):
         response_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4072,6 +4157,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4091,6 +4177,7 @@ class Responses(BaseSDK):
             response_id=response_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4161,6 +4248,7 @@ class Responses(BaseSDK):
         response_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4175,6 +4263,7 @@ class Responses(BaseSDK):
         :param response_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4194,6 +4283,7 @@ class Responses(BaseSDK):
             response_id=response_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

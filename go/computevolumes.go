@@ -35,14 +35,7 @@ func newComputeVolumes(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *h
 // Lists the organization's volumes, newest first. Deleted volumes are omitted unless `status` is `deleted`; a deleted volume also stays readable by id.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeVolumes) ListStandaloneVolumes(ctx context.Context, status *components.ComputeStandaloneVolumeState, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListStandaloneVolumesResponse, error) {
-	request := operations.ListStandaloneVolumesRequest{
-		Status:      status,
-		Cursor:      cursor,
-		Limit:       limit,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *ComputeVolumes) ListStandaloneVolumes(ctx context.Context, request operations.ListStandaloneVolumesRequest, opts ...operations.Option) (*operations.ListStandaloneVolumesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -280,10 +273,11 @@ func (s *ComputeVolumes) ListStandaloneVolumes(ctx context.Context, status *comp
 // CreateStandaloneVolume - Create a standalone shared volume
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeVolumes) CreateStandaloneVolume(ctx context.Context, idempotencyKey string, body components.ComputeStandaloneVolumeCreate, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateStandaloneVolumeResponse, error) {
+func (s *ComputeVolumes) CreateStandaloneVolume(ctx context.Context, idempotencyKey string, body components.ComputeStandaloneVolumeCreate, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateStandaloneVolumeResponse, error) {
 	request := operations.CreateStandaloneVolumeRequest{
 		IdempotencyKey: idempotencyKey,
 		XOnBehalfOf:    xOnBehalfOf,
+		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -530,10 +524,11 @@ func (s *ComputeVolumes) CreateStandaloneVolume(ctx context.Context, idempotency
 // Deletion bypasses tenant enablement and budget gates, but is refused while non-terminal attachments exist.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeVolumes) DeleteStandaloneVolume(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteStandaloneVolumeResponse, error) {
+func (s *ComputeVolumes) DeleteStandaloneVolume(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteStandaloneVolumeResponse, error) {
 	request := operations.DeleteStandaloneVolumeRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -771,10 +766,11 @@ func (s *ComputeVolumes) DeleteStandaloneVolume(ctx context.Context, id string, 
 // GetStandaloneVolume - Get a standalone volume
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeVolumes) GetStandaloneVolume(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetStandaloneVolumeResponse, error) {
+func (s *ComputeVolumes) GetStandaloneVolume(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetStandaloneVolumeResponse, error) {
 	request := operations.GetStandaloneVolumeRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -113,6 +113,7 @@ export function setTrackingRunsGetMetricHistoryData(
       maxResults?: number | undefined;
       pageToken?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: TrackingRunsGetMetricHistoryQueryData,
@@ -131,6 +132,7 @@ export function invalidateTrackingRunsGetMetricHistory(
       maxResults?: number | undefined;
       pageToken?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

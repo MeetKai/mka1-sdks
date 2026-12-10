@@ -15,6 +15,7 @@ class PrivacyRequests(BaseSDK):
         org_id: Optional[str] = None,
         status: Optional[models.GdprPrivacyRequestStatus] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -29,6 +30,7 @@ class PrivacyRequests(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -48,6 +50,7 @@ class PrivacyRequests(BaseSDK):
             org_id=org_id,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -128,6 +131,7 @@ class PrivacyRequests(BaseSDK):
         org_id: Optional[str] = None,
         status: Optional[models.GdprPrivacyRequestStatus] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -142,6 +146,7 @@ class PrivacyRequests(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -161,6 +166,7 @@ class PrivacyRequests(BaseSDK):
             org_id=org_id,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -241,6 +247,7 @@ class PrivacyRequests(BaseSDK):
         external_user_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         team_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -256,6 +263,7 @@ class PrivacyRequests(BaseSDK):
         :param external_user_id:
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param team_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -275,6 +283,7 @@ class PrivacyRequests(BaseSDK):
         request = models.CreatePrivacyRequestRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GdprCreatePrivacyRequest(
                 external_user_id=external_user_id,
                 team_id=team_id,
@@ -364,6 +373,7 @@ class PrivacyRequests(BaseSDK):
         external_user_id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         team_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -379,6 +389,7 @@ class PrivacyRequests(BaseSDK):
         :param external_user_id:
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param team_id:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -398,6 +409,7 @@ class PrivacyRequests(BaseSDK):
         request = models.CreatePrivacyRequestRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.GdprCreatePrivacyRequest(
                 external_user_id=external_user_id,
                 team_id=team_id,
@@ -487,6 +499,7 @@ class PrivacyRequests(BaseSDK):
         id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -499,6 +512,7 @@ class PrivacyRequests(BaseSDK):
         :param id:
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -518,6 +532,7 @@ class PrivacyRequests(BaseSDK):
             id=id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -600,6 +615,7 @@ class PrivacyRequests(BaseSDK):
         id: str,
         org_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -612,6 +628,7 @@ class PrivacyRequests(BaseSDK):
         :param id:
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -631,6 +648,7 @@ class PrivacyRequests(BaseSDK):
             id=id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

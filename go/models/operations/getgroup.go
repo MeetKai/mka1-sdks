@@ -12,6 +12,8 @@ type GetGroupRequest struct {
 	GroupID string `pathParam:"style=simple,explode=false,name=groupId"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetGroupRequest) GetOrgID() string {
@@ -33,6 +35,13 @@ func (g *GetGroupRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
+}
+
+func (g *GetGroupRequest) GetXAppID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.XAppID
 }
 
 type GetGroupTeam struct {

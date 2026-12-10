@@ -106,7 +106,12 @@ export function useGuardrailsListGuardrailsPoliciesSuspense(
 
 export function setGuardrailsListGuardrailsPoliciesData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: GuardrailsListGuardrailsPoliciesQueryData,
 ): GuardrailsListGuardrailsPoliciesQueryData | undefined {
   const key = queryKeyGuardrailsListGuardrailsPolicies(...queryKeyBase);
@@ -120,7 +125,10 @@ export function setGuardrailsListGuardrailsPoliciesData(
 export function invalidateGuardrailsListGuardrailsPolicies(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

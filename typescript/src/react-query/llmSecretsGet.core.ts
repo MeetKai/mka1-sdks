@@ -42,6 +42,7 @@ export function buildLlmSecretsGetQuery(
   return {
     queryKey: queryKeyLlmSecretsGet(request.secretId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmSecretsGetQueryFn(
       ctx,
@@ -68,7 +69,7 @@ export function buildLlmSecretsGetQuery(
 
 export function queryKeyLlmSecretsGet(
   secretId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "secrets", "get", secretId, parameters];
 }

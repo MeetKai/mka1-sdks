@@ -56,6 +56,7 @@ export function buildLlmUsageCompletionsQuery(
       groupBy: request.groupBy,
       models: request.models,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageCompletionsQueryFn(
       ctx,
@@ -94,6 +95,7 @@ export function queryKeyLlmUsageCompletions(
     groupBy?: Array<components.CompletionsGroupBy> | undefined;
     models?: Array<string> | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "completions", parameters];

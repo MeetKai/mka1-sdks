@@ -35,9 +35,10 @@ func newBatches(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Batches) Create(ctx context.Context, body components.CreateBatchRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateBatchResponse, error) {
+func (s *Batches) Create(ctx context.Context, body components.CreateBatchRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateBatchResponse, error) {
 	request := operations.CreateBatchRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -267,11 +268,12 @@ func (s *Batches) Create(ctx context.Context, body components.CreateBatchRequest
 // Returns a paginated list of batches owned by the authenticated user.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Batches) List(ctx context.Context, after *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListBatchesResponse, error) {
+func (s *Batches) List(ctx context.Context, after *string, limit *int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListBatchesResponse, error) {
 	request := operations.ListBatchesRequest{
 		After:       after,
 		Limit:       limit,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -497,10 +499,11 @@ func (s *Batches) List(ctx context.Context, after *string, limit *int64, xOnBeha
 // Retrieves a batch by its ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Batches) Get(ctx context.Context, batchID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetBatchResponse, error) {
+func (s *Batches) Get(ctx context.Context, batchID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetBatchResponse, error) {
 	request := operations.GetBatchRequest{
 		BatchID:     batchID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -722,10 +725,11 @@ func (s *Batches) Get(ctx context.Context, batchID string, xOnBehalfOf *string, 
 // Cancels an in-progress batch. The batch status changes to cancelling, and remaining requests will not be processed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Batches) Cancel(ctx context.Context, batchID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CancelBatchResponse, error) {
+func (s *Batches) Cancel(ctx context.Context, batchID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CancelBatchResponse, error) {
 	request := operations.CancelBatchRequest{
 		BatchID:     batchID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

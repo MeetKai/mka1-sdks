@@ -104,7 +104,10 @@ export function setDatasetsGetGeneratorData(
   client: QueryClient,
   queryKeyBase: [
     generatorId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: DatasetsGetGeneratorQueryData,
 ): DatasetsGetGeneratorQueryData | undefined {
@@ -116,7 +119,13 @@ export function setDatasetsGetGeneratorData(
 export function invalidateDatasetsGetGenerator(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [generatorId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      generatorId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

@@ -12,8 +12,10 @@ type DownloadWorkspaceArchiveRequest struct {
 	SessionID    string                                    `pathParam:"style=simple,explode=false,name=session_id"`
 	SessionToken optionalnullable.OptionalNullable[string] `queryParam:"style=form,explode=true,name=session_token"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                            `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.WorkspaceArchiveRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                            `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.WorkspaceArchiveRequest `request:"mediaType=application/json"`
 }
 
 func (d *DownloadWorkspaceArchiveRequest) GetSessionID() string {
@@ -35,6 +37,13 @@ func (d *DownloadWorkspaceArchiveRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
+}
+
+func (d *DownloadWorkspaceArchiveRequest) GetXAppID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.XAppID
 }
 
 func (d *DownloadWorkspaceArchiveRequest) GetBody() components.WorkspaceArchiveRequest {

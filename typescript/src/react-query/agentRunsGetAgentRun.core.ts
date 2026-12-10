@@ -44,6 +44,7 @@ export function buildAgentRunsGetAgentRunQuery(
   return {
     queryKey: queryKeyAgentRunsGetAgentRun(request.agentId, request.runId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function agentRunsGetAgentRunQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildAgentRunsGetAgentRunQuery(
 export function queryKeyAgentRunsGetAgentRun(
   agentId: string,
   runId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

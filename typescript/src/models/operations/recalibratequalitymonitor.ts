@@ -15,6 +15,10 @@ export type RecalibrateQualityMonitorRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   recalibrateQualityMonitorRequest: components.RecalibrateQualityMonitorRequest;
 };
 
@@ -27,12 +31,14 @@ export const RecalibrateQualityMonitorRequest$inboundSchema: z.ZodType<
   z.object({
     monitor_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RecalibrateQualityMonitorRequest:
       components.RecalibrateQualityMonitorRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "monitor_id": "monitorId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RecalibrateQualityMonitorRequest": "recalibrateQualityMonitorRequest",
     });
   })
@@ -41,6 +47,7 @@ export const RecalibrateQualityMonitorRequest$inboundSchema: z.ZodType<
 export type RecalibrateQualityMonitorRequest$Outbound = {
   monitor_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RecalibrateQualityMonitorRequest:
     components.RecalibrateQualityMonitorRequest$Outbound;
 };
@@ -54,12 +61,14 @@ export const RecalibrateQualityMonitorRequest$outboundSchema: z.ZodType<
   z.object({
     monitorId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     recalibrateQualityMonitorRequest:
       components.RecalibrateQualityMonitorRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       monitorId: "monitor_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       recalibrateQualityMonitorRequest: "RecalibrateQualityMonitorRequest",
     });
   })

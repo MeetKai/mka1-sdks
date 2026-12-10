@@ -38,9 +38,10 @@ func newStatus(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // Each service's current status and the active incidents. Any authenticated caller may read it.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Status) Get(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetServiceStatusResponse, error) {
+func (s *Status) Get(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetServiceStatusResponse, error) {
 	request := operations.GetServiceStatusRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

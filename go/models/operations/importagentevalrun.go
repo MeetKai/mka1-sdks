@@ -12,8 +12,10 @@ import (
 
 type ImportAgentEvalRunRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                          `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        components.ImportAgentRunRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                          `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   components.ImportAgentRunRequest `request:"mediaType=application/json"`
 }
 
 func (i *ImportAgentEvalRunRequest) GetXOnBehalfOf() *string {
@@ -21,6 +23,13 @@ func (i *ImportAgentEvalRunRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return i.XOnBehalfOf
+}
+
+func (i *ImportAgentEvalRunRequest) GetXAppID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.XAppID
 }
 
 func (i *ImportAgentEvalRunRequest) GetBody() components.ImportAgentRunRequest {

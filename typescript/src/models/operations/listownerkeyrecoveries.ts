@@ -15,6 +15,10 @@ export type ListOwnerKeyRecoveriesRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 export const ListOwnerKeyRecoveriesStatus = {
@@ -73,9 +77,11 @@ export const ListOwnerKeyRecoveriesRequest$inboundSchema: z.ZodType<
   z.object({
     status: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -83,6 +89,7 @@ export const ListOwnerKeyRecoveriesRequest$inboundSchema: z.ZodType<
 export type ListOwnerKeyRecoveriesRequest$Outbound = {
   status?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -94,9 +101,11 @@ export const ListOwnerKeyRecoveriesRequest$outboundSchema: z.ZodType<
   z.object({
     status: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

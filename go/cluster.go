@@ -35,9 +35,10 @@ func newCluster(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) CreateInvite(ctx context.Context, xOnBehalfOf *string, body *operations.CreateClusterInviteRequestBody, opts ...operations.Option) (*operations.CreateClusterInviteResponse, error) {
+func (s *Cluster) CreateInvite(ctx context.Context, xOnBehalfOf *string, xAppID *string, body *operations.CreateClusterInviteRequestBody, opts ...operations.Option) (*operations.CreateClusterInviteResponse, error) {
 	request := operations.CreateClusterInviteRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -441,9 +442,10 @@ func (s *Cluster) CreateInvite(ctx context.Context, xOnBehalfOf *string, body *o
 // ListInvites - List cluster invitations
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) ListInvites(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListClusterInvitesResponse, error) {
+func (s *Cluster) ListInvites(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListClusterInvitesResponse, error) {
 	request := operations.ListClusterInvitesRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -840,10 +842,11 @@ func (s *Cluster) ListInvites(ctx context.Context, xOnBehalfOf *string, opts ...
 // Extend the expiry or atomically replace the available-model, API-quota, or compute policy of an unclaimed, unexpired invitation. Omitted top-level fields are preserved.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) UpdateInvite(ctx context.Context, id string, body operations.UpdateClusterInviteRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateClusterInviteResponse, error) {
+func (s *Cluster) UpdateInvite(ctx context.Context, id string, body operations.UpdateClusterInviteRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateClusterInviteResponse, error) {
 	request := operations.UpdateClusterInviteRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1247,10 +1250,11 @@ func (s *Cluster) UpdateInvite(ctx context.Context, id string, body operations.U
 // RevokeInvite - Revoke a cluster invitation
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) RevokeInvite(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RevokeClusterInviteResponse, error) {
+func (s *Cluster) RevokeInvite(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RevokeClusterInviteResponse, error) {
 	request := operations.RevokeClusterInviteRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1645,9 +1649,10 @@ func (s *Cluster) RevokeInvite(ctx context.Context, id string, xOnBehalfOf *stri
 
 // CreateOrg - Create an empty organization
 // Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants and the cluster default guardrails; guardrails must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
-func (s *Cluster) CreateOrg(ctx context.Context, security operations.CreateClusterOrgSecurity, body operations.CreateClusterOrgRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateClusterOrgResponse, error) {
+func (s *Cluster) CreateOrg(ctx context.Context, security operations.CreateClusterOrgSecurity, body operations.CreateClusterOrgRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateClusterOrgResponse, error) {
 	request := operations.CreateClusterOrgRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2076,9 +2081,10 @@ func (s *Cluster) CreateOrg(ctx context.Context, security operations.CreateClust
 // ListOrgs - List all organizations
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) ListOrgs(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListClusterOrgsResponse, error) {
+func (s *Cluster) ListOrgs(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListClusterOrgsResponse, error) {
 	request := operations.ListClusterOrgsRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2474,10 +2480,11 @@ func (s *Cluster) ListOrgs(ctx context.Context, xOnBehalfOf *string, opts ...ope
 // GetOrg - Get an organization
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) GetOrg(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetClusterOrgResponse, error) {
+func (s *Cluster) GetOrg(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetClusterOrgResponse, error) {
 	request := operations.GetClusterOrgRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2874,10 +2881,11 @@ func (s *Cluster) GetOrg(ctx context.Context, id string, xOnBehalfOf *string, op
 // Marks the organization deleted, closes its billing and asks Dory to hard-delete its data after the purge grace period (`purgeAfter`). The delete commits even when billing or Dory cannot be reached: `scheduling` reports each call, and repeating the delete resubmits them.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) DeleteOrg(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteClusterOrgResponse, error) {
+func (s *Cluster) DeleteOrg(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteClusterOrgResponse, error) {
 	request := operations.DeleteClusterOrgRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -3272,10 +3280,11 @@ func (s *Cluster) DeleteOrg(ctx context.Context, id string, xOnBehalfOf *string,
 
 // AddOrgMember - Add an organization member as Cluster admin
 // Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. Adds a member or administrator to an active tenant without joining that organization or switching the caller's session. Can enroll the first administrator of an empty organization. The target cannot be Cluster. An unknown email creates a passwordless human account with unverified email. Existing users keep their profile and verification state. The user joins the default team. No invitation, acceptance, email, password, API key or browser session is created. Role defaults to member; admin is also supported. Existing members return already_member with no role change. Directory-managed accounts and conflicting pending invitation roles or teams are protected. Optional name applies only to new accounts and defaults to the email local part.
-func (s *Cluster) AddOrgMember(ctx context.Context, security operations.AddClusterOrgMemberSecurity, id string, body operations.AddClusterOrgMemberRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.AddClusterOrgMemberResponse, error) {
+func (s *Cluster) AddOrgMember(ctx context.Context, security operations.AddClusterOrgMemberSecurity, id string, body operations.AddClusterOrgMemberRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.AddClusterOrgMemberResponse, error) {
 	request := operations.AddClusterOrgMemberRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -3699,10 +3708,11 @@ func (s *Cluster) AddOrgMember(ctx context.Context, security operations.AddClust
 
 // InviteOrgMembers - Invite members on behalf of an organization
 // Requires a Cluster owner/admin session with Cluster active and a trusted Origin, or an API key bound to an administrative Cluster service account with write:cluster. Service-account keys do not require Origin. The target must be active and cannot be Cluster. Sends up to 20 organization invitations without switching the admin's session or joining the target organization. Each row accepts role member or admin, defaulting to member; owner and custom roles are not supported. New invitations include the target's oldest team when one exists. Results follow input order; invalid emails, duplicates, existing members, pending invitations, and delivery failures are reported per row. An existing pending invitation must match the requested role, including when resend is false. An explicit resend reuses a matching pending invitation with no team or the target's oldest team, preserving its inviter, role, and team. Invitation expiry is 48 hours; at most 100 unexpired pending invitations are allowed per organization.
-func (s *Cluster) InviteOrgMembers(ctx context.Context, security operations.InviteClusterOrgMembersSecurity, id string, body operations.InviteClusterOrgMembersRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.InviteClusterOrgMembersResponse, error) {
+func (s *Cluster) InviteOrgMembers(ctx context.Context, security operations.InviteClusterOrgMembersSecurity, id string, body operations.InviteClusterOrgMembersRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.InviteClusterOrgMembersResponse, error) {
 	request := operations.InviteClusterOrgMembersRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -4106,10 +4116,11 @@ func (s *Cluster) InviteOrgMembers(ctx context.Context, security operations.Invi
 // SuspendOrg - Suspend an organization
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) SuspendOrg(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.SuspendClusterOrgResponse, error) {
+func (s *Cluster) SuspendOrg(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SuspendClusterOrgResponse, error) {
 	request := operations.SuspendClusterOrgRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4505,10 +4516,11 @@ func (s *Cluster) SuspendOrg(ctx context.Context, id string, xOnBehalfOf *string
 // UnsuspendOrg - Unsuspend an organization
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) UnsuspendOrg(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.UnsuspendClusterOrgResponse, error) {
+func (s *Cluster) UnsuspendOrg(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UnsuspendClusterOrgResponse, error) {
 	request := operations.UnsuspendClusterOrgRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4905,10 +4917,11 @@ func (s *Cluster) UnsuspendOrg(ctx context.Context, id string, xOnBehalfOf *stri
 // Open a request to re-issue an owner key for an org whose credential was lost. Mints nothing: a different cluster admin must approve it, and every other cluster admin is emailed. Cluster-admin only (`write:cluster`). Defaults to the org's oldest human owner and oldest team; `userId` / `teamId` override. Expires after 24 hours; an org has at most one pending request.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) RequestOwnerKeyRecovery(ctx context.Context, id string, body operations.RequestOwnerKeyRecoveryRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.RequestOwnerKeyRecoveryResponse, error) {
+func (s *Cluster) RequestOwnerKeyRecovery(ctx context.Context, id string, body operations.RequestOwnerKeyRecoveryRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RequestOwnerKeyRecoveryResponse, error) {
 	request := operations.RequestOwnerKeyRecoveryRequestRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -5313,10 +5326,11 @@ func (s *Cluster) RequestOwnerKeyRecovery(ctx context.Context, id string, body o
 // Newest first. Cluster-admin only (`read:cluster`).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) ListOwnerKeyRecoveries(ctx context.Context, status *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListOwnerKeyRecoveriesResponse, error) {
+func (s *Cluster) ListOwnerKeyRecoveries(ctx context.Context, status *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListOwnerKeyRecoveriesResponse, error) {
 	request := operations.ListOwnerKeyRecoveriesRequestRequest{
 		Status:      status,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -5717,10 +5731,11 @@ func (s *Cluster) ListOwnerKeyRecoveries(ctx context.Context, status *string, xO
 // Cluster-admin only (`read:cluster`).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) GetOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOwnerKeyRecoveryResponse, error) {
+func (s *Cluster) GetOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOwnerKeyRecoveryResponse, error) {
 	request := operations.GetOwnerKeyRecoveryRequestRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -6117,10 +6132,11 @@ func (s *Cluster) GetOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfO
 // Mint the owner key and mark the request approved. Needs a cluster admin's signed-in session; API keys are refused. The requester, and anyone who joined the Cluster org after the request was made, cannot approve. `token` is the per-recipient token from the approval email; when present it must belong to the caller.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) ApproveOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfOf *string, body *operations.ApproveOwnerKeyRecoveryRequestBody, opts ...operations.Option) (*operations.ApproveOwnerKeyRecoveryResponse, error) {
+func (s *Cluster) ApproveOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, body *operations.ApproveOwnerKeyRecoveryRequestBody, opts ...operations.Option) (*operations.ApproveOwnerKeyRecoveryResponse, error) {
 	request := operations.ApproveOwnerKeyRecoveryRequestRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -6525,10 +6541,11 @@ func (s *Cluster) ApproveOwnerKeyRecovery(ctx context.Context, id string, xOnBeh
 // Any cluster admin may reject a pending request; the requester rejecting it cancels it. Cluster-admin only (`write:cluster`).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cluster) RejectOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RejectOwnerKeyRecoveryResponse, error) {
+func (s *Cluster) RejectOwnerKeyRecovery(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RejectOwnerKeyRecoveryResponse, error) {
 	request := operations.RejectOwnerKeyRecoveryRequestRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -6922,10 +6939,11 @@ func (s *Cluster) RejectOwnerKeyRecovery(ctx context.Context, id string, xOnBeha
 }
 
 // InviteInfo - Read cluster-invite info (public)
-func (s *Cluster) InviteInfo(ctx context.Context, token string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetClusterInviteInfoResponse, error) {
+func (s *Cluster) InviteInfo(ctx context.Context, token string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetClusterInviteInfoResponse, error) {
 	request := operations.GetClusterInviteInfoRequest{
 		Token:       token,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -7324,9 +7342,10 @@ func (s *Cluster) InviteInfo(ctx context.Context, token string, xOnBehalfOf *str
 
 // AcceptInvite - Accept a cluster invitation (public)
 // Accept an invite and create the org. Existing signed-in user, new email/password owner, or (email-bound) headless machine owner with `passwordless: true, issueApiKey: true`. A reserved slug (`api`, whether supplied as `orgSlug` or derived from `orgName`) is refused with 400 `reserved_org_slug`; a slug another org already holds is refused with 409. Note `POST /organization/check-slug` does not know about reserved slugs and will report `api` as available.
-func (s *Cluster) AcceptInvite(ctx context.Context, xOnBehalfOf *string, body *operations.AcceptClusterInviteRequestBody, opts ...operations.Option) (*operations.AcceptClusterInviteResponse, error) {
+func (s *Cluster) AcceptInvite(ctx context.Context, xOnBehalfOf *string, xAppID *string, body *operations.AcceptClusterInviteRequestBody, opts ...operations.Option) (*operations.AcceptClusterInviteResponse, error) {
 	request := operations.AcceptClusterInviteRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

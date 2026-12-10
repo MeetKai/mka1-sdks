@@ -25,6 +25,10 @@ export type GetTenantResourcePolicyRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -49,11 +53,13 @@ export const GetTenantResourcePolicyRequest$inboundSchema: z.ZodType<
     expected_organization_id: z.string(),
     expected_team_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "expected_organization_id": "expectedOrganizationId",
       "expected_team_id": "expectedTeamId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -63,6 +69,7 @@ export type GetTenantResourcePolicyRequest$Outbound = {
   expected_organization_id: string;
   expected_team_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -76,11 +83,13 @@ export const GetTenantResourcePolicyRequest$outboundSchema: z.ZodType<
     expectedOrganizationId: z.string(),
     expectedTeamId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       expectedOrganizationId: "expected_organization_id",
       expectedTeamId: "expected_team_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

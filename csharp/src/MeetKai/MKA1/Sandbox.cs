@@ -43,6 +43,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateSessionRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.CreateSessionResponse"/> response envelope when completed.</returns>
@@ -55,6 +56,7 @@ namespace MeetKai.MKA1
         public Task<Types.Requests.CreateSessionResponse> CreateAsync(
             Types.Components.CreateSessionRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -68,6 +70,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionKey">Only sessions created with this session_key.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSessionsResponse"/> response envelope when completed.</returns>
@@ -79,6 +82,7 @@ namespace MeetKai.MKA1
         public Task<ListSessionsResponse> ListAsync(
             string? sessionKey = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -92,6 +96,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSessionResponse"/> response envelope when completed.</returns>
@@ -104,6 +109,7 @@ namespace MeetKai.MKA1
         public Task<GetSessionResponse> GetAsync(
             string sessionId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -160,6 +166,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="sessionToken">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetBrowserSessionUrlResponse"/> response envelope when completed.</returns>
@@ -173,6 +180,7 @@ namespace MeetKai.MKA1
             string sessionId,
             string? sessionToken = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -184,14 +192,11 @@ namespace MeetKai.MKA1
         /// Deprecated compatibility alias for `getBrowserUrl`. Return the public gateway URL for a browser session's Chrome DevTools Protocol endpoint. Standard sessions do not expose a public URL; use the command, code, and workspace operations instead.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="port">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="GetSessionUrlRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSessionUrlResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="sessionId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -199,10 +204,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         [Obsolete("This method will be removed in a future release, please migrate away from it as soon as possible. Use GetBrowserUrl instead")]
         public Task<GetSessionUrlResponse> GetUrlAsync(
-            string sessionId,
-            string? sessionToken = null,
-            long? port = null,
-            string? xOnBehalfOf = null,
+            GetSessionUrlRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -240,6 +242,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="CommandRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RunCommandResponse"/> response envelope when completed.</returns>
@@ -253,6 +256,7 @@ namespace MeetKai.MKA1
             string sessionId,
             CommandRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -267,6 +271,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="CodeRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RunCodeResponse"/> response envelope when completed.</returns>
@@ -280,6 +285,7 @@ namespace MeetKai.MKA1
             string sessionId,
             CodeRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -294,6 +300,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.TerminateSessionRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.TerminateSessionResponse"/> response envelope when completed.</returns>
@@ -307,6 +314,7 @@ namespace MeetKai.MKA1
             string sessionId,
             Types.Components.TerminateSessionRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -321,6 +329,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="sessionToken">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetWorkspaceResponse"/> response envelope when completed.</returns>
@@ -334,6 +343,7 @@ namespace MeetKai.MKA1
             string sessionId,
             string? sessionToken = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -345,24 +355,18 @@ namespace MeetKai.MKA1
         /// Download raw bytes from a file in the session workspace.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="filePath">Description not available.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DownloadWorkspaceFileRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DownloadWorkspaceFileResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="filePath"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DownloadWorkspaceFileResponse> DownloadFileAsync(
-            string sessionId,
-            string filePath,
-            string? sessionToken = null,
-            string? xOnBehalfOf = null,
+            DownloadWorkspaceFileRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -397,24 +401,18 @@ namespace MeetKai.MKA1
         /// Download a zip archive containing the selected workspace paths.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="body">A <see cref="WorkspaceArchiveRequest"/> parameter.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DownloadWorkspaceArchiveRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DownloadWorkspaceArchiveResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DownloadWorkspaceArchiveResponse> DownloadArchiveAsync(
-            string sessionId,
-            WorkspaceArchiveRequest body,
-            string? sessionToken = null,
-            string? xOnBehalfOf = null,
+            DownloadWorkspaceArchiveRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -426,24 +424,18 @@ namespace MeetKai.MKA1
         /// Upload a zip archive and extract its files into the session workspace.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="body">Description not available.</param>
+        /// <param name="request">A <see cref="UploadWorkspaceArchiveRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UploadWorkspaceArchiveResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="sessionId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UploadWorkspaceArchiveResponse> UploadArchiveAsync(
-            string sessionId,
-            string? sessionToken = null,
-            string? xOnBehalfOf = null,
-            byte[]? body = null,
+            UploadWorkspaceArchiveRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -506,6 +498,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateSessionRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.CreateSessionResponse"/> response envelope when completed.</returns>
@@ -518,6 +511,7 @@ namespace MeetKai.MKA1
         public async Task<Types.Requests.CreateSessionResponse> CreateAsync(
             Types.Components.CreateSessionRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -527,6 +521,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateSessionRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -697,6 +692,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionKey">Only sessions created with this session_key.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSessionsResponse"/> response envelope when completed.</returns>
@@ -708,6 +704,7 @@ namespace MeetKai.MKA1
         public async Task<ListSessionsResponse> ListAsync(
             string? sessionKey = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -715,6 +712,7 @@ namespace MeetKai.MKA1
             var request = new ListSessionsRequest() {
                 SessionKey = sessionKey,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -879,6 +877,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSessionResponse"/> response envelope when completed.</returns>
@@ -891,6 +890,7 @@ namespace MeetKai.MKA1
         public async Task<GetSessionResponse> GetAsync(
             string sessionId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -900,6 +900,7 @@ namespace MeetKai.MKA1
             var request = new GetSessionRequest() {
                 SessionId = sessionId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1394,6 +1395,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="sessionToken">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetBrowserSessionUrlResponse"/> response envelope when completed.</returns>
@@ -1407,6 +1409,7 @@ namespace MeetKai.MKA1
             string sessionId,
             string? sessionToken = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1417,6 +1420,7 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 SessionToken = sessionToken,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1579,14 +1583,11 @@ namespace MeetKai.MKA1
         /// Deprecated compatibility alias for `getBrowserUrl`. Return the public gateway URL for a browser session's Chrome DevTools Protocol endpoint. Standard sessions do not expose a public URL; use the command, code, and workspace operations instead.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="port">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="GetSessionUrlRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSessionUrlResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="sessionId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -1594,22 +1595,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         [Obsolete("This method will be removed in a future release, please migrate away from it as soon as possible. Use GetBrowserUrl instead")]
         public async Task<GetSessionUrlResponse> GetUrlAsync(
-            string sessionId,
-            string? sessionToken = null,
-            long? port = null,
-            string? xOnBehalfOf = null,
+            GetSessionUrlRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (sessionId == null) throw new ArgumentNullException(nameof(sessionId));
-
-            var request = new GetSessionUrlRequest() {
-                SessionId = sessionId,
-                SessionToken = sessionToken,
-                Port = port,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/sessions/{session_id}/url", request, null);
@@ -1952,6 +1943,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="CommandRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RunCommandResponse"/> response envelope when completed.</returns>
@@ -1965,6 +1957,7 @@ namespace MeetKai.MKA1
             string sessionId,
             CommandRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1976,6 +1969,7 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2147,6 +2141,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="CodeRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RunCodeResponse"/> response envelope when completed.</returns>
@@ -2160,6 +2155,7 @@ namespace MeetKai.MKA1
             string sessionId,
             CodeRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2171,6 +2167,7 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2342,6 +2339,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.TerminateSessionRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.TerminateSessionResponse"/> response envelope when completed.</returns>
@@ -2355,6 +2353,7 @@ namespace MeetKai.MKA1
             string sessionId,
             Types.Components.TerminateSessionRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2366,6 +2365,7 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2537,6 +2537,7 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="sessionToken">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetWorkspaceResponse"/> response envelope when completed.</returns>
@@ -2550,6 +2551,7 @@ namespace MeetKai.MKA1
             string sessionId,
             string? sessionToken = null,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2560,6 +2562,7 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 SessionToken = sessionToken,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2722,37 +2725,23 @@ namespace MeetKai.MKA1
         /// Download raw bytes from a file in the session workspace.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="filePath">Description not available.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DownloadWorkspaceFileRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DownloadWorkspaceFileResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="filePath"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DownloadWorkspaceFileResponse> DownloadFileAsync(
-            string sessionId,
-            string filePath,
-            string? sessionToken = null,
-            string? xOnBehalfOf = null,
+            DownloadWorkspaceFileRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (sessionId == null) throw new ArgumentNullException(nameof(sessionId));
-            if (filePath == null) throw new ArgumentNullException(nameof(filePath));
-
-            var request = new DownloadWorkspaceFileRequest() {
-                SessionId = sessionId,
-                FilePath = filePath,
-                SessionToken = sessionToken,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/sessions/{session_id}/workspace/files/{file_path}", request, null);
@@ -3087,37 +3076,23 @@ namespace MeetKai.MKA1
         /// Download a zip archive containing the selected workspace paths.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="body">A <see cref="WorkspaceArchiveRequest"/> parameter.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="DownloadWorkspaceArchiveRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DownloadWorkspaceArchiveResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DownloadWorkspaceArchiveResponse> DownloadArchiveAsync(
-            string sessionId,
-            WorkspaceArchiveRequest body,
-            string? sessionToken = null,
-            string? xOnBehalfOf = null,
+            DownloadWorkspaceArchiveRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (sessionId == null) throw new ArgumentNullException(nameof(sessionId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new DownloadWorkspaceArchiveRequest() {
-                SessionId = sessionId,
-                Body = body,
-                SessionToken = sessionToken,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/sessions/{session_id}/workspace/archive", request, null);
@@ -3274,36 +3249,23 @@ namespace MeetKai.MKA1
         /// Upload a zip archive and extract its files into the session workspace.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="sessionId">Description not available.</param>
-        /// <param name="sessionToken">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="body">Description not available.</param>
+        /// <param name="request">A <see cref="UploadWorkspaceArchiveRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UploadWorkspaceArchiveResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="sessionId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UploadWorkspaceArchiveResponse> UploadArchiveAsync(
-            string sessionId,
-            string? sessionToken = null,
-            string? xOnBehalfOf = null,
-            byte[]? body = null,
+            UploadWorkspaceArchiveRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (sessionId == null) throw new ArgumentNullException(nameof(sessionId));
-
-            var request = new UploadWorkspaceArchiveRequest() {
-                SessionId = sessionId,
-                SessionToken = sessionToken,
-                XOnBehalfOf = xOnBehalfOf,
-                Body = body,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/sessions/{session_id}/workspace/archive", request, null);

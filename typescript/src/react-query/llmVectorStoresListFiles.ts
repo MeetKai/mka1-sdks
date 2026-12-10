@@ -115,6 +115,7 @@ export function setLlmVectorStoresListFilesData(
       before?: string | undefined;
       filter?: operations.Filter | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresListFilesQueryData,
@@ -136,6 +137,7 @@ export function invalidateLlmVectorStoresListFiles(
         before?: string | undefined;
         filter?: operations.Filter | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

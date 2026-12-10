@@ -52,6 +52,7 @@ class Analytics(BaseSDK):
             Iterable[models.AnalyticsEvent], Iterable[models.AnalyticsEventTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -65,6 +66,7 @@ class Analytics(BaseSDK):
         :param idempotency_key: Unique identifier for this batch. Reuse it with the same events when retrying. Reusing it with different events returns 409.
         :param events:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -82,6 +84,7 @@ class Analytics(BaseSDK):
 
         request = models.AnalyticsCaptureRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AnalyticsCaptureRequest(
                 idempotency_key=idempotency_key,
                 events=utils.get_pydantic_model(events, List[models.AnalyticsEvent]),
@@ -170,6 +173,7 @@ class Analytics(BaseSDK):
             Iterable[models.AnalyticsEvent], Iterable[models.AnalyticsEventTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -183,6 +187,7 @@ class Analytics(BaseSDK):
         :param idempotency_key: Unique identifier for this batch. Reuse it with the same events when retrying. Reusing it with different events returns 409.
         :param events:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -200,6 +205,7 @@ class Analytics(BaseSDK):
 
         request = models.AnalyticsCaptureRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AnalyticsCaptureRequest(
                 idempotency_key=idempotency_key,
                 events=utils.get_pydantic_model(events, List[models.AnalyticsEvent]),

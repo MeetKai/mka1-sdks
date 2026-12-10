@@ -108,7 +108,10 @@ export function setLlmSkillsListPermissionsData(
   client: QueryClient,
   queryKeyBase: [
     skillId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmSkillsListPermissionsQueryData,
 ): LlmSkillsListPermissionsQueryData | undefined {
@@ -120,7 +123,13 @@ export function setLlmSkillsListPermissionsData(
 export function invalidateLlmSkillsListPermissions(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [skillId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      skillId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

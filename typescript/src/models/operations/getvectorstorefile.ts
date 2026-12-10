@@ -16,6 +16,10 @@ export type GetVectorStoreFileRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -29,12 +33,14 @@ export const GetVectorStoreFileRequest$inboundSchema: z.ZodType<
     file_id: z.string(),
     failed_pages_after: z.number().int().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "vector_store_id": "vectorStoreId",
       "file_id": "fileId",
       "failed_pages_after": "failedPagesAfter",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -44,6 +50,7 @@ export type GetVectorStoreFileRequest$Outbound = {
   file_id: string;
   failed_pages_after?: number | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -57,12 +64,14 @@ export const GetVectorStoreFileRequest$outboundSchema: z.ZodType<
     fileId: z.string(),
     failedPagesAfter: z.number().int().optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       vectorStoreId: "vector_store_id",
       fileId: "file_id",
       failedPagesAfter: "failed_pages_after",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

@@ -47,6 +47,7 @@ export function buildComputeCatalogListAcceleratorsQuery(
       cursor: request.cursor,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeCatalogListAcceleratorsQueryFn(
       ctx,
@@ -77,6 +78,7 @@ export function queryKeyComputeCatalogListAccelerators(
     cursor?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Catalog", "listAccelerators", parameters];

@@ -110,7 +110,10 @@ export function setSandboxEnvironmentsGetData(
   client: QueryClient,
   queryKeyBase: [
     environmentId: number,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: SandboxEnvironmentsGetQueryData,
 ): SandboxEnvironmentsGetQueryData | undefined {
@@ -122,7 +125,13 @@ export function setSandboxEnvironmentsGetData(
 export function invalidateSandboxEnvironmentsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [environmentId: number, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      environmentId: number,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

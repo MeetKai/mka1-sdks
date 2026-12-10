@@ -42,7 +42,10 @@ export function buildDatasetsListFormatsQuery(
   ) => Promise<DatasetsListFormatsQueryData>;
 } {
   return {
-    queryKey: queryKeyDatasetsListFormats({ xOnBehalfOf: request.xOnBehalfOf }),
+    queryKey: queryKeyDatasetsListFormats({
+      xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
+    }),
     queryFn: async function datasetsListFormatsQueryFn(
       ctx,
     ): Promise<DatasetsListFormatsQueryData> {
@@ -67,7 +70,7 @@ export function buildDatasetsListFormatsQuery(
 }
 
 export function queryKeyDatasetsListFormats(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "datasets", "listFormats", parameters];
 }

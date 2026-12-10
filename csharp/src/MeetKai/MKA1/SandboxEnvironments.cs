@@ -33,6 +33,7 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSandboxEnvironmentsResponse"/> response envelope when completed.</returns>
@@ -42,6 +43,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListSandboxEnvironmentsResponse> ListAsync(
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -55,6 +57,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="SaveEnvironmentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -67,6 +70,7 @@ namespace MeetKai.MKA1
         public Task<CreateSandboxEnvironmentResponse> CreateAsync(
             SaveEnvironmentRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -80,6 +84,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="environmentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -91,6 +96,7 @@ namespace MeetKai.MKA1
         public Task<GetSandboxEnvironmentResponse> GetAsync(
             long environmentId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -105,6 +111,7 @@ namespace MeetKai.MKA1
         /// <param name="environmentId">Description not available.</param>
         /// <param name="body">A <see cref="SaveEnvironmentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -118,6 +125,7 @@ namespace MeetKai.MKA1
             long environmentId,
             SaveEnvironmentRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -131,6 +139,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="environmentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -142,6 +151,7 @@ namespace MeetKai.MKA1
         public Task<DeleteSandboxEnvironmentResponse> DeleteAsync(
             long environmentId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -155,6 +165,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RunSandboxEnvironmentSetupResponse"/> response envelope when completed.</returns>
@@ -167,6 +178,7 @@ namespace MeetKai.MKA1
         public Task<RunSandboxEnvironmentSetupResponse> RunSetupAsync(
             string sessionId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -193,6 +205,7 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSandboxEnvironmentsResponse"/> response envelope when completed.</returns>
@@ -202,12 +215,14 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListSandboxEnvironmentsResponse> ListAsync(
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListSandboxEnvironmentsRequest() {
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -347,6 +362,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="SaveEnvironmentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -359,6 +375,7 @@ namespace MeetKai.MKA1
         public async Task<CreateSandboxEnvironmentResponse> CreateAsync(
             SaveEnvironmentRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -368,6 +385,7 @@ namespace MeetKai.MKA1
             var request = new CreateSandboxEnvironmentRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -538,6 +556,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="environmentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -549,6 +568,7 @@ namespace MeetKai.MKA1
         public async Task<GetSandboxEnvironmentResponse> GetAsync(
             long environmentId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -556,6 +576,7 @@ namespace MeetKai.MKA1
             var request = new GetSandboxEnvironmentRequest() {
                 EnvironmentId = environmentId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -721,6 +742,7 @@ namespace MeetKai.MKA1
         /// <param name="environmentId">Description not available.</param>
         /// <param name="body">A <see cref="SaveEnvironmentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -734,6 +756,7 @@ namespace MeetKai.MKA1
             long environmentId,
             SaveEnvironmentRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -744,6 +767,7 @@ namespace MeetKai.MKA1
                 EnvironmentId = environmentId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -914,6 +938,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="environmentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSandboxEnvironmentResponse"/> response envelope when completed.</returns>
@@ -925,6 +950,7 @@ namespace MeetKai.MKA1
         public async Task<DeleteSandboxEnvironmentResponse> DeleteAsync(
             long environmentId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -932,6 +958,7 @@ namespace MeetKai.MKA1
             var request = new DeleteSandboxEnvironmentRequest() {
                 EnvironmentId = environmentId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1078,6 +1105,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RunSandboxEnvironmentSetupResponse"/> response envelope when completed.</returns>
@@ -1090,6 +1118,7 @@ namespace MeetKai.MKA1
         public async Task<RunSandboxEnvironmentSetupResponse> RunSetupAsync(
             string sessionId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1099,6 +1128,7 @@ namespace MeetKai.MKA1
             var request = new RunSandboxEnvironmentSetupRequest() {
                 SessionId = sessionId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

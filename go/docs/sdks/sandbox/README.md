@@ -50,7 +50,7 @@ func main() {
         SessionKind: components.SessionKindStandard.ToPointer(),
         SandboxFeatures: []components.SandboxFeature{},
         RuntimeProfile: components.SandboxRuntimeProfileStandard.ToPointer(),
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -62,12 +62,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
-| `body`                                                                             | [components.CreateSessionRequest](../../models/components/createsessionrequest.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
-| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |
-| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `body`                                                                                         | [components.CreateSessionRequest](../../models/components/createsessionrequest.md)             | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -104,7 +105,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.List(ctx, optionalnullable.From[string](nil), nil)
+    res, err := s.Sandbox.List(ctx, optionalnullable.From[string](nil), nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -116,12 +117,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `sessionKey`                                                        | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | Only sessions created with this session_key.                        |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `sessionKey`                                                                                   | optionalnullable.OptionalNullable[`string`]                                                    | :heavy_minus_sign:                                                                             | Only sessions created with this session_key.                                                   |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -157,7 +159,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.Get(ctx, "demo-python-20260316", nil)
+    res, err := s.Sandbox.Get(ctx, "demo-python-20260316", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -169,12 +171,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | demo-python-20260316                                                |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
+| `sessionID`                                                                                    | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | demo-python-20260316                                                                           |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
 
 ### Response
 
@@ -329,7 +332,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.GetBrowserURL(ctx, "browser-demo-20260318", optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")), nil)
+    res, err := s.Sandbox.GetBrowserURL(ctx, "browser-demo-20260318", optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")), nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -341,13 +344,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | browser-demo-20260318                                               |
-| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_browser_20260318                                       |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
+| `sessionID`                                                                                    | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | browser-demo-20260318                                                                          |
+| `sessionToken`                                                                                 | optionalnullable.OptionalNullable[`string`]                                                    | :heavy_minus_sign:                                                                             | N/A                                                                                            | sandbox_test_browser_20260318                                                                  |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
 
 ### Response
 
@@ -376,6 +380,7 @@ import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
 
@@ -386,7 +391,11 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.GetURL(ctx, "browser-demo-20260318", optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")), optionalnullable.From(mka1.Pointer[int64](9222)), nil)
+    res, err := s.Sandbox.GetURL(ctx, operations.GetSessionURLRequest{
+        SessionID: "browser-demo-20260318",
+        SessionToken: optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")),
+        Port: optionalnullable.From(mka1.Pointer[int64](9222)),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -398,14 +407,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | browser-demo-20260318                                               |
-| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_browser_20260318                                       |
-| `port`                                                              | optionalnullable.OptionalNullable[`int64`]                          | :heavy_minus_sign:                                                  | N/A                                                                 | 9222                                                                |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
+| `request`                                                                          | [operations.GetSessionURLRequest](../../models/operations/getsessionurlrequest.md) | :heavy_check_mark:                                                                 | The request object to use for the request.                                         |
+| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
 
 ### Response
 
@@ -514,7 +520,7 @@ func main() {
         Env: map[string]string{
 
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -526,13 +532,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `ctx`                                                                  | [context.Context](https://pkg.go.dev/context#Context)                  | :heavy_check_mark:                                                     | The context to use for the request.                                    |                                                                        |
-| `sessionID`                                                            | `string`                                                               | :heavy_check_mark:                                                     | N/A                                                                    | demo-python-20260316                                                   |
-| `body`                                                                 | [components.CommandRequest](../../models/components/commandrequest.md) | :heavy_check_mark:                                                     | N/A                                                                    |                                                                        |
-| `xOnBehalfOf`                                                          | `*string`                                                              | :heavy_minus_sign:                                                     | Optional external end-user identifier forwarded by the API gateway.    |                                                                        |
-| `opts`                                                                 | [][operations.Option](../../models/operations/option.md)               | :heavy_minus_sign:                                                     | The options for this request.                                          |                                                                        |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
+| `sessionID`                                                                                    | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | demo-python-20260316                                                                           |
+| `body`                                                                                         | [components.CommandRequest](../../models/components/commandrequest.md)                         | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
 
 ### Response
 
@@ -579,7 +586,7 @@ func main() {
         Env: map[string]string{
 
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -591,13 +598,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | demo-python-20260316                                                |
-| `body`                                                              | [components.CodeRequest](../../models/components/coderequest.md)    | :heavy_check_mark:                                                  | N/A                                                                 |                                                                     |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
+| `sessionID`                                                                                    | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | demo-python-20260316                                                                           |
+| `body`                                                                                         | [components.CodeRequest](../../models/components/coderequest.md)                               | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
 
 ### Response
 
@@ -638,7 +646,7 @@ func main() {
     res, err := s.Sandbox.Terminate(ctx, "demo-python-20260316", components.TerminateSessionRequest{
         SessionID: "demo-python-20260316",
         SessionToken: optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")),
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -650,13 +658,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              | Example                                                                                  |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |                                                                                          |
-| `sessionID`                                                                              | `string`                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      | demo-python-20260316                                                                     |
-| `body`                                                                                   | [components.TerminateSessionRequest](../../models/components/terminatesessionrequest.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |                                                                                          |
-| `xOnBehalfOf`                                                                            | `*string`                                                                                | :heavy_minus_sign:                                                                       | Optional external end-user identifier forwarded by the API gateway.                      |                                                                                          |
-| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |                                                                                          |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
+| `sessionID`                                                                                    | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | demo-python-20260316                                                                           |
+| `body`                                                                                         | [components.TerminateSessionRequest](../../models/components/terminatesessionrequest.md)       | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
 
 ### Response
 
@@ -693,7 +702,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.GetWorkspace(ctx, "demo-python-20260316", optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")), nil)
+    res, err := s.Sandbox.GetWorkspace(ctx, "demo-python-20260316", optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")), nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -705,13 +714,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | demo-python-20260316                                                |
-| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_20260316_4f9c2b1a                                      |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
+| `sessionID`                                                                                    | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | demo-python-20260316                                                                           |
+| `sessionToken`                                                                                 | optionalnullable.OptionalNullable[`string`]                                                    | :heavy_minus_sign:                                                                             | N/A                                                                                            | sandbox_test_20260316_4f9c2b1a                                                                 |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
 
 ### Response
 
@@ -738,6 +748,7 @@ import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
 
@@ -748,7 +759,11 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.DownloadFile(ctx, "demo-python-20260316", "outputs/report.txt", optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")), nil)
+    res, err := s.Sandbox.DownloadFile(ctx, operations.DownloadWorkspaceFileRequest{
+        SessionID: "demo-python-20260316",
+        FilePath: "outputs/report.txt",
+        SessionToken: optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -760,14 +775,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | demo-python-20260316                                                |
-| `filePath`                                                          | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | outputs/report.txt                                                  |
-| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_20260316_4f9c2b1a                                      |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `request`                                                                                          | [operations.DownloadWorkspaceFileRequest](../../models/operations/downloadworkspacefilerequest.md) | :heavy_check_mark:                                                                                 | The request object to use for the request.                                                         |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
 
 ### Response
 
@@ -851,8 +863,9 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
-	"github.com/MeetKai/mka1-sdks/go/models/components"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
 
@@ -863,11 +876,15 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.DownloadArchive(ctx, "demo-python-20260316", components.WorkspaceArchiveRequest{
-        Paths: []string{
-            "outputs/report.txt",
+    res, err := s.Sandbox.DownloadArchive(ctx, operations.DownloadWorkspaceArchiveRequest{
+        SessionID: "demo-python-20260316",
+        SessionToken: optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")),
+        Body: components.WorkspaceArchiveRequest{
+            Paths: []string{
+                "outputs/report.txt",
+            },
         },
-    }, optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")), nil)
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -879,14 +896,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              | Example                                                                                  |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |                                                                                          |
-| `sessionID`                                                                              | `string`                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      | demo-python-20260316                                                                     |
-| `body`                                                                                   | [components.WorkspaceArchiveRequest](../../models/components/workspacearchiverequest.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |                                                                                          |
-| `sessionToken`                                                                           | optionalnullable.OptionalNullable[`string`]                                              | :heavy_minus_sign:                                                                       | N/A                                                                                      | sandbox_test_20260316_4f9c2b1a                                                           |
-| `xOnBehalfOf`                                                                            | `*string`                                                                                | :heavy_minus_sign:                                                                       | Optional external end-user identifier forwarded by the API gateway.                      |                                                                                          |
-| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |                                                                                          |
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.DownloadWorkspaceArchiveRequest](../../models/operations/downloadworkspacearchiverequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
 
 ### Response
 
@@ -913,6 +927,7 @@ import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
 
@@ -923,7 +938,10 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Sandbox.UploadArchive(ctx, "demo-python-20260316", optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")), nil, nil)
+    res, err := s.Sandbox.UploadArchive(ctx, operations.UploadWorkspaceArchiveRequest{
+        SessionID: "demo-python-20260316",
+        SessionToken: optionalnullable.From(mka1.Pointer("sandbox_test_20260316_4f9c2b1a")),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -935,14 +953,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
-| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | demo-python-20260316                                                |
-| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_20260316_4f9c2b1a                                      |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
-| `body`                                                              | `*any`                                                              | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `request`                                                                                            | [operations.UploadWorkspaceArchiveRequest](../../models/operations/uploadworkspacearchiverequest.md) | :heavy_check_mark:                                                                                   | The request object to use for the request.                                                           |
+| `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
 

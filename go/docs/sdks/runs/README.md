@@ -44,7 +44,7 @@ func main() {
 
     res, err := s.Tracking.Runs.Create(ctx, operations.TrackingRunsCreateRequestBody{
         ExperimentID: "<id>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -61,6 +61,7 @@ func main() {
 | `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
 | `body`                                                                                               | [operations.TrackingRunsCreateRequestBody](../../models/operations/trackingrunscreaterequestbody.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `xAppID`                                                                                             | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.       |
 | `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
@@ -96,7 +97,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Tracking.Runs.Get(ctx, "<id>", nil)
+    res, err := s.Tracking.Runs.Get(ctx, "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -108,12 +109,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `runID`                                                             | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `runID`                                                                                        | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -153,7 +155,7 @@ func main() {
         ExperimentIds: []string{
             "<value 1>",
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -170,6 +172,7 @@ func main() {
 | `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
 | `body`                                                                                               | [operations.TrackingRunsSearchRequestBody](../../models/operations/trackingrunssearchrequestbody.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `xAppID`                                                                                             | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.       |
 | `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
@@ -208,7 +211,7 @@ func main() {
 
     res, err := s.Tracking.Runs.Update(ctx, operations.TrackingRunsUpdateRequestBody{
         RunID: "<id>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -225,6 +228,7 @@ func main() {
 | `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
 | `body`                                                                                               | [operations.TrackingRunsUpdateRequestBody](../../models/operations/trackingrunsupdaterequestbody.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `xAppID`                                                                                             | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.       |
 | `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
@@ -263,7 +267,7 @@ func main() {
 
     res, err := s.Tracking.Runs.Delete(ctx, operations.TrackingRunsDeleteRequestBody{
         RunID: "<id>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -280,6 +284,7 @@ func main() {
 | `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
 | `body`                                                                                               | [operations.TrackingRunsDeleteRequestBody](../../models/operations/trackingrunsdeleterequestbody.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `xAppID`                                                                                             | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.       |
 | `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
@@ -318,7 +323,7 @@ func main() {
 
     res, err := s.Tracking.Runs.Restore(ctx, operations.TrackingRunsRestoreRequestBody{
         RunID: "<id>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -335,6 +340,7 @@ func main() {
 | `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
 | `body`                                                                                                 | [operations.TrackingRunsRestoreRequestBody](../../models/operations/trackingrunsrestorerequestbody.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
 | `xOnBehalfOf`                                                                                          | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                    |
+| `xAppID`                                                                                               | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.         |
 | `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
 
 ### Response
@@ -376,7 +382,7 @@ func main() {
         Key: "<key>",
         Value: 1403.55,
         Timestamp: 778356,
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -393,6 +399,7 @@ func main() {
 | `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |
 | `body`                                                                                                     | [operations.TrackingRunsLogMetricRequestBody](../../models/operations/trackingrunslogmetricrequestbody.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |
 | `xOnBehalfOf`                                                                                              | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional external end-user identifier forwarded by the API gateway.                                        |
+| `xAppID`                                                                                                   | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.             |
 | `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
 
 ### Response
@@ -433,7 +440,7 @@ func main() {
         RunID: "<id>",
         Key: "<key>",
         Value: "<value>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -450,6 +457,7 @@ func main() {
 | `ctx`                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                            | :heavy_check_mark:                                                                                               | The context to use for the request.                                                                              |
 | `body`                                                                                                           | [operations.TrackingRunsLogParameterRequestBody](../../models/operations/trackingrunslogparameterrequestbody.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
 | `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
+| `xAppID`                                                                                                         | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.                   |
 | `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
 
 ### Response
@@ -490,7 +498,7 @@ func main() {
         RunID: "<id>",
         Key: "<key>",
         Value: "<value>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -507,6 +515,7 @@ func main() {
 | `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
 | `body`                                                                                               | [operations.TrackingRunsSetTagRequestBody](../../models/operations/trackingrunssettagrequestbody.md) | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
 | `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `xAppID`                                                                                             | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.       |
 | `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
 
 ### Response
@@ -546,7 +555,7 @@ func main() {
     res, err := s.Tracking.Runs.DeleteTag(ctx, operations.TrackingRunsDeleteTagRequestBody{
         RunID: "<id>",
         Key: "<key>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -563,6 +572,7 @@ func main() {
 | `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |
 | `body`                                                                                                     | [operations.TrackingRunsDeleteTagRequestBody](../../models/operations/trackingrunsdeletetagrequestbody.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |
 | `xOnBehalfOf`                                                                                              | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional external end-user identifier forwarded by the API gateway.                                        |
+| `xAppID`                                                                                                   | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.             |
 | `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
 
 ### Response
@@ -601,7 +611,7 @@ func main() {
 
     res, err := s.Tracking.Runs.LogBatch(ctx, operations.TrackingRunsLogBatchRequestBody{
         RunID: "<id>",
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -618,6 +628,7 @@ func main() {
 | `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
 | `body`                                                                                                   | [operations.TrackingRunsLogBatchRequestBody](../../models/operations/trackingrunslogbatchrequestbody.md) | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
 | `xOnBehalfOf`                                                                                            | `*string`                                                                                                | :heavy_minus_sign:                                                                                       | Optional external end-user identifier forwarded by the API gateway.                                      |
+| `xAppID`                                                                                                 | `*string`                                                                                                | :heavy_minus_sign:                                                                                       | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.           |
 | `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
 
 ### Response
@@ -667,7 +678,7 @@ func main() {
                 },
             },
         },
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -684,6 +695,7 @@ func main() {
 | `ctx`                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                      | :heavy_check_mark:                                                                                         | The context to use for the request.                                                                        |
 | `body`                                                                                                     | [operations.TrackingRunsLogInputsRequestBody](../../models/operations/trackingrunsloginputsrequestbody.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |
 | `xOnBehalfOf`                                                                                              | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional external end-user identifier forwarded by the API gateway.                                        |
+| `xAppID`                                                                                                   | `*string`                                                                                                  | :heavy_minus_sign:                                                                                         | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.             |
 | `opts`                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                   | :heavy_minus_sign:                                                                                         | The options for this request.                                                                              |
 
 ### Response

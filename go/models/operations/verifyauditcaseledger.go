@@ -14,6 +14,8 @@ type VerifyAuditCaseLedgerRequest struct {
 	OrgID *string `queryParam:"style=form,explode=true,name=orgId"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (v *VerifyAuditCaseLedgerRequest) GetResponseID() string {
@@ -35,6 +37,13 @@ func (v *VerifyAuditCaseLedgerRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return v.XOnBehalfOf
+}
+
+func (v *VerifyAuditCaseLedgerRequest) GetXAppID() *string {
+	if v == nil {
+		return nil
+	}
+	return v.XAppID
 }
 
 type VerifyAuditCaseLedgerResponse struct {

@@ -16,6 +16,7 @@ class ResourcePolicies(BaseSDK):
         expected_organization_id: str,
         expected_team_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -31,6 +32,7 @@ class ResourcePolicies(BaseSDK):
         :param expected_organization_id:
         :param expected_team_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -51,6 +53,7 @@ class ResourcePolicies(BaseSDK):
             expected_organization_id=expected_organization_id,
             expected_team_id=expected_team_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -128,6 +131,7 @@ class ResourcePolicies(BaseSDK):
         expected_organization_id: str,
         expected_team_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -143,6 +147,7 @@ class ResourcePolicies(BaseSDK):
         :param expected_organization_id:
         :param expected_team_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -163,6 +168,7 @@ class ResourcePolicies(BaseSDK):
             expected_organization_id=expected_organization_id,
             expected_team_id=expected_team_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -241,6 +247,7 @@ class ResourcePolicies(BaseSDK):
         expected_team_id: str,
         expected_revision: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         cpu_cores: OptionalNullable[models.SaveTenantResourcePolicyCPUCores] = UNSET,
         memory_mib: OptionalNullable[models.SaveTenantResourcePolicyMemoryMib] = UNSET,
         timeout_seconds: OptionalNullable[int] = UNSET,
@@ -260,6 +267,7 @@ class ResourcePolicies(BaseSDK):
         :param expected_team_id:
         :param expected_revision:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param cpu_cores:
         :param memory_mib:
         :param timeout_seconds:
@@ -283,6 +291,7 @@ class ResourcePolicies(BaseSDK):
             expected_organization_id=expected_organization_id,
             expected_team_id=expected_team_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveTenantResourcePolicy(
                 cpu_cores=cpu_cores,
                 memory_mib=memory_mib,
@@ -370,6 +379,7 @@ class ResourcePolicies(BaseSDK):
         expected_team_id: str,
         expected_revision: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         cpu_cores: OptionalNullable[models.SaveTenantResourcePolicyCPUCores] = UNSET,
         memory_mib: OptionalNullable[models.SaveTenantResourcePolicyMemoryMib] = UNSET,
         timeout_seconds: OptionalNullable[int] = UNSET,
@@ -389,6 +399,7 @@ class ResourcePolicies(BaseSDK):
         :param expected_team_id:
         :param expected_revision:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param cpu_cores:
         :param memory_mib:
         :param timeout_seconds:
@@ -412,6 +423,7 @@ class ResourcePolicies(BaseSDK):
             expected_organization_id=expected_organization_id,
             expected_team_id=expected_team_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveTenantResourcePolicy(
                 cpu_cores=cpu_cores,
                 memory_mib=memory_mib,

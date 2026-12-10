@@ -15,6 +15,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: Optional[models.CreateFeedbackRequestRating] = None,
         description: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -30,6 +31,7 @@ class Feedback(BaseSDK):
 
         :param id: Request ID to associate this feedback with. Use chat completion request ID or response ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Optional feedback rating. Can be 'thumbs_up' for positive feedback or 'thumbs_down' for negative feedback.
         :param description: Optional detailed feedback description. Use this to provide specific comments, suggestions, or explain the rating (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -49,6 +51,7 @@ class Feedback(BaseSDK):
 
         request = models.CreateCompletionFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateFeedbackRequest(
                 id=id,
                 rating=rating,
@@ -126,6 +129,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: Optional[models.CreateFeedbackRequestRating] = None,
         description: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -141,6 +145,7 @@ class Feedback(BaseSDK):
 
         :param id: Request ID to associate this feedback with. Use chat completion request ID or response ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Optional feedback rating. Can be 'thumbs_up' for positive feedback or 'thumbs_down' for negative feedback.
         :param description: Optional detailed feedback description. Use this to provide specific comments, suggestions, or explain the rating (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -160,6 +165,7 @@ class Feedback(BaseSDK):
 
         request = models.CreateCompletionFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateFeedbackRequest(
                 id=id,
                 rating=rating,
@@ -244,6 +250,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ListCompletionFeedbackOrder] = "desc",
         rating: Optional[models.ListCompletionFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -264,6 +271,7 @@ class Feedback(BaseSDK):
         :param order: The order to return feedback entries in by creation date of the underlying request. 'asc' returns oldest first, 'desc' returns newest first. Defaults to 'desc' (newest first).
         :param rating: Only return feedback entries with this rating. Omit to return entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -289,6 +297,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -365,6 +374,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ListCompletionFeedbackOrder] = "desc",
         rating: Optional[models.ListCompletionFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -385,6 +395,7 @@ class Feedback(BaseSDK):
         :param order: The order to return feedback entries in by creation date of the underlying request. 'asc' returns oldest first, 'desc' returns newest first. Defaults to 'desc' (newest first).
         :param rating: Only return feedback entries with this rating. Omit to return entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -410,6 +421,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -479,6 +491,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -492,6 +505,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -510,6 +524,7 @@ class Feedback(BaseSDK):
         request = models.GetCompletionFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -579,6 +594,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -592,6 +608,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -610,6 +627,7 @@ class Feedback(BaseSDK):
         request = models.GetCompletionFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -679,6 +697,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: OptionalNullable[models.UpdateCompletionFeedbackRating] = UNSET,
         description: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -694,6 +713,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Update the feedback rating. Pass null to clear the rating. Can be 'thumbs_up' or 'thumbs_down'.
         :param description: Update the feedback description. Pass null to clear the description. Provide text to update with new feedback comments (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -714,6 +734,7 @@ class Feedback(BaseSDK):
         request = models.UpdateCompletionFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateCompletionFeedbackRequestBody(
                 rating=rating,
                 description=description,
@@ -794,6 +815,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: OptionalNullable[models.UpdateCompletionFeedbackRating] = UNSET,
         description: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -809,6 +831,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Update the feedback rating. Pass null to clear the rating. Can be 'thumbs_up' or 'thumbs_down'.
         :param description: Update the feedback description. Pass null to clear the description. Provide text to update with new feedback comments (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -829,6 +852,7 @@ class Feedback(BaseSDK):
         request = models.UpdateCompletionFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateCompletionFeedbackRequestBody(
                 rating=rating,
                 description=description,
@@ -909,6 +933,7 @@ class Feedback(BaseSDK):
         *,
         ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -922,6 +947,7 @@ class Feedback(BaseSDK):
 
         :param ids: Array of request IDs (chatcmpl-xxx or resp-xxx) to retrieve feedback for
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -939,6 +965,7 @@ class Feedback(BaseSDK):
 
         request = models.BatchGetCompletionFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.BatchGetFeedbackRequest(
                 ids=utils.unmarshal(ids, List[str]),
             ),
@@ -1014,6 +1041,7 @@ class Feedback(BaseSDK):
         *,
         ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1027,6 +1055,7 @@ class Feedback(BaseSDK):
 
         :param ids: Array of request IDs (chatcmpl-xxx or resp-xxx) to retrieve feedback for
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1044,6 +1073,7 @@ class Feedback(BaseSDK):
 
         request = models.BatchGetCompletionFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.BatchGetFeedbackRequest(
                 ids=utils.unmarshal(ids, List[str]),
             ),
@@ -1119,6 +1149,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: Optional[models.CreateFeedbackRequestRating] = None,
         description: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1134,6 +1165,7 @@ class Feedback(BaseSDK):
 
         :param id: Request ID to associate this feedback with. Use chat completion request ID or response ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Optional feedback rating. Can be 'thumbs_up' for positive feedback or 'thumbs_down' for negative feedback.
         :param description: Optional detailed feedback description. Use this to provide specific comments, suggestions, or explain the rating (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -1153,6 +1185,7 @@ class Feedback(BaseSDK):
 
         request = models.CreateResponseFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateFeedbackRequest(
                 id=id,
                 rating=rating,
@@ -1230,6 +1263,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: Optional[models.CreateFeedbackRequestRating] = None,
         description: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1245,6 +1279,7 @@ class Feedback(BaseSDK):
 
         :param id: Request ID to associate this feedback with. Use chat completion request ID or response ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Optional feedback rating. Can be 'thumbs_up' for positive feedback or 'thumbs_down' for negative feedback.
         :param description: Optional detailed feedback description. Use this to provide specific comments, suggestions, or explain the rating (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -1264,6 +1299,7 @@ class Feedback(BaseSDK):
 
         request = models.CreateResponseFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateFeedbackRequest(
                 id=id,
                 rating=rating,
@@ -1348,6 +1384,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ListResponseFeedbackOrder] = "desc",
         rating: Optional[models.ListResponseFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1368,6 +1405,7 @@ class Feedback(BaseSDK):
         :param order: The order to return feedback entries in by creation date of the underlying request. 'asc' returns oldest first, 'desc' returns newest first. Defaults to 'desc' (newest first).
         :param rating: Only return feedback entries with this rating. Omit to return entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1393,6 +1431,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1469,6 +1508,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ListResponseFeedbackOrder] = "desc",
         rating: Optional[models.ListResponseFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1489,6 +1529,7 @@ class Feedback(BaseSDK):
         :param order: The order to return feedback entries in by creation date of the underlying request. 'asc' returns oldest first, 'desc' returns newest first. Defaults to 'desc' (newest first).
         :param rating: Only return feedback entries with this rating. Omit to return entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1514,6 +1555,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1583,6 +1625,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1596,6 +1639,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1614,6 +1658,7 @@ class Feedback(BaseSDK):
         request = models.GetResponseFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1683,6 +1728,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1696,6 +1742,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1714,6 +1761,7 @@ class Feedback(BaseSDK):
         request = models.GetResponseFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1783,6 +1831,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: OptionalNullable[models.UpdateResponseFeedbackRating] = UNSET,
         description: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1798,6 +1847,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Update the feedback rating. Pass null to clear the rating. Can be 'thumbs_up' or 'thumbs_down'.
         :param description: Update the feedback description. Pass null to clear the description. Provide text to update with new feedback comments (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -1818,6 +1868,7 @@ class Feedback(BaseSDK):
         request = models.UpdateResponseFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateResponseFeedbackRequestBody(
                 rating=rating,
                 description=description,
@@ -1898,6 +1949,7 @@ class Feedback(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rating: OptionalNullable[models.UpdateResponseFeedbackRating] = UNSET,
         description: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1913,6 +1965,7 @@ class Feedback(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rating: Update the feedback rating. Pass null to clear the rating. Can be 'thumbs_up' or 'thumbs_down'.
         :param description: Update the feedback description. Pass null to clear the description. Provide text to update with new feedback comments (max 2000 characters).
         :param retries: Override the default retry configuration for this method
@@ -1933,6 +1986,7 @@ class Feedback(BaseSDK):
         request = models.UpdateResponseFeedbackRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateResponseFeedbackRequestBody(
                 rating=rating,
                 description=description,
@@ -2013,6 +2067,7 @@ class Feedback(BaseSDK):
         *,
         ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2026,6 +2081,7 @@ class Feedback(BaseSDK):
 
         :param ids: Array of request IDs (chatcmpl-xxx or resp-xxx) to retrieve feedback for
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2043,6 +2099,7 @@ class Feedback(BaseSDK):
 
         request = models.BatchGetResponseFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.BatchGetFeedbackRequest(
                 ids=utils.unmarshal(ids, List[str]),
             ),
@@ -2118,6 +2175,7 @@ class Feedback(BaseSDK):
         *,
         ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2131,6 +2189,7 @@ class Feedback(BaseSDK):
 
         :param ids: Array of request IDs (chatcmpl-xxx or resp-xxx) to retrieve feedback for
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2148,6 +2207,7 @@ class Feedback(BaseSDK):
 
         request = models.BatchGetResponseFeedbackRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.BatchGetFeedbackRequest(
                 ids=utils.unmarshal(ids, List[str]),
             ),
@@ -2228,6 +2288,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ExportCompletionFeedbackOrder] = "desc",
         rating: Optional[models.ExportCompletionFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2246,6 +2307,7 @@ class Feedback(BaseSDK):
         :param order: The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
         :param rating: Only export feedback entries with this rating. Omit to export entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2269,6 +2331,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2349,6 +2412,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ExportCompletionFeedbackOrder] = "desc",
         rating: Optional[models.ExportCompletionFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2367,6 +2431,7 @@ class Feedback(BaseSDK):
         :param order: The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
         :param rating: Only export feedback entries with this rating. Omit to export entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2390,6 +2455,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2470,6 +2536,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ExportResponseFeedbackOrder] = "desc",
         rating: Optional[models.ExportResponseFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2488,6 +2555,7 @@ class Feedback(BaseSDK):
         :param order: The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
         :param rating: Only export feedback entries with this rating. Omit to export entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2511,6 +2579,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2591,6 +2660,7 @@ class Feedback(BaseSDK):
         order: Optional[models.ExportResponseFeedbackOrder] = "desc",
         rating: Optional[models.ExportResponseFeedbackRating] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2609,6 +2679,7 @@ class Feedback(BaseSDK):
         :param order: The order to export feedback entries in by creation date of the underlying request. 'asc' exports oldest first, 'desc' exports newest first. Defaults to 'desc' (newest first).
         :param rating: Only export feedback entries with this rating. Omit to export entries with any rating.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2632,6 +2703,7 @@ class Feedback(BaseSDK):
             order=order,
             rating=rating,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3075,6 +3147,7 @@ class Feedback(BaseSDK):
         agent_id: Optional[str] = None,
         group_by: Optional[models.GetResponseFeedbackStatsGroupBy] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3092,6 +3165,7 @@ class Feedback(BaseSDK):
         :param agent_id:
         :param group_by: Count per model or per agent over the whole window instead of per UTC day. agent_id applies to response feedback only: the chat completion route answers 400 when it is sent.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3114,6 +3188,7 @@ class Feedback(BaseSDK):
             agent_id=agent_id,
             group_by=group_by,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3187,6 +3262,7 @@ class Feedback(BaseSDK):
         agent_id: Optional[str] = None,
         group_by: Optional[models.GetResponseFeedbackStatsGroupBy] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3204,6 +3280,7 @@ class Feedback(BaseSDK):
         :param agent_id:
         :param group_by: Count per model or per agent over the whole window instead of per UTC day. agent_id applies to response feedback only: the chat completion route answers 400 when it is sent.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3226,6 +3303,7 @@ class Feedback(BaseSDK):
             agent_id=agent_id,
             group_by=group_by,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3299,6 +3377,7 @@ class Feedback(BaseSDK):
         agent_id: Optional[str] = None,
         group_by: Optional[models.GetCompletionFeedbackStatsGroupBy] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3316,6 +3395,7 @@ class Feedback(BaseSDK):
         :param agent_id:
         :param group_by: Count per model or per agent over the whole window instead of per UTC day. agent_id applies to response feedback only: the chat completion route answers 400 when it is sent.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3338,6 +3418,7 @@ class Feedback(BaseSDK):
             agent_id=agent_id,
             group_by=group_by,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3411,6 +3492,7 @@ class Feedback(BaseSDK):
         agent_id: Optional[str] = None,
         group_by: Optional[models.GetCompletionFeedbackStatsGroupBy] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3428,6 +3510,7 @@ class Feedback(BaseSDK):
         :param agent_id:
         :param group_by: Count per model or per agent over the whole window instead of per UTC day. agent_id applies to response feedback only: the chat completion route answers 400 when it is sent.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3450,6 +3533,7 @@ class Feedback(BaseSDK):
             agent_id=agent_id,
             group_by=group_by,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

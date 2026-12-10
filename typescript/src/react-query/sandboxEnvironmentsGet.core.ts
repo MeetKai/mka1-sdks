@@ -44,6 +44,7 @@ export function buildSandboxEnvironmentsGetQuery(
   return {
     queryKey: queryKeySandboxEnvironmentsGet(request.environmentId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxEnvironmentsGetQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildSandboxEnvironmentsGetQuery(
 
 export function queryKeySandboxEnvironmentsGet(
   environmentId: number,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "environments", "get", environmentId, parameters];
 }

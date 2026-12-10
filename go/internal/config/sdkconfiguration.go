@@ -4,6 +4,7 @@ package config
 
 import (
 	"context"
+	"github.com/MeetKai/mka1-sdks/go/internal/globals"
 	"github.com/MeetKai/mka1-sdks/go/retry"
 	"net/http"
 	"time"
@@ -23,6 +24,7 @@ type SDKConfiguration struct {
 	SDKVersion        string
 	GenVersion        string
 	OpenAPIDocVersion string
+	Globals           globals.Globals
 	RetryConfig       *retry.Config
 	Timeout           *time.Duration
 }

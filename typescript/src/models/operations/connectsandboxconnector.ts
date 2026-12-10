@@ -14,6 +14,10 @@ export type ConnectSandboxConnectorRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   connectConnectorRequest: components.ConnectConnectorRequest;
 };
 
@@ -25,10 +29,12 @@ export const ConnectSandboxConnectorRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ConnectConnectorRequest: components.ConnectConnectorRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ConnectConnectorRequest": "connectConnectorRequest",
     });
   })
@@ -36,6 +42,7 @@ export const ConnectSandboxConnectorRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type ConnectSandboxConnectorRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ConnectConnectorRequest: components.ConnectConnectorRequest$Outbound;
 };
 
@@ -47,10 +54,12 @@ export const ConnectSandboxConnectorRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     connectConnectorRequest: components.ConnectConnectorRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       connectConnectorRequest: "ConnectConnectorRequest",
     });
   })

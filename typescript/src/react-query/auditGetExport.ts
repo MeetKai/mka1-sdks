@@ -104,6 +104,7 @@ export function setAuditGetExportData(
     parameters: {
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuditGetExportQueryData,
@@ -121,6 +122,7 @@ export function invalidateAuditGetExport(
       parameters: {
         orgId?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

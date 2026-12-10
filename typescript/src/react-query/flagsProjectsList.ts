@@ -99,7 +99,12 @@ export function useFlagsProjectsListSuspense(
 
 export function setFlagsProjectsListData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: FlagsProjectsListQueryData,
 ): FlagsProjectsListQueryData | undefined {
   const key = queryKeyFlagsProjectsList(...queryKeyBase);
@@ -110,7 +115,10 @@ export function setFlagsProjectsListData(
 export function invalidateFlagsProjectsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

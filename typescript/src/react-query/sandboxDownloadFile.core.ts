@@ -44,6 +44,7 @@ export function buildSandboxDownloadFileQuery(
     queryKey: queryKeySandboxDownloadFile(request.sessionId, request.filePath, {
       sessionToken: request.sessionToken,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxDownloadFileQueryFn(
       ctx,
@@ -74,6 +75,7 @@ export function queryKeySandboxDownloadFile(
   parameters: {
     sessionToken?: string | null | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

@@ -59,8 +59,10 @@ func (e *ExchangeAPIKeyTokenRequestBody) GetPermissions() []string {
 
 type ExchangeAPIKeyTokenRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                        `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        ExchangeAPIKeyTokenRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                        `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   ExchangeAPIKeyTokenRequestBody `request:"mediaType=application/json"`
 }
 
 func (e *ExchangeAPIKeyTokenRequest) GetXOnBehalfOf() *string {
@@ -68,6 +70,13 @@ func (e *ExchangeAPIKeyTokenRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return e.XOnBehalfOf
+}
+
+func (e *ExchangeAPIKeyTokenRequest) GetXAppID() *string {
+	if e == nil {
+		return nil
+	}
+	return e.XAppID
 }
 
 func (e *ExchangeAPIKeyTokenRequest) GetBody() ExchangeAPIKeyTokenRequestBody {

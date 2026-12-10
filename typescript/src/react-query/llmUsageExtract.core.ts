@@ -53,6 +53,7 @@ export function buildLlmUsageExtractQuery(
       groupBy: request.groupBy,
       models: request.models,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageExtractQueryFn(
       ctx,
@@ -91,6 +92,7 @@ export function queryKeyLlmUsageExtract(
     groupBy?: Array<components.ExtractGroupBy> | undefined;
     models?: Array<string> | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "extract", parameters];

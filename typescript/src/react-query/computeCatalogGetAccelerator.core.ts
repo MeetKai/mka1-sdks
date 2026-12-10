@@ -44,6 +44,7 @@ export function buildComputeCatalogGetAcceleratorQuery(
   return {
     queryKey: queryKeyComputeCatalogGetAccelerator(request.name, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeCatalogGetAcceleratorQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildComputeCatalogGetAcceleratorQuery(
 
 export function queryKeyComputeCatalogGetAccelerator(
   name: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

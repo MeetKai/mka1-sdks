@@ -16,6 +16,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         admin: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -31,6 +32,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param admin:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -50,6 +52,7 @@ class ServiceAccounts(BaseSDK):
         request = models.CreateServiceAccountRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateServiceAccountRequestBody(
                 name=name,
                 admin=admin,
@@ -165,6 +168,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         admin: Optional[bool] = False,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -180,6 +184,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param admin:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -199,6 +204,7 @@ class ServiceAccounts(BaseSDK):
         request = models.CreateServiceAccountRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateServiceAccountRequestBody(
                 name=name,
                 admin=admin,
@@ -313,6 +319,7 @@ class ServiceAccounts(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -324,6 +331,7 @@ class ServiceAccounts(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -342,6 +350,7 @@ class ServiceAccounts(BaseSDK):
         request = models.ListServiceAccountsRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -443,6 +452,7 @@ class ServiceAccounts(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -454,6 +464,7 @@ class ServiceAccounts(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -472,6 +483,7 @@ class ServiceAccounts(BaseSDK):
         request = models.ListServiceAccountsRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -575,6 +587,7 @@ class ServiceAccounts(BaseSDK):
         sa_id: str,
         admin: bool,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -590,6 +603,7 @@ class ServiceAccounts(BaseSDK):
         :param sa_id:
         :param admin:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -609,6 +623,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateServiceAccountRequestBody(
                 admin=admin,
             ),
@@ -724,6 +739,7 @@ class ServiceAccounts(BaseSDK):
         sa_id: str,
         admin: bool,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -739,6 +755,7 @@ class ServiceAccounts(BaseSDK):
         :param sa_id:
         :param admin:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -758,6 +775,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateServiceAccountRequestBody(
                 admin=admin,
             ),
@@ -872,6 +890,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         sa_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -884,6 +903,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param sa_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -903,6 +923,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1003,6 +1024,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         sa_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1015,6 +1037,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param sa_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1034,6 +1057,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1134,6 +1158,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         sa_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1146,6 +1171,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param sa_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1165,6 +1191,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1269,6 +1296,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         sa_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1281,6 +1309,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param sa_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1300,6 +1329,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1404,6 +1434,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         sa_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1416,6 +1447,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param sa_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1435,6 +1467,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1545,6 +1578,7 @@ class ServiceAccounts(BaseSDK):
         org_id: str,
         sa_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1557,6 +1591,7 @@ class ServiceAccounts(BaseSDK):
         :param org_id:
         :param sa_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1576,6 +1611,7 @@ class ServiceAccounts(BaseSDK):
             org_id=org_id,
             sa_id=sa_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1688,6 +1724,7 @@ class ServiceAccounts(BaseSDK):
         key_id: str,
         scopes: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         rate_limit_enabled: Optional[bool] = None,
         rate_limit_time_window: Optional[float] = None,
@@ -1707,6 +1744,7 @@ class ServiceAccounts(BaseSDK):
         :param key_id:
         :param scopes:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param rate_limit_enabled:
         :param rate_limit_time_window:
@@ -1732,6 +1770,7 @@ class ServiceAccounts(BaseSDK):
             sa_id=sa_id,
             key_id=key_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateServiceAccountAPIKeyRequestBody(
                 scopes=utils.unmarshal(scopes, List[str]),
                 name=name,
@@ -1863,6 +1902,7 @@ class ServiceAccounts(BaseSDK):
         key_id: str,
         scopes: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         rate_limit_enabled: Optional[bool] = None,
         rate_limit_time_window: Optional[float] = None,
@@ -1882,6 +1922,7 @@ class ServiceAccounts(BaseSDK):
         :param key_id:
         :param scopes:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param rate_limit_enabled:
         :param rate_limit_time_window:
@@ -1907,6 +1948,7 @@ class ServiceAccounts(BaseSDK):
             sa_id=sa_id,
             key_id=key_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateServiceAccountAPIKeyRequestBody(
                 scopes=utils.unmarshal(scopes, List[str]),
                 name=name,
@@ -2037,6 +2079,7 @@ class ServiceAccounts(BaseSDK):
         sa_id: str,
         key_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2050,6 +2093,7 @@ class ServiceAccounts(BaseSDK):
         :param sa_id:
         :param key_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2070,6 +2114,7 @@ class ServiceAccounts(BaseSDK):
             sa_id=sa_id,
             key_id=key_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2185,6 +2230,7 @@ class ServiceAccounts(BaseSDK):
         sa_id: str,
         key_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2198,6 +2244,7 @@ class ServiceAccounts(BaseSDK):
         :param sa_id:
         :param key_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2218,6 +2265,7 @@ class ServiceAccounts(BaseSDK):
             sa_id=sa_id,
             key_id=key_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2333,6 +2381,7 @@ class ServiceAccounts(BaseSDK):
         sa_id: str,
         key_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2346,6 +2395,7 @@ class ServiceAccounts(BaseSDK):
         :param sa_id:
         :param key_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2366,6 +2416,7 @@ class ServiceAccounts(BaseSDK):
             sa_id=sa_id,
             key_id=key_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2483,6 +2534,7 @@ class ServiceAccounts(BaseSDK):
         sa_id: str,
         key_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2496,6 +2548,7 @@ class ServiceAccounts(BaseSDK):
         :param sa_id:
         :param key_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2516,6 +2569,7 @@ class ServiceAccounts(BaseSDK):
             sa_id=sa_id,
             key_id=key_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

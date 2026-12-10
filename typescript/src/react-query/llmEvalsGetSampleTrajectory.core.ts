@@ -49,6 +49,7 @@ export function buildLlmEvalsGetSampleTrajectoryQuery(
         taskId: request.taskId,
         model: request.model,
         xOnBehalfOf: request.xOnBehalfOf,
+        xAppID: request.xAppID,
       },
     ),
     queryFn: async function llmEvalsGetSampleTrajectoryQueryFn(
@@ -81,6 +82,7 @@ export function queryKeyLlmEvalsGetSampleTrajectory(
     taskId?: string | undefined;
     model?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

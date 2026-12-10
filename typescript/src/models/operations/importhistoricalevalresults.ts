@@ -18,6 +18,10 @@ export type ImportHistoricalEvalResultsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   importHistoricalEvalResultsRequest:
     components.ImportHistoricalEvalResultsRequest;
 };
@@ -31,12 +35,14 @@ export const ImportHistoricalEvalResultsRequest$inboundSchema: z.ZodType<
   z.object({
     "X-HuggingFace-Token": z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ImportHistoricalEvalResultsRequest:
       components.ImportHistoricalEvalResultsRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-HuggingFace-Token": "xHuggingFaceToken",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ImportHistoricalEvalResultsRequest":
         "importHistoricalEvalResultsRequest",
     });
@@ -46,6 +52,7 @@ export const ImportHistoricalEvalResultsRequest$inboundSchema: z.ZodType<
 export type ImportHistoricalEvalResultsRequest$Outbound = {
   "X-HuggingFace-Token": string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ImportHistoricalEvalResultsRequest:
     components.ImportHistoricalEvalResultsRequest$Outbound;
 };
@@ -59,12 +66,14 @@ export const ImportHistoricalEvalResultsRequest$outboundSchema: z.ZodType<
   z.object({
     xHuggingFaceToken: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     importHistoricalEvalResultsRequest:
       components.ImportHistoricalEvalResultsRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xHuggingFaceToken: "X-HuggingFace-Token",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       importHistoricalEvalResultsRequest: "ImportHistoricalEvalResultsRequest",
     });
   })

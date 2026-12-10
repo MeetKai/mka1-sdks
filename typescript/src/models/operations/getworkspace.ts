@@ -15,6 +15,10 @@ export type GetWorkspaceRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -27,11 +31,13 @@ export const GetWorkspaceRequest$inboundSchema: z.ZodType<
     session_id: z.string(),
     session_token: z.nullable(z.string()).optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "session_id": "sessionId",
       "session_token": "sessionToken",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -40,6 +46,7 @@ export type GetWorkspaceRequest$Outbound = {
   session_id: string;
   session_token?: string | null | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -52,11 +59,13 @@ export const GetWorkspaceRequest$outboundSchema: z.ZodType<
     sessionId: z.string(),
     sessionToken: z.nullable(z.string()).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionId: "session_id",
       sessionToken: "session_token",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

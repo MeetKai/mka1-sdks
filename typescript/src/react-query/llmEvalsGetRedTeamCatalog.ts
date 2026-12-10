@@ -106,7 +106,12 @@ export function useLlmEvalsGetRedTeamCatalogSuspense(
 
 export function setLlmEvalsGetRedTeamCatalogData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: LlmEvalsGetRedTeamCatalogQueryData,
 ): LlmEvalsGetRedTeamCatalogQueryData | undefined {
   const key = queryKeyLlmEvalsGetRedTeamCatalog(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setLlmEvalsGetRedTeamCatalogData(
 export function invalidateLlmEvalsGetRedTeamCatalog(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

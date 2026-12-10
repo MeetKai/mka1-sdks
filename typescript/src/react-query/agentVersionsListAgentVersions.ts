@@ -115,6 +115,7 @@ export function setAgentVersionsListAgentVersionsData(
       limit?: number | undefined;
       order?: operations.ListAgentVersionsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AgentVersionsListAgentVersionsQueryData,
@@ -137,6 +138,7 @@ export function invalidateAgentVersionsListAgentVersions(
         limit?: number | undefined;
         order?: operations.ListAgentVersionsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

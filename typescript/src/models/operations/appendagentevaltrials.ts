@@ -20,6 +20,10 @@ export type AppendAgentEvalTrialsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   appendAgentTrialsRequest: components.AppendAgentTrialsRequest;
 };
 
@@ -176,11 +180,13 @@ export const AppendAgentEvalTrialsRequest$inboundSchema: z.ZodType<
   z.object({
     run_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     AppendAgentTrialsRequest: components.AppendAgentTrialsRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "run_id": "runId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "AppendAgentTrialsRequest": "appendAgentTrialsRequest",
     });
   })
@@ -189,6 +195,7 @@ export const AppendAgentEvalTrialsRequest$inboundSchema: z.ZodType<
 export type AppendAgentEvalTrialsRequest$Outbound = {
   run_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   AppendAgentTrialsRequest: components.AppendAgentTrialsRequest$Outbound;
 };
 
@@ -201,12 +208,14 @@ export const AppendAgentEvalTrialsRequest$outboundSchema: z.ZodType<
   z.object({
     runId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     appendAgentTrialsRequest:
       components.AppendAgentTrialsRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       runId: "run_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       appendAgentTrialsRequest: "AppendAgentTrialsRequest",
     });
   })

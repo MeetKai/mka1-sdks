@@ -29,8 +29,10 @@ type UpdateAgentConnectorAccessRequest struct {
 	// The connector ID.
 	ConnectorID string `pathParam:"style=simple,explode=false,name=connectorId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                               `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        UpdateAgentConnectorAccessRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                               `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   UpdateAgentConnectorAccessRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateAgentConnectorAccessRequest) GetID() string {
@@ -52,6 +54,13 @@ func (u *UpdateAgentConnectorAccessRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
+}
+
+func (u *UpdateAgentConnectorAccessRequest) GetXAppID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.XAppID
 }
 
 func (u *UpdateAgentConnectorAccessRequest) GetBody() UpdateAgentConnectorAccessRequestBody {

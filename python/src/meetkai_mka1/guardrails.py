@@ -15,6 +15,7 @@ class Guardrails(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -27,6 +28,7 @@ class Guardrails(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -44,6 +46,7 @@ class Guardrails(BaseSDK):
 
         request = models.GetGuardrailsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -112,6 +115,7 @@ class Guardrails(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -124,6 +128,7 @@ class Guardrails(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -141,6 +146,7 @@ class Guardrails(BaseSDK):
 
         request = models.GetGuardrailsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -212,6 +218,7 @@ class Guardrails(BaseSDK):
             Iterable[models.GuardrailConfig], Iterable[models.GuardrailConfigTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         team_id: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -226,6 +233,7 @@ class Guardrails(BaseSDK):
 
         :param guardrails: List of guardrails to configure
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param team_id: Target team for this policy. Omit or pass null to set the org-wide policy that applies to every team (org admin only). Non-admin callers may only target their own team.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -244,6 +252,7 @@ class Guardrails(BaseSDK):
 
         request = models.UpdateGuardrailsRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateGuardrailsRequest(
                 guardrails=utils.get_pydantic_model(
                     guardrails, List[models.GuardrailConfig]
@@ -324,6 +333,7 @@ class Guardrails(BaseSDK):
             Iterable[models.GuardrailConfig], Iterable[models.GuardrailConfigTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         team_id: OptionalNullable[str] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -338,6 +348,7 @@ class Guardrails(BaseSDK):
 
         :param guardrails: List of guardrails to configure
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param team_id: Target team for this policy. Omit or pass null to set the org-wide policy that applies to every team (org admin only). Non-admin callers may only target their own team.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -356,6 +367,7 @@ class Guardrails(BaseSDK):
 
         request = models.UpdateGuardrailsRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateGuardrailsRequest(
                 guardrails=utils.get_pydantic_model(
                     guardrails, List[models.GuardrailConfig]
@@ -434,6 +446,7 @@ class Guardrails(BaseSDK):
         *,
         team_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -447,6 +460,7 @@ class Guardrails(BaseSDK):
 
         :param team_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -465,6 +479,7 @@ class Guardrails(BaseSDK):
         request = models.DeleteGuardrailsRequest(
             team_id=team_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -534,6 +549,7 @@ class Guardrails(BaseSDK):
         *,
         team_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -547,6 +563,7 @@ class Guardrails(BaseSDK):
 
         :param team_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -565,6 +582,7 @@ class Guardrails(BaseSDK):
         request = models.DeleteGuardrailsRequest(
             team_id=team_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -633,6 +651,7 @@ class Guardrails(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -645,6 +664,7 @@ class Guardrails(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -662,6 +682,7 @@ class Guardrails(BaseSDK):
 
         request = models.ListGuardrailsPoliciesRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -732,6 +753,7 @@ class Guardrails(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -744,6 +766,7 @@ class Guardrails(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -761,6 +784,7 @@ class Guardrails(BaseSDK):
 
         request = models.ListGuardrailsPoliciesRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -832,6 +856,7 @@ class Guardrails(BaseSDK):
         *,
         content: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         source: Optional[models.GuardrailInputSource] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -846,6 +871,7 @@ class Guardrails(BaseSDK):
 
         :param content: Content to test against guardrails
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param source: A source of model input: user (user messages and text sent to a sleeping response), system (system and developer messages, instructions and compaction summaries), assistant (earlier assistant messages), tool (function, custom tool, MCP, shell and code interpreter results), retrieval (file search, web search, web page, uploaded file and history search results), image (text read from images in messages) or audio (transcripts of audio in messages)
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -864,6 +890,7 @@ class Guardrails(BaseSDK):
 
         request = models.TestGuardrailsRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TestGuardrailsRequest(
                 content=content,
                 source=source,
@@ -940,6 +967,7 @@ class Guardrails(BaseSDK):
         *,
         content: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         source: Optional[models.GuardrailInputSource] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -954,6 +982,7 @@ class Guardrails(BaseSDK):
 
         :param content: Content to test against guardrails
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param source: A source of model input: user (user messages and text sent to a sleeping response), system (system and developer messages, instructions and compaction summaries), assistant (earlier assistant messages), tool (function, custom tool, MCP, shell and code interpreter results), retrieval (file search, web search, web page, uploaded file and history search results), image (text read from images in messages) or audio (transcripts of audio in messages)
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -972,6 +1001,7 @@ class Guardrails(BaseSDK):
 
         request = models.TestGuardrailsRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TestGuardrailsRequest(
                 content=content,
                 source=source,
@@ -2083,6 +2113,7 @@ class Guardrails(BaseSDK):
         resource_type: models.GetGuardrailsResourcePolicyResourceType,
         resource_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2097,6 +2128,7 @@ class Guardrails(BaseSDK):
         :param resource_type: Saved agent or catalog model endpoint.
         :param resource_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2116,6 +2148,7 @@ class Guardrails(BaseSDK):
             resource_type=resource_type,
             resource_id=resource_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2188,6 +2221,7 @@ class Guardrails(BaseSDK):
         resource_type: models.GetGuardrailsResourcePolicyResourceType,
         resource_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2202,6 +2236,7 @@ class Guardrails(BaseSDK):
         :param resource_type: Saved agent or catalog model endpoint.
         :param resource_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2221,6 +2256,7 @@ class Guardrails(BaseSDK):
             resource_type=resource_type,
             resource_id=resource_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

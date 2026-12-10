@@ -110,6 +110,7 @@ export function setLlmResponsesListData(
       limit?: number | undefined;
       order?: operations.ListResponsesQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmResponsesListQueryData,
@@ -128,6 +129,7 @@ export function invalidateLlmResponsesList(
       limit?: number | undefined;
       order?: operations.ListResponsesQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

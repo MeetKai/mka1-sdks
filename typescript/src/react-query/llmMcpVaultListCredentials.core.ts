@@ -48,6 +48,7 @@ export function buildLlmMcpVaultListCredentialsQuery(
       order: request.order,
       includeRevoked: request.includeRevoked,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmMcpVaultListCredentialsQueryFn(
       ctx,
@@ -80,6 +81,7 @@ export function queryKeyLlmMcpVaultListCredentials(
     order?: operations.ListMcpCredentialsQueryParamOrder | undefined;
     includeRevoked?: operations.IncludeRevoked | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "mcpVault", "listCredentials", serverId, parameters];

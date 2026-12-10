@@ -46,6 +46,7 @@ export function buildSandboxNetworkPoliciesGetQuery(
       expectedOrganizationId: request.expectedOrganizationId,
       expectedTeamId: request.expectedTeamId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxNetworkPoliciesGetQueryFn(
       ctx,
@@ -76,6 +77,7 @@ export function queryKeySandboxNetworkPoliciesGet(
     expectedOrganizationId?: string | null | undefined;
     expectedTeamId?: string | null | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "networkPolicies", "get", scope, parameters];

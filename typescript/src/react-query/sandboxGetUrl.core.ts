@@ -44,6 +44,7 @@ export function buildSandboxGetUrlQuery(
       sessionToken: request.sessionToken,
       port: request.port,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxGetUrlQueryFn(
       ctx,
@@ -74,6 +75,7 @@ export function queryKeySandboxGetUrl(
     sessionToken?: string | null | undefined;
     port?: number | null | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "sandbox", "getUrl", sessionId, parameters];

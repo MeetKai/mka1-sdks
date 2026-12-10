@@ -55,6 +55,7 @@ export function buildLlmUsageVectorStoresQuery(
       orgIds: request.orgIds,
       groupBy: request.groupBy,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageVectorStoresQueryFn(
       ctx,
@@ -92,6 +93,7 @@ export function queryKeyLlmUsageVectorStores(
     orgIds?: Array<string> | undefined;
     groupBy?: Array<components.VectorStoresGroupBy> | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "vectorStores", parameters];

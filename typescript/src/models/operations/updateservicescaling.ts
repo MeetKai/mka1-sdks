@@ -20,6 +20,10 @@ export type UpdateServiceScalingRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   computeScalingInput: components.ComputeScalingInput;
 };
 
@@ -43,12 +47,14 @@ export const UpdateServiceScalingRequest$inboundSchema: z.ZodType<
     "Idempotency-Key": z.string(),
     "If-Match": z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ComputeScalingInput: components.ComputeScalingInput$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "Idempotency-Key": "idempotencyKey",
       "If-Match": "ifMatch",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ComputeScalingInput": "computeScalingInput",
     });
   })
@@ -59,6 +65,7 @@ export type UpdateServiceScalingRequest$Outbound = {
   "Idempotency-Key": string;
   "If-Match"?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ComputeScalingInput: components.ComputeScalingInput$Outbound;
 };
 
@@ -73,12 +80,14 @@ export const UpdateServiceScalingRequest$outboundSchema: z.ZodType<
     idempotencyKey: z.string(),
     ifMatch: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     computeScalingInput: components.ComputeScalingInput$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       idempotencyKey: "Idempotency-Key",
       ifMatch: "If-Match",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       computeScalingInput: "ComputeScalingInput",
     });
   })

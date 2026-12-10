@@ -35,9 +35,10 @@ func newAPIKeys(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Mint an API key bound to a (principal, team) carrying an explicit scope set. Requires a session, a bearer key holding `write:apikeys`, or (when OAuth is enabled) an OAuth access token holding `write:apikeys` for the authentication management service. OAuth issuance is self-only and bound to the consented team, configured client scope ceiling and maximum expiry; credential/tenancy administration scopes are forbidden. A human Cluster owner/admin may issue Cluster scopes on behalf of an admin-enabled service account in Cluster with an explicit team membership; a presenting key must also hold every delegated scope. Other Cluster-scope issuance remains bootstrap-only. Service accounts cannot mint keys. The plaintext secret is returned once.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *APIKeys) Create(ctx context.Context, xOnBehalfOf *string, body *operations.CreateScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.CreateScopedAPIKeyResponse, error) {
+func (s *APIKeys) Create(ctx context.Context, xOnBehalfOf *string, xAppID *string, body *operations.CreateScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.CreateScopedAPIKeyResponse, error) {
 	request := operations.CreateScopedAPIKeyRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -442,11 +443,12 @@ func (s *APIKeys) Create(ctx context.Context, xOnBehalfOf *string, body *operati
 // List the caller's scoped API keys (metadata only — never the secret). Optional `?orgId=&teamId=` narrows; a key caller is scoped to its own org.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *APIKeys) List(ctx context.Context, orgID *string, teamID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListScopedAPIKeysResponse, error) {
+func (s *APIKeys) List(ctx context.Context, orgID *string, teamID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListScopedAPIKeysResponse, error) {
 	request := operations.ListScopedAPIKeysRequest{
 		OrgID:       orgID,
 		TeamID:      teamID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -847,9 +849,10 @@ func (s *APIKeys) List(ctx context.Context, orgID *string, teamID *string, xOnBe
 // Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *APIKeys) Update(ctx context.Context, xOnBehalfOf *string, body *operations.UpdateScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.UpdateScopedAPIKeyResponse, error) {
+func (s *APIKeys) Update(ctx context.Context, xOnBehalfOf *string, xAppID *string, body *operations.UpdateScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.UpdateScopedAPIKeyResponse, error) {
 	request := operations.UpdateScopedAPIKeyRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1254,9 +1257,10 @@ func (s *APIKeys) Update(ctx context.Context, xOnBehalfOf *string, body *operati
 // Issue a new plaintext secret for an existing key in place (id / scopes / binding preserved). Returned once.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *APIKeys) Regenerate(ctx context.Context, xOnBehalfOf *string, body *operations.RegenerateScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.RegenerateScopedAPIKeyResponse, error) {
+func (s *APIKeys) Regenerate(ctx context.Context, xOnBehalfOf *string, xAppID *string, body *operations.RegenerateScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.RegenerateScopedAPIKeyResponse, error) {
 	request := operations.RegenerateScopedAPIKeyRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1661,9 +1665,10 @@ func (s *APIKeys) Regenerate(ctx context.Context, xOnBehalfOf *string, body *ope
 // Delete one of the caller's own keys. A key caller needs `write:apikeys` and may delete only keys in its own organization whose scopes it holds, including itself. Takes effect immediately.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *APIKeys) Delete(ctx context.Context, xOnBehalfOf *string, body *operations.DeleteScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.DeleteScopedAPIKeyResponse, error) {
+func (s *APIKeys) Delete(ctx context.Context, xOnBehalfOf *string, xAppID *string, body *operations.DeleteScopedAPIKeyRequestBody, opts ...operations.Option) (*operations.DeleteScopedAPIKeyResponse, error) {
 	request := operations.DeleteScopedAPIKeyRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2068,9 +2073,10 @@ func (s *APIKeys) Delete(ctx context.Context, xOnBehalfOf *string, body *operati
 // Exchange an API key for a short-lived JWT token.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *APIKeys) ExchangeToken(ctx context.Context, body operations.ExchangeAPIKeyTokenRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExchangeAPIKeyTokenResponse, error) {
+func (s *APIKeys) ExchangeToken(ctx context.Context, body operations.ExchangeAPIKeyTokenRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ExchangeAPIKeyTokenResponse, error) {
 	request := operations.ExchangeAPIKeyTokenRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 

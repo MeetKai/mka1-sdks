@@ -115,6 +115,7 @@ export function setStatusIncidentsListData(
       limit?: number | undefined;
       offset?: number | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: StatusIncidentsListQueryData,
@@ -135,6 +136,7 @@ export function invalidateStatusIncidentsList(
       limit?: number | undefined;
       offset?: number | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

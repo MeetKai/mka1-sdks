@@ -35,24 +35,18 @@ namespace MeetKai.MKA1
         /// Lists messaging-channel connectors configured for the agent. Connector credentials are never returned.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="id">The agent ID.</param>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="order">A <see cref="ListAgentConnectorsOrder"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListAgentConnectorsRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAgentConnectorsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403 or 404 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListAgentConnectorsResponse> ListAgentConnectorsAsync(
-            string id,
-            long? limit = 20,
-            ListAgentConnectorsOrder? order = MeetKai.MKA1.Types.Requests.ListAgentConnectorsOrder.Desc,
-            string? xOnBehalfOf = null,
+            ListAgentConnectorsRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -67,6 +61,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -80,6 +75,7 @@ namespace MeetKai.MKA1
             string id,
             Types.Components.CreateAgentConnectorRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -94,6 +90,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="WhatsAppWebhookSetupRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SetupWhatsAppAppWebhookResponse"/> response envelope when completed.</returns>
@@ -107,6 +104,7 @@ namespace MeetKai.MKA1
             string id,
             WhatsAppWebhookSetupRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -121,6 +119,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="SendAgentMessageRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SendAgentMessageResponse"/> response envelope when completed.</returns>
@@ -134,6 +133,7 @@ namespace MeetKai.MKA1
             string id,
             SendAgentMessageRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -148,6 +148,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="ReactToAgentChatMessageRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ReactToAgentChatMessageResponse"/> response envelope when completed.</returns>
@@ -161,6 +162,7 @@ namespace MeetKai.MKA1
             string id,
             ReactToAgentChatMessageRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -175,6 +177,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -188,6 +191,7 @@ namespace MeetKai.MKA1
             string id,
             string connectorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -199,24 +203,18 @@ namespace MeetKai.MKA1
         /// Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="id">The agent ID.</param>
-        /// <param name="connectorId">The connector ID.</param>
-        /// <param name="body">A <see cref="UpdateAgentConnectorAccessRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateAgentConnectorAccessRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentConnectorAccessResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="id"/>, <paramref name="connectorId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 403, 404 or 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateAgentConnectorAccessResponse> UpdateAgentConnectorAccessAsync(
-            string id,
-            string connectorId,
-            UpdateAgentConnectorAccessRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateAgentConnectorAccessRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -231,6 +229,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -244,6 +243,7 @@ namespace MeetKai.MKA1
             string id,
             string connectorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -258,6 +258,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ActivateAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -271,6 +272,7 @@ namespace MeetKai.MKA1
             string id,
             string connectorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -299,36 +301,23 @@ namespace MeetKai.MKA1
         /// Lists messaging-channel connectors configured for the agent. Connector credentials are never returned.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="id">The agent ID.</param>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="order">A <see cref="ListAgentConnectorsOrder"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListAgentConnectorsRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAgentConnectorsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403 or 404 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListAgentConnectorsResponse> ListAgentConnectorsAsync(
-            string id,
-            long? limit = 20,
-            ListAgentConnectorsOrder? order = MeetKai.MKA1.Types.Requests.ListAgentConnectorsOrder.Desc,
-            string? xOnBehalfOf = null,
+            ListAgentConnectorsRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (id == null) throw new ArgumentNullException(nameof(id));
-
-            var request = new ListAgentConnectorsRequest() {
-                Id = id,
-                Limit = limit,
-                Order = order,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/{id}/connectors", request, null);
@@ -493,6 +482,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -506,6 +496,7 @@ namespace MeetKai.MKA1
             string id,
             Types.Components.CreateAgentConnectorRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -517,6 +508,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -713,6 +705,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="WhatsAppWebhookSetupRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SetupWhatsAppAppWebhookResponse"/> response envelope when completed.</returns>
@@ -726,6 +719,7 @@ namespace MeetKai.MKA1
             string id,
             WhatsAppWebhookSetupRequest body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -737,6 +731,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -934,6 +929,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="SendAgentMessageRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SendAgentMessageResponse"/> response envelope when completed.</returns>
@@ -947,6 +943,7 @@ namespace MeetKai.MKA1
             string id,
             SendAgentMessageRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -958,6 +955,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1154,6 +1152,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="ReactToAgentChatMessageRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ReactToAgentChatMessageResponse"/> response envelope when completed.</returns>
@@ -1167,6 +1166,7 @@ namespace MeetKai.MKA1
             string id,
             ReactToAgentChatMessageRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1178,6 +1178,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1356,6 +1357,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -1369,6 +1371,7 @@ namespace MeetKai.MKA1
             string id,
             string connectorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1380,6 +1383,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 ConnectorId = connectorId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1542,38 +1546,23 @@ namespace MeetKai.MKA1
         /// Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="id">The agent ID.</param>
-        /// <param name="connectorId">The connector ID.</param>
-        /// <param name="body">A <see cref="UpdateAgentConnectorAccessRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateAgentConnectorAccessRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentConnectorAccessResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="id"/>, <paramref name="connectorId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 400, 401, 403, 404 or 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateAgentConnectorAccessResponse> UpdateAgentConnectorAccessAsync(
-            string id,
-            string connectorId,
-            UpdateAgentConnectorAccessRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateAgentConnectorAccessRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (id == null) throw new ArgumentNullException(nameof(id));
-            if (connectorId == null) throw new ArgumentNullException(nameof(connectorId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new UpdateAgentConnectorAccessRequest() {
-                Id = id,
-                ConnectorId = connectorId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/{id}/connectors/{connectorId}", request, null);
@@ -1744,6 +1733,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -1757,6 +1747,7 @@ namespace MeetKai.MKA1
             string id,
             string connectorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1768,6 +1759,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 ConnectorId = connectorId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1958,6 +1950,7 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ActivateAgentConnectorResponse"/> response envelope when completed.</returns>
@@ -1971,6 +1964,7 @@ namespace MeetKai.MKA1
             string id,
             string connectorId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1982,6 +1976,7 @@ namespace MeetKai.MKA1
                 Id = id,
                 ConnectorId = connectorId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

@@ -48,6 +48,7 @@ export function buildLlmConversationsListItemsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmConversationsListItemsQueryFn(
       ctx,
@@ -80,6 +81,7 @@ export function queryKeyLlmConversationsListItems(
     limit?: number | undefined;
     order?: operations.QueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

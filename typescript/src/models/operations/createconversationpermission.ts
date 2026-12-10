@@ -15,6 +15,10 @@ export type CreateConversationPermissionRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createResourcePermissionRequest: components.CreateResourcePermissionRequest;
 };
 
@@ -27,12 +31,14 @@ export const CreateConversationPermissionRequest$inboundSchema: z.ZodType<
   z.object({
     conversation_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     CreateResourcePermissionRequest:
       components.CreateResourcePermissionRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "conversation_id": "conversationId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "CreateResourcePermissionRequest": "createResourcePermissionRequest",
     });
   })
@@ -41,6 +47,7 @@ export const CreateConversationPermissionRequest$inboundSchema: z.ZodType<
 export type CreateConversationPermissionRequest$Outbound = {
   conversation_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateResourcePermissionRequest:
     components.CreateResourcePermissionRequest$Outbound;
 };
@@ -54,12 +61,14 @@ export const CreateConversationPermissionRequest$outboundSchema: z.ZodType<
   z.object({
     conversationId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     createResourcePermissionRequest:
       components.CreateResourcePermissionRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       conversationId: "conversation_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       createResourcePermissionRequest: "CreateResourcePermissionRequest",
     });
   })

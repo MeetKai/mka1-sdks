@@ -18,6 +18,7 @@ class Orgs(BaseSDK):
         org_id: str,
         email: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         role: Optional[models.AddOrgMemberRole] = "member",
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -33,6 +34,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param email:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Display name for a newly created passwordless user. Defaults to the email local part; existing profiles are preserved.
         :param role:
         :param retries: Override the default retry configuration for this method
@@ -53,6 +55,7 @@ class Orgs(BaseSDK):
         request = models.AddOrgMemberRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AddOrgMemberRequestBody(
                 email=email,
                 name=name,
@@ -169,6 +172,7 @@ class Orgs(BaseSDK):
         org_id: str,
         email: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         role: Optional[models.AddOrgMemberRole] = "member",
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -184,6 +188,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param email:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Display name for a newly created passwordless user. Defaults to the email local part; existing profiles are preserved.
         :param role:
         :param retries: Override the default retry configuration for this method
@@ -204,6 +209,7 @@ class Orgs(BaseSDK):
         request = models.AddOrgMemberRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.AddOrgMemberRequestBody(
                 email=email,
                 name=name,
@@ -321,6 +327,7 @@ class Orgs(BaseSDK):
         limit: Optional[str] = None,
         offset: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -335,6 +342,7 @@ class Orgs(BaseSDK):
         :param limit:
         :param offset:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -355,6 +363,7 @@ class Orgs(BaseSDK):
             limit=limit,
             offset=offset,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -458,6 +467,7 @@ class Orgs(BaseSDK):
         limit: Optional[str] = None,
         offset: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -472,6 +482,7 @@ class Orgs(BaseSDK):
         :param limit:
         :param offset:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -492,6 +503,7 @@ class Orgs(BaseSDK):
             limit=limit,
             offset=offset,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -599,6 +611,7 @@ class Orgs(BaseSDK):
         query: Optional[str] = None,
         invitation_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -616,6 +629,7 @@ class Orgs(BaseSDK):
         :param query:
         :param invitation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -639,6 +653,7 @@ class Orgs(BaseSDK):
             query=query,
             invitation_id=invitation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -765,6 +780,7 @@ class Orgs(BaseSDK):
         query: Optional[str] = None,
         invitation_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -782,6 +798,7 @@ class Orgs(BaseSDK):
         :param query:
         :param invitation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -805,6 +822,7 @@ class Orgs(BaseSDK):
             query=query,
             invitation_id=invitation_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -926,6 +944,7 @@ class Orgs(BaseSDK):
         org_id: str,
         email: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         role: Optional[models.InviteOrgMemberRole] = "member",
         resend: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -941,6 +960,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param email:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param role:
         :param resend:
         :param retries: Override the default retry configuration for this method
@@ -961,6 +981,7 @@ class Orgs(BaseSDK):
         request = models.InviteOrgMemberRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.InviteOrgMemberRequestBody(
                 email=email,
                 role=role,
@@ -1077,6 +1098,7 @@ class Orgs(BaseSDK):
         org_id: str,
         email: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         role: Optional[models.InviteOrgMemberRole] = "member",
         resend: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1092,6 +1114,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param email:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param role:
         :param resend:
         :param retries: Override the default retry configuration for this method
@@ -1112,6 +1135,7 @@ class Orgs(BaseSDK):
         request = models.InviteOrgMemberRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.InviteOrgMemberRequestBody(
                 email=email,
                 role=role,
@@ -1229,6 +1253,7 @@ class Orgs(BaseSDK):
         member_id: str,
         role: models.UpdateOrgMemberRole,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1243,6 +1268,7 @@ class Orgs(BaseSDK):
         :param member_id:
         :param role:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1262,6 +1288,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             member_id=member_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgMemberRequestBody(
                 role=role,
             ),
@@ -1371,6 +1398,7 @@ class Orgs(BaseSDK):
         member_id: str,
         role: models.UpdateOrgMemberRole,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1385,6 +1413,7 @@ class Orgs(BaseSDK):
         :param member_id:
         :param role:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1404,6 +1433,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             member_id=member_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgMemberRequestBody(
                 role=role,
             ),
@@ -1512,6 +1542,7 @@ class Orgs(BaseSDK):
         org_id: str,
         member_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1525,6 +1556,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param member_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1544,6 +1576,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             member_id=member_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1646,6 +1679,7 @@ class Orgs(BaseSDK):
         org_id: str,
         member_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1659,6 +1693,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param member_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1678,6 +1713,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             member_id=member_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1779,6 +1815,7 @@ class Orgs(BaseSDK):
         ],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1791,6 +1828,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1809,6 +1847,7 @@ class Orgs(BaseSDK):
         request = models.ListOrgRolesRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1910,6 +1949,7 @@ class Orgs(BaseSDK):
         ],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1922,6 +1962,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1940,6 +1981,7 @@ class Orgs(BaseSDK):
         request = models.ListOrgRolesRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2043,6 +2085,7 @@ class Orgs(BaseSDK):
         name: str,
         scopes: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2057,6 +2100,7 @@ class Orgs(BaseSDK):
         :param name:
         :param scopes:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2075,6 +2119,7 @@ class Orgs(BaseSDK):
         request = models.CreateOrgRoleRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateOrgRoleRequestBody(
                 name=name,
                 scopes=utils.unmarshal(scopes, List[str]),
@@ -2185,6 +2230,7 @@ class Orgs(BaseSDK):
         name: str,
         scopes: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2199,6 +2245,7 @@ class Orgs(BaseSDK):
         :param name:
         :param scopes:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2217,6 +2264,7 @@ class Orgs(BaseSDK):
         request = models.CreateOrgRoleRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateOrgRoleRequestBody(
                 name=name,
                 scopes=utils.unmarshal(scopes, List[str]),
@@ -2326,6 +2374,7 @@ class Orgs(BaseSDK):
         org_id: str,
         role_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         scopes: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2341,6 +2390,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param role_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param scopes:
         :param retries: Override the default retry configuration for this method
@@ -2362,6 +2412,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             role_id=role_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgRoleRequestBody(
                 name=name,
                 scopes=utils.unmarshal(scopes, Optional[List[str]]),
@@ -2471,6 +2522,7 @@ class Orgs(BaseSDK):
         org_id: str,
         role_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         scopes: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2486,6 +2538,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param role_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param scopes:
         :param retries: Override the default retry configuration for this method
@@ -2507,6 +2560,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             role_id=role_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgRoleRequestBody(
                 name=name,
                 scopes=utils.unmarshal(scopes, Optional[List[str]]),
@@ -2616,6 +2670,7 @@ class Orgs(BaseSDK):
         org_id: str,
         role_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2629,6 +2684,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param role_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2648,6 +2704,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             role_id=role_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2750,6 +2807,7 @@ class Orgs(BaseSDK):
         org_id: str,
         role_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2763,6 +2821,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param role_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2782,6 +2841,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             role_id=role_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2885,6 +2945,7 @@ class Orgs(BaseSDK):
         member_id: str,
         role_ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2899,6 +2960,7 @@ class Orgs(BaseSDK):
         :param member_id:
         :param role_ids:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2918,6 +2980,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             member_id=member_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SetOrgMemberRolesRequestBody(
                 role_ids=utils.unmarshal(role_ids, List[str]),
             ),
@@ -3029,6 +3092,7 @@ class Orgs(BaseSDK):
         member_id: str,
         role_ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3043,6 +3107,7 @@ class Orgs(BaseSDK):
         :param member_id:
         :param role_ids:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3062,6 +3127,7 @@ class Orgs(BaseSDK):
             org_id=org_id,
             member_id=member_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SetOrgMemberRolesRequestBody(
                 role_ids=utils.unmarshal(role_ids, List[str]),
             ),
@@ -3169,6 +3235,7 @@ class Orgs(BaseSDK):
         security: Union[models.GetOrgMeSecurity, models.GetOrgMeSecurityTypedDict],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3181,6 +3248,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3199,6 +3267,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgMeRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3298,6 +3367,7 @@ class Orgs(BaseSDK):
         security: Union[models.GetOrgMeSecurity, models.GetOrgMeSecurityTypedDict],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3310,6 +3380,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3328,6 +3399,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgMeRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3429,6 +3501,7 @@ class Orgs(BaseSDK):
         ],
         provider_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3441,6 +3514,7 @@ class Orgs(BaseSDK):
         :param security:
         :param provider_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3459,6 +3533,7 @@ class Orgs(BaseSDK):
         request = models.GetSsoPolicyRequest(
             provider_id=provider_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3560,6 +3635,7 @@ class Orgs(BaseSDK):
         ],
         provider_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3572,6 +3648,7 @@ class Orgs(BaseSDK):
         :param security:
         :param provider_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3590,6 +3667,7 @@ class Orgs(BaseSDK):
         request = models.GetSsoPolicyRequest(
             provider_id=provider_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3696,6 +3774,7 @@ class Orgs(BaseSDK):
             Iterable[models.MappingRequest], Iterable[models.MappingRequestTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3711,6 +3790,7 @@ class Orgs(BaseSDK):
         :param groups_claim:
         :param mappings:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3728,6 +3808,7 @@ class Orgs(BaseSDK):
 
         request = models.UpdateSsoPolicyRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateSsoPolicyRequestBody(
                 provider_id=provider_id,
                 enabled=enabled,
@@ -3845,6 +3926,7 @@ class Orgs(BaseSDK):
             Iterable[models.MappingRequest], Iterable[models.MappingRequestTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3860,6 +3942,7 @@ class Orgs(BaseSDK):
         :param groups_claim:
         :param mappings:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3877,6 +3960,7 @@ class Orgs(BaseSDK):
 
         request = models.UpdateSsoPolicyRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateSsoPolicyRequestBody(
                 provider_id=provider_id,
                 enabled=enabled,
@@ -3987,6 +4071,7 @@ class Orgs(BaseSDK):
         security: Union[models.GetOrgByIDSecurity, models.GetOrgByIDSecurityTypedDict],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3999,6 +4084,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4017,6 +4103,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgByIDRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4121,6 +4208,7 @@ class Orgs(BaseSDK):
         security: Union[models.GetOrgByIDSecurity, models.GetOrgByIDSecurityTypedDict],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4133,6 +4221,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4151,6 +4240,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgByIDRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4261,6 +4351,7 @@ class Orgs(BaseSDK):
             models.OrganizationMetadata, models.OrganizationMetadataTypedDict
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4274,6 +4365,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param metadata:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4292,6 +4384,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrganizationRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrganizationBody(
                 metadata=utils.get_pydantic_model(
                     metadata, models.OrganizationMetadata
@@ -4419,6 +4512,7 @@ class Orgs(BaseSDK):
             models.OrganizationMetadata, models.OrganizationMetadataTypedDict
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4432,6 +4526,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param metadata:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4450,6 +4545,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrganizationRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrganizationBody(
                 metadata=utils.get_pydantic_model(
                     metadata, models.OrganizationMetadata
@@ -4570,6 +4666,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4581,6 +4678,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4599,6 +4697,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgQuotaRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4698,6 +4797,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4709,6 +4809,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4727,6 +4828,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgQuotaRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4826,6 +4928,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         quota_enabled: Optional[bool] = None,
         quota_period: Optional[models.QuotaPeriodRequest] = None,
         quota_max: Optional[int] = None,
@@ -4840,6 +4943,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param quota_enabled:
         :param quota_period:
         :param quota_max:
@@ -4861,6 +4965,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgQuotaRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgQuotaRequestBody(
                 quota_enabled=quota_enabled,
                 quota_period=quota_period,
@@ -4972,6 +5077,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         quota_enabled: Optional[bool] = None,
         quota_period: Optional[models.QuotaPeriodRequest] = None,
         quota_max: Optional[int] = None,
@@ -4986,6 +5092,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param quota_enabled:
         :param quota_period:
         :param quota_max:
@@ -5007,6 +5114,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgQuotaRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgQuotaRequestBody(
                 quota_enabled=quota_enabled,
                 quota_period=quota_period,
@@ -5118,6 +5226,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5129,6 +5238,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5147,6 +5257,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgRateLimitRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -5246,6 +5357,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5257,6 +5369,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5275,6 +5388,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgRateLimitRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -5374,6 +5488,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rate_limit_enabled: Optional[bool] = None,
         rate_limit_time_window: Optional[float] = None,
         rate_limit_max: OptionalNullable[int] = UNSET,
@@ -5388,6 +5503,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rate_limit_enabled:
         :param rate_limit_time_window:
         :param rate_limit_max:
@@ -5409,6 +5525,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgRateLimitRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgRateLimitRequestBody(
                 rate_limit_enabled=rate_limit_enabled,
                 rate_limit_time_window=rate_limit_time_window,
@@ -5520,6 +5637,7 @@ class Orgs(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         rate_limit_enabled: Optional[bool] = None,
         rate_limit_time_window: Optional[float] = None,
         rate_limit_max: OptionalNullable[int] = UNSET,
@@ -5534,6 +5652,7 @@ class Orgs(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param rate_limit_enabled:
         :param rate_limit_time_window:
         :param rate_limit_max:
@@ -5555,6 +5674,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgRateLimitRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgRateLimitRequestBody(
                 rate_limit_enabled=rate_limit_enabled,
                 rate_limit_time_window=rate_limit_time_window,
@@ -5670,6 +5790,7 @@ class Orgs(BaseSDK):
         ],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5682,6 +5803,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5700,6 +5822,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgInboundRulesRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -5804,6 +5927,7 @@ class Orgs(BaseSDK):
         ],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5816,6 +5940,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5834,6 +5959,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgInboundRulesRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -5942,6 +6068,7 @@ class Orgs(BaseSDK):
             Iterable[models.RuleRequest], Iterable[models.RuleRequestTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5956,6 +6083,7 @@ class Orgs(BaseSDK):
         :param enabled:
         :param rules:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5974,6 +6102,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgInboundRulesRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgInboundRulesRequestBody(
                 enabled=enabled,
                 rules=utils.get_pydantic_model(rules, List[models.RuleRequest]),
@@ -6097,6 +6226,7 @@ class Orgs(BaseSDK):
             Iterable[models.RuleRequest], Iterable[models.RuleRequestTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6111,6 +6241,7 @@ class Orgs(BaseSDK):
         :param enabled:
         :param rules:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6129,6 +6260,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgInboundRulesRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgInboundRulesRequestBody(
                 enabled=enabled,
                 rules=utils.get_pydantic_model(rules, List[models.RuleRequest]),
@@ -6247,6 +6379,7 @@ class Orgs(BaseSDK):
         ],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6259,6 +6392,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6277,6 +6411,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgServicedByRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -6380,6 +6515,7 @@ class Orgs(BaseSDK):
         ],
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6392,6 +6528,7 @@ class Orgs(BaseSDK):
         :param security:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6410,6 +6547,7 @@ class Orgs(BaseSDK):
         request = models.GetOrgServicedByRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -6515,6 +6653,7 @@ class Orgs(BaseSDK):
         org_id: str,
         serviced_by_org_id: Nullable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6528,6 +6667,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param serviced_by_org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6546,6 +6686,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgServicedByRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgServicedByRequestBody(
                 serviced_by_org_id=serviced_by_org_id,
             ),
@@ -6663,6 +6804,7 @@ class Orgs(BaseSDK):
         org_id: str,
         serviced_by_org_id: Nullable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6676,6 +6818,7 @@ class Orgs(BaseSDK):
         :param org_id:
         :param serviced_by_org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6694,6 +6837,7 @@ class Orgs(BaseSDK):
         request = models.UpdateOrgServicedByRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdateOrgServicedByRequestBody(
                 serviced_by_org_id=serviced_by_org_id,
             ),

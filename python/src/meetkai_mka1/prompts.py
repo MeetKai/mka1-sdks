@@ -15,6 +15,7 @@ class Prompts(BaseSDK):
         name: str,
         template: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -31,6 +32,7 @@ class Prompts(BaseSDK):
         :param name: Human-readable prompt name
         :param template: The prompt template text with {{variable}} placeholders
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description: Detailed description of the prompt
         :param metadata: Custom metadata key-value pairs
         :param retries: Override the default retry configuration for this method
@@ -50,6 +52,7 @@ class Prompts(BaseSDK):
 
         request = models.CreatePromptRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreatePromptRequest(
                 name=name,
                 description=description,
@@ -129,6 +132,7 @@ class Prompts(BaseSDK):
         name: str,
         template: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -145,6 +149,7 @@ class Prompts(BaseSDK):
         :param name: Human-readable prompt name
         :param template: The prompt template text with {{variable}} placeholders
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description: Detailed description of the prompt
         :param metadata: Custom metadata key-value pairs
         :param retries: Override the default retry configuration for this method
@@ -164,6 +169,7 @@ class Prompts(BaseSDK):
 
         request = models.CreatePromptRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreatePromptRequest(
                 name=name,
                 description=description,
@@ -244,6 +250,7 @@ class Prompts(BaseSDK):
         after: Optional[str] = None,
         order: Optional[models.ListPromptsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -259,6 +266,7 @@ class Prompts(BaseSDK):
         :param after:
         :param order: Sort order by creation date
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -279,6 +287,7 @@ class Prompts(BaseSDK):
             after=after,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -350,6 +359,7 @@ class Prompts(BaseSDK):
         after: Optional[str] = None,
         order: Optional[models.ListPromptsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -365,6 +375,7 @@ class Prompts(BaseSDK):
         :param after:
         :param order: Sort order by creation date
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -385,6 +396,7 @@ class Prompts(BaseSDK):
             after=after,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -456,6 +468,7 @@ class Prompts(BaseSDK):
         version: Optional[int] = None,
         variables: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -471,6 +484,7 @@ class Prompts(BaseSDK):
         :param version:
         :param variables:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -491,6 +505,7 @@ class Prompts(BaseSDK):
             version=version,
             variables=variables,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -562,6 +577,7 @@ class Prompts(BaseSDK):
         version: Optional[int] = None,
         variables: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -577,6 +593,7 @@ class Prompts(BaseSDK):
         :param version:
         :param variables:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -597,6 +614,7 @@ class Prompts(BaseSDK):
             version=version,
             variables=variables,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -666,6 +684,7 @@ class Prompts(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         metadata: Optional[Mapping[str, Any]] = None,
@@ -682,6 +701,7 @@ class Prompts(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Updated prompt name
         :param description: Updated description — pass null to clear
         :param metadata: Updated metadata — replaces existing
@@ -703,6 +723,7 @@ class Prompts(BaseSDK):
         request = models.UpdatePromptRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdatePromptRequestBody(
                 name=name,
                 description=description,
@@ -780,6 +801,7 @@ class Prompts(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         metadata: Optional[Mapping[str, Any]] = None,
@@ -796,6 +818,7 @@ class Prompts(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Updated prompt name
         :param description: Updated description — pass null to clear
         :param metadata: Updated metadata — replaces existing
@@ -817,6 +840,7 @@ class Prompts(BaseSDK):
         request = models.UpdatePromptRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.UpdatePromptRequestBody(
                 name=name,
                 description=description,
@@ -894,6 +918,7 @@ class Prompts(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -907,6 +932,7 @@ class Prompts(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -925,6 +951,7 @@ class Prompts(BaseSDK):
         request = models.DeletePromptRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -994,6 +1021,7 @@ class Prompts(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1007,6 +1035,7 @@ class Prompts(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1025,6 +1054,7 @@ class Prompts(BaseSDK):
         request = models.DeletePromptRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1095,6 +1125,7 @@ class Prompts(BaseSDK):
         id: str,
         template: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1109,6 +1140,7 @@ class Prompts(BaseSDK):
         :param id:
         :param template: The prompt template text
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1127,6 +1159,7 @@ class Prompts(BaseSDK):
         request = models.CreatePromptVersionRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreatePromptVersionRequestBody(
                 template=template,
             ),
@@ -1207,6 +1240,7 @@ class Prompts(BaseSDK):
         id: str,
         template: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1221,6 +1255,7 @@ class Prompts(BaseSDK):
         :param id:
         :param template: The prompt template text
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1239,6 +1274,7 @@ class Prompts(BaseSDK):
         request = models.CreatePromptVersionRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreatePromptVersionRequestBody(
                 template=template,
             ),
@@ -1320,6 +1356,7 @@ class Prompts(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListPromptVersionsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1335,6 +1372,7 @@ class Prompts(BaseSDK):
         :param limit:
         :param order: Sort order by version number
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1355,6 +1393,7 @@ class Prompts(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1426,6 +1465,7 @@ class Prompts(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListPromptVersionsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1441,6 +1481,7 @@ class Prompts(BaseSDK):
         :param limit:
         :param order: Sort order by version number
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1461,6 +1502,7 @@ class Prompts(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1531,6 +1573,7 @@ class Prompts(BaseSDK):
         id: str,
         version: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1545,6 +1588,7 @@ class Prompts(BaseSDK):
         :param id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1564,6 +1608,7 @@ class Prompts(BaseSDK):
             id=id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1634,6 +1679,7 @@ class Prompts(BaseSDK):
         id: str,
         version: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1648,6 +1694,7 @@ class Prompts(BaseSDK):
         :param id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1667,6 +1714,7 @@ class Prompts(BaseSDK):
             id=id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1737,6 +1785,7 @@ class Prompts(BaseSDK):
         id: str,
         version: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1751,6 +1800,7 @@ class Prompts(BaseSDK):
         :param id:
         :param version: Version number to rollback to
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1769,6 +1819,7 @@ class Prompts(BaseSDK):
         request = models.RollbackPromptRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.RollbackPromptRequestBody(
                 version=version,
             ),
@@ -1845,6 +1896,7 @@ class Prompts(BaseSDK):
         id: str,
         version: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1859,6 +1911,7 @@ class Prompts(BaseSDK):
         :param id:
         :param version: Version number to rollback to
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1877,6 +1930,7 @@ class Prompts(BaseSDK):
         request = models.RollbackPromptRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.RollbackPromptRequestBody(
                 version=version,
             ),

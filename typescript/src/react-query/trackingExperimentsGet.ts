@@ -107,7 +107,11 @@ export function useTrackingExperimentsGetSuspense(
 export function setTrackingExperimentsGetData(
   client: QueryClient,
   queryKeyBase: [
-    parameters: { experimentId: string; xOnBehalfOf?: string | undefined },
+    parameters: {
+      experimentId: string;
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: TrackingExperimentsGetQueryData,
 ): TrackingExperimentsGetQueryData | undefined {
@@ -119,7 +123,11 @@ export function setTrackingExperimentsGetData(
 export function invalidateTrackingExperimentsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { experimentId: string; xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      experimentId: string;
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

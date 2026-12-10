@@ -100,7 +100,12 @@ export function useDatasetsListGeneratorsSuspense(
 
 export function setDatasetsListGeneratorsData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: DatasetsListGeneratorsQueryData,
 ): DatasetsListGeneratorsQueryData | undefined {
   const key = queryKeyDatasetsListGenerators(...queryKeyBase);
@@ -111,7 +116,10 @@ export function setDatasetsListGeneratorsData(
 export function invalidateDatasetsListGenerators(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

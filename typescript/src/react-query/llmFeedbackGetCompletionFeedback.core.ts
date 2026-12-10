@@ -45,6 +45,7 @@ export function buildLlmFeedbackGetCompletionFeedbackQuery(
   return {
     queryKey: queryKeyLlmFeedbackGetCompletionFeedback(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmFeedbackGetCompletionFeedbackQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildLlmFeedbackGetCompletionFeedbackQuery(
 
 export function queryKeyLlmFeedbackGetCompletionFeedback(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "feedback", "getCompletionFeedback", id, parameters];
 }

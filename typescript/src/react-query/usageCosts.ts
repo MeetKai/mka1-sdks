@@ -101,6 +101,7 @@ export function setUsageCostsData(
       groupBy?: string | undefined;
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: UsageCostsQueryData,
@@ -119,6 +120,7 @@ export function invalidateUsageCosts(
       groupBy?: string | undefined;
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

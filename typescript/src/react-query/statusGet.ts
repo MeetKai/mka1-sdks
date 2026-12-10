@@ -96,7 +96,12 @@ export function useStatusGetSuspense(
 
 export function setStatusGetData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: StatusGetQueryData,
 ): StatusGetQueryData | undefined {
   const key = queryKeyStatusGet(...queryKeyBase);
@@ -107,7 +112,10 @@ export function setStatusGetData(
 export function invalidateStatusGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

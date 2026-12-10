@@ -104,7 +104,7 @@ func main() {
         Input: components.CreateCreateAgentScheduleRequestInputUnionArrayOfCreateAgentScheduleRequestInput(
             []components.CreateAgentScheduleRequestInput{},
         ),
-    }, nil)
+    }, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -132,6 +132,7 @@ func main() {
 | `agentID`                                                                                      | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `body`                                                                                         | [components.CreateAgentScheduleRequest](../../models/components/createagentschedulerequest.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
 | `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
@@ -170,72 +171,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentSchedules.GetAgentSchedule(ctx, "<id>", "<id>", nil)
-    if err != nil {
-        log.Fatal(err)
-    }
-    if res.AgentSchedule != nil {
-        switch res.AgentSchedule.Schedule.Type {
-            case components.AgentScheduleSpecTypeOnce:
-                // res.AgentSchedule.Schedule.AgentScheduleSpecOnce is populated
-            case components.AgentScheduleSpecTypeInterval:
-                // res.AgentSchedule.Schedule.AgentScheduleSpecInterval is populated
-            case components.AgentScheduleSpecTypeCron:
-                // res.AgentSchedule.Schedule.AgentScheduleSpecCron is populated
-            default:
-                // Unknown type - use res.AgentSchedule.Schedule.GetUnknownRaw() for raw JSON
-        }
-
-    }
-}
-```
-
-### Parameters
-
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `agentID`                                                           | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `scheduleID`                                                        | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
-
-### Response
-
-**[*operations.GetAgentScheduleResponse](../../models/operations/getagentscheduleresponse.md), error**
-
-### Errors
-
-| Error Type              | Status Code             | Content Type            |
-| ----------------------- | ----------------------- | ----------------------- |
-| apierrors.ErrorEnvelope | 401, 404                | application/json        |
-| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
-
-## UpdateAgentSchedule
-
-Update an agent schedule
-
-### Example Usage
-
-<!-- UsageSnippet language="go" operationID="updateAgentSchedule" method="post" path="/api/v1/agents/{agent_id}/schedules/{schedule_id}" -->
-```go
-package main
-
-import(
-	"context"
-	mka1 "github.com/MeetKai/mka1-sdks/go"
-	"github.com/MeetKai/mka1-sdks/go/models/components"
-	"log"
-)
-
-func main() {
-    ctx := context.Background()
-
-    s := mka1.New(
-        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
-    )
-
-    res, err := s.AgentSchedules.UpdateAgentSchedule(ctx, "<id>", "<id>", components.UpdateAgentScheduleRequest{}, nil)
+    res, err := s.AgentSchedules.GetAgentSchedule(ctx, "<id>", "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -262,8 +198,76 @@ func main() {
 | `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
 | `agentID`                                                                                      | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `scheduleID`                                                                                   | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
-| `body`                                                                                         | [components.UpdateAgentScheduleRequest](../../models/components/updateagentschedulerequest.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
 | `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.GetAgentScheduleResponse](../../models/operations/getagentscheduleresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 401, 404                | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## UpdateAgentSchedule
+
+Update an agent schedule
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateAgentSchedule" method="post" path="/api/v1/agents/{agent_id}/schedules/{schedule_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentSchedules.UpdateAgentSchedule(ctx, operations.UpdateAgentScheduleRequest{
+        AgentID: "<id>",
+        ScheduleID: "<id>",
+        Body: components.UpdateAgentScheduleRequest{},
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentSchedule != nil {
+        switch res.AgentSchedule.Schedule.Type {
+            case components.AgentScheduleSpecTypeOnce:
+                // res.AgentSchedule.Schedule.AgentScheduleSpecOnce is populated
+            case components.AgentScheduleSpecTypeInterval:
+                // res.AgentSchedule.Schedule.AgentScheduleSpecInterval is populated
+            case components.AgentScheduleSpecTypeCron:
+                // res.AgentSchedule.Schedule.AgentScheduleSpecCron is populated
+            default:
+                // Unknown type - use res.AgentSchedule.Schedule.GetUnknownRaw() for raw JSON
+        }
+
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `request`                                                                                      | [operations.UpdateAgentScheduleRequest](../../models/operations/updateagentschedulerequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
 | `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
@@ -301,7 +305,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentSchedules.DeleteAgentSchedule(ctx, "<id>", "<id>", nil)
+    res, err := s.AgentSchedules.DeleteAgentSchedule(ctx, "<id>", "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -313,13 +317,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `agentID`                                                           | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `scheduleID`                                                        | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `agentID`                                                                                      | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `scheduleID`                                                                                   | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -356,7 +361,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentSchedules.PauseAgentSchedule(ctx, "<id>", "<id>", nil)
+    res, err := s.AgentSchedules.PauseAgentSchedule(ctx, "<id>", "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -378,13 +383,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `agentID`                                                           | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `scheduleID`                                                        | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `agentID`                                                                                      | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `scheduleID`                                                                                   | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 
@@ -421,7 +427,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentSchedules.ResumeAgentSchedule(ctx, "<id>", "<id>", nil)
+    res, err := s.AgentSchedules.ResumeAgentSchedule(ctx, "<id>", "<id>", nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -443,13 +449,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `agentID`                                                           | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `scheduleID`                                                        | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `agentID`                                                                                      | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `scheduleID`                                                                                   | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
 
 ### Response
 

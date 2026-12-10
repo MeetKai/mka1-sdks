@@ -21,6 +21,10 @@ export type GetAgentSecretRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -33,10 +37,12 @@ export const GetAgentSecretRequest$inboundSchema: z.ZodType<
     id: z.string(),
     secret_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "secret_id": "secretId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -45,6 +51,7 @@ export type GetAgentSecretRequest$Outbound = {
   id: string;
   secret_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -57,10 +64,12 @@ export const GetAgentSecretRequest$outboundSchema: z.ZodType<
     id: z.string(),
     secretId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       secretId: "secret_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

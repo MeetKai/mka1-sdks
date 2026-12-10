@@ -50,6 +50,7 @@ export function buildLlmFeedbackGetCompletionFeedbackStatsQuery(
       agentId: request.agentId,
       groupBy: request.groupBy,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmFeedbackGetCompletionFeedbackStatsQueryFn(
       ctx,
@@ -82,6 +83,7 @@ export function queryKeyLlmFeedbackGetCompletionFeedbackStats(
     agentId?: string | undefined;
     groupBy?: operations.QueryParamGroupBy | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

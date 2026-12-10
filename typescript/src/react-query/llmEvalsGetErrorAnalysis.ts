@@ -109,7 +109,10 @@ export function setLlmEvalsGetErrorAnalysisData(
   queryKeyBase: [
     suiteId: string,
     analysisId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmEvalsGetErrorAnalysisQueryData,
 ): LlmEvalsGetErrorAnalysisQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmEvalsGetErrorAnalysis(
     [
       suiteId: string,
       analysisId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

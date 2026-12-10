@@ -110,6 +110,7 @@ export function setAuditExportCaseData(
       format?: operations.QueryParamFormat | undefined;
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AuditExportCaseQueryData,
@@ -128,6 +129,7 @@ export function invalidateAuditExportCase(
         format?: operations.QueryParamFormat | undefined;
         orgId?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

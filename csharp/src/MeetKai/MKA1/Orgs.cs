@@ -35,6 +35,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="AddOrgMemberRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddOrgMemberResponse"/> response envelope when completed.</returns>
@@ -55,6 +56,7 @@ namespace MeetKai.MKA1
             string orgId,
             AddOrgMemberRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -66,14 +68,11 @@ namespace MeetKai.MKA1
         /// Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
         /// </remarks>
         /// <param name="security">A <see cref="ListOrgMembersSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="offset">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListOrgMembersRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOrgMembersResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="orgId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -87,10 +86,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListOrgMembersResponse> ListMembersAsync(
             ListOrgMembersSecurity security,
-            string orgId,
-            string? limit = null,
-            string? offset = null,
-            string? xOnBehalfOf = null,
+            ListOrgMembersRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -135,6 +131,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="InviteOrgMemberRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="InviteOrgMemberResponse"/> response envelope when completed.</returns>
@@ -155,6 +152,7 @@ namespace MeetKai.MKA1
             string orgId,
             InviteOrgMemberRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -166,14 +164,11 @@ namespace MeetKai.MKA1
         /// Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
         /// </remarks>
         /// <param name="security">A <see cref="UpdateOrgMemberSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="memberId">Description not available.</param>
-        /// <param name="body">A <see cref="UpdateOrgMemberRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateOrgMemberRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgMemberResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/>, <paramref name="orgId"/>, <paramref name="memberId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -187,10 +182,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateOrgMemberResponse> UpdateMemberAsync(
             UpdateOrgMemberSecurity security,
-            string orgId,
-            string memberId,
-            UpdateOrgMemberRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateOrgMemberRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -205,6 +197,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="memberId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RemoveOrgMemberResponse"/> response envelope when completed.</returns>
@@ -225,6 +218,7 @@ namespace MeetKai.MKA1
             string orgId,
             string memberId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -238,6 +232,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="ListOrgRolesSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOrgRolesResponse"/> response envelope when completed.</returns>
@@ -257,6 +252,7 @@ namespace MeetKai.MKA1
             ListOrgRolesSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -271,6 +267,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="CreateOrgRoleRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateOrgRoleResponse"/> response envelope when completed.</returns>
@@ -291,6 +288,7 @@ namespace MeetKai.MKA1
             string orgId,
             CreateOrgRoleRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -302,14 +300,11 @@ namespace MeetKai.MKA1
         /// Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
         /// </remarks>
         /// <param name="security">A <see cref="UpdateOrgRoleSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="roleId">Description not available.</param>
-        /// <param name="body">A <see cref="UpdateOrgRoleRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateOrgRoleRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgRoleResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/>, <paramref name="orgId"/>, <paramref name="roleId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -323,10 +318,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateOrgRoleResponse> UpdateRoleAsync(
             UpdateOrgRoleSecurity security,
-            string orgId,
-            string roleId,
-            UpdateOrgRoleRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateOrgRoleRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -341,6 +333,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="roleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteOrgRoleResponse"/> response envelope when completed.</returns>
@@ -361,6 +354,7 @@ namespace MeetKai.MKA1
             string orgId,
             string roleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -372,14 +366,11 @@ namespace MeetKai.MKA1
         /// Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
         /// </remarks>
         /// <param name="security">A <see cref="SetOrgMemberRolesSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="memberId">Description not available.</param>
-        /// <param name="body">A <see cref="SetOrgMemberRolesRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="SetOrgMemberRolesRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SetOrgMemberRolesResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/>, <paramref name="orgId"/>, <paramref name="memberId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -393,10 +384,7 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<SetOrgMemberRolesResponse> SetMemberRolesAsync(
             SetOrgMemberRolesSecurity security,
-            string orgId,
-            string memberId,
-            SetOrgMemberRolesRequestBody body,
-            string? xOnBehalfOf = null,
+            SetOrgMemberRolesRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -410,6 +398,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgMeSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgMeResponse"/> response envelope when completed.</returns>
@@ -429,6 +418,7 @@ namespace MeetKai.MKA1
             GetOrgMeSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -442,6 +432,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetSsoPolicySecurity"/> parameter.</param>
         /// <param name="providerId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSsoPolicyResponse"/> response envelope when completed.</returns>
@@ -461,6 +452,7 @@ namespace MeetKai.MKA1
             GetSsoPolicySecurity security,
             string providerId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -474,6 +466,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="UpdateSsoPolicySecurity"/> parameter.</param>
         /// <param name="body">A <see cref="UpdateSsoPolicyRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateSsoPolicyResponse"/> response envelope when completed.</returns>
@@ -493,6 +486,7 @@ namespace MeetKai.MKA1
             UpdateSsoPolicySecurity security,
             UpdateSsoPolicyRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -506,6 +500,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgByIdSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgByIdResponse"/> response envelope when completed.</returns>
@@ -526,6 +521,7 @@ namespace MeetKai.MKA1
             GetOrgByIdSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -540,6 +536,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateOrganizationBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrganizationResponse"/> response envelope when completed.</returns>
@@ -562,6 +559,7 @@ namespace MeetKai.MKA1
             string orgId,
             UpdateOrganizationBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -574,6 +572,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgQuotaResponse"/> response envelope when completed.</returns>
@@ -592,6 +591,7 @@ namespace MeetKai.MKA1
         public Task<GetOrgQuotaResponse> GetQuotaAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -604,6 +604,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="UpdateOrgQuotaRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -623,6 +624,7 @@ namespace MeetKai.MKA1
         public Task<UpdateOrgQuotaResponse> UpdateQuotaAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             UpdateOrgQuotaRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -636,6 +638,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgRateLimitResponse"/> response envelope when completed.</returns>
@@ -654,6 +657,7 @@ namespace MeetKai.MKA1
         public Task<GetOrgRateLimitResponse> GetRateLimitAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -666,6 +670,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="UpdateOrgRateLimitRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -685,6 +690,7 @@ namespace MeetKai.MKA1
         public Task<UpdateOrgRateLimitResponse> UpdateRateLimitAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             UpdateOrgRateLimitRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -699,6 +705,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgInboundRulesSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgInboundRulesResponse"/> response envelope when completed.</returns>
@@ -718,6 +725,7 @@ namespace MeetKai.MKA1
             GetOrgInboundRulesSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -732,6 +740,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateOrgInboundRulesRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgInboundRulesResponse"/> response envelope when completed.</returns>
@@ -752,6 +761,7 @@ namespace MeetKai.MKA1
             string orgId,
             UpdateOrgInboundRulesRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -765,6 +775,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgServicedBySecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgServicedByResponse"/> response envelope when completed.</returns>
@@ -784,6 +795,7 @@ namespace MeetKai.MKA1
             GetOrgServicedBySecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -798,6 +810,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateOrgServicedByRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgServicedByResponse"/> response envelope when completed.</returns>
@@ -818,6 +831,7 @@ namespace MeetKai.MKA1
             string orgId,
             UpdateOrgServicedByRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -846,6 +860,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="AddOrgMemberRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddOrgMemberResponse"/> response envelope when completed.</returns>
@@ -866,6 +881,7 @@ namespace MeetKai.MKA1
             string orgId,
             AddOrgMemberRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -878,6 +894,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1224,14 +1241,11 @@ namespace MeetKai.MKA1
         /// Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
         /// </remarks>
         /// <param name="security">A <see cref="ListOrgMembersSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="offset">Description not available.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListOrgMembersRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOrgMembersResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="orgId"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -1245,23 +1259,13 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListOrgMembersResponse> ListMembersAsync(
             ListOrgMembersSecurity security,
-            string orgId,
-            string? limit = null,
-            string? offset = null,
-            string? xOnBehalfOf = null,
+            ListOrgMembersRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             if (security == null) throw new ArgumentNullException(nameof(security));
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-
-            var request = new ListOrgMembersRequest() {
-                OrgId = orgId,
-                Limit = limit,
-                Offset = offset,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/members", request, null);
@@ -1914,6 +1918,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="InviteOrgMemberRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="InviteOrgMemberResponse"/> response envelope when completed.</returns>
@@ -1934,6 +1939,7 @@ namespace MeetKai.MKA1
             string orgId,
             InviteOrgMemberRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1946,6 +1952,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2292,14 +2299,11 @@ namespace MeetKai.MKA1
         /// Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
         /// </remarks>
         /// <param name="security">A <see cref="UpdateOrgMemberSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="memberId">Description not available.</param>
-        /// <param name="body">A <see cref="UpdateOrgMemberRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateOrgMemberRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgMemberResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/>, <paramref name="orgId"/>, <paramref name="memberId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -2313,25 +2317,13 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateOrgMemberResponse> UpdateMemberAsync(
             UpdateOrgMemberSecurity security,
-            string orgId,
-            string memberId,
-            UpdateOrgMemberRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateOrgMemberRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             if (security == null) throw new ArgumentNullException(nameof(security));
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-            if (memberId == null) throw new ArgumentNullException(nameof(memberId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new UpdateOrgMemberRequest() {
-                OrgId = orgId,
-                MemberId = memberId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/members/{memberId}", request, null);
@@ -2653,6 +2645,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="memberId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RemoveOrgMemberResponse"/> response envelope when completed.</returns>
@@ -2673,6 +2666,7 @@ namespace MeetKai.MKA1
             string orgId,
             string memberId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2685,6 +2679,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 MemberId = memberId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3000,6 +2995,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="ListOrgRolesSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOrgRolesResponse"/> response envelope when completed.</returns>
@@ -3019,6 +3015,7 @@ namespace MeetKai.MKA1
             ListOrgRolesSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3029,6 +3026,7 @@ namespace MeetKai.MKA1
             var request = new ListOrgRolesRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3345,6 +3343,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="CreateOrgRoleRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateOrgRoleResponse"/> response envelope when completed.</returns>
@@ -3365,6 +3364,7 @@ namespace MeetKai.MKA1
             string orgId,
             CreateOrgRoleRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3377,6 +3377,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3696,14 +3697,11 @@ namespace MeetKai.MKA1
         /// Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
         /// </remarks>
         /// <param name="security">A <see cref="UpdateOrgRoleSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="roleId">Description not available.</param>
-        /// <param name="body">A <see cref="UpdateOrgRoleRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="UpdateOrgRoleRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgRoleResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/>, <paramref name="orgId"/>, <paramref name="roleId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -3717,25 +3715,13 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateOrgRoleResponse> UpdateRoleAsync(
             UpdateOrgRoleSecurity security,
-            string orgId,
-            string roleId,
-            UpdateOrgRoleRequestBody body,
-            string? xOnBehalfOf = null,
+            UpdateOrgRoleRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             if (security == null) throw new ArgumentNullException(nameof(security));
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-            if (roleId == null) throw new ArgumentNullException(nameof(roleId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new UpdateOrgRoleRequest() {
-                OrgId = orgId,
-                RoleId = roleId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/roles/{roleId}", request, null);
@@ -4057,6 +4043,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="roleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteOrgRoleResponse"/> response envelope when completed.</returns>
@@ -4077,6 +4064,7 @@ namespace MeetKai.MKA1
             string orgId,
             string roleId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4089,6 +4077,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 RoleId = roleId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4402,14 +4391,11 @@ namespace MeetKai.MKA1
         /// Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
         /// </remarks>
         /// <param name="security">A <see cref="SetOrgMemberRolesSecurity"/> parameter.</param>
-        /// <param name="orgId">Description not available.</param>
-        /// <param name="memberId">Description not available.</param>
-        /// <param name="body">A <see cref="SetOrgMemberRolesRequestBody"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="SetOrgMemberRolesRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SetOrgMemberRolesResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">One of <paramref name="security"/>, <paramref name="orgId"/>, <paramref name="memberId"/> or <paramref name="body"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="security"/> or <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -4423,25 +4409,13 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<SetOrgMemberRolesResponse> SetMemberRolesAsync(
             SetOrgMemberRolesSecurity security,
-            string orgId,
-            string memberId,
-            SetOrgMemberRolesRequestBody body,
-            string? xOnBehalfOf = null,
+            SetOrgMemberRolesRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             if (security == null) throw new ArgumentNullException(nameof(security));
-            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
-            if (memberId == null) throw new ArgumentNullException(nameof(memberId));
-            if (body == null) throw new ArgumentNullException(nameof(body));
-
-            var request = new SetOrgMemberRolesRequest() {
-                OrgId = orgId,
-                MemberId = memberId,
-                Body = body,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/members/{memberId}/roles", request, null);
@@ -4762,6 +4736,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgMeSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgMeResponse"/> response envelope when completed.</returns>
@@ -4781,6 +4756,7 @@ namespace MeetKai.MKA1
             GetOrgMeSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4791,6 +4767,7 @@ namespace MeetKai.MKA1
             var request = new GetOrgMeRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5106,6 +5083,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetSsoPolicySecurity"/> parameter.</param>
         /// <param name="providerId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSsoPolicyResponse"/> response envelope when completed.</returns>
@@ -5125,6 +5103,7 @@ namespace MeetKai.MKA1
             GetSsoPolicySecurity security,
             string providerId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5135,6 +5114,7 @@ namespace MeetKai.MKA1
             var request = new GetSsoPolicyRequest() {
                 ProviderId = providerId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5450,6 +5430,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="UpdateSsoPolicySecurity"/> parameter.</param>
         /// <param name="body">A <see cref="UpdateSsoPolicyRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateSsoPolicyResponse"/> response envelope when completed.</returns>
@@ -5469,6 +5450,7 @@ namespace MeetKai.MKA1
             UpdateSsoPolicySecurity security,
             UpdateSsoPolicyRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5479,6 +5461,7 @@ namespace MeetKai.MKA1
             var request = new UpdateSsoPolicyRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5800,6 +5783,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgByIdSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgByIdResponse"/> response envelope when completed.</returns>
@@ -5820,6 +5804,7 @@ namespace MeetKai.MKA1
             GetOrgByIdSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5830,6 +5815,7 @@ namespace MeetKai.MKA1
             var request = new GetOrgByIdRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6171,6 +6157,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateOrganizationBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrganizationResponse"/> response envelope when completed.</returns>
@@ -6193,6 +6180,7 @@ namespace MeetKai.MKA1
             string orgId,
             UpdateOrganizationBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6205,6 +6193,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6575,6 +6564,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgQuotaResponse"/> response envelope when completed.</returns>
@@ -6593,6 +6583,7 @@ namespace MeetKai.MKA1
         public async Task<GetOrgQuotaResponse> GetQuotaAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6602,6 +6593,7 @@ namespace MeetKai.MKA1
             var request = new GetOrgQuotaRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6915,6 +6907,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="UpdateOrgQuotaRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -6934,6 +6927,7 @@ namespace MeetKai.MKA1
         public async Task<UpdateOrgQuotaResponse> UpdateQuotaAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             UpdateOrgQuotaRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -6944,6 +6938,7 @@ namespace MeetKai.MKA1
             var request = new UpdateOrgQuotaRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
                 Body = body,
             };
 
@@ -7264,6 +7259,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgRateLimitResponse"/> response envelope when completed.</returns>
@@ -7282,6 +7278,7 @@ namespace MeetKai.MKA1
         public async Task<GetOrgRateLimitResponse> GetRateLimitAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7291,6 +7288,7 @@ namespace MeetKai.MKA1
             var request = new GetOrgRateLimitRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -7604,6 +7602,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="UpdateOrgRateLimitRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -7623,6 +7622,7 @@ namespace MeetKai.MKA1
         public async Task<UpdateOrgRateLimitResponse> UpdateRateLimitAsync(
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             UpdateOrgRateLimitRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -7633,6 +7633,7 @@ namespace MeetKai.MKA1
             var request = new UpdateOrgRateLimitRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
                 Body = body,
             };
 
@@ -7954,6 +7955,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgInboundRulesSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgInboundRulesResponse"/> response envelope when completed.</returns>
@@ -7973,6 +7975,7 @@ namespace MeetKai.MKA1
             GetOrgInboundRulesSecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7983,6 +7986,7 @@ namespace MeetKai.MKA1
             var request = new GetOrgInboundRulesRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -8299,6 +8303,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateOrgInboundRulesRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgInboundRulesResponse"/> response envelope when completed.</returns>
@@ -8319,6 +8324,7 @@ namespace MeetKai.MKA1
             string orgId,
             UpdateOrgInboundRulesRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -8331,6 +8337,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -8652,6 +8659,7 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="GetOrgServicedBySecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOrgServicedByResponse"/> response envelope when completed.</returns>
@@ -8671,6 +8679,7 @@ namespace MeetKai.MKA1
             GetOrgServicedBySecurity security,
             string orgId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -8681,6 +8690,7 @@ namespace MeetKai.MKA1
             var request = new GetOrgServicedByRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -8997,6 +9007,7 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateOrgServicedByRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateOrgServicedByResponse"/> response envelope when completed.</returns>
@@ -9017,6 +9028,7 @@ namespace MeetKai.MKA1
             string orgId,
             UpdateOrgServicedByRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -9029,6 +9041,7 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

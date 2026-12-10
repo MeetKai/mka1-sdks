@@ -109,6 +109,7 @@ export function setLlmEvalsListSuitesData(
       limit?: number | undefined;
       ownedOnly?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListSuitesQueryData,
@@ -126,6 +127,7 @@ export function invalidateLlmEvalsListSuites(
       limit?: number | undefined;
       ownedOnly?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

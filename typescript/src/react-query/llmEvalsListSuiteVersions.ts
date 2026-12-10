@@ -112,6 +112,7 @@ export function setLlmEvalsListSuiteVersionsData(
       after?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListSuiteVersionsQueryData,
@@ -130,6 +131,7 @@ export function invalidateLlmEvalsListSuiteVersions(
         after?: string | undefined;
         limit?: number | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

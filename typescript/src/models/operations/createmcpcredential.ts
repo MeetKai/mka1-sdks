@@ -15,6 +15,10 @@ export type CreateMcpCredentialRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createMcpCredentialRequest: components.CreateMcpCredentialRequest;
 };
 
@@ -27,12 +31,14 @@ export const CreateMcpCredentialRequest$inboundSchema: z.ZodType<
   z.object({
     server_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     CreateMcpCredentialRequest:
       components.CreateMcpCredentialRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "server_id": "serverId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "CreateMcpCredentialRequest": "createMcpCredentialRequest",
     });
   })
@@ -41,6 +47,7 @@ export const CreateMcpCredentialRequest$inboundSchema: z.ZodType<
 export type CreateMcpCredentialRequest$Outbound = {
   server_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateMcpCredentialRequest: components.CreateMcpCredentialRequest$Outbound;
 };
 
@@ -53,12 +60,14 @@ export const CreateMcpCredentialRequest$outboundSchema: z.ZodType<
   z.object({
     serverId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     createMcpCredentialRequest:
       components.CreateMcpCredentialRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       serverId: "server_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       createMcpCredentialRequest: "CreateMcpCredentialRequest",
     });
   })

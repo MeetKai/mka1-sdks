@@ -108,7 +108,10 @@ export function setLlmFilesListPermissionsData(
   client: QueryClient,
   queryKeyBase: [
     fileId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmFilesListPermissionsQueryData,
 ): LlmFilesListPermissionsQueryData | undefined {
@@ -120,7 +123,13 @@ export function setLlmFilesListPermissionsData(
 export function invalidateLlmFilesListPermissions(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [fileId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      fileId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

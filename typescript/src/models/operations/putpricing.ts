@@ -19,6 +19,10 @@ export type PutPricingRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   computePricingUpdate: components.ComputePricingUpdate;
 };
 
@@ -41,12 +45,14 @@ export const PutPricingRequest$inboundSchema: z.ZodType<
     "Idempotency-Key": z.string(),
     "If-Match": z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ComputePricingUpdate: components.ComputePricingUpdate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "Idempotency-Key": "idempotencyKey",
       "If-Match": "ifMatch",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ComputePricingUpdate": "computePricingUpdate",
     });
   })
@@ -56,6 +62,7 @@ export type PutPricingRequest$Outbound = {
   "Idempotency-Key": string;
   "If-Match": string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ComputePricingUpdate: components.ComputePricingUpdate$Outbound;
 };
 
@@ -69,12 +76,14 @@ export const PutPricingRequest$outboundSchema: z.ZodType<
     idempotencyKey: z.string(),
     ifMatch: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     computePricingUpdate: components.ComputePricingUpdate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       idempotencyKey: "Idempotency-Key",
       ifMatch: "If-Match",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       computePricingUpdate: "ComputePricingUpdate",
     });
   })

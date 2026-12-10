@@ -14,6 +14,7 @@ class Experiments(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         tags: Optional[
             Union[Iterable[models.Tag], Iterable[models.TagTypedDict]]
         ] = None,
@@ -30,6 +31,7 @@ class Experiments(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tags:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -48,6 +50,7 @@ class Experiments(BaseSDK):
 
         request = models.TrackingExperimentsCreateRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingExperimentsCreateRequestBody(
                 name=name,
                 tags=utils.get_pydantic_model(tags, Optional[List[models.Tag]]),
@@ -124,6 +127,7 @@ class Experiments(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         tags: Optional[
             Union[Iterable[models.Tag], Iterable[models.TagTypedDict]]
         ] = None,
@@ -140,6 +144,7 @@ class Experiments(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tags:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -158,6 +163,7 @@ class Experiments(BaseSDK):
 
         request = models.TrackingExperimentsCreateRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingExperimentsCreateRequestBody(
                 name=name,
                 tags=utils.get_pydantic_model(tags, Optional[List[models.Tag]]),
@@ -233,6 +239,7 @@ class Experiments(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         max_results: Optional[int] = None,
         filter_: Optional[str] = None,
         order_by: Optional[Iterable[str]] = None,
@@ -250,6 +257,7 @@ class Experiments(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param max_results:
         :param filter_:
         :param order_by:
@@ -272,6 +280,7 @@ class Experiments(BaseSDK):
 
         request = models.TrackingExperimentsSearchRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingExperimentsSearchRequestBody(
                 max_results=max_results,
                 filter_=filter_,
@@ -350,6 +359,7 @@ class Experiments(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         max_results: Optional[int] = None,
         filter_: Optional[str] = None,
         order_by: Optional[Iterable[str]] = None,
@@ -367,6 +377,7 @@ class Experiments(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param max_results:
         :param filter_:
         :param order_by:
@@ -389,6 +400,7 @@ class Experiments(BaseSDK):
 
         request = models.TrackingExperimentsSearchRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingExperimentsSearchRequestBody(
                 max_results=max_results,
                 filter_=filter_,
@@ -468,6 +480,7 @@ class Experiments(BaseSDK):
         *,
         experiment_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -481,6 +494,7 @@ class Experiments(BaseSDK):
 
         :param experiment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -499,6 +513,7 @@ class Experiments(BaseSDK):
         request = models.TrackingExperimentsGetRequest(
             experiment_id=experiment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -564,6 +579,7 @@ class Experiments(BaseSDK):
         *,
         experiment_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -577,6 +593,7 @@ class Experiments(BaseSDK):
 
         :param experiment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -595,6 +612,7 @@ class Experiments(BaseSDK):
         request = models.TrackingExperimentsGetRequest(
             experiment_id=experiment_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -660,6 +678,7 @@ class Experiments(BaseSDK):
         *,
         experiment_name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -673,6 +692,7 @@ class Experiments(BaseSDK):
 
         :param experiment_name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -691,6 +711,7 @@ class Experiments(BaseSDK):
         request = models.TrackingExperimentsGetByNameRequest(
             experiment_name=experiment_name,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -756,6 +777,7 @@ class Experiments(BaseSDK):
         *,
         experiment_name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -769,6 +791,7 @@ class Experiments(BaseSDK):
 
         :param experiment_name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -787,6 +810,7 @@ class Experiments(BaseSDK):
         request = models.TrackingExperimentsGetByNameRequest(
             experiment_name=experiment_name,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -852,6 +876,7 @@ class Experiments(BaseSDK):
         *,
         experiment_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -865,6 +890,7 @@ class Experiments(BaseSDK):
 
         :param experiment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -882,6 +908,7 @@ class Experiments(BaseSDK):
 
         request = models.TrackingExperimentsDeleteRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingExperimentsDeleteRequestBody(
                 experiment_id=experiment_id,
             ),
@@ -957,6 +984,7 @@ class Experiments(BaseSDK):
         *,
         experiment_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -970,6 +998,7 @@ class Experiments(BaseSDK):
 
         :param experiment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -987,6 +1016,7 @@ class Experiments(BaseSDK):
 
         request = models.TrackingExperimentsDeleteRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingExperimentsDeleteRequestBody(
                 experiment_id=experiment_id,
             ),

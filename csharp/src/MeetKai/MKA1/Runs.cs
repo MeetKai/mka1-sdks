@@ -34,6 +34,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsCreateRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsCreateResponse"/> response envelope when completed.</returns>
@@ -45,6 +46,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsCreateResponse> CreateAsync(
             TrackingRunsCreateRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -58,6 +60,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsGetResponse"/> response envelope when completed.</returns>
@@ -69,6 +72,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsGetResponse> GetAsync(
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -82,6 +86,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsSearchRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsSearchResponse"/> response envelope when completed.</returns>
@@ -93,6 +98,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsSearchResponse> SearchAsync(
             TrackingRunsSearchRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -106,6 +112,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsUpdateRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsUpdateResponse"/> response envelope when completed.</returns>
@@ -117,6 +124,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsUpdateResponse> UpdateAsync(
             TrackingRunsUpdateRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -130,6 +138,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsDeleteRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsDeleteResponse"/> response envelope when completed.</returns>
@@ -141,6 +150,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsDeleteResponse> DeleteAsync(
             TrackingRunsDeleteRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -154,6 +164,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsRestoreRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsRestoreResponse"/> response envelope when completed.</returns>
@@ -165,6 +176,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsRestoreResponse> RestoreAsync(
             TrackingRunsRestoreRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -178,6 +190,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogMetricRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogMetricResponse"/> response envelope when completed.</returns>
@@ -189,6 +202,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsLogMetricResponse> LogMetricAsync(
             TrackingRunsLogMetricRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -202,6 +216,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogParameterRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogParameterResponse"/> response envelope when completed.</returns>
@@ -213,6 +228,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsLogParameterResponse> LogParameterAsync(
             TrackingRunsLogParameterRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -226,6 +242,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsSetTagRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsSetTagResponse"/> response envelope when completed.</returns>
@@ -237,6 +254,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsSetTagResponse> SetTagAsync(
             TrackingRunsSetTagRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -250,6 +268,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsDeleteTagRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsDeleteTagResponse"/> response envelope when completed.</returns>
@@ -261,6 +280,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsDeleteTagResponse> DeleteTagAsync(
             TrackingRunsDeleteTagRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -274,6 +294,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogBatchRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogBatchResponse"/> response envelope when completed.</returns>
@@ -285,6 +306,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsLogBatchResponse> LogBatchAsync(
             TrackingRunsLogBatchRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -298,6 +320,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogInputsRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogInputsResponse"/> response envelope when completed.</returns>
@@ -309,6 +332,7 @@ namespace MeetKai.MKA1
         public Task<TrackingRunsLogInputsResponse> LogInputsAsync(
             TrackingRunsLogInputsRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -358,6 +382,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsCreateRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsCreateResponse"/> response envelope when completed.</returns>
@@ -369,6 +394,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsCreateResponse> CreateAsync(
             TrackingRunsCreateRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -378,6 +404,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsCreateRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -523,6 +550,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsGetResponse"/> response envelope when completed.</returns>
@@ -534,6 +562,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsGetResponse> GetAsync(
             string runId,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -543,6 +572,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsGetRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -682,6 +712,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsSearchRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsSearchResponse"/> response envelope when completed.</returns>
@@ -693,6 +724,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsSearchResponse> SearchAsync(
             TrackingRunsSearchRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -702,6 +734,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsSearchRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -847,6 +880,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsUpdateRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsUpdateResponse"/> response envelope when completed.</returns>
@@ -858,6 +892,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsUpdateResponse> UpdateAsync(
             TrackingRunsUpdateRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -867,6 +902,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsUpdateRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1012,6 +1048,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsDeleteRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsDeleteResponse"/> response envelope when completed.</returns>
@@ -1023,6 +1060,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsDeleteResponse> DeleteAsync(
             TrackingRunsDeleteRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1032,6 +1070,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsDeleteRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1177,6 +1216,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsRestoreRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsRestoreResponse"/> response envelope when completed.</returns>
@@ -1188,6 +1228,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsRestoreResponse> RestoreAsync(
             TrackingRunsRestoreRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1197,6 +1238,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsRestoreRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1342,6 +1384,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogMetricRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogMetricResponse"/> response envelope when completed.</returns>
@@ -1353,6 +1396,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsLogMetricResponse> LogMetricAsync(
             TrackingRunsLogMetricRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1362,6 +1406,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsLogMetricRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1507,6 +1552,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogParameterRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogParameterResponse"/> response envelope when completed.</returns>
@@ -1518,6 +1564,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsLogParameterResponse> LogParameterAsync(
             TrackingRunsLogParameterRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1527,6 +1574,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsLogParameterRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1672,6 +1720,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsSetTagRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsSetTagResponse"/> response envelope when completed.</returns>
@@ -1683,6 +1732,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsSetTagResponse> SetTagAsync(
             TrackingRunsSetTagRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1692,6 +1742,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsSetTagRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1837,6 +1888,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsDeleteTagRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsDeleteTagResponse"/> response envelope when completed.</returns>
@@ -1848,6 +1900,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsDeleteTagResponse> DeleteTagAsync(
             TrackingRunsDeleteTagRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1857,6 +1910,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsDeleteTagRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2002,6 +2056,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogBatchRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogBatchResponse"/> response envelope when completed.</returns>
@@ -2013,6 +2068,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsLogBatchResponse> LogBatchAsync(
             TrackingRunsLogBatchRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2022,6 +2078,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsLogBatchRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2167,6 +2224,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingRunsLogInputsRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingRunsLogInputsResponse"/> response envelope when completed.</returns>
@@ -2178,6 +2236,7 @@ namespace MeetKai.MKA1
         public async Task<TrackingRunsLogInputsResponse> LogInputsAsync(
             TrackingRunsLogInputsRequestBody body,
             string? xOnBehalfOf = null,
+            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2187,6 +2246,7 @@ namespace MeetKai.MKA1
             var request = new TrackingRunsLogInputsRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
+                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

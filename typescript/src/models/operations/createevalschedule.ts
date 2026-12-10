@@ -19,6 +19,10 @@ export type CreateEvalScheduleRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   createEvalScheduleRequest: components.CreateEvalScheduleRequest;
 };
 
@@ -155,11 +159,13 @@ export const CreateEvalScheduleRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     CreateEvalScheduleRequest:
       components.CreateEvalScheduleRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "CreateEvalScheduleRequest": "createEvalScheduleRequest",
     });
   })
@@ -167,6 +173,7 @@ export const CreateEvalScheduleRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateEvalScheduleRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   CreateEvalScheduleRequest: components.CreateEvalScheduleRequest$Outbound;
 };
 
@@ -178,11 +185,13 @@ export const CreateEvalScheduleRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     createEvalScheduleRequest:
       components.CreateEvalScheduleRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       createEvalScheduleRequest: "CreateEvalScheduleRequest",
     });
   })

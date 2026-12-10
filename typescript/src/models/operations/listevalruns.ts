@@ -38,6 +38,10 @@ export type ListEvalRunsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 export type ListEvalRunsStop = string | Array<string>;
@@ -215,12 +219,14 @@ export const ListEvalRunsRequest$inboundSchema: z.ZodType<
     suite_version: z.number().int().optional(),
     status: ListEvalRunsQueryParamStatus$inboundSchema.optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "owned_only": "ownedOnly",
       "suite_id": "suiteId",
       "suite_version": "suiteVersion",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -233,6 +239,7 @@ export type ListEvalRunsRequest$Outbound = {
   suite_version?: number | undefined;
   status?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -249,12 +256,14 @@ export const ListEvalRunsRequest$outboundSchema: z.ZodType<
     suiteVersion: z.number().int().optional(),
     status: ListEvalRunsQueryParamStatus$outboundSchema.optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       ownedOnly: "owned_only",
       suiteId: "suite_id",
       suiteVersion: "suite_version",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

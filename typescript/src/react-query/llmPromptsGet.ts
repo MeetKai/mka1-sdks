@@ -103,6 +103,7 @@ export function setLlmPromptsGetData(
       version?: number | undefined;
       variables?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmPromptsGetQueryData,
@@ -121,6 +122,7 @@ export function invalidateLlmPromptsGet(
         version?: number | undefined;
         variables?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

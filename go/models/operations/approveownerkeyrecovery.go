@@ -21,8 +21,10 @@ func (a *ApproveOwnerKeyRecoveryRequestBody) GetToken() *string {
 type ApproveOwnerKeyRecoveryRequestRequest struct {
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                             `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        *ApproveOwnerKeyRecoveryRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                             `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   *ApproveOwnerKeyRecoveryRequestBody `request:"mediaType=application/json"`
 }
 
 func (a ApproveOwnerKeyRecoveryRequestRequest) MarshalJSON() ([]byte, error) {
@@ -48,6 +50,13 @@ func (a *ApproveOwnerKeyRecoveryRequestRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return a.XOnBehalfOf
+}
+
+func (a *ApproveOwnerKeyRecoveryRequestRequest) GetXAppID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.XAppID
 }
 
 func (a *ApproveOwnerKeyRecoveryRequestRequest) GetBody() *ApproveOwnerKeyRecoveryRequestBody {

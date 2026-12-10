@@ -101,6 +101,7 @@ export function setFlagsListData(
       includeArchived?: boolean | undefined;
       projectId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: FlagsListQueryData,
@@ -117,6 +118,7 @@ export function invalidateFlagsList(
       includeArchived?: boolean | undefined;
       projectId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

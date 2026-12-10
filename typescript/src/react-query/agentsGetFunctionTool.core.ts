@@ -44,6 +44,7 @@ export function buildAgentsGetFunctionToolQuery(
   return {
     queryKey: queryKeyAgentsGetFunctionTool(request.toolId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function agentsGetFunctionToolQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildAgentsGetFunctionToolQuery(
 
 export function queryKeyAgentsGetFunctionTool(
   toolId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Agents", "getFunctionTool", toolId, parameters];
 }

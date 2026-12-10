@@ -239,7 +239,8 @@ Add the following server definition to your `claude_desktop_config.json` file:
         "-y", "--package", "@meetkai/mka1",
         "--",
         "mcp", "start",
-        "--bearer-auth", "..."
+        "--bearer-auth", "...",
+        "--app-id", "..."
       ]
     }
   }
@@ -262,7 +263,8 @@ Create a `.cursor/mcp.json` file in your project root with the following content
         "-y", "--package", "@meetkai/mka1",
         "--",
         "mcp", "start",
-        "--bearer-auth", "..."
+        "--bearer-auth", "...",
+        "--app-id", "..."
       ]
     }
   }

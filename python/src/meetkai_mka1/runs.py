@@ -14,6 +14,7 @@ class Runs(BaseSDK):
         *,
         experiment_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         start_time: Optional[int] = None,
         run_name: Optional[str] = None,
         tags: Optional[
@@ -32,6 +33,7 @@ class Runs(BaseSDK):
 
         :param experiment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param start_time:
         :param run_name:
         :param tags:
@@ -52,6 +54,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsCreateRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsCreateRequestBody(
                 experiment_id=experiment_id,
                 start_time=start_time,
@@ -124,6 +127,7 @@ class Runs(BaseSDK):
         *,
         experiment_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         start_time: Optional[int] = None,
         run_name: Optional[str] = None,
         tags: Optional[
@@ -142,6 +146,7 @@ class Runs(BaseSDK):
 
         :param experiment_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param start_time:
         :param run_name:
         :param tags:
@@ -162,6 +167,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsCreateRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsCreateRequestBody(
                 experiment_id=experiment_id,
                 start_time=start_time,
@@ -234,6 +240,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -247,6 +254,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -265,6 +273,7 @@ class Runs(BaseSDK):
         request = models.TrackingRunsGetRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -328,6 +337,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -341,6 +351,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -359,6 +370,7 @@ class Runs(BaseSDK):
         request = models.TrackingRunsGetRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -422,6 +434,7 @@ class Runs(BaseSDK):
         *,
         experiment_ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         filter_: Optional[str] = None,
         max_results: Optional[int] = None,
         order_by: Optional[Iterable[str]] = None,
@@ -440,6 +453,7 @@ class Runs(BaseSDK):
 
         :param experiment_ids:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param filter_:
         :param max_results:
         :param order_by:
@@ -462,6 +476,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsSearchRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsSearchRequestBody(
                 experiment_ids=utils.unmarshal(experiment_ids, List[str]),
                 filter_=filter_,
@@ -536,6 +551,7 @@ class Runs(BaseSDK):
         *,
         experiment_ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         filter_: Optional[str] = None,
         max_results: Optional[int] = None,
         order_by: Optional[Iterable[str]] = None,
@@ -554,6 +570,7 @@ class Runs(BaseSDK):
 
         :param experiment_ids:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param filter_:
         :param max_results:
         :param order_by:
@@ -576,6 +593,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsSearchRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsSearchRequestBody(
                 experiment_ids=utils.unmarshal(experiment_ids, List[str]),
                 filter_=filter_,
@@ -650,6 +668,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         status: Optional[models.TrackingRunsUpdateStatus] = None,
         end_time: Optional[int] = None,
         run_name: Optional[str] = None,
@@ -666,6 +685,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param status:
         :param end_time:
         :param run_name:
@@ -686,6 +706,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsUpdateRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsUpdateRequestBody(
                 run_id=run_id,
                 status=status,
@@ -758,6 +779,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         status: Optional[models.TrackingRunsUpdateStatus] = None,
         end_time: Optional[int] = None,
         run_name: Optional[str] = None,
@@ -774,6 +796,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param status:
         :param end_time:
         :param run_name:
@@ -794,6 +817,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsUpdateRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsUpdateRequestBody(
                 run_id=run_id,
                 status=status,
@@ -866,6 +890,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -879,6 +904,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -896,6 +922,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsDeleteRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsDeleteRequestBody(
                 run_id=run_id,
             ),
@@ -965,6 +992,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -978,6 +1006,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -995,6 +1024,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsDeleteRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsDeleteRequestBody(
                 run_id=run_id,
             ),
@@ -1064,6 +1094,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1077,6 +1108,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1094,6 +1126,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsRestoreRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsRestoreRequestBody(
                 run_id=run_id,
             ),
@@ -1167,6 +1200,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1180,6 +1214,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1197,6 +1232,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsRestoreRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsRestoreRequestBody(
                 run_id=run_id,
             ),
@@ -1273,6 +1309,7 @@ class Runs(BaseSDK):
         value: float,
         timestamp: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         step: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1290,6 +1327,7 @@ class Runs(BaseSDK):
         :param value:
         :param timestamp:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param step:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1308,6 +1346,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogMetricRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogMetricRequestBody(
                 run_id=run_id,
                 key=key,
@@ -1390,6 +1429,7 @@ class Runs(BaseSDK):
         value: float,
         timestamp: int,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         step: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1407,6 +1447,7 @@ class Runs(BaseSDK):
         :param value:
         :param timestamp:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param step:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1425,6 +1466,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogMetricRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogMetricRequestBody(
                 run_id=run_id,
                 key=key,
@@ -1506,6 +1548,7 @@ class Runs(BaseSDK):
         key: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1521,6 +1564,7 @@ class Runs(BaseSDK):
         :param key:
         :param value:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1538,6 +1582,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogParameterRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogParameterRequestBody(
                 run_id=run_id,
                 key=key,
@@ -1617,6 +1662,7 @@ class Runs(BaseSDK):
         key: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1632,6 +1678,7 @@ class Runs(BaseSDK):
         :param key:
         :param value:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1649,6 +1696,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogParameterRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogParameterRequestBody(
                 run_id=run_id,
                 key=key,
@@ -1728,6 +1776,7 @@ class Runs(BaseSDK):
         key: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1743,6 +1792,7 @@ class Runs(BaseSDK):
         :param key:
         :param value:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1760,6 +1810,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsSetTagRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsSetTagRequestBody(
                 run_id=run_id,
                 key=key,
@@ -1833,6 +1884,7 @@ class Runs(BaseSDK):
         key: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1848,6 +1900,7 @@ class Runs(BaseSDK):
         :param key:
         :param value:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1865,6 +1918,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsSetTagRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsSetTagRequestBody(
                 run_id=run_id,
                 key=key,
@@ -1937,6 +1991,7 @@ class Runs(BaseSDK):
         run_id: str,
         key: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1951,6 +2006,7 @@ class Runs(BaseSDK):
         :param run_id:
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1968,6 +2024,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsDeleteTagRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsDeleteTagRequestBody(
                 run_id=run_id,
                 key=key,
@@ -2045,6 +2102,7 @@ class Runs(BaseSDK):
         run_id: str,
         key: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2059,6 +2117,7 @@ class Runs(BaseSDK):
         :param run_id:
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2076,6 +2135,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsDeleteTagRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsDeleteTagRequestBody(
                 run_id=run_id,
                 key=key,
@@ -2152,6 +2212,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         metrics: Optional[
             Union[Iterable[models.Metric], Iterable[models.MetricTypedDict]]
         ] = None,
@@ -2174,6 +2235,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metrics:
         :param params:
         :param tags:
@@ -2194,6 +2256,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogBatchRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogBatchRequestBody(
                 run_id=run_id,
                 metrics=utils.get_pydantic_model(
@@ -2274,6 +2337,7 @@ class Runs(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         metrics: Optional[
             Union[Iterable[models.Metric], Iterable[models.MetricTypedDict]]
         ] = None,
@@ -2296,6 +2360,7 @@ class Runs(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metrics:
         :param params:
         :param tags:
@@ -2316,6 +2381,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogBatchRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogBatchRequestBody(
                 run_id=run_id,
                 metrics=utils.get_pydantic_model(
@@ -2399,6 +2465,7 @@ class Runs(BaseSDK):
             Iterable[models.DatasetInput], Iterable[models.DatasetInputTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2413,6 +2480,7 @@ class Runs(BaseSDK):
         :param run_id:
         :param datasets:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2430,6 +2498,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogInputsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogInputsRequestBody(
                 run_id=run_id,
                 datasets=utils.get_pydantic_model(datasets, List[models.DatasetInput]),
@@ -2509,6 +2578,7 @@ class Runs(BaseSDK):
             Iterable[models.DatasetInput], Iterable[models.DatasetInputTypedDict]
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2523,6 +2593,7 @@ class Runs(BaseSDK):
         :param run_id:
         :param datasets:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2540,6 +2611,7 @@ class Runs(BaseSDK):
 
         request = models.TrackingRunsLogInputsRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.TrackingRunsLogInputsRequestBody(
                 run_id=run_id,
                 datasets=utils.get_pydantic_model(datasets, List[models.DatasetInput]),
@@ -2619,6 +2691,7 @@ class Runs(BaseSDK):
         max_results: Optional[int] = None,
         page_token: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2635,6 +2708,7 @@ class Runs(BaseSDK):
         :param max_results:
         :param page_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2656,6 +2730,7 @@ class Runs(BaseSDK):
             max_results=max_results,
             page_token=page_token,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2724,6 +2799,7 @@ class Runs(BaseSDK):
         max_results: Optional[int] = None,
         page_token: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2740,6 +2816,7 @@ class Runs(BaseSDK):
         :param max_results:
         :param page_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2761,6 +2838,7 @@ class Runs(BaseSDK):
             max_results=max_results,
             page_token=page_token,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

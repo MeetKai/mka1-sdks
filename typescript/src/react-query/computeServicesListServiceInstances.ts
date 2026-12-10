@@ -109,6 +109,7 @@ export function setComputeServicesListServiceInstancesData(
       limit?: number | undefined;
       order?: components.ComputeOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: ComputeServicesListServiceInstancesQueryData,
@@ -132,6 +133,7 @@ export function invalidateComputeServicesListServiceInstances(
         limit?: number | undefined;
         order?: components.ComputeOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

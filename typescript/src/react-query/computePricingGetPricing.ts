@@ -106,7 +106,12 @@ export function useComputePricingGetPricingSuspense(
 
 export function setComputePricingGetPricingData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: ComputePricingGetPricingQueryData,
 ): ComputePricingGetPricingQueryData | undefined {
   const key = queryKeyComputePricingGetPricing(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setComputePricingGetPricingData(
 export function invalidateComputePricingGetPricing(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

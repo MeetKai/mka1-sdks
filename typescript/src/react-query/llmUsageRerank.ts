@@ -112,6 +112,7 @@ export function setLlmUsageRerankData(
       groupBy?: Array<components.RerankGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageRerankQueryData,
@@ -137,6 +138,7 @@ export function invalidateLlmUsageRerank(
       groupBy?: Array<components.RerankGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

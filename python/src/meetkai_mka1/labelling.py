@@ -279,6 +279,7 @@ class Labelling(BaseSDK):
         order: Optional[models.ListLabellingProjectsOrder] = "desc",
         status: Optional[models.ListLabellingProjectsStatus] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -295,6 +296,7 @@ class Labelling(BaseSDK):
         :param order: By creation date. Defaults to 'desc' (newest first).
         :param status: Only projects with this status.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -316,6 +318,7 @@ class Labelling(BaseSDK):
             order=order,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -390,6 +393,7 @@ class Labelling(BaseSDK):
         order: Optional[models.ListLabellingProjectsOrder] = "desc",
         status: Optional[models.ListLabellingProjectsStatus] = None,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -406,6 +410,7 @@ class Labelling(BaseSDK):
         :param order: By creation date. Defaults to 'desc' (newest first).
         :param status: Only projects with this status.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -427,6 +432,7 @@ class Labelling(BaseSDK):
             order=order,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -498,6 +504,7 @@ class Labelling(BaseSDK):
         *,
         project_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -511,6 +518,7 @@ class Labelling(BaseSDK):
 
         :param project_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -529,6 +537,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingProjectRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -598,6 +607,7 @@ class Labelling(BaseSDK):
         *,
         project_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -611,6 +621,7 @@ class Labelling(BaseSDK):
 
         :param project_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -629,6 +640,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingProjectRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -702,6 +714,7 @@ class Labelling(BaseSDK):
             models.AssignLabellingItemsRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -716,6 +729,7 @@ class Labelling(BaseSDK):
         :param project_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -734,6 +748,7 @@ class Labelling(BaseSDK):
         request = models.AssignLabellingItemsRequestRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(body, models.AssignLabellingItemsRequest),
         )
 
@@ -813,6 +828,7 @@ class Labelling(BaseSDK):
             models.AssignLabellingItemsRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -827,6 +843,7 @@ class Labelling(BaseSDK):
         :param project_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -845,6 +862,7 @@ class Labelling(BaseSDK):
         request = models.AssignLabellingItemsRequestRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(body, models.AssignLabellingItemsRequest),
         )
 
@@ -920,6 +938,7 @@ class Labelling(BaseSDK):
         *,
         project_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -933,6 +952,7 @@ class Labelling(BaseSDK):
 
         :param project_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -951,6 +971,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingQueueRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1020,6 +1041,7 @@ class Labelling(BaseSDK):
         *,
         project_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1033,6 +1055,7 @@ class Labelling(BaseSDK):
 
         :param project_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1051,6 +1074,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingQueueRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1120,6 +1144,7 @@ class Labelling(BaseSDK):
         *,
         project_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1133,6 +1158,7 @@ class Labelling(BaseSDK):
 
         :param project_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1151,6 +1177,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingReviewNextRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1220,6 +1247,7 @@ class Labelling(BaseSDK):
         *,
         project_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1233,6 +1261,7 @@ class Labelling(BaseSDK):
 
         :param project_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1251,6 +1280,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingReviewNextRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1321,6 +1351,7 @@ class Labelling(BaseSDK):
         project_id: str,
         format_: models.CreateLabellingExportRequestFormat,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         input_field: Optional[str] = None,
         target: Optional[
             Union[
@@ -1342,6 +1373,7 @@ class Labelling(BaseSDK):
         :param project_id:
         :param format_: Shape of the files the export is built into: 'items' (items with labels), 'eval' (input and target) or 'chat' (a user and an assistant message).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param input_field: For 'eval' and 'chat', where it is required: the item field that is the input, at most 100 characters.
         :param target: Where the target of an 'eval' or 'chat' line comes from: a question's final answer or an item field.
         :param retries: Override the default retry configuration for this method
@@ -1362,6 +1394,7 @@ class Labelling(BaseSDK):
         request = models.CreateLabellingExportRequestRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateLabellingExportRequest(
                 format_=format_,
                 input_field=input_field,
@@ -1442,6 +1475,7 @@ class Labelling(BaseSDK):
         project_id: str,
         format_: models.CreateLabellingExportRequestFormat,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         input_field: Optional[str] = None,
         target: Optional[
             Union[
@@ -1463,6 +1497,7 @@ class Labelling(BaseSDK):
         :param project_id:
         :param format_: Shape of the files the export is built into: 'items' (items with labels), 'eval' (input and target) or 'chat' (a user and an assistant message).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param input_field: For 'eval' and 'chat', where it is required: the item field that is the input, at most 100 characters.
         :param target: Where the target of an 'eval' or 'chat' line comes from: a question's final answer or an item field.
         :param retries: Override the default retry configuration for this method
@@ -1483,6 +1518,7 @@ class Labelling(BaseSDK):
         request = models.CreateLabellingExportRequestRequest(
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.CreateLabellingExportRequest(
                 format_=format_,
                 input_field=input_field,
@@ -1565,6 +1601,7 @@ class Labelling(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListLabellingExportsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1581,6 +1618,7 @@ class Labelling(BaseSDK):
         :param limit:
         :param order: By version. Defaults to 'desc' (newest first).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1602,6 +1640,7 @@ class Labelling(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1676,6 +1715,7 @@ class Labelling(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListLabellingExportsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1692,6 +1732,7 @@ class Labelling(BaseSDK):
         :param limit:
         :param order: By version. Defaults to 'desc' (newest first).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1713,6 +1754,7 @@ class Labelling(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1786,6 +1828,7 @@ class Labelling(BaseSDK):
         after: Optional[str] = None,
         limit: Optional[int] = 100,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1801,6 +1844,7 @@ class Labelling(BaseSDK):
         :param after:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1821,6 +1865,7 @@ class Labelling(BaseSDK):
             after=after,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1894,6 +1939,7 @@ class Labelling(BaseSDK):
         after: Optional[str] = None,
         limit: Optional[int] = 100,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1909,6 +1955,7 @@ class Labelling(BaseSDK):
         :param after:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1929,6 +1976,7 @@ class Labelling(BaseSDK):
             after=after,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2000,6 +2048,7 @@ class Labelling(BaseSDK):
         *,
         export_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2013,6 +2062,7 @@ class Labelling(BaseSDK):
 
         :param export_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2031,6 +2081,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingExportSchemasRequest(
             export_id=export_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2100,6 +2151,7 @@ class Labelling(BaseSDK):
         *,
         export_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2113,6 +2165,7 @@ class Labelling(BaseSDK):
 
         :param export_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2131,6 +2184,7 @@ class Labelling(BaseSDK):
         request = models.GetLabellingExportSchemasRequest(
             export_id=export_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2203,6 +2257,7 @@ class Labelling(BaseSDK):
         branch: str,
         commit_sha: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2219,6 +2274,7 @@ class Labelling(BaseSDK):
         :param branch: The branch committed to, 1 to 255 characters.
         :param commit_sha: The commit that holds the export's files: 40 hexadecimal characters, stored in lower case.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2237,6 +2293,7 @@ class Labelling(BaseSDK):
         request = models.PublishLabellingExportRequestRequest(
             export_id=export_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.PublishLabellingExportRequest(
                 repository=repository,
                 branch=branch,
@@ -2317,6 +2374,7 @@ class Labelling(BaseSDK):
         branch: str,
         commit_sha: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2333,6 +2391,7 @@ class Labelling(BaseSDK):
         :param branch: The branch committed to, 1 to 255 characters.
         :param commit_sha: The commit that holds the export's files: 40 hexadecimal characters, stored in lower case.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2351,6 +2410,7 @@ class Labelling(BaseSDK):
         request = models.PublishLabellingExportRequestRequest(
             export_id=export_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.PublishLabellingExportRequest(
                 repository=repository,
                 branch=branch,
@@ -2429,6 +2489,7 @@ class Labelling(BaseSDK):
         slot_id: str,
         answers: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2443,6 +2504,7 @@ class Labelling(BaseSDK):
         :param slot_id:
         :param answers: The label: answers by question id, checked against the project's current questions (see LabellingAnswers).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2461,6 +2523,7 @@ class Labelling(BaseSDK):
         request = models.SaveLabellingLabelRequestRequest(
             slot_id=slot_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveLabellingLabelRequest(
                 answers=utils.unmarshal(answers, Dict[str, Any]),
             ),
@@ -2537,6 +2600,7 @@ class Labelling(BaseSDK):
         slot_id: str,
         answers: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2551,6 +2615,7 @@ class Labelling(BaseSDK):
         :param slot_id:
         :param answers: The label: answers by question id, checked against the project's current questions (see LabellingAnswers).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2569,6 +2634,7 @@ class Labelling(BaseSDK):
         request = models.SaveLabellingLabelRequestRequest(
             slot_id=slot_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.SaveLabellingLabelRequest(
                 answers=utils.unmarshal(answers, Dict[str, Any]),
             ),
@@ -2644,6 +2710,7 @@ class Labelling(BaseSDK):
         *,
         slot_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2657,6 +2724,7 @@ class Labelling(BaseSDK):
 
         :param slot_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2675,6 +2743,7 @@ class Labelling(BaseSDK):
         request = models.SkipLabellingSlotRequest(
             slot_id=slot_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2744,6 +2813,7 @@ class Labelling(BaseSDK):
         *,
         slot_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2757,6 +2827,7 @@ class Labelling(BaseSDK):
 
         :param slot_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2775,6 +2846,7 @@ class Labelling(BaseSDK):
         request = models.SkipLabellingSlotRequest(
             slot_id=slot_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2845,6 +2917,7 @@ class Labelling(BaseSDK):
         item_id: str,
         reason: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2859,6 +2932,7 @@ class Labelling(BaseSDK):
         :param item_id:
         :param reason: Why the item is excluded, 1 to 500 characters after trimming.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2877,6 +2951,7 @@ class Labelling(BaseSDK):
         request = models.ExcludeLabellingItemRequestRequest(
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ExcludeLabellingItemRequest(
                 reason=reason,
             ),
@@ -2953,6 +3028,7 @@ class Labelling(BaseSDK):
         item_id: str,
         reason: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2967,6 +3043,7 @@ class Labelling(BaseSDK):
         :param item_id:
         :param reason: Why the item is excluded, 1 to 500 characters after trimming.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2985,6 +3062,7 @@ class Labelling(BaseSDK):
         request = models.ExcludeLabellingItemRequestRequest(
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ExcludeLabellingItemRequest(
                 reason=reason,
             ),
@@ -3060,6 +3138,7 @@ class Labelling(BaseSDK):
         *,
         item_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3073,6 +3152,7 @@ class Labelling(BaseSDK):
 
         :param item_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3091,6 +3171,7 @@ class Labelling(BaseSDK):
         request = models.RestoreLabellingItemRequest(
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3160,6 +3241,7 @@ class Labelling(BaseSDK):
         *,
         item_id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3173,6 +3255,7 @@ class Labelling(BaseSDK):
 
         :param item_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3191,6 +3274,7 @@ class Labelling(BaseSDK):
         request = models.RestoreLabellingItemRequest(
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3264,6 +3348,7 @@ class Labelling(BaseSDK):
             models.ReviewLabellingItemRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3278,6 +3363,7 @@ class Labelling(BaseSDK):
         :param item_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3296,6 +3382,7 @@ class Labelling(BaseSDK):
         request = models.ReviewLabellingItemRequestRequest(
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(body, models.ReviewLabellingItemRequest),
         )
 
@@ -3373,6 +3460,7 @@ class Labelling(BaseSDK):
             models.ReviewLabellingItemRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3387,6 +3475,7 @@ class Labelling(BaseSDK):
         :param item_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3405,6 +3494,7 @@ class Labelling(BaseSDK):
         request = models.ReviewLabellingItemRequestRequest(
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=utils.get_pydantic_model(body, models.ReviewLabellingItemRequest),
         )
 

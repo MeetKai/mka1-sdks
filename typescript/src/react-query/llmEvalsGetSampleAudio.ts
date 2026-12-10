@@ -113,6 +113,7 @@ export function setLlmEvalsGetSampleAudioData(
       model?: string | undefined;
       taskId?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsGetSampleAudioQueryData,
@@ -132,6 +133,7 @@ export function invalidateLlmEvalsGetSampleAudio(
         model?: string | undefined;
         taskId?: string | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

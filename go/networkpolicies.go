@@ -36,9 +36,10 @@ func newNetworkPolicies(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *
 // Intersect the authenticated tenant's organization and team hostname allowlists.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *NetworkPolicies) Effective(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEffectiveNetworkPolicyResponse, error) {
+func (s *NetworkPolicies) Effective(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEffectiveNetworkPolicyResponse, error) {
 	request := operations.GetEffectiveNetworkPolicyRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -260,14 +261,7 @@ func (s *NetworkPolicies) Effective(ctx context.Context, xOnBehalfOf *string, op
 // Read the authenticated tenant policy; optional expected IDs reject workspace changes, never select tenancy.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *NetworkPolicies) Get(ctx context.Context, scope operations.GetTenantNetworkPolicyScope, expectedOrganizationID optionalnullable.OptionalNullable[string], expectedTeamID optionalnullable.OptionalNullable[string], xOnBehalfOf *string, opts ...operations.Option) (*operations.GetTenantNetworkPolicyResponse, error) {
-	request := operations.GetTenantNetworkPolicyRequest{
-		Scope:                  scope,
-		ExpectedOrganizationID: expectedOrganizationID,
-		ExpectedTeamID:         expectedTeamID,
-		XOnBehalfOf:            xOnBehalfOf,
-	}
-
+func (s *NetworkPolicies) Get(ctx context.Context, request operations.GetTenantNetworkPolicyRequest, opts ...operations.Option) (*operations.GetTenantNetworkPolicyResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

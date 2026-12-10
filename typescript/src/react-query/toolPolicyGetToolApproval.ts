@@ -108,7 +108,10 @@ export function setToolPolicyGetToolApprovalData(
   client: QueryClient,
   queryKeyBase: [
     approvalId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: ToolPolicyGetToolApprovalQueryData,
 ): ToolPolicyGetToolApprovalQueryData | undefined {
@@ -120,7 +123,13 @@ export function setToolPolicyGetToolApprovalData(
 export function invalidateToolPolicyGetToolApproval(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [approvalId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      approvalId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

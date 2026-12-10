@@ -10,6 +10,8 @@ type DisconnectSandboxConnectorRequest struct {
 	ConnectorKey string `pathParam:"style=simple,explode=false,name=connector_key"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (d *DisconnectSandboxConnectorRequest) GetConnectorKey() string {
@@ -24,6 +26,13 @@ func (d *DisconnectSandboxConnectorRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
+}
+
+func (d *DisconnectSandboxConnectorRequest) GetXAppID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.XAppID
 }
 
 type DisconnectSandboxConnectorResponse struct {

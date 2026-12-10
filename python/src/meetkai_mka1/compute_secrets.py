@@ -16,6 +16,7 @@ class ComputeSecrets(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -28,6 +29,7 @@ class ComputeSecrets(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -47,6 +49,7 @@ class ComputeSecrets(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -119,6 +122,7 @@ class ComputeSecrets(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -131,6 +135,7 @@ class ComputeSecrets(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -150,6 +155,7 @@ class ComputeSecrets(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -222,6 +228,7 @@ class ComputeSecrets(BaseSDK):
         data: Mapping[str, str],
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         expires_at: Optional[datetime] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -235,6 +242,7 @@ class ComputeSecrets(BaseSDK):
         :param data:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_at: When the secret stops resolving for new launches. Must be in the future; omit for no expiry.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -253,6 +261,7 @@ class ComputeSecrets(BaseSDK):
 
         request = models.CreateComputeSecretRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeSecretCreate(
                 data=utils.unmarshal(data, Dict[str, str]),
                 expires_at=expires_at,
@@ -333,6 +342,7 @@ class ComputeSecrets(BaseSDK):
         data: Mapping[str, str],
         name: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         expires_at: Optional[datetime] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -346,6 +356,7 @@ class ComputeSecrets(BaseSDK):
         :param data:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_at: When the secret stops resolving for new launches. Must be in the future; omit for no expiry.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -364,6 +375,7 @@ class ComputeSecrets(BaseSDK):
 
         request = models.CreateComputeSecretRequest(
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeSecretCreate(
                 data=utils.unmarshal(data, Dict[str, str]),
                 expires_at=expires_at,
@@ -443,6 +455,7 @@ class ComputeSecrets(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -454,6 +467,7 @@ class ComputeSecrets(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -472,6 +486,7 @@ class ComputeSecrets(BaseSDK):
         request = models.DeleteComputeSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -543,6 +558,7 @@ class ComputeSecrets(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -554,6 +570,7 @@ class ComputeSecrets(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -572,6 +589,7 @@ class ComputeSecrets(BaseSDK):
         request = models.DeleteComputeSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -643,6 +661,7 @@ class ComputeSecrets(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -654,6 +673,7 @@ class ComputeSecrets(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -672,6 +692,7 @@ class ComputeSecrets(BaseSDK):
         request = models.GetComputeSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -743,6 +764,7 @@ class ComputeSecrets(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -754,6 +776,7 @@ class ComputeSecrets(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -772,6 +795,7 @@ class ComputeSecrets(BaseSDK):
         request = models.GetComputeSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -844,6 +868,7 @@ class ComputeSecrets(BaseSDK):
         id: str,
         data: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         expires_at: Optional[datetime] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -859,6 +884,7 @@ class ComputeSecrets(BaseSDK):
         :param id:
         :param data:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_at: When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -878,6 +904,7 @@ class ComputeSecrets(BaseSDK):
         request = models.RotateComputeSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeSecretRotate(
                 data=utils.unmarshal(data, Dict[str, str]),
                 expires_at=expires_at,
@@ -957,6 +984,7 @@ class ComputeSecrets(BaseSDK):
         id: str,
         data: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
+        x_app_id: Optional[str] = None,
         expires_at: Optional[datetime] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -972,6 +1000,7 @@ class ComputeSecrets(BaseSDK):
         :param id:
         :param data:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_at: When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -991,6 +1020,7 @@ class ComputeSecrets(BaseSDK):
         request = models.RotateComputeSecretRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
+            x_app_id=x_app_id,
             body=models.ComputeSecretRotate(
                 data=utils.unmarshal(data, Dict[str, str]),
                 expires_at=expires_at,

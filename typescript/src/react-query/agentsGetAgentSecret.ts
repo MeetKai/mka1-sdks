@@ -111,7 +111,10 @@ export function setAgentsGetAgentSecretData(
   queryKeyBase: [
     id: string,
     secretId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AgentsGetAgentSecretQueryData,
 ): AgentsGetAgentSecretQueryData | undefined {
@@ -126,7 +129,10 @@ export function invalidateAgentsGetAgentSecret(
     [
       id: string,
       secretId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -49,6 +49,7 @@ export function buildFlagsEnvironmentsEvaluateQuery(
     queryKey: queryKeyFlagsEnvironmentsEvaluate(request.env, {
       identity: request.identity,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function flagsEnvironmentsEvaluateQueryFn(
       ctx,
@@ -79,6 +80,7 @@ export function queryKeyFlagsEnvironmentsEvaluate(
   parameters: {
     identity?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "environments", "evaluate", env, parameters];

@@ -43,6 +43,7 @@ export function buildComputePricingGetPricingQuery(
   return {
     queryKey: queryKeyComputePricingGetPricing({
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computePricingGetPricingQueryFn(
       ctx,
@@ -68,7 +69,7 @@ export function buildComputePricingGetPricingQuery(
 }
 
 export function queryKeyComputePricingGetPricing(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Pricing", "getPricing", parameters];
 }

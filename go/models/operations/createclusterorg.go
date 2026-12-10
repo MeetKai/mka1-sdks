@@ -50,8 +50,10 @@ func (c *CreateClusterOrgRequestBody) GetOrgSlug() string {
 
 type CreateClusterOrgRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                     `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        CreateClusterOrgRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                     `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   CreateClusterOrgRequestBody `request:"mediaType=application/json"`
 }
 
 func (c *CreateClusterOrgRequest) GetXOnBehalfOf() *string {
@@ -59,6 +61,13 @@ func (c *CreateClusterOrgRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
+}
+
+func (c *CreateClusterOrgRequest) GetXAppID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.XAppID
 }
 
 func (c *CreateClusterOrgRequest) GetBody() CreateClusterOrgRequestBody {

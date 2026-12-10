@@ -106,7 +106,12 @@ export function useToolPolicyCountToolApprovalsSuspense(
 
 export function setToolPolicyCountToolApprovalsData(
   client: QueryClient,
-  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
+  queryKeyBase: [
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
+  ],
   data: ToolPolicyCountToolApprovalsQueryData,
 ): ToolPolicyCountToolApprovalsQueryData | undefined {
   const key = queryKeyToolPolicyCountToolApprovals(...queryKeyBase);
@@ -117,7 +122,10 @@ export function setToolPolicyCountToolApprovalsData(
 export function invalidateToolPolicyCountToolApprovals(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: { xOnBehalfOf?: string | undefined }]
+    [parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

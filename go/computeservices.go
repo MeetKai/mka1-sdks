@@ -34,14 +34,7 @@ func newComputeServices(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *
 // ListServices - List services
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeServices) ListServices(ctx context.Context, state *components.ComputeResourceState, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListServicesResponse, error) {
-	request := operations.ListServicesRequest{
-		State:       state,
-		Cursor:      cursor,
-		Limit:       limit,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *ComputeServices) ListServices(ctx context.Context, request operations.ListServicesRequest, opts ...operations.Option) (*operations.ListServicesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -279,10 +272,11 @@ func (s *ComputeServices) ListServices(ctx context.Context, state *components.Co
 // CreateService - Create a service
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeServices) CreateService(ctx context.Context, idempotencyKey string, body components.ComputeResourceCreate, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateServiceResponse, error) {
+func (s *ComputeServices) CreateService(ctx context.Context, idempotencyKey string, body components.ComputeResourceCreate, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateServiceResponse, error) {
 	request := operations.CreateServiceRequest{
 		IdempotencyKey: idempotencyKey,
 		XOnBehalfOf:    xOnBehalfOf,
+		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -528,10 +522,11 @@ func (s *ComputeServices) CreateService(ctx context.Context, idempotencyKey stri
 // GetService - Get a service
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeServices) GetService(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetServiceResponse, error) {
+func (s *ComputeServices) GetService(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetServiceResponse, error) {
 	request := operations.GetServiceRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1724,10 +1719,11 @@ func (s *ComputeServices) UpdateServiceScaling(ctx context.Context, request oper
 // TerminateService - Terminate a service
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeServices) TerminateService(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TerminateServiceResponse, error) {
+func (s *ComputeServices) TerminateService(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TerminateServiceResponse, error) {
 	request := operations.TerminateServiceRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -44,6 +44,7 @@ export function buildLlmFilesListPermissionsQuery(
   return {
     queryKey: queryKeyLlmFilesListPermissions(request.fileId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmFilesListPermissionsQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmFilesListPermissionsQuery(
 
 export function queryKeyLlmFilesListPermissions(
   fileId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "files", "listPermissions", fileId, parameters];
 }

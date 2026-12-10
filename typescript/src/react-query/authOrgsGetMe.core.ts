@@ -44,6 +44,7 @@ export function buildAuthOrgsGetMeQuery(
   return {
     queryKey: queryKeyAuthOrgsGetMe(request.orgId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function authOrgsGetMeQueryFn(
       ctx,
@@ -71,7 +72,7 @@ export function buildAuthOrgsGetMeQuery(
 
 export function queryKeyAuthOrgsGetMe(
   orgId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "orgs", "getMe", orgId, parameters];
 }

@@ -52,6 +52,7 @@ export function buildDatasetsListGenerationsQuery(
       cursor: request.cursor,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function datasetsListGenerationsQueryFn(
       ctx,
@@ -89,6 +90,7 @@ export function queryKeyDatasetsListGenerations(
       | operations.ListGenerationsApiV1DatasetsGenerationsGetQueryParamOrder
       | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "datasets", "listGenerations", parameters];

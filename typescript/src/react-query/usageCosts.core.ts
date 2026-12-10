@@ -45,6 +45,7 @@ export function buildUsageCostsQuery(
       groupBy: request.groupBy,
       orgId: request.orgId,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function usageCostsQueryFn(
       ctx,
@@ -76,6 +77,7 @@ export function queryKeyUsageCosts(
     groupBy?: string | undefined;
     orgId?: string | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "costs", parameters];

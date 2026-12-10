@@ -48,6 +48,7 @@ export function buildComputeJobsListJobEventsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeJobsListJobEventsQueryFn(
       ctx,
@@ -79,6 +80,7 @@ export function queryKeyComputeJobsListJobEvents(
     limit?: number | undefined;
     order?: components.ComputeOrder | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Jobs", "listJobEvents", id, parameters];

@@ -110,6 +110,7 @@ export function setLlmResponsesGetData(
       startingAfter?: number | undefined;
       stream?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmResponsesGetQueryData,
@@ -130,6 +131,7 @@ export function invalidateLlmResponsesGet(
         startingAfter?: number | undefined;
         stream?: boolean | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

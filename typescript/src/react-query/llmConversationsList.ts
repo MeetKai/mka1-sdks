@@ -114,6 +114,7 @@ export function setLlmConversationsListData(
       metadata?: operations.Metadata | undefined;
       search?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmConversationsListQueryData,
@@ -133,6 +134,7 @@ export function invalidateLlmConversationsList(
       metadata?: operations.Metadata | undefined;
       search?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

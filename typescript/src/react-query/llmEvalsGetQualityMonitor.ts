@@ -108,7 +108,10 @@ export function setLlmEvalsGetQualityMonitorData(
   client: QueryClient,
   queryKeyBase: [
     monitorId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmEvalsGetQualityMonitorQueryData,
 ): LlmEvalsGetQualityMonitorQueryData | undefined {
@@ -120,7 +123,13 @@ export function setLlmEvalsGetQualityMonitorData(
 export function invalidateLlmEvalsGetQualityMonitor(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [monitorId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      monitorId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

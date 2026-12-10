@@ -113,6 +113,7 @@ export function setLlmSpeechListTtsHistoryData(
       order?: operations.ListTextToSpeechHistoryQueryParamOrder | undefined;
       model?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmSpeechListTtsHistoryQueryData,
@@ -131,6 +132,7 @@ export function invalidateLlmSpeechListTtsHistory(
       order?: operations.ListTextToSpeechHistoryQueryParamOrder | undefined;
       model?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

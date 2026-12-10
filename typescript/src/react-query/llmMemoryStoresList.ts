@@ -103,6 +103,7 @@ export function setLlmMemoryStoresListData(
       order?: operations.ListMemoryStoresQueryParamOrder | undefined;
       after?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmMemoryStoresListQueryData,
@@ -120,6 +121,7 @@ export function invalidateLlmMemoryStoresList(
       order?: operations.ListMemoryStoresQueryParamOrder | undefined;
       after?: string | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

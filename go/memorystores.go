@@ -35,9 +35,10 @@ func newMemoryStores(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hoo
 // Creates a memory store for persistent agent notes. Stores are private by default and can be shared across the workspace.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) Create(ctx context.Context, body components.CreateMemoryStoreRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateMemoryStoreResponse, error) {
+func (s *MemoryStores) Create(ctx context.Context, body components.CreateMemoryStoreRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateMemoryStoreResponse, error) {
 	request := operations.CreateMemoryStoreRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -266,14 +267,7 @@ func (s *MemoryStores) Create(ctx context.Context, body components.CreateMemoryS
 // List memory stores
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) List(ctx context.Context, limit *int64, order *operations.ListMemoryStoresOrder, after *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListMemoryStoresResponse, error) {
-	request := operations.ListMemoryStoresRequest{
-		Limit:       limit,
-		Order:       order,
-		After:       after,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *MemoryStores) List(ctx context.Context, request operations.ListMemoryStoresRequest, opts ...operations.Option) (*operations.ListMemoryStoresResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -496,10 +490,11 @@ func (s *MemoryStores) List(ctx context.Context, limit *int64, order *operations
 // Get - Retrieve memory store
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) Get(ctx context.Context, memoryStoreID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetMemoryStoreResponse, error) {
+func (s *MemoryStores) Get(ctx context.Context, memoryStoreID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetMemoryStoreResponse, error) {
 	request := operations.GetMemoryStoreRequest{
 		MemoryStoreID: memoryStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -720,10 +715,11 @@ func (s *MemoryStores) Get(ctx context.Context, memoryStoreID string, xOnBehalfO
 // Update memory store
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) Update(ctx context.Context, memoryStoreID string, body components.UpdateMemoryStoreRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateMemoryStoreResponse, error) {
+func (s *MemoryStores) Update(ctx context.Context, memoryStoreID string, body components.UpdateMemoryStoreRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateMemoryStoreResponse, error) {
 	request := operations.UpdateMemoryStoreRequest{
 		MemoryStoreID: memoryStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -952,10 +948,11 @@ func (s *MemoryStores) Update(ctx context.Context, memoryStoreID string, body co
 // Delete memory store
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) Delete(ctx context.Context, memoryStoreID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteMemoryStoreResponse, error) {
+func (s *MemoryStores) Delete(ctx context.Context, memoryStoreID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteMemoryStoreResponse, error) {
 	request := operations.DeleteMemoryStoreRequest{
 		MemoryStoreID: memoryStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -1176,10 +1173,11 @@ func (s *MemoryStores) Delete(ctx context.Context, memoryStoreID string, xOnBeha
 // CreateEntry - Create memory entry
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) CreateEntry(ctx context.Context, memoryStoreID string, body components.CreateMemoryEntryRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateMemoryEntryResponse, error) {
+func (s *MemoryStores) CreateEntry(ctx context.Context, memoryStoreID string, body components.CreateMemoryEntryRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateMemoryEntryResponse, error) {
 	request := operations.CreateMemoryEntryRequest{
 		MemoryStoreID: memoryStoreID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -1631,11 +1629,12 @@ func (s *MemoryStores) ListEntries(ctx context.Context, request operations.ListM
 // GetEntry - Retrieve memory entry
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) GetEntry(ctx context.Context, memoryStoreID string, entryID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetMemoryEntryResponse, error) {
+func (s *MemoryStores) GetEntry(ctx context.Context, memoryStoreID string, entryID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetMemoryEntryResponse, error) {
 	request := operations.GetMemoryEntryRequest{
 		MemoryStoreID: memoryStoreID,
 		EntryID:       entryID,
 		XOnBehalfOf:   xOnBehalfOf,
+		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -1856,14 +1855,7 @@ func (s *MemoryStores) GetEntry(ctx context.Context, memoryStoreID string, entry
 // UpdateEntry - Update memory entry
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *MemoryStores) UpdateEntry(ctx context.Context, memoryStoreID string, entryID string, body components.UpdateMemoryEntryRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateMemoryEntryResponse, error) {
-	request := operations.UpdateMemoryEntryRequest{
-		MemoryStoreID: memoryStoreID,
-		EntryID:       entryID,
-		XOnBehalfOf:   xOnBehalfOf,
-		Body:          body,
-	}
-
+func (s *MemoryStores) UpdateEntry(ctx context.Context, request operations.UpdateMemoryEntryRequest, opts ...operations.Option) (*operations.UpdateMemoryEntryResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

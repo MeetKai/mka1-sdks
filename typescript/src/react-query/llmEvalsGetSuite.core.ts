@@ -44,6 +44,7 @@ export function buildLlmEvalsGetSuiteQuery(
   return {
     queryKey: queryKeyLlmEvalsGetSuite(request.suiteId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsGetSuiteQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmEvalsGetSuiteQuery(
 
 export function queryKeyLlmEvalsGetSuite(
   suiteId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "getSuite", suiteId, parameters];
 }

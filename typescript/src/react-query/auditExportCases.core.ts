@@ -61,6 +61,7 @@ export function buildAuditExportCasesQuery(
       guardrailTriggered: request.guardrailTriggered,
       reviewRequired: request.reviewRequired,
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function auditExportCasesQueryFn(
       ctx,
@@ -103,6 +104,7 @@ export function queryKeyAuditExportCases(
     guardrailTriggered?: string | undefined;
     reviewRequired?: operations.ReviewRequired | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "exportCases", parameters];

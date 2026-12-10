@@ -35,11 +35,12 @@ func newOrgExports(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks
 // Returns at most the 50 newest exports. A cluster admin may name another organization with orgId and also sees the exports cluster admins requested.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *OrgExports) List(ctx context.Context, orgID *string, scope *components.GdprExportScope, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListOrgExportsResponse, error) {
+func (s *OrgExports) List(ctx context.Context, orgID *string, scope *components.GdprExportScope, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListOrgExportsResponse, error) {
 	request := operations.ListOrgExportsRequest{
 		OrgID:       orgID,
 		Scope:       scope,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -325,11 +326,12 @@ func (s *OrgExports) List(ctx context.Context, orgID *string, scope *components.
 // A cluster admin may name another organization with orgId, or export every organization with scope=cluster: one archive with a folder per organization. The completion email then goes to the cluster admins.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *OrgExports) Create(ctx context.Context, orgID *string, scope *components.GdprExportScope, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateOrgExportResponse, error) {
+func (s *OrgExports) Create(ctx context.Context, orgID *string, scope *components.GdprExportScope, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateOrgExportResponse, error) {
 	request := operations.CreateOrgExportRequest{
 		OrgID:       orgID,
 		Scope:       scope,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -616,14 +618,7 @@ func (s *OrgExports) Create(ctx context.Context, orgID *string, scope *component
 // Get - Read one export
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *OrgExports) Get(ctx context.Context, id string, orgID *string, scope *components.GdprExportScope, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgExportResponse, error) {
-	request := operations.GetOrgExportRequest{
-		ID:          id,
-		OrgID:       orgID,
-		Scope:       scope,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *OrgExports) Get(ctx context.Context, request operations.GetOrgExportRequest, opts ...operations.Option) (*operations.GetOrgExportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -908,14 +903,7 @@ func (s *OrgExports) Get(ctx context.Context, id string, orgID *string, scope *c
 // Download a completed export's archive
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *OrgExports) Download(ctx context.Context, id string, orgID *string, scope *components.GdprExportScope, xOnBehalfOf *string, opts ...operations.Option) (*operations.DownloadOrgExportResponse, error) {
-	request := operations.DownloadOrgExportRequest{
-		ID:          id,
-		OrgID:       orgID,
-		Scope:       scope,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *OrgExports) Download(ctx context.Context, request operations.DownloadOrgExportRequest, opts ...operations.Option) (*operations.DownloadOrgExportResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

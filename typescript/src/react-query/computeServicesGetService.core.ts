@@ -43,6 +43,7 @@ export function buildComputeServicesGetServiceQuery(
   return {
     queryKey: queryKeyComputeServicesGetService(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function computeServicesGetServiceQueryFn(
       ctx,
@@ -69,7 +70,7 @@ export function buildComputeServicesGetServiceQuery(
 
 export function queryKeyComputeServicesGetService(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Services", "getService", id, parameters];
 }

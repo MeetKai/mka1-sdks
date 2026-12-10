@@ -33,6 +33,7 @@ namespace MeetKai.MKA1
         public ISDKHttpClient Client;
         public string ServerUrl;
         public int ServerIndex;
+        public string? AppId;
         public string UserAgent;
         public Func<MeetKai.MKA1.Types.Components.Security>? SecuritySource;
         public SDKHooks Hooks;
@@ -46,7 +47,8 @@ namespace MeetKai.MKA1
             Client = client ?? new SDKHttpClient();
             ServerUrl = "";
             ServerIndex = 0;
-            UserAgent = "speakeasy-sdk/csharp 0.24.0 2.970.2 1.1.0 MeetKai.MKA1";
+            AppId = null;
+            UserAgent = "speakeasy-sdk/csharp 0.25.0 2.970.2 1.1.0 MeetKai.MKA1";
             SecuritySource = null;
             Hooks = new SDKHooks();
             RetryConfig = null;

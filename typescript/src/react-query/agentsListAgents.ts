@@ -106,6 +106,7 @@ export function setAgentsListAgentsData(
       deleted?: boolean | undefined;
       limit?: number | undefined;
       order?: operations.ListAgentsQueryParamOrder | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: AgentsListAgentsQueryData,
@@ -124,6 +125,7 @@ export function invalidateAgentsListAgents(
       deleted?: boolean | undefined;
       limit?: number | undefined;
       order?: operations.ListAgentsQueryParamOrder | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

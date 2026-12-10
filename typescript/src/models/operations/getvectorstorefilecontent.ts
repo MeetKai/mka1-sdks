@@ -15,6 +15,10 @@ export type GetVectorStoreFileContentRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -27,11 +31,13 @@ export const GetVectorStoreFileContentRequest$inboundSchema: z.ZodType<
     vector_store_id: z.string(),
     file_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "vector_store_id": "vectorStoreId",
       "file_id": "fileId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -40,6 +46,7 @@ export type GetVectorStoreFileContentRequest$Outbound = {
   vector_store_id: string;
   file_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -52,11 +59,13 @@ export const GetVectorStoreFileContentRequest$outboundSchema: z.ZodType<
     vectorStoreId: z.string(),
     fileId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       vectorStoreId: "vector_store_id",
       fileId: "file_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

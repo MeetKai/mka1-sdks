@@ -109,7 +109,10 @@ export function setLlmConversationsGetPermissionData(
   queryKeyBase: [
     conversationId: string,
     userId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: LlmConversationsGetPermissionQueryData,
 ): LlmConversationsGetPermissionQueryData | undefined {
@@ -124,7 +127,10 @@ export function invalidateLlmConversationsGetPermission(
     [
       conversationId: string,
       userId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -40,7 +40,10 @@ export function buildStatusGetQuery(
   queryFn: (context: QueryFunctionContext) => Promise<StatusGetQueryData>;
 } {
   return {
-    queryKey: queryKeyStatusGet({ xOnBehalfOf: request.xOnBehalfOf }),
+    queryKey: queryKeyStatusGet({
+      xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
+    }),
     queryFn: async function statusGetQueryFn(ctx): Promise<StatusGetQueryData> {
       const sig = combineSignals(
         ctx.signal,
@@ -63,7 +66,7 @@ export function buildStatusGetQuery(
 }
 
 export function queryKeyStatusGet(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "status", "get", parameters];
 }

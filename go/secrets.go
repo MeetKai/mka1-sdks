@@ -35,9 +35,10 @@ func newSecrets(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Stores an encrypted, user-owned secret bound to an exact DNS hostname for HTTPS egress-proxy injection in Shell and tool runs. The secret value is write-only and never returned after creation.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Secrets) Create(ctx context.Context, body components.CreateSecretRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSecretResponse, error) {
+func (s *Secrets) Create(ctx context.Context, body components.CreateSecretRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSecretResponse, error) {
 	request := operations.CreateSecretRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -491,10 +492,11 @@ func (s *Secrets) List(ctx context.Context, request operations.ListSecretsReques
 // Returns metadata and a masked preview for a user-owned secret.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Secrets) Get(ctx context.Context, secretID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSecretResponse, error) {
+func (s *Secrets) Get(ctx context.Context, secretID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSecretResponse, error) {
 	request := operations.GetSecretRequest{
 		SecretID:    secretID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -716,10 +718,11 @@ func (s *Secrets) Get(ctx context.Context, secretID string, xOnBehalfOf *string,
 // Partially updates a user-owned secret's metadata, bound domain, expiration, or rotates its encrypted value. Omit value to keep the existing secret value.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Secrets) Update(ctx context.Context, secretID string, body components.UpdateSecretRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateSecretResponse, error) {
+func (s *Secrets) Update(ctx context.Context, secretID string, body components.UpdateSecretRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateSecretResponse, error) {
 	request := operations.UpdateSecretRequest{
 		SecretID:    secretID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -949,10 +952,11 @@ func (s *Secrets) Update(ctx context.Context, secretID string, body components.U
 // Permanently deletes a user-owned secret and its encrypted value.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Secrets) Delete(ctx context.Context, secretID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteSecretResponse, error) {
+func (s *Secrets) Delete(ctx context.Context, secretID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteSecretResponse, error) {
 	request := operations.DeleteSecretRequest{
 		SecretID:    secretID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

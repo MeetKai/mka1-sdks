@@ -110,7 +110,10 @@ export function setAuthServiceAccountsListData(
   client: QueryClient,
   queryKeyBase: [
     orgId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AuthServiceAccountsListQueryData,
 ): AuthServiceAccountsListQueryData | undefined {
@@ -122,7 +125,13 @@ export function setAuthServiceAccountsListData(
 export function invalidateAuthServiceAccountsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [orgId: string, parameters: { xOnBehalfOf?: string | undefined }]
+    [
+      orgId: string,
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
+    ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

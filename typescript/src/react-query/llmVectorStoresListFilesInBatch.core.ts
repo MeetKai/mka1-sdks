@@ -53,6 +53,7 @@ export function buildLlmVectorStoresListFilesInBatchQuery(
         before: request.before,
         filter: request.filter,
         xOnBehalfOf: request.xOnBehalfOf,
+        xAppID: request.xAppID,
       },
     ),
     queryFn: async function llmVectorStoresListFilesInBatchQueryFn(
@@ -88,6 +89,7 @@ export function queryKeyLlmVectorStoresListFilesInBatch(
     before?: string | undefined;
     filter?: operations.QueryParamFilter | undefined;
     xOnBehalfOf?: string | undefined;
+    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

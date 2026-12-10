@@ -41,6 +41,10 @@ export type ListEvalSamplesRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -72,6 +76,7 @@ export const ListEvalSamplesRequest$inboundSchema: z.ZodType<
     include_reasoning: z.boolean().default(false),
     sample_index: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "run_id": "runId",
@@ -83,6 +88,7 @@ export const ListEvalSamplesRequest$inboundSchema: z.ZodType<
       "include_reasoning": "includeReasoning",
       "sample_index": "sampleIndex",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
     });
   })
 );
@@ -101,6 +107,7 @@ export type ListEvalSamplesRequest$Outbound = {
   include_reasoning: boolean;
   sample_index?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -131,6 +138,7 @@ export const ListEvalSamplesRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^\\d+(,\\d+)*$",
     }).optional(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       runId: "run_id",
@@ -142,6 +150,7 @@ export const ListEvalSamplesRequest$outboundSchema: z.ZodType<
       includeReasoning: "include_reasoning",
       sampleIndex: "sample_index",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
     });
   })
 );

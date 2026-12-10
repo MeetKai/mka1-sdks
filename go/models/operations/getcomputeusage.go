@@ -18,6 +18,8 @@ type GetComputeUsageRequest struct {
 	Limit        *int64                               `default:"50" queryParam:"style=form,explode=true,name=limit"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g GetComputeUsageRequest) MarshalJSON() ([]byte, error) {
@@ -71,6 +73,13 @@ func (g *GetComputeUsageRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
+}
+
+func (g *GetComputeUsageRequest) GetXAppID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.XAppID
 }
 
 type GetComputeUsageResponse struct {

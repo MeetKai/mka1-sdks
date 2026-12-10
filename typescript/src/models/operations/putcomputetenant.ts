@@ -15,6 +15,10 @@ export type PutComputeTenantRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   computeTenantUpdate: components.ComputeTenantUpdate;
 };
 
@@ -31,11 +35,13 @@ export const PutComputeTenantRequest$inboundSchema: z.ZodType<
   z.object({
     org_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     ComputeTenantUpdate: components.ComputeTenantUpdate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "org_id": "orgId",
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "ComputeTenantUpdate": "computeTenantUpdate",
     });
   })
@@ -44,6 +50,7 @@ export const PutComputeTenantRequest$inboundSchema: z.ZodType<
 export type PutComputeTenantRequest$Outbound = {
   org_id: string;
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   ComputeTenantUpdate: components.ComputeTenantUpdate$Outbound;
 };
 
@@ -56,11 +63,13 @@ export const PutComputeTenantRequest$outboundSchema: z.ZodType<
   z.object({
     orgId: z.string(),
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     computeTenantUpdate: components.ComputeTenantUpdate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       orgId: "org_id",
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       computeTenantUpdate: "ComputeTenantUpdate",
     });
   })

@@ -111,7 +111,10 @@ export function setAuthServiceAccountsGetData(
   queryKeyBase: [
     orgId: string,
     saId: string,
-    parameters: { xOnBehalfOf?: string | undefined },
+    parameters: {
+      xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
+    },
   ],
   data: AuthServiceAccountsGetQueryData,
 ): AuthServiceAccountsGetQueryData | undefined {
@@ -126,7 +129,10 @@ export function invalidateAuthServiceAccountsGet(
     [
       orgId: string,
       saId: string,
-      parameters: { xOnBehalfOf?: string | undefined },
+      parameters: {
+        xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
+      },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -41,8 +41,10 @@ type SetOrgMemberRolesRequest struct {
 	OrgID    string `pathParam:"style=simple,explode=false,name=orgId"`
 	MemberID string `pathParam:"style=simple,explode=false,name=memberId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string                      `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	Body        SetOrgMemberRolesRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	XAppID *string                      `header:"style=simple,explode=false,name=X-App-ID"`
+	Body   SetOrgMemberRolesRequestBody `request:"mediaType=application/json"`
 }
 
 func (s *SetOrgMemberRolesRequest) GetOrgID() string {
@@ -64,6 +66,13 @@ func (s *SetOrgMemberRolesRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return s.XOnBehalfOf
+}
+
+func (s *SetOrgMemberRolesRequest) GetXAppID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.XAppID
 }
 
 func (s *SetOrgMemberRolesRequest) GetBody() SetOrgMemberRolesRequestBody {

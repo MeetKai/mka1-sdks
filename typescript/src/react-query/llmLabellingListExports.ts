@@ -113,6 +113,7 @@ export function setLlmLabellingListExportsData(
       limit?: number | undefined;
       order?: operations.ListLabellingExportsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmLabellingListExportsQueryData,
@@ -132,6 +133,7 @@ export function invalidateLlmLabellingListExports(
         limit?: number | undefined;
         order?: operations.ListLabellingExportsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
+        xAppID?: string | undefined;
       },
     ]
   >,

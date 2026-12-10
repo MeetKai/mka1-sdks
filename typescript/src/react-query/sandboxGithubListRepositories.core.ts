@@ -44,6 +44,7 @@ export function buildSandboxGithubListRepositoriesQuery(
   return {
     queryKey: queryKeySandboxGithubListRepositories({
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxGithubListRepositoriesQueryFn(
       ctx,
@@ -69,7 +70,7 @@ export function buildSandboxGithubListRepositoriesQuery(
 }
 
 export function queryKeySandboxGithubListRepositories(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "github", "listRepositories", parameters];
 }

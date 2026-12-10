@@ -260,9 +260,10 @@ func (s *ToolPolicy) ListToolApprovals(ctx context.Context, request operations.L
 // The number of tool calls waiting for your decision: what which=pending lists.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ToolPolicy) CountToolApprovals(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.CountToolApprovalsResponse, error) {
+func (s *ToolPolicy) CountToolApprovals(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CountToolApprovalsResponse, error) {
 	request := operations.CountToolApprovalsRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -484,10 +485,11 @@ func (s *ToolPolicy) CountToolApprovals(ctx context.Context, xOnBehalfOf *string
 // Retrieve one held tool call. You can see it when you made the request it belongs to, or when your organization's tool policy named you one of its approvers. Any other approval answers 404.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ToolPolicy) GetToolApproval(ctx context.Context, approvalID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetToolApprovalResponse, error) {
+func (s *ToolPolicy) GetToolApproval(ctx context.Context, approvalID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetToolApprovalResponse, error) {
 	request := operations.GetToolApprovalRequest{
 		ApprovalID:  approvalID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -709,10 +711,11 @@ func (s *ToolPolicy) GetToolApproval(ctx context.Context, approvalID string, xOn
 // Approve or deny a held tool call as one of its approvers. You must be signed in yourself: API keys and calls on behalf of an end user are refused. The decision does not run the tool. The caller that made the request has 24 hours to continue its response with an approval response carrying the same decision, which runs an approved call once. Repeating your own decision returns the approval unchanged; a decision somebody else made, or one that differs from yours, answers 409 tool_approval_already_decided, and an approval past its deadline answers 409 tool_approval_expired.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ToolPolicy) DecideToolApproval(ctx context.Context, approvalID string, body components.ToolApprovalDecisionRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.DecideToolApprovalResponse, error) {
+func (s *ToolPolicy) DecideToolApproval(ctx context.Context, approvalID string, body components.ToolApprovalDecisionRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DecideToolApprovalResponse, error) {
 	request := operations.DecideToolApprovalRequest{
 		ApprovalID:  approvalID,
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -942,9 +945,10 @@ func (s *ToolPolicy) DecideToolApproval(ctx context.Context, approvalID string, 
 // Retrieve your organization's tool policy: the rules that deny tool types, or hold their calls for approval, on every Responses request in the organization, including saved agent runs. When the organization has no policy, rules is empty and updated_at is null.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ToolPolicy) GetToolPolicy(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetToolPolicyResponse, error) {
+func (s *ToolPolicy) GetToolPolicy(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetToolPolicyResponse, error) {
 	request := operations.GetToolPolicyRequest{
 		XOnBehalfOf: xOnBehalfOf,
+		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

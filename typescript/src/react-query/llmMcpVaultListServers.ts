@@ -112,6 +112,7 @@ export function setLlmMcpVaultListServersData(
       after?: string | undefined;
       order?: operations.ListMcpServersQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     },
   ],
   data: LlmMcpVaultListServersQueryData,
@@ -129,6 +130,7 @@ export function invalidateLlmMcpVaultListServers(
       after?: string | undefined;
       order?: operations.ListMcpServersQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
+      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

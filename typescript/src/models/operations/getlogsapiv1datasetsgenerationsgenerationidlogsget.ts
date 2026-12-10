@@ -37,6 +37,10 @@ export type GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -78,10 +82,12 @@ export const GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetRequest$inboundSc
         GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetQueryParamOrder$inboundSchema
           .default("asc"),
       "X-On-Behalf-Of": z.string().optional(),
+      "X-App-ID": z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         "generation_id": "generationId",
         "X-On-Behalf-Of": "xOnBehalfOf",
+        "X-App-ID": "xAppID",
       });
     })
   );
@@ -94,6 +100,7 @@ export type GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetRequest$Outbound =
     cursor?: string | null | undefined;
     order: string;
     "X-On-Behalf-Of"?: string | undefined;
+    "X-App-ID"?: string | undefined;
   };
 
 /** @internal */
@@ -112,10 +119,12 @@ export const GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetRequest$outboundS
         GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetQueryParamOrder$outboundSchema
           .default("asc"),
       xOnBehalfOf: z.string().optional(),
+      xAppID: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         generationId: "generation_id",
         xOnBehalfOf: "X-On-Behalf-Of",
+        xAppID: "X-App-ID",
       });
     })
   );

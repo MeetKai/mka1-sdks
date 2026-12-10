@@ -18,6 +18,10 @@ export type CreateVectorStoreConnectorRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
+  /**
+   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+   */
+  xAppID?: string | undefined;
   requestBody:
     | components.VectorStoreConnectorCreateS3
     | components.VectorStoreConnectorCreateSharePoint;
@@ -79,6 +83,7 @@ export const CreateVectorStoreConnectorRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
+    "X-App-ID": z.string().optional(),
     RequestBody: z.union([
       components.VectorStoreConnectorCreateS3$inboundSchema,
       components.VectorStoreConnectorCreateSharePoint$inboundSchema,
@@ -86,6 +91,7 @@ export const CreateVectorStoreConnectorRequest$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
+      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -93,6 +99,7 @@ export const CreateVectorStoreConnectorRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateVectorStoreConnectorRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
+  "X-App-ID"?: string | undefined;
   RequestBody:
     | components.VectorStoreConnectorCreateS3$Outbound
     | components.VectorStoreConnectorCreateSharePoint$Outbound;
@@ -106,6 +113,7 @@ export const CreateVectorStoreConnectorRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
+    xAppID: z.string().optional(),
     requestBody: z.union([
       components.VectorStoreConnectorCreateS3$outboundSchema,
       components.VectorStoreConnectorCreateSharePoint$outboundSchema,
@@ -113,6 +121,7 @@ export const CreateVectorStoreConnectorRequest$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
+      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

@@ -44,6 +44,7 @@ export function buildLlmMemoryStoresGetQuery(
   return {
     queryKey: queryKeyLlmMemoryStoresGet(request.memoryStoreId, {
       xOnBehalfOf: request.xOnBehalfOf,
+      xAppID: request.xAppID,
     }),
     queryFn: async function llmMemoryStoresGetQueryFn(
       ctx,
@@ -70,7 +71,7 @@ export function buildLlmMemoryStoresGetQuery(
 
 export function queryKeyLlmMemoryStoresGet(
   memoryStoreId: string,
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "memoryStores", "get", memoryStoreId, parameters];
 }
