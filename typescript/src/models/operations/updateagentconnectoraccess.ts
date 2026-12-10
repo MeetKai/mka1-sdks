@@ -6,18 +6,23 @@ import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
+ * The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
  */
 export type Access = {};
 
 export type UpdateAgentConnectorAccessRequestBody = {
   /**
-   * The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
+   * The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
    */
-  access: Access;
+  access?: Access | undefined;
+  /**
+   * A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+   */
+  botSetup?: components.BotSetupSettings | undefined;
 };
 
 export type UpdateAgentConnectorAccessRequest = {
@@ -69,12 +74,18 @@ export const UpdateAgentConnectorAccessRequestBody$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    access: z.lazy(() => Access$inboundSchema),
+    access: z.lazy(() => Access$inboundSchema).optional(),
+    bot_setup: components.BotSetupSettings$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "bot_setup": "botSetup",
+    });
   })
 );
 /** @internal */
 export type UpdateAgentConnectorAccessRequestBody$Outbound = {
-  access: Access$Outbound;
+  access?: Access$Outbound | undefined;
+  bot_setup?: components.BotSetupSettings$Outbound | undefined;
 };
 
 /** @internal */
@@ -84,7 +95,12 @@ export const UpdateAgentConnectorAccessRequestBody$outboundSchema: z.ZodType<
   UpdateAgentConnectorAccessRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    access: z.lazy(() => Access$outboundSchema),
+    access: z.lazy(() => Access$outboundSchema).optional(),
+    botSetup: components.BotSetupSettings$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      botSetup: "bot_setup",
+    });
   })
 );
 

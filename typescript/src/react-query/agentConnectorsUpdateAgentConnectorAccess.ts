@@ -51,7 +51,7 @@ export type AgentConnectorsUpdateAgentConnectorAccessMutationError =
  * Change who a connector answers
  *
  * @remarks
- * Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
+ * Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
  */
 export function useAgentConnectorsUpdateAgentConnectorAccessMutation(
   options?: MutationHookOptions<

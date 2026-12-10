@@ -8,6 +8,12 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  BotSetupSettings,
+  BotSetupSettings$inboundSchema,
+  BotSetupSettings$Outbound,
+  BotSetupSettings$outboundSchema,
+} from "./botsetupsettings.js";
 
 export type Credentials = {
   /**
@@ -24,12 +30,25 @@ export type CreateTelegramAgentConnectorRequestMode = ClosedEnum<
 >;
 
 /**
- * The explicit Telegram chat allowlist permitted to invoke the agent.
+ * The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
  */
 export type CreateTelegramAgentConnectorRequestAccess = {
   mode: CreateTelegramAgentConnectorRequestMode;
   chatIds: Array<number>;
 };
+
+/**
+ * bot_setup makes this bot a setup bot: it never runs the agent itself. Anyone may message it in a private chat to create their own Telegram bot (a managed bot), which is connected to this agent, answers only its owner, and runs as this connector's identity. Turn on bot management for the bot in BotFather first; the connector also enables it with setMySettings.
+ */
+export const CreateTelegramAgentConnectorRequestRole = {
+  BotSetup: "bot_setup",
+} as const;
+/**
+ * bot_setup makes this bot a setup bot: it never runs the agent itself. Anyone may message it in a private chat to create their own Telegram bot (a managed bot), which is connected to this agent, answers only its owner, and runs as this connector's identity. Turn on bot management for the bot in BotFather first; the connector also enables it with setMySettings.
+ */
+export type CreateTelegramAgentConnectorRequestRole = ClosedEnum<
+  typeof CreateTelegramAgentConnectorRequestRole
+>;
 
 /**
  * Telegram connector configuration. Creating or activating a connector always discards pending Telegram updates so events from a previous bot binding cannot be delivered to this agent.
@@ -42,9 +61,17 @@ export type CreateTelegramAgentConnectorRequest = {
   name?: string | undefined;
   credentials: Credentials;
   /**
-   * The explicit Telegram chat allowlist permitted to invoke the agent.
+   * The explicit Telegram chat allowlist permitted to invoke the agent. Required, except for a setup bot (role bot_setup), which must leave it out.
    */
-  access: CreateTelegramAgentConnectorRequestAccess;
+  access?: CreateTelegramAgentConnectorRequestAccess | undefined;
+  /**
+   * bot_setup makes this bot a setup bot: it never runs the agent itself. Anyone may message it in a private chat to create their own Telegram bot (a managed bot), which is connected to this agent, answers only its owner, and runs as this connector's identity. Turn on bot management for the bot in BotFather first; the connector also enables it with setMySettings.
+   */
+  role?: CreateTelegramAgentConnectorRequestRole | undefined;
+  /**
+   * A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+   */
+  botSetup?: BotSetupSettings | undefined;
 };
 
 /** @internal */
@@ -170,6 +197,17 @@ export function createTelegramAgentConnectorRequestAccessFromJSON(
 }
 
 /** @internal */
+export const CreateTelegramAgentConnectorRequestRole$inboundSchema:
+  z.ZodNativeEnum<typeof CreateTelegramAgentConnectorRequestRole> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateTelegramAgentConnectorRequestRole)
+    );
+/** @internal */
+export const CreateTelegramAgentConnectorRequestRole$outboundSchema:
+  z.ZodNativeEnum<typeof CreateTelegramAgentConnectorRequestRole> =
+    CreateTelegramAgentConnectorRequestRole$inboundSchema;
+
+/** @internal */
 export const CreateTelegramAgentConnectorRequest$inboundSchema: z.ZodType<
   CreateTelegramAgentConnectorRequest,
   z.ZodTypeDef,
@@ -181,7 +219,13 @@ export const CreateTelegramAgentConnectorRequest$inboundSchema: z.ZodType<
     credentials: z.lazy(() => Credentials$inboundSchema),
     access: z.lazy(() =>
       CreateTelegramAgentConnectorRequestAccess$inboundSchema
-    ),
+    ).optional(),
+    role: CreateTelegramAgentConnectorRequestRole$inboundSchema.optional(),
+    bot_setup: BotSetupSettings$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "bot_setup": "botSetup",
+    });
   })
 );
 /** @internal */
@@ -189,7 +233,9 @@ export type CreateTelegramAgentConnectorRequest$Outbound = {
   provider: "telegram";
   name?: string | undefined;
   credentials: Credentials$Outbound;
-  access: CreateTelegramAgentConnectorRequestAccess$Outbound;
+  access?: CreateTelegramAgentConnectorRequestAccess$Outbound | undefined;
+  role?: string | undefined;
+  bot_setup?: BotSetupSettings$Outbound | undefined;
 };
 
 /** @internal */
@@ -204,7 +250,13 @@ export const CreateTelegramAgentConnectorRequest$outboundSchema: z.ZodType<
     credentials: z.lazy(() => Credentials$outboundSchema),
     access: z.lazy(() =>
       CreateTelegramAgentConnectorRequestAccess$outboundSchema
-    ),
+    ).optional(),
+    role: CreateTelegramAgentConnectorRequestRole$outboundSchema.optional(),
+    botSetup: BotSetupSettings$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      botSetup: "bot_setup",
+    });
   })
 );
 

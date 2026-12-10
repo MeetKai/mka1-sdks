@@ -80,6 +80,7 @@ export * from "./batcherrors.js";
 export * from "./batchgetfeedbackrequest.js";
 export * from "./batchgetfeedbackresponse.js";
 export * from "./batchobject.js";
+export * from "./botsetupsettings.js";
 export * from "./browsertooldefinition.js";
 export * from "./bucketwidth.js";
 export * from "./builtinevaluatorbackend.js";
