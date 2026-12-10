@@ -45,7 +45,6 @@ export function buildSandboxGetWorkspaceQuery(
     queryKey: queryKeySandboxGetWorkspace(request.sessionId, {
       sessionToken: request.sessionToken,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxGetWorkspaceQueryFn(
       ctx,
@@ -75,7 +74,6 @@ export function queryKeySandboxGetWorkspace(
   parameters: {
     sessionToken?: string | null | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "sandbox", "getWorkspace", sessionId, parameters];

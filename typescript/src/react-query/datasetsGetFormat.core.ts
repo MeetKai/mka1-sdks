@@ -44,7 +44,6 @@ export function buildDatasetsGetFormatQuery(
   return {
     queryKey: queryKeyDatasetsGetFormat(request.formatId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function datasetsGetFormatQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildDatasetsGetFormatQuery(
 
 export function queryKeyDatasetsGetFormat(
   formatId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "datasets", "getFormat", formatId, parameters];
 }

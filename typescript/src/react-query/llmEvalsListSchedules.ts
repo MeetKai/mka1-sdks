@@ -113,7 +113,6 @@ export function setLlmEvalsListSchedulesData(
       suiteId?: string | undefined;
       enabled?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListSchedulesQueryData,
@@ -132,7 +131,6 @@ export function invalidateLlmEvalsListSchedules(
       suiteId?: string | undefined;
       enabled?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -46,7 +46,6 @@ export function buildComputeSecretsListComputeSecretsQuery(
       cursor: request.cursor,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeSecretsListComputeSecretsQueryFn(
       ctx,
@@ -76,7 +75,6 @@ export function queryKeyComputeSecretsListComputeSecrets(
     cursor?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Secrets", "listComputeSecrets", parameters];

@@ -105,10 +105,7 @@ export function setAgentVersionsGetAgentVersionData(
   queryKeyBase: [
     agentId: string,
     version: number,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AgentVersionsGetAgentVersionQueryData,
 ): AgentVersionsGetAgentVersionQueryData | undefined {
@@ -123,10 +120,7 @@ export function invalidateAgentVersionsGetAgentVersion(
     [
       agentId: string,
       version: number,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

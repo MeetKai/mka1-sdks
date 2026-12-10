@@ -48,7 +48,6 @@ export function buildUsageSandboxQuery(
       allOrgs: request.allOrgs,
       orgIds: request.orgIds,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function usageSandboxQueryFn(
       ctx,
@@ -82,7 +81,6 @@ export function queryKeyUsageSandbox(
     allOrgs?: boolean | undefined;
     orgIds?: Array<string> | null | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "sandbox", parameters];

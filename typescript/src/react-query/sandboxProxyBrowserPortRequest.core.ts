@@ -45,11 +45,7 @@ export function buildSandboxProxyBrowserPortRequestQuery(
       request.sessionId,
       request.port,
       request.subpath,
-      {
-        sessionToken: request.sessionToken,
-        xOnBehalfOf: request.xOnBehalfOf,
-        xAppID: request.xAppID,
-      },
+      { sessionToken: request.sessionToken, xOnBehalfOf: request.xOnBehalfOf },
     ),
     queryFn: async function sandboxProxyBrowserPortRequestQueryFn(
       ctx,
@@ -81,7 +77,6 @@ export function queryKeySandboxProxyBrowserPortRequest(
   parameters: {
     sessionToken?: string | null | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

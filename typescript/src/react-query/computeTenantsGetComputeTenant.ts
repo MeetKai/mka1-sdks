@@ -108,10 +108,7 @@ export function setComputeTenantsGetComputeTenantData(
   client: QueryClient,
   queryKeyBase: [
     orgId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: ComputeTenantsGetComputeTenantQueryData,
 ): ComputeTenantsGetComputeTenantQueryData | undefined {
@@ -126,13 +123,7 @@ export function setComputeTenantsGetComputeTenantData(
 export function invalidateComputeTenantsGetComputeTenant(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      orgId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [orgId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

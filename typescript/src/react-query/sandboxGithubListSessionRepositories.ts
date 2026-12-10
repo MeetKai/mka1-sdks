@@ -110,10 +110,7 @@ export function setSandboxGithubListSessionRepositoriesData(
   client: QueryClient,
   queryKeyBase: [
     sessionId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: SandboxGithubListSessionRepositoriesQueryData,
 ): SandboxGithubListSessionRepositoriesQueryData | undefined {
@@ -128,13 +125,7 @@ export function setSandboxGithubListSessionRepositoriesData(
 export function invalidateSandboxGithubListSessionRepositories(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      sessionId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [sessionId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

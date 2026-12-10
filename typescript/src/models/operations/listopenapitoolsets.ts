@@ -28,10 +28,6 @@ export type ListOpenApiToolSetsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -56,11 +52,9 @@ export const ListOpenApiToolSetsRequest$inboundSchema: z.ZodType<
     limit: z.number().int().default(20),
     order: ListOpenApiToolSetsQueryParamOrder$inboundSchema.default("desc"),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -70,7 +64,6 @@ export type ListOpenApiToolSetsRequest$Outbound = {
   limit: number;
   order: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -84,11 +77,9 @@ export const ListOpenApiToolSetsRequest$outboundSchema: z.ZodType<
     limit: z.number().int().default(20),
     order: ListOpenApiToolSetsQueryParamOrder$outboundSchema.default("desc"),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

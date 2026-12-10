@@ -49,7 +49,6 @@ export function buildLlmVectorStoresConnectorsListQuery(
       after: request.after,
       vectorStoreId: request.vectorStoreId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmVectorStoresConnectorsListQueryFn(
       ctx,
@@ -81,7 +80,6 @@ export function queryKeyLlmVectorStoresConnectorsList(
     after?: string | undefined;
     vectorStoreId?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "connectors", "list", parameters];

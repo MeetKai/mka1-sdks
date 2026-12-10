@@ -114,7 +114,6 @@ export function setLlmMcpVaultListCredentialsData(
       order?: operations.ListMcpCredentialsQueryParamOrder | undefined;
       includeRevoked?: operations.IncludeRevoked | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmMcpVaultListCredentialsQueryData,
@@ -135,7 +134,6 @@ export function invalidateLlmMcpVaultListCredentials(
         order?: operations.ListMcpCredentialsQueryParamOrder | undefined;
         includeRevoked?: operations.IncludeRevoked | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

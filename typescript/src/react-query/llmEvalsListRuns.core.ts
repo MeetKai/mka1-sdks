@@ -49,7 +49,6 @@ export function buildLlmEvalsListRunsQuery(
       suiteVersion: request.suiteVersion,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListRunsQueryFn(
       ctx,
@@ -83,7 +82,6 @@ export function queryKeyLlmEvalsListRuns(
     suiteVersion?: number | undefined;
     status?: operations.ListEvalRunsQueryParamStatus | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "listRuns", parameters];

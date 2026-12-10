@@ -19,10 +19,6 @@ export type ImportAgentEvalRunRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   importAgentRunRequest: components.ImportAgentRunRequest;
 };
 
@@ -178,12 +174,10 @@ export const ImportAgentEvalRunRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     ImportAgentRunRequest: components.ImportAgentRunRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "ImportAgentRunRequest": "importAgentRunRequest",
     });
   })
@@ -191,7 +185,6 @@ export const ImportAgentEvalRunRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type ImportAgentEvalRunRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   ImportAgentRunRequest: components.ImportAgentRunRequest$Outbound;
 };
 
@@ -203,12 +196,10 @@ export const ImportAgentEvalRunRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     importAgentRunRequest: components.ImportAgentRunRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       importAgentRunRequest: "ImportAgentRunRequest",
     });
   })

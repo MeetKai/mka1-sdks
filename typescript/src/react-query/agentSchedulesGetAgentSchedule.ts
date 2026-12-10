@@ -105,10 +105,7 @@ export function setAgentSchedulesGetAgentScheduleData(
   queryKeyBase: [
     agentId: string,
     scheduleId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AgentSchedulesGetAgentScheduleQueryData,
 ): AgentSchedulesGetAgentScheduleQueryData | undefined {
@@ -126,10 +123,7 @@ export function invalidateAgentSchedulesGetAgentSchedule(
     [
       agentId: string,
       scheduleId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

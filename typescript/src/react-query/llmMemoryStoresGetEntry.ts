@@ -103,10 +103,7 @@ export function setLlmMemoryStoresGetEntryData(
   queryKeyBase: [
     memoryStoreId: string,
     entryId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmMemoryStoresGetEntryQueryData,
 ): LlmMemoryStoresGetEntryQueryData | undefined {
@@ -121,10 +118,7 @@ export function invalidateLlmMemoryStoresGetEntry(
     [
       memoryStoreId: string,
       entryId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

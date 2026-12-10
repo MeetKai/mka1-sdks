@@ -107,7 +107,6 @@ export function setLlmVectorStoresConnectorsGetRunData(
       itemsLimit?: number | undefined;
       itemsAfter?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresConnectorsGetRunQueryData,
@@ -130,7 +129,6 @@ export function invalidateLlmVectorStoresConnectorsGetRun(
         itemsLimit?: number | undefined;
         itemsAfter?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

@@ -66,7 +66,6 @@ export function buildAuditExportRequestsQuery(
       method: request.method,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function auditExportRequestsQueryFn(
       ctx,
@@ -109,7 +108,6 @@ export function queryKeyAuditExportRequests(
     method?: string | undefined;
     status?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "exportRequests", parameters];

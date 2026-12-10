@@ -47,7 +47,6 @@ export function buildAgentRunsListAgentRunsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function agentRunsListAgentRunsQueryFn(
       ctx,
@@ -79,7 +78,6 @@ export function queryKeyAgentRunsListAgentRuns(
     limit?: number | undefined;
     order?: operations.ListAgentRunsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Agent Runs", "listAgentRuns", agentId, parameters];

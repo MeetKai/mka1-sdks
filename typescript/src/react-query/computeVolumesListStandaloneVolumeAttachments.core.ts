@@ -50,7 +50,6 @@ export function buildComputeVolumesListStandaloneVolumeAttachmentsQuery(
         cursor: request.cursor,
         limit: request.limit,
         xOnBehalfOf: request.xOnBehalfOf,
-        xAppID: request.xAppID,
       },
     ),
     queryFn:
@@ -84,7 +83,6 @@ export function queryKeyComputeVolumesListStandaloneVolumeAttachments(
     cursor?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

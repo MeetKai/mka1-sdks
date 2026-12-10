@@ -125,7 +125,6 @@ export function setAuditExportRequestsData(
       method?: string | undefined;
       status?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AuditExportRequestsQueryData,
@@ -155,7 +154,6 @@ export function invalidateAuditExportRequests(
       method?: string | undefined;
       status?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

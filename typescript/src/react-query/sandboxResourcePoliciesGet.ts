@@ -114,7 +114,6 @@ export function setSandboxResourcePoliciesGetData(
       expectedOrganizationId: string;
       expectedTeamId: string;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SandboxResourcePoliciesGetQueryData,
@@ -133,7 +132,6 @@ export function invalidateSandboxResourcePoliciesGet(
         expectedOrganizationId: string;
         expectedTeamId: string;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

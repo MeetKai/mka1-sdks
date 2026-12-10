@@ -114,7 +114,6 @@ export function setLlmEvalsListQualityMonitorAlertsData(
       after?: string | undefined;
       status?: components.QualityDriftAlertStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListQualityMonitorAlertsQueryData,
@@ -137,7 +136,6 @@ export function invalidateLlmEvalsListQualityMonitorAlerts(
         after?: string | undefined;
         status?: components.QualityDriftAlertStatus | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

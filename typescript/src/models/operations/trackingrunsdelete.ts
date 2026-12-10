@@ -17,10 +17,6 @@ export type TrackingRunsDeleteRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody: TrackingRunsDeleteRequestBody;
 };
 
@@ -90,12 +86,10 @@ export const TrackingRunsDeleteRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => TrackingRunsDeleteRequestBody$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -103,7 +97,6 @@ export const TrackingRunsDeleteRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type TrackingRunsDeleteRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody: TrackingRunsDeleteRequestBody$Outbound;
 };
 
@@ -115,12 +108,10 @@ export const TrackingRunsDeleteRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.lazy(() => TrackingRunsDeleteRequestBody$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

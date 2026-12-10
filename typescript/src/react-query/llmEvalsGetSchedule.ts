@@ -105,10 +105,7 @@ export function setLlmEvalsGetScheduleData(
   client: QueryClient,
   queryKeyBase: [
     scheduleId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmEvalsGetScheduleQueryData,
 ): LlmEvalsGetScheduleQueryData | undefined {
@@ -120,13 +117,7 @@ export function setLlmEvalsGetScheduleData(
 export function invalidateLlmEvalsGetSchedule(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      scheduleId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [scheduleId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

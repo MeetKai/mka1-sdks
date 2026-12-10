@@ -106,7 +106,6 @@ export function setAgentsListOpenApiToolSetsData(
       limit?: number | undefined;
       order?: operations.ListOpenApiToolSetsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AgentsListOpenApiToolSetsQueryData,
@@ -124,7 +123,6 @@ export function invalidateAgentsListOpenApiToolSets(
       limit?: number | undefined;
       order?: operations.ListOpenApiToolSetsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

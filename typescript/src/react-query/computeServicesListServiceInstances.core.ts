@@ -49,7 +49,6 @@ export function buildComputeServicesListServiceInstancesQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeServicesListServiceInstancesQueryFn(
       ctx,
@@ -82,7 +81,6 @@ export function queryKeyComputeServicesListServiceInstances(
     limit?: number | undefined;
     order?: components.ComputeOrder | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

@@ -44,7 +44,6 @@ export function buildLlmVectorStoresGetQuery(
   return {
     queryKey: queryKeyLlmVectorStoresGet(request.vectorStoreId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmVectorStoresGetQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmVectorStoresGetQuery(
 
 export function queryKeyLlmVectorStoresGet(
   vectorStoreId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "vectorStores", "get", vectorStoreId, parameters];
 }

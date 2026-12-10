@@ -31,10 +31,6 @@ export type UpdateOrgMemberRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody: UpdateOrgMemberRequestBody;
 };
 
@@ -179,12 +175,10 @@ export const UpdateOrgMemberRequest$inboundSchema: z.ZodType<
     orgId: z.string(),
     memberId: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => UpdateOrgMemberRequestBody$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -194,7 +188,6 @@ export type UpdateOrgMemberRequest$Outbound = {
   orgId: string;
   memberId: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody: UpdateOrgMemberRequestBody$Outbound;
 };
 
@@ -208,12 +201,10 @@ export const UpdateOrgMemberRequest$outboundSchema: z.ZodType<
     orgId: z.string(),
     memberId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.lazy(() => UpdateOrgMemberRequestBody$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

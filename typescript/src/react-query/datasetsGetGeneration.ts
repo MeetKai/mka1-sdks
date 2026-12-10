@@ -106,10 +106,7 @@ export function setDatasetsGetGenerationData(
   client: QueryClient,
   queryKeyBase: [
     generationId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: DatasetsGetGenerationQueryData,
 ): DatasetsGetGenerationQueryData | undefined {
@@ -121,13 +118,7 @@ export function setDatasetsGetGenerationData(
 export function invalidateDatasetsGetGeneration(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      generationId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [generationId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

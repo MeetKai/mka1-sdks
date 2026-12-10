@@ -15,10 +15,6 @@ export type TerminateSessionRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   terminateSessionRequest: components.TerminateSessionRequest;
 };
 
@@ -31,13 +27,11 @@ export const TerminateSessionRequest$inboundSchema: z.ZodType<
   z.object({
     session_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     TerminateSessionRequest: components.TerminateSessionRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "session_id": "sessionId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "TerminateSessionRequest": "terminateSessionRequest",
     });
   })
@@ -46,7 +40,6 @@ export const TerminateSessionRequest$inboundSchema: z.ZodType<
 export type TerminateSessionRequest$Outbound = {
   session_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   TerminateSessionRequest: components.TerminateSessionRequest$Outbound;
 };
 
@@ -59,13 +52,11 @@ export const TerminateSessionRequest$outboundSchema: z.ZodType<
   z.object({
     sessionId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     terminateSessionRequest: components.TerminateSessionRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       sessionId: "session_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       terminateSessionRequest: "TerminateSessionRequest",
     });
   })

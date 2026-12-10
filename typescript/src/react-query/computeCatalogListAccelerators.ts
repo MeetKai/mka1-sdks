@@ -106,7 +106,6 @@ export function setComputeCatalogListAcceleratorsData(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ComputeCatalogListAcceleratorsQueryData,
@@ -127,7 +126,6 @@ export function invalidateComputeCatalogListAccelerators(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -99,10 +99,7 @@ export function setLlmEvalsGetRunData(
   client: QueryClient,
   queryKeyBase: [
     runId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmEvalsGetRunQueryData,
 ): LlmEvalsGetRunQueryData | undefined {
@@ -114,13 +111,7 @@ export function setLlmEvalsGetRunData(
 export function invalidateLlmEvalsGetRun(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      runId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [runId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

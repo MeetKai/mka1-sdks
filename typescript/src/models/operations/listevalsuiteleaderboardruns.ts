@@ -24,10 +24,6 @@ export type ListEvalSuiteLeaderboardRunsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 export type ListEvalSuiteLeaderboardRunsStop = string | Array<string>;
@@ -207,14 +203,12 @@ export const ListEvalSuiteLeaderboardRunsRequest$inboundSchema: z.ZodType<
     model: z.string().optional(),
     cursor: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "suite_id": "suiteId",
       "suite_version": "suiteVersion",
       "per_group": "perGroup",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -226,7 +220,6 @@ export type ListEvalSuiteLeaderboardRunsRequest$Outbound = {
   model?: string | undefined;
   cursor?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -242,14 +235,12 @@ export const ListEvalSuiteLeaderboardRunsRequest$outboundSchema: z.ZodType<
     model: z.string().optional(),
     cursor: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       suiteId: "suite_id",
       suiteVersion: "suite_version",
       perGroup: "per_group",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

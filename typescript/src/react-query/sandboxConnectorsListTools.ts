@@ -110,10 +110,7 @@ export function setSandboxConnectorsListToolsData(
   client: QueryClient,
   queryKeyBase: [
     connectorKey: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: SandboxConnectorsListToolsQueryData,
 ): SandboxConnectorsListToolsQueryData | undefined {
@@ -125,13 +122,7 @@ export function setSandboxConnectorsListToolsData(
 export function invalidateSandboxConnectorsListTools(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      connectorKey: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [connectorKey: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

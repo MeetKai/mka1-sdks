@@ -47,7 +47,6 @@ export function buildComputeTenantsListComputeTenantsQuery(
       cursor: request.cursor,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeTenantsListComputeTenantsQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeyComputeTenantsListComputeTenants(
     cursor?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Compute Tenants", "listComputeTenants", parameters];

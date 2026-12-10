@@ -109,7 +109,6 @@ export function setSandboxGetUrlData(
       sessionToken?: string | null | undefined;
       port?: number | null | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SandboxGetUrlQueryData,
@@ -128,7 +127,6 @@ export function invalidateSandboxGetUrl(
         sessionToken?: string | null | undefined;
         port?: number | null | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

@@ -45,7 +45,7 @@ export function buildLlmEvalsGetSuiteVersionQuery(
     queryKey: queryKeyLlmEvalsGetSuiteVersion(
       request.suiteId,
       request.version,
-      { xOnBehalfOf: request.xOnBehalfOf, xAppID: request.xAppID },
+      { xOnBehalfOf: request.xOnBehalfOf },
     ),
     queryFn: async function llmEvalsGetSuiteVersionQueryFn(
       ctx,
@@ -73,7 +73,7 @@ export function buildLlmEvalsGetSuiteVersionQuery(
 export function queryKeyLlmEvalsGetSuiteVersion(
   suiteId: string,
   version: number,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

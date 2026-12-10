@@ -109,10 +109,7 @@ export function setLlmSkillsVersionContentData(
   queryKeyBase: [
     skillId: string,
     version: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmSkillsVersionContentQueryData,
 ): LlmSkillsVersionContentQueryData | undefined {
@@ -127,10 +124,7 @@ export function invalidateLlmSkillsVersionContent(
     [
       skillId: string,
       version: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

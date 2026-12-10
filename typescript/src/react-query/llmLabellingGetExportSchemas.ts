@@ -108,10 +108,7 @@ export function setLlmLabellingGetExportSchemasData(
   client: QueryClient,
   queryKeyBase: [
     exportId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmLabellingGetExportSchemasQueryData,
 ): LlmLabellingGetExportSchemasQueryData | undefined {
@@ -123,13 +120,7 @@ export function setLlmLabellingGetExportSchemasData(
 export function invalidateLlmLabellingGetExportSchemas(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      exportId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [exportId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

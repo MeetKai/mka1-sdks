@@ -55,7 +55,6 @@ export function buildLlmEvalsListSamplesQuery(
       includeReasoning: request.includeReasoning,
       sampleIndex: request.sampleIndex,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListSamplesQueryFn(
       ctx,
@@ -95,7 +94,6 @@ export function queryKeyLlmEvalsListSamples(
     includeReasoning?: boolean | undefined;
     sampleIndex?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "listSamples", runId, parameters];

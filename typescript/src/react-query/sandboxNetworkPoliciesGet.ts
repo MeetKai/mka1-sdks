@@ -114,7 +114,6 @@ export function setSandboxNetworkPoliciesGetData(
       expectedOrganizationId?: string | null | undefined;
       expectedTeamId?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SandboxNetworkPoliciesGetQueryData,
@@ -133,7 +132,6 @@ export function invalidateSandboxNetworkPoliciesGet(
         expectedOrganizationId?: string | null | undefined;
         expectedTeamId?: string | null | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

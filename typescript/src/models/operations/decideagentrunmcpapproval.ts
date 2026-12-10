@@ -20,10 +20,6 @@ export type DecideAgentRunMcpApprovalRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody:
     | components.DecideAgentRunMcpApprovalRequest
     | components.DecideAgentRunApprovalsRequest;
@@ -87,7 +83,6 @@ export const DecideAgentRunMcpApprovalRequest$inboundSchema: z.ZodType<
     agent_id: z.string(),
     run_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.union([
       components.DecideAgentRunMcpApprovalRequest$inboundSchema,
       components.DecideAgentRunApprovalsRequest$inboundSchema,
@@ -97,7 +92,6 @@ export const DecideAgentRunMcpApprovalRequest$inboundSchema: z.ZodType<
       "agent_id": "agentId",
       "run_id": "runId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -107,7 +101,6 @@ export type DecideAgentRunMcpApprovalRequest$Outbound = {
   agent_id: string;
   run_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody:
     | components.DecideAgentRunMcpApprovalRequest$Outbound
     | components.DecideAgentRunApprovalsRequest$Outbound;
@@ -123,7 +116,6 @@ export const DecideAgentRunMcpApprovalRequest$outboundSchema: z.ZodType<
     agentId: z.string(),
     runId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.union([
       components.DecideAgentRunMcpApprovalRequest$outboundSchema,
       components.DecideAgentRunApprovalsRequest$outboundSchema,
@@ -133,7 +125,6 @@ export const DecideAgentRunMcpApprovalRequest$outboundSchema: z.ZodType<
       agentId: "agent_id",
       runId: "run_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

@@ -111,7 +111,6 @@ export function setLlmUsageFilesData(
       orgIds?: Array<string> | undefined;
       groupBy?: Array<components.FilesGroupBy> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageFilesQueryData,
@@ -136,7 +135,6 @@ export function invalidateLlmUsageFiles(
       orgIds?: Array<string> | undefined;
       groupBy?: Array<components.FilesGroupBy> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

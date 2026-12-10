@@ -114,7 +114,6 @@ export function setLlmConversationsListItemsData(
       limit?: number | undefined;
       order?: operations.QueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmConversationsListItemsQueryData,
@@ -135,7 +134,6 @@ export function invalidateLlmConversationsListItems(
         limit?: number | undefined;
         order?: operations.QueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

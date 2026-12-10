@@ -15,10 +15,6 @@ export type UpdateFunctionToolRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   agentsFunctionToolDefinition: components.AgentsFunctionToolDefinition;
 };
 
@@ -31,14 +27,12 @@ export const UpdateFunctionToolRequest$inboundSchema: z.ZodType<
   z.object({
     tool_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     AgentsFunctionToolDefinition:
       components.AgentsFunctionToolDefinition$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "tool_id": "toolId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "AgentsFunctionToolDefinition": "agentsFunctionToolDefinition",
     });
   })
@@ -47,7 +41,6 @@ export const UpdateFunctionToolRequest$inboundSchema: z.ZodType<
 export type UpdateFunctionToolRequest$Outbound = {
   tool_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   AgentsFunctionToolDefinition:
     components.AgentsFunctionToolDefinition$Outbound;
 };
@@ -61,14 +54,12 @@ export const UpdateFunctionToolRequest$outboundSchema: z.ZodType<
   z.object({
     toolId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     agentsFunctionToolDefinition:
       components.AgentsFunctionToolDefinition$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       toolId: "tool_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       agentsFunctionToolDefinition: "AgentsFunctionToolDefinition",
     });
   })

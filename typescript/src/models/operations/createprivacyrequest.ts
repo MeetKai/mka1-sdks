@@ -18,10 +18,6 @@ export type CreatePrivacyRequestRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   gdprCreatePrivacyRequest: components.GdprCreatePrivacyRequest;
 };
 
@@ -39,12 +35,10 @@ export const CreatePrivacyRequestRequest$inboundSchema: z.ZodType<
   z.object({
     orgId: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     GdprCreatePrivacyRequest: components.GdprCreatePrivacyRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "GdprCreatePrivacyRequest": "gdprCreatePrivacyRequest",
     });
   })
@@ -53,7 +47,6 @@ export const CreatePrivacyRequestRequest$inboundSchema: z.ZodType<
 export type CreatePrivacyRequestRequest$Outbound = {
   orgId?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   GdprCreatePrivacyRequest: components.GdprCreatePrivacyRequest$Outbound;
 };
 
@@ -66,13 +59,11 @@ export const CreatePrivacyRequestRequest$outboundSchema: z.ZodType<
   z.object({
     orgId: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     gdprCreatePrivacyRequest:
       components.GdprCreatePrivacyRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       gdprCreatePrivacyRequest: "GdprCreatePrivacyRequest",
     });
   })

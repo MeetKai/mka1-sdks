@@ -104,10 +104,7 @@ export function setSupportCasesGetData(
   client: QueryClient,
   queryKeyBase: [
     caseId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: SupportCasesGetQueryData,
 ): SupportCasesGetQueryData | undefined {
@@ -119,13 +116,7 @@ export function setSupportCasesGetData(
 export function invalidateSupportCasesGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      caseId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [caseId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

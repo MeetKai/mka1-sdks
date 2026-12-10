@@ -47,7 +47,6 @@ export function buildGuardrailsGetGuardrailsResourcePolicyQuery(
       resourceType: request.resourceType,
       resourceId: request.resourceId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function guardrailsGetGuardrailsResourcePolicyQueryFn(
       ctx,
@@ -77,7 +76,6 @@ export function queryKeyGuardrailsGetGuardrailsResourcePolicy(
     resourceType: operations.ResourceType;
     resourceId: string;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

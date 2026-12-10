@@ -53,7 +53,6 @@ export function buildLlmUsageRerankQuery(
       groupBy: request.groupBy,
       models: request.models,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageRerankQueryFn(
       ctx,
@@ -92,7 +91,6 @@ export function queryKeyLlmUsageRerank(
     groupBy?: Array<components.RerankGroupBy> | undefined;
     models?: Array<string> | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "rerank", parameters];

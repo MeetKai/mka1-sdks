@@ -44,7 +44,6 @@ export function buildComputeSecretsGetComputeSecretQuery(
   return {
     queryKey: queryKeyComputeSecretsGetComputeSecret(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeSecretsGetComputeSecretQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildComputeSecretsGetComputeSecretQuery(
 
 export function queryKeyComputeSecretsGetComputeSecret(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

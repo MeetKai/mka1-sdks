@@ -47,7 +47,6 @@ export function buildGdprPrivacyRequestsListQuery(
       orgId: request.orgId,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function gdprPrivacyRequestsListQueryFn(
       ctx,
@@ -77,7 +76,6 @@ export function queryKeyGdprPrivacyRequestsList(
     orgId?: string | undefined;
     status?: components.GdprPrivacyRequestStatus | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "privacyRequests", "list", parameters];

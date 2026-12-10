@@ -111,10 +111,7 @@ export function setAuthOrgsGetMeData(
   client: QueryClient,
   queryKeyBase: [
     orgId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AuthOrgsGetMeQueryData,
 ): AuthOrgsGetMeQueryData | undefined {
@@ -126,13 +123,7 @@ export function setAuthOrgsGetMeData(
 export function invalidateAuthOrgsGetMe(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      orgId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [orgId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

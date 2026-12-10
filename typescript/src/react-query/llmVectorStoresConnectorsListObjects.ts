@@ -114,7 +114,6 @@ export function setLlmVectorStoresConnectorsListObjectsData(
       after?: string | undefined;
       status?: components.VectorStoreConnectorObjectStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresConnectorsListObjectsQueryData,
@@ -137,7 +136,6 @@ export function invalidateLlmVectorStoresConnectorsListObjects(
         after?: string | undefined;
         status?: components.VectorStoreConnectorObjectStatus | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

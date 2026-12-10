@@ -16,10 +16,6 @@ export type WakeAgentRunRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   wakeAgentRunRequest: components.WakeAgentRunRequest;
 };
 
@@ -33,14 +29,12 @@ export const WakeAgentRunRequest$inboundSchema: z.ZodType<
     agent_id: z.string(),
     run_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     WakeAgentRunRequest: components.WakeAgentRunRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "agent_id": "agentId",
       "run_id": "runId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "WakeAgentRunRequest": "wakeAgentRunRequest",
     });
   })
@@ -50,7 +44,6 @@ export type WakeAgentRunRequest$Outbound = {
   agent_id: string;
   run_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   WakeAgentRunRequest: components.WakeAgentRunRequest$Outbound;
 };
 
@@ -64,14 +57,12 @@ export const WakeAgentRunRequest$outboundSchema: z.ZodType<
     agentId: z.string(),
     runId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     wakeAgentRunRequest: components.WakeAgentRunRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       agentId: "agent_id",
       runId: "run_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       wakeAgentRunRequest: "WakeAgentRunRequest",
     });
   })

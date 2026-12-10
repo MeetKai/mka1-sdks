@@ -112,7 +112,6 @@ export function setSandboxGithubGetConnectionData(
     parameters: {
       verify?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SandboxGithubGetConnectionQueryData,
@@ -128,7 +127,6 @@ export function invalidateSandboxGithubGetConnection(
     [parameters: {
       verify?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

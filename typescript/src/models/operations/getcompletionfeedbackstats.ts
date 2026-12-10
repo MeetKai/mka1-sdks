@@ -34,10 +34,6 @@ export type GetCompletionFeedbackStatsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -66,7 +62,6 @@ export const GetCompletionFeedbackStatsRequest$inboundSchema: z.ZodType<
     agent_id: z.string().optional(),
     group_by: QueryParamGroupBy$inboundSchema.optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "created_from": "createdFrom",
@@ -74,7 +69,6 @@ export const GetCompletionFeedbackStatsRequest$inboundSchema: z.ZodType<
       "agent_id": "agentId",
       "group_by": "groupBy",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -86,7 +80,6 @@ export type GetCompletionFeedbackStatsRequest$Outbound = {
   agent_id?: string | undefined;
   group_by?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -102,7 +95,6 @@ export const GetCompletionFeedbackStatsRequest$outboundSchema: z.ZodType<
     agentId: z.string().optional(),
     groupBy: QueryParamGroupBy$outboundSchema.optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       createdFrom: "created_from",
@@ -110,7 +102,6 @@ export const GetCompletionFeedbackStatsRequest$outboundSchema: z.ZodType<
       agentId: "agent_id",
       groupBy: "group_by",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

@@ -15,10 +15,6 @@ export type UpdateMemoryStoreRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   updateMemoryStoreRequest: components.UpdateMemoryStoreRequest;
 };
 
@@ -31,13 +27,11 @@ export const UpdateMemoryStoreRequest$inboundSchema: z.ZodType<
   z.object({
     memory_store_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     UpdateMemoryStoreRequest: components.UpdateMemoryStoreRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "memory_store_id": "memoryStoreId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "UpdateMemoryStoreRequest": "updateMemoryStoreRequest",
     });
   })
@@ -46,7 +40,6 @@ export const UpdateMemoryStoreRequest$inboundSchema: z.ZodType<
 export type UpdateMemoryStoreRequest$Outbound = {
   memory_store_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   UpdateMemoryStoreRequest: components.UpdateMemoryStoreRequest$Outbound;
 };
 
@@ -59,14 +52,12 @@ export const UpdateMemoryStoreRequest$outboundSchema: z.ZodType<
   z.object({
     memoryStoreId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     updateMemoryStoreRequest:
       components.UpdateMemoryStoreRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       memoryStoreId: "memory_store_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       updateMemoryStoreRequest: "UpdateMemoryStoreRequest",
     });
   })

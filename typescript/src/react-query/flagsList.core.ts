@@ -44,7 +44,6 @@ export function buildFlagsListQuery(
       includeArchived: request.includeArchived,
       projectId: request.projectId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function flagsListQueryFn(ctx): Promise<FlagsListQueryData> {
       const sig = combineSignals(
@@ -72,7 +71,6 @@ export function queryKeyFlagsList(
     includeArchived?: boolean | undefined;
     projectId?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "flags", "list", parameters];

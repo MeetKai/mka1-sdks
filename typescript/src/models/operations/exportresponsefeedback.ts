@@ -54,10 +54,6 @@ export type ExportResponseFeedbackRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 export type ExportResponseFeedbackResponse = {
@@ -105,14 +101,12 @@ export const ExportResponseFeedbackRequest$inboundSchema: z.ZodType<
     order: ExportResponseFeedbackQueryParamOrder$inboundSchema.default("desc"),
     rating: ExportResponseFeedbackQueryParamRating$inboundSchema.optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "created_from": "createdFrom",
       "created_to": "createdTo",
       "agent_id": "agentId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -125,7 +119,6 @@ export type ExportResponseFeedbackRequest$Outbound = {
   order: string;
   rating?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -142,14 +135,12 @@ export const ExportResponseFeedbackRequest$outboundSchema: z.ZodType<
     order: ExportResponseFeedbackQueryParamOrder$outboundSchema.default("desc"),
     rating: ExportResponseFeedbackQueryParamRating$outboundSchema.optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       createdFrom: "created_from",
       createdTo: "created_to",
       agentId: "agent_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

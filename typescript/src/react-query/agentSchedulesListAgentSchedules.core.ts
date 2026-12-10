@@ -49,7 +49,6 @@ export function buildAgentSchedulesListAgentSchedulesQuery(
       status: request.status,
       deliverTo: request.deliverTo,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function agentSchedulesListAgentSchedulesQueryFn(
       ctx,
@@ -82,7 +81,6 @@ export function queryKeyAgentSchedulesListAgentSchedules(
     status?: string | undefined;
     deliverTo?: operations.DeliverTo | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

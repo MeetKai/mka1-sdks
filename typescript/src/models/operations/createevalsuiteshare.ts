@@ -15,10 +15,6 @@ export type CreateEvalSuiteShareRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   createEvalSuiteShareRequest: components.CreateEvalSuiteShareRequest;
 };
 
@@ -31,14 +27,12 @@ export const CreateEvalSuiteShareRequest$inboundSchema: z.ZodType<
   z.object({
     suite_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     CreateEvalSuiteShareRequest:
       components.CreateEvalSuiteShareRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "suite_id": "suiteId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "CreateEvalSuiteShareRequest": "createEvalSuiteShareRequest",
     });
   })
@@ -47,7 +41,6 @@ export const CreateEvalSuiteShareRequest$inboundSchema: z.ZodType<
 export type CreateEvalSuiteShareRequest$Outbound = {
   suite_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   CreateEvalSuiteShareRequest: components.CreateEvalSuiteShareRequest$Outbound;
 };
 
@@ -60,14 +53,12 @@ export const CreateEvalSuiteShareRequest$outboundSchema: z.ZodType<
   z.object({
     suiteId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     createEvalSuiteShareRequest:
       components.CreateEvalSuiteShareRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       suiteId: "suite_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       createEvalSuiteShareRequest: "CreateEvalSuiteShareRequest",
     });
   })

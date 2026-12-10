@@ -100,13 +100,7 @@ export function useComputeSecretsGetComputeSecretSuspense(
 
 export function setComputeSecretsGetComputeSecretData(
   client: QueryClient,
-  queryKeyBase: [
-    id: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [id: string, parameters: { xOnBehalfOf?: string | undefined }],
   data: ComputeSecretsGetComputeSecretQueryData,
 ): ComputeSecretsGetComputeSecretQueryData | undefined {
   const key = queryKeyComputeSecretsGetComputeSecret(...queryKeyBase);
@@ -120,13 +114,7 @@ export function setComputeSecretsGetComputeSecretData(
 export function invalidateComputeSecretsGetComputeSecret(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      id: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [id: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

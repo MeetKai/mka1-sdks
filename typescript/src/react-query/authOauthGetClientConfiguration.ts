@@ -110,7 +110,6 @@ export function setAuthOauthGetClientConfigurationData(
     parameters: {
       clientId?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AuthOauthGetClientConfigurationQueryData,
@@ -129,7 +128,6 @@ export function invalidateAuthOauthGetClientConfiguration(
     [parameters: {
       clientId?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

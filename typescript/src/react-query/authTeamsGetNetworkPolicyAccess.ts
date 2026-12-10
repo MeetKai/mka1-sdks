@@ -123,7 +123,6 @@ export function setAuthTeamsGetNetworkPolicyAccessData(
       organizationId: string;
       teamId: string;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AuthTeamsGetNetworkPolicyAccessQueryData,
@@ -143,7 +142,6 @@ export function invalidateAuthTeamsGetNetworkPolicyAccess(
       organizationId: string;
       teamId: string;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

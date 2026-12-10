@@ -115,7 +115,6 @@ export function setLlmEvalsListScheduleRunsData(
       suiteVersion?: number | undefined;
       status?: operations.ListEvalScheduleRunsQueryParamStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListScheduleRunsQueryData,
@@ -137,7 +136,6 @@ export function invalidateLlmEvalsListScheduleRuns(
         suiteVersion?: number | undefined;
         status?: operations.ListEvalScheduleRunsQueryParamStatus | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

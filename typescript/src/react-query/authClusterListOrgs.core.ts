@@ -42,10 +42,7 @@ export function buildAuthClusterListOrgsQuery(
   ) => Promise<AuthClusterListOrgsQueryData>;
 } {
   return {
-    queryKey: queryKeyAuthClusterListOrgs({
-      xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
-    }),
+    queryKey: queryKeyAuthClusterListOrgs({ xOnBehalfOf: request.xOnBehalfOf }),
     queryFn: async function authClusterListOrgsQueryFn(
       ctx,
     ): Promise<AuthClusterListOrgsQueryData> {
@@ -70,7 +67,7 @@ export function buildAuthClusterListOrgsQuery(
 }
 
 export function queryKeyAuthClusterListOrgs(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "cluster", "listOrgs", parameters];
 }

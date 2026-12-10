@@ -108,10 +108,7 @@ export function setLlmVectorStoresListPermissionsData(
   client: QueryClient,
   queryKeyBase: [
     vectorStoreId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmVectorStoresListPermissionsQueryData,
 ): LlmVectorStoresListPermissionsQueryData | undefined {
@@ -126,13 +123,7 @@ export function setLlmVectorStoresListPermissionsData(
 export function invalidateLlmVectorStoresListPermissions(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      vectorStoreId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [vectorStoreId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

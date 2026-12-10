@@ -15,10 +15,6 @@ export type QuoteGeneratorApiV1DatasetsGeneratorsGeneratorIdQuotePostRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   quoteRequest: components.QuoteRequest;
 };
 
@@ -32,13 +28,11 @@ export const QuoteGeneratorApiV1DatasetsGeneratorsGeneratorIdQuotePostRequest$in
     z.object({
       generator_id: z.string(),
       "X-On-Behalf-Of": z.string().optional(),
-      "X-App-ID": z.string().optional(),
       QuoteRequest: components.QuoteRequest$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "generator_id": "generatorId",
         "X-On-Behalf-Of": "xOnBehalfOf",
-        "X-App-ID": "xAppID",
         "QuoteRequest": "quoteRequest",
       });
     })
@@ -48,7 +42,6 @@ export type QuoteGeneratorApiV1DatasetsGeneratorsGeneratorIdQuotePostRequest$Out
   {
     generator_id: string;
     "X-On-Behalf-Of"?: string | undefined;
-    "X-App-ID"?: string | undefined;
     QuoteRequest: components.QuoteRequest$Outbound;
   };
 
@@ -62,13 +55,11 @@ export const QuoteGeneratorApiV1DatasetsGeneratorsGeneratorIdQuotePostRequest$ou
     z.object({
       generatorId: z.string(),
       xOnBehalfOf: z.string().optional(),
-      xAppID: z.string().optional(),
       quoteRequest: components.QuoteRequest$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         generatorId: "generator_id",
         xOnBehalfOf: "X-On-Behalf-Of",
-        xAppID: "X-App-ID",
         quoteRequest: "QuoteRequest",
       });
     })

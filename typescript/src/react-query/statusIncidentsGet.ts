@@ -107,10 +107,7 @@ export function setStatusIncidentsGetData(
   client: QueryClient,
   queryKeyBase: [
     incidentId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: StatusIncidentsGetQueryData,
 ): StatusIncidentsGetQueryData | undefined {
@@ -122,13 +119,7 @@ export function setStatusIncidentsGetData(
 export function invalidateStatusIncidentsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      incidentId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [incidentId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

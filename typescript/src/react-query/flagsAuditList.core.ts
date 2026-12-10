@@ -44,7 +44,6 @@ export function buildFlagsAuditListQuery(
       limit: request.limit,
       before: request.before,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function flagsAuditListQueryFn(
       ctx,
@@ -74,7 +73,6 @@ export function queryKeyFlagsAuditList(
     limit?: number | undefined;
     before?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "list", parameters];

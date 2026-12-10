@@ -42,7 +42,6 @@ export function buildFlagsGetQuery(
   return {
     queryKey: queryKeyFlagsGet(request.key, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function flagsGetQueryFn(ctx): Promise<FlagsGetQueryData> {
       const sig = combineSignals(
@@ -67,7 +66,7 @@ export function buildFlagsGetQuery(
 
 export function queryKeyFlagsGet(
   key: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "flags", "get", key, parameters];
 }

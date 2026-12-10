@@ -48,7 +48,6 @@ export function buildDatasetsGetGenerationLogsQuery(
       cursor: request.cursor,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function datasetsGetGenerationLogsQueryFn(
       ctx,
@@ -83,7 +82,6 @@ export function queryKeyDatasetsGetGenerationLogs(
       | operations.GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetQueryParamOrder
       | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

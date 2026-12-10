@@ -18,10 +18,6 @@ export type ListFeatureFlagsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -34,13 +30,11 @@ export const ListFeatureFlagsRequest$inboundSchema: z.ZodType<
     include_archived: z.boolean().default(false),
     project_id: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "include_archived": "includeArchived",
       "project_id": "projectId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -49,7 +43,6 @@ export type ListFeatureFlagsRequest$Outbound = {
   include_archived: boolean;
   project_id?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -62,13 +55,11 @@ export const ListFeatureFlagsRequest$outboundSchema: z.ZodType<
     includeArchived: z.boolean().default(false),
     projectId: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       includeArchived: "include_archived",
       projectId: "project_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

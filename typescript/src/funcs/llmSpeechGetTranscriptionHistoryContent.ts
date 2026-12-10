@@ -130,10 +130,6 @@ async function $do(
   const headers = new Headers(compactMap({
     Accept: options?.acceptHeaderOverride
       || "application/octet-stream;q=1, audio/flac;q=0.93, audio/mp3;q=0.87, audio/mp4;q=0.80, audio/mpeg;q=0.73, audio/mpga;q=0.67, audio/ogg;q=0.60, audio/wav;q=0.53, audio/webm;q=0.47, audio/x-flac;q=0.40, audio/x-m4a;q=0.33, audio/x-wav;q=0.27, video/mp4;q=0.20, video/mpeg;q=0.13, video/webm;q=0",
-    "X-App-ID": encodeSimple("X-App-ID", payload["X-App-ID"], {
-      explode: false,
-      charEncoding: "none",
-    }),
     "X-On-Behalf-Of": encodeSimple(
       "X-On-Behalf-Of",
       payload["X-On-Behalf-Of"],

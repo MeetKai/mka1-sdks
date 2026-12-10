@@ -44,7 +44,6 @@ export function buildLlmLabellingGetQueueQuery(
   return {
     queryKey: queryKeyLlmLabellingGetQueue(request.projectId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmLabellingGetQueueQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmLabellingGetQueueQuery(
 
 export function queryKeyLlmLabellingGetQueue(
   projectId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "labelling", "getQueue", projectId, parameters];
 }

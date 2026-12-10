@@ -44,7 +44,6 @@ export function buildLlmSkillsGetVersionQuery(
   return {
     queryKey: queryKeyLlmSkillsGetVersion(request.skillId, request.version, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmSkillsGetVersionQueryFn(
       ctx,
@@ -72,7 +71,7 @@ export function buildLlmSkillsGetVersionQuery(
 export function queryKeyLlmSkillsGetVersion(
   skillId: string,
   version: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

@@ -102,10 +102,7 @@ export function setAuthTeamsGetData(
   queryKeyBase: [
     orgId: string,
     teamId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AuthTeamsGetQueryData,
 ): AuthTeamsGetQueryData | undefined {
@@ -120,10 +117,7 @@ export function invalidateAuthTeamsGet(
     [
       orgId: string,
       teamId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

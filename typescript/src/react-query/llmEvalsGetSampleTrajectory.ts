@@ -113,7 +113,6 @@ export function setLlmEvalsGetSampleTrajectoryData(
       taskId?: string | undefined;
       model?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsGetSampleTrajectoryQueryData,
@@ -133,7 +132,6 @@ export function invalidateLlmEvalsGetSampleTrajectory(
         taskId?: string | undefined;
         model?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

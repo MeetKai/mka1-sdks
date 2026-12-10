@@ -44,7 +44,6 @@ export function buildDatasetsGetGeneratorQuery(
   return {
     queryKey: queryKeyDatasetsGetGenerator(request.generatorId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function datasetsGetGeneratorQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildDatasetsGetGeneratorQuery(
 
 export function queryKeyDatasetsGetGenerator(
   generatorId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "datasets", "getGenerator", generatorId, parameters];
 }

@@ -108,10 +108,7 @@ export function setLlmEvalsListSuiteSharesData(
   client: QueryClient,
   queryKeyBase: [
     suiteId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmEvalsListSuiteSharesQueryData,
 ): LlmEvalsListSuiteSharesQueryData | undefined {
@@ -123,13 +120,7 @@ export function setLlmEvalsListSuiteSharesData(
 export function invalidateLlmEvalsListSuiteShares(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      suiteId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [suiteId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

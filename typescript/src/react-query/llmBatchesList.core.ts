@@ -44,7 +44,6 @@ export function buildLlmBatchesListQuery(
       after: request.after,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmBatchesListQueryFn(
       ctx,
@@ -74,7 +73,6 @@ export function queryKeyLlmBatchesList(
     after?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "batches", "list", parameters];

@@ -109,7 +109,6 @@ export function setGdprOrgExportsDownloadData(
       orgId?: string | undefined;
       scope?: components.GdprExportScope | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: GdprOrgExportsDownloadQueryData,
@@ -128,7 +127,6 @@ export function invalidateGdprOrgExportsDownload(
         orgId?: string | undefined;
         scope?: components.GdprExportScope | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

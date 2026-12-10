@@ -38,10 +38,6 @@ export type GetSandboxUsageRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -58,7 +54,6 @@ export const GetSandboxUsageRequest$inboundSchema: z.ZodType<
     all_orgs: z.boolean().default(false),
     org_ids: z.nullable(z.array(z.string())).optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "start_time": "startTime",
@@ -68,7 +63,6 @@ export const GetSandboxUsageRequest$inboundSchema: z.ZodType<
       "all_orgs": "allOrgs",
       "org_ids": "orgIds",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -81,7 +75,6 @@ export type GetSandboxUsageRequest$Outbound = {
   all_orgs: boolean;
   org_ids?: Array<string> | null | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -98,7 +91,6 @@ export const GetSandboxUsageRequest$outboundSchema: z.ZodType<
     allOrgs: z.boolean().default(false),
     orgIds: z.nullable(z.array(z.string())).optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       startTime: "start_time",
@@ -108,7 +100,6 @@ export const GetSandboxUsageRequest$outboundSchema: z.ZodType<
       allOrgs: "all_orgs",
       orgIds: "org_ids",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

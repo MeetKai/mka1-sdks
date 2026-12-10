@@ -56,7 +56,6 @@ export function buildAuditExportFindingsQuery(
       dateFrom: request.dateFrom,
       dateTo: request.dateTo,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function auditExportFindingsQueryFn(
       ctx,
@@ -89,7 +88,6 @@ export function queryKeyAuditExportFindings(
     dateFrom?: Date | undefined;
     dateTo?: Date | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "exportFindings", parameters];

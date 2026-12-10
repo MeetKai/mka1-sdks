@@ -105,10 +105,7 @@ export function setLlmSkillsContentData(
   client: QueryClient,
   queryKeyBase: [
     skillId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmSkillsContentQueryData,
 ): LlmSkillsContentQueryData | undefined {
@@ -120,13 +117,7 @@ export function setLlmSkillsContentData(
 export function invalidateLlmSkillsContent(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      skillId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [skillId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

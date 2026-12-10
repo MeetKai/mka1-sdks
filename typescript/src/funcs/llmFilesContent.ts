@@ -148,10 +148,6 @@ async function $do(
   const headers = new Headers(compactMap({
     Accept: options?.acceptHeaderOverride
       || "application/json;q=1, text/csv;q=0.96, text/plain;q=0.93, application/javascript;q=0.89, application/jsonl;q=0.86, application/msword;q=0.82, application/pdf;q=0.79, application/rtf;q=0.75, application/vnd.ms-excel;q=0.71, application/vnd.ms-powerpoint;q=0.68, application/vnd.openxmlformats-officedocument.presentationml.presentation;q=0.64, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;q=0.61, application/vnd.openxmlformats-officedocument.wordprocessingml.document;q=0.57, application/x-ndjson;q=0.54, application/xml;q=0.50, image/gif;q=0.46, image/jpeg;q=0.43, image/jpg;q=0.39, image/png;q=0.36, image/svg+xml;q=0.32, image/tiff;q=0.29, image/webp;q=0.25, text/css;q=0.21, text/html;q=0.18, text/javascript;q=0.14, text/markdown;q=0.11, text/x-python;q=0.07, text/xml;q=0",
-    "X-App-ID": encodeSimple("X-App-ID", payload["X-App-ID"], {
-      explode: false,
-      charEncoding: "none",
-    }),
     "X-On-Behalf-Of": encodeSimple(
       "X-On-Behalf-Of",
       payload["X-On-Behalf-Of"],

@@ -44,7 +44,6 @@ export function buildLlmPromptsGetVersionQuery(
   return {
     queryKey: queryKeyLlmPromptsGetVersion(request.id, request.version, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmPromptsGetVersionQueryFn(
       ctx,
@@ -72,7 +71,7 @@ export function buildLlmPromptsGetVersionQuery(
 export function queryKeyLlmPromptsGetVersion(
   id: string,
   version: number,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "prompts", "getVersion", id, version, parameters];
 }

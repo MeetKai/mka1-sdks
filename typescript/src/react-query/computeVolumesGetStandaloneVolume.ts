@@ -100,13 +100,7 @@ export function useComputeVolumesGetStandaloneVolumeSuspense(
 
 export function setComputeVolumesGetStandaloneVolumeData(
   client: QueryClient,
-  queryKeyBase: [
-    id: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [id: string, parameters: { xOnBehalfOf?: string | undefined }],
   data: ComputeVolumesGetStandaloneVolumeQueryData,
 ): ComputeVolumesGetStandaloneVolumeQueryData | undefined {
   const key = queryKeyComputeVolumesGetStandaloneVolume(...queryKeyBase);
@@ -120,13 +114,7 @@ export function setComputeVolumesGetStandaloneVolumeData(
 export function invalidateComputeVolumesGetStandaloneVolume(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      id: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [id: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

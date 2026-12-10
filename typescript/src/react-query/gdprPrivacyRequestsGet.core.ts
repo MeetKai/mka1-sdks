@@ -45,7 +45,6 @@ export function buildGdprPrivacyRequestsGetQuery(
     queryKey: queryKeyGdprPrivacyRequestsGet(request.id, {
       orgId: request.orgId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function gdprPrivacyRequestsGetQueryFn(
       ctx,
@@ -72,11 +71,7 @@ export function buildGdprPrivacyRequestsGetQuery(
 
 export function queryKeyGdprPrivacyRequestsGet(
   id: string,
-  parameters: {
-    orgId?: string | undefined;
-    xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
-  },
+  parameters: { orgId?: string | undefined; xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "privacyRequests", "get", id, parameters];
 }

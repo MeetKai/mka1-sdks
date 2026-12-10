@@ -116,7 +116,6 @@ export function setDatasetsListGenerationsData(
         | operations.ListGenerationsApiV1DatasetsGenerationsGetQueryParamOrder
         | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: DatasetsListGenerationsQueryData,
@@ -141,7 +140,6 @@ export function invalidateDatasetsListGenerations(
         | operations.ListGenerationsApiV1DatasetsGenerationsGetQueryParamOrder
         | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

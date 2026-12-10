@@ -52,7 +52,6 @@ export function buildAuthOrgsListInvitationHistoryQuery(
       query: request.query,
       invitationId: request.invitationId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function authOrgsListInvitationHistoryQueryFn(
       ctx,
@@ -87,7 +86,6 @@ export function queryKeyAuthOrgsListInvitationHistory(
     query?: string | undefined;
     invitationId?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "orgs", "listInvitationHistory", orgId, parameters];

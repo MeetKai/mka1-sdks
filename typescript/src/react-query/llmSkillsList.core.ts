@@ -45,7 +45,6 @@ export function buildLlmSkillsListQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmSkillsListQueryFn(
       ctx,
@@ -76,7 +75,6 @@ export function queryKeyLlmSkillsList(
     limit?: number | undefined;
     order?: operations.ListSkillsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "skills", "list", parameters];

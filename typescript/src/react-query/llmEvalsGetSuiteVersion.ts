@@ -109,10 +109,7 @@ export function setLlmEvalsGetSuiteVersionData(
   queryKeyBase: [
     suiteId: string,
     version: number,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmEvalsGetSuiteVersionQueryData,
 ): LlmEvalsGetSuiteVersionQueryData | undefined {
@@ -127,10 +124,7 @@ export function invalidateLlmEvalsGetSuiteVersion(
     [
       suiteId: string,
       version: number,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

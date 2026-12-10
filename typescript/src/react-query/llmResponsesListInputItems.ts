@@ -114,7 +114,6 @@ export function setLlmResponsesListInputItemsData(
       limit?: number | undefined;
       order?: operations.ListInputItemsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmResponsesListInputItemsQueryData,
@@ -135,7 +134,6 @@ export function invalidateLlmResponsesListInputItems(
         limit?: number | undefined;
         order?: operations.ListInputItemsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

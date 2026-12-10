@@ -108,10 +108,7 @@ export function setLlmConversationsListPermissionsData(
   client: QueryClient,
   queryKeyBase: [
     conversationId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmConversationsListPermissionsQueryData,
 ): LlmConversationsListPermissionsQueryData | undefined {
@@ -126,13 +123,7 @@ export function setLlmConversationsListPermissionsData(
 export function invalidateLlmConversationsListPermissions(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      conversationId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [conversationId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

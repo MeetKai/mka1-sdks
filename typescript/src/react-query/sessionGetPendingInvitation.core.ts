@@ -47,7 +47,6 @@ export function buildSessionGetPendingInvitationQuery(
   return {
     queryKey: queryKeySessionGetPendingInvitation({
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function sessionGetPendingInvitationQueryFn(
       ctx,
@@ -74,7 +73,7 @@ export function buildSessionGetPendingInvitationQuery(
 }
 
 export function queryKeySessionGetPendingInvitation(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Session", "getPendingInvitation", parameters];
 }

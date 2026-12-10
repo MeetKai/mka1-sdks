@@ -112,7 +112,6 @@ export function setLlmVectorStoresGetFileData(
     parameters: {
       failedPagesAfter?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresGetFileQueryData,
@@ -131,7 +130,6 @@ export function invalidateLlmVectorStoresGetFile(
       parameters: {
         failedPagesAfter?: number | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

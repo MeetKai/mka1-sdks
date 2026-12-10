@@ -17,10 +17,6 @@ export type DeleteFeatureFlagEnvironmentRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -32,11 +28,9 @@ export const DeleteFeatureFlagEnvironmentRequest$inboundSchema: z.ZodType<
   z.object({
     env: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -44,7 +38,6 @@ export const DeleteFeatureFlagEnvironmentRequest$inboundSchema: z.ZodType<
 export type DeleteFeatureFlagEnvironmentRequest$Outbound = {
   env: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -58,11 +51,9 @@ export const DeleteFeatureFlagEnvironmentRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^[a-z0-9][a-z0-9-]{0,62}$",
     }),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

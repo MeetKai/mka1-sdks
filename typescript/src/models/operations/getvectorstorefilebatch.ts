@@ -15,10 +15,6 @@ export type GetVectorStoreFileBatchRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -31,13 +27,11 @@ export const GetVectorStoreFileBatchRequest$inboundSchema: z.ZodType<
     vector_store_id: z.string(),
     batch_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "vector_store_id": "vectorStoreId",
       "batch_id": "batchId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -46,7 +40,6 @@ export type GetVectorStoreFileBatchRequest$Outbound = {
   vector_store_id: string;
   batch_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -59,13 +52,11 @@ export const GetVectorStoreFileBatchRequest$outboundSchema: z.ZodType<
     vectorStoreId: z.string(),
     batchId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       vectorStoreId: "vector_store_id",
       batchId: "batch_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

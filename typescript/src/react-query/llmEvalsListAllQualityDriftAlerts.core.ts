@@ -48,7 +48,6 @@ export function buildLlmEvalsListAllQualityDriftAlertsQuery(
       after: request.after,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListAllQualityDriftAlertsQueryFn(
       ctx,
@@ -79,7 +78,6 @@ export function queryKeyLlmEvalsListAllQualityDriftAlerts(
     after?: string | undefined;
     status?: components.QualityDriftAlertStatus | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "listAllQualityDriftAlerts", parameters];

@@ -44,7 +44,6 @@ export function buildComputeVolumesGetStandaloneVolumeQuery(
   return {
     queryKey: queryKeyComputeVolumesGetStandaloneVolume(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeVolumesGetStandaloneVolumeQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildComputeVolumesGetStandaloneVolumeQuery(
 
 export function queryKeyComputeVolumesGetStandaloneVolume(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

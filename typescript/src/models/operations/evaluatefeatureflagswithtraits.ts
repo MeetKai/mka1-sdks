@@ -22,10 +22,6 @@ export type EvaluateFeatureFlagsWithTraitsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   featureFlagEvaluateRequest: components.FeatureFlagEvaluateRequest;
 };
 
@@ -85,13 +81,11 @@ export const EvaluateFeatureFlagsWithTraitsRequest$inboundSchema: z.ZodType<
   z.object({
     env: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     FeatureFlagEvaluateRequest:
       components.FeatureFlagEvaluateRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "FeatureFlagEvaluateRequest": "featureFlagEvaluateRequest",
     });
   })
@@ -100,7 +94,6 @@ export const EvaluateFeatureFlagsWithTraitsRequest$inboundSchema: z.ZodType<
 export type EvaluateFeatureFlagsWithTraitsRequest$Outbound = {
   env: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   FeatureFlagEvaluateRequest: components.FeatureFlagEvaluateRequest$Outbound;
 };
 
@@ -115,13 +108,11 @@ export const EvaluateFeatureFlagsWithTraitsRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^[a-z0-9][a-z0-9-]{0,62}$",
     }),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     featureFlagEvaluateRequest:
       components.FeatureFlagEvaluateRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       featureFlagEvaluateRequest: "FeatureFlagEvaluateRequest",
     });
   })

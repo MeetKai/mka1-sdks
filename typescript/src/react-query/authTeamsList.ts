@@ -101,10 +101,7 @@ export function setAuthTeamsListData(
   client: QueryClient,
   queryKeyBase: [
     orgId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AuthTeamsListQueryData,
 ): AuthTeamsListQueryData | undefined {
@@ -116,13 +113,7 @@ export function setAuthTeamsListData(
 export function invalidateAuthTeamsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      orgId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [orgId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

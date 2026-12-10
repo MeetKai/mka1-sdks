@@ -44,7 +44,6 @@ export function buildStatusIncidentsGetQuery(
   return {
     queryKey: queryKeyStatusIncidentsGet(request.incidentId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function statusIncidentsGetQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildStatusIncidentsGetQuery(
 
 export function queryKeyStatusIncidentsGet(
   incidentId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "incidents", "get", incidentId, parameters];
 }

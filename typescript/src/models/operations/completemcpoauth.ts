@@ -14,10 +14,6 @@ export type CompleteMcpOAuthRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   mcpOAuthCompleteRequest: components.McpOAuthCompleteRequest;
 };
 
@@ -29,12 +25,10 @@ export const CompleteMcpOAuthRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     McpOAuthCompleteRequest: components.McpOAuthCompleteRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "McpOAuthCompleteRequest": "mcpOAuthCompleteRequest",
     });
   })
@@ -42,7 +36,6 @@ export const CompleteMcpOAuthRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CompleteMcpOAuthRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   McpOAuthCompleteRequest: components.McpOAuthCompleteRequest$Outbound;
 };
 
@@ -54,12 +47,10 @@ export const CompleteMcpOAuthRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     mcpOAuthCompleteRequest: components.McpOAuthCompleteRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       mcpOAuthCompleteRequest: "McpOAuthCompleteRequest",
     });
   })

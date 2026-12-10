@@ -114,7 +114,6 @@ export function setLlmEvalsListQualityMonitorSamplesData(
       after?: string | undefined;
       status?: components.QualityMonitorSampleStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListQualityMonitorSamplesQueryData,
@@ -137,7 +136,6 @@ export function invalidateLlmEvalsListQualityMonitorSamples(
         after?: string | undefined;
         status?: components.QualityMonitorSampleStatus | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

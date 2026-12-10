@@ -118,7 +118,6 @@ export function setLlmUsageCompletionsData(
       groupBy?: Array<components.CompletionsGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageCompletionsQueryData,
@@ -144,7 +143,6 @@ export function invalidateLlmUsageCompletions(
       groupBy?: Array<components.CompletionsGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

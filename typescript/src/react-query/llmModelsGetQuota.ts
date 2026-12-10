@@ -109,7 +109,6 @@ export function setLlmModelsGetQuotaData(
       apiKeyId?: string | undefined;
       serviceAccountId?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmModelsGetQuotaQueryData,
@@ -128,7 +127,6 @@ export function invalidateLlmModelsGetQuota(
         apiKeyId?: string | undefined;
         serviceAccountId?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

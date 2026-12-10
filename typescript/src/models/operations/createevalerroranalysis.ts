@@ -15,10 +15,6 @@ export type CreateEvalErrorAnalysisRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   createEvalErrorAnalysisRequest: components.CreateEvalErrorAnalysisRequest;
 };
 
@@ -31,14 +27,12 @@ export const CreateEvalErrorAnalysisRequest$inboundSchema: z.ZodType<
   z.object({
     suite_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     CreateEvalErrorAnalysisRequest:
       components.CreateEvalErrorAnalysisRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "suite_id": "suiteId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "CreateEvalErrorAnalysisRequest": "createEvalErrorAnalysisRequest",
     });
   })
@@ -47,7 +41,6 @@ export const CreateEvalErrorAnalysisRequest$inboundSchema: z.ZodType<
 export type CreateEvalErrorAnalysisRequest$Outbound = {
   suite_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   CreateEvalErrorAnalysisRequest:
     components.CreateEvalErrorAnalysisRequest$Outbound;
 };
@@ -61,14 +54,12 @@ export const CreateEvalErrorAnalysisRequest$outboundSchema: z.ZodType<
   z.object({
     suiteId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     createEvalErrorAnalysisRequest:
       components.CreateEvalErrorAnalysisRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       suiteId: "suite_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       createEvalErrorAnalysisRequest: "CreateEvalErrorAnalysisRequest",
     });
   })

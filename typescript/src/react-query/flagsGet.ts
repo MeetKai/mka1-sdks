@@ -90,13 +90,7 @@ export function useFlagsGetSuspense(
 
 export function setFlagsGetData(
   client: QueryClient,
-  queryKeyBase: [
-    key: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [key: string, parameters: { xOnBehalfOf?: string | undefined }],
   data: FlagsGetQueryData,
 ): FlagsGetQueryData | undefined {
   const key = queryKeyFlagsGet(...queryKeyBase);
@@ -107,13 +101,7 @@ export function setFlagsGetData(
 export function invalidateFlagsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      key: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [key: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

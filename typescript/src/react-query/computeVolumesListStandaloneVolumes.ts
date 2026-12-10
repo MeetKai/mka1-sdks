@@ -113,7 +113,6 @@ export function setComputeVolumesListStandaloneVolumesData(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ComputeVolumesListStandaloneVolumesQueryData,
@@ -134,7 +133,6 @@ export function invalidateComputeVolumesListStandaloneVolumes(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -43,7 +43,6 @@ export function buildAuthClusterGetOrgQuery(
   return {
     queryKey: queryKeyAuthClusterGetOrg(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function authClusterGetOrgQueryFn(
       ctx,
@@ -70,7 +69,7 @@ export function buildAuthClusterGetOrgQuery(
 
 export function queryKeyAuthClusterGetOrg(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "cluster", "getOrg", id, parameters];
 }

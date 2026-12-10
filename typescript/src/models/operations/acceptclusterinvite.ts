@@ -30,10 +30,6 @@ export type AcceptClusterInviteRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody?: AcceptClusterInviteRequestBody | undefined;
 };
 
@@ -158,13 +154,11 @@ export const AcceptClusterInviteRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => AcceptClusterInviteRequestBody$inboundSchema)
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -172,7 +166,6 @@ export const AcceptClusterInviteRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type AcceptClusterInviteRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody?: AcceptClusterInviteRequestBody$Outbound | undefined;
 };
 
@@ -184,13 +177,11 @@ export const AcceptClusterInviteRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.lazy(() => AcceptClusterInviteRequestBody$outboundSchema)
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

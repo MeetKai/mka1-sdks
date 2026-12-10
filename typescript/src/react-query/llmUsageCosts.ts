@@ -104,7 +104,6 @@ export function setLlmUsageCostsData(
       orgId?: string | undefined;
       groupBy?: operations.GetCostsUsageQueryParamGroupBy | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageCostsQueryData,
@@ -123,7 +122,6 @@ export function invalidateLlmUsageCosts(
       orgId?: string | undefined;
       groupBy?: operations.GetCostsUsageQueryParamGroupBy | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

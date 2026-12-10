@@ -42,7 +42,6 @@ export function buildTrackingRunsGetQuery(
     queryKey: queryKeyTrackingRunsGet({
       runId: request.runId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function trackingRunsGetQueryFn(
       ctx,
@@ -68,11 +67,7 @@ export function buildTrackingRunsGetQuery(
 }
 
 export function queryKeyTrackingRunsGet(
-  parameters: {
-    runId: string;
-    xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
-  },
+  parameters: { runId: string; xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "runs", "get", parameters];
 }

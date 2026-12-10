@@ -118,7 +118,6 @@ export function setLlmUsageClassifyData(
       groupBy?: Array<components.ClassifyGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageClassifyQueryData,
@@ -144,7 +143,6 @@ export function invalidateLlmUsageClassify(
       groupBy?: Array<components.ClassifyGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

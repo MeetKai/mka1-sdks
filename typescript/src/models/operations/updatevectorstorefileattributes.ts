@@ -16,10 +16,6 @@ export type UpdateVectorStoreFileAttributesRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   updateVectorStoreFileAttributesRequest:
     components.UpdateVectorStoreFileAttributesRequest;
 };
@@ -34,7 +30,6 @@ export const UpdateVectorStoreFileAttributesRequest$inboundSchema: z.ZodType<
     vector_store_id: z.string(),
     file_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     UpdateVectorStoreFileAttributesRequest:
       components.UpdateVectorStoreFileAttributesRequest$inboundSchema,
   }).transform((v) => {
@@ -42,7 +37,6 @@ export const UpdateVectorStoreFileAttributesRequest$inboundSchema: z.ZodType<
       "vector_store_id": "vectorStoreId",
       "file_id": "fileId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "UpdateVectorStoreFileAttributesRequest":
         "updateVectorStoreFileAttributesRequest",
     });
@@ -53,7 +47,6 @@ export type UpdateVectorStoreFileAttributesRequest$Outbound = {
   vector_store_id: string;
   file_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   UpdateVectorStoreFileAttributesRequest:
     components.UpdateVectorStoreFileAttributesRequest$Outbound;
 };
@@ -68,7 +61,6 @@ export const UpdateVectorStoreFileAttributesRequest$outboundSchema: z.ZodType<
     vectorStoreId: z.string(),
     fileId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     updateVectorStoreFileAttributesRequest:
       components.UpdateVectorStoreFileAttributesRequest$outboundSchema,
   }).transform((v) => {
@@ -76,7 +68,6 @@ export const UpdateVectorStoreFileAttributesRequest$outboundSchema: z.ZodType<
       vectorStoreId: "vector_store_id",
       fileId: "file_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       updateVectorStoreFileAttributesRequest:
         "UpdateVectorStoreFileAttributesRequest",
     });

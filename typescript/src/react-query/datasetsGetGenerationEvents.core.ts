@@ -46,7 +46,6 @@ export function buildDatasetsGetGenerationEventsQuery(
   return {
     queryKey: queryKeyDatasetsGetGenerationEvents(request.generationId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function datasetsGetGenerationEventsQueryFn(
       ctx,
@@ -73,7 +72,7 @@ export function buildDatasetsGetGenerationEventsQuery(
 
 export function queryKeyDatasetsGetGenerationEvents(
   generationId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

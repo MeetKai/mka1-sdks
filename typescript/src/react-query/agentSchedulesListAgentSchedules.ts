@@ -110,7 +110,6 @@ export function setAgentSchedulesListAgentSchedulesData(
       status?: string | undefined;
       deliverTo?: operations.DeliverTo | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AgentSchedulesListAgentSchedulesQueryData,
@@ -134,7 +133,6 @@ export function invalidateAgentSchedulesListAgentSchedules(
         status?: string | undefined;
         deliverTo?: operations.DeliverTo | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

@@ -117,10 +117,7 @@ export function setAuthTeamsListMembersData(
   queryKeyBase: [
     orgId: string,
     teamId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AuthTeamsListMembersQueryData,
 ): AuthTeamsListMembersQueryData | undefined {
@@ -135,10 +132,7 @@ export function invalidateAuthTeamsListMembers(
     [
       orgId: string,
       teamId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

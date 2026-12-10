@@ -14,10 +14,6 @@ export type CreateSandboxConnectorAuthorizationIntentRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   createConnectorIntentRequest: components.CreateConnectorIntentRequest;
 };
 
@@ -30,13 +26,11 @@ export const CreateSandboxConnectorAuthorizationIntentRequest$inboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       "X-On-Behalf-Of": z.string().optional(),
-      "X-App-ID": z.string().optional(),
       CreateConnectorIntentRequest:
         components.CreateConnectorIntentRequest$inboundSchema,
     }).transform((v) => {
       return remap$(v, {
         "X-On-Behalf-Of": "xOnBehalfOf",
-        "X-App-ID": "xAppID",
         "CreateConnectorIntentRequest": "createConnectorIntentRequest",
       });
     })
@@ -44,7 +38,6 @@ export const CreateSandboxConnectorAuthorizationIntentRequest$inboundSchema:
 /** @internal */
 export type CreateSandboxConnectorAuthorizationIntentRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   CreateConnectorIntentRequest:
     components.CreateConnectorIntentRequest$Outbound;
 };
@@ -58,13 +51,11 @@ export const CreateSandboxConnectorAuthorizationIntentRequest$outboundSchema:
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
       xOnBehalfOf: z.string().optional(),
-      xAppID: z.string().optional(),
       createConnectorIntentRequest:
         components.CreateConnectorIntentRequest$outboundSchema,
     }).transform((v) => {
       return remap$(v, {
         xOnBehalfOf: "X-On-Behalf-Of",
-        xAppID: "X-App-ID",
         createConnectorIntentRequest: "CreateConnectorIntentRequest",
       });
     })

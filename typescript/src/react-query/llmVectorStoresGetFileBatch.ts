@@ -109,10 +109,7 @@ export function setLlmVectorStoresGetFileBatchData(
   queryKeyBase: [
     vectorStoreId: string,
     batchId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmVectorStoresGetFileBatchQueryData,
 ): LlmVectorStoresGetFileBatchQueryData | undefined {
@@ -127,10 +124,7 @@ export function invalidateLlmVectorStoresGetFileBatch(
     [
       vectorStoreId: string,
       batchId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -109,10 +109,7 @@ export function setLlmPromptsGetVersionData(
   queryKeyBase: [
     id: string,
     version: number,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmPromptsGetVersionQueryData,
 ): LlmPromptsGetVersionQueryData | undefined {
@@ -127,10 +124,7 @@ export function invalidateLlmPromptsGetVersion(
     [
       id: string,
       version: number,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

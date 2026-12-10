@@ -112,7 +112,6 @@ export function setLlmLabellingListExportItemsData(
       after?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmLabellingListExportItemsQueryData,
@@ -131,7 +130,6 @@ export function invalidateLlmLabellingListExportItems(
         after?: string | undefined;
         limit?: number | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

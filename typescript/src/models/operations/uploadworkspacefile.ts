@@ -16,10 +16,6 @@ export type UploadWorkspaceFileRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody?:
     | ReadableStream<Uint8Array>
     | Blob
@@ -39,7 +35,6 @@ export const UploadWorkspaceFileRequest$inboundSchema: z.ZodType<
     file_path: z.string(),
     session_token: z.nullable(z.string()).optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.union([
       z.instanceof(ReadableStream<Uint8Array>),
       z.instanceof(Blob),
@@ -52,7 +47,6 @@ export const UploadWorkspaceFileRequest$inboundSchema: z.ZodType<
       "file_path": "filePath",
       "session_token": "sessionToken",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -63,7 +57,6 @@ export type UploadWorkspaceFileRequest$Outbound = {
   file_path: string;
   session_token?: string | null | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody?:
     | ReadableStream<Uint8Array>
     | Blob
@@ -83,7 +76,6 @@ export const UploadWorkspaceFileRequest$outboundSchema: z.ZodType<
     filePath: z.string(),
     sessionToken: z.nullable(z.string()).optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.union([
       z.instanceof(ReadableStream<Uint8Array>),
       z.instanceof(Blob),
@@ -96,7 +88,6 @@ export const UploadWorkspaceFileRequest$outboundSchema: z.ZodType<
       filePath: "file_path",
       sessionToken: "session_token",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

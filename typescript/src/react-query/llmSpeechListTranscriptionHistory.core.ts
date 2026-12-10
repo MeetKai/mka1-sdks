@@ -49,7 +49,6 @@ export function buildLlmSpeechListTranscriptionHistoryQuery(
       order: request.order,
       model: request.model,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmSpeechListTranscriptionHistoryQueryFn(
       ctx,
@@ -81,7 +80,6 @@ export function queryKeyLlmSpeechListTranscriptionHistory(
     order?: operations.ListSpeechToTextHistoryQueryParamOrder | undefined;
     model?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "speech", "listTranscriptionHistory", parameters];

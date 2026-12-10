@@ -47,7 +47,6 @@ export function buildLlmLabellingListExportItemsQuery(
       after: request.after,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmLabellingListExportItemsQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeyLlmLabellingListExportItems(
     after?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

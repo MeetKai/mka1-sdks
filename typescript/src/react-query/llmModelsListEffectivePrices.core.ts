@@ -45,7 +45,6 @@ export function buildLlmModelsListEffectivePricesQuery(
   return {
     queryKey: queryKeyLlmModelsListEffectivePrices({
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmModelsListEffectivePricesQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmModelsListEffectivePricesQuery(
 }
 
 export function queryKeyLlmModelsListEffectivePrices(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "models", "listEffectivePrices", parameters];
 }

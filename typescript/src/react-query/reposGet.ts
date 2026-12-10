@@ -101,10 +101,7 @@ export function setReposGetData(
   queryKeyBase: [
     org: string,
     name: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: ReposGetQueryData,
 ): ReposGetQueryData | undefined {
@@ -119,10 +116,7 @@ export function invalidateReposGet(
     [
       org: string,
       name: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

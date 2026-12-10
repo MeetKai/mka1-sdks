@@ -49,7 +49,6 @@ export function buildLlmLabellingListProjectsQuery(
       order: request.order,
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmLabellingListProjectsQueryFn(
       ctx,
@@ -81,7 +80,6 @@ export function queryKeyLlmLabellingListProjects(
     order?: operations.ListLabellingProjectsQueryParamOrder | undefined;
     status?: operations.ListLabellingProjectsQueryParamStatus | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "labelling", "listProjects", parameters];

@@ -110,10 +110,7 @@ export function setLlmSpeechGetTranscriptionHistoryContentData(
   client: QueryClient,
   queryKeyBase: [
     sttId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmSpeechGetTranscriptionHistoryContentQueryData,
 ): LlmSpeechGetTranscriptionHistoryContentQueryData | undefined {
@@ -128,13 +125,7 @@ export function setLlmSpeechGetTranscriptionHistoryContentData(
 export function invalidateLlmSpeechGetTranscriptionHistoryContent(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      sttId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [sttId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

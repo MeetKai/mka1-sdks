@@ -15,10 +15,6 @@ export type UpdateEvalSuiteRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   updateEvalSuiteRequest: components.UpdateEvalSuiteRequest;
 };
 
@@ -31,13 +27,11 @@ export const UpdateEvalSuiteRequest$inboundSchema: z.ZodType<
   z.object({
     suite_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     UpdateEvalSuiteRequest: components.UpdateEvalSuiteRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "suite_id": "suiteId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "UpdateEvalSuiteRequest": "updateEvalSuiteRequest",
     });
   })
@@ -46,7 +40,6 @@ export const UpdateEvalSuiteRequest$inboundSchema: z.ZodType<
 export type UpdateEvalSuiteRequest$Outbound = {
   suite_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   UpdateEvalSuiteRequest: components.UpdateEvalSuiteRequest$Outbound;
 };
 
@@ -59,13 +52,11 @@ export const UpdateEvalSuiteRequest$outboundSchema: z.ZodType<
   z.object({
     suiteId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     updateEvalSuiteRequest: components.UpdateEvalSuiteRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       suiteId: "suite_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       updateEvalSuiteRequest: "UpdateEvalSuiteRequest",
     });
   })

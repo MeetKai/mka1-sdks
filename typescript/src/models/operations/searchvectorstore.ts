@@ -15,10 +15,6 @@ export type SearchVectorStoreRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   searchVectorStoreRequest: components.SearchVectorStoreRequest;
 };
 
@@ -31,13 +27,11 @@ export const SearchVectorStoreRequest$inboundSchema: z.ZodType<
   z.object({
     vector_store_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     SearchVectorStoreRequest: components.SearchVectorStoreRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "vector_store_id": "vectorStoreId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "SearchVectorStoreRequest": "searchVectorStoreRequest",
     });
   })
@@ -46,7 +40,6 @@ export const SearchVectorStoreRequest$inboundSchema: z.ZodType<
 export type SearchVectorStoreRequest$Outbound = {
   vector_store_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   SearchVectorStoreRequest: components.SearchVectorStoreRequest$Outbound;
 };
 
@@ -59,14 +52,12 @@ export const SearchVectorStoreRequest$outboundSchema: z.ZodType<
   z.object({
     vectorStoreId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     searchVectorStoreRequest:
       components.SearchVectorStoreRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       vectorStoreId: "vector_store_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       searchVectorStoreRequest: "SearchVectorStoreRequest",
     });
   })

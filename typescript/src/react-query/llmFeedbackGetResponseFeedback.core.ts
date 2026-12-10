@@ -45,7 +45,6 @@ export function buildLlmFeedbackGetResponseFeedbackQuery(
   return {
     queryKey: queryKeyLlmFeedbackGetResponseFeedback(request.id, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmFeedbackGetResponseFeedbackQueryFn(
       ctx,
@@ -72,7 +71,7 @@ export function buildLlmFeedbackGetResponseFeedbackQuery(
 
 export function queryKeyLlmFeedbackGetResponseFeedback(
   id: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "feedback", "getResponseFeedback", id, parameters];
 }

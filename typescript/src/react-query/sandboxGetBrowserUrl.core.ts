@@ -45,7 +45,6 @@ export function buildSandboxGetBrowserUrlQuery(
     queryKey: queryKeySandboxGetBrowserUrl(request.sessionId, {
       sessionToken: request.sessionToken,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxGetBrowserUrlQueryFn(
       ctx,
@@ -75,7 +74,6 @@ export function queryKeySandboxGetBrowserUrl(
   parameters: {
     sessionToken?: string | null | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "sandbox", "getBrowserUrl", sessionId, parameters];

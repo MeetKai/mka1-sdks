@@ -108,13 +108,7 @@ export function useAgentsListAgentSecretsSuspense(
 
 export function setAgentsListAgentSecretsData(
   client: QueryClient,
-  queryKeyBase: [
-    id: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [id: string, parameters: { xOnBehalfOf?: string | undefined }],
   data: AgentsListAgentSecretsQueryData,
 ): AgentsListAgentSecretsQueryData | undefined {
   const key = queryKeyAgentsListAgentSecrets(...queryKeyBase);
@@ -125,13 +119,7 @@ export function setAgentsListAgentSecretsData(
 export function invalidateAgentsListAgentSecrets(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      id: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [id: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

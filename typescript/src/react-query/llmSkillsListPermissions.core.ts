@@ -44,7 +44,6 @@ export function buildLlmSkillsListPermissionsQuery(
   return {
     queryKey: queryKeyLlmSkillsListPermissions(request.skillId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmSkillsListPermissionsQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmSkillsListPermissionsQuery(
 
 export function queryKeyLlmSkillsListPermissions(
   skillId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "skills", "listPermissions", skillId, parameters];
 }

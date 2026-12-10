@@ -44,7 +44,6 @@ export function buildLlmEvalsGetScheduleQuery(
   return {
     queryKey: queryKeyLlmEvalsGetSchedule(request.scheduleId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsGetScheduleQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmEvalsGetScheduleQuery(
 
 export function queryKeyLlmEvalsGetSchedule(
   scheduleId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "getSchedule", scheduleId, parameters];
 }

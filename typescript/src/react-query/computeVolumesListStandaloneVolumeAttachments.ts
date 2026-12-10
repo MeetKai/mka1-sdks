@@ -108,7 +108,6 @@ export function setComputeVolumesListStandaloneVolumeAttachmentsData(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ComputeVolumesListStandaloneVolumeAttachmentsQueryData,
@@ -132,7 +131,6 @@ export function invalidateComputeVolumesListStandaloneVolumeAttachments(
         cursor?: string | undefined;
         limit?: number | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

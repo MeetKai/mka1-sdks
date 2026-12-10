@@ -108,10 +108,7 @@ export function setLlmEvalsGetArtifactsData(
   client: QueryClient,
   queryKeyBase: [
     runId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmEvalsGetArtifactsQueryData,
 ): LlmEvalsGetArtifactsQueryData | undefined {
@@ -123,13 +120,7 @@ export function setLlmEvalsGetArtifactsData(
 export function invalidateLlmEvalsGetArtifacts(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      runId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [runId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

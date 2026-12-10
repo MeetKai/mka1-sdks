@@ -111,7 +111,6 @@ export function setLlmEvalsGetRunOverviewData(
     parameters: {
       metric?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsGetRunOverviewQueryData,
@@ -129,7 +128,6 @@ export function invalidateLlmEvalsGetRunOverview(
       parameters: {
         metric?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

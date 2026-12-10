@@ -111,10 +111,7 @@ export function setAuthServiceAccountsListApiKeysData(
   queryKeyBase: [
     orgId: string,
     saId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AuthServiceAccountsListApiKeysQueryData,
 ): AuthServiceAccountsListApiKeysQueryData | undefined {
@@ -132,10 +129,7 @@ export function invalidateAuthServiceAccountsListApiKeys(
     [
       orgId: string,
       saId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

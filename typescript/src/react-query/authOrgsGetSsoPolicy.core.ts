@@ -47,7 +47,6 @@ export function buildAuthOrgsGetSsoPolicyQuery(
     queryKey: queryKeyAuthOrgsGetSsoPolicy({
       providerId: request.providerId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function authOrgsGetSsoPolicyQueryFn(
       ctx,
@@ -74,11 +73,7 @@ export function buildAuthOrgsGetSsoPolicyQuery(
 }
 
 export function queryKeyAuthOrgsGetSsoPolicy(
-  parameters: {
-    providerId: string;
-    xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
-  },
+  parameters: { providerId: string; xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "orgs", "getSsoPolicy", parameters];
 }

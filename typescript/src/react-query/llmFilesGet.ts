@@ -99,10 +99,7 @@ export function setLlmFilesGetData(
   client: QueryClient,
   queryKeyBase: [
     fileId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmFilesGetQueryData,
 ): LlmFilesGetQueryData | undefined {
@@ -114,13 +111,7 @@ export function setLlmFilesGetData(
 export function invalidateLlmFilesGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      fileId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [fileId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

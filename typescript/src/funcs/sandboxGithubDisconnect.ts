@@ -94,10 +94,6 @@ async function $do(
 
   const headers = new Headers(compactMap({
     Accept: "*/*",
-    "X-App-ID": encodeSimple("X-App-ID", payload["X-App-ID"], {
-      explode: false,
-      charEncoding: "none",
-    }),
     "X-On-Behalf-Of": encodeSimple(
       "X-On-Behalf-Of",
       payload["X-On-Behalf-Of"],

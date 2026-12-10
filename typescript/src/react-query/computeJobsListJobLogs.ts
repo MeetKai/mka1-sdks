@@ -109,7 +109,6 @@ export function setComputeJobsListJobLogsData(
       limit?: number | undefined;
       order?: components.ComputeOrder | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ComputeJobsListJobLogsQueryData,
@@ -130,7 +129,6 @@ export function invalidateComputeJobsListJobLogs(
         limit?: number | undefined;
         order?: components.ComputeOrder | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

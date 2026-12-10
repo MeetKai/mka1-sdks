@@ -47,7 +47,6 @@ export function buildAuditMetricsInferenceQuery(
       from: request.from,
       to: request.to,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function auditMetricsInferenceQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeyAuditMetricsInference(
     from?: Date | undefined;
     to?: Date | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "metrics", "inference", parameters];

@@ -38,10 +38,6 @@ export type ListEvalScheduleRunsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 export type ListEvalScheduleRunsStop = string | Array<string>;
@@ -221,14 +217,12 @@ export const ListEvalScheduleRunsRequest$inboundSchema: z.ZodType<
     suite_version: z.number().int().optional(),
     status: ListEvalScheduleRunsQueryParamStatus$inboundSchema.optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "schedule_id": "scheduleId",
       "suite_id": "suiteId",
       "suite_version": "suiteVersion",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -241,7 +235,6 @@ export type ListEvalScheduleRunsRequest$Outbound = {
   suite_version?: number | undefined;
   status?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -258,14 +251,12 @@ export const ListEvalScheduleRunsRequest$outboundSchema: z.ZodType<
     suiteVersion: z.number().int().optional(),
     status: ListEvalScheduleRunsQueryParamStatus$outboundSchema.optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       scheduleId: "schedule_id",
       suiteId: "suite_id",
       suiteVersion: "suite_version",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

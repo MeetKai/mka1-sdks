@@ -19,10 +19,6 @@ export type AttachTeamGroupRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody?: AttachTeamGroupRequestBody | undefined;
 };
 
@@ -109,13 +105,11 @@ export const AttachTeamGroupRequest$inboundSchema: z.ZodType<
     orgId: z.string(),
     teamId: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => AttachTeamGroupRequestBody$inboundSchema)
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -125,7 +119,6 @@ export type AttachTeamGroupRequest$Outbound = {
   orgId: string;
   teamId: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody?: AttachTeamGroupRequestBody$Outbound | undefined;
 };
 
@@ -139,13 +132,11 @@ export const AttachTeamGroupRequest$outboundSchema: z.ZodType<
     orgId: z.string(),
     teamId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.lazy(() => AttachTeamGroupRequestBody$outboundSchema)
       .optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

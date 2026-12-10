@@ -42,7 +42,6 @@ export function buildReposTagsListQuery(
   return {
     queryKey: queryKeyReposTagsList(request.org, request.name, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function reposTagsListQueryFn(
       ctx,
@@ -70,7 +69,7 @@ export function buildReposTagsListQuery(
 export function queryKeyReposTagsList(
   org: string,
   name: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "tags", "list", org, name, parameters];
 }

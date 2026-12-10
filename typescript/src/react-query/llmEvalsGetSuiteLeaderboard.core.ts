@@ -50,7 +50,6 @@ export function buildLlmEvalsGetSuiteLeaderboardQuery(
       model: request.model,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsGetSuiteLeaderboardQueryFn(
       ctx,
@@ -84,7 +83,6 @@ export function queryKeyLlmEvalsGetSuiteLeaderboard(
     model?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "getSuiteLeaderboard", suiteId, parameters];

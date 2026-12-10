@@ -15,10 +15,6 @@ export type AssignLabellingItemsRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   assignLabellingItemsRequest: components.AssignLabellingItemsRequest;
 };
 
@@ -31,14 +27,12 @@ export const AssignLabellingItemsRequest$inboundSchema: z.ZodType<
   z.object({
     project_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     AssignLabellingItemsRequest:
       components.AssignLabellingItemsRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "project_id": "projectId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "AssignLabellingItemsRequest": "assignLabellingItemsRequest",
     });
   })
@@ -47,7 +41,6 @@ export const AssignLabellingItemsRequest$inboundSchema: z.ZodType<
 export type AssignLabellingItemsRequest$Outbound = {
   project_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   AssignLabellingItemsRequest: components.AssignLabellingItemsRequest$Outbound;
 };
 
@@ -60,14 +53,12 @@ export const AssignLabellingItemsRequest$outboundSchema: z.ZodType<
   z.object({
     projectId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     assignLabellingItemsRequest:
       components.AssignLabellingItemsRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       projectId: "project_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       assignLabellingItemsRequest: "AssignLabellingItemsRequest",
     });
   })

@@ -108,10 +108,7 @@ export function setLlmResponsesListPermissionsData(
   client: QueryClient,
   queryKeyBase: [
     responseId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmResponsesListPermissionsQueryData,
 ): LlmResponsesListPermissionsQueryData | undefined {
@@ -123,13 +120,7 @@ export function setLlmResponsesListPermissionsData(
 export function invalidateLlmResponsesListPermissions(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      responseId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [responseId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

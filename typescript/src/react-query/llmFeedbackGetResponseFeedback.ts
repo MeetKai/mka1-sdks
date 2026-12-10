@@ -106,13 +106,7 @@ export function useLlmFeedbackGetResponseFeedbackSuspense(
 
 export function setLlmFeedbackGetResponseFeedbackData(
   client: QueryClient,
-  queryKeyBase: [
-    id: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [id: string, parameters: { xOnBehalfOf?: string | undefined }],
   data: LlmFeedbackGetResponseFeedbackQueryData,
 ): LlmFeedbackGetResponseFeedbackQueryData | undefined {
   const key = queryKeyLlmFeedbackGetResponseFeedback(...queryKeyBase);
@@ -126,13 +120,7 @@ export function setLlmFeedbackGetResponseFeedbackData(
 export function invalidateLlmFeedbackGetResponseFeedback(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      id: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [id: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

@@ -43,7 +43,6 @@ export function buildAuthApiKeysListQuery(
       orgId: request.orgId,
       teamId: request.teamId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function authApiKeysListQueryFn(
       ctx,
@@ -73,7 +72,6 @@ export function queryKeyAuthApiKeysList(
     orgId?: string | undefined;
     teamId?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "apiKeys", "list", parameters];

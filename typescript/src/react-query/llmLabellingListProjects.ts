@@ -113,7 +113,6 @@ export function setLlmLabellingListProjectsData(
       order?: operations.ListLabellingProjectsQueryParamOrder | undefined;
       status?: operations.ListLabellingProjectsQueryParamStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmLabellingListProjectsQueryData,
@@ -132,7 +131,6 @@ export function invalidateLlmLabellingListProjects(
       order?: operations.ListLabellingProjectsQueryParamOrder | undefined;
       status?: operations.ListLabellingProjectsQueryParamStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

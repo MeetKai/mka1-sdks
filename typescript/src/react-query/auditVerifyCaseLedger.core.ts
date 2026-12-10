@@ -45,7 +45,6 @@ export function buildAuditVerifyCaseLedgerQuery(
     queryKey: queryKeyAuditVerifyCaseLedger(request.responseId, {
       orgId: request.orgId,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function auditVerifyCaseLedgerQueryFn(
       ctx,
@@ -72,11 +71,7 @@ export function buildAuditVerifyCaseLedgerQuery(
 
 export function queryKeyAuditVerifyCaseLedger(
   responseId: string,
-  parameters: {
-    orgId?: string | undefined;
-    xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
-  },
+  parameters: { orgId?: string | undefined; xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "audit", "verifyCaseLedger", responseId, parameters];
 }

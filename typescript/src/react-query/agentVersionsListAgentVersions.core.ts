@@ -48,7 +48,6 @@ export function buildAgentVersionsListAgentVersionsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function agentVersionsListAgentVersionsQueryFn(
       ctx,
@@ -80,7 +79,6 @@ export function queryKeyAgentVersionsListAgentVersions(
     limit?: number | undefined;
     order?: operations.ListAgentVersionsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

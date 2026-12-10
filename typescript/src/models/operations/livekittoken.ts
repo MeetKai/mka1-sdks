@@ -14,10 +14,6 @@ export type LivekitTokenRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   livekitTokenRequest: components.LivekitTokenRequest;
 };
 
@@ -29,12 +25,10 @@ export const LivekitTokenRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     LivekitTokenRequest: components.LivekitTokenRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "LivekitTokenRequest": "livekitTokenRequest",
     });
   })
@@ -42,7 +36,6 @@ export const LivekitTokenRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type LivekitTokenRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   LivekitTokenRequest: components.LivekitTokenRequest$Outbound;
 };
 
@@ -54,12 +47,10 @@ export const LivekitTokenRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     livekitTokenRequest: components.LivekitTokenRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       livekitTokenRequest: "LivekitTokenRequest",
     });
   })

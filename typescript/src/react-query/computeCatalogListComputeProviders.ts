@@ -105,7 +105,6 @@ export function setComputeCatalogListComputeProvidersData(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ComputeCatalogListComputeProvidersQueryData,
@@ -125,7 +124,6 @@ export function invalidateComputeCatalogListComputeProviders(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

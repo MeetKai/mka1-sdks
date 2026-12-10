@@ -24,10 +24,6 @@ export type GetRepoRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -40,11 +36,9 @@ export const GetRepoRequest$inboundSchema: z.ZodType<
     org: z.string(),
     name: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -53,7 +47,6 @@ export type GetRepoRequest$Outbound = {
   org: string;
   name: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -69,11 +62,9 @@ export const GetRepoRequest$outboundSchema: z.ZodType<
       { message: "Value must match pattern ^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$" },
     ),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

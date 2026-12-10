@@ -115,7 +115,6 @@ export function setLlmFeedbackExportResponseFeedbackData(
       order?: operations.ExportResponseFeedbackQueryParamOrder | undefined;
       rating?: operations.ExportResponseFeedbackQueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmFeedbackExportResponseFeedbackQueryData,
@@ -139,7 +138,6 @@ export function invalidateLlmFeedbackExportResponseFeedback(
       order?: operations.ExportResponseFeedbackQueryParamOrder | undefined;
       rating?: operations.ExportResponseFeedbackQueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

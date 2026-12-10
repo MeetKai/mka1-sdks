@@ -45,7 +45,6 @@ export function buildAuthClusterListOwnerKeyRecoveriesQuery(
     queryKey: queryKeyAuthClusterListOwnerKeyRecoveries({
       status: request.status,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function authClusterListOwnerKeyRecoveriesQueryFn(
       ctx,
@@ -71,11 +70,7 @@ export function buildAuthClusterListOwnerKeyRecoveriesQuery(
 }
 
 export function queryKeyAuthClusterListOwnerKeyRecoveries(
-  parameters: {
-    status?: string | undefined;
-    xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
-  },
+  parameters: { status?: string | undefined; xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "cluster", "listOwnerKeyRecoveries", parameters];
 }

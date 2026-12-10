@@ -108,10 +108,7 @@ export function setLlmLabellingGetQueueData(
   client: QueryClient,
   queryKeyBase: [
     projectId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmLabellingGetQueueQueryData,
 ): LlmLabellingGetQueueQueryData | undefined {
@@ -123,13 +120,7 @@ export function setLlmLabellingGetQueueData(
 export function invalidateLlmLabellingGetQueue(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      projectId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [projectId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

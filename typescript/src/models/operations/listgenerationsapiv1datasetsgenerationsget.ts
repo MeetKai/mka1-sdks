@@ -30,10 +30,6 @@ export type ListGenerationsApiV1DatasetsGenerationsGetRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -72,7 +68,6 @@ export const ListGenerationsApiV1DatasetsGenerationsGetRequest$inboundSchema:
         ListGenerationsApiV1DatasetsGenerationsGetQueryParamOrder$inboundSchema
           .default("desc"),
       "X-On-Behalf-Of": z.string().optional(),
-      "X-App-ID": z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         "generator_id": "generatorId",
@@ -80,7 +75,6 @@ export const ListGenerationsApiV1DatasetsGenerationsGetRequest$inboundSchema:
         "created_after": "createdAfter",
         "created_before": "createdBefore",
         "X-On-Behalf-Of": "xOnBehalfOf",
-        "X-App-ID": "xAppID",
       });
     })
   );
@@ -95,7 +89,6 @@ export type ListGenerationsApiV1DatasetsGenerationsGetRequest$Outbound = {
   cursor?: string | null | undefined;
   order: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -119,7 +112,6 @@ export const ListGenerationsApiV1DatasetsGenerationsGetRequest$outboundSchema:
         ListGenerationsApiV1DatasetsGenerationsGetQueryParamOrder$outboundSchema
           .default("desc"),
       xOnBehalfOf: z.string().optional(),
-      xAppID: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         generatorId: "generator_id",
@@ -127,7 +119,6 @@ export const ListGenerationsApiV1DatasetsGenerationsGetRequest$outboundSchema:
         createdAfter: "created_after",
         createdBefore: "created_before",
         xOnBehalfOf: "X-On-Behalf-Of",
-        xAppID: "X-App-ID",
       });
     })
   );

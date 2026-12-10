@@ -118,7 +118,6 @@ export function setLlmUsageDecisionsData(
       groupBy?: Array<components.DecisionsGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageDecisionsQueryData,
@@ -144,7 +143,6 @@ export function invalidateLlmUsageDecisions(
       groupBy?: Array<components.DecisionsGroupBy> | undefined;
       models?: Array<string> | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

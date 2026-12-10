@@ -101,11 +101,7 @@ export function useTrackingRunsGetSuspense(
 export function setTrackingRunsGetData(
   client: QueryClient,
   queryKeyBase: [
-    parameters: {
-      runId: string;
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { runId: string; xOnBehalfOf?: string | undefined },
   ],
   data: TrackingRunsGetQueryData,
 ): TrackingRunsGetQueryData | undefined {
@@ -117,11 +113,7 @@ export function setTrackingRunsGetData(
 export function invalidateTrackingRunsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      runId: string;
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { runId: string; xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

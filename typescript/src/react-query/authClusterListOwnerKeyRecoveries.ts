@@ -118,7 +118,6 @@ export function setAuthClusterListOwnerKeyRecoveriesData(
     parameters: {
       status?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AuthClusterListOwnerKeyRecoveriesQueryData,
@@ -137,7 +136,6 @@ export function invalidateAuthClusterListOwnerKeyRecoveries(
     [parameters: {
       status?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

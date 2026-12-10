@@ -52,7 +52,6 @@ export function buildLlmUsageFilesQuery(
       orgIds: request.orgIds,
       groupBy: request.groupBy,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageFilesQueryFn(
       ctx,
@@ -90,7 +89,6 @@ export function queryKeyLlmUsageFiles(
     orgIds?: Array<string> | undefined;
     groupBy?: Array<components.FilesGroupBy> | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "files", parameters];

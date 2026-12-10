@@ -46,7 +46,6 @@ export function buildLlmPromptsListVersionsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmPromptsListVersionsQueryFn(
       ctx,
@@ -77,7 +76,6 @@ export function queryKeyLlmPromptsListVersions(
     limit?: number | undefined;
     order?: operations.ListPromptVersionsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "prompts", "listVersions", id, parameters];

@@ -55,7 +55,6 @@ export function buildLlmUsageConversationsQuery(
       orgIds: request.orgIds,
       groupBy: request.groupBy,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageConversationsQueryFn(
       ctx,
@@ -93,7 +92,6 @@ export function queryKeyLlmUsageConversations(
     orgIds?: Array<string> | undefined;
     groupBy?: Array<components.ConversationsGroupBy> | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "conversations", parameters];

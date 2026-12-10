@@ -16,10 +16,6 @@ export type AddSessionGitHubRepositoryRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   putSessionRepositoryRequest: components.PutSessionRepositoryRequest;
 };
 
@@ -33,7 +29,6 @@ export const AddSessionGitHubRepositoryRequest$inboundSchema: z.ZodType<
     session_id: z.string(),
     repository_id: z.number().int(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     PutSessionRepositoryRequest:
       components.PutSessionRepositoryRequest$inboundSchema,
   }).transform((v) => {
@@ -41,7 +36,6 @@ export const AddSessionGitHubRepositoryRequest$inboundSchema: z.ZodType<
       "session_id": "sessionId",
       "repository_id": "repositoryId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "PutSessionRepositoryRequest": "putSessionRepositoryRequest",
     });
   })
@@ -51,7 +45,6 @@ export type AddSessionGitHubRepositoryRequest$Outbound = {
   session_id: string;
   repository_id: number;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   PutSessionRepositoryRequest: components.PutSessionRepositoryRequest$Outbound;
 };
 
@@ -65,7 +58,6 @@ export const AddSessionGitHubRepositoryRequest$outboundSchema: z.ZodType<
     sessionId: z.string(),
     repositoryId: z.number().int(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     putSessionRepositoryRequest:
       components.PutSessionRepositoryRequest$outboundSchema,
   }).transform((v) => {
@@ -73,7 +65,6 @@ export const AddSessionGitHubRepositoryRequest$outboundSchema: z.ZodType<
       sessionId: "session_id",
       repositoryId: "repository_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       putSessionRepositoryRequest: "PutSessionRepositoryRequest",
     });
   })

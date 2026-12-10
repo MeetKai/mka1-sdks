@@ -97,12 +97,7 @@ export function useDatasetsListFormatsSuspense(
 
 export function setDatasetsListFormatsData(
   client: QueryClient,
-  queryKeyBase: [
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
   data: DatasetsListFormatsQueryData,
 ): DatasetsListFormatsQueryData | undefined {
   const key = queryKeyDatasetsListFormats(...queryKeyBase);
@@ -113,10 +108,7 @@ export function setDatasetsListFormatsData(
 export function invalidateDatasetsListFormats(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

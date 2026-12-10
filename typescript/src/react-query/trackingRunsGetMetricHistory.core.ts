@@ -48,7 +48,6 @@ export function buildTrackingRunsGetMetricHistoryQuery(
       maxResults: request.maxResults,
       pageToken: request.pageToken,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function trackingRunsGetMetricHistoryQueryFn(
       ctx,
@@ -80,7 +79,6 @@ export function queryKeyTrackingRunsGetMetricHistory(
     maxResults?: number | undefined;
     pageToken?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "runs", "getMetricHistory", parameters];

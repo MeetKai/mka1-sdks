@@ -113,7 +113,6 @@ export function setLlmVectorStoresConnectorsBrowseData(
       limit?: number | undefined;
       cursor?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmVectorStoresConnectorsBrowseQueryData,
@@ -136,7 +135,6 @@ export function invalidateLlmVectorStoresConnectorsBrowse(
         limit?: number | undefined;
         cursor?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

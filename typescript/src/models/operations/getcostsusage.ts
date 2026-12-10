@@ -31,10 +31,6 @@ export type GetCostsUsageRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -97,7 +93,6 @@ export const GetCostsUsageRequest$inboundSchema: z.ZodType<
       components.CostsUsageGroupBy$inboundSchema,
     ]).optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "start_time": "startTime",
@@ -105,7 +100,6 @@ export const GetCostsUsageRequest$inboundSchema: z.ZodType<
       "org_id": "orgId",
       "group_by": "groupBy",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -116,7 +110,6 @@ export type GetCostsUsageRequest$Outbound = {
   org_id?: string | undefined;
   group_by?: Array<string> | string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -134,7 +127,6 @@ export const GetCostsUsageRequest$outboundSchema: z.ZodType<
       components.CostsUsageGroupBy$outboundSchema,
     ]).optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       startTime: "start_time",
@@ -142,7 +134,6 @@ export const GetCostsUsageRequest$outboundSchema: z.ZodType<
       orgId: "org_id",
       groupBy: "group_by",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

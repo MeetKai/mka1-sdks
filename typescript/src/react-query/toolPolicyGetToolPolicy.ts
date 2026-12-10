@@ -106,12 +106,7 @@ export function useToolPolicyGetToolPolicySuspense(
 
 export function setToolPolicyGetToolPolicyData(
   client: QueryClient,
-  queryKeyBase: [
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
   data: ToolPolicyGetToolPolicyQueryData,
 ): ToolPolicyGetToolPolicyQueryData | undefined {
   const key = queryKeyToolPolicyGetToolPolicy(...queryKeyBase);
@@ -122,10 +117,7 @@ export function setToolPolicyGetToolPolicyData(
 export function invalidateToolPolicyGetToolPolicy(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

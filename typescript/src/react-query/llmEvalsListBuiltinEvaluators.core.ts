@@ -45,7 +45,6 @@ export function buildLlmEvalsListBuiltinEvaluatorsQuery(
   return {
     queryKey: queryKeyLlmEvalsListBuiltinEvaluators({
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListBuiltinEvaluatorsQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmEvalsListBuiltinEvaluatorsQuery(
 }
 
 export function queryKeyLlmEvalsListBuiltinEvaluators(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "listBuiltinEvaluators", parameters];
 }

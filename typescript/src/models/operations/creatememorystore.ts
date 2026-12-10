@@ -14,10 +14,6 @@ export type CreateMemoryStoreRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   createMemoryStoreRequest: components.CreateMemoryStoreRequest;
 };
 
@@ -29,12 +25,10 @@ export const CreateMemoryStoreRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     CreateMemoryStoreRequest: components.CreateMemoryStoreRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "CreateMemoryStoreRequest": "createMemoryStoreRequest",
     });
   })
@@ -42,7 +36,6 @@ export const CreateMemoryStoreRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateMemoryStoreRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   CreateMemoryStoreRequest: components.CreateMemoryStoreRequest$Outbound;
 };
 
@@ -54,13 +47,11 @@ export const CreateMemoryStoreRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     createMemoryStoreRequest:
       components.CreateMemoryStoreRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       createMemoryStoreRequest: "CreateMemoryStoreRequest",
     });
   })

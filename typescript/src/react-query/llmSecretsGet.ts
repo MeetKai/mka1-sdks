@@ -99,10 +99,7 @@ export function setLlmSecretsGetData(
   client: QueryClient,
   queryKeyBase: [
     secretId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmSecretsGetQueryData,
 ): LlmSecretsGetQueryData | undefined {
@@ -114,13 +111,7 @@ export function setLlmSecretsGetData(
 export function invalidateLlmSecretsGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      secretId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [secretId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

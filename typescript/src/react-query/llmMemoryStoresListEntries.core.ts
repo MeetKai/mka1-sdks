@@ -47,7 +47,6 @@ export function buildLlmMemoryStoresListEntriesQuery(
       order: request.order,
       after: request.after,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmMemoryStoresListEntriesQueryFn(
       ctx,
@@ -79,7 +78,6 @@ export function queryKeyLlmMemoryStoresListEntries(
     order?: operations.ListMemoryEntriesQueryParamOrder | undefined;
     after?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

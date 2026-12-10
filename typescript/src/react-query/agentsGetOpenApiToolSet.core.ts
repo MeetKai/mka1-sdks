@@ -44,7 +44,6 @@ export function buildAgentsGetOpenApiToolSetQuery(
   return {
     queryKey: queryKeyAgentsGetOpenApiToolSet(request.toolSetId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function agentsGetOpenApiToolSetQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildAgentsGetOpenApiToolSetQuery(
 
 export function queryKeyAgentsGetOpenApiToolSet(
   toolSetId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

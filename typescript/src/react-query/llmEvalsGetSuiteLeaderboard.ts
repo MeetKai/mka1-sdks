@@ -115,7 +115,6 @@ export function setLlmEvalsGetSuiteLeaderboardData(
       model?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsGetSuiteLeaderboardQueryData,
@@ -137,7 +136,6 @@ export function invalidateLlmEvalsGetSuiteLeaderboard(
         model?: string | undefined;
         limit?: number | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

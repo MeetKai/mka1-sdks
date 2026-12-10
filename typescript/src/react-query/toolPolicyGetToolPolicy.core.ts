@@ -44,7 +44,6 @@ export function buildToolPolicyGetToolPolicyQuery(
   return {
     queryKey: queryKeyToolPolicyGetToolPolicy({
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function toolPolicyGetToolPolicyQueryFn(
       ctx,
@@ -70,7 +69,7 @@ export function buildToolPolicyGetToolPolicyQuery(
 }
 
 export function queryKeyToolPolicyGetToolPolicy(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Tool Policy", "getToolPolicy", parameters];
 }

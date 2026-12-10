@@ -16,10 +16,6 @@ export type DownloadWorkspaceFileRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -33,14 +29,12 @@ export const DownloadWorkspaceFileRequest$inboundSchema: z.ZodType<
     file_path: z.string(),
     session_token: z.nullable(z.string()).optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "session_id": "sessionId",
       "file_path": "filePath",
       "session_token": "sessionToken",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -50,7 +44,6 @@ export type DownloadWorkspaceFileRequest$Outbound = {
   file_path: string;
   session_token?: string | null | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -64,14 +57,12 @@ export const DownloadWorkspaceFileRequest$outboundSchema: z.ZodType<
     filePath: z.string(),
     sessionToken: z.nullable(z.string()).optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionId: "session_id",
       filePath: "file_path",
       sessionToken: "session_token",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

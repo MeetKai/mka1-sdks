@@ -108,10 +108,7 @@ export function setLlmMcpVaultGetServerData(
   client: QueryClient,
   queryKeyBase: [
     serverId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: LlmMcpVaultGetServerQueryData,
 ): LlmMcpVaultGetServerQueryData | undefined {
@@ -123,13 +120,7 @@ export function setLlmMcpVaultGetServerData(
 export function invalidateLlmMcpVaultGetServer(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      serverId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [serverId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

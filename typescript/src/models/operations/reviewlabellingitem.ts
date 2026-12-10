@@ -15,10 +15,6 @@ export type ReviewLabellingItemRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   reviewLabellingItemRequest: components.ReviewLabellingItemRequest;
 };
 
@@ -31,14 +27,12 @@ export const ReviewLabellingItemRequest$inboundSchema: z.ZodType<
   z.object({
     item_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     ReviewLabellingItemRequest:
       components.ReviewLabellingItemRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "item_id": "itemId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "ReviewLabellingItemRequest": "reviewLabellingItemRequest",
     });
   })
@@ -47,7 +41,6 @@ export const ReviewLabellingItemRequest$inboundSchema: z.ZodType<
 export type ReviewLabellingItemRequest$Outbound = {
   item_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   ReviewLabellingItemRequest: components.ReviewLabellingItemRequest$Outbound;
 };
 
@@ -60,14 +53,12 @@ export const ReviewLabellingItemRequest$outboundSchema: z.ZodType<
   z.object({
     itemId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     reviewLabellingItemRequest:
       components.ReviewLabellingItemRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       itemId: "item_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       reviewLabellingItemRequest: "ReviewLabellingItemRequest",
     });
   })

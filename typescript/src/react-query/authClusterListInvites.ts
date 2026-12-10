@@ -108,12 +108,7 @@ export function useAuthClusterListInvitesSuspense(
 
 export function setAuthClusterListInvitesData(
   client: QueryClient,
-  queryKeyBase: [
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
   data: AuthClusterListInvitesQueryData,
 ): AuthClusterListInvitesQueryData | undefined {
   const key = queryKeyAuthClusterListInvites(...queryKeyBase);
@@ -124,10 +119,7 @@ export function setAuthClusterListInvitesData(
 export function invalidateAuthClusterListInvites(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

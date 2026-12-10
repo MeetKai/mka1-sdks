@@ -105,7 +105,6 @@ export function setLlmFilesListData(
       purpose?: operations.QueryParamPurpose | undefined;
       sha256?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmFilesListQueryData,
@@ -125,7 +124,6 @@ export function invalidateLlmFilesList(
       purpose?: operations.QueryParamPurpose | undefined;
       sha256?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

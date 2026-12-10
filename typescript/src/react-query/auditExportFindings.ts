@@ -115,7 +115,6 @@ export function setAuditExportFindingsData(
       dateFrom?: Date | undefined;
       dateTo?: Date | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AuditExportFindingsQueryData,
@@ -135,7 +134,6 @@ export function invalidateAuditExportFindings(
       dateFrom?: Date | undefined;
       dateTo?: Date | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

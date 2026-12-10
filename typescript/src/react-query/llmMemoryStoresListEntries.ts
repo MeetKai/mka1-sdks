@@ -107,7 +107,6 @@ export function setLlmMemoryStoresListEntriesData(
       order?: operations.ListMemoryEntriesQueryParamOrder | undefined;
       after?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmMemoryStoresListEntriesQueryData,
@@ -127,7 +126,6 @@ export function invalidateLlmMemoryStoresListEntries(
         order?: operations.ListMemoryEntriesQueryParamOrder | undefined;
         after?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

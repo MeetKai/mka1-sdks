@@ -114,7 +114,6 @@ export function setAgentConnectorsListAgentConnectorsData(
       limit?: number | undefined;
       order?: operations.ListAgentConnectorsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AgentConnectorsListAgentConnectorsQueryData,
@@ -136,7 +135,6 @@ export function invalidateAgentConnectorsListAgentConnectors(
         limit?: number | undefined;
         order?: operations.ListAgentConnectorsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

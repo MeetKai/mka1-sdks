@@ -15,10 +15,6 @@ export type GetAgentVersionRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -31,12 +27,10 @@ export const GetAgentVersionRequest$inboundSchema: z.ZodType<
     agent_id: z.string(),
     version: z.number().int(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "agent_id": "agentId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -45,7 +39,6 @@ export type GetAgentVersionRequest$Outbound = {
   agent_id: string;
   version: number;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -58,12 +51,10 @@ export const GetAgentVersionRequest$outboundSchema: z.ZodType<
     agentId: z.string(),
     version: z.number().int(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       agentId: "agent_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

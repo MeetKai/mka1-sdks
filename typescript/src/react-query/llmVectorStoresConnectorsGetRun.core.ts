@@ -50,7 +50,6 @@ export function buildLlmVectorStoresConnectorsGetRunQuery(
         itemsLimit: request.itemsLimit,
         itemsAfter: request.itemsAfter,
         xOnBehalfOf: request.xOnBehalfOf,
-        xAppID: request.xAppID,
       },
     ),
     queryFn: async function llmVectorStoresConnectorsGetRunQueryFn(
@@ -83,7 +82,6 @@ export function queryKeyLlmVectorStoresConnectorsGetRun(
     itemsLimit?: number | undefined;
     itemsAfter?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

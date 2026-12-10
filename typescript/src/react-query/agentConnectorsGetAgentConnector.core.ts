@@ -46,7 +46,7 @@ export function buildAgentConnectorsGetAgentConnectorQuery(
     queryKey: queryKeyAgentConnectorsGetAgentConnector(
       request.id,
       request.connectorId,
-      { xOnBehalfOf: request.xOnBehalfOf, xAppID: request.xAppID },
+      { xOnBehalfOf: request.xOnBehalfOf },
     ),
     queryFn: async function agentConnectorsGetAgentConnectorQueryFn(
       ctx,
@@ -74,7 +74,7 @@ export function buildAgentConnectorsGetAgentConnectorQuery(
 export function queryKeyAgentConnectorsGetAgentConnector(
   id: string,
   connectorId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

@@ -111,7 +111,6 @@ export function setLlmEvalsListErrorAnalyzersData(
     parameters: {
       kind?: components.EvalErrorAnalysisKind | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListErrorAnalyzersQueryData,
@@ -127,7 +126,6 @@ export function invalidateLlmEvalsListErrorAnalyzers(
     [parameters: {
       kind?: components.EvalErrorAnalysisKind | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

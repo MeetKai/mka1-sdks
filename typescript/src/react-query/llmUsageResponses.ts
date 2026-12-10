@@ -119,7 +119,6 @@ export function setLlmUsageResponsesData(
       models?: Array<string> | undefined;
       background?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmUsageResponsesQueryData,
@@ -146,7 +145,6 @@ export function invalidateLlmUsageResponses(
       models?: Array<string> | undefined;
       background?: boolean | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

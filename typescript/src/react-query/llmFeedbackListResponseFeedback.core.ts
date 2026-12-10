@@ -53,7 +53,6 @@ export function buildLlmFeedbackListResponseFeedbackQuery(
       order: request.order,
       rating: request.rating,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmFeedbackListResponseFeedbackQueryFn(
       ctx,
@@ -89,7 +88,6 @@ export function queryKeyLlmFeedbackListResponseFeedback(
     order?: operations.ListResponseFeedbackQueryParamOrder | undefined;
     rating?: operations.ListResponseFeedbackQueryParamRating | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "feedback", "listResponseFeedback", parameters];

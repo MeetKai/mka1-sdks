@@ -111,7 +111,6 @@ export function setSupportCasesListData(
       limit?: number | undefined;
       offset?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SupportCasesListQueryData,
@@ -129,7 +128,6 @@ export function invalidateSupportCasesList(
       limit?: number | undefined;
       offset?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

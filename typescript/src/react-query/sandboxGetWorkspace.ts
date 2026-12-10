@@ -110,7 +110,6 @@ export function setSandboxGetWorkspaceData(
     parameters: {
       sessionToken?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SandboxGetWorkspaceQueryData,
@@ -128,7 +127,6 @@ export function invalidateSandboxGetWorkspace(
       parameters: {
         sessionToken?: string | null | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

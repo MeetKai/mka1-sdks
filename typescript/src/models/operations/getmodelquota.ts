@@ -17,10 +17,6 @@ export type GetModelQuotaRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 export const GetModelQuotaScope = {
@@ -63,14 +59,12 @@ export const GetModelQuotaRequest$inboundSchema: z.ZodType<
     api_key_id: z.string().optional(),
     service_account_id: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "model_id": "modelId",
       "api_key_id": "apiKeyId",
       "service_account_id": "serviceAccountId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -80,7 +74,6 @@ export type GetModelQuotaRequest$Outbound = {
   api_key_id?: string | undefined;
   service_account_id?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -94,14 +87,12 @@ export const GetModelQuotaRequest$outboundSchema: z.ZodType<
     apiKeyId: z.string().optional(),
     serviceAccountId: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       modelId: "model_id",
       apiKeyId: "api_key_id",
       serviceAccountId: "service_account_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

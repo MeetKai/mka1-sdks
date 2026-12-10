@@ -110,7 +110,6 @@ export function setAuditExportFindingData(
     parameters: {
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: AuditExportFindingQueryData,
@@ -128,7 +127,6 @@ export function invalidateAuditExportFinding(
       parameters: {
         orgId?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

@@ -111,7 +111,6 @@ export function setGuardrailsGetGuardrailsResourcePolicyData(
       resourceType: operations.ResourceType;
       resourceId: string;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: GuardrailsGetGuardrailsResourcePolicyQueryData,
@@ -131,7 +130,6 @@ export function invalidateGuardrailsGetGuardrailsResourcePolicy(
       resourceType: operations.ResourceType;
       resourceId: string;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

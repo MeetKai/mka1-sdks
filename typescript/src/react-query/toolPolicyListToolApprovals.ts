@@ -113,7 +113,6 @@ export function setToolPolicyListToolApprovalsData(
       limit?: number | undefined;
       after?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ToolPolicyListToolApprovalsQueryData,
@@ -132,7 +131,6 @@ export function invalidateToolPolicyListToolApprovals(
       limit?: number | undefined;
       after?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -45,7 +45,6 @@ export function buildSandboxGithubListSessionRepositoriesQuery(
   return {
     queryKey: queryKeySandboxGithubListSessionRepositories(request.sessionId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxGithubListSessionRepositoriesQueryFn(
       ctx,
@@ -72,7 +71,7 @@ export function buildSandboxGithubListSessionRepositoriesQuery(
 
 export function queryKeySandboxGithubListSessionRepositories(
   sessionId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

@@ -107,7 +107,6 @@ export function setReposListData(
     parameters: {
       kind?: components.RepoKind | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ReposListQueryData,
@@ -123,7 +122,6 @@ export function invalidateReposList(
     [parameters: {
       kind?: components.RepoKind | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

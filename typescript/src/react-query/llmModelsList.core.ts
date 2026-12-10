@@ -39,10 +39,7 @@ export function buildLlmModelsListQuery(
   queryFn: (context: QueryFunctionContext) => Promise<LlmModelsListQueryData>;
 } {
   return {
-    queryKey: queryKeyLlmModelsList({
-      xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
-    }),
+    queryKey: queryKeyLlmModelsList({ xOnBehalfOf: request.xOnBehalfOf }),
     queryFn: async function llmModelsListQueryFn(
       ctx,
     ): Promise<LlmModelsListQueryData> {
@@ -67,7 +64,7 @@ export function buildLlmModelsListQuery(
 }
 
 export function queryKeyLlmModelsList(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "models", "list", parameters];
 }

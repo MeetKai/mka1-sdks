@@ -45,7 +45,6 @@ export function buildLlmConversationsListPermissionsQuery(
   return {
     queryKey: queryKeyLlmConversationsListPermissions(request.conversationId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmConversationsListPermissionsQueryFn(
       ctx,
@@ -72,7 +71,7 @@ export function buildLlmConversationsListPermissionsQuery(
 
 export function queryKeyLlmConversationsListPermissions(
   conversationId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

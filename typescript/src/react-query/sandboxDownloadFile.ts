@@ -111,7 +111,6 @@ export function setSandboxDownloadFileData(
     parameters: {
       sessionToken?: string | null | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: SandboxDownloadFileQueryData,
@@ -130,7 +129,6 @@ export function invalidateSandboxDownloadFile(
       parameters: {
         sessionToken?: string | null | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

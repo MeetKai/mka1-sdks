@@ -46,7 +46,6 @@ export function buildLlmEvalsListErrorAnalyzersQuery(
     queryKey: queryKeyLlmEvalsListErrorAnalyzers({
       kind: request.kind,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListErrorAnalyzersQueryFn(
       ctx,
@@ -75,7 +74,6 @@ export function queryKeyLlmEvalsListErrorAnalyzers(
   parameters: {
     kind?: components.EvalErrorAnalysisKind | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "evals", "listErrorAnalyzers", parameters];

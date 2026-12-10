@@ -16,10 +16,6 @@ export type ListEvalErrorAnalysesRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -33,13 +29,11 @@ export const ListEvalErrorAnalysesRequest$inboundSchema: z.ZodType<
     model: z.string().optional(),
     suite_version: z.number().int().optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "suite_id": "suiteId",
       "suite_version": "suiteVersion",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -49,7 +43,6 @@ export type ListEvalErrorAnalysesRequest$Outbound = {
   model?: string | undefined;
   suite_version?: number | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -63,13 +56,11 @@ export const ListEvalErrorAnalysesRequest$outboundSchema: z.ZodType<
     model: z.string().optional(),
     suiteVersion: z.number().int().optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       suiteId: "suite_id",
       suiteVersion: "suite_version",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

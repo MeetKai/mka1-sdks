@@ -102,12 +102,7 @@ export function useFlagsEnvironmentsListSuspense(
 
 export function setFlagsEnvironmentsListData(
   client: QueryClient,
-  queryKeyBase: [
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
   data: FlagsEnvironmentsListQueryData,
 ): FlagsEnvironmentsListQueryData | undefined {
   const key = queryKeyFlagsEnvironmentsList(...queryKeyBase);
@@ -118,10 +113,7 @@ export function setFlagsEnvironmentsListData(
 export function invalidateFlagsEnvironmentsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

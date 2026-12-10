@@ -102,10 +102,7 @@ export function setComputeCatalogGetAcceleratorData(
   client: QueryClient,
   queryKeyBase: [
     name: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: ComputeCatalogGetAcceleratorQueryData,
 ): ComputeCatalogGetAcceleratorQueryData | undefined {
@@ -117,13 +114,7 @@ export function setComputeCatalogGetAcceleratorData(
 export function invalidateComputeCatalogGetAccelerator(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      name: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [name: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

@@ -111,10 +111,7 @@ export function setAgentConnectorsGetAgentConnectorData(
   queryKeyBase: [
     id: string,
     connectorId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AgentConnectorsGetAgentConnectorQueryData,
 ): AgentConnectorsGetAgentConnectorQueryData | undefined {
@@ -132,10 +129,7 @@ export function invalidateAgentConnectorsGetAgentConnector(
     [
       id: string,
       connectorId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

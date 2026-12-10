@@ -44,7 +44,6 @@ export function buildComputeTenantsGetComputeTenantQuery(
   return {
     queryKey: queryKeyComputeTenantsGetComputeTenant(request.orgId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeTenantsGetComputeTenantQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildComputeTenantsGetComputeTenantQuery(
 
 export function queryKeyComputeTenantsGetComputeTenant(
   orgId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

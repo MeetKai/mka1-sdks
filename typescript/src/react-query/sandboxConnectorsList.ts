@@ -106,12 +106,7 @@ export function useSandboxConnectorsListSuspense(
 
 export function setSandboxConnectorsListData(
   client: QueryClient,
-  queryKeyBase: [
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
   data: SandboxConnectorsListQueryData,
 ): SandboxConnectorsListQueryData | undefined {
   const key = queryKeySandboxConnectorsList(...queryKeyBase);
@@ -122,10 +117,7 @@ export function setSandboxConnectorsListData(
 export function invalidateSandboxConnectorsList(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

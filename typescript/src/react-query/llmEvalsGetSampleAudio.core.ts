@@ -49,7 +49,6 @@ export function buildLlmEvalsGetSampleAudioQuery(
         model: request.model,
         taskId: request.taskId,
         xOnBehalfOf: request.xOnBehalfOf,
-        xAppID: request.xAppID,
       },
     ),
     queryFn: async function llmEvalsGetSampleAudioQueryFn(
@@ -82,7 +81,6 @@ export function queryKeyLlmEvalsGetSampleAudio(
     model?: string | undefined;
     taskId?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

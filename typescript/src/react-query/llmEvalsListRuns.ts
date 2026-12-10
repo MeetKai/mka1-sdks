@@ -112,7 +112,6 @@ export function setLlmEvalsListRunsData(
       suiteVersion?: number | undefined;
       status?: operations.ListEvalRunsQueryParamStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListRunsQueryData,
@@ -133,7 +132,6 @@ export function invalidateLlmEvalsListRuns(
       suiteVersion?: number | undefined;
       status?: operations.ListEvalRunsQueryParamStatus | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

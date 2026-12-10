@@ -106,12 +106,7 @@ export function useLlmEmbeddingsListModelsSuspense(
 
 export function setLlmEmbeddingsListModelsData(
   client: QueryClient,
-  queryKeyBase: [
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [parameters: { xOnBehalfOf?: string | undefined }],
   data: LlmEmbeddingsListModelsQueryData,
 ): LlmEmbeddingsListModelsQueryData | undefined {
   const key = queryKeyLlmEmbeddingsListModels(...queryKeyBase);
@@ -122,10 +117,7 @@ export function setLlmEmbeddingsListModelsData(
 export function invalidateLlmEmbeddingsListModels(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

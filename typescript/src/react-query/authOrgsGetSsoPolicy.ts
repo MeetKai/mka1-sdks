@@ -119,11 +119,7 @@ export function useAuthOrgsGetSsoPolicySuspense(
 export function setAuthOrgsGetSsoPolicyData(
   client: QueryClient,
   queryKeyBase: [
-    parameters: {
-      providerId: string;
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { providerId: string; xOnBehalfOf?: string | undefined },
   ],
   data: AuthOrgsGetSsoPolicyQueryData,
 ): AuthOrgsGetSsoPolicyQueryData | undefined {
@@ -135,11 +131,7 @@ export function setAuthOrgsGetSsoPolicyData(
 export function invalidateAuthOrgsGetSsoPolicy(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      providerId: string;
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { providerId: string; xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

@@ -48,7 +48,6 @@ export function buildAgentsListAgentsQuery(
       deleted: request.deleted,
       limit: request.limit,
       order: request.order,
-      xAppID: request.xAppID,
     }),
     queryFn: async function agentsListAgentsQueryFn(
       ctx,
@@ -80,7 +79,6 @@ export function queryKeyAgentsListAgents(
     deleted?: boolean | undefined;
     limit?: number | undefined;
     order?: operations.ListAgentsQueryParamOrder | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "Agents", "listAgents", parameters];

@@ -102,7 +102,6 @@ export function setLlmBatchesListData(
       after?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmBatchesListQueryData,
@@ -119,7 +118,6 @@ export function invalidateLlmBatchesList(
       after?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

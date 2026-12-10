@@ -56,7 +56,6 @@ export function buildLlmUsageDecisionsQuery(
       groupBy: request.groupBy,
       models: request.models,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmUsageDecisionsQueryFn(
       ctx,
@@ -95,7 +94,6 @@ export function queryKeyLlmUsageDecisions(
     groupBy?: Array<components.DecisionsGroupBy> | undefined;
     models?: Array<string> | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "usage", "decisions", parameters];

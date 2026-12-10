@@ -17,10 +17,6 @@ export type GetEvalSampleAudioRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -35,14 +31,12 @@ export const GetEvalSampleAudioRequest$inboundSchema: z.ZodType<
     model: z.string().optional(),
     task_id: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "run_id": "runId",
       "sample_index": "sampleIndex",
       "task_id": "taskId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -53,7 +47,6 @@ export type GetEvalSampleAudioRequest$Outbound = {
   model?: string | undefined;
   task_id?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -68,14 +61,12 @@ export const GetEvalSampleAudioRequest$outboundSchema: z.ZodType<
     model: z.string().optional(),
     taskId: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       runId: "run_id",
       sampleIndex: "sample_index",
       taskId: "task_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

@@ -47,7 +47,6 @@ export function buildAgentConnectorsListAgentConnectorsQuery(
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function agentConnectorsListAgentConnectorsQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeyAgentConnectorsListAgentConnectors(
     limit?: number | undefined;
     order?: operations.ListAgentConnectorsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

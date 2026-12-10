@@ -46,7 +46,7 @@ export function buildLlmVectorStoresGetFileBatchQuery(
     queryKey: queryKeyLlmVectorStoresGetFileBatch(
       request.vectorStoreId,
       request.batchId,
-      { xOnBehalfOf: request.xOnBehalfOf, xAppID: request.xAppID },
+      { xOnBehalfOf: request.xOnBehalfOf },
     ),
     queryFn: async function llmVectorStoresGetFileBatchQueryFn(
       ctx,
@@ -74,7 +74,7 @@ export function buildLlmVectorStoresGetFileBatchQuery(
 export function queryKeyLlmVectorStoresGetFileBatch(
   vectorStoreId: string,
   batchId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return [
     "@meetkai/mka1",

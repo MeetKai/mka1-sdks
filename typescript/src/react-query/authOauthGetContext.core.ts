@@ -42,10 +42,7 @@ export function buildAuthOauthGetContextQuery(
   ) => Promise<AuthOauthGetContextQueryData>;
 } {
   return {
-    queryKey: queryKeyAuthOauthGetContext({
-      xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
-    }),
+    queryKey: queryKeyAuthOauthGetContext({ xOnBehalfOf: request.xOnBehalfOf }),
     queryFn: async function authOauthGetContextQueryFn(
       ctx,
     ): Promise<AuthOauthGetContextQueryData> {
@@ -70,7 +67,7 @@ export function buildAuthOauthGetContextQuery(
 }
 
 export function queryKeyAuthOauthGetContext(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "oauth", "getContext", parameters];
 }

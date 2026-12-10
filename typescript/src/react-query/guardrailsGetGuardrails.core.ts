@@ -44,7 +44,6 @@ export function buildGuardrailsGetGuardrailsQuery(
   return {
     queryKey: queryKeyGuardrailsGetGuardrails({
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function guardrailsGetGuardrailsQueryFn(
       ctx,
@@ -70,7 +69,7 @@ export function buildGuardrailsGetGuardrailsQuery(
 }
 
 export function queryKeyGuardrailsGetGuardrails(
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "Guardrails", "getGuardrails", parameters];
 }

@@ -15,10 +15,6 @@ export type RotateComputeSecretRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   computeSecretRotate: components.ComputeSecretRotate;
 };
 
@@ -35,12 +31,10 @@ export const RotateComputeSecretRequest$inboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     ComputeSecretRotate: components.ComputeSecretRotate$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "ComputeSecretRotate": "computeSecretRotate",
     });
   })
@@ -49,7 +43,6 @@ export const RotateComputeSecretRequest$inboundSchema: z.ZodType<
 export type RotateComputeSecretRequest$Outbound = {
   id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   ComputeSecretRotate: components.ComputeSecretRotate$Outbound;
 };
 
@@ -62,12 +55,10 @@ export const RotateComputeSecretRequest$outboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     computeSecretRotate: components.ComputeSecretRotate$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       computeSecretRotate: "ComputeSecretRotate",
     });
   })

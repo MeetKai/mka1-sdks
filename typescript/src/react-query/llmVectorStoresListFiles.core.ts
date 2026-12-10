@@ -49,7 +49,6 @@ export function buildLlmVectorStoresListFilesQuery(
       before: request.before,
       filter: request.filter,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmVectorStoresListFilesQueryFn(
       ctx,
@@ -83,7 +82,6 @@ export function queryKeyLlmVectorStoresListFiles(
     before?: string | undefined;
     filter?: operations.Filter | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

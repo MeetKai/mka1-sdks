@@ -46,7 +46,6 @@ export function buildLlmSecretsListQuery(
       order: request.order,
       domain: request.domain,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmSecretsListQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeyLlmSecretsList(
     order?: operations.ListSecretsQueryParamOrder | undefined;
     domain?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "secrets", "list", parameters];

@@ -47,7 +47,6 @@ export function buildLlmFilesListQuery(
       purpose: request.purpose,
       sha256: request.sha256,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmFilesListQueryFn(
       ctx,
@@ -80,7 +79,6 @@ export function queryKeyLlmFilesList(
     purpose?: operations.QueryParamPurpose | undefined;
     sha256?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "files", "list", parameters];

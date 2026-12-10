@@ -41,7 +41,6 @@ export function buildLlmModelsGetQuery(
   return {
     queryKey: queryKeyLlmModelsGet(request.modelId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmModelsGetQueryFn(
       ctx,
@@ -68,7 +67,7 @@ export function buildLlmModelsGetQuery(
 
 export function queryKeyLlmModelsGet(
   modelId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "models", "get", modelId, parameters];
 }

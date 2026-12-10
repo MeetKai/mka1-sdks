@@ -45,7 +45,6 @@ export function buildSandboxConnectorsListToolsQuery(
   return {
     queryKey: queryKeySandboxConnectorsListTools(request.connectorKey, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function sandboxConnectorsListToolsQueryFn(
       ctx,
@@ -72,7 +71,7 @@ export function buildSandboxConnectorsListToolsQuery(
 
 export function queryKeySandboxConnectorsListTools(
   connectorKey: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "connectors", "listTools", connectorKey, parameters];
 }

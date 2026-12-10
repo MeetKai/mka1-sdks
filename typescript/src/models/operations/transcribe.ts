@@ -45,10 +45,6 @@ export type TranscribeRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody: TranscribeRequestBody;
 };
 
@@ -161,13 +157,11 @@ export const TranscribeRequest$inboundSchema: z.ZodType<
     temperature: z.number().optional(),
     store: z.boolean().default(false),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() => TranscribeRequestBody$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "include_speaker_data": "includeSpeakerData",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -181,7 +175,6 @@ export type TranscribeRequest$Outbound = {
   temperature?: number | undefined;
   store: boolean;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody: TranscribeRequestBody$Outbound;
 };
 
@@ -199,13 +192,11 @@ export const TranscribeRequest$outboundSchema: z.ZodType<
     temperature: z.number().optional(),
     store: z.boolean().default(false),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.lazy(() => TranscribeRequestBody$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       includeSpeakerData: "include_speaker_data",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

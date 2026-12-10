@@ -21,10 +21,6 @@ export type LinkVectorStoreConnectorRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   requestBody: LinkVectorStoreConnectorRequestBody;
 };
 
@@ -91,7 +87,6 @@ export const LinkVectorStoreConnectorRequest$inboundSchema: z.ZodType<
   z.object({
     connector_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     RequestBody: z.lazy(() =>
       LinkVectorStoreConnectorRequestBody$inboundSchema
     ),
@@ -99,7 +94,6 @@ export const LinkVectorStoreConnectorRequest$inboundSchema: z.ZodType<
     return remap$(v, {
       "connector_id": "connectorId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "RequestBody": "requestBody",
     });
   })
@@ -108,7 +102,6 @@ export const LinkVectorStoreConnectorRequest$inboundSchema: z.ZodType<
 export type LinkVectorStoreConnectorRequest$Outbound = {
   connector_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   RequestBody: LinkVectorStoreConnectorRequestBody$Outbound;
 };
 
@@ -121,7 +114,6 @@ export const LinkVectorStoreConnectorRequest$outboundSchema: z.ZodType<
   z.object({
     connectorId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     requestBody: z.lazy(() =>
       LinkVectorStoreConnectorRequestBody$outboundSchema
     ),
@@ -129,7 +121,6 @@ export const LinkVectorStoreConnectorRequest$outboundSchema: z.ZodType<
     return remap$(v, {
       connectorId: "connector_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       requestBody: "RequestBody",
     });
   })

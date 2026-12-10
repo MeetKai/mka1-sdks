@@ -48,7 +48,6 @@ export function buildComputeVolumesListStandaloneVolumesQuery(
       cursor: request.cursor,
       limit: request.limit,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function computeVolumesListStandaloneVolumesQueryFn(
       ctx,
@@ -79,7 +78,6 @@ export function queryKeyComputeVolumesListStandaloneVolumes(
     cursor?: string | undefined;
     limit?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

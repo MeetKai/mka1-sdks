@@ -14,10 +14,6 @@ export type CreateFeatureFlagRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
   featureFlagCreateRequest: components.FeatureFlagCreateRequest;
 };
 
@@ -29,12 +25,10 @@ export const CreateFeatureFlagRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
     FeatureFlagCreateRequest: components.FeatureFlagCreateRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
       "FeatureFlagCreateRequest": "featureFlagCreateRequest",
     });
   })
@@ -42,7 +36,6 @@ export const CreateFeatureFlagRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateFeatureFlagRequest$Outbound = {
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
   FeatureFlagCreateRequest: components.FeatureFlagCreateRequest$Outbound;
 };
 
@@ -54,13 +47,11 @@ export const CreateFeatureFlagRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
     featureFlagCreateRequest:
       components.FeatureFlagCreateRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
       featureFlagCreateRequest: "FeatureFlagCreateRequest",
     });
   })

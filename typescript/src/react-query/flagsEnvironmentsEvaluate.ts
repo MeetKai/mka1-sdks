@@ -117,7 +117,6 @@ export function setFlagsEnvironmentsEvaluateData(
     parameters: {
       identity?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: FlagsEnvironmentsEvaluateQueryData,
@@ -135,7 +134,6 @@ export function invalidateFlagsEnvironmentsEvaluate(
       parameters: {
         identity?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

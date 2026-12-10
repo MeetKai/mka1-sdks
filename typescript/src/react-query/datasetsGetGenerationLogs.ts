@@ -112,7 +112,6 @@ export function setDatasetsGetGenerationLogsData(
         | operations.GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetQueryParamOrder
         | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: DatasetsGetGenerationLogsQueryData,
@@ -135,7 +134,6 @@ export function invalidateDatasetsGetGenerationLogs(
           | operations.GetLogsApiV1DatasetsGenerationsGenerationIdLogsGetQueryParamOrder
           | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

@@ -114,10 +114,7 @@ export function setAuthGroupsListUsersData(
   queryKeyBase: [
     orgId: string,
     groupId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AuthGroupsListUsersQueryData,
 ): AuthGroupsListUsersQueryData | undefined {
@@ -132,10 +129,7 @@ export function invalidateAuthGroupsListUsers(
     [
       orgId: string,
       groupId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
+      parameters: { xOnBehalfOf?: string | undefined },
     ]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

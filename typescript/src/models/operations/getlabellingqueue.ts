@@ -14,10 +14,6 @@ export type GetLabellingQueueRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 /** @internal */
@@ -29,12 +25,10 @@ export const GetLabellingQueueRequest$inboundSchema: z.ZodType<
   z.object({
     project_id: z.string(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "project_id": "projectId",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -42,7 +36,6 @@ export const GetLabellingQueueRequest$inboundSchema: z.ZodType<
 export type GetLabellingQueueRequest$Outbound = {
   project_id: string;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -54,12 +47,10 @@ export const GetLabellingQueueRequest$outboundSchema: z.ZodType<
   z.object({
     projectId: z.string(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       projectId: "project_id",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

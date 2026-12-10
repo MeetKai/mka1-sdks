@@ -47,7 +47,6 @@ export function buildSupportCasesListQuery(
       limit: request.limit,
       offset: request.offset,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function supportCasesListQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeySupportCasesList(
     limit?: number | undefined;
     offset?: number | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "cases", "list", parameters];

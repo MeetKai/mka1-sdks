@@ -105,13 +105,7 @@ export function useAuthClusterGetOrgSuspense(
 
 export function setAuthClusterGetOrgData(
   client: QueryClient,
-  queryKeyBase: [
-    id: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
-  ],
+  queryKeyBase: [id: string, parameters: { xOnBehalfOf?: string | undefined }],
   data: AuthClusterGetOrgQueryData,
 ): AuthClusterGetOrgQueryData | undefined {
   const key = queryKeyAuthClusterGetOrg(...queryKeyBase);
@@ -122,13 +116,7 @@ export function setAuthClusterGetOrgData(
 export function invalidateAuthClusterGetOrg(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      id: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [id: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

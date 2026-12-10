@@ -48,7 +48,6 @@ export function buildLlmEvalsListSuiteLeaderboardRunsQuery(
       model: request.model,
       cursor: request.cursor,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmEvalsListSuiteLeaderboardRunsQueryFn(
       ctx,
@@ -81,7 +80,6 @@ export function queryKeyLlmEvalsListSuiteLeaderboardRuns(
     model?: string | undefined;
     cursor?: string | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return [

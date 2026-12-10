@@ -47,7 +47,6 @@ export function buildGdprOrgExportsDownloadQuery(
       orgId: request.orgId,
       scope: request.scope,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function gdprOrgExportsDownloadQueryFn(
       ctx,
@@ -78,7 +77,6 @@ export function queryKeyGdprOrgExportsDownload(
     orgId?: string | undefined;
     scope?: components.GdprExportScope | undefined;
     xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
   },
 ): QueryKey {
   return ["@meetkai/mka1", "orgExports", "download", id, parameters];

@@ -44,7 +44,6 @@ export function buildLlmConversationsGetQuery(
   return {
     queryKey: queryKeyLlmConversationsGet(request.conversationId, {
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function llmConversationsGetQueryFn(
       ctx,
@@ -71,7 +70,7 @@ export function buildLlmConversationsGetQuery(
 
 export function queryKeyLlmConversationsGet(
   conversationId: string,
-  parameters: { xOnBehalfOf?: string | undefined; xAppID?: string | undefined },
+  parameters: { xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "conversations", "get", conversationId, parameters];
 }

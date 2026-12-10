@@ -24,10 +24,6 @@ export type GetVectorStoresUsageRequest = {
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
-  /**
-   * Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-   */
-  xAppID?: string | undefined;
 };
 
 export type GetVectorStoresUsageData = {
@@ -96,7 +92,6 @@ export const GetVectorStoresUsageRequest$inboundSchema: z.ZodType<
     org_ids: z.array(z.string()).optional(),
     group_by: z.array(components.VectorStoresGroupBy$inboundSchema).optional(),
     "X-On-Behalf-Of": z.string().optional(),
-    "X-App-ID": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "start_time": "startTime",
@@ -108,7 +103,6 @@ export const GetVectorStoresUsageRequest$inboundSchema: z.ZodType<
       "org_ids": "orgIds",
       "group_by": "groupBy",
       "X-On-Behalf-Of": "xOnBehalfOf",
-      "X-App-ID": "xAppID",
     });
   })
 );
@@ -125,7 +119,6 @@ export type GetVectorStoresUsageRequest$Outbound = {
   org_ids?: Array<string> | undefined;
   group_by?: Array<string> | undefined;
   "X-On-Behalf-Of"?: string | undefined;
-  "X-App-ID"?: string | undefined;
 };
 
 /** @internal */
@@ -146,7 +139,6 @@ export const GetVectorStoresUsageRequest$outboundSchema: z.ZodType<
     orgIds: z.array(z.string()).optional(),
     groupBy: z.array(components.VectorStoresGroupBy$outboundSchema).optional(),
     xOnBehalfOf: z.string().optional(),
-    xAppID: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       startTime: "start_time",
@@ -158,7 +150,6 @@ export const GetVectorStoresUsageRequest$outboundSchema: z.ZodType<
       orgIds: "org_ids",
       groupBy: "group_by",
       xOnBehalfOf: "X-On-Behalf-Of",
-      xAppID: "X-App-ID",
     });
   })
 );

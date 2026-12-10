@@ -118,7 +118,6 @@ export function setLlmEvalsListSamplesData(
       includeReasoning?: boolean | undefined;
       sampleIndex?: string | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmEvalsListSamplesQueryData,
@@ -146,7 +145,6 @@ export function invalidateLlmEvalsListSamples(
         includeReasoning?: boolean | undefined;
         sampleIndex?: string | undefined;
         xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
       },
     ]
   >,

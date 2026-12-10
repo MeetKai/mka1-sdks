@@ -117,7 +117,6 @@ export function setLlmFeedbackListCompletionFeedbackData(
       order?: operations.ListCompletionFeedbackQueryParamOrder | undefined;
       rating?: operations.QueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: LlmFeedbackListCompletionFeedbackQueryData,
@@ -143,7 +142,6 @@ export function invalidateLlmFeedbackListCompletionFeedback(
       order?: operations.ListCompletionFeedbackQueryParamOrder | undefined;
       rating?: operations.QueryParamRating | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,

@@ -109,11 +109,7 @@ export function useAuthClusterInviteInfoSuspense(
 export function setAuthClusterInviteInfoData(
   client: QueryClient,
   queryKeyBase: [
-    parameters: {
-      token: string;
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { token: string; xOnBehalfOf?: string | undefined },
   ],
   data: AuthClusterInviteInfoQueryData,
 ): AuthClusterInviteInfoQueryData | undefined {
@@ -125,11 +121,7 @@ export function setAuthClusterInviteInfoData(
 export function invalidateAuthClusterInviteInfo(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [parameters: {
-      token: string;
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    }]
+    [parameters: { token: string; xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

@@ -102,10 +102,7 @@ export function setAgentsGetOpenApiToolSetData(
   client: QueryClient,
   queryKeyBase: [
     toolSetId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: AgentsGetOpenApiToolSetQueryData,
 ): AgentsGetOpenApiToolSetQueryData | undefined {
@@ -117,13 +114,7 @@ export function setAgentsGetOpenApiToolSetData(
 export function invalidateAgentsGetOpenApiToolSet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      toolSetId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [toolSetId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

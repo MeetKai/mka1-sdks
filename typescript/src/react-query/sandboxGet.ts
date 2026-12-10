@@ -98,10 +98,7 @@ export function setSandboxGetData(
   client: QueryClient,
   queryKeyBase: [
     sessionId: string,
-    parameters: {
-      xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
-    },
+    parameters: { xOnBehalfOf?: string | undefined },
   ],
   data: SandboxGetQueryData,
 ): SandboxGetQueryData | undefined {
@@ -113,13 +110,7 @@ export function setSandboxGetData(
 export function invalidateSandboxGet(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
-    [
-      sessionId: string,
-      parameters: {
-        xOnBehalfOf?: string | undefined;
-        xAppID?: string | undefined;
-      },
-    ]
+    [sessionId: string, parameters: { xOnBehalfOf?: string | undefined }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
 ): Promise<void> {

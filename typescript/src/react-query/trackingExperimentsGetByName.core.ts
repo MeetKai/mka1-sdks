@@ -45,7 +45,6 @@ export function buildTrackingExperimentsGetByNameQuery(
     queryKey: queryKeyTrackingExperimentsGetByName({
       experimentName: request.experimentName,
       xOnBehalfOf: request.xOnBehalfOf,
-      xAppID: request.xAppID,
     }),
     queryFn: async function trackingExperimentsGetByNameQueryFn(
       ctx,
@@ -71,11 +70,7 @@ export function buildTrackingExperimentsGetByNameQuery(
 }
 
 export function queryKeyTrackingExperimentsGetByName(
-  parameters: {
-    experimentName: string;
-    xOnBehalfOf?: string | undefined;
-    xAppID?: string | undefined;
-  },
+  parameters: { experimentName: string; xOnBehalfOf?: string | undefined },
 ): QueryKey {
   return ["@meetkai/mka1", "experiments", "getByName", parameters];
 }

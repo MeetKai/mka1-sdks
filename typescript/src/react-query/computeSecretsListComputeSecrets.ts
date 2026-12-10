@@ -105,7 +105,6 @@ export function setComputeSecretsListComputeSecretsData(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     },
   ],
   data: ComputeSecretsListComputeSecretsQueryData,
@@ -125,7 +124,6 @@ export function invalidateComputeSecretsListComputeSecrets(
       cursor?: string | undefined;
       limit?: number | undefined;
       xOnBehalfOf?: string | undefined;
-      xAppID?: string | undefined;
     }]
   >,
   filters?: Omit<InvalidateQueryFilters, "queryKey" | "predicate" | "exact">,
