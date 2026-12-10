@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.66.0 — 2026-12-10
+### ⚠️ Breaking changes
+* `sdk.agentVersions.listAgentVersions()`: `response.data[].tools[]` Changed
+* `sdk.agentVersions.getAgentVersion()`: `response.tools[]` Changed
+* `sdk.agents.createAgent()`:
+  * `request.createAgentRequest.tools[]` Changed
+  * `response.tools[]` Changed
+* `sdk.agents.getAgent()`: `response.tools[]` Changed
+* `sdk.agents.updateAgent()`:
+  * `request.updateAgentRequest.tools[]` Changed
+  * `response.tools[]` Changed
+* `sdk.agents.restoreAgent()`: `response.tools[]` Changed
+* `sdk.agents.listAgents()`: `response.data[].tools[]` Changed
+* `sdk.agentVersions.rollbackAgentVersion()`: `response.tools[]` Changed
+### Other changes
+* `sdk.agentRuns.createAgentHelperRun()`: Added
+* `sdk.agentRuns.listAgentRuns()`: `response.data[].parentRunId` Added
+* `sdk.agentRuns.createAgentRun()`: `response.parentRunId` Added
+* `sdk.agentRuns.cancelAgentRun()`: `response.parentRunId` Added
+* `sdk.agentRuns.decideAgentRunMcpApproval()`: `response.continuationRun.parentRunId` Added
+* `sdk.agentRuns.resumeAgentRunToolApproval()`: `response.continuationRun.parentRunId` Added
+* `sdk.agentRuns.getAgentRun()`: `response.parentRunId` Added
+
 ## v0.65.2 — 2026-12-09
 No SDK method changes.
 

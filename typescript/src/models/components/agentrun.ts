@@ -69,6 +69,10 @@ export type AgentRun = {
    * Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
    */
   triggeredBy?: TriggeredBy | null | undefined;
+  /**
+   * Set on a helper run: the run of the same agent whose response started it.
+   */
+  parentRunId?: string | null | undefined;
   gatewayResponseId: string | null;
   gatewayResponse?: any | null | undefined;
   error?: any | null | undefined;
@@ -173,6 +177,7 @@ export const AgentRun$inboundSchema: z.ZodType<
     metadata: z.nullable(z.record(z.string())),
     triggered_by: z.nullable(z.lazy(() => TriggeredBy$inboundSchema))
       .optional(),
+    parent_run_id: z.nullable(z.string()).optional(),
     gateway_response_id: z.nullable(z.string()),
     gateway_response: z.nullable(z.any()).optional(),
     error: z.nullable(z.any()).optional(),
@@ -189,6 +194,7 @@ export const AgentRun$inboundSchema: z.ZodType<
       "agent_version": "agentVersion",
       "previous_response_id": "previousResponseId",
       "triggered_by": "triggeredBy",
+      "parent_run_id": "parentRunId",
       "gateway_response_id": "gatewayResponseId",
       "gateway_response": "gatewayResponse",
       "pending_approvals": "pendingApprovals",
@@ -209,6 +215,7 @@ export type AgentRun$Outbound = {
   previous_response_id: string | null;
   metadata: { [k: string]: string } | null;
   triggered_by?: TriggeredBy$Outbound | null | undefined;
+  parent_run_id?: string | null | undefined;
   gateway_response_id: string | null;
   gateway_response?: any | null | undefined;
   error?: any | null | undefined;
@@ -235,6 +242,7 @@ export const AgentRun$outboundSchema: z.ZodType<
     metadata: z.nullable(z.record(z.string())),
     triggeredBy: z.nullable(z.lazy(() => TriggeredBy$outboundSchema))
       .optional(),
+    parentRunId: z.nullable(z.string()).optional(),
     gatewayResponseId: z.nullable(z.string()),
     gatewayResponse: z.nullable(z.any()).optional(),
     error: z.nullable(z.any()).optional(),
@@ -247,6 +255,7 @@ export const AgentRun$outboundSchema: z.ZodType<
       agentVersion: "agent_version",
       previousResponseId: "previous_response_id",
       triggeredBy: "triggered_by",
+      parentRunId: "parent_run_id",
       gatewayResponseId: "gateway_response_id",
       gatewayResponse: "gateway_response",
       pendingApprovals: "pending_approvals",

@@ -386,6 +386,21 @@ class ToolDefinitionBrowser(BaseModel):
     type: TypeBrowser
 
 
+TypeHelpers = Literal["helpers",]
+
+
+class ToolDefinitionHelpersTypedDict(TypedDict):
+    r"""Lets the model start up to four helper runs of its own agent at once and wait for their answers. Each helper gets the instructions and input the model writes and only the tools it names, out of the agent's own; helpers never get the helpers, agent, schedule or message tools, and keep the approval tool when the agent has it. Each run sends the tool with the running agent's id."""
+
+    type: TypeHelpers
+
+
+class ToolDefinitionHelpers(BaseModel):
+    r"""Lets the model start up to four helper runs of its own agent at once and wait for their answers. Each helper gets the instructions and input the model writes and only the tools it names, out of the agent's own; helpers never get the helpers, agent, schedule or message tools, and keep the approval tool when the agent has it. Each run sends the tool with the running agent's id."""
+
+    type: TypeHelpers
+
+
 TypeMessage = Literal["message",]
 
 
@@ -1154,14 +1169,15 @@ class ToolDefinition1(BaseModel):
 ToolDefinitionUnionTypedDict = TypeAliasType(
     "ToolDefinitionUnionTypedDict",
     Union[
-        ToolDefinitionApprovalTypedDict,
+        ToolDefinitionHelpersTypedDict,
         ToolDefinitionScheduleTypedDict,
         ToolDefinitionBrowserTypedDict,
         ToolDefinitionMessageTypedDict,
-        ToolDefinitionSleepTypedDict,
         ToolDefinition2TypedDict,
-        ToolDefinitionCodeInterpreterTypedDict,
+        ToolDefinitionSleepTypedDict,
+        ToolDefinitionApprovalTypedDict,
         OpenAPIToolSetReferenceTypedDict,
+        ToolDefinitionCodeInterpreterTypedDict,
         FunctionToolReferenceTypedDict,
         ToolDefinitionShellTypedDict,
         ToolDefinition1TypedDict,
@@ -1176,14 +1192,15 @@ ToolDefinitionUnionTypedDict = TypeAliasType(
 ToolDefinitionUnion = TypeAliasType(
     "ToolDefinitionUnion",
     Union[
-        ToolDefinitionApproval,
+        ToolDefinitionHelpers,
         ToolDefinitionSchedule,
         ToolDefinitionBrowser,
         ToolDefinitionMessage,
-        ToolDefinitionSleep,
         ToolDefinition2,
-        ToolDefinitionCodeInterpreter,
+        ToolDefinitionSleep,
+        ToolDefinitionApproval,
         OpenAPIToolSetReference,
+        ToolDefinitionCodeInterpreter,
         FunctionToolReference,
         ToolDefinitionShell,
         ToolDefinition1,

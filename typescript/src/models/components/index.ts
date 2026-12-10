@@ -255,6 +255,7 @@ export * from "./createfeedbackrequest.js";
 export * from "./createfeedbackresponse.js";
 export * from "./createfinetuningjobrequest.js";
 export * from "./creategeneration.js";
+export * from "./createhelperrunrequest.js";
 export * from "./createitemsrequest.js";
 export * from "./createlabellingexportrequest.js";
 export * from "./createlabellingprojectrequest.js";

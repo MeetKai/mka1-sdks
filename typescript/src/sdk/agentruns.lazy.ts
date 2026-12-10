@@ -44,6 +44,26 @@ const agentRunsCreateAgentRun =
       })).then((module) => module.agentRunsCreateAgentRun(...args).$inspect()),
     )) as typeof import("../funcs/agentRunsCreateAgentRun.js").agentRunsCreateAgentRun;
 
+let agentRunsCreateAgentHelperRun$module:
+  | Promise<typeof import("../funcs/agentRunsCreateAgentHelperRun.js")>
+  | undefined;
+const agentRunsCreateAgentHelperRun =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentRunsCreateAgentHelperRun.js").agentRunsCreateAgentHelperRun
+    >
+  ) =>
+    new APIPromise(
+      (agentRunsCreateAgentHelperRun$module ??= import(
+        "../funcs/agentRunsCreateAgentHelperRun.js"
+      ).catch((error: unknown) => {
+        agentRunsCreateAgentHelperRun$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentRunsCreateAgentHelperRun(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentRunsCreateAgentHelperRun.js").agentRunsCreateAgentHelperRun;
+
 let agentRunsStreamAgentRunEvents$module:
   | Promise<typeof import("../funcs/agentRunsStreamAgentRunEvents.js")>
   | undefined;
@@ -184,6 +204,23 @@ export class AgentRuns extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentRun> {
     return unwrapAsync(agentRunsCreateAgentRun(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Start a helper run
+   *
+   * @remarks
+   * Starts a helper run of a saved agent for one tool call of one of the caller's own runs of that agent, the run whose response is parent_response_id. Used by the helpers tool; requires read:agents and write:agents. The parent must be a run of this agent by exactly the caller's identity (otherwise 404) and must not itself be a helper (400). The helper gets the parent's tools narrowed to the ones tools names, without the helpers, agent, schedule and message tools, plus the approval tool whenever the agent has it; it runs in the parent's approval mode and in the parent's workspace. Repeating a request with the same parent_response_id, parent_call_id and helper_index returns the same run (200). A parent response may start at most 8 helper runs (429 with error code helper_run_limit). A parent whose run has ended is refused with 409 helper_parent_finished. With background true, the helper's result is delivered to the parent's private chat when it ends (503 helper_watcher_unavailable when that cannot be arranged; retry); a chat has at most 4 unfinished background helpers (429 helper_background_limit); a turn that reports a helper's result cannot start background helpers (400 helper_background_from_result); and a background request with the same parent, name, instructions, input and tools returns the helper already running (200), whatever its call id. Read and cancel a helper run like any other run.
+   */
+  async createAgentHelperRun(
+    request: operations.CreateAgentHelperRunRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentRun> {
+    return unwrapAsync(agentRunsCreateAgentHelperRun(
       this,
       request,
       options,

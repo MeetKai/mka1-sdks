@@ -59,6 +59,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("triggered_by")]
         public TriggeredBy? TriggeredBy { get; set; } = null;
 
+        /// <summary>
+        /// Set on a helper run: the run of the same agent whose response started it.
+        /// </summary>
+        [JsonProperty("parent_run_id")]
+        public string? ParentRunId { get; set; } = null;
+
         [JsonProperty("gateway_response_id", NullValueHandling = NullValueHandling.Include)]
         public string? GatewayResponseId { get; set; }
 

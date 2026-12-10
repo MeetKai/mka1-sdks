@@ -111,6 +111,13 @@ namespace MeetKai.MKA1.Types.Components
             }
         }
 
+        public static ToolDefinitionUnionType ToolDefinitionHelpers
+        {
+            get {
+                return new ToolDefinitionUnionType("ToolDefinition_Helpers");
+            }
+        }
+
         public static ToolDefinitionUnionType ToolDefinitionBrowser
         {
             get {
@@ -168,6 +175,8 @@ namespace MeetKai.MKA1.Types.Components
                     return ToolDefinitionSchedule;
                 case "ToolDefinition_Message":
                     return ToolDefinitionMessage;
+                case "ToolDefinition_Helpers":
+                    return ToolDefinitionHelpers;
                 case "ToolDefinition_Browser":
                     return ToolDefinitionBrowser;
                 case "ToolDefinition_Agent":
@@ -236,6 +245,9 @@ namespace MeetKai.MKA1.Types.Components
 
         [SpeakeasyMetadata("form:explode=true")]
         public ToolDefinitionMessage? ToolDefinitionMessage { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ToolDefinitionHelpers? ToolDefinitionHelpers { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
         public ToolDefinitionBrowser? ToolDefinitionBrowser { get; set; }
@@ -343,6 +355,14 @@ namespace MeetKai.MKA1.Types.Components
             res.ToolDefinitionMessage = toolDefinitionMessage;
             return res;
         }
+        public static ToolDefinitionUnion CreateToolDefinitionHelpers(ToolDefinitionHelpers toolDefinitionHelpers)
+        {
+            ToolDefinitionUnionType typ = ToolDefinitionUnionType.ToolDefinitionHelpers;
+
+            ToolDefinitionUnion res = new ToolDefinitionUnion(typ);
+            res.ToolDefinitionHelpers = toolDefinitionHelpers;
+            return res;
+        }
         public static ToolDefinitionUnion CreateToolDefinitionBrowser(ToolDefinitionBrowser toolDefinitionBrowser)
         {
             ToolDefinitionUnionType typ = ToolDefinitionUnionType.ToolDefinitionBrowser;
@@ -386,13 +406,13 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionApproval) {
-                        ToolDefinitionApproval = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionApproval>(json)
+                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionHelpers) {
+                        ToolDefinitionHelpers = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionHelpers>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(ToolDefinitionApproval), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionApproval), "ToolDefinitionApproval"));
+                    fallbackCandidates.Add((typeof(ToolDefinitionHelpers), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionHelpers), "ToolDefinitionHelpers"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -462,25 +482,6 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionSleep) {
-                        ToolDefinitionSleep = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionSleep>(json)
-                    };
-                }
-                catch (ResponseBodyDeserializer.MissingMemberException)
-                {
-                    fallbackCandidates.Add((typeof(ToolDefinitionSleep), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionSleep), "ToolDefinitionSleep"));
-                }
-                catch (ResponseBodyDeserializer.DeserializationException)
-                {
-                    // try next option
-                }
-                catch (Exception)
-                {
-                    throw;
-                }
-
-                try
-                {
                     return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinition2) {
                         ToolDefinition2 = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinition2>(json)
                     };
@@ -500,13 +501,32 @@ namespace MeetKai.MKA1.Types.Components
 
                 try
                 {
-                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionCodeInterpreter) {
-                        ToolDefinitionCodeInterpreter = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionCodeInterpreter>(json)
+                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionSleep) {
+                        ToolDefinitionSleep = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionSleep>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(ToolDefinitionCodeInterpreter), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionCodeInterpreter), "ToolDefinitionCodeInterpreter"));
+                    fallbackCandidates.Add((typeof(ToolDefinitionSleep), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionSleep), "ToolDefinitionSleep"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionApproval) {
+                        ToolDefinitionApproval = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionApproval>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(ToolDefinitionApproval), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionApproval), "ToolDefinitionApproval"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -526,6 +546,25 @@ namespace MeetKai.MKA1.Types.Components
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
                     fallbackCandidates.Add((typeof(OpenApiToolSetReference), new ToolDefinitionUnion(ToolDefinitionUnionType.OpenApiToolSetReference), "OpenApiToolSetReference"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionCodeInterpreter) {
+                        ToolDefinitionCodeInterpreter = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<ToolDefinitionCodeInterpreter>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(ToolDefinitionCodeInterpreter), new ToolDefinitionUnion(ToolDefinitionUnionType.ToolDefinitionCodeInterpreter), "ToolDefinitionCodeInterpreter"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -770,6 +809,12 @@ namespace MeetKai.MKA1.Types.Components
                 if (res.ToolDefinitionMessage != null)
                 {
                     writer.WriteRawValue(Utilities.SerializeJSON(res.ToolDefinitionMessage));
+                    return;
+                }
+
+                if (res.ToolDefinitionHelpers != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ToolDefinitionHelpers));
                     return;
                 }
 

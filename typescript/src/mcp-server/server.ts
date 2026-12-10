@@ -23,6 +23,7 @@ import { tool$agentConnectorsSendAgentMessage } from "./tools/agentConnectorsSen
 import { tool$agentConnectorsSetupWhatsAppAppWebhook } from "./tools/agentConnectorsSetupWhatsAppAppWebhook.js";
 import { tool$agentConnectorsUpdateAgentConnectorAccess } from "./tools/agentConnectorsUpdateAgentConnectorAccess.js";
 import { tool$agentRunsCancelAgentRun } from "./tools/agentRunsCancelAgentRun.js";
+import { tool$agentRunsCreateAgentHelperRun } from "./tools/agentRunsCreateAgentHelperRun.js";
 import { tool$agentRunsCreateAgentRun } from "./tools/agentRunsCreateAgentRun.js";
 import { tool$agentRunsDecideAgentRunMcpApproval } from "./tools/agentRunsDecideAgentRunMcpApproval.js";
 import { tool$agentRunsGetAgentRun } from "./tools/agentRunsGetAgentRun.js";
@@ -669,7 +670,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.65.2",
+    version: "0.66.0",
   });
 
   const client = new SDKCore({
@@ -785,6 +786,7 @@ export function createMCPServer(deps: {
   tool(tool$agentSchedulesResumeAgentSchedule);
   tool(tool$agentRunsListAgentRuns);
   tool(tool$agentRunsCreateAgentRun);
+  tool(tool$agentRunsCreateAgentHelperRun);
   tool(tool$agentRunsStreamAgentRunEvents);
   tool(tool$agentRunsCancelAgentRun);
   tool(tool$agentRunsWakeAgentRun);

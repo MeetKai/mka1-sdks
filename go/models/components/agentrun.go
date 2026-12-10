@@ -119,10 +119,12 @@ type AgentRun struct {
 	PreviousResponseID *string           `json:"previous_response_id"`
 	Metadata           map[string]string `json:"metadata"`
 	// Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent).
-	TriggeredBy       optionalnullable.OptionalNullable[TriggeredBy] `json:"triggered_by,omitzero"`
-	GatewayResponseID *string                                        `json:"gateway_response_id"`
-	GatewayResponse   any                                            `json:"gateway_response"`
-	Error             any                                            `json:"error"`
+	TriggeredBy optionalnullable.OptionalNullable[TriggeredBy] `json:"triggered_by,omitzero"`
+	// Set on a helper run: the run of the same agent whose response started it.
+	ParentRunID       optionalnullable.OptionalNullable[string] `json:"parent_run_id,omitzero"`
+	GatewayResponseID *string                                   `json:"gateway_response_id"`
+	GatewayResponse   any                                       `json:"gateway_response"`
+	Error             any                                       `json:"error"`
 	// The tool calls this run stopped for that nobody has answered yet. A run that stopped for approval has status completed; it is finished only when this list is empty. The list empties once a continuation run answers the calls.
 	PendingApprovals []AgentRunPendingApproval `json:"pending_approvals"`
 	CreatedAt        time.Time                 `json:"created_at"`
@@ -208,6 +210,13 @@ func (a *AgentRun) GetTriggeredBy() optionalnullable.OptionalNullable[TriggeredB
 		return nil
 	}
 	return a.TriggeredBy
+}
+
+func (a *AgentRun) GetParentRunID() optionalnullable.OptionalNullable[string] {
+	if a == nil {
+		return nil
+	}
+	return a.ParentRunID
 }
 
 func (a *AgentRun) GetGatewayResponseID() *string {

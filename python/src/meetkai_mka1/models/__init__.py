@@ -1270,6 +1270,10 @@ if TYPE_CHECKING:
         CreateAgentConnectorRequest,
         CreateAgentConnectorRequestTypedDict,
     )
+    from .createagenthelperrunop import (
+        CreateAgentHelperRunRequest,
+        CreateAgentHelperRunRequestTypedDict,
+    )
     from .createagentop import (
         CreateAgentRequestRequest,
         CreateAgentRequestRequestTypedDict,
@@ -1541,6 +1545,10 @@ if TYPE_CHECKING:
         CreateGroupRequestTypedDict,
         CreateGroupResponse,
         CreateGroupResponseTypedDict,
+    )
+    from .createhelperrunrequest import (
+        CreateHelperRunRequest,
+        CreateHelperRunRequestTypedDict,
     )
     from .createimageop import CreateImageRequest, CreateImageRequestTypedDict
     from .createitemsrequest import CreateItemsRequest, CreateItemsRequestTypedDict
@@ -7502,6 +7510,8 @@ if TYPE_CHECKING:
         ToolDefinitionFiltersUnionTypedDict,
         ToolDefinitionFunction,
         ToolDefinitionFunctionTypedDict,
+        ToolDefinitionHelpers,
+        ToolDefinitionHelpersTypedDict,
         ToolDefinitionMcp1,
         ToolDefinitionMcp1TypedDict,
         ToolDefinitionMcp2,
@@ -7537,6 +7547,7 @@ if TYPE_CHECKING:
         TypeBrowser,
         TypeCodeInterpreter,
         TypeFileSearch,
+        TypeHelpers,
         TypeMcp1,
         TypeMcp2,
         TypeMessage,
@@ -9550,6 +9561,8 @@ __all__ = [
     "CreateAgentConnectorRequestRequest",
     "CreateAgentConnectorRequestRequestTypedDict",
     "CreateAgentConnectorRequestTypedDict",
+    "CreateAgentHelperRunRequest",
+    "CreateAgentHelperRunRequestTypedDict",
     "CreateAgentRequest",
     "CreateAgentRequestComputerOwner",
     "CreateAgentRequestConcurrencyOverflow",
@@ -9738,6 +9751,8 @@ __all__ = [
     "CreateGroupRequestTypedDict",
     "CreateGroupResponse",
     "CreateGroupResponseTypedDict",
+    "CreateHelperRunRequest",
+    "CreateHelperRunRequestTypedDict",
     "CreateImageRequest",
     "CreateImageRequestTypedDict",
     "CreateItemsRequest",
@@ -14160,6 +14175,8 @@ __all__ = [
     "ToolDefinitionFiltersUnionTypedDict",
     "ToolDefinitionFunction",
     "ToolDefinitionFunctionTypedDict",
+    "ToolDefinitionHelpers",
+    "ToolDefinitionHelpersTypedDict",
     "ToolDefinitionMcp1",
     "ToolDefinitionMcp1TypedDict",
     "ToolDefinitionMcp2",
@@ -14332,6 +14349,7 @@ __all__ = [
     "TypeBrowser",
     "TypeCodeInterpreter",
     "TypeFileSearch",
+    "TypeHelpers",
     "TypeMcp1",
     "TypeMcp2",
     "TypeMessage",
@@ -15963,6 +15981,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateAgentConnectorRequestRequestTypedDict": ".createagentconnectorop",
     "CreateAgentConnectorRequest": ".createagentconnectorrequest",
     "CreateAgentConnectorRequestTypedDict": ".createagentconnectorrequest",
+    "CreateAgentHelperRunRequest": ".createagenthelperrunop",
+    "CreateAgentHelperRunRequestTypedDict": ".createagenthelperrunop",
     "CreateAgentRequestRequest": ".createagentop",
     "CreateAgentRequestRequestTypedDict": ".createagentop",
     "CreateAgentRequest": ".createagentrequest",
@@ -16152,6 +16172,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateGroupRequestTypedDict": ".creategroupop",
     "CreateGroupResponse": ".creategroupop",
     "CreateGroupResponseTypedDict": ".creategroupop",
+    "CreateHelperRunRequest": ".createhelperrunrequest",
+    "CreateHelperRunRequestTypedDict": ".createhelperrunrequest",
     "CreateImageRequest": ".createimageop",
     "CreateImageRequestTypedDict": ".createimageop",
     "CreateItemsRequest": ".createitemsrequest",
@@ -20614,6 +20636,8 @@ _dynamic_imports: dict[str, str] = {
     "ToolDefinitionFiltersUnionTypedDict": ".tooldefinition_union",
     "ToolDefinitionFunction": ".tooldefinition_union",
     "ToolDefinitionFunctionTypedDict": ".tooldefinition_union",
+    "ToolDefinitionHelpers": ".tooldefinition_union",
+    "ToolDefinitionHelpersTypedDict": ".tooldefinition_union",
     "ToolDefinitionMcp1": ".tooldefinition_union",
     "ToolDefinitionMcp1TypedDict": ".tooldefinition_union",
     "ToolDefinitionMcp2": ".tooldefinition_union",
@@ -20649,6 +20673,7 @@ _dynamic_imports: dict[str, str] = {
     "TypeBrowser": ".tooldefinition_union",
     "TypeCodeInterpreter": ".tooldefinition_union",
     "TypeFileSearch": ".tooldefinition_union",
+    "TypeHelpers": ".tooldefinition_union",
     "TypeMcp1": ".tooldefinition_union",
     "TypeMcp2": ".tooldefinition_union",
     "TypeMessage": ".tooldefinition_union",

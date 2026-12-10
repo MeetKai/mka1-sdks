@@ -1,5 +1,28 @@
 # Changelog
 
+## v0.11.0 — 2026-12-10
+### ⚠️ Breaking changes
+* `Sdk.AgentVersions.ListAgentVersions()`: `response.Data[].Tools[]` Changed
+* `Sdk.AgentVersions.GetAgentVersion()`: `response.Tools[]` Changed
+* `Sdk.Agents.CreateAgent()`:
+  * `request.Body.Tools[]` Changed
+  * `response.Tools[]` Changed
+* `Sdk.Agents.GetAgent()`: `response.Tools[]` Changed
+* `Sdk.Agents.UpdateAgent()`:
+  * `request.Body.Tools[]` Changed
+  * `response.Tools[]` Changed
+* `Sdk.Agents.RestoreAgent()`: `response.Tools[]` Changed
+* `Sdk.Agents.ListAgents()`: `response.Data[].Tools[]` Changed
+* `Sdk.AgentVersions.RollbackAgentVersion()`: `response.Tools[]` Changed
+### Other changes
+* `Sdk.AgentRuns.CreateAgentHelperRun()`: Added
+* `Sdk.AgentRuns.ListAgentRuns()`: `response.Data[].ParentRunId` Added
+* `Sdk.AgentRuns.CreateAgentRun()`: `response.ParentRunId` Added
+* `Sdk.AgentRuns.CancelAgentRun()`: `response.ParentRunId` Added
+* `Sdk.AgentRuns.DecideAgentRunMcpApproval()`: `response.ContinuationRun.ParentRunId` Added
+* `Sdk.AgentRuns.ResumeAgentRunToolApproval()`: `response.ContinuationRun.ParentRunId` Added
+* `Sdk.AgentRuns.GetAgentRun()`: `response.ParentRunId` Added
+
 ## v0.10.2 — 2026-12-09
 No SDK method changes.
 

@@ -8,6 +8,7 @@ Execute saved agents and inspect persisted run results.
 
 * [ListAgentRuns](#listagentruns) - List runs for an agent
 * [CreateAgentRun](#createagentrun) - Start a saved agent run
+* [CreateAgentHelperRun](#createagenthelperrun) - Start a helper run
 * [StreamAgentRunEvents](#streamagentrunevents) - Stream agent run events
 * [CancelAgentRun](#cancelagentrun) - Cancel a saved-agent run
 * [WakeAgentRun](#wakeagentrun) - Wake a sleeping agent run
@@ -131,6 +132,70 @@ func main() {
 | apierrors.ErrorEnvelope | 400, 401, 404, 429      | application/json        |
 | apierrors.ErrorEnvelope | 502, 503                | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## CreateAgentHelperRun
+
+Starts a helper run of a saved agent for one tool call of one of the caller's own runs of that agent, the run whose response is parent_response_id. Used by the helpers tool; requires read:agents and write:agents. The parent must be a run of this agent by exactly the caller's identity (otherwise 404) and must not itself be a helper (400). The helper gets the parent's tools narrowed to the ones tools names, without the helpers, agent, schedule and message tools, plus the approval tool whenever the agent has it; it runs in the parent's approval mode and in the parent's workspace. Repeating a request with the same parent_response_id, parent_call_id and helper_index returns the same run (200). A parent response may start at most 8 helper runs (429 with error code helper_run_limit). A parent whose run has ended is refused with 409 helper_parent_finished. With background true, the helper's result is delivered to the parent's private chat when it ends (503 helper_watcher_unavailable when that cannot be arranged; retry); a chat has at most 4 unfinished background helpers (429 helper_background_limit); a turn that reports a helper's result cannot start background helpers (400 helper_background_from_result); and a background request with the same parent, name, instructions, input and tools returns the helper already running (200), whatever its call id. Read and cancel a helper run like any other run.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAgentHelperRun" method="post" path="/api/v1/agents/{agent_id}/helper-runs" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentRuns.CreateAgentHelperRun(ctx, "<id>", components.CreateHelperRunRequest{
+        Instructions: "<value>",
+        Tools: []string{},
+        Input: "<value>",
+        ParentResponseID: "<id>",
+        ParentCallID: "<id>",
+        HelperIndex: 793345,
+        DelegationDepth: 687377,
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentRun != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |
+| `agentID`                                                                              | `string`                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `body`                                                                                 | [components.CreateHelperRunRequest](../../models/components/createhelperrunrequest.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `xOnBehalfOf`                                                                          | `*string`                                                                              | :heavy_minus_sign:                                                                     | Optional external end-user identifier forwarded by the API gateway.                    |
+| `opts`                                                                                 | [][operations.Option](../../models/operations/option.md)                               | :heavy_minus_sign:                                                                     | The options for this request.                                                          |
+
+### Response
+
+**[*operations.CreateAgentHelperRunResponse](../../models/operations/createagenthelperrunresponse.md), error**
+
+### Errors
+
+| Error Type                        | Status Code                       | Content Type                      |
+| --------------------------------- | --------------------------------- | --------------------------------- |
+| apierrors.ErrorEnvelope           | 400, 401, 403, 404, 409, 422, 429 | application/json                  |
+| apierrors.ErrorEnvelope           | 502, 503                          | application/json                  |
+| apierrors.APIError                | 4XX, 5XX                          | \*/\*                             |
 
 ## StreamAgentRunEvents
 

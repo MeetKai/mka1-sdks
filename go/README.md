@@ -168,6 +168,7 @@ func main() {
 
 * [ListAgentRuns](docs/sdks/agentruns/README.md#listagentruns) - List runs for an agent
 * [CreateAgentRun](docs/sdks/agentruns/README.md#createagentrun) - Start a saved agent run
+* [CreateAgentHelperRun](docs/sdks/agentruns/README.md#createagenthelperrun) - Start a helper run
 * [StreamAgentRunEvents](docs/sdks/agentruns/README.md#streamagentrunevents) - Stream agent run events
 * [CancelAgentRun](docs/sdks/agentruns/README.md#cancelagentrun) - Cancel a saved-agent run
 * [WakeAgentRun](docs/sdks/agentruns/README.md#wakeagentrun) - Wake a sleeping agent run

@@ -60,6 +60,7 @@ export * from "./conversationsupdate.js";
 export * from "./counttoolapprovals.js";
 export * from "./createagent.js";
 export * from "./createagentconnector.js";
+export * from "./createagenthelperrun.js";
 export * from "./createagentrun.js";
 export * from "./createagentschedule.js";
 export * from "./createagentsecret.js";

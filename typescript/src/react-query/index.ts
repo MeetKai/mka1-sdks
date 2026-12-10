@@ -15,6 +15,7 @@ export * from "./agentConnectorsSendAgentMessage.js";
 export * from "./agentConnectorsSetupWhatsAppAppWebhook.js";
 export * from "./agentConnectorsUpdateAgentConnectorAccess.js";
 export * from "./agentRunsCancelAgentRun.js";
+export * from "./agentRunsCreateAgentHelperRun.js";
 export * from "./agentRunsCreateAgentRun.js";
 export * from "./agentRunsDecideAgentRunMcpApproval.js";
 export * from "./agentRunsGetAgentRun.js";

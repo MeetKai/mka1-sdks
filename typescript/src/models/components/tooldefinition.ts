@@ -51,10 +51,10 @@ import {
   OpenApiToolSetReference$outboundSchema,
 } from "./openapitoolsetreference.js";
 
-export const ToolDefinition15Type = {
+export const ToolDefinition16Type = {
   Shell: "shell",
 } as const;
-export type ToolDefinition15Type = ClosedEnum<typeof ToolDefinition15Type>;
+export type ToolDefinition16Type = ClosedEnum<typeof ToolDefinition16Type>;
 
 export const ToolDefinitionEnvironmentAccess = {
   ReadOnly: "read_only",
@@ -116,8 +116,8 @@ export type ToolDefinitionEnvironment =
   | ToolDefinitionEnvironment2
   | discriminatedUnionTypes.Unknown<"type">;
 
-export type Fifteen = {
-  type: ToolDefinition15Type;
+export type Sixteen = {
+  type: ToolDefinition16Type;
   environment?:
     | Environment1
     | ToolDefinitionEnvironment2
@@ -125,28 +125,40 @@ export type Fifteen = {
     | undefined;
 };
 
-export const ToolDefinition14Type = {
+export const ToolDefinition15Type = {
   Agent: "agent",
 } as const;
-export type ToolDefinition14Type = ClosedEnum<typeof ToolDefinition14Type>;
+export type ToolDefinition15Type = ClosedEnum<typeof ToolDefinition15Type>;
 
 /**
  * Another saved agent of the same team, called as a tool. The Responses API starts a run of that agent and returns its answer.
  */
-export type Fourteen = {
-  type: ToolDefinition14Type;
+export type Fifteen = {
+  type: ToolDefinition15Type;
   agentId: string;
   name?: string | undefined;
   description?: string | undefined;
 };
 
-export const ToolDefinition13Type = {
+export const ToolDefinition14Type = {
   Browser: "browser",
+} as const;
+export type ToolDefinition14Type = ClosedEnum<typeof ToolDefinition14Type>;
+
+/**
+ * The user's own web browser, which keeps their logins between conversations. The model opens pages, reads them and clicks or types; it runs no scripts of its own and never sees what a password field holds. When a site needs the user, for example to sign in, the model asks them to take over: in a private Telegram chat they get a button that opens a live view of the browser, and the agent carries on when they tap Done.
+ */
+export type Fourteen = {
+  type: ToolDefinition14Type;
+};
+
+export const ToolDefinition13Type = {
+  Helpers: "helpers",
 } as const;
 export type ToolDefinition13Type = ClosedEnum<typeof ToolDefinition13Type>;
 
 /**
- * The user's own web browser, which keeps their logins between conversations. The model opens pages, reads them and clicks or types; it runs no scripts of its own and never sees what a password field holds. When a site needs the user, for example to sign in, the model asks them to take over: in a private Telegram chat they get a button that opens a live view of the browser, and the agent carries on when they tap Done.
+ * Lets the model start up to four helper runs of its own agent at once and wait for their answers. Each helper gets the instructions and input the model writes and only the tools it names, out of the agent's own; helpers never get the helpers, agent, schedule or message tools, and keep the approval tool when the agent has it. Each run sends the tool with the running agent's id.
  */
 export type Thirteen = {
   type: ToolDefinition13Type;
@@ -420,7 +432,7 @@ export type ToolDefinition =
   | OpenApiToolSetReference
   | ToolDefinition6
   | Eight
-  | Fourteen
+  | Fifteen
   | ToolDefinition3
   | Seven
   | Nine
@@ -428,18 +440,19 @@ export type ToolDefinition =
   | Eleven
   | Twelve
   | Thirteen
-  | Fifteen
+  | Fourteen
+  | Sixteen
   | Five1
   | Five2;
 
 /** @internal */
-export const ToolDefinition15Type$inboundSchema: z.ZodNativeEnum<
-  typeof ToolDefinition15Type
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolDefinition15Type));
+export const ToolDefinition16Type$inboundSchema: z.ZodNativeEnum<
+  typeof ToolDefinition16Type
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolDefinition16Type));
 /** @internal */
-export const ToolDefinition15Type$outboundSchema: z.ZodNativeEnum<
-  typeof ToolDefinition15Type
-> = ToolDefinition15Type$inboundSchema;
+export const ToolDefinition16Type$outboundSchema: z.ZodNativeEnum<
+  typeof ToolDefinition16Type
+> = ToolDefinition16Type$inboundSchema;
 
 /** @internal */
 export const ToolDefinitionEnvironmentAccess$inboundSchema: z.ZodNativeEnum<
@@ -761,10 +774,10 @@ export function toolDefinitionEnvironmentFromJSON(
 }
 
 /** @internal */
-export const Fifteen$inboundSchema: z.ZodType<Fifteen, z.ZodTypeDef, unknown> =
+export const Sixteen$inboundSchema: z.ZodType<Sixteen, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      type: ToolDefinition15Type$inboundSchema,
+      type: ToolDefinition16Type$inboundSchema,
       environment: discriminatedUnion("type", {
         container_auto: z.lazy(() => Environment1$inboundSchema),
         container_reference: z.lazy(() =>
@@ -774,12 +787,71 @@ export const Fifteen$inboundSchema: z.ZodType<Fifteen, z.ZodTypeDef, unknown> =
     })
   );
 /** @internal */
-export type Fifteen$Outbound = {
+export type Sixteen$Outbound = {
   type: string;
   environment?:
     | Environment1$Outbound
     | ToolDefinitionEnvironment2$Outbound
     | undefined;
+};
+
+/** @internal */
+export const Sixteen$outboundSchema: z.ZodType<
+  Sixteen$Outbound,
+  z.ZodTypeDef,
+  Sixteen
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: ToolDefinition16Type$outboundSchema,
+    environment: z.union([
+      z.lazy(() => Environment1$outboundSchema),
+      z.lazy(() => ToolDefinitionEnvironment2$outboundSchema),
+    ]).optional(),
+  })
+);
+
+export function sixteenToJSON(sixteen: Sixteen): string {
+  return JSON.stringify(Sixteen$outboundSchema.parse(sixteen));
+}
+export function sixteenFromJSON(
+  jsonString: string,
+): SafeParseResult<Sixteen, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Sixteen$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Sixteen' from JSON`,
+  );
+}
+
+/** @internal */
+export const ToolDefinition15Type$inboundSchema: z.ZodNativeEnum<
+  typeof ToolDefinition15Type
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ToolDefinition15Type));
+/** @internal */
+export const ToolDefinition15Type$outboundSchema: z.ZodNativeEnum<
+  typeof ToolDefinition15Type
+> = ToolDefinition15Type$inboundSchema;
+
+/** @internal */
+export const Fifteen$inboundSchema: z.ZodType<Fifteen, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      type: ToolDefinition15Type$inboundSchema,
+      agent_id: z.string(),
+      name: z.string().optional(),
+      description: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "agent_id": "agentId",
+      });
+    })
+  );
+/** @internal */
+export type Fifteen$Outbound = {
+  type: string;
+  agent_id: string;
+  name?: string | undefined;
+  description?: string | undefined;
 };
 
 /** @internal */
@@ -790,10 +862,13 @@ export const Fifteen$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: ToolDefinition15Type$outboundSchema,
-    environment: z.union([
-      z.lazy(() => Environment1$outboundSchema),
-      z.lazy(() => ToolDefinitionEnvironment2$outboundSchema),
-    ]).optional(),
+    agentId: z.string(),
+    name: z.string().optional(),
+    description: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      agentId: "agent_id",
+    });
   })
 );
 
@@ -827,21 +902,11 @@ export const Fourteen$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: ToolDefinition14Type$inboundSchema,
-    agent_id: z.string(),
-    name: z.string().optional(),
-    description: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "agent_id": "agentId",
-    });
   })
 );
 /** @internal */
 export type Fourteen$Outbound = {
   type: string;
-  agent_id: string;
-  name?: string | undefined;
-  description?: string | undefined;
 };
 
 /** @internal */
@@ -852,13 +917,6 @@ export const Fourteen$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: ToolDefinition14Type$outboundSchema,
-    agentId: z.string(),
-    name: z.string().optional(),
-    description: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      agentId: "agent_id",
-    });
   })
 );
 
@@ -2411,7 +2469,7 @@ export const ToolDefinition$inboundSchema: z.ZodType<
     OpenApiToolSetReference$inboundSchema,
     z.lazy(() => ToolDefinition6$inboundSchema),
     z.lazy(() => Eight$inboundSchema),
-    z.lazy(() => Fourteen$inboundSchema),
+    z.lazy(() => Fifteen$inboundSchema),
     z.lazy(() => ToolDefinition3$inboundSchema),
     z.lazy(() => Seven$inboundSchema),
     z.lazy(() => Nine$inboundSchema),
@@ -2419,7 +2477,8 @@ export const ToolDefinition$inboundSchema: z.ZodType<
     z.lazy(() => Eleven$inboundSchema),
     z.lazy(() => Twelve$inboundSchema),
     z.lazy(() => Thirteen$inboundSchema),
-    z.lazy(() => Fifteen$inboundSchema),
+    z.lazy(() => Fourteen$inboundSchema),
+    z.lazy(() => Sixteen$inboundSchema),
     z.union([
       z.lazy(() => Five1$inboundSchema),
       z.lazy(() => Five2$inboundSchema),
@@ -2433,7 +2492,7 @@ export type ToolDefinition$Outbound =
   | OpenApiToolSetReference$Outbound
   | ToolDefinition6$Outbound
   | Eight$Outbound
-  | Fourteen$Outbound
+  | Fifteen$Outbound
   | ToolDefinition3$Outbound
   | Seven$Outbound
   | Nine$Outbound
@@ -2441,7 +2500,8 @@ export type ToolDefinition$Outbound =
   | Eleven$Outbound
   | Twelve$Outbound
   | Thirteen$Outbound
-  | Fifteen$Outbound
+  | Fourteen$Outbound
+  | Sixteen$Outbound
   | Five1$Outbound
   | Five2$Outbound;
 
@@ -2457,7 +2517,7 @@ export const ToolDefinition$outboundSchema: z.ZodType<
     OpenApiToolSetReference$outboundSchema,
     z.lazy(() => ToolDefinition6$outboundSchema),
     z.lazy(() => Eight$outboundSchema),
-    z.lazy(() => Fourteen$outboundSchema),
+    z.lazy(() => Fifteen$outboundSchema),
     z.lazy(() => ToolDefinition3$outboundSchema),
     z.lazy(() => Seven$outboundSchema),
     z.lazy(() => Nine$outboundSchema),
@@ -2465,7 +2525,8 @@ export const ToolDefinition$outboundSchema: z.ZodType<
     z.lazy(() => Eleven$outboundSchema),
     z.lazy(() => Twelve$outboundSchema),
     z.lazy(() => Thirteen$outboundSchema),
-    z.lazy(() => Fifteen$outboundSchema),
+    z.lazy(() => Fourteen$outboundSchema),
+    z.lazy(() => Sixteen$outboundSchema),
     z.union([
       z.lazy(() => Five1$outboundSchema),
       z.lazy(() => Five2$outboundSchema),

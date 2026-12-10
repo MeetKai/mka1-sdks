@@ -112,6 +112,8 @@ class AgentRunTypedDict(TypedDict):
     completed_at: Nullable[datetime]
     triggered_by: NotRequired[Nullable[TriggeredByTypedDict]]
     r"""Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent)."""
+    parent_run_id: NotRequired[Nullable[str]]
+    r"""Set on a helper run: the run of the same agent whose response started it."""
 
 
 class AgentRun(BaseModel):
@@ -152,12 +154,15 @@ class AgentRun(BaseModel):
     triggered_by: OptionalNullable[TriggeredBy] = UNSET
     r"""Who started the run, when it executed as its agent's own computer owner instead (computer_owner agent)."""
 
+    parent_run_id: OptionalNullable[str] = UNSET
+    r"""Set on a helper run: the run of the same agent whose response started it."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["triggered_by"])
+        optional_fields = set(["triggered_by", "parent_run_id"])
         nullable_fields = set(
             [
                 "agent_version",
@@ -165,6 +170,7 @@ class AgentRun(BaseModel):
                 "previous_response_id",
                 "metadata",
                 "triggered_by",
+                "parent_run_id",
                 "gateway_response_id",
                 "gateway_response",
                 "error",

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: daa7fa7c6de0d1624c3138d6e2752fdb
+  docChecksum: c632df7af384c16fbb72dae83e45dc8a
   docVersion: 1.1.0
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 0.21.2
-  configChecksum: 49008713846c26e87be23ad8fb14aad2
+  releaseVersion: 0.22.0
+  configChecksum: aac57379f86c951bb122e251b23dfcc3
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: fb4692ec-3d73-412f-be68-29c1bc5641ff
-  pristine_commit_hash: c1dae5d74c609eee316499d8205987f3bea7b076
-  pristine_tree_hash: 892e96e15ba134a5f87a355ee792f00ee8327bd1
+  generation_id: 86b0360c-0e7b-439a-a9a2-98b1e2e25da3
+  pristine_commit_hash: 5a5bee89b5255e92f2add6e614083b409aaeff71
+  pristine_tree_hash: 266779e3d89385af1dfea5b98398a6c12d247905
 features:
   python:
     acceptHeaders: 3.0.0
@@ -69,8 +69,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:733085f40cb5bcb23b5c4b10d23723ec8f34608f
-    pristine_git_object: 2b291663f4f85d61f6acfb2ae7cd12f354ab1867
+    last_write_checksum: sha1:16b252e907f1e39a37054405ddc3b9a244a689e3
+    pristine_git_object: ba957bb53ea53fa66e15e9471c0baec4b43d73ab
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -93,16 +93,16 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:6eea428ac66102ff57be83f805a21a33b4b864e8
-    pristine_git_object: a7baa0c2f9830e12b1cccb0a375ecc5aee2ae161
+    last_write_checksum: sha1:67578da1ad287056e278dfe27cd616c2c517ad76
+    pristine_git_object: a19d32d8d0e9edd9676e87d9b8032af5a3162021
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:36eaf0633adcb6e67c1130b5c97d36ab68319648
     pristine_git_object: 34eb125ed6a9831fbc1d359ae512b1f2889dd99c
   src/meetkai_mka1/agent_runs.py:
     id: bb3928fe39ea
-    last_write_checksum: sha1:a1194da771c221a615573d8f630f452ff61a34e1
-    pristine_git_object: c9b6c20dba925a8a204679658e082519addd9a5c
+    last_write_checksum: sha1:0f2f9666b15753eff9b648ce2884b6806b0a2cb5
+    pristine_git_object: ba0d6a9b678282163a8fbea6e3341fb4cef6b246
   src/meetkai_mka1/agent_schedules.py:
     id: 010c6d15e441
     last_write_checksum: sha1:9654a6b7143c85faa9ce46ac4bb2465ca6f4f230
@@ -741,8 +741,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:976af3b29d09f9afcae7dde8d46383114a303137
-    pristine_git_object: ac40ee7875cb48187cdd51e4f93f4212d1b72de9
+    last_write_checksum: sha1:5c04853847edac2b488069d031d5cb7cb8013818
+    pristine_git_object: 1bd2192db30e93698452b7294edb00e8350a70ac
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -853,8 +853,8 @@ trackedFiles:
     pristine_git_object: b822b66d4d9a7d2bc04d3336e48bf7c172739f5e
   src/meetkai_mka1/models/agentrun.py:
     id: 638e1204cb27
-    last_write_checksum: sha1:eda73ef356aa8dc3e49abf40d79e456d255c8ce5
-    pristine_git_object: 0e2ec071fc568b475eefe5787c9efc645e949c63
+    last_write_checksum: sha1:3c1ab66bfbd61357e00d207dafc14de4cfff7438
+    pristine_git_object: 0793832383402a4c31b8f350688db76c5f98aaf2
   src/meetkai_mka1/models/agentrunapprovaldecision.py:
     id: 50723c48cadb
     last_write_checksum: sha1:54d9753218a709abf53f02bfb0560ec27feaceec
@@ -1927,6 +1927,10 @@ trackedFiles:
     id: f25252879ade
     last_write_checksum: sha1:29f1c2b0cb29ee19ce6b82ae48bbf9806cd5c6d1
     pristine_git_object: 2ab15efa2fec8f2414a52125f1ce88f5510fe974
+  src/meetkai_mka1/models/createagenthelperrunop.py:
+    id: b7aee729e06c
+    last_write_checksum: sha1:be8e2c3b99db28b08d1a5e8ad097604f89bd3b19
+    pristine_git_object: 99857405c07ac1008b9811e5a8dffcac09473a71
   src/meetkai_mka1/models/createagentop.py:
     id: 707621f86855
     last_write_checksum: sha1:9163dd8d6116076d8ab384c7371d1d1422741fe2
@@ -2111,6 +2115,10 @@ trackedFiles:
     id: b5e0721096eb
     last_write_checksum: sha1:cd0166274dc8a6bf8b57b95266d790acd4151caa
     pristine_git_object: a6abea58dd3a915170d6120206d79a78912e3960
+  src/meetkai_mka1/models/createhelperrunrequest.py:
+    id: b263171395b7
+    last_write_checksum: sha1:05d8b7ed7eae6258db5c848a5ab59808684132d0
+    pristine_git_object: d996edf13e8d420d700cbf193c45e8f7d8927ab0
   src/meetkai_mka1/models/createimageop.py:
     id: c8290f2544b3
     last_write_checksum: sha1:41eadd53cceb6a01921b50b7afbe02172ff8ffa3
@@ -6997,8 +7005,8 @@ trackedFiles:
     pristine_git_object: 1fdc5cc262ac0ad07fa234cb5049a21384b45775
   src/meetkai_mka1/models/tooldefinition_union.py:
     id: 2da243d8c34c
-    last_write_checksum: sha1:695538952b3af046572f1d64ee848df00d9e9d04
-    pristine_git_object: a518478ccf86438f94ada8aafbfcd02d3a84e0f0
+    last_write_checksum: sha1:de78409f99c9816e0eaf4a677a717e87ee3a12a4
+    pristine_git_object: bf61f0a5a0d74a94650d8f9a59c7f9e2e539cfb6
   src/meetkai_mka1/models/toolpolicy.py:
     id: c41723ae8d3b
     last_write_checksum: sha1:0a76aa3f27270df2cde947ef54c5488f8e5306f6
@@ -16938,4 +16946,19 @@ examples:
       responses:
         "200":
           application/json: {"id": "<id>", "object": "eval.suite", "name": "<value>", "description": "harangue duh cauliflower boohoo even amongst furthermore aftermath meanwhile furthermore", "org_id": "<id>", "team_id": "<id>", "access": "owner", "active_version": 672624, "latest_version": 112631, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": 498951, "updated_at": 481015}
+  createAgentHelperRun:
+    speakeasy-default-create-agent-helper-run:
+      parameters:
+        path:
+          agent_id: "<id>"
+      requestBody:
+        application/json: {"instructions": "<value>", "tools": [], "input": "<value>", "parent_response_id": "<id>", "parent_call_id": "<id>", "helper_index": 793345, "delegation_depth": 687377, "background": false}
+      responses:
+        "200":
+          application/json: {"object": "agent.run", "id": "<id>", "agent_id": "<id>", "agent_version": 844288, "status": "submitting", "input": "<value>", "conversation": "<value>", "previous_response_id": "<id>", "metadata": {}, "gateway_response_id": "<id>", "gateway_response": "<value>", "error": "<value>", "pending_approvals": [], "created_at": "2026-05-16T13:47:18.077Z", "completed_at": "2024-04-05T04:52:42.233Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Python SDK Changes:\n* `sdk.agent_versions.list_agent_versions()`:  `response.data[].tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agent_versions.get_agent_version()`:  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.create_agent()`: \n  *  `request.tools[]` **Changed** (Breaking ⚠️)\n  *  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.get_agent()`:  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.update_agent()`: \n  *  `request.tools[]` **Changed** (Breaking ⚠️)\n  *  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.restore_agent()`:  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agents.list_agents()`:  `response.data[].tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agent_versions.rollback_agent_version()`:  `response.tools[]` **Changed** (Breaking ⚠️)\n* `sdk.agent_runs.create_agent_helper_run()`: **Added**\n* `sdk.agent_runs.list_agent_runs()`:  `response.data[].parent_run_id` **Added**\n* `sdk.agent_runs.create_agent_run()`:  `response.parent_run_id` **Added**\n* `sdk.agent_runs.cancel_agent_run()`:  `response.parent_run_id` **Added**\n* `sdk.agent_runs.decide_agent_run_mcp_approval()`:  `response.continuation_run.parent_run_id` **Added**\n* `sdk.agent_runs.resume_agent_run_tool_approval()`:  `response.continuation_run.parent_run_id` **Added**\n* `sdk.agent_runs.get_agent_run()`:  `response.parent_run_id` **Added**\n"

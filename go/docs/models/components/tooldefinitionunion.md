@@ -75,6 +75,12 @@ toolDefinitionUnion := components.CreateToolDefinitionUnionToolDefinitionSchedul
 toolDefinitionUnion := components.CreateToolDefinitionUnionToolDefinitionMessage(components.ToolDefinitionMessage{/* values here */})
 ```
 
+### ToolDefinitionHelpers
+
+```go
+toolDefinitionUnion := components.CreateToolDefinitionUnionToolDefinitionHelpers(components.ToolDefinitionHelpers{/* values here */})
+```
+
 ### ToolDefinitionBrowser
 
 ```go
@@ -123,6 +129,8 @@ switch toolDefinitionUnion.Type {
 		// toolDefinitionUnion.ToolDefinitionSchedule is populated
 	case components.ToolDefinitionUnionTypeToolDefinitionMessage:
 		// toolDefinitionUnion.ToolDefinitionMessage is populated
+	case components.ToolDefinitionUnionTypeToolDefinitionHelpers:
+		// toolDefinitionUnion.ToolDefinitionHelpers is populated
 	case components.ToolDefinitionUnionTypeToolDefinitionBrowser:
 		// toolDefinitionUnion.ToolDefinitionBrowser is populated
 	case components.ToolDefinitionUnionTypeToolDefinitionAgent:
