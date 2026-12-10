@@ -35,10 +35,9 @@ func newImages(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // Creates AI-generated images from text descriptions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Images) Create(ctx context.Context, body components.ImageGenerationRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateImageResponse, error) {
+func (s *Images) Create(ctx context.Context, body components.ImageGenerationRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateImageResponse, error) {
 	request := operations.CreateImageRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

@@ -13,8 +13,6 @@ type ListSessionsRequest struct {
 	SessionKey optionalnullable.OptionalNullable[string] `queryParam:"style=form,explode=true,name=session_key"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (l *ListSessionsRequest) GetSessionKey() optionalnullable.OptionalNullable[string] {
@@ -29,13 +27,6 @@ func (l *ListSessionsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return l.XOnBehalfOf
-}
-
-func (l *ListSessionsRequest) GetXAppID() *string {
-	if l == nil {
-		return nil
-	}
-	return l.XAppID
 }
 
 type ListSessionsResponse struct {

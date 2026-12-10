@@ -11,8 +11,6 @@ type GetAcceleratorRequest struct {
 	Name string `pathParam:"style=simple,explode=false,name=name"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetAcceleratorRequest) GetName() string {
@@ -27,13 +25,6 @@ func (g *GetAcceleratorRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetAcceleratorRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 type GetAcceleratorResponse struct {

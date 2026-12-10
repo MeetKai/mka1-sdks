@@ -51,7 +51,6 @@ class Sandbox(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         memory_limit_mib: OptionalNullable[models.MemoryLimitMib] = UNSET,
         network_policy: OptionalNullable[
             Union[models.OutboundNetworkPolicy, models.OutboundNetworkPolicyTypedDict]
@@ -84,7 +83,6 @@ class Sandbox(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param memory_limit_mib: Hard guest memory cap: 512, 1024, or 2048 MiB for standard sessions. Disables automatic memory growth and OOM retries.
         :param network_policy: Additional outbound hostname allowlist. Intersects tenant and operator restrictions; an empty list denies outbound hosts.
         :param session_key:
@@ -117,7 +115,6 @@ class Sandbox(BaseSDK):
 
         request = models.CreateSessionRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSessionRequest(
                 memory_limit_mib=memory_limit_mib,
                 network_policy=utils.get_pydantic_model(
@@ -222,7 +219,6 @@ class Sandbox(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         memory_limit_mib: OptionalNullable[models.MemoryLimitMib] = UNSET,
         network_policy: OptionalNullable[
             Union[models.OutboundNetworkPolicy, models.OutboundNetworkPolicyTypedDict]
@@ -255,7 +251,6 @@ class Sandbox(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param memory_limit_mib: Hard guest memory cap: 512, 1024, or 2048 MiB for standard sessions. Disables automatic memory growth and OOM retries.
         :param network_policy: Additional outbound hostname allowlist. Intersects tenant and operator restrictions; an empty list denies outbound hosts.
         :param session_key:
@@ -288,7 +283,6 @@ class Sandbox(BaseSDK):
 
         request = models.CreateSessionRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSessionRequest(
                 memory_limit_mib=memory_limit_mib,
                 network_policy=utils.get_pydantic_model(
@@ -393,7 +387,6 @@ class Sandbox(BaseSDK):
         *,
         session_key: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -407,7 +400,6 @@ class Sandbox(BaseSDK):
 
         :param session_key: Only sessions created with this session_key.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -426,7 +418,6 @@ class Sandbox(BaseSDK):
         request = models.ListSessionsRequest(
             session_key=session_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -502,7 +493,6 @@ class Sandbox(BaseSDK):
         *,
         session_key: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -516,7 +506,6 @@ class Sandbox(BaseSDK):
 
         :param session_key: Only sessions created with this session_key.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -535,7 +524,6 @@ class Sandbox(BaseSDK):
         request = models.ListSessionsRequest(
             session_key=session_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -611,7 +599,6 @@ class Sandbox(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -625,7 +612,6 @@ class Sandbox(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -644,7 +630,6 @@ class Sandbox(BaseSDK):
         request = models.GetSessionRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -720,7 +705,6 @@ class Sandbox(BaseSDK):
         *,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -734,7 +718,6 @@ class Sandbox(BaseSDK):
 
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -753,7 +736,6 @@ class Sandbox(BaseSDK):
         request = models.GetSessionRequest(
             session_id=session_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1248,7 +1230,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1263,7 +1244,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1283,7 +1263,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1360,7 +1339,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1375,7 +1353,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1395,7 +1372,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1476,7 +1452,6 @@ class Sandbox(BaseSDK):
         session_token: OptionalNullable[str] = UNSET,
         port: OptionalNullable[int] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1492,7 +1467,6 @@ class Sandbox(BaseSDK):
         :param session_token:
         :param port:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1513,7 +1487,6 @@ class Sandbox(BaseSDK):
             session_token=session_token,
             port=port,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1594,7 +1567,6 @@ class Sandbox(BaseSDK):
         session_token: OptionalNullable[str] = UNSET,
         port: OptionalNullable[int] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1610,7 +1582,6 @@ class Sandbox(BaseSDK):
         :param session_token:
         :param port:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1631,7 +1602,6 @@ class Sandbox(BaseSDK):
             session_token=session_token,
             port=port,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1710,7 +1680,6 @@ class Sandbox(BaseSDK):
         subpath: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1727,7 +1696,6 @@ class Sandbox(BaseSDK):
         :param subpath:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1749,7 +1717,6 @@ class Sandbox(BaseSDK):
             subpath=subpath,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1828,7 +1795,6 @@ class Sandbox(BaseSDK):
         subpath: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1845,7 +1811,6 @@ class Sandbox(BaseSDK):
         :param subpath:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1867,7 +1832,6 @@ class Sandbox(BaseSDK):
             subpath=subpath,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1945,7 +1909,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         command: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         session_token: OptionalNullable[str] = UNSET,
         command_request_id: OptionalNullable[str] = UNSET,
         args: Optional[Iterable[str]] = None,
@@ -1968,7 +1931,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param command:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param session_token:
         :param command_request_id:
         :param args:
@@ -1994,7 +1956,6 @@ class Sandbox(BaseSDK):
         request = models.RunCommandRequest(
             session_id_param=session_id_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CommandRequest(
                 session_id=session_id,
                 session_token=session_token,
@@ -2086,7 +2047,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         command: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         session_token: OptionalNullable[str] = UNSET,
         command_request_id: OptionalNullable[str] = UNSET,
         args: Optional[Iterable[str]] = None,
@@ -2109,7 +2069,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param command:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param session_token:
         :param command_request_id:
         :param args:
@@ -2135,7 +2094,6 @@ class Sandbox(BaseSDK):
         request = models.RunCommandRequest(
             session_id_param=session_id_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CommandRequest(
                 session_id=session_id,
                 session_token=session_token,
@@ -2227,7 +2185,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         code: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         session_token: OptionalNullable[str] = UNSET,
         runtime: Optional[models.CodeRuntime] = None,
         cwd: OptionalNullable[str] = UNSET,
@@ -2249,7 +2206,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param code:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param session_token:
         :param runtime:
         :param cwd:
@@ -2274,7 +2230,6 @@ class Sandbox(BaseSDK):
         request = models.RunCodeRequest(
             session_id_param=session_id_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CodeRequest(
                 session_id=session_id,
                 session_token=session_token,
@@ -2365,7 +2320,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         code: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         session_token: OptionalNullable[str] = UNSET,
         runtime: Optional[models.CodeRuntime] = None,
         cwd: OptionalNullable[str] = UNSET,
@@ -2387,7 +2341,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param code:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param session_token:
         :param runtime:
         :param cwd:
@@ -2412,7 +2365,6 @@ class Sandbox(BaseSDK):
         request = models.RunCodeRequest(
             session_id_param=session_id_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CodeRequest(
                 session_id=session_id,
                 session_token=session_token,
@@ -2502,7 +2454,6 @@ class Sandbox(BaseSDK):
         session_id_param: str,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         session_token: OptionalNullable[str] = UNSET,
         expected_session_kind: OptionalNullable[models.SessionKind] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2519,7 +2470,6 @@ class Sandbox(BaseSDK):
         :param session_id_param:
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param session_token:
         :param expected_session_kind:
         :param retries: Override the default retry configuration for this method
@@ -2540,7 +2490,6 @@ class Sandbox(BaseSDK):
         request = models.TerminateSessionRequestRequest(
             session_id_param=session_id_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.TerminateSessionRequest(
                 session_id=session_id,
                 session_token=session_token,
@@ -2625,7 +2574,6 @@ class Sandbox(BaseSDK):
         session_id_param: str,
         session_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         session_token: OptionalNullable[str] = UNSET,
         expected_session_kind: OptionalNullable[models.SessionKind] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2642,7 +2590,6 @@ class Sandbox(BaseSDK):
         :param session_id_param:
         :param session_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param session_token:
         :param expected_session_kind:
         :param retries: Override the default retry configuration for this method
@@ -2663,7 +2610,6 @@ class Sandbox(BaseSDK):
         request = models.TerminateSessionRequestRequest(
             session_id_param=session_id_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.TerminateSessionRequest(
                 session_id=session_id,
                 session_token=session_token,
@@ -2748,7 +2694,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2763,7 +2708,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2783,7 +2727,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2860,7 +2803,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2875,7 +2817,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2895,7 +2836,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2973,7 +2913,6 @@ class Sandbox(BaseSDK):
         file_path: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2989,7 +2928,6 @@ class Sandbox(BaseSDK):
         :param file_path:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3010,7 +2948,6 @@ class Sandbox(BaseSDK):
             file_path=file_path,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3093,7 +3030,6 @@ class Sandbox(BaseSDK):
         file_path: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3109,7 +3045,6 @@ class Sandbox(BaseSDK):
         :param file_path:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3130,7 +3065,6 @@ class Sandbox(BaseSDK):
             file_path=file_path,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3213,7 +3147,6 @@ class Sandbox(BaseSDK):
         file_path: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[Union[bytes, IO[bytes], io.IOBase]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3230,7 +3163,6 @@ class Sandbox(BaseSDK):
         :param file_path:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3252,7 +3184,6 @@ class Sandbox(BaseSDK):
             file_path=file_path,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=body,
         )
 
@@ -3338,7 +3269,6 @@ class Sandbox(BaseSDK):
         file_path: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[Union[bytes, IO[bytes], io.IOBase]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3355,7 +3285,6 @@ class Sandbox(BaseSDK):
         :param file_path:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3377,7 +3306,6 @@ class Sandbox(BaseSDK):
             file_path=file_path,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=body,
         )
 
@@ -3462,7 +3390,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         paths: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3478,7 +3405,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param paths:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3499,7 +3425,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.WorkspaceArchiveRequest(
                 paths=utils.unmarshal(paths, Optional[List[str]]),
             ),
@@ -3587,7 +3512,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         paths: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3603,7 +3527,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param paths:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3624,7 +3547,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.WorkspaceArchiveRequest(
                 paths=utils.unmarshal(paths, Optional[List[str]]),
             ),
@@ -3712,7 +3634,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[Union[bytes, IO[bytes], io.IOBase]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3728,7 +3649,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3749,7 +3669,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=body,
         )
 
@@ -3834,7 +3753,6 @@ class Sandbox(BaseSDK):
         session_id: str,
         session_token: OptionalNullable[str] = UNSET,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[Union[bytes, IO[bytes], io.IOBase]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -3850,7 +3768,6 @@ class Sandbox(BaseSDK):
         :param session_id:
         :param session_token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -3871,7 +3788,6 @@ class Sandbox(BaseSDK):
             session_id=session_id,
             session_token=session_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=body,
         )
 

@@ -9,10 +9,8 @@ import (
 
 type TextToSpeechRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                        `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.TextToSpeechRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                        `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.TextToSpeechRequest `request:"mediaType=application/json"`
 }
 
 func (t *TextToSpeechRequest) GetXOnBehalfOf() *string {
@@ -20,13 +18,6 @@ func (t *TextToSpeechRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
-}
-
-func (t *TextToSpeechRequest) GetXAppID() *string {
-	if t == nil {
-		return nil
-	}
-	return t.XAppID
 }
 
 func (t *TextToSpeechRequest) GetBody() components.TextToSpeechRequest {

@@ -42,7 +42,7 @@ func main() {
         Name: "Customer Support Classifier",
         Description: mka1.Pointer("Classifies incoming customer messages by intent"),
         Template: "Classify the following customer message into one of these categories: {{categories}}\n\nMessage: {{message}}",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -54,13 +54,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
-| `body`                                                                                         | [components.CreatePromptRequest](../../models/components/createpromptrequest.md)               | :heavy_check_mark:                                                                             | N/A                                                                                            |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+| Parameter                                                                        | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `ctx`                                                                            | [context.Context](https://pkg.go.dev/context#Context)                            | :heavy_check_mark:                                                               | The context to use for the request.                                              |
+| `body`                                                                           | [components.CreatePromptRequest](../../models/components/createpromptrequest.md) | :heavy_check_mark:                                                               | N/A                                                                              |
+| `xOnBehalfOf`                                                                    | `*string`                                                                        | :heavy_minus_sign:                                                               | Optional external end-user identifier forwarded by the API gateway.              |
+| `opts`                                                                           | [][operations.Option](../../models/operations/option.md)                         | :heavy_minus_sign:                                                               | The options for this request.                                                    |
 
 ### Response
 
@@ -96,7 +95,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Prompts.List(ctx, operations.ListPromptsRequest{})
+    res, err := s.Llm.Prompts.List(ctx, mka1.Pointer[int64](20), nil, operations.ListPromptsOrderDesc.ToPointer(), nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -108,11 +107,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                      | Type                                                                           | Required                                                                       | Description                                                                    |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| `ctx`                                                                          | [context.Context](https://pkg.go.dev/context#Context)                          | :heavy_check_mark:                                                             | The context to use for the request.                                            |
-| `request`                                                                      | [operations.ListPromptsRequest](../../models/operations/listpromptsrequest.md) | :heavy_check_mark:                                                             | The request object to use for the request.                                     |
-| `opts`                                                                         | [][operations.Option](../../models/operations/option.md)                       | :heavy_minus_sign:                                                             | The options for this request.                                                  |
+| Parameter                                                                   | Type                                                                        | Required                                                                    | Description                                                                 |
+| --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `ctx`                                                                       | [context.Context](https://pkg.go.dev/context#Context)                       | :heavy_check_mark:                                                          | The context to use for the request.                                         |
+| `limit`                                                                     | `*int64`                                                                    | :heavy_minus_sign:                                                          | N/A                                                                         |
+| `after`                                                                     | `*string`                                                                   | :heavy_minus_sign:                                                          | N/A                                                                         |
+| `order`                                                                     | [*operations.ListPromptsOrder](../../models/operations/listpromptsorder.md) | :heavy_minus_sign:                                                          | Sort order by creation date                                                 |
+| `xOnBehalfOf`                                                               | `*string`                                                                   | :heavy_minus_sign:                                                          | Optional external end-user identifier forwarded by the API gateway.         |
+| `opts`                                                                      | [][operations.Option](../../models/operations/option.md)                    | :heavy_minus_sign:                                                          | The options for this request.                                               |
 
 ### Response
 
@@ -137,7 +139,6 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
-	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
 
@@ -148,9 +149,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Prompts.Get(ctx, operations.GetPromptRequest{
-        ID: "prompt_aa87e2b1112a455b8deabed784372198",
-    })
+    res, err := s.Llm.Prompts.Get(ctx, "prompt_aa87e2b1112a455b8deabed784372198", nil, nil, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -162,11 +161,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                  | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `ctx`                                                                      | [context.Context](https://pkg.go.dev/context#Context)                      | :heavy_check_mark:                                                         | The context to use for the request.                                        |
-| `request`                                                                  | [operations.GetPromptRequest](../../models/operations/getpromptrequest.md) | :heavy_check_mark:                                                         | The request object to use for the request.                                 |
-| `opts`                                                                     | [][operations.Option](../../models/operations/option.md)                   | :heavy_minus_sign:                                                         | The options for this request.                                              |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | prompt_aa87e2b1112a455b8deabed784372198                             |
+| `version`                                                           | `*int64`                                                            | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
+| `variables`                                                         | `*string`                                                           | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
 
 ### Response
 
@@ -204,7 +206,7 @@ func main() {
 
     res, err := s.Llm.Prompts.Update(ctx, "prompt_aa87e2b1112a455b8deabed784372198", operations.UpdatePromptRequestBody{
         Name: mka1.Pointer("Customer Support Classifier v2"),
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -216,14 +218,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | prompt_aa87e2b1112a455b8deabed784372198                                                        |
-| `body`                                                                                         | [operations.UpdatePromptRequestBody](../../models/operations/updatepromptrequestbody.md)       | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              | Example                                                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |                                                                                          |
+| `id`                                                                                     | `string`                                                                                 | :heavy_check_mark:                                                                       | N/A                                                                                      | prompt_aa87e2b1112a455b8deabed784372198                                                  |
+| `body`                                                                                   | [operations.UpdatePromptRequestBody](../../models/operations/updatepromptrequestbody.md) | :heavy_check_mark:                                                                       | N/A                                                                                      |                                                                                          |
+| `xOnBehalfOf`                                                                            | `*string`                                                                                | :heavy_minus_sign:                                                                       | Optional external end-user identifier forwarded by the API gateway.                      |                                                                                          |
+| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |                                                                                          |
 
 ### Response
 
@@ -258,7 +259,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Prompts.Delete(ctx, "prompt_aa87e2b1112a455b8deabed784372198", nil, nil)
+    res, err := s.Llm.Prompts.Delete(ctx, "prompt_aa87e2b1112a455b8deabed784372198", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -270,13 +271,12 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | prompt_aa87e2b1112a455b8deabed784372198                                                        |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | prompt_aa87e2b1112a455b8deabed784372198                             |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
 
 ### Response
 
@@ -314,7 +314,7 @@ func main() {
 
     res, err := s.Llm.Prompts.CreateVersion(ctx, "prompt_aa87e2b1112a455b8deabed784372198", operations.CreatePromptVersionRequestBody{
         Template: "You are a customer support classifier. Classify the message into: {{categories}}\n\nRespond with only the category name.\n\nMessage: {{message}}",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -332,7 +332,6 @@ func main() {
 | `id`                                                                                                   | `string`                                                                                               | :heavy_check_mark:                                                                                     | N/A                                                                                                    | prompt_aa87e2b1112a455b8deabed784372198                                                                |
 | `body`                                                                                                 | [operations.CreatePromptVersionRequestBody](../../models/operations/createpromptversionrequestbody.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |                                                                                                        |
 | `xOnBehalfOf`                                                                                          | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                    |                                                                                                        |
-| `xAppID`                                                                                               | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.         |                                                                                                        |
 | `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |                                                                                                        |
 
 ### Response
@@ -369,9 +368,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Prompts.ListVersions(ctx, operations.ListPromptVersionsRequest{
-        ID: "prompt_aa87e2b1112a455b8deabed784372198",
-    })
+    res, err := s.Llm.Prompts.ListVersions(ctx, "prompt_aa87e2b1112a455b8deabed784372198", mka1.Pointer[int64](20), operations.ListPromptVersionsOrderDesc.ToPointer(), nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -383,11 +380,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
-| `request`                                                                                    | [operations.ListPromptVersionsRequest](../../models/operations/listpromptversionsrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
-| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+| Parameter                                                                                 | Type                                                                                      | Required                                                                                  | Description                                                                               | Example                                                                                   |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `ctx`                                                                                     | [context.Context](https://pkg.go.dev/context#Context)                                     | :heavy_check_mark:                                                                        | The context to use for the request.                                                       |                                                                                           |
+| `id`                                                                                      | `string`                                                                                  | :heavy_check_mark:                                                                        | N/A                                                                                       | prompt_aa87e2b1112a455b8deabed784372198                                                   |
+| `limit`                                                                                   | `*int64`                                                                                  | :heavy_minus_sign:                                                                        | N/A                                                                                       |                                                                                           |
+| `order`                                                                                   | [*operations.ListPromptVersionsOrder](../../models/operations/listpromptversionsorder.md) | :heavy_minus_sign:                                                                        | Sort order by version number                                                              |                                                                                           |
+| `xOnBehalfOf`                                                                             | `*string`                                                                                 | :heavy_minus_sign:                                                                        | Optional external end-user identifier forwarded by the API gateway.                       |                                                                                           |
+| `opts`                                                                                    | [][operations.Option](../../models/operations/option.md)                                  | :heavy_minus_sign:                                                                        | The options for this request.                                                             |                                                                                           |
 
 ### Response
 
@@ -422,7 +422,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Prompts.GetVersion(ctx, "prompt_aa87e2b1112a455b8deabed784372198", 1, nil, nil)
+    res, err := s.Llm.Prompts.GetVersion(ctx, "prompt_aa87e2b1112a455b8deabed784372198", 1, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -434,14 +434,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | prompt_aa87e2b1112a455b8deabed784372198                                                        |
-| `version`                                                                                      | `int64`                                                                                        | :heavy_check_mark:                                                                             | N/A                                                                                            | 1                                                                                              |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | prompt_aa87e2b1112a455b8deabed784372198                             |
+| `version`                                                           | `int64`                                                             | :heavy_check_mark:                                                  | N/A                                                                 | 1                                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
 
 ### Response
 
@@ -479,7 +478,7 @@ func main() {
 
     res, err := s.Llm.Prompts.Rollback(ctx, "prompt_aa87e2b1112a455b8deabed784372198", operations.RollbackPromptRequestBody{
         Version: 1,
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -491,14 +490,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |                                                                                                |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            | prompt_aa87e2b1112a455b8deabed784372198                                                        |
-| `body`                                                                                         | [operations.RollbackPromptRequestBody](../../models/operations/rollbackpromptrequestbody.md)   | :heavy_check_mark:                                                                             | N/A                                                                                            |                                                                                                |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |                                                                                                |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |                                                                                                |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |                                                                                                |
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  | Example                                                                                      |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |                                                                                              |
+| `id`                                                                                         | `string`                                                                                     | :heavy_check_mark:                                                                           | N/A                                                                                          | prompt_aa87e2b1112a455b8deabed784372198                                                      |
+| `body`                                                                                       | [operations.RollbackPromptRequestBody](../../models/operations/rollbackpromptrequestbody.md) | :heavy_check_mark:                                                                           | N/A                                                                                          |                                                                                              |
+| `xOnBehalfOf`                                                                                | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Optional external end-user identifier forwarded by the API gateway.                          |                                                                                              |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |                                                                                              |
 
 ### Response
 

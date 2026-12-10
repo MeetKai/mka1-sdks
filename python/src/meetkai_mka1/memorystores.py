@@ -14,7 +14,6 @@ class MemoryStores(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         instructions: OptionalNullable[str] = UNSET,
         visibility: Optional[models.MemoryStoreVisibility] = None,
@@ -32,7 +31,6 @@ class MemoryStores(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param instructions:
         :param visibility:
@@ -54,7 +52,6 @@ class MemoryStores(BaseSDK):
 
         request = models.CreateMemoryStoreRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMemoryStoreRequest(
                 name=name,
                 description=description,
@@ -134,7 +131,6 @@ class MemoryStores(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         instructions: OptionalNullable[str] = UNSET,
         visibility: Optional[models.MemoryStoreVisibility] = None,
@@ -152,7 +148,6 @@ class MemoryStores(BaseSDK):
 
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param instructions:
         :param visibility:
@@ -174,7 +169,6 @@ class MemoryStores(BaseSDK):
 
         request = models.CreateMemoryStoreRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMemoryStoreRequest(
                 name=name,
                 description=description,
@@ -256,7 +250,6 @@ class MemoryStores(BaseSDK):
         order: Optional[models.ListMemoryStoresOrder] = "desc",
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -270,7 +263,6 @@ class MemoryStores(BaseSDK):
         :param order:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -291,7 +283,6 @@ class MemoryStores(BaseSDK):
             order=order,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -363,7 +354,6 @@ class MemoryStores(BaseSDK):
         order: Optional[models.ListMemoryStoresOrder] = "desc",
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -377,7 +367,6 @@ class MemoryStores(BaseSDK):
         :param order:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -398,7 +387,6 @@ class MemoryStores(BaseSDK):
             order=order,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -468,7 +456,6 @@ class MemoryStores(BaseSDK):
         *,
         memory_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -480,7 +467,6 @@ class MemoryStores(BaseSDK):
 
         :param memory_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -499,7 +485,6 @@ class MemoryStores(BaseSDK):
         request = models.GetMemoryStoreRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -569,7 +554,6 @@ class MemoryStores(BaseSDK):
         *,
         memory_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -581,7 +565,6 @@ class MemoryStores(BaseSDK):
 
         :param memory_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -600,7 +583,6 @@ class MemoryStores(BaseSDK):
         request = models.GetMemoryStoreRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -670,7 +652,6 @@ class MemoryStores(BaseSDK):
         *,
         memory_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         instructions: OptionalNullable[str] = UNSET,
@@ -687,7 +668,6 @@ class MemoryStores(BaseSDK):
 
         :param memory_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param instructions:
@@ -711,7 +691,6 @@ class MemoryStores(BaseSDK):
         request = models.UpdateMemoryStoreRequestRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateMemoryStoreRequest(
                 name=name,
                 description=description,
@@ -791,7 +770,6 @@ class MemoryStores(BaseSDK):
         *,
         memory_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         instructions: OptionalNullable[str] = UNSET,
@@ -808,7 +786,6 @@ class MemoryStores(BaseSDK):
 
         :param memory_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param instructions:
@@ -832,7 +809,6 @@ class MemoryStores(BaseSDK):
         request = models.UpdateMemoryStoreRequestRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateMemoryStoreRequest(
                 name=name,
                 description=description,
@@ -912,7 +888,6 @@ class MemoryStores(BaseSDK):
         *,
         memory_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -924,7 +899,6 @@ class MemoryStores(BaseSDK):
 
         :param memory_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -943,7 +917,6 @@ class MemoryStores(BaseSDK):
         request = models.DeleteMemoryStoreRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1013,7 +986,6 @@ class MemoryStores(BaseSDK):
         *,
         memory_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1025,7 +997,6 @@ class MemoryStores(BaseSDK):
 
         :param memory_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1044,7 +1015,6 @@ class MemoryStores(BaseSDK):
         request = models.DeleteMemoryStoreRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1116,7 +1086,6 @@ class MemoryStores(BaseSDK):
         path: str,
         content: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1131,7 +1100,6 @@ class MemoryStores(BaseSDK):
         :param path:
         :param content:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1151,7 +1119,6 @@ class MemoryStores(BaseSDK):
         request = models.CreateMemoryEntryRequestRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMemoryEntryRequest(
                 path=path,
                 content=content,
@@ -1231,7 +1198,6 @@ class MemoryStores(BaseSDK):
         path: str,
         content: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1246,7 +1212,6 @@ class MemoryStores(BaseSDK):
         :param path:
         :param content:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1266,7 +1231,6 @@ class MemoryStores(BaseSDK):
         request = models.CreateMemoryEntryRequestRequest(
             memory_store_id=memory_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMemoryEntryRequest(
                 path=path,
                 content=content,
@@ -1347,7 +1311,6 @@ class MemoryStores(BaseSDK):
         order: Optional[models.ListMemoryEntriesOrder] = "desc",
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1362,7 +1325,6 @@ class MemoryStores(BaseSDK):
         :param order:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1384,7 +1346,6 @@ class MemoryStores(BaseSDK):
             order=order,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1457,7 +1418,6 @@ class MemoryStores(BaseSDK):
         order: Optional[models.ListMemoryEntriesOrder] = "desc",
         after: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1472,7 +1432,6 @@ class MemoryStores(BaseSDK):
         :param order:
         :param after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1494,7 +1453,6 @@ class MemoryStores(BaseSDK):
             order=order,
             after=after,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1565,7 +1523,6 @@ class MemoryStores(BaseSDK):
         memory_store_id: str,
         entry_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1578,7 +1535,6 @@ class MemoryStores(BaseSDK):
         :param memory_store_id:
         :param entry_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1598,7 +1554,6 @@ class MemoryStores(BaseSDK):
             memory_store_id=memory_store_id,
             entry_id=entry_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1669,7 +1624,6 @@ class MemoryStores(BaseSDK):
         memory_store_id: str,
         entry_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1682,7 +1636,6 @@ class MemoryStores(BaseSDK):
         :param memory_store_id:
         :param entry_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1702,7 +1655,6 @@ class MemoryStores(BaseSDK):
             memory_store_id=memory_store_id,
             entry_id=entry_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1774,7 +1726,6 @@ class MemoryStores(BaseSDK):
         entry_id: str,
         content: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         if_match: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1790,7 +1741,6 @@ class MemoryStores(BaseSDK):
         :param entry_id:
         :param content:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param if_match:
         :param metadata:
         :param retries: Override the default retry configuration for this method
@@ -1812,7 +1762,6 @@ class MemoryStores(BaseSDK):
             memory_store_id=memory_store_id,
             entry_id=entry_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateMemoryEntryRequest(
                 content=content,
                 if_match=if_match,
@@ -1892,7 +1841,6 @@ class MemoryStores(BaseSDK):
         entry_id: str,
         content: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         if_match: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1908,7 +1856,6 @@ class MemoryStores(BaseSDK):
         :param entry_id:
         :param content:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param if_match:
         :param metadata:
         :param retries: Override the default retry configuration for this method
@@ -1930,7 +1877,6 @@ class MemoryStores(BaseSDK):
             memory_store_id=memory_store_id,
             entry_id=entry_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateMemoryEntryRequest(
                 content=content,
                 if_match=if_match,
@@ -2010,7 +1956,6 @@ class MemoryStores(BaseSDK):
         entry_id: str,
         if_match_param: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         if_match: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2025,7 +1970,6 @@ class MemoryStores(BaseSDK):
         :param entry_id:
         :param if_match_param:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param if_match:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2047,7 +1991,6 @@ class MemoryStores(BaseSDK):
             entry_id=entry_id,
             if_match_param=if_match_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.DeleteMemoryEntryRequest(
                 if_match=if_match,
             ),
@@ -2129,7 +2072,6 @@ class MemoryStores(BaseSDK):
         entry_id: str,
         if_match_param: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         if_match: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -2144,7 +2086,6 @@ class MemoryStores(BaseSDK):
         :param entry_id:
         :param if_match_param:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param if_match:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2166,7 +2107,6 @@ class MemoryStores(BaseSDK):
             entry_id=entry_id,
             if_match_param=if_match_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.DeleteMemoryEntryRequest(
                 if_match=if_match,
             ),

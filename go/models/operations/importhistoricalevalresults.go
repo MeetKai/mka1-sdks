@@ -11,10 +11,8 @@ type ImportHistoricalEvalResultsRequest struct {
 	// Caller-owned Hugging Face token with read access to the source dataset repository. Gateway does not use its server-side Hugging Face token for historical imports.
 	XHuggingFaceToken string `header:"style=simple,explode=false,name=X-HuggingFace-Token"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                                       `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.ImportHistoricalEvalResultsRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                                       `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.ImportHistoricalEvalResultsRequest `request:"mediaType=application/json"`
 }
 
 func (i *ImportHistoricalEvalResultsRequest) GetXHuggingFaceToken() string {
@@ -29,13 +27,6 @@ func (i *ImportHistoricalEvalResultsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return i.XOnBehalfOf
-}
-
-func (i *ImportHistoricalEvalResultsRequest) GetXAppID() *string {
-	if i == nil {
-		return nil
-	}
-	return i.XAppID
 }
 
 func (i *ImportHistoricalEvalResultsRequest) GetBody() components.ImportHistoricalEvalResultsRequest {

@@ -33,10 +33,9 @@ func newSession(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 
 // GetPendingInvitation - Find an unfinished invitation for the signed-in recipient
 // Requires a session with a verified email. Returns a pending, unexpired organization invitation first, otherwise an unclaimed, unexpired cluster invitation bound to that email. Open cluster invitations are never returned. Does not accept or modify the invitation.
-func (s *Session) GetPendingInvitation(ctx context.Context, security operations.GetPendingInvitationSecurity, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetPendingInvitationResponse, error) {
+func (s *Session) GetPendingInvitation(ctx context.Context, security operations.GetPendingInvitationSecurity, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetPendingInvitationResponse, error) {
 	request := operations.GetPendingInvitationRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -306,10 +305,9 @@ func (s *Session) GetPendingInvitation(ctx context.Context, security operations.
 
 // ExchangeSessionToken - Exchange a live session for a delegated access token
 // Mints a short-lived, audience-bound token with the same authority as the current live browser or device-login session. Identity, tenancy, permissions, and lifetime cannot be selected by the caller. The JSON body is limited to 4 KiB.
-func (s *Session) ExchangeSessionToken(ctx context.Context, security operations.ExchangeSessionTokenSecurity, body operations.ExchangeSessionTokenRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ExchangeSessionTokenResponse, error) {
+func (s *Session) ExchangeSessionToken(ctx context.Context, security operations.ExchangeSessionTokenSecurity, body operations.ExchangeSessionTokenRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExchangeSessionTokenResponse, error) {
 	request := operations.ExchangeSessionTokenRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

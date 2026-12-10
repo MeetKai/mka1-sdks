@@ -32,7 +32,10 @@ namespace MeetKai.MKA1
         /// Lists the organization's volumes, newest first. Deleted volumes are omitted unless `status` is `deleted`; a deleted volume also stays readable by id.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListStandaloneVolumesRequest"/> parameter.</param>
+        /// <param name="status">Lists only volumes in this state. Without it, every state but `deleted` is listed.</param>
+        /// <param name="cursor">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListStandaloneVolumesResponse"/> response envelope when completed.</returns>
@@ -41,7 +44,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListStandaloneVolumesResponse> ListStandaloneVolumesAsync(
-            ListStandaloneVolumesRequest? request = null,
+            ComputeStandaloneVolumeState? status = null,
+            string? cursor = null,
+            long? limit = 50,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -55,7 +61,6 @@ namespace MeetKai.MKA1
         /// <param name="idempotencyKey">Description not available.</param>
         /// <param name="body">A <see cref="ComputeStandaloneVolumeCreate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateStandaloneVolumeResponse"/> response envelope when completed.</returns>
@@ -68,7 +73,6 @@ namespace MeetKai.MKA1
             string idempotencyKey,
             ComputeStandaloneVolumeCreate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -82,7 +86,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteStandaloneVolumeResponse"/> response envelope when completed.</returns>
@@ -94,7 +97,6 @@ namespace MeetKai.MKA1
         public Task<DeleteStandaloneVolumeResponse> DeleteStandaloneVolumeAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -107,7 +109,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetStandaloneVolumeResponse"/> response envelope when completed.</returns>
@@ -119,7 +120,6 @@ namespace MeetKai.MKA1
         public Task<GetStandaloneVolumeResponse> GetStandaloneVolumeAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -166,7 +166,10 @@ namespace MeetKai.MKA1
         /// Lists the organization's volumes, newest first. Deleted volumes are omitted unless `status` is `deleted`; a deleted volume also stays readable by id.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListStandaloneVolumesRequest"/> parameter.</param>
+        /// <param name="status">Lists only volumes in this state. Without it, every state but `deleted` is listed.</param>
+        /// <param name="cursor">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListStandaloneVolumesResponse"/> response envelope when completed.</returns>
@@ -175,11 +178,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListStandaloneVolumesResponse> ListStandaloneVolumesAsync(
-            ListStandaloneVolumesRequest? request = null,
+            ComputeStandaloneVolumeState? status = null,
+            string? cursor = null,
+            long? limit = 50,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListStandaloneVolumesRequest() {
+                Status = status,
+                Cursor = cursor,
+                Limit = limit,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/compute/volumes", request, null);
 
@@ -342,7 +355,6 @@ namespace MeetKai.MKA1
         /// <param name="idempotencyKey">Description not available.</param>
         /// <param name="body">A <see cref="ComputeStandaloneVolumeCreate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateStandaloneVolumeResponse"/> response envelope when completed.</returns>
@@ -355,7 +367,6 @@ namespace MeetKai.MKA1
             string idempotencyKey,
             ComputeStandaloneVolumeCreate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -367,7 +378,6 @@ namespace MeetKai.MKA1
                 IdempotencyKey = idempotencyKey,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -538,7 +548,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteStandaloneVolumeResponse"/> response envelope when completed.</returns>
@@ -550,7 +559,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteStandaloneVolumeResponse> DeleteStandaloneVolumeAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -560,7 +568,6 @@ namespace MeetKai.MKA1
             var request = new DeleteStandaloneVolumeRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -724,7 +731,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetStandaloneVolumeResponse"/> response envelope when completed.</returns>
@@ -736,7 +742,6 @@ namespace MeetKai.MKA1
         public async Task<GetStandaloneVolumeResponse> GetStandaloneVolumeAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -746,7 +751,6 @@ namespace MeetKai.MKA1
             var request = new GetStandaloneVolumeRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

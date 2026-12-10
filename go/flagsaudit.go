@@ -34,12 +34,11 @@ func newFlagsAudit(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks
 // List audit entries, newest first
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsAudit) List(ctx context.Context, limit *int64, before *int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListFeatureFlagAuditEntriesResponse, error) {
+func (s *FlagsAudit) List(ctx context.Context, limit *int64, before *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFeatureFlagAuditEntriesResponse, error) {
 	request := operations.ListFeatureFlagAuditEntriesRequest{
 		Limit:       limit,
 		Before:      before,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

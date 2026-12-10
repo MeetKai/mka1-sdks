@@ -33,7 +33,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="CreateClusterInviteRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -51,7 +50,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<CreateClusterInviteResponse> CreateInviteAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             CreateClusterInviteRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -64,7 +62,6 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListClusterInvitesResponse"/> response envelope when completed.</returns>
@@ -81,7 +78,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListClusterInvitesResponse> ListInvitesAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -96,7 +92,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdateClusterInviteRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateClusterInviteResponse"/> response envelope when completed.</returns>
@@ -116,7 +111,6 @@ namespace MeetKai.MKA1
             string id,
             UpdateClusterInviteRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -129,7 +123,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RevokeClusterInviteResponse"/> response envelope when completed.</returns>
@@ -148,7 +141,6 @@ namespace MeetKai.MKA1
         public Task<RevokeClusterInviteResponse> RevokeInviteAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -162,7 +154,6 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="CreateClusterOrgSecurity"/> parameter.</param>
         /// <param name="body">A <see cref="CreateClusterOrgRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateClusterOrgResponse"/> response envelope when completed.</returns>
@@ -183,7 +174,6 @@ namespace MeetKai.MKA1
             CreateClusterOrgSecurity security,
             CreateClusterOrgRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -195,7 +185,6 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListClusterOrgsResponse"/> response envelope when completed.</returns>
@@ -212,7 +201,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListClusterOrgsResponse> ListOrgsAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -225,7 +213,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetClusterOrgResponse"/> response envelope when completed.</returns>
@@ -244,7 +231,6 @@ namespace MeetKai.MKA1
         public Task<GetClusterOrgResponse> GetOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -258,7 +244,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteClusterOrgResponse"/> response envelope when completed.</returns>
@@ -277,7 +262,6 @@ namespace MeetKai.MKA1
         public Task<DeleteClusterOrgResponse> DeleteOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -292,7 +276,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="AddClusterOrgMemberRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddClusterOrgMemberResponse"/> response envelope when completed.</returns>
@@ -313,7 +296,6 @@ namespace MeetKai.MKA1
             string id,
             AddClusterOrgMemberRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -328,7 +310,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="InviteClusterOrgMembersRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="InviteClusterOrgMembersResponse"/> response envelope when completed.</returns>
@@ -349,7 +330,6 @@ namespace MeetKai.MKA1
             string id,
             InviteClusterOrgMembersRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -362,7 +342,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SuspendClusterOrgResponse"/> response envelope when completed.</returns>
@@ -381,7 +360,6 @@ namespace MeetKai.MKA1
         public Task<SuspendClusterOrgResponse> SuspendOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -394,7 +372,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UnsuspendClusterOrgResponse"/> response envelope when completed.</returns>
@@ -413,7 +390,6 @@ namespace MeetKai.MKA1
         public Task<UnsuspendClusterOrgResponse> UnsuspendOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -428,7 +404,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="RequestOwnerKeyRecoveryRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RequestOwnerKeyRecoveryResponse"/> response envelope when completed.</returns>
@@ -448,7 +423,6 @@ namespace MeetKai.MKA1
             string id,
             RequestOwnerKeyRecoveryRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -462,7 +436,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="status">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOwnerKeyRecoveriesResponse"/> response envelope when completed.</returns>
@@ -480,7 +453,6 @@ namespace MeetKai.MKA1
         public Task<ListOwnerKeyRecoveriesResponse> ListOwnerKeyRecoveriesAsync(
             string? status = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -494,7 +466,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOwnerKeyRecoveryResponse"/> response envelope when completed.</returns>
@@ -513,7 +484,6 @@ namespace MeetKai.MKA1
         public Task<GetOwnerKeyRecoveryResponse> GetOwnerKeyRecoveryAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -527,7 +497,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="ApproveOwnerKeyRecoveryRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -547,7 +516,6 @@ namespace MeetKai.MKA1
         public Task<ApproveOwnerKeyRecoveryResponse> ApproveOwnerKeyRecoveryAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             ApproveOwnerKeyRecoveryRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -562,7 +530,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RejectOwnerKeyRecoveryResponse"/> response envelope when completed.</returns>
@@ -581,7 +548,6 @@ namespace MeetKai.MKA1
         public Task<RejectOwnerKeyRecoveryResponse> RejectOwnerKeyRecoveryAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -591,7 +557,6 @@ namespace MeetKai.MKA1
         /// </summary>
         /// <param name="token">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetClusterInviteInfoResponse"/> response envelope when completed.</returns>
@@ -610,7 +575,6 @@ namespace MeetKai.MKA1
         public Task<GetClusterInviteInfoResponse> InviteInfoAsync(
             string token,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -622,7 +586,6 @@ namespace MeetKai.MKA1
         /// Accept an invite and create the org. Existing signed-in user, new email/password owner, or (email-bound) headless machine owner with `passwordless: true, issueApiKey: true`. A reserved slug (`api`, whether supplied as `orgSlug` or derived from `orgName`) is refused with 400 `reserved_org_slug`; a slug another org already holds is refused with 409. Note `POST /organization/check-slug` does not know about reserved slugs and will report `api` as available.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="AcceptClusterInviteRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -641,7 +604,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<AcceptClusterInviteResponse> AcceptInviteAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             AcceptClusterInviteRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -669,7 +631,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="CreateClusterInviteRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -687,7 +648,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<CreateClusterInviteResponse> CreateInviteAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             CreateClusterInviteRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -695,7 +655,6 @@ namespace MeetKai.MKA1
         {
             var request = new CreateClusterInviteRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 
@@ -1015,7 +974,6 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListClusterInvitesResponse"/> response envelope when completed.</returns>
@@ -1032,14 +990,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListClusterInvitesResponse> ListInvitesAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListClusterInvitesRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1355,7 +1311,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdateClusterInviteRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateClusterInviteResponse"/> response envelope when completed.</returns>
@@ -1375,7 +1330,6 @@ namespace MeetKai.MKA1
             string id,
             UpdateClusterInviteRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1387,7 +1341,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1707,7 +1660,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RevokeClusterInviteResponse"/> response envelope when completed.</returns>
@@ -1726,7 +1678,6 @@ namespace MeetKai.MKA1
         public async Task<RevokeClusterInviteResponse> RevokeInviteAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1736,7 +1687,6 @@ namespace MeetKai.MKA1
             var request = new RevokeClusterInviteRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2051,7 +2001,6 @@ namespace MeetKai.MKA1
         /// <param name="security">A <see cref="CreateClusterOrgSecurity"/> parameter.</param>
         /// <param name="body">A <see cref="CreateClusterOrgRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateClusterOrgResponse"/> response envelope when completed.</returns>
@@ -2072,7 +2021,6 @@ namespace MeetKai.MKA1
             CreateClusterOrgSecurity security,
             CreateClusterOrgRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2083,7 +2031,6 @@ namespace MeetKai.MKA1
             var request = new CreateClusterOrgRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2428,7 +2375,6 @@ namespace MeetKai.MKA1
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListClusterOrgsResponse"/> response envelope when completed.</returns>
@@ -2445,14 +2391,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListClusterOrgsResponse> ListOrgsAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListClusterOrgsRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2766,7 +2710,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetClusterOrgResponse"/> response envelope when completed.</returns>
@@ -2785,7 +2728,6 @@ namespace MeetKai.MKA1
         public async Task<GetClusterOrgResponse> GetOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2795,7 +2737,6 @@ namespace MeetKai.MKA1
             var request = new GetClusterOrgRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3110,7 +3051,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteClusterOrgResponse"/> response envelope when completed.</returns>
@@ -3129,7 +3069,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteClusterOrgResponse> DeleteOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3139,7 +3078,6 @@ namespace MeetKai.MKA1
             var request = new DeleteClusterOrgRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3455,7 +3393,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="AddClusterOrgMemberRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddClusterOrgMemberResponse"/> response envelope when completed.</returns>
@@ -3476,7 +3413,6 @@ namespace MeetKai.MKA1
             string id,
             AddClusterOrgMemberRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3489,7 +3425,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3839,7 +3774,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="InviteClusterOrgMembersRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="InviteClusterOrgMembersResponse"/> response envelope when completed.</returns>
@@ -3860,7 +3794,6 @@ namespace MeetKai.MKA1
             string id,
             InviteClusterOrgMembersRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3873,7 +3806,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4194,7 +4126,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SuspendClusterOrgResponse"/> response envelope when completed.</returns>
@@ -4213,7 +4144,6 @@ namespace MeetKai.MKA1
         public async Task<SuspendClusterOrgResponse> SuspendOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4223,7 +4153,6 @@ namespace MeetKai.MKA1
             var request = new SuspendClusterOrgRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4537,7 +4466,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UnsuspendClusterOrgResponse"/> response envelope when completed.</returns>
@@ -4556,7 +4484,6 @@ namespace MeetKai.MKA1
         public async Task<UnsuspendClusterOrgResponse> UnsuspendOrgAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4566,7 +4493,6 @@ namespace MeetKai.MKA1
             var request = new UnsuspendClusterOrgRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4882,7 +4808,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="RequestOwnerKeyRecoveryRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RequestOwnerKeyRecoveryResponse"/> response envelope when completed.</returns>
@@ -4902,7 +4827,6 @@ namespace MeetKai.MKA1
             string id,
             RequestOwnerKeyRecoveryRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4914,7 +4838,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5235,7 +5158,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="status">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOwnerKeyRecoveriesResponse"/> response envelope when completed.</returns>
@@ -5253,7 +5175,6 @@ namespace MeetKai.MKA1
         public async Task<ListOwnerKeyRecoveriesResponse> ListOwnerKeyRecoveriesAsync(
             string? status = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5261,7 +5182,6 @@ namespace MeetKai.MKA1
             var request = new ListOwnerKeyRecoveriesRequestRequest() {
                 Status = status,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5576,7 +5496,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOwnerKeyRecoveryResponse"/> response envelope when completed.</returns>
@@ -5595,7 +5514,6 @@ namespace MeetKai.MKA1
         public async Task<GetOwnerKeyRecoveryResponse> GetOwnerKeyRecoveryAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5605,7 +5523,6 @@ namespace MeetKai.MKA1
             var request = new GetOwnerKeyRecoveryRequestRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5920,7 +5837,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="ApproveOwnerKeyRecoveryRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -5940,7 +5856,6 @@ namespace MeetKai.MKA1
         public async Task<ApproveOwnerKeyRecoveryResponse> ApproveOwnerKeyRecoveryAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             ApproveOwnerKeyRecoveryRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -5951,7 +5866,6 @@ namespace MeetKai.MKA1
             var request = new ApproveOwnerKeyRecoveryRequestRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 
@@ -6273,7 +6187,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RejectOwnerKeyRecoveryResponse"/> response envelope when completed.</returns>
@@ -6292,7 +6205,6 @@ namespace MeetKai.MKA1
         public async Task<RejectOwnerKeyRecoveryResponse> RejectOwnerKeyRecoveryAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6302,7 +6214,6 @@ namespace MeetKai.MKA1
             var request = new RejectOwnerKeyRecoveryRequestRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6613,7 +6524,6 @@ namespace MeetKai.MKA1
         /// </summary>
         /// <param name="token">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetClusterInviteInfoResponse"/> response envelope when completed.</returns>
@@ -6632,7 +6542,6 @@ namespace MeetKai.MKA1
         public async Task<GetClusterInviteInfoResponse> InviteInfoAsync(
             string token,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6642,7 +6551,6 @@ namespace MeetKai.MKA1
             var request = new GetClusterInviteInfoRequest() {
                 Token = token,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6955,7 +6863,6 @@ namespace MeetKai.MKA1
         /// Accept an invite and create the org. Existing signed-in user, new email/password owner, or (email-bound) headless machine owner with `passwordless: true, issueApiKey: true`. A reserved slug (`api`, whether supplied as `orgSlug` or derived from `orgName`) is refused with 400 `reserved_org_slug`; a slug another org already holds is refused with 409. Note `POST /organization/check-slug` does not know about reserved slugs and will report `api` as available.
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="AcceptClusterInviteRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -6974,7 +6881,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<AcceptClusterInviteResponse> AcceptInviteAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             AcceptClusterInviteRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -6982,7 +6888,6 @@ namespace MeetKai.MKA1
         {
             var request = new AcceptClusterInviteRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 

@@ -52,8 +52,6 @@ type ListAgentsRequest struct {
 	Deleted *bool            `default:"false" queryParam:"style=form,explode=true,name=deleted"`
 	Limit   *int64           `default:"20" queryParam:"style=form,explode=true,name=limit"`
 	Order   *ListAgentsOrder `default:"desc" queryParam:"style=form,explode=true,name=order"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (l ListAgentsRequest) MarshalJSON() ([]byte, error) {
@@ -100,13 +98,6 @@ func (l *ListAgentsRequest) GetOrder() *ListAgentsOrder {
 		return nil
 	}
 	return l.Order
-}
-
-func (l *ListAgentsRequest) GetXAppID() *string {
-	if l == nil {
-		return nil
-	}
-	return l.XAppID
 }
 
 type ListAgentsResponse struct {

@@ -13,10 +13,8 @@ type SetFeatureFlagEnvironmentStateRequest struct {
 	// The `version` of the state you read and edited. When supplied, the write is refused with `412` if anyone changed the state in the meantime, instead of silently overwriting them. `*` matches the current state unconditionally.
 	IfMatch *string `header:"style=simple,explode=false,name=If-Match"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                          `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.FeatureFlagStateInput `request:"mediaType=application/json"`
+	XOnBehalfOf *string                          `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.FeatureFlagStateInput `request:"mediaType=application/json"`
 }
 
 func (s *SetFeatureFlagEnvironmentStateRequest) GetKey() string {
@@ -45,13 +43,6 @@ func (s *SetFeatureFlagEnvironmentStateRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return s.XOnBehalfOf
-}
-
-func (s *SetFeatureFlagEnvironmentStateRequest) GetXAppID() *string {
-	if s == nil {
-		return nil
-	}
-	return s.XAppID
 }
 
 func (s *SetFeatureFlagEnvironmentStateRequest) GetBody() components.FeatureFlagStateInput {

@@ -13,7 +13,6 @@ class SandboxConnectors(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -26,7 +25,6 @@ class SandboxConnectors(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -44,7 +42,6 @@ class SandboxConnectors(BaseSDK):
 
         request = models.ListSandboxConnectorsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -113,7 +110,6 @@ class SandboxConnectors(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -126,7 +122,6 @@ class SandboxConnectors(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -144,7 +139,6 @@ class SandboxConnectors(BaseSDK):
 
         request = models.ListSandboxConnectorsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -214,7 +208,6 @@ class SandboxConnectors(BaseSDK):
         *,
         connector_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -228,7 +221,6 @@ class SandboxConnectors(BaseSDK):
 
         :param connector_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -246,7 +238,6 @@ class SandboxConnectors(BaseSDK):
 
         request = models.CreateSandboxConnectorAuthorizationIntentRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateConnectorIntentRequest(
                 connector_key=connector_key,
             ),
@@ -330,7 +321,6 @@ class SandboxConnectors(BaseSDK):
         *,
         connector_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -344,7 +334,6 @@ class SandboxConnectors(BaseSDK):
 
         :param connector_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -362,7 +351,6 @@ class SandboxConnectors(BaseSDK):
 
         request = models.CreateSandboxConnectorAuthorizationIntentRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateConnectorIntentRequest(
                 connector_key=connector_key,
             ),
@@ -447,7 +435,6 @@ class SandboxConnectors(BaseSDK):
         code: str,
         state: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -462,7 +449,6 @@ class SandboxConnectors(BaseSDK):
         :param code:
         :param state:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -480,7 +466,6 @@ class SandboxConnectors(BaseSDK):
 
         request = models.ConnectSandboxConnectorRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ConnectConnectorRequest(
                 code=code,
                 state=state,
@@ -564,7 +549,6 @@ class SandboxConnectors(BaseSDK):
         code: str,
         state: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -579,7 +563,6 @@ class SandboxConnectors(BaseSDK):
         :param code:
         :param state:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -597,7 +580,6 @@ class SandboxConnectors(BaseSDK):
 
         request = models.ConnectSandboxConnectorRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ConnectConnectorRequest(
                 code=code,
                 state=state,
@@ -681,7 +663,6 @@ class SandboxConnectors(BaseSDK):
         connector_key: str,
         api_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -696,7 +677,6 @@ class SandboxConnectors(BaseSDK):
         :param connector_key:
         :param api_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -715,7 +695,6 @@ class SandboxConnectors(BaseSDK):
         request = models.SetSandboxConnectorAPIKeyRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SetConnectorAPIKeyRequest(
                 api_key=api_key,
             ),
@@ -798,7 +777,6 @@ class SandboxConnectors(BaseSDK):
         connector_key: str,
         api_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -813,7 +791,6 @@ class SandboxConnectors(BaseSDK):
         :param connector_key:
         :param api_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -832,7 +809,6 @@ class SandboxConnectors(BaseSDK):
         request = models.SetSandboxConnectorAPIKeyRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SetConnectorAPIKeyRequest(
                 api_key=api_key,
             ),
@@ -914,7 +890,6 @@ class SandboxConnectors(BaseSDK):
         *,
         connector_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -928,7 +903,6 @@ class SandboxConnectors(BaseSDK):
 
         :param connector_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -947,7 +921,6 @@ class SandboxConnectors(BaseSDK):
         request = models.DisconnectSandboxConnectorRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1023,7 +996,6 @@ class SandboxConnectors(BaseSDK):
         *,
         connector_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1037,7 +1009,6 @@ class SandboxConnectors(BaseSDK):
 
         :param connector_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1056,7 +1027,6 @@ class SandboxConnectors(BaseSDK):
         request = models.DisconnectSandboxConnectorRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1132,7 +1102,6 @@ class SandboxConnectors(BaseSDK):
         *,
         connector_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1146,7 +1115,6 @@ class SandboxConnectors(BaseSDK):
 
         :param connector_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1165,7 +1133,6 @@ class SandboxConnectors(BaseSDK):
         request = models.ListSandboxConnectorToolsRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1241,7 +1208,6 @@ class SandboxConnectors(BaseSDK):
         *,
         connector_key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1255,7 +1221,6 @@ class SandboxConnectors(BaseSDK):
 
         :param connector_key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1274,7 +1239,6 @@ class SandboxConnectors(BaseSDK):
         request = models.ListSandboxConnectorToolsRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1351,7 +1315,6 @@ class SandboxConnectors(BaseSDK):
         connector_key: str,
         tool_allowlist: Nullable[Iterable[str]],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1366,7 +1329,6 @@ class SandboxConnectors(BaseSDK):
         :param connector_key:
         :param tool_allowlist:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1385,7 +1347,6 @@ class SandboxConnectors(BaseSDK):
         request = models.SetSandboxConnectorToolsRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SetConnectorToolsRequest(
                 tool_allowlist=utils.unmarshal(tool_allowlist, Nullable[List[str]]),
             ),
@@ -1468,7 +1429,6 @@ class SandboxConnectors(BaseSDK):
         connector_key: str,
         tool_allowlist: Nullable[Iterable[str]],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1483,7 +1443,6 @@ class SandboxConnectors(BaseSDK):
         :param connector_key:
         :param tool_allowlist:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1502,7 +1461,6 @@ class SandboxConnectors(BaseSDK):
         request = models.SetSandboxConnectorToolsRequest(
             connector_key=connector_key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SetConnectorToolsRequest(
                 tool_allowlist=utils.unmarshal(tool_allowlist, Nullable[List[str]]),
             ),

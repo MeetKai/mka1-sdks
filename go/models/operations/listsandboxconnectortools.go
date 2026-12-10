@@ -11,8 +11,6 @@ type ListSandboxConnectorToolsRequest struct {
 	ConnectorKey string `pathParam:"style=simple,explode=false,name=connector_key"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (l *ListSandboxConnectorToolsRequest) GetConnectorKey() string {
@@ -27,13 +25,6 @@ func (l *ListSandboxConnectorToolsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return l.XOnBehalfOf
-}
-
-func (l *ListSandboxConnectorToolsRequest) GetXAppID() *string {
-	if l == nil {
-		return nil
-	}
-	return l.XAppID
 }
 
 type ListSandboxConnectorToolsResponse struct {

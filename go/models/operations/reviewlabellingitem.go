@@ -10,10 +10,8 @@ import (
 type ReviewLabellingItemRequest struct {
 	ItemID string `pathParam:"style=simple,explode=false,name=item_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                               `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.ReviewLabellingItemRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                               `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.ReviewLabellingItemRequest `request:"mediaType=application/json"`
 }
 
 func (r *ReviewLabellingItemRequest) GetItemID() string {
@@ -28,13 +26,6 @@ func (r *ReviewLabellingItemRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return r.XOnBehalfOf
-}
-
-func (r *ReviewLabellingItemRequest) GetXAppID() *string {
-	if r == nil {
-		return nil
-	}
-	return r.XAppID
 }
 
 func (r *ReviewLabellingItemRequest) GetBody() components.ReviewLabellingItemRequest {

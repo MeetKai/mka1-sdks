@@ -34,12 +34,11 @@ func newComputeSecrets(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *h
 // ListComputeSecrets - List secrets
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeSecrets) ListComputeSecrets(ctx context.Context, cursor *string, limit *int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListComputeSecretsResponse, error) {
+func (s *ComputeSecrets) ListComputeSecrets(ctx context.Context, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListComputeSecretsResponse, error) {
 	request := operations.ListComputeSecretsRequest{
 		Cursor:      cursor,
 		Limit:       limit,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -279,10 +278,9 @@ func (s *ComputeSecrets) ListComputeSecrets(ctx context.Context, cursor *string,
 // CreateComputeSecret - Create a secret
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeSecrets) CreateComputeSecret(ctx context.Context, body components.ComputeSecretCreate, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateComputeSecretResponse, error) {
+func (s *ComputeSecrets) CreateComputeSecret(ctx context.Context, body components.ComputeSecretCreate, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateComputeSecretResponse, error) {
 	request := operations.CreateComputeSecretRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -526,11 +524,10 @@ func (s *ComputeSecrets) CreateComputeSecret(ctx context.Context, body component
 // DeleteComputeSecret - Delete a secret
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeSecrets) DeleteComputeSecret(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteComputeSecretResponse, error) {
+func (s *ComputeSecrets) DeleteComputeSecret(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteComputeSecretResponse, error) {
 	request := operations.DeleteComputeSecretRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -747,11 +744,10 @@ func (s *ComputeSecrets) DeleteComputeSecret(ctx context.Context, id string, xOn
 // GetComputeSecret - Get a secret
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeSecrets) GetComputeSecret(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetComputeSecretResponse, error) {
+func (s *ComputeSecrets) GetComputeSecret(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetComputeSecretResponse, error) {
 	request := operations.GetComputeSecretRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -988,11 +984,10 @@ func (s *ComputeSecrets) GetComputeSecret(ctx context.Context, id string, xOnBeh
 // Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The expiry is set from the request: omit expires_at for a version that never expires.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeSecrets) RotateComputeSecret(ctx context.Context, id string, body components.ComputeSecretRotate, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RotateComputeSecretResponse, error) {
+func (s *ComputeSecrets) RotateComputeSecret(ctx context.Context, id string, body components.ComputeSecretRotate, xOnBehalfOf *string, opts ...operations.Option) (*operations.RotateComputeSecretResponse, error) {
 	request := operations.RotateComputeSecretRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

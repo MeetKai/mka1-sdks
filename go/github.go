@@ -35,10 +35,9 @@ func newGithub(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // Start connecting the caller's GitHub account. Send the user to the returned `authorize_url`. GitHub redirects back with a `code` and the same `state`; pass both to `POST /github/oauth/connections` before `expires_in_seconds` elapses. Each `state` works once.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) CreateAuthorizationIntent(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateGitHubAuthorizationIntentResponse, error) {
+func (s *Github) CreateAuthorizationIntent(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateGitHubAuthorizationIntentResponse, error) {
 	request := operations.CreateGitHubAuthorizationIntentRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -260,10 +259,9 @@ func (s *Github) CreateAuthorizationIntent(ctx context.Context, xOnBehalfOf *str
 // Finish GitHub authorization by exchanging the `code` and `state` from GitHub's redirect for a stored connection. The sandbox service keeps the access token encrypted and never returns it. The response lists the repositories the connection can reach.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) Connect(ctx context.Context, body components.ConnectRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConnectGitHubAccountResponse, error) {
+func (s *Github) Connect(ctx context.Context, body components.ConnectRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConnectGitHubAccountResponse, error) {
 	request := operations.ConnectGitHubAccountRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -518,11 +516,10 @@ func (s *Github) Connect(ctx context.Context, body components.ConnectRequest, xO
 // Return the caller's GitHub connection, or `null` when there is none. `token_invalid_at` is set once GitHub has rejected the stored token; reconnect to fix it. Set `verify` to `true` to check the token with GitHub now instead of at its next use.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) GetConnection(ctx context.Context, verify *bool, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetGitHubConnectionResponse, error) {
+func (s *Github) GetConnection(ctx context.Context, verify *bool, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetGitHubConnectionResponse, error) {
 	request := operations.GetGitHubConnectionRequest{
 		Verify:      verify,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -773,10 +770,9 @@ func (s *Github) GetConnection(ctx context.Context, verify *bool, xOnBehalfOf *s
 // Delete the caller's GitHub connection and revoke its token at GitHub. The connection is deleted even if GitHub does not confirm the revocation.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) Disconnect(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DisconnectGitHubAccountResponse, error) {
+func (s *Github) Disconnect(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.DisconnectGitHubAccountResponse, error) {
 	request := operations.DisconnectGitHubAccountRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -979,10 +975,9 @@ func (s *Github) Disconnect(ctx context.Context, xOnBehalfOf *string, xAppID *st
 // List the repositories recorded for the caller's GitHub connection, or an empty list when there is no connection. The list is captured when you connect; call `POST /github/repositories/refresh` to update it.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) ListRepositories(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListGitHubRepositoriesResponse, error) {
+func (s *Github) ListRepositories(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListGitHubRepositoriesResponse, error) {
 	request := operations.ListGitHubRepositoriesRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1204,10 +1199,9 @@ func (s *Github) ListRepositories(ctx context.Context, xOnBehalfOf *string, xApp
 // Re-read the repositories the caller's GitHub connection can reach, save them as the connection's repository list, and return it.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) RefreshRepositories(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RefreshGitHubRepositoriesResponse, error) {
+func (s *Github) RefreshRepositories(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.RefreshGitHubRepositoriesResponse, error) {
 	request := operations.RefreshGitHubRepositoriesRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1429,10 +1423,9 @@ func (s *Github) RefreshRepositories(ctx context.Context, xOnBehalfOf *string, x
 // Resolve a Git reference in a connected repository to a commit SHA. Omit `ref` to resolve the repository's default branch.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) ResolveReference(ctx context.Context, body components.ResolveReferenceRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ResolveGitHubReferenceResponse, error) {
+func (s *Github) ResolveReference(ctx context.Context, body components.ResolveReferenceRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ResolveGitHubReferenceResponse, error) {
 	request := operations.ResolveGitHubReferenceRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1687,11 +1680,10 @@ func (s *Github) ResolveReference(ctx context.Context, body components.ResolveRe
 // Clone a connected repository at `base_sha` into the session workspace using the caller's GitHub connection. The sandbox host runs the clone, so the token never enters the session.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) CloneRepository(ctx context.Context, sessionID string, body components.GitHubReadCloneRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CloneGitHubRepositoryIntoSessionResponse, error) {
+func (s *Github) CloneRepository(ctx context.Context, sessionID string, body components.GitHubReadCloneRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CloneGitHubRepositoryIntoSessionResponse, error) {
 	request := operations.CloneGitHubRepositoryIntoSessionRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1946,11 +1938,10 @@ func (s *Github) CloneRepository(ctx context.Context, sessionID string, body com
 // Return the repositories added to the session with each one's ref, checkout path, clone status, last push, and pull request, plus the per-session repository limit.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) ListSessionRepositories(ctx context.Context, sessionID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListSessionGitHubRepositoriesResponse, error) {
+func (s *Github) ListSessionRepositories(ctx context.Context, sessionID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSessionGitHubRepositoriesResponse, error) {
 	request := operations.ListSessionGitHubRepositoriesRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2197,7 +2188,14 @@ func (s *Github) ListSessionRepositories(ctx context.Context, sessionID string, 
 // Add a connected repository to the session and clone it at `ref`, or at the default branch when `ref` is omitted. Repeating the same request is safe. After a successful clone the repository's ref cannot change.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) AddSessionRepository(ctx context.Context, request operations.AddSessionGitHubRepositoryRequest, opts ...operations.Option) (*operations.AddSessionGitHubRepositoryResponse, error) {
+func (s *Github) AddSessionRepository(ctx context.Context, sessionID string, repositoryID int64, body components.PutSessionRepositoryRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.AddSessionGitHubRepositoryResponse, error) {
+	request := operations.AddSessionGitHubRepositoryRequest{
+		SessionID:    sessionID,
+		RepositoryID: repositoryID,
+		XOnBehalfOf:  xOnBehalfOf,
+		Body:         body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2449,7 +2447,14 @@ func (s *Github) AddSessionRepository(ctx context.Context, request operations.Ad
 // Remove a repository whose clone failed from the session. A repository that cloned successfully, or whose clone is still in progress, cannot be removed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) DismissSessionRepository(ctx context.Context, request operations.DismissSessionGitHubRepositoryRequest, opts ...operations.Option) (*operations.DismissSessionGitHubRepositoryResponse, error) {
+func (s *Github) DismissSessionRepository(ctx context.Context, sessionID string, repositoryID int64, body components.DismissSessionRepositoryRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.DismissSessionGitHubRepositoryResponse, error) {
+	request := operations.DismissSessionGitHubRepositoryRequest{
+		SessionID:    sessionID,
+		RepositoryID: repositoryID,
+		XOnBehalfOf:  xOnBehalfOf,
+		Body:         body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2682,11 +2687,10 @@ func (s *Github) DismissSessionRepository(ctx context.Context, request operation
 // Push the session's checkout to `branch` in the repository it was cloned from, using the caller's GitHub connection. The repository always comes from the session, never from the request. Set `checkout_path` when the repository is not at the workspace root.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) Push(ctx context.Context, sessionID string, body components.GitHubPushRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.PushSessionToGitHubResponse, error) {
+func (s *Github) Push(ctx context.Context, sessionID string, body components.GitHubPushRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.PushSessionToGitHubResponse, error) {
 	request := operations.PushSessionToGitHubRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2941,11 +2945,10 @@ func (s *Github) Push(ctx context.Context, sessionID string, body components.Git
 // Open a pull request from `branch` in the session's repository, or update the one already recorded for that branch, reopening it if it was closed. The base defaults to the repository's default branch. A merged pull request is never reopened; a later call for the same branch opens a new one. The session does not need to be running.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Github) CreateOrUpdatePullRequest(ctx context.Context, sessionID string, body components.GitHubPullRequestRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateOrUpdateSessionPullRequestResponse, error) {
+func (s *Github) CreateOrUpdatePullRequest(ctx context.Context, sessionID string, body components.GitHubPullRequestRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateOrUpdateSessionPullRequestResponse, error) {
 	request := operations.CreateOrUpdateSessionPullRequestRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

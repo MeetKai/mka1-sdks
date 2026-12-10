@@ -35,7 +35,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="CreateGroupRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateGroupResponse"/> response envelope when completed.</returns>
@@ -55,7 +54,6 @@ namespace MeetKai.MKA1
             string orgId,
             CreateGroupRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -69,7 +67,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGroupsResponse"/> response envelope when completed.</returns>
@@ -88,7 +85,6 @@ namespace MeetKai.MKA1
         public Task<ListGroupsResponse> ListAsync(
             string orgId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -103,7 +99,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="groupId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGroupResponse"/> response envelope when completed.</returns>
@@ -123,7 +118,6 @@ namespace MeetKai.MKA1
             string orgId,
             string groupId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -135,11 +129,14 @@ namespace MeetKai.MKA1
         /// Organization owner/admin only; API keys and OAuth tokens need write:groups. A clash with another group's name answers 409 with code group_name_taken.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="UpdateGroupRequest"/> parameter.</param>
+        /// <param name="orgId">Description not available.</param>
+        /// <param name="groupId">Description not available.</param>
+        /// <param name="body">A <see cref="UpdateGroupRequestBody"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateGroupResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="groupId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -152,7 +149,10 @@ namespace MeetKai.MKA1
         /// <exception cref="UpdateGroupTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateGroupResponse> UpdateAsync(
-            UpdateGroupRequest request,
+            string orgId,
+            string groupId,
+            UpdateGroupRequestBody body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -167,7 +167,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="groupId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteGroupResponse"/> response envelope when completed.</returns>
@@ -187,7 +186,6 @@ namespace MeetKai.MKA1
             string orgId,
             string groupId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -199,11 +197,14 @@ namespace MeetKai.MKA1
         /// Organization owner/admin only; API keys and OAuth tokens need write:groups. The user must be a human member of the group's organization: a service account answers 400 with code group_user_not_human, and a user who is not a member of the organization answers 404. Adding a user who is already in the group changes nothing and answers 200 with the existing membership.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="AddGroupUserRequest"/> parameter.</param>
+        /// <param name="orgId">Description not available.</param>
+        /// <param name="groupId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="body">A <see cref="AddGroupUserRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddGroupUserResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/> or <paramref name="groupId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -216,7 +217,10 @@ namespace MeetKai.MKA1
         /// <exception cref="AddGroupUserTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<AddGroupUserResponse> AddUserAsync(
-            AddGroupUserRequest request,
+            string orgId,
+            string groupId,
+            string? xOnBehalfOf = null,
+            AddGroupUserRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -231,7 +235,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="groupId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGroupUsersResponse"/> response envelope when completed.</returns>
@@ -251,7 +254,6 @@ namespace MeetKai.MKA1
             string orgId,
             string groupId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -263,11 +265,14 @@ namespace MeetKai.MKA1
         /// Organization owner/admin only; API keys and OAuth tokens need write:groups. The returned id is the user's.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="RemoveGroupUserRequest"/> parameter.</param>
+        /// <param name="orgId">Description not available.</param>
+        /// <param name="groupId">Description not available.</param>
+        /// <param name="userId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RemoveGroupUserResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="groupId"/> or <paramref name="userId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -280,7 +285,10 @@ namespace MeetKai.MKA1
         /// <exception cref="RemoveGroupUserTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<RemoveGroupUserResponse> RemoveUserAsync(
-            RemoveGroupUserRequest request,
+            string orgId,
+            string groupId,
+            string userId,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -309,7 +317,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="CreateGroupRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateGroupResponse"/> response envelope when completed.</returns>
@@ -329,7 +336,6 @@ namespace MeetKai.MKA1
             string orgId,
             CreateGroupRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -341,7 +347,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -662,7 +667,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGroupsResponse"/> response envelope when completed.</returns>
@@ -681,7 +685,6 @@ namespace MeetKai.MKA1
         public async Task<ListGroupsResponse> ListAsync(
             string orgId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -691,7 +694,6 @@ namespace MeetKai.MKA1
             var request = new ListGroupsRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1007,7 +1009,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="groupId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGroupResponse"/> response envelope when completed.</returns>
@@ -1027,7 +1028,6 @@ namespace MeetKai.MKA1
             string orgId,
             string groupId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1039,7 +1039,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 GroupId = groupId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1352,11 +1351,14 @@ namespace MeetKai.MKA1
         /// Organization owner/admin only; API keys and OAuth tokens need write:groups. A clash with another group's name answers 409 with code group_name_taken.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="UpdateGroupRequest"/> parameter.</param>
+        /// <param name="orgId">Description not available.</param>
+        /// <param name="groupId">Description not available.</param>
+        /// <param name="body">A <see cref="UpdateGroupRequestBody"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateGroupResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="groupId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -1369,12 +1371,24 @@ namespace MeetKai.MKA1
         /// <exception cref="UpdateGroupTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateGroupResponse> UpdateAsync(
-            UpdateGroupRequest request,
+            string orgId,
+            string groupId,
+            UpdateGroupRequestBody body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
+            if (groupId == null) throw new ArgumentNullException(nameof(groupId));
+            if (body == null) throw new ArgumentNullException(nameof(body));
+
+            var request = new UpdateGroupRequest() {
+                OrgId = orgId,
+                GroupId = groupId,
+                Body = body,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/groups/{groupId}", request, null);
@@ -1695,7 +1709,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="groupId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteGroupResponse"/> response envelope when completed.</returns>
@@ -1715,7 +1728,6 @@ namespace MeetKai.MKA1
             string orgId,
             string groupId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1727,7 +1739,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 GroupId = groupId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2040,11 +2051,14 @@ namespace MeetKai.MKA1
         /// Organization owner/admin only; API keys and OAuth tokens need write:groups. The user must be a human member of the group's organization: a service account answers 400 with code group_user_not_human, and a user who is not a member of the organization answers 404. Adding a user who is already in the group changes nothing and answers 200 with the existing membership.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="AddGroupUserRequest"/> parameter.</param>
+        /// <param name="orgId">Description not available.</param>
+        /// <param name="groupId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="body">A <see cref="AddGroupUserRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddGroupUserResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/> or <paramref name="groupId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -2057,12 +2071,23 @@ namespace MeetKai.MKA1
         /// <exception cref="AddGroupUserTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<AddGroupUserResponse> AddUserAsync(
-            AddGroupUserRequest request,
+            string orgId,
+            string groupId,
+            string? xOnBehalfOf = null,
+            AddGroupUserRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
+            if (groupId == null) throw new ArgumentNullException(nameof(groupId));
+
+            var request = new AddGroupUserRequest() {
+                OrgId = orgId,
+                GroupId = groupId,
+                XOnBehalfOf = xOnBehalfOf,
+                Body = body,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/groups/{groupId}/users", request, null);
@@ -2410,7 +2435,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="groupId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGroupUsersResponse"/> response envelope when completed.</returns>
@@ -2430,7 +2454,6 @@ namespace MeetKai.MKA1
             string orgId,
             string groupId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2442,7 +2465,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 GroupId = groupId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2755,11 +2777,14 @@ namespace MeetKai.MKA1
         /// Organization owner/admin only; API keys and OAuth tokens need write:groups. The returned id is the user's.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="RemoveGroupUserRequest"/> parameter.</param>
+        /// <param name="orgId">Description not available.</param>
+        /// <param name="groupId">Description not available.</param>
+        /// <param name="userId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RemoveGroupUserResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="orgId"/>, <paramref name="groupId"/> or <paramref name="userId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -2772,12 +2797,24 @@ namespace MeetKai.MKA1
         /// <exception cref="RemoveGroupUserTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<RemoveGroupUserResponse> RemoveUserAsync(
-            RemoveGroupUserRequest request,
+            string orgId,
+            string groupId,
+            string userId,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (orgId == null) throw new ArgumentNullException(nameof(orgId));
+            if (groupId == null) throw new ArgumentNullException(nameof(groupId));
+            if (userId == null) throw new ArgumentNullException(nameof(userId));
+
+            var request = new RemoveGroupUserRequest() {
+                OrgId = orgId,
+                GroupId = groupId,
+                UserId = userId,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/authentication/orgs/{orgId}/groups/{groupId}/users/{userId}", request, null);

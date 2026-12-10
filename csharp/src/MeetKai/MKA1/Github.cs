@@ -33,7 +33,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateGitHubAuthorizationIntentResponse"/> response envelope when completed.</returns>
@@ -43,7 +42,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<CreateGitHubAuthorizationIntentResponse> CreateAuthorizationIntentAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -57,7 +55,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ConnectRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ConnectGitHubAccountResponse"/> response envelope when completed.</returns>
@@ -70,7 +67,6 @@ namespace MeetKai.MKA1
         public Task<ConnectGitHubAccountResponse> ConnectAsync(
             ConnectRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -84,7 +80,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="verify">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGitHubConnectionResponse"/> response envelope when completed.</returns>
@@ -96,7 +91,6 @@ namespace MeetKai.MKA1
         public Task<GetGitHubConnectionResponse> GetConnectionAsync(
             bool? verify = false,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -109,7 +103,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DisconnectGitHubAccountResponse"/> response envelope when completed.</returns>
@@ -118,7 +111,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DisconnectGitHubAccountResponse> DisconnectAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -131,7 +123,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGitHubRepositoriesResponse"/> response envelope when completed.</returns>
@@ -141,7 +132,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListGitHubRepositoriesResponse> ListRepositoriesAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -154,7 +144,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RefreshGitHubRepositoriesResponse"/> response envelope when completed.</returns>
@@ -164,7 +153,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<RefreshGitHubRepositoriesResponse> RefreshRepositoriesAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -178,7 +166,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ResolveReferenceRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ResolveGitHubReferenceResponse"/> response envelope when completed.</returns>
@@ -191,7 +178,6 @@ namespace MeetKai.MKA1
         public Task<ResolveGitHubReferenceResponse> ResolveReferenceAsync(
             ResolveReferenceRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -206,7 +192,6 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="GitHubReadCloneRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CloneGitHubRepositoryIntoSessionResponse"/> response envelope when completed.</returns>
@@ -220,7 +205,6 @@ namespace MeetKai.MKA1
             string sessionId,
             GitHubReadCloneRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -234,7 +218,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSessionGitHubRepositoriesResponse"/> response envelope when completed.</returns>
@@ -247,7 +230,6 @@ namespace MeetKai.MKA1
         public Task<ListSessionGitHubRepositoriesResponse> ListSessionRepositoriesAsync(
             string sessionId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -259,18 +241,24 @@ namespace MeetKai.MKA1
         /// Add a connected repository to the session and clone it at `ref`, or at the default branch when `ref` is omitted. Repeating the same request is safe. After a successful clone the repository's ref cannot change.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="AddSessionGitHubRepositoryRequest"/> parameter.</param>
+        /// <param name="sessionId">Description not available.</param>
+        /// <param name="repositoryId">Description not available.</param>
+        /// <param name="body">A <see cref="PutSessionRepositoryRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddSessionGitHubRepositoryResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<AddSessionGitHubRepositoryResponse> AddSessionRepositoryAsync(
-            AddSessionGitHubRepositoryRequest request,
+            string sessionId,
+            long repositoryId,
+            PutSessionRepositoryRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -282,18 +270,24 @@ namespace MeetKai.MKA1
         /// Remove a repository whose clone failed from the session. A repository that cloned successfully, or whose clone is still in progress, cannot be removed.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="DismissSessionGitHubRepositoryRequest"/> parameter.</param>
+        /// <param name="sessionId">Description not available.</param>
+        /// <param name="repositoryId">Description not available.</param>
+        /// <param name="body">A <see cref="DismissSessionRepositoryRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DismissSessionGitHubRepositoryResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DismissSessionGitHubRepositoryResponse> DismissSessionRepositoryAsync(
-            DismissSessionGitHubRepositoryRequest request,
+            string sessionId,
+            long repositoryId,
+            DismissSessionRepositoryRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -308,7 +302,6 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="GitHubPushRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PushSessionToGitHubResponse"/> response envelope when completed.</returns>
@@ -322,7 +315,6 @@ namespace MeetKai.MKA1
             string sessionId,
             GitHubPushRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -337,7 +329,6 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="GitHubPullRequestRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateOrUpdateSessionPullRequestResponse"/> response envelope when completed.</returns>
@@ -351,7 +342,6 @@ namespace MeetKai.MKA1
             string sessionId,
             GitHubPullRequestRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -378,7 +368,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateGitHubAuthorizationIntentResponse"/> response envelope when completed.</returns>
@@ -388,14 +377,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<CreateGitHubAuthorizationIntentResponse> CreateAuthorizationIntentAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new CreateGitHubAuthorizationIntentRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -535,7 +522,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ConnectRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ConnectGitHubAccountResponse"/> response envelope when completed.</returns>
@@ -548,7 +534,6 @@ namespace MeetKai.MKA1
         public async Task<ConnectGitHubAccountResponse> ConnectAsync(
             ConnectRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -558,7 +543,6 @@ namespace MeetKai.MKA1
             var request = new ConnectGitHubAccountRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -729,7 +713,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="verify">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetGitHubConnectionResponse"/> response envelope when completed.</returns>
@@ -741,7 +724,6 @@ namespace MeetKai.MKA1
         public async Task<GetGitHubConnectionResponse> GetConnectionAsync(
             bool? verify = false,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -749,7 +731,6 @@ namespace MeetKai.MKA1
             var request = new GetGitHubConnectionRequest() {
                 Verify = verify,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -913,7 +894,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DisconnectGitHubAccountResponse"/> response envelope when completed.</returns>
@@ -922,14 +902,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DisconnectGitHubAccountResponse> DisconnectAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new DisconnectGitHubAccountRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1050,7 +1028,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListGitHubRepositoriesResponse"/> response envelope when completed.</returns>
@@ -1060,14 +1037,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListGitHubRepositoriesResponse> ListRepositoriesAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListGitHubRepositoriesRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1206,7 +1181,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RefreshGitHubRepositoriesResponse"/> response envelope when completed.</returns>
@@ -1216,14 +1190,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<RefreshGitHubRepositoriesResponse> RefreshRepositoriesAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new RefreshGitHubRepositoriesRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1363,7 +1335,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ResolveReferenceRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ResolveGitHubReferenceResponse"/> response envelope when completed.</returns>
@@ -1376,7 +1347,6 @@ namespace MeetKai.MKA1
         public async Task<ResolveGitHubReferenceResponse> ResolveReferenceAsync(
             ResolveReferenceRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1386,7 +1356,6 @@ namespace MeetKai.MKA1
             var request = new ResolveGitHubReferenceRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1558,7 +1527,6 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="GitHubReadCloneRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CloneGitHubRepositoryIntoSessionResponse"/> response envelope when completed.</returns>
@@ -1572,7 +1540,6 @@ namespace MeetKai.MKA1
             string sessionId,
             GitHubReadCloneRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1584,7 +1551,6 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1755,7 +1721,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="sessionId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSessionGitHubRepositoriesResponse"/> response envelope when completed.</returns>
@@ -1768,7 +1733,6 @@ namespace MeetKai.MKA1
         public async Task<ListSessionGitHubRepositoriesResponse> ListSessionRepositoriesAsync(
             string sessionId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1778,7 +1742,6 @@ namespace MeetKai.MKA1
             var request = new ListSessionGitHubRepositoriesRequest() {
                 SessionId = sessionId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1941,23 +1904,37 @@ namespace MeetKai.MKA1
         /// Add a connected repository to the session and clone it at `ref`, or at the default branch when `ref` is omitted. Repeating the same request is safe. After a successful clone the repository's ref cannot change.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="AddSessionGitHubRepositoryRequest"/> parameter.</param>
+        /// <param name="sessionId">Description not available.</param>
+        /// <param name="repositoryId">Description not available.</param>
+        /// <param name="body">A <see cref="PutSessionRepositoryRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AddSessionGitHubRepositoryResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<AddSessionGitHubRepositoryResponse> AddSessionRepositoryAsync(
-            AddSessionGitHubRepositoryRequest request,
+            string sessionId,
+            long repositoryId,
+            PutSessionRepositoryRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (sessionId == null) throw new ArgumentNullException(nameof(sessionId));
+            if (body == null) throw new ArgumentNullException(nameof(body));
+
+            var request = new AddSessionGitHubRepositoryRequest() {
+                SessionId = sessionId,
+                RepositoryId = repositoryId,
+                Body = body,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/sessions/{session_id}/github/repositories/{repository_id}", request, null);
@@ -2125,23 +2102,37 @@ namespace MeetKai.MKA1
         /// Remove a repository whose clone failed from the session. A repository that cloned successfully, or whose clone is still in progress, cannot be removed.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="DismissSessionGitHubRepositoryRequest"/> parameter.</param>
+        /// <param name="sessionId">Description not available.</param>
+        /// <param name="repositoryId">Description not available.</param>
+        /// <param name="body">A <see cref="DismissSessionRepositoryRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DismissSessionGitHubRepositoryResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="sessionId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DismissSessionGitHubRepositoryResponse> DismissSessionRepositoryAsync(
-            DismissSessionGitHubRepositoryRequest request,
+            string sessionId,
+            long repositoryId,
+            DismissSessionRepositoryRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (sessionId == null) throw new ArgumentNullException(nameof(sessionId));
+            if (body == null) throw new ArgumentNullException(nameof(body));
+
+            var request = new DismissSessionGitHubRepositoryRequest() {
+                SessionId = sessionId,
+                RepositoryId = repositoryId,
+                Body = body,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/sessions/{session_id}/github/repositories/{repository_id}", request, null);
@@ -2294,7 +2285,6 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="GitHubPushRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PushSessionToGitHubResponse"/> response envelope when completed.</returns>
@@ -2308,7 +2298,6 @@ namespace MeetKai.MKA1
             string sessionId,
             GitHubPushRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2320,7 +2309,6 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2492,7 +2480,6 @@ namespace MeetKai.MKA1
         /// <param name="sessionId">Description not available.</param>
         /// <param name="body">A <see cref="GitHubPullRequestRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateOrUpdateSessionPullRequestResponse"/> response envelope when completed.</returns>
@@ -2506,7 +2493,6 @@ namespace MeetKai.MKA1
             string sessionId,
             GitHubPullRequestRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2518,7 +2504,6 @@ namespace MeetKai.MKA1
                 SessionId = sessionId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

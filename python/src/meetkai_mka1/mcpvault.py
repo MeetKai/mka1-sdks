@@ -17,7 +17,6 @@ class McpVault(BaseSDK):
         server_label: str,
         server_url_: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         server_description: OptionalNullable[str] = UNSET,
         allowed_tools: OptionalNullable[
             Union[models.MCPAllowedToolsUnion, models.MCPAllowedToolsUnionTypedDict]
@@ -43,7 +42,6 @@ class McpVault(BaseSDK):
         :param server_label:
         :param server_url_:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param server_description:
         :param allowed_tools:
         :param require_approval:
@@ -67,7 +65,6 @@ class McpVault(BaseSDK):
 
         request = models.CreateMcpServerRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMcpServerRequest(
                 name=name,
                 server_label=server_label,
@@ -157,7 +154,6 @@ class McpVault(BaseSDK):
         server_label: str,
         server_url_: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         server_description: OptionalNullable[str] = UNSET,
         allowed_tools: OptionalNullable[
             Union[models.MCPAllowedToolsUnion, models.MCPAllowedToolsUnionTypedDict]
@@ -183,7 +179,6 @@ class McpVault(BaseSDK):
         :param server_label:
         :param server_url_:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param server_description:
         :param allowed_tools:
         :param require_approval:
@@ -207,7 +202,6 @@ class McpVault(BaseSDK):
 
         request = models.CreateMcpServerRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMcpServerRequest(
                 name=name,
                 server_label=server_label,
@@ -297,7 +291,6 @@ class McpVault(BaseSDK):
         after: Optional[str] = None,
         order: Optional[models.ListMcpServersOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -313,7 +306,6 @@ class McpVault(BaseSDK):
         :param after:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -334,7 +326,6 @@ class McpVault(BaseSDK):
             after=after,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -406,7 +397,6 @@ class McpVault(BaseSDK):
         after: Optional[str] = None,
         order: Optional[models.ListMcpServersOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -422,7 +412,6 @@ class McpVault(BaseSDK):
         :param after:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -443,7 +432,6 @@ class McpVault(BaseSDK):
             after=after,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -513,7 +501,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -527,7 +514,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -546,7 +532,6 @@ class McpVault(BaseSDK):
         request = models.GetMcpServerRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -616,7 +601,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -630,7 +614,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -649,7 +632,6 @@ class McpVault(BaseSDK):
         request = models.GetMcpServerRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -719,7 +701,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         server_label: Optional[str] = None,
         server_url_: Optional[str] = None,
@@ -746,7 +727,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param server_label:
         :param server_url_:
@@ -774,7 +754,6 @@ class McpVault(BaseSDK):
         request = models.UpdateMcpServerRequestRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateMcpServerRequest(
                 name=name,
                 server_label=server_label,
@@ -862,7 +841,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         server_label: Optional[str] = None,
         server_url_: Optional[str] = None,
@@ -889,7 +867,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param server_label:
         :param server_url_:
@@ -917,7 +894,6 @@ class McpVault(BaseSDK):
         request = models.UpdateMcpServerRequestRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateMcpServerRequest(
                 name=name,
                 server_label=server_label,
@@ -1005,7 +981,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1019,7 +994,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1038,7 +1012,6 @@ class McpVault(BaseSDK):
         request = models.DeleteMcpServerRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1108,7 +1081,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1122,7 +1094,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1141,7 +1112,6 @@ class McpVault(BaseSDK):
         request = models.DeleteMcpServerRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1211,7 +1181,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: OptionalNullable[str] = UNSET,
         auth_type: Optional[models.MCPAuthType] = None,
         bearer_token: Optional[str] = None,
@@ -1231,7 +1200,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param auth_type:
         :param bearer_token:
@@ -1256,7 +1224,6 @@ class McpVault(BaseSDK):
         request = models.CreateMcpCredentialRequestRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMcpCredentialRequest(
                 name=name,
                 auth_type=auth_type,
@@ -1337,7 +1304,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: OptionalNullable[str] = UNSET,
         auth_type: Optional[models.MCPAuthType] = None,
         bearer_token: Optional[str] = None,
@@ -1357,7 +1323,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param auth_type:
         :param bearer_token:
@@ -1382,7 +1347,6 @@ class McpVault(BaseSDK):
         request = models.CreateMcpCredentialRequestRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateMcpCredentialRequest(
                 name=name,
                 auth_type=auth_type,
@@ -1469,7 +1433,6 @@ class McpVault(BaseSDK):
             Union[models.IncludeRevoked, models.IncludeRevokedTypedDict]
         ] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1487,7 +1450,6 @@ class McpVault(BaseSDK):
         :param order:
         :param include_revoked:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1510,7 +1472,6 @@ class McpVault(BaseSDK):
             order=order,
             include_revoked=include_revoked,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1586,7 +1547,6 @@ class McpVault(BaseSDK):
             Union[models.IncludeRevoked, models.IncludeRevokedTypedDict]
         ] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1604,7 +1564,6 @@ class McpVault(BaseSDK):
         :param order:
         :param include_revoked:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1627,7 +1586,6 @@ class McpVault(BaseSDK):
             order=order,
             include_revoked=include_revoked,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1697,7 +1655,6 @@ class McpVault(BaseSDK):
         *,
         credential_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1711,7 +1668,6 @@ class McpVault(BaseSDK):
 
         :param credential_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1730,7 +1686,6 @@ class McpVault(BaseSDK):
         request = models.DeleteMcpCredentialRequest(
             credential_id=credential_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1800,7 +1755,6 @@ class McpVault(BaseSDK):
         *,
         credential_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1814,7 +1768,6 @@ class McpVault(BaseSDK):
 
         :param credential_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1833,7 +1786,6 @@ class McpVault(BaseSDK):
         request = models.DeleteMcpCredentialRequest(
             credential_id=credential_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1903,7 +1855,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1917,7 +1868,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1936,7 +1886,6 @@ class McpVault(BaseSDK):
         request = models.TestMcpServerRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2006,7 +1955,6 @@ class McpVault(BaseSDK):
         *,
         server_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2020,7 +1968,6 @@ class McpVault(BaseSDK):
 
         :param server_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2039,7 +1986,6 @@ class McpVault(BaseSDK):
         request = models.TestMcpServerRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2110,7 +2056,6 @@ class McpVault(BaseSDK):
         server_id: str,
         redirect_uri: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2125,7 +2070,6 @@ class McpVault(BaseSDK):
         :param server_id:
         :param redirect_uri: Where the provider sends the end user back. Must equal one of the server's oauth.redirect_uris exactly.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2144,7 +2088,6 @@ class McpVault(BaseSDK):
         request = models.AuthorizeMcpServerOAuthRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.McpOAuthAuthorizeRequest(
                 redirect_uri=redirect_uri,
             ),
@@ -2221,7 +2164,6 @@ class McpVault(BaseSDK):
         server_id: str,
         redirect_uri: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2236,7 +2178,6 @@ class McpVault(BaseSDK):
         :param server_id:
         :param redirect_uri: Where the provider sends the end user back. Must equal one of the server's oauth.redirect_uris exactly.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2255,7 +2196,6 @@ class McpVault(BaseSDK):
         request = models.AuthorizeMcpServerOAuthRequest(
             server_id=server_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.McpOAuthAuthorizeRequest(
                 redirect_uri=redirect_uri,
             ),
@@ -2332,7 +2272,6 @@ class McpVault(BaseSDK):
         state: str,
         code: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2347,7 +2286,6 @@ class McpVault(BaseSDK):
         :param state: The state query parameter the provider appended to redirect_uri.
         :param code: The code query parameter the provider appended to redirect_uri.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2365,7 +2303,6 @@ class McpVault(BaseSDK):
 
         request = models.CompleteMcpOAuthRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.McpOAuthCompleteRequest(
                 state=state,
                 code=code,
@@ -2443,7 +2380,6 @@ class McpVault(BaseSDK):
         state: str,
         code: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2458,7 +2394,6 @@ class McpVault(BaseSDK):
         :param state: The state query parameter the provider appended to redirect_uri.
         :param code: The code query parameter the provider appended to redirect_uri.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2476,7 +2411,6 @@ class McpVault(BaseSDK):
 
         request = models.CompleteMcpOAuthRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.McpOAuthCompleteRequest(
                 state=state,
                 code=code,

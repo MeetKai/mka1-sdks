@@ -11,8 +11,6 @@ type GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest struct {
 	GeneratorID string `pathParam:"style=simple,explode=false,name=generator_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest) GetGeneratorID() string {
@@ -27,13 +25,6 @@ func (g *GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest) GetXOnBehalfO
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 // #region class-body-getgeneratorapiv1datasetsgeneratorsgeneratoridgetrequest

@@ -13,7 +13,6 @@ class FlagsEnvironments(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -24,7 +23,6 @@ class FlagsEnvironments(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -42,7 +40,6 @@ class FlagsEnvironments(BaseSDK):
 
         request = models.ListFeatureFlagEnvironmentsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -119,7 +116,6 @@ class FlagsEnvironments(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -130,7 +126,6 @@ class FlagsEnvironments(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -148,7 +143,6 @@ class FlagsEnvironments(BaseSDK):
 
         request = models.ListFeatureFlagEnvironmentsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -227,7 +221,6 @@ class FlagsEnvironments(BaseSDK):
         key: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -242,7 +235,6 @@ class FlagsEnvironments(BaseSDK):
         :param key:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -260,7 +252,6 @@ class FlagsEnvironments(BaseSDK):
 
         request = models.CreateFeatureFlagEnvironmentRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagEnvironmentCreateRequest(
                 key=key,
                 name=name,
@@ -350,7 +341,6 @@ class FlagsEnvironments(BaseSDK):
         key: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -365,7 +355,6 @@ class FlagsEnvironments(BaseSDK):
         :param key:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -383,7 +372,6 @@ class FlagsEnvironments(BaseSDK):
 
         request = models.CreateFeatureFlagEnvironmentRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagEnvironmentCreateRequest(
                 key=key,
                 name=name,
@@ -472,7 +460,6 @@ class FlagsEnvironments(BaseSDK):
         *,
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -484,7 +471,6 @@ class FlagsEnvironments(BaseSDK):
 
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -503,7 +489,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.DeleteFeatureFlagEnvironmentRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -579,7 +564,6 @@ class FlagsEnvironments(BaseSDK):
         *,
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -591,7 +575,6 @@ class FlagsEnvironments(BaseSDK):
 
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -610,7 +593,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.DeleteFeatureFlagEnvironmentRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -687,7 +669,6 @@ class FlagsEnvironments(BaseSDK):
         env: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -700,7 +681,6 @@ class FlagsEnvironments(BaseSDK):
         :param env:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -719,7 +699,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.UpdateFeatureFlagEnvironmentRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagEnvironmentUpdateRequest(
                 name=name,
             ),
@@ -808,7 +787,6 @@ class FlagsEnvironments(BaseSDK):
         env: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -821,7 +799,6 @@ class FlagsEnvironments(BaseSDK):
         :param env:
         :param name:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -840,7 +817,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.UpdateFeatureFlagEnvironmentRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagEnvironmentUpdateRequest(
                 name=name,
             ),
@@ -933,7 +909,6 @@ class FlagsEnvironments(BaseSDK):
         env: str,
         identity: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -947,7 +922,6 @@ class FlagsEnvironments(BaseSDK):
         :param env:
         :param identity: Stable identifier of the caller; enables rollouts and overrides.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -967,7 +941,6 @@ class FlagsEnvironments(BaseSDK):
             env=env,
             identity=identity,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1050,7 +1023,6 @@ class FlagsEnvironments(BaseSDK):
         env: str,
         identity: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1064,7 +1036,6 @@ class FlagsEnvironments(BaseSDK):
         :param env:
         :param identity: Stable identifier of the caller; enables rollouts and overrides.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1084,7 +1055,6 @@ class FlagsEnvironments(BaseSDK):
             env=env,
             identity=identity,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1166,7 +1136,6 @@ class FlagsEnvironments(BaseSDK):
         ],
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         identity: Optional[str] = None,
         traits: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1179,7 +1148,6 @@ class FlagsEnvironments(BaseSDK):
         :param security:
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param identity:
         :param traits:
         :param retries: Override the default retry configuration for this method
@@ -1200,7 +1168,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.EvaluateFeatureFlagsWithTraitsRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagEvaluateRequest(
                 identity=identity,
                 traits=utils.unmarshal(traits, Optional[Dict[str, Any]]),
@@ -1282,7 +1249,6 @@ class FlagsEnvironments(BaseSDK):
         ],
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         identity: Optional[str] = None,
         traits: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1295,7 +1261,6 @@ class FlagsEnvironments(BaseSDK):
         :param security:
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param identity:
         :param traits:
         :param retries: Override the default retry configuration for this method
@@ -1316,7 +1281,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.EvaluateFeatureFlagsWithTraitsRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagEvaluateRequest(
                 identity=identity,
                 traits=utils.unmarshal(traits, Optional[Dict[str, Any]]),
@@ -1394,7 +1358,6 @@ class FlagsEnvironments(BaseSDK):
         *,
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1408,7 +1371,6 @@ class FlagsEnvironments(BaseSDK):
 
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1427,7 +1389,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.RevokeFeatureFlagEvaluationKeyRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1503,7 +1464,6 @@ class FlagsEnvironments(BaseSDK):
         *,
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1517,7 +1477,6 @@ class FlagsEnvironments(BaseSDK):
 
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1536,7 +1495,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.RevokeFeatureFlagEvaluationKeyRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1612,7 +1570,6 @@ class FlagsEnvironments(BaseSDK):
         *,
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1626,7 +1583,6 @@ class FlagsEnvironments(BaseSDK):
 
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1645,7 +1601,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.GenerateFeatureFlagEvaluationKeyRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1726,7 +1681,6 @@ class FlagsEnvironments(BaseSDK):
         *,
         env: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1740,7 +1694,6 @@ class FlagsEnvironments(BaseSDK):
 
         :param env:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1759,7 +1712,6 @@ class FlagsEnvironments(BaseSDK):
         request = models.GenerateFeatureFlagEvaluationKeyRequest(
             env=env,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

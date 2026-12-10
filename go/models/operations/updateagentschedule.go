@@ -11,10 +11,8 @@ type UpdateAgentScheduleRequest struct {
 	AgentID    string `pathParam:"style=simple,explode=false,name=agent_id"`
 	ScheduleID string `pathParam:"style=simple,explode=false,name=schedule_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                               `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.UpdateAgentScheduleRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                               `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.UpdateAgentScheduleRequest `request:"mediaType=application/json"`
 }
 
 func (u *UpdateAgentScheduleRequest) GetAgentID() string {
@@ -36,13 +34,6 @@ func (u *UpdateAgentScheduleRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateAgentScheduleRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateAgentScheduleRequest) GetBody() components.UpdateAgentScheduleRequest {

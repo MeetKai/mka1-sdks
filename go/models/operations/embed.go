@@ -9,10 +9,8 @@ import (
 
 type EmbedRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                      `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.EmbeddingsRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                      `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.EmbeddingsRequest `request:"mediaType=application/json"`
 }
 
 func (e *EmbedRequest) GetXOnBehalfOf() *string {
@@ -20,13 +18,6 @@ func (e *EmbedRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return e.XOnBehalfOf
-}
-
-func (e *EmbedRequest) GetXAppID() *string {
-	if e == nil {
-		return nil
-	}
-	return e.XAppID
 }
 
 func (e *EmbedRequest) GetBody() components.EmbeddingsRequest {

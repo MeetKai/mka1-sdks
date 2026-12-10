@@ -10,10 +10,8 @@ import (
 type CreateGenerationAPIV1DatasetsGenerationsPostRequest struct {
 	IdempotencyKey string `header:"style=simple,explode=false,name=Idempotency-Key"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                     `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.CreateGeneration `request:"mediaType=application/json"`
+	XOnBehalfOf *string                     `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.CreateGeneration `request:"mediaType=application/json"`
 }
 
 func (c *CreateGenerationAPIV1DatasetsGenerationsPostRequest) GetIdempotencyKey() string {
@@ -28,13 +26,6 @@ func (c *CreateGenerationAPIV1DatasetsGenerationsPostRequest) GetXOnBehalfOf() *
 		return nil
 	}
 	return c.XOnBehalfOf
-}
-
-func (c *CreateGenerationAPIV1DatasetsGenerationsPostRequest) GetXAppID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.XAppID
 }
 
 func (c *CreateGenerationAPIV1DatasetsGenerationsPostRequest) GetBody() components.CreateGeneration {

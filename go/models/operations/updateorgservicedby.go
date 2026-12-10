@@ -40,10 +40,8 @@ func (u *UpdateOrgServicedByRequestBody) GetServicedByOrgID() *string {
 type UpdateOrgServicedByRequest struct {
 	OrgID string `pathParam:"style=simple,explode=false,name=orgId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                        `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   UpdateOrgServicedByRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                        `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        UpdateOrgServicedByRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateOrgServicedByRequest) GetOrgID() string {
@@ -58,13 +56,6 @@ func (u *UpdateOrgServicedByRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateOrgServicedByRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateOrgServicedByRequest) GetBody() UpdateOrgServicedByRequestBody {

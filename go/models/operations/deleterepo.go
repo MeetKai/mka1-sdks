@@ -13,8 +13,6 @@ type DeleteRepoRequest struct {
 	Name string `pathParam:"style=simple,explode=false,name=name"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (d *DeleteRepoRequest) GetOrg() string {
@@ -36,13 +34,6 @@ func (d *DeleteRepoRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
-}
-
-func (d *DeleteRepoRequest) GetXAppID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.XAppID
 }
 
 type DeleteRepoResponse struct {

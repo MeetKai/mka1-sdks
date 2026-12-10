@@ -11,8 +11,6 @@ type GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest struct {
 	GenerationID string `pathParam:"style=simple,explode=false,name=generation_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest) GetGenerationID() string {
@@ -27,13 +25,6 @@ func (g *GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest) GetXOnBeha
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 // #region class-body-getgenerationapiv1datasetsgenerationsgenerationidgetrequest

@@ -36,10 +36,9 @@ func newRuns(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) Create(ctx context.Context, body operations.TrackingRunsCreateRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsCreateResponse, error) {
+func (s *Runs) Create(ctx context.Context, body operations.TrackingRunsCreateRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsCreateResponse, error) {
 	request := operations.TrackingRunsCreateRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -280,11 +279,10 @@ func (s *Runs) Create(ctx context.Context, body operations.TrackingRunsCreateReq
 //	Requires `read:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) Get(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsGetResponse, error) {
+func (s *Runs) Get(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsGetResponse, error) {
 	request := operations.TrackingRunsGetRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -520,10 +518,9 @@ func (s *Runs) Get(ctx context.Context, runID string, xOnBehalfOf *string, xAppI
 // Explicit experiment IDs are required; every experiment must belong to the caller. Requires `read:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) Search(ctx context.Context, body operations.TrackingRunsSearchRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsSearchResponse, error) {
+func (s *Runs) Search(ctx context.Context, body operations.TrackingRunsSearchRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsSearchResponse, error) {
 	request := operations.TrackingRunsSearchRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -764,10 +761,9 @@ func (s *Runs) Search(ctx context.Context, body operations.TrackingRunsSearchReq
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) Update(ctx context.Context, body operations.TrackingRunsUpdateRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsUpdateResponse, error) {
+func (s *Runs) Update(ctx context.Context, body operations.TrackingRunsUpdateRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsUpdateResponse, error) {
 	request := operations.TrackingRunsUpdateRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1008,10 +1004,9 @@ func (s *Runs) Update(ctx context.Context, body operations.TrackingRunsUpdateReq
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) Delete(ctx context.Context, body operations.TrackingRunsDeleteRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsDeleteResponse, error) {
+func (s *Runs) Delete(ctx context.Context, body operations.TrackingRunsDeleteRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsDeleteResponse, error) {
 	request := operations.TrackingRunsDeleteRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1252,10 +1247,9 @@ func (s *Runs) Delete(ctx context.Context, body operations.TrackingRunsDeleteReq
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) Restore(ctx context.Context, body operations.TrackingRunsRestoreRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsRestoreResponse, error) {
+func (s *Runs) Restore(ctx context.Context, body operations.TrackingRunsRestoreRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsRestoreResponse, error) {
 	request := operations.TrackingRunsRestoreRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1496,10 +1490,9 @@ func (s *Runs) Restore(ctx context.Context, body operations.TrackingRunsRestoreR
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) LogMetric(ctx context.Context, body operations.TrackingRunsLogMetricRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsLogMetricResponse, error) {
+func (s *Runs) LogMetric(ctx context.Context, body operations.TrackingRunsLogMetricRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsLogMetricResponse, error) {
 	request := operations.TrackingRunsLogMetricRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1740,10 +1733,9 @@ func (s *Runs) LogMetric(ctx context.Context, body operations.TrackingRunsLogMet
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) LogParameter(ctx context.Context, body operations.TrackingRunsLogParameterRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsLogParameterResponse, error) {
+func (s *Runs) LogParameter(ctx context.Context, body operations.TrackingRunsLogParameterRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsLogParameterResponse, error) {
 	request := operations.TrackingRunsLogParameterRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1984,10 +1976,9 @@ func (s *Runs) LogParameter(ctx context.Context, body operations.TrackingRunsLog
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) SetTag(ctx context.Context, body operations.TrackingRunsSetTagRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsSetTagResponse, error) {
+func (s *Runs) SetTag(ctx context.Context, body operations.TrackingRunsSetTagRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsSetTagResponse, error) {
 	request := operations.TrackingRunsSetTagRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2228,10 +2219,9 @@ func (s *Runs) SetTag(ctx context.Context, body operations.TrackingRunsSetTagReq
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) DeleteTag(ctx context.Context, body operations.TrackingRunsDeleteTagRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsDeleteTagResponse, error) {
+func (s *Runs) DeleteTag(ctx context.Context, body operations.TrackingRunsDeleteTagRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsDeleteTagResponse, error) {
 	request := operations.TrackingRunsDeleteTagRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2472,10 +2462,9 @@ func (s *Runs) DeleteTag(ctx context.Context, body operations.TrackingRunsDelete
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) LogBatch(ctx context.Context, body operations.TrackingRunsLogBatchRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsLogBatchResponse, error) {
+func (s *Runs) LogBatch(ctx context.Context, body operations.TrackingRunsLogBatchRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsLogBatchResponse, error) {
 	request := operations.TrackingRunsLogBatchRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2716,10 +2705,9 @@ func (s *Runs) LogBatch(ctx context.Context, body operations.TrackingRunsLogBatc
 //	Requires `write:tracking`. Results are restricted to the API key organization and team.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Runs) LogInputs(ctx context.Context, body operations.TrackingRunsLogInputsRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TrackingRunsLogInputsResponse, error) {
+func (s *Runs) LogInputs(ctx context.Context, body operations.TrackingRunsLogInputsRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.TrackingRunsLogInputsResponse, error) {
 	request := operations.TrackingRunsLogInputsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

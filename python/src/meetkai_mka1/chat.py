@@ -24,7 +24,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -80,7 +79,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -116,7 +114,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -172,7 +169,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -208,7 +204,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -264,7 +259,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -299,7 +293,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -355,7 +348,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -392,7 +384,6 @@ class Chat(BaseSDK):
 
         request = models.CreateChatCompletionRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.OpenAIChatCompletionRequestParams(
                 model=model,
                 messages=utils.get_pydantic_model(
@@ -516,7 +507,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -572,7 +562,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -608,7 +597,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -664,7 +652,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -700,7 +687,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -756,7 +742,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -791,7 +776,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -847,7 +831,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -884,7 +867,6 @@ class Chat(BaseSDK):
 
         request = models.CreateChatCompletionRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.OpenAIChatCompletionRequestParams(
                 model=model,
                 messages=utils.get_pydantic_model(
@@ -1007,7 +989,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -1063,7 +1044,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -1100,7 +1080,6 @@ class Chat(BaseSDK):
 
         request = models.CreateChatCompletionStreamRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.OpenAIChatCompletionRequestParams(
                 model=model,
                 messages=utils.get_pydantic_model(
@@ -1229,7 +1208,6 @@ class Chat(BaseSDK):
             Iterable[models.OpenAIRequestMessageTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         tools: Optional[
             Union[
                 Iterable[models.OpenAIToolDefinition],
@@ -1285,7 +1263,6 @@ class Chat(BaseSDK):
         :param model: ID of the model to use. You can use provider:model format or just the model name with a default provider.
         :param messages: A list of messages comprising the conversation so far. At least one message is required.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param tools: A list of tools the model may call. Use this to provide function definitions the model can invoke.
         :param tool_choice: Controls which (if any) tool is called by the model. 'none' means the model will not call any tool. 'auto' means the model can pick. 'required' forces a tool call.
         :param stream: If set, partial message deltas will be sent as server-sent events. Note: This field is ignored by the streaming endpoint, used only by OpenAI-compatible client endpoints.
@@ -1322,7 +1299,6 @@ class Chat(BaseSDK):
 
         request = models.CreateChatCompletionStreamRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.OpenAIChatCompletionRequestParams(
                 model=model,
                 messages=utils.get_pydantic_model(

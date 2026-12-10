@@ -34,7 +34,6 @@ namespace MeetKai.MKA1
         /// <param name="cursor">Description not available.</param>
         /// <param name="limit">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListComputeSecretsResponse"/> response envelope when completed.</returns>
@@ -46,7 +45,6 @@ namespace MeetKai.MKA1
             string? cursor = null,
             long? limit = 50,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -59,7 +57,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ComputeSecretCreate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateComputeSecretResponse"/> response envelope when completed.</returns>
@@ -71,7 +68,6 @@ namespace MeetKai.MKA1
         public Task<CreateComputeSecretResponse> CreateComputeSecretAsync(
             ComputeSecretCreate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -84,7 +80,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteComputeSecretResponse"/> response envelope when completed.</returns>
@@ -96,7 +91,6 @@ namespace MeetKai.MKA1
         public Task<DeleteComputeSecretResponse> DeleteComputeSecretAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -109,7 +103,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetComputeSecretResponse"/> response envelope when completed.</returns>
@@ -121,7 +114,6 @@ namespace MeetKai.MKA1
         public Task<GetComputeSecretResponse> GetComputeSecretAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -136,7 +128,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="ComputeSecretRotate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RotateComputeSecretResponse"/> response envelope when completed.</returns>
@@ -149,7 +140,6 @@ namespace MeetKai.MKA1
             string id,
             ComputeSecretRotate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -177,7 +167,6 @@ namespace MeetKai.MKA1
         /// <param name="cursor">Description not available.</param>
         /// <param name="limit">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListComputeSecretsResponse"/> response envelope when completed.</returns>
@@ -189,7 +178,6 @@ namespace MeetKai.MKA1
             string? cursor = null,
             long? limit = 50,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -198,7 +186,6 @@ namespace MeetKai.MKA1
                 Cursor = cursor,
                 Limit = limit,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -362,7 +349,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ComputeSecretCreate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateComputeSecretResponse"/> response envelope when completed.</returns>
@@ -374,7 +360,6 @@ namespace MeetKai.MKA1
         public async Task<CreateComputeSecretResponse> CreateComputeSecretAsync(
             ComputeSecretCreate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -384,7 +369,6 @@ namespace MeetKai.MKA1
             var request = new CreateComputeSecretRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -554,7 +538,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteComputeSecretResponse"/> response envelope when completed.</returns>
@@ -566,7 +549,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteComputeSecretResponse> DeleteComputeSecretAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -576,7 +558,6 @@ namespace MeetKai.MKA1
             var request = new DeleteComputeSecretRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -722,7 +703,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetComputeSecretResponse"/> response envelope when completed.</returns>
@@ -734,7 +714,6 @@ namespace MeetKai.MKA1
         public async Task<GetComputeSecretResponse> GetComputeSecretAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -744,7 +723,6 @@ namespace MeetKai.MKA1
             var request = new GetComputeSecretRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -910,7 +888,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="ComputeSecretRotate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RotateComputeSecretResponse"/> response envelope when completed.</returns>
@@ -923,7 +900,6 @@ namespace MeetKai.MKA1
             string id,
             ComputeSecretRotate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -935,7 +911,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

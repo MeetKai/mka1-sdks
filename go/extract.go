@@ -35,10 +35,9 @@ func newExtract(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Extracts structured data from files using a custom inline JSON schema.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Extract) Extract(ctx context.Context, body operations.ExtractRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ExtractResponse, error) {
+func (s *Extract) Extract(ctx context.Context, body operations.ExtractRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExtractResponse, error) {
 	request := operations.ExtractRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -268,10 +267,9 @@ func (s *Extract) Extract(ctx context.Context, body operations.ExtractRequestBod
 // Creates and stores a reusable JSON Schema template for structured data extraction.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Extract) CreateSchema(ctx context.Context, body components.ExtractionSchema, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateExtractSchemaResponse, error) {
+func (s *Extract) CreateSchema(ctx context.Context, body components.ExtractionSchema, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateExtractSchemaResponse, error) {
 	request := operations.CreateExtractSchemaRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -501,11 +499,10 @@ func (s *Extract) CreateSchema(ctx context.Context, body components.ExtractionSc
 // Retrieve a stored extraction schema and its metadata.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Extract) GetSchema(ctx context.Context, schemaID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetExtractSchemaResponse, error) {
+func (s *Extract) GetSchema(ctx context.Context, schemaID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetExtractSchemaResponse, error) {
 	request := operations.GetExtractSchemaRequest{
 		SchemaID:    schemaID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -727,11 +724,10 @@ func (s *Extract) GetSchema(ctx context.Context, schemaID string, xOnBehalfOf *s
 // Update an existing extraction schema and its metadata.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Extract) UpdateSchema(ctx context.Context, schemaID string, body operations.UpdateExtractSchemaRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateExtractSchemaResponse, error) {
+func (s *Extract) UpdateSchema(ctx context.Context, schemaID string, body operations.UpdateExtractSchemaRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateExtractSchemaResponse, error) {
 	request := operations.UpdateExtractSchemaRequest{
 		SchemaID:    schemaID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -961,11 +957,10 @@ func (s *Extract) UpdateSchema(ctx context.Context, schemaID string, body operat
 // Remove a stored extraction schema.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Extract) DeleteSchema(ctx context.Context, schemaID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteExtractSchemaResponse, error) {
+func (s *Extract) DeleteSchema(ctx context.Context, schemaID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteExtractSchemaResponse, error) {
 	request := operations.DeleteExtractSchemaRequest{
 		SchemaID:    schemaID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1187,11 +1182,10 @@ func (s *Extract) DeleteSchema(ctx context.Context, schemaID string, xOnBehalfOf
 // Extracts structured data from files using a previously saved extraction schema template.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Extract) ExtractWithSchema(ctx context.Context, schemaID string, body operations.ExtractWithSchemaRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ExtractWithSchemaResponse, error) {
+func (s *Extract) ExtractWithSchema(ctx context.Context, schemaID string, body operations.ExtractWithSchemaRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExtractWithSchemaResponse, error) {
 	request := operations.ExtractWithSchemaRequest{
 		SchemaID:    schemaID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

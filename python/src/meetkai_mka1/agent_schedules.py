@@ -20,7 +20,6 @@ class AgentSchedules(BaseSDK):
         status: Optional[str] = None,
         deliver_to: Optional[models.ListAgentSchedulesDeliverTo] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -36,7 +35,6 @@ class AgentSchedules(BaseSDK):
         :param status: Only schedules with these statuses: a comma-separated list of active, paused and completed.
         :param deliver_to: chat: only schedules that reply in a chat.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -59,7 +57,6 @@ class AgentSchedules(BaseSDK):
             status=status,
             deliver_to=deliver_to,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -131,7 +128,6 @@ class AgentSchedules(BaseSDK):
         status: Optional[str] = None,
         deliver_to: Optional[models.ListAgentSchedulesDeliverTo] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -147,7 +143,6 @@ class AgentSchedules(BaseSDK):
         :param status: Only schedules with these statuses: a comma-separated list of active, paused and completed.
         :param deliver_to: chat: only schedules that reply in a chat.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -170,7 +165,6 @@ class AgentSchedules(BaseSDK):
             status=status,
             deliver_to=deliver_to,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -243,7 +237,6 @@ class AgentSchedules(BaseSDK):
             models.CreateAgentScheduleRequestInputUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         conversation: Optional[Any] = None,
         previous_response_id: Optional[str] = None,
@@ -270,7 +263,6 @@ class AgentSchedules(BaseSDK):
         :param schedule:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param conversation: Arbitrary JSON value.
         :param previous_response_id:
@@ -295,7 +287,6 @@ class AgentSchedules(BaseSDK):
         request = models.CreateAgentScheduleRequestRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateAgentScheduleRequest(
                 name=name,
                 schedule=utils.get_pydantic_model(schedule, models.AgentScheduleSpec),
@@ -389,7 +380,6 @@ class AgentSchedules(BaseSDK):
             models.CreateAgentScheduleRequestInputUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         conversation: Optional[Any] = None,
         previous_response_id: Optional[str] = None,
@@ -416,7 +406,6 @@ class AgentSchedules(BaseSDK):
         :param schedule:
         :param input:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param conversation: Arbitrary JSON value.
         :param previous_response_id:
@@ -441,7 +430,6 @@ class AgentSchedules(BaseSDK):
         request = models.CreateAgentScheduleRequestRequest(
             agent_id=agent_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateAgentScheduleRequest(
                 name=name,
                 schedule=utils.get_pydantic_model(schedule, models.AgentScheduleSpec),
@@ -531,7 +519,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -544,7 +531,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -564,7 +550,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -633,7 +618,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -646,7 +630,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -666,7 +649,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -735,7 +717,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: OptionalNullable[str] = UNSET,
         schedule: Optional[
             Union[models.AgentScheduleSpec, models.AgentScheduleSpecTypedDict]
@@ -767,7 +748,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param schedule:
         :param input:
@@ -794,7 +774,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateAgentScheduleRequest(
                 name=name,
                 schedule=utils.get_pydantic_model(
@@ -885,7 +864,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: OptionalNullable[str] = UNSET,
         schedule: Optional[
             Union[models.AgentScheduleSpec, models.AgentScheduleSpecTypedDict]
@@ -917,7 +895,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param schedule:
         :param input:
@@ -944,7 +921,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateAgentScheduleRequest(
                 name=name,
                 schedule=utils.get_pydantic_model(
@@ -1035,7 +1011,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1048,7 +1023,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1068,7 +1042,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1137,7 +1110,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1150,7 +1122,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1170,7 +1141,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1239,7 +1209,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1252,7 +1221,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1272,7 +1240,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1341,7 +1308,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1354,7 +1320,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1374,7 +1339,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1443,7 +1407,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1456,7 +1419,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1476,7 +1438,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1545,7 +1506,6 @@ class AgentSchedules(BaseSDK):
         agent_id: str,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1558,7 +1518,6 @@ class AgentSchedules(BaseSDK):
         :param agent_id:
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1578,7 +1537,6 @@ class AgentSchedules(BaseSDK):
             agent_id=agent_id,
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

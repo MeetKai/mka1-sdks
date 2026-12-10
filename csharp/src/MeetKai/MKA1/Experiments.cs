@@ -34,7 +34,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingExperimentsCreateRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsCreateResponse"/> response envelope when completed.</returns>
@@ -46,7 +45,6 @@ namespace MeetKai.MKA1
         public Task<TrackingExperimentsCreateResponse> CreateAsync(
             TrackingExperimentsCreateRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -60,7 +58,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingExperimentsSearchRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsSearchResponse"/> response envelope when completed.</returns>
@@ -72,7 +69,6 @@ namespace MeetKai.MKA1
         public Task<TrackingExperimentsSearchResponse> SearchAsync(
             TrackingExperimentsSearchRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -86,7 +82,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="experimentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsGetResponse"/> response envelope when completed.</returns>
@@ -98,7 +93,6 @@ namespace MeetKai.MKA1
         public Task<TrackingExperimentsGetResponse> GetAsync(
             string experimentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -112,7 +106,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="experimentName">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsGetByNameResponse"/> response envelope when completed.</returns>
@@ -124,7 +117,6 @@ namespace MeetKai.MKA1
         public Task<TrackingExperimentsGetByNameResponse> GetByNameAsync(
             string experimentName,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -138,7 +130,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingExperimentsDeleteRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsDeleteResponse"/> response envelope when completed.</returns>
@@ -150,7 +141,6 @@ namespace MeetKai.MKA1
         public Task<TrackingExperimentsDeleteResponse> DeleteAsync(
             TrackingExperimentsDeleteRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -178,7 +168,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingExperimentsCreateRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsCreateResponse"/> response envelope when completed.</returns>
@@ -190,7 +179,6 @@ namespace MeetKai.MKA1
         public async Task<TrackingExperimentsCreateResponse> CreateAsync(
             TrackingExperimentsCreateRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -200,7 +188,6 @@ namespace MeetKai.MKA1
             var request = new TrackingExperimentsCreateRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -346,7 +333,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingExperimentsSearchRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsSearchResponse"/> response envelope when completed.</returns>
@@ -358,7 +344,6 @@ namespace MeetKai.MKA1
         public async Task<TrackingExperimentsSearchResponse> SearchAsync(
             TrackingExperimentsSearchRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -368,7 +353,6 @@ namespace MeetKai.MKA1
             var request = new TrackingExperimentsSearchRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -514,7 +498,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="experimentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsGetResponse"/> response envelope when completed.</returns>
@@ -526,7 +509,6 @@ namespace MeetKai.MKA1
         public async Task<TrackingExperimentsGetResponse> GetAsync(
             string experimentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -536,7 +518,6 @@ namespace MeetKai.MKA1
             var request = new TrackingExperimentsGetRequest() {
                 ExperimentId = experimentId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -676,7 +657,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="experimentName">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsGetByNameResponse"/> response envelope when completed.</returns>
@@ -688,7 +668,6 @@ namespace MeetKai.MKA1
         public async Task<TrackingExperimentsGetByNameResponse> GetByNameAsync(
             string experimentName,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -698,7 +677,6 @@ namespace MeetKai.MKA1
             var request = new TrackingExperimentsGetByNameRequest() {
                 ExperimentName = experimentName,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -838,7 +816,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="TrackingExperimentsDeleteRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TrackingExperimentsDeleteResponse"/> response envelope when completed.</returns>
@@ -850,7 +827,6 @@ namespace MeetKai.MKA1
         public async Task<TrackingExperimentsDeleteResponse> DeleteAsync(
             TrackingExperimentsDeleteRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -860,7 +836,6 @@ namespace MeetKai.MKA1
             var request = new TrackingExperimentsDeleteRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

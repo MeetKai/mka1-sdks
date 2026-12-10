@@ -11,8 +11,6 @@ type TrackingRunsGetRequest struct {
 	RunID string `queryParam:"style=form,explode=true,name=run_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (t *TrackingRunsGetRequest) GetRunID() string {
@@ -27,13 +25,6 @@ func (t *TrackingRunsGetRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
-}
-
-func (t *TrackingRunsGetRequest) GetXAppID() *string {
-	if t == nil {
-		return nil
-	}
-	return t.XAppID
 }
 
 // TrackingRunsGetResponseBody - Success

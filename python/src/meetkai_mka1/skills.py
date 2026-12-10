@@ -14,7 +14,6 @@ class Skills(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         files: Optional[
             Union[
                 Iterable[models.CreateSkillFile],
@@ -33,7 +32,6 @@ class Skills(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param files: Skill files to upload (must include SKILL.md)
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -52,7 +50,6 @@ class Skills(BaseSDK):
 
         request = models.CreateSkillRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSkillRequestBody(
                 files=utils.get_pydantic_model(
                     files, Optional[List[models.CreateSkillFile]]
@@ -129,7 +126,6 @@ class Skills(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         files: Optional[
             Union[
                 Iterable[models.CreateSkillFile],
@@ -148,7 +144,6 @@ class Skills(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param files: Skill files to upload (must include SKILL.md)
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -167,7 +162,6 @@ class Skills(BaseSDK):
 
         request = models.CreateSkillRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSkillRequestBody(
                 files=utils.get_pydantic_model(
                     files, Optional[List[models.CreateSkillFile]]
@@ -247,7 +241,6 @@ class Skills(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListSkillsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -263,7 +256,6 @@ class Skills(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -284,7 +276,6 @@ class Skills(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -356,7 +347,6 @@ class Skills(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListSkillsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -372,7 +362,6 @@ class Skills(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -393,7 +382,6 @@ class Skills(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -463,7 +451,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -477,7 +464,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -496,7 +482,6 @@ class Skills(BaseSDK):
         request = models.GetSkillRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -566,7 +551,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -580,7 +564,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -599,7 +582,6 @@ class Skills(BaseSDK):
         request = models.GetSkillRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -670,7 +652,6 @@ class Skills(BaseSDK):
         skill_id: str,
         default_version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -685,7 +666,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param default_version: Version number to set as default
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -704,7 +684,6 @@ class Skills(BaseSDK):
         request = models.UpdateSkillRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SkillUpdateRequest(
                 default_version=default_version,
             ),
@@ -781,7 +760,6 @@ class Skills(BaseSDK):
         skill_id: str,
         default_version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -796,7 +774,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param default_version: Version number to set as default
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -815,7 +792,6 @@ class Skills(BaseSDK):
         request = models.UpdateSkillRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SkillUpdateRequest(
                 default_version=default_version,
             ),
@@ -891,7 +867,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -905,7 +880,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -924,7 +898,6 @@ class Skills(BaseSDK):
         request = models.DeleteSkillRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -994,7 +967,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1008,7 +980,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1027,7 +998,6 @@ class Skills(BaseSDK):
         request = models.DeleteSkillRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1097,7 +1067,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1111,7 +1080,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1130,7 +1098,6 @@ class Skills(BaseSDK):
         request = models.GetSkillContentRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1204,7 +1171,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1218,7 +1184,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1237,7 +1202,6 @@ class Skills(BaseSDK):
         request = models.GetSkillContentRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1311,7 +1275,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         files: Optional[
             Union[
                 Iterable[models.CreateSkillVersionFile],
@@ -1332,7 +1295,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param files: Skill version files to upload (must include SKILL.md)
         :param default: Set this version as the default
         :param retries: Override the default retry configuration for this method
@@ -1353,7 +1315,6 @@ class Skills(BaseSDK):
         request = models.CreateSkillVersionRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSkillVersionRequestBody(
                 files=utils.get_pydantic_model(
                     files, Optional[List[models.CreateSkillVersionFile]]
@@ -1436,7 +1397,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         files: Optional[
             Union[
                 Iterable[models.CreateSkillVersionFile],
@@ -1457,7 +1417,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param files: Skill version files to upload (must include SKILL.md)
         :param default: Set this version as the default
         :param retries: Override the default retry configuration for this method
@@ -1478,7 +1437,6 @@ class Skills(BaseSDK):
         request = models.CreateSkillVersionRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSkillVersionRequestBody(
                 files=utils.get_pydantic_model(
                     files, Optional[List[models.CreateSkillVersionFile]]
@@ -1564,7 +1522,6 @@ class Skills(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListSkillVersionsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1581,7 +1538,6 @@ class Skills(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1603,7 +1559,6 @@ class Skills(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1676,7 +1631,6 @@ class Skills(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListSkillVersionsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1693,7 +1647,6 @@ class Skills(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1715,7 +1668,6 @@ class Skills(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1786,7 +1738,6 @@ class Skills(BaseSDK):
         skill_id: str,
         version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1801,7 +1752,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1821,7 +1771,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1892,7 +1841,6 @@ class Skills(BaseSDK):
         skill_id: str,
         version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1907,7 +1855,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1927,7 +1874,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1998,7 +1944,6 @@ class Skills(BaseSDK):
         skill_id: str,
         version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2013,7 +1958,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2033,7 +1977,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2104,7 +2047,6 @@ class Skills(BaseSDK):
         skill_id: str,
         version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2119,7 +2061,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2139,7 +2080,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2210,7 +2150,6 @@ class Skills(BaseSDK):
         skill_id: str,
         version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2225,7 +2164,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2245,7 +2183,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2320,7 +2257,6 @@ class Skills(BaseSDK):
         skill_id: str,
         version: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2335,7 +2271,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2355,7 +2290,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2428,7 +2362,6 @@ class Skills(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2441,7 +2374,6 @@ class Skills(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2459,7 +2391,6 @@ class Skills(BaseSDK):
 
         request = models.ListPreconfiguredSkillsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2528,7 +2459,6 @@ class Skills(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2541,7 +2471,6 @@ class Skills(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2559,7 +2488,6 @@ class Skills(BaseSDK):
 
         request = models.ListPreconfiguredSkillsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2629,7 +2557,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2643,7 +2570,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2662,7 +2588,6 @@ class Skills(BaseSDK):
         request = models.ListSkillPermissionsRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2732,7 +2657,6 @@ class Skills(BaseSDK):
         *,
         skill_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2746,7 +2670,6 @@ class Skills(BaseSDK):
 
         :param skill_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2765,7 +2688,6 @@ class Skills(BaseSDK):
         request = models.ListSkillPermissionsRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2839,7 +2761,6 @@ class Skills(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2854,7 +2775,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2873,7 +2793,6 @@ class Skills(BaseSDK):
         request = models.CreateSkillPermissionRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -2957,7 +2876,6 @@ class Skills(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2972,7 +2890,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2991,7 +2908,6 @@ class Skills(BaseSDK):
         request = models.CreateSkillPermissionRequest(
             skill_id=skill_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -3072,7 +2988,6 @@ class Skills(BaseSDK):
         skill_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3087,7 +3002,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3107,7 +3021,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3178,7 +3091,6 @@ class Skills(BaseSDK):
         skill_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3193,7 +3105,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3213,7 +3124,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3284,7 +3194,6 @@ class Skills(BaseSDK):
         skill_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3299,7 +3208,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3319,7 +3227,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3390,7 +3297,6 @@ class Skills(BaseSDK):
         skill_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3405,7 +3311,6 @@ class Skills(BaseSDK):
         :param skill_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3425,7 +3330,6 @@ class Skills(BaseSDK):
             skill_id=skill_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

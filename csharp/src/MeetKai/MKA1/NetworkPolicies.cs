@@ -33,7 +33,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEffectiveNetworkPolicyResponse"/> response envelope when completed.</returns>
@@ -43,7 +42,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetEffectiveNetworkPolicyResponse> EffectiveAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -55,18 +53,23 @@ namespace MeetKai.MKA1
         /// Read the authenticated tenant policy; optional expected IDs reject workspace changes, never select tenancy.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetTenantNetworkPolicyRequest"/> parameter.</param>
+        /// <param name="scope">A <see cref="GetTenantNetworkPolicyScope"/> parameter.</param>
+        /// <param name="expectedOrganizationId">Description not available.</param>
+        /// <param name="expectedTeamId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTenantNetworkPolicyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetTenantNetworkPolicyResponse> GetAsync(
-            GetTenantNetworkPolicyRequest request,
+            GetTenantNetworkPolicyScope scope,
+            string? expectedOrganizationId = null,
+            string? expectedTeamId = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -122,7 +125,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEffectiveNetworkPolicyResponse"/> response envelope when completed.</returns>
@@ -132,14 +134,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetEffectiveNetworkPolicyResponse> EffectiveAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new GetEffectiveNetworkPolicyRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -277,23 +277,33 @@ namespace MeetKai.MKA1
         /// Read the authenticated tenant policy; optional expected IDs reject workspace changes, never select tenancy.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetTenantNetworkPolicyRequest"/> parameter.</param>
+        /// <param name="scope">A <see cref="GetTenantNetworkPolicyScope"/> parameter.</param>
+        /// <param name="expectedOrganizationId">Description not available.</param>
+        /// <param name="expectedTeamId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTenantNetworkPolicyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetTenantNetworkPolicyResponse> GetAsync(
-            GetTenantNetworkPolicyRequest request,
+            GetTenantNetworkPolicyScope scope,
+            string? expectedOrganizationId = null,
+            string? expectedTeamId = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            var request = new GetTenantNetworkPolicyRequest() {
+                Scope = scope,
+                ExpectedOrganizationId = expectedOrganizationId,
+                ExpectedTeamId = expectedTeamId,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/network-policy/{scope}", request, null);

@@ -33,7 +33,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="CreateScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -51,7 +50,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<CreateScopedApiKeyResponse> CreateAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             CreateScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -67,7 +65,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="teamId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListScopedApiKeysResponse"/> response envelope when completed.</returns>
@@ -86,7 +83,6 @@ namespace MeetKai.MKA1
             string? orgId = null,
             string? teamId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -99,7 +95,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="UpdateScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -117,7 +112,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateScopedApiKeyResponse> UpdateAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             UpdateScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -131,7 +125,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="RegenerateScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -149,7 +142,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<RegenerateScopedApiKeyResponse> RegenerateAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RegenerateScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -163,7 +155,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="DeleteScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -181,7 +172,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteScopedApiKeyResponse> DeleteAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             DeleteScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -196,7 +186,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ExchangeApiKeyTokenRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExchangeApiKeyTokenResponse"/> response envelope when completed.</returns>
@@ -215,7 +204,6 @@ namespace MeetKai.MKA1
         public Task<ExchangeApiKeyTokenResponse> ExchangeTokenAsync(
             ExchangeApiKeyTokenRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -242,7 +230,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="CreateScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -260,7 +247,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<CreateScopedApiKeyResponse> CreateAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             CreateScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -268,7 +254,6 @@ namespace MeetKai.MKA1
         {
             var request = new CreateScopedApiKeyRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 
@@ -591,7 +576,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="teamId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListScopedApiKeysResponse"/> response envelope when completed.</returns>
@@ -610,7 +594,6 @@ namespace MeetKai.MKA1
             string? orgId = null,
             string? teamId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -619,7 +602,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 TeamId = teamId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -933,7 +915,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="UpdateScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -951,7 +932,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateScopedApiKeyResponse> UpdateAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             UpdateScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -959,7 +939,6 @@ namespace MeetKai.MKA1
         {
             var request = new UpdateScopedApiKeyRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 
@@ -1280,7 +1259,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="RegenerateScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -1298,7 +1276,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<RegenerateScopedApiKeyResponse> RegenerateAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RegenerateScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -1306,7 +1283,6 @@ namespace MeetKai.MKA1
         {
             var request = new RegenerateScopedApiKeyRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 
@@ -1627,7 +1603,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="DeleteScopedApiKeyRequestBody"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -1645,7 +1620,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteScopedApiKeyResponse> DeleteAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             DeleteScopedApiKeyRequestBody? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -1653,7 +1627,6 @@ namespace MeetKai.MKA1
         {
             var request = new DeleteScopedApiKeyRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 
@@ -1975,7 +1948,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ExchangeApiKeyTokenRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExchangeApiKeyTokenResponse"/> response envelope when completed.</returns>
@@ -1994,7 +1966,6 @@ namespace MeetKai.MKA1
         public async Task<ExchangeApiKeyTokenResponse> ExchangeTokenAsync(
             ExchangeApiKeyTokenRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2004,7 +1975,6 @@ namespace MeetKai.MKA1
             var request = new ExchangeApiKeyTokenRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

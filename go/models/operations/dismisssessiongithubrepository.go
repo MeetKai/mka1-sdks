@@ -10,10 +10,8 @@ type DismissSessionGitHubRepositoryRequest struct {
 	SessionID    string `pathParam:"style=simple,explode=false,name=session_id"`
 	RepositoryID int64  `pathParam:"style=simple,explode=false,name=repository_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                                    `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.DismissSessionRepositoryRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                                    `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.DismissSessionRepositoryRequest `request:"mediaType=application/json"`
 }
 
 func (d *DismissSessionGitHubRepositoryRequest) GetSessionID() string {
@@ -35,13 +33,6 @@ func (d *DismissSessionGitHubRepositoryRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
-}
-
-func (d *DismissSessionGitHubRepositoryRequest) GetXAppID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.XAppID
 }
 
 func (d *DismissSessionGitHubRepositoryRequest) GetBody() components.DismissSessionRepositoryRequest {

@@ -34,7 +34,14 @@ func newComputeJobs(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hook
 // ListJobs - List jobs
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeJobs) ListJobs(ctx context.Context, request operations.ListJobsRequest, opts ...operations.Option) (*operations.ListJobsResponse, error) {
+func (s *ComputeJobs) ListJobs(ctx context.Context, state *components.ComputeResourceState, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListJobsResponse, error) {
+	request := operations.ListJobsRequest{
+		State:       state,
+		Cursor:      cursor,
+		Limit:       limit,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -272,11 +279,10 @@ func (s *ComputeJobs) ListJobs(ctx context.Context, request operations.ListJobsR
 // CreateJob - Create a job
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeJobs) CreateJob(ctx context.Context, idempotencyKey string, body components.ComputeJobCreate, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateJobResponse, error) {
+func (s *ComputeJobs) CreateJob(ctx context.Context, idempotencyKey string, body components.ComputeJobCreate, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateJobResponse, error) {
 	request := operations.CreateJobRequest{
 		IdempotencyKey: idempotencyKey,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -522,11 +528,10 @@ func (s *ComputeJobs) CreateJob(ctx context.Context, idempotencyKey string, body
 // GetJob - Get a job
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeJobs) GetJob(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetJobResponse, error) {
+func (s *ComputeJobs) GetJob(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetJobResponse, error) {
 	request := operations.GetJobRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1476,11 +1481,10 @@ func (s *ComputeJobs) ListJobLogs(ctx context.Context, request operations.ListJo
 // TerminateJob - Terminate a job
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeJobs) TerminateJob(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TerminateJobResponse, error) {
+func (s *ComputeJobs) TerminateJob(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TerminateJobResponse, error) {
 	request := operations.TerminateJobRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

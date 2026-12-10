@@ -34,7 +34,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ExtractRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExtractResponse"/> response envelope when completed.</returns>
@@ -46,7 +45,6 @@ namespace MeetKai.MKA1
         public Task<ExtractResponse> ExtractAsync(
             ExtractRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -60,7 +58,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ExtractionSchema"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -72,7 +69,6 @@ namespace MeetKai.MKA1
         public Task<CreateExtractSchemaResponse> CreateSchemaAsync(
             ExtractionSchema body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -86,7 +82,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="schemaId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -98,7 +93,6 @@ namespace MeetKai.MKA1
         public Task<GetExtractSchemaResponse> GetSchemaAsync(
             string schemaId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -113,7 +107,6 @@ namespace MeetKai.MKA1
         /// <param name="schemaId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateExtractSchemaRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -126,7 +119,6 @@ namespace MeetKai.MKA1
             string schemaId,
             UpdateExtractSchemaRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -140,7 +132,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="schemaId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -152,7 +143,6 @@ namespace MeetKai.MKA1
         public Task<DeleteExtractSchemaResponse> DeleteSchemaAsync(
             string schemaId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -167,7 +157,6 @@ namespace MeetKai.MKA1
         /// <param name="schemaId">Description not available.</param>
         /// <param name="body">A <see cref="ExtractWithSchemaRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExtractWithSchemaResponse"/> response envelope when completed.</returns>
@@ -180,7 +169,6 @@ namespace MeetKai.MKA1
             string schemaId,
             ExtractWithSchemaRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -208,7 +196,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ExtractRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExtractResponse"/> response envelope when completed.</returns>
@@ -220,7 +207,6 @@ namespace MeetKai.MKA1
         public async Task<ExtractResponse> ExtractAsync(
             ExtractRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -230,7 +216,6 @@ namespace MeetKai.MKA1
             var request = new ExtractRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -376,7 +361,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ExtractionSchema"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -388,7 +372,6 @@ namespace MeetKai.MKA1
         public async Task<CreateExtractSchemaResponse> CreateSchemaAsync(
             ExtractionSchema body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -398,7 +381,6 @@ namespace MeetKai.MKA1
             var request = new CreateExtractSchemaRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -544,7 +526,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="schemaId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -556,7 +537,6 @@ namespace MeetKai.MKA1
         public async Task<GetExtractSchemaResponse> GetSchemaAsync(
             string schemaId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -566,7 +546,6 @@ namespace MeetKai.MKA1
             var request = new GetExtractSchemaRequest() {
                 SchemaId = schemaId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -707,7 +686,6 @@ namespace MeetKai.MKA1
         /// <param name="schemaId">Description not available.</param>
         /// <param name="body">A <see cref="UpdateExtractSchemaRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -720,7 +698,6 @@ namespace MeetKai.MKA1
             string schemaId,
             UpdateExtractSchemaRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -732,7 +709,6 @@ namespace MeetKai.MKA1
                 SchemaId = schemaId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -878,7 +854,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="schemaId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteExtractSchemaResponse"/> response envelope when completed.</returns>
@@ -890,7 +865,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteExtractSchemaResponse> DeleteSchemaAsync(
             string schemaId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -900,7 +874,6 @@ namespace MeetKai.MKA1
             var request = new DeleteExtractSchemaRequest() {
                 SchemaId = schemaId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1041,7 +1014,6 @@ namespace MeetKai.MKA1
         /// <param name="schemaId">Description not available.</param>
         /// <param name="body">A <see cref="ExtractWithSchemaRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExtractWithSchemaResponse"/> response envelope when completed.</returns>
@@ -1054,7 +1026,6 @@ namespace MeetKai.MKA1
             string schemaId,
             ExtractWithSchemaRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1066,7 +1037,6 @@ namespace MeetKai.MKA1
                 SchemaId = schemaId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

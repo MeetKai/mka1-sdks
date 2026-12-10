@@ -34,7 +34,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreatePromptRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.CreatePromptResponse"/> response envelope when completed.</returns>
@@ -46,7 +45,6 @@ namespace MeetKai.MKA1
         public Task<Types.Requests.CreatePromptResponse> CreateAsync(
             Types.Components.CreatePromptRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -58,7 +56,10 @@ namespace MeetKai.MKA1
         /// Returns a paginated list of prompts owned by the authenticated user.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListPromptsRequest"/> parameter.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="order">Sort order by creation date.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ListPromptsResponse"/> response envelope when completed.</returns>
@@ -67,7 +68,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<Types.Requests.ListPromptsResponse> ListAsync(
-            ListPromptsRequest? request = null,
+            long? limit = 20,
+            string? after = null,
+            ListPromptsOrder? order = MeetKai.MKA1.Types.Requests.ListPromptsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -79,17 +83,23 @@ namespace MeetKai.MKA1
         /// Retrieves a prompt by its ID, including the active template. Pass `version` to get a specific version's template. Pass `variables` as a JSON-encoded map to render the template with substitutions.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetPromptRequest"/> parameter.</param>
+        /// <param name="id">Description not available.</param>
+        /// <param name="version">Description not available.</param>
+        /// <param name="variables">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.GetPromptResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<Types.Requests.GetPromptResponse> GetAsync(
-            GetPromptRequest request,
+            string id,
+            long? version = null,
+            string? variables = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -104,7 +114,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdatePromptRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.UpdatePromptResponse"/> response envelope when completed.</returns>
@@ -117,7 +126,6 @@ namespace MeetKai.MKA1
             string id,
             UpdatePromptRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -131,7 +139,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.DeletePromptResponse"/> response envelope when completed.</returns>
@@ -143,7 +150,6 @@ namespace MeetKai.MKA1
         public Task<Types.Requests.DeletePromptResponse> DeleteAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -158,7 +164,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="CreatePromptVersionRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreatePromptVersionResponse"/> response envelope when completed.</returns>
@@ -171,7 +176,6 @@ namespace MeetKai.MKA1
             string id,
             CreatePromptVersionRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -183,17 +187,23 @@ namespace MeetKai.MKA1
         /// Returns the version history of a prompt, ordered by version number.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListPromptVersionsRequest"/> parameter.</param>
+        /// <param name="id">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">Sort order by version number.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListPromptVersionsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListPromptVersionsResponse> ListVersionsAsync(
-            ListPromptVersionsRequest request,
+            string id,
+            long? limit = 20,
+            ListPromptVersionsOrder? order = MeetKai.MKA1.Types.Requests.ListPromptVersionsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -208,7 +218,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetPromptVersionResponse"/> response envelope when completed.</returns>
@@ -221,7 +230,6 @@ namespace MeetKai.MKA1
             string id,
             long version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -236,7 +244,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="RollbackPromptRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RollbackPromptResponse"/> response envelope when completed.</returns>
@@ -249,7 +256,6 @@ namespace MeetKai.MKA1
             string id,
             RollbackPromptRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -277,7 +283,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreatePromptRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.CreatePromptResponse"/> response envelope when completed.</returns>
@@ -289,7 +294,6 @@ namespace MeetKai.MKA1
         public async Task<Types.Requests.CreatePromptResponse> CreateAsync(
             Types.Components.CreatePromptRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -299,7 +303,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreatePromptRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -443,7 +446,10 @@ namespace MeetKai.MKA1
         /// Returns a paginated list of prompts owned by the authenticated user.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListPromptsRequest"/> parameter.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="order">Sort order by creation date.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ListPromptsResponse"/> response envelope when completed.</returns>
@@ -452,11 +458,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<Types.Requests.ListPromptsResponse> ListAsync(
-            ListPromptsRequest? request = null,
+            long? limit = 20,
+            string? after = null,
+            ListPromptsOrder? order = MeetKai.MKA1.Types.Requests.ListPromptsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListPromptsRequest() {
+                Limit = limit,
+                After = after,
+                Order = order,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/prompts", request, null);
 
@@ -592,22 +608,35 @@ namespace MeetKai.MKA1
         /// Retrieves a prompt by its ID, including the active template. Pass `version` to get a specific version's template. Pass `variables` as a JSON-encoded map to render the template with substitutions.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetPromptRequest"/> parameter.</param>
+        /// <param name="id">Description not available.</param>
+        /// <param name="version">Description not available.</param>
+        /// <param name="variables">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.GetPromptResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<Types.Requests.GetPromptResponse> GetAsync(
-            GetPromptRequest request,
+            string id,
+            long? version = null,
+            string? variables = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (id == null) throw new ArgumentNullException(nameof(id));
+
+            var request = new GetPromptRequest() {
+                Id = id,
+                Version = version,
+                Variables = variables,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/prompts/{id}", request, null);
@@ -747,7 +776,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="UpdatePromptRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.UpdatePromptResponse"/> response envelope when completed.</returns>
@@ -760,7 +788,6 @@ namespace MeetKai.MKA1
             string id,
             UpdatePromptRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -772,7 +799,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -918,7 +944,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.DeletePromptResponse"/> response envelope when completed.</returns>
@@ -930,7 +955,6 @@ namespace MeetKai.MKA1
         public async Task<Types.Requests.DeletePromptResponse> DeleteAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -940,7 +964,6 @@ namespace MeetKai.MKA1
             var request = new DeletePromptRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1081,7 +1104,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="CreatePromptVersionRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreatePromptVersionResponse"/> response envelope when completed.</returns>
@@ -1094,7 +1116,6 @@ namespace MeetKai.MKA1
             string id,
             CreatePromptVersionRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1106,7 +1127,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1250,22 +1270,35 @@ namespace MeetKai.MKA1
         /// Returns the version history of a prompt, ordered by version number.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListPromptVersionsRequest"/> parameter.</param>
+        /// <param name="id">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">Sort order by version number.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListPromptVersionsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListPromptVersionsResponse> ListVersionsAsync(
-            ListPromptVersionsRequest request,
+            string id,
+            long? limit = 20,
+            ListPromptVersionsOrder? order = MeetKai.MKA1.Types.Requests.ListPromptVersionsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (id == null) throw new ArgumentNullException(nameof(id));
+
+            var request = new ListPromptVersionsRequest() {
+                Id = id,
+                Limit = limit,
+                Order = order,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/prompts/{id}/versions", request, null);
@@ -1405,7 +1438,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetPromptVersionResponse"/> response envelope when completed.</returns>
@@ -1418,7 +1450,6 @@ namespace MeetKai.MKA1
             string id,
             long version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1429,7 +1460,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Version = version,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1570,7 +1600,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="body">A <see cref="RollbackPromptRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RollbackPromptResponse"/> response envelope when completed.</returns>
@@ -1583,7 +1612,6 @@ namespace MeetKai.MKA1
             string id,
             RollbackPromptRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1595,7 +1623,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

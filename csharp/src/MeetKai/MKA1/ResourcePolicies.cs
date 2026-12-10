@@ -32,18 +32,24 @@ namespace MeetKai.MKA1
         /// Read organization or team resource limits for standard sandbox sessions.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetTenantResourcePolicyRequest"/> parameter.</param>
+        /// <param name="scope">A <see cref="GetTenantResourcePolicyScope"/> parameter.</param>
+        /// <param name="expectedOrganizationId">Description not available.</param>
+        /// <param name="expectedTeamId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTenantResourcePolicyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="expectedOrganizationId"/> or <paramref name="expectedTeamId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetTenantResourcePolicyResponse> GetAsync(
-            GetTenantResourcePolicyRequest request,
+            GetTenantResourcePolicyScope scope,
+            string expectedOrganizationId,
+            string expectedTeamId,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -92,23 +98,37 @@ namespace MeetKai.MKA1
         /// Read organization or team resource limits for standard sandbox sessions.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetTenantResourcePolicyRequest"/> parameter.</param>
+        /// <param name="scope">A <see cref="GetTenantResourcePolicyScope"/> parameter.</param>
+        /// <param name="expectedOrganizationId">Description not available.</param>
+        /// <param name="expectedTeamId">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetTenantResourcePolicyResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="expectedOrganizationId"/> or <paramref name="expectedTeamId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="HTTPValidationError">Validation Error. Thrown when the API returns a 422 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetTenantResourcePolicyResponse> GetAsync(
-            GetTenantResourcePolicyRequest request,
+            GetTenantResourcePolicyScope scope,
+            string expectedOrganizationId,
+            string expectedTeamId,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (expectedOrganizationId == null) throw new ArgumentNullException(nameof(expectedOrganizationId));
+            if (expectedTeamId == null) throw new ArgumentNullException(nameof(expectedTeamId));
+
+            var request = new GetTenantResourcePolicyRequest() {
+                Scope = scope,
+                ExpectedOrganizationId = expectedOrganizationId,
+                ExpectedTeamId = expectedTeamId,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/sandbox/resource-policy/{scope}", request, null);

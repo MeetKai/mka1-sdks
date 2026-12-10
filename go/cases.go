@@ -35,7 +35,14 @@ func newCases(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 // Support cases visible to the caller, most recently updated first. Requires `read:support`.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cases) List(ctx context.Context, request operations.ListSupportCasesRequest, opts ...operations.Option) (*operations.ListSupportCasesResponse, error) {
+func (s *Cases) List(ctx context.Context, status *string, limit *int64, offset *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSupportCasesResponse, error) {
+	request := operations.ListSupportCasesRequest{
+		Status:      status,
+		Limit:       limit,
+		Offset:      offset,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -288,10 +295,9 @@ func (s *Cases) List(ctx context.Context, request operations.ListSupportCasesReq
 // Requires `write:support`.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cases) Create(ctx context.Context, body components.CreateSupportCaseRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSupportCaseResponse, error) {
+func (s *Cases) Create(ctx context.Context, body components.CreateSupportCaseRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSupportCaseResponse, error) {
 	request := operations.CreateSupportCaseRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -550,11 +556,10 @@ func (s *Cases) Create(ctx context.Context, body components.CreateSupportCaseReq
 // One support case with its timeline. Requires `read:support`.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cases) Get(ctx context.Context, caseID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSupportCaseResponse, error) {
+func (s *Cases) Get(ctx context.Context, caseID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSupportCaseResponse, error) {
 	request := operations.GetSupportCaseRequest{
 		CaseID:      caseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -805,11 +810,10 @@ func (s *Cases) Get(ctx context.Context, caseID string, xOnBehalfOf *string, xAp
 // Adds a comment. A comment on a case that is waiting on you or resolved reopens it. Requires `write:support`.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cases) Comment(ctx context.Context, caseID string, body components.SupportCaseCommentRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CommentOnSupportCaseResponse, error) {
+func (s *Cases) Comment(ctx context.Context, caseID string, body components.SupportCaseCommentRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CommentOnSupportCaseResponse, error) {
 	request := operations.CommentOnSupportCaseRequest{
 		CaseID:      caseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1070,11 +1074,10 @@ func (s *Cases) Comment(ctx context.Context, caseID string, body components.Supp
 // Marks the case resolved, with an optional closing comment. Requires `write:support`.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Cases) Resolve(ctx context.Context, caseID string, xOnBehalfOf *string, xAppID *string, body *components.SupportCaseResolveRequest, opts ...operations.Option) (*operations.ResolveSupportCaseResponse, error) {
+func (s *Cases) Resolve(ctx context.Context, caseID string, xOnBehalfOf *string, body *components.SupportCaseResolveRequest, opts ...operations.Option) (*operations.ResolveSupportCaseResponse, error) {
 	request := operations.ResolveSupportCaseRequest{
 		CaseID:      caseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

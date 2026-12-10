@@ -109,10 +109,8 @@ type DecideAgentRunMcpApprovalRequest struct {
 	AgentID string `pathParam:"style=simple,explode=false,name=agent_id"`
 	RunID   string `pathParam:"style=simple,explode=false,name=run_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                              `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   DecideAgentRunMcpApprovalRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                              `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        DecideAgentRunMcpApprovalRequestBody `request:"mediaType=application/json"`
 }
 
 func (d *DecideAgentRunMcpApprovalRequest) GetAgentID() string {
@@ -134,13 +132,6 @@ func (d *DecideAgentRunMcpApprovalRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
-}
-
-func (d *DecideAgentRunMcpApprovalRequest) GetXAppID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.XAppID
 }
 
 func (d *DecideAgentRunMcpApprovalRequest) GetBody() DecideAgentRunMcpApprovalRequestBody {

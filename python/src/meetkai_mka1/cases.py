@@ -16,7 +16,6 @@ class Cases(BaseSDK):
         limit: Optional[int] = 20,
         offset: Optional[int] = 0,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -32,7 +31,6 @@ class Cases(BaseSDK):
         :param limit: Maximum number of items to return.
         :param offset: Number of items to skip.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -53,7 +51,6 @@ class Cases(BaseSDK):
             limit=limit,
             offset=offset,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -131,7 +128,6 @@ class Cases(BaseSDK):
         limit: Optional[int] = 20,
         offset: Optional[int] = 0,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -147,7 +143,6 @@ class Cases(BaseSDK):
         :param limit: Maximum number of items to return.
         :param offset: Number of items to skip.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -168,7 +163,6 @@ class Cases(BaseSDK):
             limit=limit,
             offset=offset,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -245,7 +239,6 @@ class Cases(BaseSDK):
         subject: str,
         description: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         severity: Optional[models.SupportCaseSeverity] = None,
         component: OptionalNullable[models.StatusComponentID] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -262,7 +255,6 @@ class Cases(BaseSDK):
         :param subject:
         :param description:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param severity:
         :param component:
         :param retries: Override the default retry configuration for this method
@@ -282,7 +274,6 @@ class Cases(BaseSDK):
 
         request = models.CreateSupportCaseRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSupportCaseRequest(
                 subject=subject,
                 description=description,
@@ -368,7 +359,6 @@ class Cases(BaseSDK):
         subject: str,
         description: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         severity: Optional[models.SupportCaseSeverity] = None,
         component: OptionalNullable[models.StatusComponentID] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -385,7 +375,6 @@ class Cases(BaseSDK):
         :param subject:
         :param description:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param severity:
         :param component:
         :param retries: Override the default retry configuration for this method
@@ -405,7 +394,6 @@ class Cases(BaseSDK):
 
         request = models.CreateSupportCaseRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSupportCaseRequest(
                 subject=subject,
                 description=description,
@@ -490,7 +478,6 @@ class Cases(BaseSDK):
         *,
         case_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -504,7 +491,6 @@ class Cases(BaseSDK):
 
         :param case_id: The support case id.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -523,7 +509,6 @@ class Cases(BaseSDK):
         request = models.GetSupportCaseRequest(
             case_id=case_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -599,7 +584,6 @@ class Cases(BaseSDK):
         *,
         case_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -613,7 +597,6 @@ class Cases(BaseSDK):
 
         :param case_id: The support case id.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -632,7 +615,6 @@ class Cases(BaseSDK):
         request = models.GetSupportCaseRequest(
             case_id=case_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -709,7 +691,6 @@ class Cases(BaseSDK):
         case_id: str,
         body: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -724,7 +705,6 @@ class Cases(BaseSDK):
         :param case_id: The support case id.
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -743,7 +723,6 @@ class Cases(BaseSDK):
         request = models.CommentOnSupportCaseRequest(
             case_id=case_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SupportCaseCommentRequest(
                 body=body,
             ),
@@ -828,7 +807,6 @@ class Cases(BaseSDK):
         case_id: str,
         body: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -843,7 +821,6 @@ class Cases(BaseSDK):
         :param case_id: The support case id.
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -862,7 +839,6 @@ class Cases(BaseSDK):
         request = models.CommentOnSupportCaseRequest(
             case_id=case_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SupportCaseCommentRequest(
                 body=body,
             ),
@@ -946,7 +922,6 @@ class Cases(BaseSDK):
         *,
         case_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -961,7 +936,6 @@ class Cases(BaseSDK):
 
         :param case_id: The support case id.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -981,7 +955,6 @@ class Cases(BaseSDK):
         request = models.ResolveSupportCaseRequest(
             case_id=case_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SupportCaseResolveRequest(
                 body=body,
             ),
@@ -1069,7 +1042,6 @@ class Cases(BaseSDK):
         *,
         case_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1084,7 +1056,6 @@ class Cases(BaseSDK):
 
         :param case_id: The support case id.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1104,7 +1075,6 @@ class Cases(BaseSDK):
         request = models.ResolveSupportCaseRequest(
             case_id=case_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SupportCaseResolveRequest(
                 body=body,
             ),

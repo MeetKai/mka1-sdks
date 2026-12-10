@@ -12,8 +12,6 @@ type GetAgentScheduleRequest struct {
 	ScheduleID string `pathParam:"style=simple,explode=false,name=schedule_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetAgentScheduleRequest) GetAgentID() string {
@@ -35,13 +33,6 @@ func (g *GetAgentScheduleRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetAgentScheduleRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 type GetAgentScheduleResponse struct {

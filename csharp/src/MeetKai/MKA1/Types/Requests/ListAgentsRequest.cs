@@ -37,11 +37,5 @@ namespace MeetKai.MKA1.Types.Requests
 
         [SpeakeasyMetadata("queryParam:style=form,explode=true,name=order")]
         public ListAgentsOrder? Order { get; set; } = MeetKai.MKA1.Types.Requests.ListAgentsOrder.Desc;
-
-        /// <summary>
-        /// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-        /// </summary>
-        [SpeakeasyMetadata("header:style=simple,explode=false,name=X-App-ID")]
-        public string? XAppID { get; set; }
     }
 }

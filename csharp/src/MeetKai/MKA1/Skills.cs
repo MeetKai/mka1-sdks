@@ -34,7 +34,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateSkillRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSkillResponse"/> response envelope when completed.</returns>
@@ -46,7 +45,6 @@ namespace MeetKai.MKA1
         public Task<CreateSkillResponse> CreateAsync(
             CreateSkillRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -58,7 +56,10 @@ namespace MeetKai.MKA1
         /// Returns a paginated list of skills.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListSkillsRequest"/> parameter.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListSkillsOrder"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSkillsResponse"/> response envelope when completed.</returns>
@@ -67,7 +68,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListSkillsResponse> ListAsync(
-            ListSkillsRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            ListSkillsOrder? order = MeetKai.MKA1.Types.Requests.ListSkillsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -81,7 +85,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillResponse"/> response envelope when completed.</returns>
@@ -93,7 +96,6 @@ namespace MeetKai.MKA1
         public Task<GetSkillResponse> GetAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -108,7 +110,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="body">A <see cref="SkillUpdateRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateSkillResponse"/> response envelope when completed.</returns>
@@ -121,7 +122,6 @@ namespace MeetKai.MKA1
             string skillId,
             SkillUpdateRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -135,7 +135,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSkillResponse"/> response envelope when completed.</returns>
@@ -147,7 +146,6 @@ namespace MeetKai.MKA1
         public Task<DeleteSkillResponse> DeleteAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -161,7 +159,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillContentResponse"/> response envelope when completed.</returns>
@@ -173,7 +170,6 @@ namespace MeetKai.MKA1
         public Task<GetSkillContentResponse> ContentAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -188,7 +184,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="body">A <see cref="CreateSkillVersionRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSkillVersionResponse"/> response envelope when completed.</returns>
@@ -201,7 +196,6 @@ namespace MeetKai.MKA1
             string skillId,
             CreateSkillVersionRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -238,7 +232,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillVersionResponse"/> response envelope when completed.</returns>
@@ -251,7 +244,6 @@ namespace MeetKai.MKA1
             string skillId,
             string version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -266,7 +258,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSkillVersionResponse"/> response envelope when completed.</returns>
@@ -279,7 +270,6 @@ namespace MeetKai.MKA1
             string skillId,
             string version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -294,7 +284,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillVersionContentResponse"/> response envelope when completed.</returns>
@@ -307,7 +296,6 @@ namespace MeetKai.MKA1
             string skillId,
             string version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -320,7 +308,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListPreconfiguredSkillsResponse"/> response envelope when completed.</returns>
@@ -330,7 +317,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListPreconfiguredSkillsResponse> ListPreconfiguredAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -344,7 +330,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSkillPermissionsResponse"/> response envelope when completed.</returns>
@@ -356,7 +341,6 @@ namespace MeetKai.MKA1
         public Task<ListSkillPermissionsResponse> ListPermissionsAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -371,7 +355,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSkillPermissionResponse"/> response envelope when completed.</returns>
@@ -384,7 +367,6 @@ namespace MeetKai.MKA1
             string skillId,
             CreateResourcePermissionRequestUnion body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -399,7 +381,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillPermissionResponse"/> response envelope when completed.</returns>
@@ -412,7 +393,6 @@ namespace MeetKai.MKA1
             string skillId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -427,7 +407,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSkillPermissionResponse"/> response envelope when completed.</returns>
@@ -440,7 +419,6 @@ namespace MeetKai.MKA1
             string skillId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -468,7 +446,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateSkillRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSkillResponse"/> response envelope when completed.</returns>
@@ -480,7 +457,6 @@ namespace MeetKai.MKA1
         public async Task<CreateSkillResponse> CreateAsync(
             CreateSkillRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -490,7 +466,6 @@ namespace MeetKai.MKA1
             var request = new CreateSkillRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -634,7 +609,10 @@ namespace MeetKai.MKA1
         /// Returns a paginated list of skills.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListSkillsRequest"/> parameter.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListSkillsOrder"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSkillsResponse"/> response envelope when completed.</returns>
@@ -643,11 +621,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListSkillsResponse> ListAsync(
-            ListSkillsRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            ListSkillsOrder? order = MeetKai.MKA1.Types.Requests.ListSkillsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListSkillsRequest() {
+                After = after,
+                Limit = limit,
+                Order = order,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/skills", request, null);
 
@@ -785,7 +773,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillResponse"/> response envelope when completed.</returns>
@@ -797,7 +784,6 @@ namespace MeetKai.MKA1
         public async Task<GetSkillResponse> GetAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -807,7 +793,6 @@ namespace MeetKai.MKA1
             var request = new GetSkillRequest() {
                 SkillId = skillId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -948,7 +933,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="body">A <see cref="SkillUpdateRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateSkillResponse"/> response envelope when completed.</returns>
@@ -961,7 +945,6 @@ namespace MeetKai.MKA1
             string skillId,
             SkillUpdateRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -973,7 +956,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1119,7 +1101,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSkillResponse"/> response envelope when completed.</returns>
@@ -1131,7 +1112,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteSkillResponse> DeleteAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1141,7 +1121,6 @@ namespace MeetKai.MKA1
             var request = new DeleteSkillRequest() {
                 SkillId = skillId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1281,7 +1260,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillContentResponse"/> response envelope when completed.</returns>
@@ -1293,7 +1271,6 @@ namespace MeetKai.MKA1
         public async Task<GetSkillContentResponse> ContentAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1303,7 +1280,6 @@ namespace MeetKai.MKA1
             var request = new GetSkillContentRequest() {
                 SkillId = skillId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1433,7 +1409,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="body">A <see cref="CreateSkillVersionRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSkillVersionResponse"/> response envelope when completed.</returns>
@@ -1446,7 +1421,6 @@ namespace MeetKai.MKA1
             string skillId,
             CreateSkillVersionRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1458,7 +1432,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1757,7 +1730,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillVersionResponse"/> response envelope when completed.</returns>
@@ -1770,7 +1742,6 @@ namespace MeetKai.MKA1
             string skillId,
             string version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1782,7 +1753,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 Version = version,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1923,7 +1893,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSkillVersionResponse"/> response envelope when completed.</returns>
@@ -1936,7 +1905,6 @@ namespace MeetKai.MKA1
             string skillId,
             string version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1948,7 +1916,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 Version = version,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2089,7 +2056,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillVersionContentResponse"/> response envelope when completed.</returns>
@@ -2102,7 +2068,6 @@ namespace MeetKai.MKA1
             string skillId,
             string version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2114,7 +2079,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 Version = version,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2242,7 +2206,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListPreconfiguredSkillsResponse"/> response envelope when completed.</returns>
@@ -2252,14 +2215,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListPreconfiguredSkillsResponse> ListPreconfiguredAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListPreconfiguredSkillsRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2399,7 +2360,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSkillPermissionsResponse"/> response envelope when completed.</returns>
@@ -2411,7 +2371,6 @@ namespace MeetKai.MKA1
         public async Task<ListSkillPermissionsResponse> ListPermissionsAsync(
             string skillId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2421,7 +2380,6 @@ namespace MeetKai.MKA1
             var request = new ListSkillPermissionsRequest() {
                 SkillId = skillId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2562,7 +2520,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSkillPermissionResponse"/> response envelope when completed.</returns>
@@ -2575,7 +2532,6 @@ namespace MeetKai.MKA1
             string skillId,
             CreateResourcePermissionRequestUnion body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2587,7 +2543,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2734,7 +2689,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSkillPermissionResponse"/> response envelope when completed.</returns>
@@ -2747,7 +2701,6 @@ namespace MeetKai.MKA1
             string skillId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2759,7 +2712,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 UserId = userId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2900,7 +2852,6 @@ namespace MeetKai.MKA1
         /// <param name="skillId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteSkillPermissionResponse"/> response envelope when completed.</returns>
@@ -2913,7 +2864,6 @@ namespace MeetKai.MKA1
             string skillId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2925,7 +2875,6 @@ namespace MeetKai.MKA1
                 SkillId = skillId,
                 UserId = userId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

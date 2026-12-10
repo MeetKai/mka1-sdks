@@ -31,7 +31,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListServicesRequest"/> parameter.</param>
+        /// <param name="state">A <see cref="ComputeResourceState"/> parameter.</param>
+        /// <param name="cursor">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListServicesResponse"/> response envelope when completed.</returns>
@@ -40,7 +43,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListServicesResponse> ListServicesAsync(
-            ListServicesRequest? request = null,
+            ComputeResourceState? state = null,
+            string? cursor = null,
+            long? limit = 50,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -54,7 +60,6 @@ namespace MeetKai.MKA1
         /// <param name="idempotencyKey">Description not available.</param>
         /// <param name="body">A <see cref="ComputeResourceCreate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateServiceResponse"/> response envelope when completed.</returns>
@@ -67,7 +72,6 @@ namespace MeetKai.MKA1
             string idempotencyKey,
             ComputeResourceCreate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -80,7 +84,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetServiceResponse"/> response envelope when completed.</returns>
@@ -92,7 +95,6 @@ namespace MeetKai.MKA1
         public Task<GetServiceResponse> GetServiceAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -189,7 +191,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TerminateServiceResponse"/> response envelope when completed.</returns>
@@ -201,7 +202,6 @@ namespace MeetKai.MKA1
         public Task<TerminateServiceResponse> TerminateServiceAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -226,7 +226,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListServicesRequest"/> parameter.</param>
+        /// <param name="state">A <see cref="ComputeResourceState"/> parameter.</param>
+        /// <param name="cursor">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListServicesResponse"/> response envelope when completed.</returns>
@@ -235,11 +238,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListServicesResponse> ListServicesAsync(
-            ListServicesRequest? request = null,
+            ComputeResourceState? state = null,
+            string? cursor = null,
+            long? limit = 50,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListServicesRequest() {
+                State = state,
+                Cursor = cursor,
+                Limit = limit,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/compute/services", request, null);
 
@@ -402,7 +415,6 @@ namespace MeetKai.MKA1
         /// <param name="idempotencyKey">Description not available.</param>
         /// <param name="body">A <see cref="ComputeResourceCreate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateServiceResponse"/> response envelope when completed.</returns>
@@ -415,7 +427,6 @@ namespace MeetKai.MKA1
             string idempotencyKey,
             ComputeResourceCreate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -427,7 +438,6 @@ namespace MeetKai.MKA1
                 IdempotencyKey = idempotencyKey,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -597,7 +607,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetServiceResponse"/> response envelope when completed.</returns>
@@ -609,7 +618,6 @@ namespace MeetKai.MKA1
         public async Task<GetServiceResponse> GetServiceAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -619,7 +627,6 @@ namespace MeetKai.MKA1
             var request = new GetServiceRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1494,7 +1501,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TerminateServiceResponse"/> response envelope when completed.</returns>
@@ -1506,7 +1512,6 @@ namespace MeetKai.MKA1
         public async Task<TerminateServiceResponse> TerminateServiceAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1516,7 +1521,6 @@ namespace MeetKai.MKA1
             var request = new TerminateServiceRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

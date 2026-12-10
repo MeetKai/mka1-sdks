@@ -134,7 +134,7 @@ func main() {
 
 	res, err := s.Auth.Orgs.AddMember(ctx, operations.AddOrgMemberSecurity{}, "<id>", operations.AddOrgMemberRequestBody{
 		Email: "Juwan_Gleichner@gmail.com",
-	}, nil, nil)
+	}, nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -1115,7 +1115,7 @@ func main() {
 		Input: mka1.Pointer(components.CreateResponsesCreateRequestInputStr(
 			"What is the capital of France?",
 		)),
-	}, nil, nil)
+	}, nil)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -1258,7 +1258,7 @@ func main() {
 		mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
 	)
 
-	res, err := s.Llm.Files.Content(ctx, "file-abc123", nil, nil)
+	res, err := s.Llm.Files.Content(ctx, "file-abc123", nil)
 	if err != nil {
 
 		var e *apierrors.GetFileContentBadRequestError

@@ -15,7 +15,6 @@ class Batches(BaseSDK):
         input_file_id: str,
         endpoint: models.BatchEndpoint,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: OptionalNullable[Mapping[str, str]] = UNSET,
         max_concurrency: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -32,7 +31,6 @@ class Batches(BaseSDK):
         :param input_file_id:
         :param endpoint:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata:
         :param max_concurrency: How many lines may be in flight at once, up to the gateway's ceiling (BATCH_MAX_LINE_CONCURRENCY). Defaults to the gateway's BATCH_DEFAULT_LINE_CONCURRENCY. A model's rate limits are respected before this: a line waits for its model's window rather than exceeding it.
         :param retries: Override the default retry configuration for this method
@@ -52,7 +50,6 @@ class Batches(BaseSDK):
 
         request = models.CreateBatchRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateBatchRequest(
                 input_file_id=input_file_id,
                 endpoint=endpoint,
@@ -132,7 +129,6 @@ class Batches(BaseSDK):
         input_file_id: str,
         endpoint: models.BatchEndpoint,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: OptionalNullable[Mapping[str, str]] = UNSET,
         max_concurrency: Optional[int] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -149,7 +145,6 @@ class Batches(BaseSDK):
         :param input_file_id:
         :param endpoint:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata:
         :param max_concurrency: How many lines may be in flight at once, up to the gateway's ceiling (BATCH_MAX_LINE_CONCURRENCY). Defaults to the gateway's BATCH_DEFAULT_LINE_CONCURRENCY. A model's rate limits are respected before this: a line waits for its model's window rather than exceeding it.
         :param retries: Override the default retry configuration for this method
@@ -169,7 +164,6 @@ class Batches(BaseSDK):
 
         request = models.CreateBatchRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateBatchRequest(
                 input_file_id=input_file_id,
                 endpoint=endpoint,
@@ -249,7 +243,6 @@ class Batches(BaseSDK):
         after: Optional[str] = None,
         limit: Optional[int] = 20,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -264,7 +257,6 @@ class Batches(BaseSDK):
         :param after:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -284,7 +276,6 @@ class Batches(BaseSDK):
             after=after,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -355,7 +346,6 @@ class Batches(BaseSDK):
         after: Optional[str] = None,
         limit: Optional[int] = 20,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -370,7 +360,6 @@ class Batches(BaseSDK):
         :param after:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -390,7 +379,6 @@ class Batches(BaseSDK):
             after=after,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -460,7 +448,6 @@ class Batches(BaseSDK):
         *,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -474,7 +461,6 @@ class Batches(BaseSDK):
 
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -493,7 +479,6 @@ class Batches(BaseSDK):
         request = models.GetBatchRequest(
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -563,7 +548,6 @@ class Batches(BaseSDK):
         *,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -577,7 +561,6 @@ class Batches(BaseSDK):
 
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -596,7 +579,6 @@ class Batches(BaseSDK):
         request = models.GetBatchRequest(
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -666,7 +648,6 @@ class Batches(BaseSDK):
         *,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -680,7 +661,6 @@ class Batches(BaseSDK):
 
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -699,7 +679,6 @@ class Batches(BaseSDK):
         request = models.CancelBatchRequest(
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -769,7 +748,6 @@ class Batches(BaseSDK):
         *,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -783,7 +761,6 @@ class Batches(BaseSDK):
 
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -802,7 +779,6 @@ class Batches(BaseSDK):
         request = models.CancelBatchRequest(
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

@@ -34,10 +34,9 @@ func newFlagsProjects(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *ho
 // List projects
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsProjects) List(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListFeatureFlagProjectsResponse, error) {
+func (s *FlagsProjects) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFeatureFlagProjectsResponse, error) {
 	request := operations.ListFeatureFlagProjectsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -285,10 +284,9 @@ func (s *FlagsProjects) List(ctx context.Context, xOnBehalfOf *string, xAppID *s
 // Create a project
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsProjects) Create(ctx context.Context, body components.FeatureFlagProjectCreateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateFeatureFlagProjectResponse, error) {
+func (s *FlagsProjects) Create(ctx context.Context, body components.FeatureFlagProjectCreateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateFeatureFlagProjectResponse, error) {
 	request := operations.CreateFeatureFlagProjectRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -549,11 +547,10 @@ func (s *FlagsProjects) Create(ctx context.Context, body components.FeatureFlagP
 // Default cannot be deleted. Move or delete every flag before deleting another project.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsProjects) Delete(ctx context.Context, project string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteFeatureFlagProjectResponse, error) {
+func (s *FlagsProjects) Delete(ctx context.Context, project string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteFeatureFlagProjectResponse, error) {
 	request := operations.DeleteFeatureFlagProjectRequest{
 		Project:     project,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -786,11 +783,10 @@ func (s *FlagsProjects) Delete(ctx context.Context, project string, xOnBehalfOf 
 // Get a project
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsProjects) Get(ctx context.Context, project string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFeatureFlagProjectResponse, error) {
+func (s *FlagsProjects) Get(ctx context.Context, project string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFeatureFlagProjectResponse, error) {
 	request := operations.GetFeatureFlagProjectRequest{
 		Project:     project,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1040,11 +1036,10 @@ func (s *FlagsProjects) Get(ctx context.Context, project string, xOnBehalfOf *st
 // Update - Rename a project
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsProjects) Update(ctx context.Context, project string, body components.FeatureFlagProjectUpdateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateFeatureFlagProjectResponse, error) {
+func (s *FlagsProjects) Update(ctx context.Context, project string, body components.FeatureFlagProjectUpdateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateFeatureFlagProjectResponse, error) {
 	request := operations.UpdateFeatureFlagProjectRequest{
 		Project:     project,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

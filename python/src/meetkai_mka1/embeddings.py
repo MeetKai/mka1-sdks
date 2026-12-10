@@ -13,7 +13,6 @@ class Embeddings(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -26,7 +25,6 @@ class Embeddings(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -44,7 +42,6 @@ class Embeddings(BaseSDK):
 
         request = models.ListEmbeddingModelsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -113,7 +110,6 @@ class Embeddings(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -126,7 +122,6 @@ class Embeddings(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -144,7 +139,6 @@ class Embeddings(BaseSDK):
 
         request = models.ListEmbeddingModelsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -217,7 +211,6 @@ class Embeddings(BaseSDK):
         ],
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         dimensions: Optional[int] = None,
         encoding_format: Optional[models.EncodingFormat] = "float",
         user: Optional[str] = None,
@@ -235,7 +228,6 @@ class Embeddings(BaseSDK):
         :param input: The input text or array of texts to generate embeddings for. Can be a single string or an array of strings. Note: batch size and input length limits vary by model. See GET /embeddings/models for model-specific limits.
         :param model: ID of the model to use for generating embeddings. Use provider:model format. See GET /embeddings/models for available models and their limits.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param dimensions: The number of dimensions the resulting output embeddings should have. Ignored for a model with a fixed size, which always returns that size. For a model with a range it must lie within the range (`embedding_dimension_range` on `GET /models/{model_id}`), or the request fails with 400.
         :param encoding_format: The format to return the embeddings in. Can be either 'float' (array of numbers) or 'base64' (base64-encoded binary).
         :param user: A unique identifier representing your end-user.
@@ -256,7 +248,6 @@ class Embeddings(BaseSDK):
 
         request = models.EmbedRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.EmbeddingsRequest(
                 input=utils.unmarshal(input, models.EmbeddingsRequestInput),
                 model=model,
@@ -339,7 +330,6 @@ class Embeddings(BaseSDK):
         ],
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         dimensions: Optional[int] = None,
         encoding_format: Optional[models.EncodingFormat] = "float",
         user: Optional[str] = None,
@@ -357,7 +347,6 @@ class Embeddings(BaseSDK):
         :param input: The input text or array of texts to generate embeddings for. Can be a single string or an array of strings. Note: batch size and input length limits vary by model. See GET /embeddings/models for model-specific limits.
         :param model: ID of the model to use for generating embeddings. Use provider:model format. See GET /embeddings/models for available models and their limits.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param dimensions: The number of dimensions the resulting output embeddings should have. Ignored for a model with a fixed size, which always returns that size. For a model with a range it must lie within the range (`embedding_dimension_range` on `GET /models/{model_id}`), or the request fails with 400.
         :param encoding_format: The format to return the embeddings in. Can be either 'float' (array of numbers) or 'base64' (base64-encoded binary).
         :param user: A unique identifier representing your end-user.
@@ -378,7 +367,6 @@ class Embeddings(BaseSDK):
 
         request = models.EmbedRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.EmbeddingsRequest(
                 input=utils.unmarshal(input, models.EmbeddingsRequestInput),
                 model=model,

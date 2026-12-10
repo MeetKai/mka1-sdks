@@ -14,7 +14,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.CreateClusterInviteRequestBody,
@@ -33,7 +32,6 @@ class Cluster(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -52,7 +50,6 @@ class Cluster(BaseSDK):
 
         request = models.CreateClusterInviteRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.CreateClusterInviteRequestBody]
             ),
@@ -163,7 +160,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.CreateClusterInviteRequestBody,
@@ -182,7 +178,6 @@ class Cluster(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -201,7 +196,6 @@ class Cluster(BaseSDK):
 
         request = models.CreateClusterInviteRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.CreateClusterInviteRequestBody]
             ),
@@ -312,7 +306,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -323,7 +316,6 @@ class Cluster(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -341,7 +333,6 @@ class Cluster(BaseSDK):
 
         request = models.ListClusterInvitesRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -440,7 +431,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -451,7 +441,6 @@ class Cluster(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -469,7 +458,6 @@ class Cluster(BaseSDK):
 
         request = models.ListClusterInvitesRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -569,7 +557,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         expires_at: Optional[datetime] = None,
         model_ids: Optional[Iterable[str]] = None,
         seed_quota: Optional[
@@ -611,7 +598,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_at:
         :param model_ids: Model IDs are trimmed and deduplicated before validation; at most 500 unique IDs are allowed.
         :param seed_quota: API request quota to apply when the invitation is accepted. All fields are required when seedQuota is supplied. Enabling requires non-null period and max; when disabled, period and max must either both be null or both be valid.
@@ -637,7 +623,6 @@ class Cluster(BaseSDK):
         request = models.UpdateClusterInviteRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateClusterInviteRequestBody(
                 expires_at=expires_at,
                 model_ids=utils.unmarshal(model_ids, Optional[List[str]]),
@@ -765,7 +750,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         expires_at: Optional[datetime] = None,
         model_ids: Optional[Iterable[str]] = None,
         seed_quota: Optional[
@@ -807,7 +791,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_at:
         :param model_ids: Model IDs are trimmed and deduplicated before validation; at most 500 unique IDs are allowed.
         :param seed_quota: API request quota to apply when the invitation is accepted. All fields are required when seedQuota is supplied. Enabling requires non-null period and max; when disabled, period and max must either both be null or both be valid.
@@ -833,7 +816,6 @@ class Cluster(BaseSDK):
         request = models.UpdateClusterInviteRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateClusterInviteRequestBody(
                 expires_at=expires_at,
                 model_ids=utils.unmarshal(model_ids, Optional[List[str]]),
@@ -961,7 +943,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -973,7 +954,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -992,7 +972,6 @@ class Cluster(BaseSDK):
         request = models.RevokeClusterInviteRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1094,7 +1073,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1106,7 +1084,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1125,7 +1102,6 @@ class Cluster(BaseSDK):
         request = models.RevokeClusterInviteRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1231,7 +1207,6 @@ class Cluster(BaseSDK):
         org_name: str,
         org_slug: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1245,7 +1220,6 @@ class Cluster(BaseSDK):
         :param org_name: Required organization name. No owner or user is created.
         :param org_slug: Required unique slug: 1–64 lowercase letters, digits or hyphens. Reserved slugs are rejected.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1263,7 +1237,6 @@ class Cluster(BaseSDK):
 
         request = models.CreateClusterOrgRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateClusterOrgRequestBody(
                 org_name=org_name,
                 org_slug=org_slug,
@@ -1382,7 +1355,6 @@ class Cluster(BaseSDK):
         org_name: str,
         org_slug: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1396,7 +1368,6 @@ class Cluster(BaseSDK):
         :param org_name: Required organization name. No owner or user is created.
         :param org_slug: Required unique slug: 1–64 lowercase letters, digits or hyphens. Reserved slugs are rejected.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1414,7 +1385,6 @@ class Cluster(BaseSDK):
 
         request = models.CreateClusterOrgRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateClusterOrgRequestBody(
                 org_name=org_name,
                 org_slug=org_slug,
@@ -1528,7 +1498,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1539,7 +1508,6 @@ class Cluster(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1557,7 +1525,6 @@ class Cluster(BaseSDK):
 
         request = models.ListClusterOrgsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1656,7 +1623,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1667,7 +1633,6 @@ class Cluster(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1685,7 +1650,6 @@ class Cluster(BaseSDK):
 
         request = models.ListClusterOrgsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1785,7 +1749,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1797,7 +1760,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1816,7 +1778,6 @@ class Cluster(BaseSDK):
         request = models.GetClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1916,7 +1877,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1928,7 +1888,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1947,7 +1906,6 @@ class Cluster(BaseSDK):
         request = models.GetClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2047,7 +2005,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2061,7 +2018,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2080,7 +2036,6 @@ class Cluster(BaseSDK):
         request = models.DeleteClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2180,7 +2135,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2194,7 +2148,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2213,7 +2166,6 @@ class Cluster(BaseSDK):
         request = models.DeleteClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2318,7 +2270,6 @@ class Cluster(BaseSDK):
         id: str,
         email: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         role: Optional[models.AddClusterOrgMemberRole] = "member",
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2334,7 +2285,6 @@ class Cluster(BaseSDK):
         :param id:
         :param email:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Display name for a newly created passwordless user. Defaults to the email local part; existing profiles are preserved.
         :param role:
         :param retries: Override the default retry configuration for this method
@@ -2355,7 +2305,6 @@ class Cluster(BaseSDK):
         request = models.AddClusterOrgMemberRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.AddClusterOrgMemberRequestBody(
                 email=email,
                 name=name,
@@ -2481,7 +2430,6 @@ class Cluster(BaseSDK):
         id: str,
         email: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         role: Optional[models.AddClusterOrgMemberRole] = "member",
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -2497,7 +2445,6 @@ class Cluster(BaseSDK):
         :param id:
         :param email:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Display name for a newly created passwordless user. Defaults to the email local part; existing profiles are preserved.
         :param role:
         :param retries: Override the default retry configuration for this method
@@ -2518,7 +2465,6 @@ class Cluster(BaseSDK):
         request = models.AddClusterOrgMemberRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.AddClusterOrgMemberRequestBody(
                 email=email,
                 name=name,
@@ -2647,7 +2593,6 @@ class Cluster(BaseSDK):
             Iterable[models.InviteClusterOrgMembersInvitationTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2661,7 +2606,6 @@ class Cluster(BaseSDK):
         :param id:
         :param invitations:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2680,7 +2624,6 @@ class Cluster(BaseSDK):
         request = models.InviteClusterOrgMembersRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.InviteClusterOrgMembersRequestBody(
                 invitations=utils.get_pydantic_model(
                     invitations, List[models.InviteClusterOrgMembersInvitation]
@@ -2807,7 +2750,6 @@ class Cluster(BaseSDK):
             Iterable[models.InviteClusterOrgMembersInvitationTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2821,7 +2763,6 @@ class Cluster(BaseSDK):
         :param id:
         :param invitations:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2840,7 +2781,6 @@ class Cluster(BaseSDK):
         request = models.InviteClusterOrgMembersRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.InviteClusterOrgMembersRequestBody(
                 invitations=utils.get_pydantic_model(
                     invitations, List[models.InviteClusterOrgMembersInvitation]
@@ -2959,7 +2899,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2971,7 +2910,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2990,7 +2928,6 @@ class Cluster(BaseSDK):
         request = models.SuspendClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3090,7 +3027,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3102,7 +3038,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3121,7 +3056,6 @@ class Cluster(BaseSDK):
         request = models.SuspendClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3221,7 +3155,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3233,7 +3166,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3252,7 +3184,6 @@ class Cluster(BaseSDK):
         request = models.UnsuspendClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3354,7 +3285,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3366,7 +3296,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3385,7 +3314,6 @@ class Cluster(BaseSDK):
         request = models.UnsuspendClusterOrgRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3488,7 +3416,6 @@ class Cluster(BaseSDK):
         id: str,
         reason: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         user_id: Optional[str] = None,
         team_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -3505,7 +3432,6 @@ class Cluster(BaseSDK):
         :param id:
         :param reason:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param user_id:
         :param team_id:
         :param retries: Override the default retry configuration for this method
@@ -3526,7 +3452,6 @@ class Cluster(BaseSDK):
         request = models.RequestOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.RequestOwnerKeyRecoveryRequestBody(
                 reason=reason,
                 user_id=user_id,
@@ -3645,7 +3570,6 @@ class Cluster(BaseSDK):
         id: str,
         reason: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         user_id: Optional[str] = None,
         team_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -3662,7 +3586,6 @@ class Cluster(BaseSDK):
         :param id:
         :param reason:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param user_id:
         :param team_id:
         :param retries: Override the default retry configuration for this method
@@ -3683,7 +3606,6 @@ class Cluster(BaseSDK):
         request = models.RequestOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.RequestOwnerKeyRecoveryRequestBody(
                 reason=reason,
                 user_id=user_id,
@@ -3801,7 +3723,6 @@ class Cluster(BaseSDK):
         *,
         status: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3815,7 +3736,6 @@ class Cluster(BaseSDK):
 
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3834,7 +3754,6 @@ class Cluster(BaseSDK):
         request = models.ListOwnerKeyRecoveriesRequestRequest(
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3940,7 +3859,6 @@ class Cluster(BaseSDK):
         *,
         status: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3954,7 +3872,6 @@ class Cluster(BaseSDK):
 
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3973,7 +3890,6 @@ class Cluster(BaseSDK):
         request = models.ListOwnerKeyRecoveriesRequestRequest(
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4079,7 +3995,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4093,7 +4008,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4112,7 +4026,6 @@ class Cluster(BaseSDK):
         request = models.GetOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4214,7 +4127,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4228,7 +4140,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4247,7 +4158,6 @@ class Cluster(BaseSDK):
         request = models.GetOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4349,7 +4259,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         token: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -4364,7 +4273,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param token:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -4384,7 +4292,6 @@ class Cluster(BaseSDK):
         request = models.ApproveOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ApproveOwnerKeyRecoveryRequestBody(
                 token=token,
             ),
@@ -4500,7 +4407,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         token: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -4515,7 +4421,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param token:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -4535,7 +4440,6 @@ class Cluster(BaseSDK):
         request = models.ApproveOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ApproveOwnerKeyRecoveryRequestBody(
                 token=token,
             ),
@@ -4651,7 +4555,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4665,7 +4568,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4684,7 +4586,6 @@ class Cluster(BaseSDK):
         request = models.RejectOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4790,7 +4691,6 @@ class Cluster(BaseSDK):
         *,
         id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4804,7 +4704,6 @@ class Cluster(BaseSDK):
 
         :param id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4823,7 +4722,6 @@ class Cluster(BaseSDK):
         request = models.RejectOwnerKeyRecoveryRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4929,7 +4827,6 @@ class Cluster(BaseSDK):
         *,
         token: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4939,7 +4836,6 @@ class Cluster(BaseSDK):
 
         :param token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4958,7 +4854,6 @@ class Cluster(BaseSDK):
         request = models.GetClusterInviteInfoRequest(
             token=token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -5061,7 +4956,6 @@ class Cluster(BaseSDK):
         *,
         token: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5071,7 +4965,6 @@ class Cluster(BaseSDK):
 
         :param token:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5090,7 +4983,6 @@ class Cluster(BaseSDK):
         request = models.GetClusterInviteInfoRequest(
             token=token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -5192,7 +5084,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.AcceptClusterInviteRequestBody,
@@ -5209,7 +5100,6 @@ class Cluster(BaseSDK):
         Accept an invite and create the org. Existing signed-in user, new email/password owner, or (email-bound) headless machine owner with `passwordless: true, issueApiKey: true`. A reserved slug (`api`, whether supplied as `orgSlug` or derived from `orgName`) is refused with 400 `reserved_org_slug`; a slug another org already holds is refused with 409. Note `POST /organization/check-slug` does not know about reserved slugs and will report `api` as available.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -5228,7 +5118,6 @@ class Cluster(BaseSDK):
 
         request = models.AcceptClusterInviteRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.AcceptClusterInviteRequestBody]
             ),
@@ -5345,7 +5234,6 @@ class Cluster(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.AcceptClusterInviteRequestBody,
@@ -5362,7 +5250,6 @@ class Cluster(BaseSDK):
         Accept an invite and create the org. Existing signed-in user, new email/password owner, or (email-bound) headless machine owner with `passwordless: true, issueApiKey: true`. A reserved slug (`api`, whether supplied as `orgSlug` or derived from `orgName`) is refused with 400 `reserved_org_slug`; a slug another org already holds is refused with 409. Note `POST /organization/check-slug` does not know about reserved slugs and will report `api` as available.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -5381,7 +5268,6 @@ class Cluster(BaseSDK):
 
         request = models.AcceptClusterInviteRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.AcceptClusterInviteRequestBody]
             ),

@@ -23,12 +23,6 @@ namespace MeetKai.MKA1.Types.Requests
         [SpeakeasyMetadata("header:style=simple,explode=false,name=X-On-Behalf-Of")]
         public string? XOnBehalfOf { get; set; }
 
-        /// <summary>
-        /// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-        /// </summary>
-        [SpeakeasyMetadata("header:style=simple,explode=false,name=X-App-ID")]
-        public string? XAppID { get; set; }
-
         [SpeakeasyMetadata("request:mediaType=application/json")]
         public Types.Components.CreateAgentRunRequest Body { get; set; } = default!;
     }

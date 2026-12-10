@@ -35,10 +35,9 @@ func newModels(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // Lists the currently available models. Provides basic information about each model including its ID and owner.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Models) List(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListModelsResponse, error) {
+func (s *Models) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListModelsResponse, error) {
 	request := operations.ListModelsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -260,11 +259,10 @@ func (s *Models) List(ctx context.Context, xOnBehalfOf *string, xAppID *string, 
 // Retrieves a model instance, providing basic information about the model such as the owner and supported capabilities.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Models) Get(ctx context.Context, modelID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetModelResponse, error) {
+func (s *Models) Get(ctx context.Context, modelID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetModelResponse, error) {
 	request := operations.GetModelRequest{
 		ModelID:     modelID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -486,7 +484,14 @@ func (s *Models) Get(ctx context.Context, modelID string, xOnBehalfOf *string, x
 // Read applicable token limits without consuming tokens or starting a window. Organization limits may be shared across models. Use a concrete active model, not auto. Omit selectors for the authenticated caller's context, including its delegated external user. Human sessions may select an authorized api_key_id, plus service_account_id for a service-account key; selected keys use their ordinary, non-delegated context. Scopes with missing subject identities are omitted to avoid exposing shared fallback usage; their enforcement is unchanged. An empty limits array means no reportable token rules for this context. Untouched model windows have reset_at: null; organization calendar windows always report their next UTC reset. Unavailable policies or counters return 503.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Models) GetQuota(ctx context.Context, request operations.GetModelQuotaRequest, opts ...operations.Option) (*operations.GetModelQuotaResponse, error) {
+func (s *Models) GetQuota(ctx context.Context, modelID string, apiKeyID *string, serviceAccountID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetModelQuotaResponse, error) {
+	request := operations.GetModelQuotaRequest{
+		ModelID:          modelID,
+		APIKeyID:         apiKeyID,
+		ServiceAccountID: serviceAccountID,
+		XOnBehalfOf:      xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -8351,10 +8356,9 @@ func (s *Models) ClearOrgPrice(ctx context.Context, orgID string, model string, 
 // For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Models) ListEffectivePrices(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListEffectivePricesResponse, error) {
+func (s *Models) ListEffectivePrices(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEffectivePricesResponse, error) {
 	request := operations.ListEffectivePricesRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

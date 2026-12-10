@@ -17,7 +17,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 class GlobalsTypedDict(TypedDict):
     app_id: NotRequired[str]
-    r"""Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports."""
+    r"""Optional ID of your app, 1-255 printable ASCII characters (other values are not sent). Every request carries it as X-App-ID, and usage cost is attributed to it in cost reports."""
 
 
 class Globals(BaseModel):
@@ -26,7 +26,7 @@ class Globals(BaseModel):
         pydantic.Field(alias="X-App-ID"),
         FieldMetadata(header=HeaderMetadata(style="simple", explode=False)),
     ] = None
-    r"""Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports."""
+    r"""Optional ID of your app, 1-255 printable ASCII characters (other values are not sent). Every request carries it as X-App-ID, and usage cost is attributed to it in cost reports."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

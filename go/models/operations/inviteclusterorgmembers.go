@@ -114,10 +114,8 @@ func (i *InviteClusterOrgMembersRequestBody) GetInvitations() []InviteClusterOrg
 type InviteClusterOrgMembersRequest struct {
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                            `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   InviteClusterOrgMembersRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                            `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        InviteClusterOrgMembersRequestBody `request:"mediaType=application/json"`
 }
 
 func (i *InviteClusterOrgMembersRequest) GetID() string {
@@ -132,13 +130,6 @@ func (i *InviteClusterOrgMembersRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return i.XOnBehalfOf
-}
-
-func (i *InviteClusterOrgMembersRequest) GetXAppID() *string {
-	if i == nil {
-		return nil
-	}
-	return i.XAppID
 }
 
 func (i *InviteClusterOrgMembersRequest) GetBody() InviteClusterOrgMembersRequestBody {

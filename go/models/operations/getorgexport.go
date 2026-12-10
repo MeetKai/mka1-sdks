@@ -15,8 +15,6 @@ type GetOrgExportRequest struct {
 	Scope *components.GdprExportScope `queryParam:"style=form,explode=true,name=scope"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetOrgExportRequest) GetID() string {
@@ -45,13 +43,6 @@ func (g *GetOrgExportRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetOrgExportRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 type GetOrgExportResponse struct {

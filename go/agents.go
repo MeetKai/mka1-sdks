@@ -35,7 +35,14 @@ func newAgents(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // ListFunctionTools - List reusable function tools
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) ListFunctionTools(ctx context.Context, request operations.ListFunctionToolsRequest, opts ...operations.Option) (*operations.ListFunctionToolsResponse, error) {
+func (s *Agents) ListFunctionTools(ctx context.Context, after *string, limit *int64, order *operations.ListFunctionToolsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFunctionToolsResponse, error) {
+	request := operations.ListFunctionToolsRequest{
+		After:       after,
+		Limit:       limit,
+		Order:       order,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -258,10 +265,9 @@ func (s *Agents) ListFunctionTools(ctx context.Context, request operations.ListF
 // CreateFunctionTool - Create a reusable function tool
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) CreateFunctionTool(ctx context.Context, body components.AgentsFunctionToolDefinition, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateFunctionToolResponse, error) {
+func (s *Agents) CreateFunctionTool(ctx context.Context, body components.AgentsFunctionToolDefinition, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateFunctionToolResponse, error) {
 	request := operations.CreateFunctionToolRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -490,11 +496,10 @@ func (s *Agents) CreateFunctionTool(ctx context.Context, body components.AgentsF
 // GetFunctionTool - Get a reusable function tool
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) GetFunctionTool(ctx context.Context, toolID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFunctionToolResponse, error) {
+func (s *Agents) GetFunctionTool(ctx context.Context, toolID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFunctionToolResponse, error) {
 	request := operations.GetFunctionToolRequest{
 		ToolID:      toolID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -718,11 +723,10 @@ func (s *Agents) GetFunctionTool(ctx context.Context, toolID string, xOnBehalfOf
 // Updates apply to every attached agent on its next run. Existing run snapshots are immutable.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) UpdateFunctionTool(ctx context.Context, toolID string, body components.AgentsFunctionToolDefinition, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateFunctionToolResponse, error) {
+func (s *Agents) UpdateFunctionTool(ctx context.Context, toolID string, body components.AgentsFunctionToolDefinition, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateFunctionToolResponse, error) {
 	request := operations.UpdateFunctionToolRequest{
 		ToolID:      toolID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -954,11 +958,10 @@ func (s *Agents) UpdateFunctionTool(ctx context.Context, toolID string, body com
 // Attached agents fail until the unavailable reference is removed. Existing run snapshots remain usable.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) DeleteFunctionTool(ctx context.Context, toolID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteFunctionToolResponse, error) {
+func (s *Agents) DeleteFunctionTool(ctx context.Context, toolID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteFunctionToolResponse, error) {
 	request := operations.DeleteFunctionToolRequest{
 		ToolID:      toolID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1181,7 +1184,14 @@ func (s *Agents) DeleteFunctionTool(ctx context.Context, toolID string, xOnBehal
 // ListOpenAPIToolSets - List imported OpenAPI tool sets
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) ListOpenAPIToolSets(ctx context.Context, request operations.ListOpenAPIToolSetsRequest, opts ...operations.Option) (*operations.ListOpenAPIToolSetsResponse, error) {
+func (s *Agents) ListOpenAPIToolSets(ctx context.Context, after *string, limit *int64, order *operations.ListOpenAPIToolSetsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListOpenAPIToolSetsResponse, error) {
+	request := operations.ListOpenAPIToolSetsRequest{
+		After:       after,
+		Limit:       limit,
+		Order:       order,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1405,10 +1415,9 @@ func (s *Agents) ListOpenAPIToolSets(ctx context.Context, request operations.Lis
 // Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a credential vault server registered for the API's base URL.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) ImportOpenAPIToolSet(ctx context.Context, body components.ImportOpenAPIToolSetRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ImportOpenAPIToolSetResponse, error) {
+func (s *Agents) ImportOpenAPIToolSet(ctx context.Context, body components.ImportOpenAPIToolSetRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ImportOpenAPIToolSetResponse, error) {
 	request := operations.ImportOpenAPIToolSetRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1639,11 +1648,10 @@ func (s *Agents) ImportOpenAPIToolSet(ctx context.Context, body components.Impor
 // GetOpenAPIToolSet - Get an imported OpenAPI tool set
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) GetOpenAPIToolSet(ctx context.Context, toolSetID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOpenAPIToolSetResponse, error) {
+func (s *Agents) GetOpenAPIToolSet(ctx context.Context, toolSetID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOpenAPIToolSetResponse, error) {
 	request := operations.GetOpenAPIToolSetRequest{
 		ToolSetID:   toolSetID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1867,11 +1875,10 @@ func (s *Agents) GetOpenAPIToolSet(ctx context.Context, toolSetID string, xOnBeh
 // Applies to every attached agent on its next run. Existing run snapshots are immutable.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) ReimportOpenAPIToolSet(ctx context.Context, toolSetID string, body components.ImportOpenAPIToolSetRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ReimportOpenAPIToolSetResponse, error) {
+func (s *Agents) ReimportOpenAPIToolSet(ctx context.Context, toolSetID string, body components.ImportOpenAPIToolSetRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ReimportOpenAPIToolSetResponse, error) {
 	request := operations.ReimportOpenAPIToolSetRequest{
 		ToolSetID:   toolSetID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2105,11 +2112,10 @@ func (s *Agents) ReimportOpenAPIToolSet(ctx context.Context, toolSetID string, b
 // Attached agents fail until the unavailable reference is removed. Existing run snapshots remain usable.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) DeleteOpenAPIToolSet(ctx context.Context, toolSetID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteOpenAPIToolSetResponse, error) {
+func (s *Agents) DeleteOpenAPIToolSet(ctx context.Context, toolSetID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteOpenAPIToolSetResponse, error) {
 	request := operations.DeleteOpenAPIToolSetRequest{
 		ToolSetID:   toolSetID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2580,10 +2586,9 @@ func (s *Agents) ListAgents(ctx context.Context, request operations.ListAgentsRe
 // CreateAgent - Create an agent
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) CreateAgent(ctx context.Context, body components.CreateAgentRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAgentResponse, error) {
+func (s *Agents) CreateAgent(ctx context.Context, body components.CreateAgentRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentResponse, error) {
 	request := operations.CreateAgentRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2839,11 +2844,10 @@ func (s *Agents) CreateAgent(ctx context.Context, body components.CreateAgentReq
 // GetAgent - Retrieve an agent
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) GetAgent(ctx context.Context, agentID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAgentResponse, error) {
+func (s *Agents) GetAgent(ctx context.Context, agentID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAgentResponse, error) {
 	request := operations.GetAgentRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -3091,11 +3095,10 @@ func (s *Agents) GetAgent(ctx context.Context, agentID string, xOnBehalfOf *stri
 // UpdateAgent - Update an agent
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) UpdateAgent(ctx context.Context, agentID string, body components.UpdateAgentRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateAgentResponse, error) {
+func (s *Agents) UpdateAgent(ctx context.Context, agentID string, body components.UpdateAgentRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateAgentResponse, error) {
 	request := operations.UpdateAgentRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -3354,11 +3357,10 @@ func (s *Agents) UpdateAgent(ctx context.Context, agentID string, body component
 // Preserves configuration versions and run history for audit. The restore deadline is pinned using AGENT_RETENTION_DAYS at deletion.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) DeleteAgent(ctx context.Context, agentID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteAgentResponse, error) {
+func (s *Agents) DeleteAgent(ctx context.Context, agentID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteAgentResponse, error) {
 	request := operations.DeleteAgentRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -3609,11 +3611,10 @@ func (s *Agents) DeleteAgent(ctx context.Context, agentID string, xOnBehalfOf *s
 // Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) RestoreAgent(ctx context.Context, agentID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RestoreAgentResponse, error) {
+func (s *Agents) RestoreAgent(ctx context.Context, agentID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RestoreAgentResponse, error) {
 	request := operations.RestoreAgentRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -3866,11 +3867,10 @@ func (s *Agents) RestoreAgent(ctx context.Context, agentID string, xOnBehalfOf *
 // Lists the secrets that belong to an agent that runs on its own computer (computer_owner agent), without their values. Its runs execute as the agent and can resolve only secrets the agent owns, so reference these by secret_id in the agent's shell domain_secrets. Accepts the gateway secrets list query: limit, after, order, domain. 409 for an agent that runs as its callers.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) ListAgentSecrets(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListAgentSecretsResponse, error) {
+func (s *Agents) ListAgentSecrets(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListAgentSecretsResponse, error) {
 	request := operations.ListAgentSecretsRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4129,11 +4129,10 @@ func (s *Agents) ListAgentSecrets(ctx context.Context, id string, xOnBehalfOf *s
 // Stores a secret that belongs to the agent itself, so its runs can use it as a shell domain secret (reference the returned id as secret_id). Anyone who can edit the agent can store one. The value is sent to the secrets store and never returned. Cannot be called while acting on behalf of an end user. 409 for an agent that runs as its callers, which use their own secrets.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) CreateAgentSecret(ctx context.Context, id string, body operations.CreateAgentSecretRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAgentSecretResponse, error) {
+func (s *Agents) CreateAgentSecret(ctx context.Context, id string, body operations.CreateAgentSecretRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentSecretResponse, error) {
 	request := operations.CreateAgentSecretRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -4421,12 +4420,11 @@ func (s *Agents) CreateAgentSecret(ctx context.Context, id string, body operatio
 // Retrieves one of the agent's own secrets without its value.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) GetAgentSecret(ctx context.Context, id string, secretID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAgentSecretResponse, error) {
+func (s *Agents) GetAgentSecret(ctx context.Context, id string, secretID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAgentSecretResponse, error) {
 	request := operations.GetAgentSecretRequest{
 		ID:          id,
 		SecretID:    secretID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4685,12 +4683,11 @@ func (s *Agents) GetAgentSecret(ctx context.Context, id string, secretID string,
 // Changes the name, domain, value, description or expiry of one of the agent's own secrets. Send value to rotate it.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) UpdateAgentSecret(ctx context.Context, id string, secretID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateAgentSecretResponse, error) {
+func (s *Agents) UpdateAgentSecret(ctx context.Context, id string, secretID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateAgentSecretResponse, error) {
 	request := operations.UpdateAgentSecretRequest{
 		ID:          id,
 		SecretID:    secretID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4951,12 +4948,11 @@ func (s *Agents) UpdateAgentSecret(ctx context.Context, id string, secretID stri
 // Deletes one of the agent's own secrets. Runs that still reference it fail until the agent's domain_secrets are changed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Agents) DeleteAgentSecret(ctx context.Context, id string, secretID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteAgentSecretResponse, error) {
+func (s *Agents) DeleteAgentSecret(ctx context.Context, id string, secretID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteAgentSecretResponse, error) {
 	request := operations.DeleteAgentSecretRequest{
 		ID:          id,
 		SecretID:    secretID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -51,8 +51,6 @@ type ListAgentVersionsRequest struct {
 	Order  *ListAgentVersionsOrder `default:"desc" queryParam:"style=form,explode=true,name=order"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (l ListAgentVersionsRequest) MarshalJSON() ([]byte, error) {
@@ -99,13 +97,6 @@ func (l *ListAgentVersionsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return l.XOnBehalfOf
-}
-
-func (l *ListAgentVersionsRequest) GetXAppID() *string {
-	if l == nil {
-		return nil
-	}
-	return l.XAppID
 }
 
 type ListAgentVersionsResponse struct {

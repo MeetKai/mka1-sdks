@@ -16,7 +16,6 @@ class ComputeTenants(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -32,7 +31,6 @@ class ComputeTenants(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -53,7 +51,6 @@ class ComputeTenants(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -127,7 +124,6 @@ class ComputeTenants(BaseSDK):
         cursor: Optional[str] = None,
         limit: Optional[int] = 50,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -143,7 +139,6 @@ class ComputeTenants(BaseSDK):
         :param cursor:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -164,7 +159,6 @@ class ComputeTenants(BaseSDK):
             cursor=cursor,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -236,7 +230,6 @@ class ComputeTenants(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -250,7 +243,6 @@ class ComputeTenants(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -269,7 +261,6 @@ class ComputeTenants(BaseSDK):
         request = models.GetComputeTenantRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -341,7 +332,6 @@ class ComputeTenants(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -355,7 +345,6 @@ class ComputeTenants(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -374,7 +363,6 @@ class ComputeTenants(BaseSDK):
         request = models.GetComputeTenantRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -446,7 +434,6 @@ class ComputeTenants(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         enabled: Optional[bool] = None,
         max_live_jobs: OptionalNullable[int] = UNSET,
         max_live_service_replicas: OptionalNullable[int] = UNSET,
@@ -465,7 +452,6 @@ class ComputeTenants(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param enabled:
         :param max_live_jobs:
         :param max_live_service_replicas:
@@ -489,7 +475,6 @@ class ComputeTenants(BaseSDK):
         request = models.PutComputeTenantRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ComputeTenantUpdate(
                 enabled=enabled,
                 max_live_jobs=max_live_jobs,
@@ -571,7 +556,6 @@ class ComputeTenants(BaseSDK):
         *,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         enabled: Optional[bool] = None,
         max_live_jobs: OptionalNullable[int] = UNSET,
         max_live_service_replicas: OptionalNullable[int] = UNSET,
@@ -590,7 +574,6 @@ class ComputeTenants(BaseSDK):
 
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param enabled:
         :param max_live_jobs:
         :param max_live_service_replicas:
@@ -614,7 +597,6 @@ class ComputeTenants(BaseSDK):
         request = models.PutComputeTenantRequest(
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ComputeTenantUpdate(
                 enabled=enabled,
                 max_live_jobs=max_live_jobs,

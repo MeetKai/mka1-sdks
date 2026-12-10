@@ -19,7 +19,6 @@ class AuthAPIKey(BaseSDK):
         audience: str,
         external_user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         expires_in: Optional[float] = 3600.0,
         permissions: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -36,7 +35,6 @@ class AuthAPIKey(BaseSDK):
         :param audience: JWT audience (aud) claim for the exchanged token. Set this to the target API/service URL that should accept the token.
         :param external_user_id: Your external user identifier to place in the JWT subject (sub) claim. Must be 1–150 printable-ASCII characters and not the wildcard `*`.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_in: Token lifetime in seconds. Must be between 300 (5 minutes) and 2592000 (30 days). Defaults to 3600 (1 hour).
         :param permissions: Optional subset of the API key's scopes to embed in the token (e.g. read:responses). The exchanged token is attenuated to this set at the gateway perimeter. If omitted, all of the key's scopes are embedded (no attenuation).
         :param retries: Override the default retry configuration for this method
@@ -56,7 +54,6 @@ class AuthAPIKey(BaseSDK):
 
         request = models.GetJwtFromKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.GetJwtFromKeyRequestBody(
                 audience=audience,
                 external_user_id=external_user_id,
@@ -154,7 +151,6 @@ class AuthAPIKey(BaseSDK):
         audience: str,
         external_user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         expires_in: Optional[float] = 3600.0,
         permissions: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -171,7 +167,6 @@ class AuthAPIKey(BaseSDK):
         :param audience: JWT audience (aud) claim for the exchanged token. Set this to the target API/service URL that should accept the token.
         :param external_user_id: Your external user identifier to place in the JWT subject (sub) claim. Must be 1–150 printable-ASCII characters and not the wildcard `*`.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_in: Token lifetime in seconds. Must be between 300 (5 minutes) and 2592000 (30 days). Defaults to 3600 (1 hour).
         :param permissions: Optional subset of the API key's scopes to embed in the token (e.g. read:responses). The exchanged token is attenuated to this set at the gateway perimeter. If omitted, all of the key's scopes are embedded (no attenuation).
         :param retries: Override the default retry configuration for this method
@@ -191,7 +186,6 @@ class AuthAPIKey(BaseSDK):
 
         request = models.GetJwtFromKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.GetJwtFromKeyRequestBody(
                 audience=audience,
                 external_user_id=external_user_id,

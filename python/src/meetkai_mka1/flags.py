@@ -39,7 +39,6 @@ class Flags(BaseSDK):
         include_archived: Optional[bool] = False,
         project_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -54,7 +53,6 @@ class Flags(BaseSDK):
         :param include_archived:
         :param project_id: Return only flags assigned to this project. Flag keys remain globally unique.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -74,7 +72,6 @@ class Flags(BaseSDK):
             include_archived=include_archived,
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -153,7 +150,6 @@ class Flags(BaseSDK):
         include_archived: Optional[bool] = False,
         project_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -168,7 +164,6 @@ class Flags(BaseSDK):
         :param include_archived:
         :param project_id: Return only flags assigned to this project. Flag keys remain globally unique.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -188,7 +183,6 @@ class Flags(BaseSDK):
             include_archived=include_archived,
             project_id=project_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -269,7 +263,6 @@ class Flags(BaseSDK):
         name: str,
         value_type: models.FeatureFlagValueType,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         project_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -288,7 +281,6 @@ class Flags(BaseSDK):
         :param name:
         :param value_type:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param project_id: Project to assign. Defaults to the Default project.
         :param retries: Override the default retry configuration for this method
@@ -308,7 +300,6 @@ class Flags(BaseSDK):
 
         request = models.CreateFeatureFlagRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagCreateRequest(
                 default_value=default_value,
                 description=description,
@@ -400,7 +391,6 @@ class Flags(BaseSDK):
         name: str,
         value_type: models.FeatureFlagValueType,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         project_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -419,7 +409,6 @@ class Flags(BaseSDK):
         :param name:
         :param value_type:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param project_id: Project to assign. Defaults to the Default project.
         :param retries: Override the default retry configuration for this method
@@ -439,7 +428,6 @@ class Flags(BaseSDK):
 
         request = models.CreateFeatureFlagRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagCreateRequest(
                 default_value=default_value,
                 description=description,
@@ -528,7 +516,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -540,7 +527,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -559,7 +545,6 @@ class Flags(BaseSDK):
         request = models.DeleteFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -635,7 +620,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -647,7 +631,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -666,7 +649,6 @@ class Flags(BaseSDK):
         request = models.DeleteFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -742,7 +724,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -754,7 +735,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -773,7 +753,6 @@ class Flags(BaseSDK):
         request = models.GetFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -849,7 +828,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -861,7 +839,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -880,7 +857,6 @@ class Flags(BaseSDK):
         request = models.GetFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -956,7 +932,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         default_value: Optional[Any] = None,
         description: Optional[str] = None,
         name: Optional[str] = None,
@@ -972,7 +947,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param default_value: Any JSON value; its shape is constrained by the flag's value_type.
         :param description:
         :param name:
@@ -995,7 +969,6 @@ class Flags(BaseSDK):
         request = models.UpdateFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagUpdateRequest(
                 default_value=default_value,
                 description=description,
@@ -1082,7 +1055,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         default_value: Optional[Any] = None,
         description: Optional[str] = None,
         name: Optional[str] = None,
@@ -1098,7 +1070,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param default_value: Any JSON value; its shape is constrained by the flag's value_type.
         :param description:
         :param name:
@@ -1121,7 +1092,6 @@ class Flags(BaseSDK):
         request = models.UpdateFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagUpdateRequest(
                 default_value=default_value,
                 description=description,
@@ -1208,7 +1178,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1222,7 +1191,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1241,7 +1209,6 @@ class Flags(BaseSDK):
         request = models.ArchiveFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1317,7 +1284,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1331,7 +1297,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1350,7 +1315,6 @@ class Flags(BaseSDK):
         request = models.ArchiveFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1438,7 +1402,6 @@ class Flags(BaseSDK):
         value: Any,
         if_match: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1457,7 +1420,6 @@ class Flags(BaseSDK):
         :param value: Any JSON value; its shape is constrained by the flag's value_type.
         :param if_match: The `version` of the state you read and edited. When supplied, the write is refused with `412` if anyone changed the state in the meantime, instead of silently overwriting them. `*` matches the current state unconditionally.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1478,7 +1440,6 @@ class Flags(BaseSDK):
             env=env,
             if_match=if_match,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagStateInput(
                 enabled=enabled,
                 overrides=utils.get_pydantic_model(
@@ -1583,7 +1544,6 @@ class Flags(BaseSDK):
         value: Any,
         if_match: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1602,7 +1562,6 @@ class Flags(BaseSDK):
         :param value: Any JSON value; its shape is constrained by the flag's value_type.
         :param if_match: The `version` of the state you read and edited. When supplied, the write is refused with `412` if anyone changed the state in the meantime, instead of silently overwriting them. `*` matches the current state unconditionally.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1623,7 +1582,6 @@ class Flags(BaseSDK):
             env=env,
             if_match=if_match,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.FeatureFlagStateInput(
                 enabled=enabled,
                 overrides=utils.get_pydantic_model(
@@ -1716,7 +1674,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1728,7 +1685,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1747,7 +1703,6 @@ class Flags(BaseSDK):
         request = models.UnarchiveFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1823,7 +1778,6 @@ class Flags(BaseSDK):
         *,
         key: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1835,7 +1789,6 @@ class Flags(BaseSDK):
 
         :param key:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1854,7 +1807,6 @@ class Flags(BaseSDK):
         request = models.UnarchiveFeatureFlagRequest(
             key=key,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

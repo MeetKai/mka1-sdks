@@ -77,7 +77,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="projectId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingProjectResponse"/> response envelope when completed.</returns>
@@ -89,7 +88,6 @@ namespace MeetKai.MKA1
         public Task<GetLabellingProjectResponse> GetProjectAsync(
             string projectId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -104,7 +102,6 @@ namespace MeetKai.MKA1
         /// <param name="projectId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.AssignLabellingItemsResponse"/> response envelope when completed.</returns>
@@ -117,7 +114,6 @@ namespace MeetKai.MKA1
             string projectId,
             Types.Components.AssignLabellingItemsRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -131,7 +127,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="projectId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingQueueResponse"/> response envelope when completed.</returns>
@@ -143,7 +138,6 @@ namespace MeetKai.MKA1
         public Task<GetLabellingQueueResponse> GetQueueAsync(
             string projectId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -157,7 +151,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="projectId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingReviewNextResponse"/> response envelope when completed.</returns>
@@ -169,7 +162,6 @@ namespace MeetKai.MKA1
         public Task<GetLabellingReviewNextResponse> GetReviewNextAsync(
             string projectId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -184,7 +176,6 @@ namespace MeetKai.MKA1
         /// <param name="projectId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateLabellingExportRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateLabellingExportResponse"/> response envelope when completed.</returns>
@@ -197,7 +188,6 @@ namespace MeetKai.MKA1
             string projectId,
             Types.Components.CreateLabellingExportRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -231,17 +221,23 @@ namespace MeetKai.MKA1
         /// A page of the items an export holds (accepted at or before its snapshot), in position order, each with its final label, its schema version, who labelled it, who reviewed it and how it was accepted. Works on pending and published exports. Errors: 403 `labelling_manager_required`; 400 for an `after` that is not an item of the export; 404 for an export the caller does not see.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListLabellingExportItemsRequest"/> parameter.</param>
+        /// <param name="exportId">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ListLabellingExportItemsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="exportId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<Types.Requests.ListLabellingExportItemsResponse> ListExportItemsAsync(
-            ListLabellingExportItemsRequest request,
+            string exportId,
+            string? after = null,
+            long? limit = 100,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -255,7 +251,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="exportId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingExportSchemasResponse"/> response envelope when completed.</returns>
@@ -267,7 +262,6 @@ namespace MeetKai.MKA1
         public Task<GetLabellingExportSchemasResponse> GetExportSchemasAsync(
             string exportId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -282,7 +276,6 @@ namespace MeetKai.MKA1
         /// <param name="exportId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.PublishLabellingExportRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PublishLabellingExportResponse"/> response envelope when completed.</returns>
@@ -295,7 +288,6 @@ namespace MeetKai.MKA1
             string exportId,
             Types.Components.PublishLabellingExportRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -310,7 +302,6 @@ namespace MeetKai.MKA1
         /// <param name="slotId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.SaveLabellingLabelRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.SaveLabellingLabelResponse"/> response envelope when completed.</returns>
@@ -323,7 +314,6 @@ namespace MeetKai.MKA1
             string slotId,
             Types.Components.SaveLabellingLabelRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -337,7 +327,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="slotId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SkipLabellingSlotResponse"/> response envelope when completed.</returns>
@@ -348,7 +337,6 @@ namespace MeetKai.MKA1
         public Task<SkipLabellingSlotResponse> SkipSlotAsync(
             string slotId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -363,7 +351,6 @@ namespace MeetKai.MKA1
         /// <param name="itemId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ExcludeLabellingItemRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExcludeLabellingItemResponse"/> response envelope when completed.</returns>
@@ -376,7 +363,6 @@ namespace MeetKai.MKA1
             string itemId,
             Types.Components.ExcludeLabellingItemRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -390,7 +376,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="itemId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RestoreLabellingItemResponse"/> response envelope when completed.</returns>
@@ -402,7 +387,6 @@ namespace MeetKai.MKA1
         public Task<RestoreLabellingItemResponse> RestoreItemAsync(
             string itemId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -417,7 +401,6 @@ namespace MeetKai.MKA1
         /// <param name="itemId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ReviewLabellingItemResponse"/> response envelope when completed.</returns>
@@ -430,7 +413,6 @@ namespace MeetKai.MKA1
             string itemId,
             Types.Components.ReviewLabellingItemRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -764,7 +746,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="projectId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingProjectResponse"/> response envelope when completed.</returns>
@@ -776,7 +757,6 @@ namespace MeetKai.MKA1
         public async Task<GetLabellingProjectResponse> GetProjectAsync(
             string projectId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -786,7 +766,6 @@ namespace MeetKai.MKA1
             var request = new GetLabellingProjectRequest() {
                 ProjectId = projectId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -927,7 +906,6 @@ namespace MeetKai.MKA1
         /// <param name="projectId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.AssignLabellingItemsResponse"/> response envelope when completed.</returns>
@@ -940,7 +918,6 @@ namespace MeetKai.MKA1
             string projectId,
             Types.Components.AssignLabellingItemsRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -952,7 +929,6 @@ namespace MeetKai.MKA1
                 ProjectId = projectId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1098,7 +1074,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="projectId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingQueueResponse"/> response envelope when completed.</returns>
@@ -1110,7 +1085,6 @@ namespace MeetKai.MKA1
         public async Task<GetLabellingQueueResponse> GetQueueAsync(
             string projectId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1120,7 +1094,6 @@ namespace MeetKai.MKA1
             var request = new GetLabellingQueueRequest() {
                 ProjectId = projectId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1260,7 +1233,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="projectId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingReviewNextResponse"/> response envelope when completed.</returns>
@@ -1272,7 +1244,6 @@ namespace MeetKai.MKA1
         public async Task<GetLabellingReviewNextResponse> GetReviewNextAsync(
             string projectId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1282,7 +1253,6 @@ namespace MeetKai.MKA1
             var request = new GetLabellingReviewNextRequest() {
                 ProjectId = projectId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1423,7 +1393,6 @@ namespace MeetKai.MKA1
         /// <param name="projectId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateLabellingExportRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateLabellingExportResponse"/> response envelope when completed.</returns>
@@ -1436,7 +1405,6 @@ namespace MeetKai.MKA1
             string projectId,
             Types.Components.CreateLabellingExportRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1448,7 +1416,6 @@ namespace MeetKai.MKA1
                 ProjectId = projectId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1744,22 +1711,35 @@ namespace MeetKai.MKA1
         /// A page of the items an export holds (accepted at or before its snapshot), in position order, each with its final label, its schema version, who labelled it, who reviewed it and how it was accepted. Works on pending and published exports. Errors: 403 `labelling_manager_required`; 400 for an `after` that is not an item of the export; 404 for an export the caller does not see.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListLabellingExportItemsRequest"/> parameter.</param>
+        /// <param name="exportId">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ListLabellingExportItemsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="exportId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<Types.Requests.ListLabellingExportItemsResponse> ListExportItemsAsync(
-            ListLabellingExportItemsRequest request,
+            string exportId,
+            string? after = null,
+            long? limit = 100,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (exportId == null) throw new ArgumentNullException(nameof(exportId));
+
+            var request = new ListLabellingExportItemsRequest() {
+                ExportId = exportId,
+                After = after,
+                Limit = limit,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/labelling/exports/{export_id}/items", request, null);
@@ -1898,7 +1878,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="exportId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetLabellingExportSchemasResponse"/> response envelope when completed.</returns>
@@ -1910,7 +1889,6 @@ namespace MeetKai.MKA1
         public async Task<GetLabellingExportSchemasResponse> GetExportSchemasAsync(
             string exportId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1920,7 +1898,6 @@ namespace MeetKai.MKA1
             var request = new GetLabellingExportSchemasRequest() {
                 ExportId = exportId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2061,7 +2038,6 @@ namespace MeetKai.MKA1
         /// <param name="exportId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.PublishLabellingExportRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PublishLabellingExportResponse"/> response envelope when completed.</returns>
@@ -2074,7 +2050,6 @@ namespace MeetKai.MKA1
             string exportId,
             Types.Components.PublishLabellingExportRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2086,7 +2061,6 @@ namespace MeetKai.MKA1
                 ExportId = exportId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2233,7 +2207,6 @@ namespace MeetKai.MKA1
         /// <param name="slotId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.SaveLabellingLabelRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.SaveLabellingLabelResponse"/> response envelope when completed.</returns>
@@ -2246,7 +2219,6 @@ namespace MeetKai.MKA1
             string slotId,
             Types.Components.SaveLabellingLabelRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2258,7 +2230,6 @@ namespace MeetKai.MKA1
                 SlotId = slotId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2404,7 +2375,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="slotId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SkipLabellingSlotResponse"/> response envelope when completed.</returns>
@@ -2415,7 +2385,6 @@ namespace MeetKai.MKA1
         public async Task<SkipLabellingSlotResponse> SkipSlotAsync(
             string slotId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2425,7 +2394,6 @@ namespace MeetKai.MKA1
             var request = new SkipLabellingSlotRequest() {
                 SlotId = slotId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2548,7 +2516,6 @@ namespace MeetKai.MKA1
         /// <param name="itemId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ExcludeLabellingItemRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ExcludeLabellingItemResponse"/> response envelope when completed.</returns>
@@ -2561,7 +2528,6 @@ namespace MeetKai.MKA1
             string itemId,
             Types.Components.ExcludeLabellingItemRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2573,7 +2539,6 @@ namespace MeetKai.MKA1
                 ItemId = itemId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2719,7 +2684,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="itemId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RestoreLabellingItemResponse"/> response envelope when completed.</returns>
@@ -2731,7 +2695,6 @@ namespace MeetKai.MKA1
         public async Task<RestoreLabellingItemResponse> RestoreItemAsync(
             string itemId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2741,7 +2704,6 @@ namespace MeetKai.MKA1
             var request = new RestoreLabellingItemRequest() {
                 ItemId = itemId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2882,7 +2844,6 @@ namespace MeetKai.MKA1
         /// <param name="itemId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.ReviewLabellingItemResponse"/> response envelope when completed.</returns>
@@ -2895,7 +2856,6 @@ namespace MeetKai.MKA1
             string itemId,
             Types.Components.ReviewLabellingItemRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2907,7 +2867,6 @@ namespace MeetKai.MKA1
                 ItemId = itemId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

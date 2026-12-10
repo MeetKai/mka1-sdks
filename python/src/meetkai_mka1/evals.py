@@ -15,7 +15,6 @@ class Evals(BaseSDK):
         suite_id: str,
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         suite_version: Optional[int] = None,
         metric_id: Optional[str] = None,
         failure_threshold: Optional[float] = None,
@@ -37,7 +36,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param model: The leaderboard row to analyse: a model id exactly as it appears on the board.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param suite_version: Suite version whose runs are analysed. Defaults to the suite's active version.
         :param metric_id: Headline metric that defines a failure (e.g. `wer`, `scribe_v2_wer`, `score`). Defaults to the board's default metric.
         :param failure_threshold: Overrides the failure threshold: a sample fails when a lower-is-better metric is at or above it, or a higher-is-better metric is below it. Defaults: 0.1 and 0.5.
@@ -63,7 +61,6 @@ class Evals(BaseSDK):
         request = models_.CreateEvalErrorAnalysisRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalErrorAnalysisRequest(
                 model=model,
                 suite_version=suite_version,
@@ -152,7 +149,6 @@ class Evals(BaseSDK):
         suite_id: str,
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         suite_version: Optional[int] = None,
         metric_id: Optional[str] = None,
         failure_threshold: Optional[float] = None,
@@ -174,7 +170,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param model: The leaderboard row to analyse: a model id exactly as it appears on the board.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param suite_version: Suite version whose runs are analysed. Defaults to the suite's active version.
         :param metric_id: Headline metric that defines a failure (e.g. `wer`, `scribe_v2_wer`, `score`). Defaults to the board's default metric.
         :param failure_threshold: Overrides the failure threshold: a sample fails when a lower-is-better metric is at or above it, or a higher-is-better metric is below it. Defaults: 0.1 and 0.5.
@@ -200,7 +195,6 @@ class Evals(BaseSDK):
         request = models_.CreateEvalErrorAnalysisRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalErrorAnalysisRequest(
                 model=model,
                 suite_version=suite_version,
@@ -290,7 +284,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         suite_version: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -306,7 +299,6 @@ class Evals(BaseSDK):
         :param model:
         :param suite_version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -327,7 +319,6 @@ class Evals(BaseSDK):
             model=model,
             suite_version=suite_version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -400,7 +391,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         suite_version: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -416,7 +406,6 @@ class Evals(BaseSDK):
         :param model:
         :param suite_version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -437,7 +426,6 @@ class Evals(BaseSDK):
             model=model,
             suite_version=suite_version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -509,7 +497,6 @@ class Evals(BaseSDK):
         suite_id: str,
         analysis_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -524,7 +511,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param analysis_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -544,7 +530,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             analysis_id=analysis_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -616,7 +601,6 @@ class Evals(BaseSDK):
         suite_id: str,
         analysis_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -631,7 +615,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param analysis_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -651,7 +634,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             analysis_id=analysis_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -723,7 +705,6 @@ class Evals(BaseSDK):
         suite_id: str,
         analysis_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -738,7 +719,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param analysis_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -758,7 +738,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             analysis_id=analysis_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -832,7 +811,6 @@ class Evals(BaseSDK):
         suite_id: str,
         analysis_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -847,7 +825,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param analysis_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -867,7 +844,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             analysis_id=analysis_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -940,7 +916,6 @@ class Evals(BaseSDK):
         *,
         kind: Optional[models_.EvalErrorAnalysisKind] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -954,7 +929,6 @@ class Evals(BaseSDK):
 
         :param kind:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -973,7 +947,6 @@ class Evals(BaseSDK):
         request = models_.ListEvalErrorAnalyzersRequest(
             kind=kind,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1044,7 +1017,6 @@ class Evals(BaseSDK):
         *,
         kind: Optional[models_.EvalErrorAnalysisKind] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1058,7 +1030,6 @@ class Evals(BaseSDK):
 
         :param kind:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1077,7 +1048,6 @@ class Evals(BaseSDK):
         request = models_.ListEvalErrorAnalyzersRequest(
             kind=kind,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1147,7 +1117,6 @@ class Evals(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1160,7 +1129,6 @@ class Evals(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1178,7 +1146,6 @@ class Evals(BaseSDK):
 
         request = models_.ListQualityMonitorEvaluatorsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1250,7 +1217,6 @@ class Evals(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1263,7 +1229,6 @@ class Evals(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1281,7 +1246,6 @@ class Evals(BaseSDK):
 
         request = models_.ListQualityMonitorEvaluatorsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1356,7 +1320,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models_.QualityDriftAlertStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1372,7 +1335,6 @@ class Evals(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1393,7 +1355,6 @@ class Evals(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1466,7 +1427,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models_.QualityDriftAlertStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1482,7 +1442,6 @@ class Evals(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1503,7 +1462,6 @@ class Evals(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1578,7 +1536,6 @@ class Evals(BaseSDK):
         target_agent_id: Optional[str] = None,
         target_model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1596,7 +1553,6 @@ class Evals(BaseSDK):
         :param target_agent_id:
         :param target_model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1619,7 +1575,6 @@ class Evals(BaseSDK):
             target_agent_id=target_agent_id,
             target_model=target_model,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1694,7 +1649,6 @@ class Evals(BaseSDK):
         target_agent_id: Optional[str] = None,
         target_model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1712,7 +1666,6 @@ class Evals(BaseSDK):
         :param target_agent_id:
         :param target_model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1735,7 +1688,6 @@ class Evals(BaseSDK):
             target_agent_id=target_agent_id,
             target_model=target_model,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1810,7 +1762,6 @@ class Evals(BaseSDK):
             Iterable[models_.QualityMonitorEvaluatorSpecTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         scope: Optional[models_.QualityMonitorScope] = None,
         target_agent_id: OptionalNullable[str] = UNSET,
@@ -1852,7 +1803,6 @@ class Evals(BaseSDK):
         :param name:
         :param evaluators:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param scope:
         :param target_agent_id:
@@ -1897,7 +1847,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateQualityMonitorRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateQualityMonitorRequest(
                 name=name,
                 description=description,
@@ -2012,7 +1961,6 @@ class Evals(BaseSDK):
             Iterable[models_.QualityMonitorEvaluatorSpecTypedDict],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         scope: Optional[models_.QualityMonitorScope] = None,
         target_agent_id: OptionalNullable[str] = UNSET,
@@ -2054,7 +2002,6 @@ class Evals(BaseSDK):
         :param name:
         :param evaluators:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param scope:
         :param target_agent_id:
@@ -2099,7 +2046,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateQualityMonitorRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateQualityMonitorRequest(
                 name=name,
                 description=description,
@@ -2210,7 +2156,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2224,7 +2169,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2243,7 +2187,6 @@ class Evals(BaseSDK):
         request = models_.GetQualityMonitorRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2314,7 +2257,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2328,7 +2270,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2347,7 +2288,6 @@ class Evals(BaseSDK):
         request = models_.GetQualityMonitorRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2418,7 +2358,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         target_agent_id: OptionalNullable[str] = UNSET,
@@ -2465,7 +2404,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param target_agent_id:
@@ -2512,7 +2450,6 @@ class Evals(BaseSDK):
         request = models_.UpdateQualityMonitorRequestRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateQualityMonitorRequest(
                 name=name,
                 description=description,
@@ -2622,7 +2559,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         target_agent_id: OptionalNullable[str] = UNSET,
@@ -2669,7 +2605,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param target_agent_id:
@@ -2716,7 +2651,6 @@ class Evals(BaseSDK):
         request = models_.UpdateQualityMonitorRequestRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateQualityMonitorRequest(
                 name=name,
                 description=description,
@@ -2826,7 +2760,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2840,7 +2773,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2859,7 +2791,6 @@ class Evals(BaseSDK):
         request = models_.DeleteQualityMonitorRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2932,7 +2863,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2946,7 +2876,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2965,7 +2894,6 @@ class Evals(BaseSDK):
         request = models_.DeleteQualityMonitorRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3038,7 +2966,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3052,7 +2979,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3071,7 +2997,6 @@ class Evals(BaseSDK):
         request = models_.EvaluateQualityMonitorRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3144,7 +3069,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3158,7 +3082,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3177,7 +3100,6 @@ class Evals(BaseSDK):
         request = models_.EvaluateQualityMonitorRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3250,7 +3172,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         mode: Optional[models_.QualityMonitorBaselineMode] = None,
         fixed_baseline: Optional[Mapping[str, float]] = None,
         fixed_baseline_score: Optional[float] = None,
@@ -3267,7 +3188,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param mode:
         :param fixed_baseline:
         :param fixed_baseline_score:
@@ -3289,7 +3209,6 @@ class Evals(BaseSDK):
         request = models_.RecalibrateQualityMonitorRequestRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.RecalibrateQualityMonitorRequest(
                 mode=mode,
                 fixed_baseline=utils.unmarshal(
@@ -3374,7 +3293,6 @@ class Evals(BaseSDK):
         *,
         monitor_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         mode: Optional[models_.QualityMonitorBaselineMode] = None,
         fixed_baseline: Optional[Mapping[str, float]] = None,
         fixed_baseline_score: Optional[float] = None,
@@ -3391,7 +3309,6 @@ class Evals(BaseSDK):
 
         :param monitor_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param mode:
         :param fixed_baseline:
         :param fixed_baseline_score:
@@ -3413,7 +3330,6 @@ class Evals(BaseSDK):
         request = models_.RecalibrateQualityMonitorRequestRequest(
             monitor_id=monitor_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.RecalibrateQualityMonitorRequest(
                 mode=mode,
                 fixed_baseline=utils.unmarshal(
@@ -3501,7 +3417,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models_.QualityMonitorSampleStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3518,7 +3433,6 @@ class Evals(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3540,7 +3454,6 @@ class Evals(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3614,7 +3527,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models_.QualityMonitorSampleStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3631,7 +3543,6 @@ class Evals(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3653,7 +3564,6 @@ class Evals(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3727,7 +3637,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models_.QualityDriftAlertStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3744,7 +3653,6 @@ class Evals(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3766,7 +3674,6 @@ class Evals(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3840,7 +3747,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         status: Optional[models_.QualityDriftAlertStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3857,7 +3763,6 @@ class Evals(BaseSDK):
         :param after:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3879,7 +3784,6 @@ class Evals(BaseSDK):
             after=after,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3952,7 +3856,6 @@ class Evals(BaseSDK):
         alert_id: str,
         status: models_.UpdateQualityDriftAlertRequestStatus,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3968,7 +3871,6 @@ class Evals(BaseSDK):
         :param alert_id:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3988,7 +3890,6 @@ class Evals(BaseSDK):
             monitor_id=monitor_id,
             alert_id=alert_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateQualityDriftAlertRequest(
                 status=status,
             ),
@@ -4071,7 +3972,6 @@ class Evals(BaseSDK):
         alert_id: str,
         status: models_.UpdateQualityDriftAlertRequestStatus,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4087,7 +3987,6 @@ class Evals(BaseSDK):
         :param alert_id:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4107,7 +4006,6 @@ class Evals(BaseSDK):
             monitor_id=monitor_id,
             alert_id=alert_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateQualityDriftAlertRequest(
                 status=status,
             ),
@@ -4187,7 +4085,6 @@ class Evals(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4200,7 +4097,6 @@ class Evals(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4218,7 +4114,6 @@ class Evals(BaseSDK):
 
         request = models_.ListEvalBuiltinEvaluatorsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4290,7 +4185,6 @@ class Evals(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4303,7 +4197,6 @@ class Evals(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4321,7 +4214,6 @@ class Evals(BaseSDK):
 
         request = models_.ListEvalBuiltinEvaluatorsRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4393,7 +4285,6 @@ class Evals(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4406,7 +4297,6 @@ class Evals(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4424,7 +4314,6 @@ class Evals(BaseSDK):
 
         request = models_.GetEvalRedTeamCatalogRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4494,7 +4383,6 @@ class Evals(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4507,7 +4395,6 @@ class Evals(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4525,7 +4412,6 @@ class Evals(BaseSDK):
 
         request = models_.GetEvalRedTeamCatalogRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4597,7 +4483,6 @@ class Evals(BaseSDK):
         name: str,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         agent_version: Optional[int] = None,
         categories: Optional[Iterable[models_.CategoryEnum]] = None,
@@ -4626,7 +4511,6 @@ class Evals(BaseSDK):
         :param name:
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param agent_version: Optional saved-agent version to pin for the initial run. Defaults to the agent's current version.
         :param categories:
@@ -4653,7 +4537,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalRedTeamSuiteRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateRedTeamSuiteRequest(
                 name=name,
                 description=description,
@@ -4745,7 +4628,6 @@ class Evals(BaseSDK):
         name: str,
         agent_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         agent_version: Optional[int] = None,
         categories: Optional[Iterable[models_.CategoryEnum]] = None,
@@ -4774,7 +4656,6 @@ class Evals(BaseSDK):
         :param name:
         :param agent_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param agent_version: Optional saved-agent version to pin for the initial run. Defaults to the agent's current version.
         :param categories:
@@ -4801,7 +4682,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalRedTeamSuiteRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateRedTeamSuiteRequest(
                 name=name,
                 description=description,
@@ -4893,7 +4773,6 @@ class Evals(BaseSDK):
         name: str,
         manifest: Union[models_.EvalSuiteManifest, models_.EvalSuiteManifestTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -4910,7 +4789,6 @@ class Evals(BaseSDK):
         :param name:
         :param manifest:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param metadata:
         :param retries: Override the default retry configuration for this method
@@ -4930,7 +4808,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalSuiteRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalSuiteRequest(
                 name=name,
                 description=description,
@@ -5011,7 +4888,6 @@ class Evals(BaseSDK):
         name: str,
         manifest: Union[models_.EvalSuiteManifest, models_.EvalSuiteManifestTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -5028,7 +4904,6 @@ class Evals(BaseSDK):
         :param name:
         :param manifest:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param metadata:
         :param retries: Override the default retry configuration for this method
@@ -5048,7 +4923,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalSuiteRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalSuiteRequest(
                 name=name,
                 description=description,
@@ -5130,7 +5004,6 @@ class Evals(BaseSDK):
         limit: Optional[int] = 20,
         owned_only: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5146,7 +5019,6 @@ class Evals(BaseSDK):
         :param limit:
         :param owned_only:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5167,7 +5039,6 @@ class Evals(BaseSDK):
             limit=limit,
             owned_only=owned_only,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -5240,7 +5111,6 @@ class Evals(BaseSDK):
         limit: Optional[int] = 20,
         owned_only: Optional[bool] = False,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5256,7 +5126,6 @@ class Evals(BaseSDK):
         :param limit:
         :param owned_only:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5277,7 +5146,6 @@ class Evals(BaseSDK):
             limit=limit,
             owned_only=owned_only,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -5348,7 +5216,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5362,7 +5229,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5381,7 +5247,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalSuiteRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -5452,7 +5317,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5466,7 +5330,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5485,7 +5348,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalSuiteRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -5556,7 +5418,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         metadata: Optional[Mapping[str, Nullable[str]]] = None,
@@ -5573,7 +5434,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description: Send null to clear the description.
         :param metadata: Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
@@ -5595,7 +5455,6 @@ class Evals(BaseSDK):
         request = models_.UpdateEvalSuiteRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateEvalSuiteRequest(
                 name=name,
                 description=description,
@@ -5674,7 +5533,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         metadata: Optional[Mapping[str, Nullable[str]]] = None,
@@ -5691,7 +5549,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description: Send null to clear the description.
         :param metadata: Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
@@ -5713,7 +5570,6 @@ class Evals(BaseSDK):
         request = models_.UpdateEvalSuiteRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateEvalSuiteRequest(
                 name=name,
                 description=description,
@@ -5792,7 +5648,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5806,7 +5661,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5825,7 +5679,6 @@ class Evals(BaseSDK):
         request = models_.DeleteEvalSuiteRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -5896,7 +5749,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -5910,7 +5762,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -5929,7 +5780,6 @@ class Evals(BaseSDK):
         request = models_.DeleteEvalSuiteRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -6001,7 +5851,6 @@ class Evals(BaseSDK):
         suite_id: str,
         manifest: Union[models_.EvalSuiteManifest, models_.EvalSuiteManifestTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         make_active: Optional[bool] = True,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -6018,7 +5867,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param manifest:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata:
         :param make_active:
         :param retries: Override the default retry configuration for this method
@@ -6039,7 +5887,6 @@ class Evals(BaseSDK):
         request = models_.CreateEvalSuiteVersionRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalSuiteVersionRequest(
                 manifest=utils.get_pydantic_model(manifest, models_.EvalSuiteManifest),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
@@ -6125,7 +5972,6 @@ class Evals(BaseSDK):
         suite_id: str,
         manifest: Union[models_.EvalSuiteManifest, models_.EvalSuiteManifestTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: Optional[Mapping[str, str]] = None,
         make_active: Optional[bool] = True,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -6142,7 +5988,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param manifest:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata:
         :param make_active:
         :param retries: Override the default retry configuration for this method
@@ -6163,7 +6008,6 @@ class Evals(BaseSDK):
         request = models_.CreateEvalSuiteVersionRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalSuiteVersionRequest(
                 manifest=utils.get_pydantic_model(manifest, models_.EvalSuiteManifest),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
@@ -6250,7 +6094,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         limit: Optional[int] = 20,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6266,7 +6109,6 @@ class Evals(BaseSDK):
         :param after:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6287,7 +6129,6 @@ class Evals(BaseSDK):
             after=after,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -6362,7 +6203,6 @@ class Evals(BaseSDK):
         after: Optional[str] = None,
         limit: Optional[int] = 20,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6378,7 +6218,6 @@ class Evals(BaseSDK):
         :param after:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6399,7 +6238,6 @@ class Evals(BaseSDK):
             after=after,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -6473,7 +6311,6 @@ class Evals(BaseSDK):
         suite_id: str,
         version: int,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6488,7 +6325,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6508,7 +6344,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -6582,7 +6417,6 @@ class Evals(BaseSDK):
         suite_id: str,
         version: int,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6597,7 +6431,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param version:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6617,7 +6450,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             version=version,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -6690,7 +6522,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6704,7 +6535,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6723,7 +6553,6 @@ class Evals(BaseSDK):
         request = models_.ListEvalSuiteSharesRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -6794,7 +6623,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6808,7 +6636,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6827,7 +6654,6 @@ class Evals(BaseSDK):
         request = models_.ListEvalSuiteSharesRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -6899,7 +6725,6 @@ class Evals(BaseSDK):
         suite_id: str,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -6914,7 +6739,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param org_id: The org that receives read-only access to this suite and all of its runs. Must not be the owning org.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -6933,7 +6757,6 @@ class Evals(BaseSDK):
         request = models_.CreateEvalSuiteShareRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalSuiteShareRequest(
                 org_id=org_id,
             ),
@@ -7011,7 +6834,6 @@ class Evals(BaseSDK):
         suite_id: str,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7026,7 +6848,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param org_id: The org that receives read-only access to this suite and all of its runs. Must not be the owning org.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7045,7 +6866,6 @@ class Evals(BaseSDK):
         request = models_.CreateEvalSuiteShareRequestRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalSuiteShareRequest(
                 org_id=org_id,
             ),
@@ -7123,7 +6943,6 @@ class Evals(BaseSDK):
         suite_id: str,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7138,7 +6957,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7158,7 +6976,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -7232,7 +7049,6 @@ class Evals(BaseSDK):
         suite_id: str,
         org_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7247,7 +7063,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param org_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7267,7 +7082,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             org_id=org_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -7344,7 +7158,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         cursor: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7362,7 +7175,6 @@ class Evals(BaseSDK):
         :param model:
         :param cursor:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7385,7 +7197,6 @@ class Evals(BaseSDK):
             model=model,
             cursor=cursor,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -7462,7 +7273,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         cursor: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7480,7 +7290,6 @@ class Evals(BaseSDK):
         :param model:
         :param cursor:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7503,7 +7312,6 @@ class Evals(BaseSDK):
             model=model,
             cursor=cursor,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -7581,7 +7389,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         limit: Optional[int] = 100,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7600,7 +7407,6 @@ class Evals(BaseSDK):
         :param model:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7624,7 +7430,6 @@ class Evals(BaseSDK):
             model=model,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -7700,7 +7505,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         limit: Optional[int] = 100,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -7719,7 +7523,6 @@ class Evals(BaseSDK):
         :param model:
         :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -7743,7 +7546,6 @@ class Evals(BaseSDK):
             model=model,
             limit=limit,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -7814,7 +7616,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         limit: Optional[int] = 5,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -7829,7 +7630,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param limit: How many runs to measure in this call. Call again until `remaining_runs` is 0.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -7849,7 +7649,6 @@ class Evals(BaseSDK):
         request = models_.MeasureEvalSuiteTokensRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.MeasureEvalSuiteTokensBody(
                 limit=limit,
             ),
@@ -7926,7 +7725,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         limit: Optional[int] = 5,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -7941,7 +7739,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param limit: How many runs to measure in this call. Call again until `remaining_runs` is 0.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -7961,7 +7758,6 @@ class Evals(BaseSDK):
         request = models_.MeasureEvalSuiteTokensRequest(
             suite_id=suite_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.MeasureEvalSuiteTokensBody(
                 limit=limit,
             ),
@@ -8038,7 +7834,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         suite_version: Optional[int] = None,
         models: Optional[Iterable[str]] = None,
         candidates: Optional[
@@ -8075,7 +7870,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param suite_version:
         :param models: Legacy model candidates. Supply exactly one of models or candidates; prefer candidates for new integrations.
         :param candidates:
@@ -8106,7 +7900,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalRunRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalRunRequest(
                 suite_id=suite_id,
                 suite_version=suite_version,
@@ -8200,7 +7993,6 @@ class Evals(BaseSDK):
         *,
         suite_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         suite_version: Optional[int] = None,
         models: Optional[Iterable[str]] = None,
         candidates: Optional[
@@ -8237,7 +8029,6 @@ class Evals(BaseSDK):
 
         :param suite_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param suite_version:
         :param models: Legacy model candidates. Supply exactly one of models or candidates; prefer candidates for new integrations.
         :param candidates:
@@ -8268,7 +8059,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalRunRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalRunRequest(
                 suite_id=suite_id,
                 suite_version=suite_version,
@@ -8367,7 +8157,6 @@ class Evals(BaseSDK):
         suite_version: Optional[int] = None,
         status: Optional[models_.ListEvalRunsStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8386,7 +8175,6 @@ class Evals(BaseSDK):
         :param suite_version:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8410,7 +8198,6 @@ class Evals(BaseSDK):
             suite_version=suite_version,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -8486,7 +8273,6 @@ class Evals(BaseSDK):
         suite_version: Optional[int] = None,
         status: Optional[models_.ListEvalRunsStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8505,7 +8291,6 @@ class Evals(BaseSDK):
         :param suite_version:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8529,7 +8314,6 @@ class Evals(BaseSDK):
             suite_version=suite_version,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -8600,7 +8384,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8614,7 +8397,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8633,7 +8415,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -8704,7 +8485,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8718,7 +8498,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8737,7 +8516,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -8808,7 +8586,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8822,7 +8599,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8841,7 +8617,6 @@ class Evals(BaseSDK):
         request = models_.DeleteEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -8912,7 +8687,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -8926,7 +8700,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -8945,7 +8718,6 @@ class Evals(BaseSDK):
         request = models_.DeleteEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -9016,7 +8788,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9030,7 +8801,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9049,7 +8819,6 @@ class Evals(BaseSDK):
         request = models_.CancelEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -9120,7 +8889,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9134,7 +8902,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9153,7 +8920,6 @@ class Evals(BaseSDK):
         request = models_.CancelEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -9224,7 +8990,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9238,7 +9003,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9257,7 +9021,6 @@ class Evals(BaseSDK):
         request = models_.RerunFailedEvalSamplesRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -9330,7 +9093,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9344,7 +9106,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9363,7 +9124,6 @@ class Evals(BaseSDK):
         request = models_.RerunFailedEvalSamplesRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -9436,7 +9196,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9450,7 +9209,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9469,7 +9227,6 @@ class Evals(BaseSDK):
         request = models_.RetryFailedEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -9540,7 +9297,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9554,7 +9310,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9573,7 +9328,6 @@ class Evals(BaseSDK):
         request = models_.RetryFailedEvalRunRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -9645,7 +9399,6 @@ class Evals(BaseSDK):
         run_id: str,
         metric: Optional[str] = "reward",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9660,7 +9413,6 @@ class Evals(BaseSDK):
         :param run_id:
         :param metric:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9680,7 +9432,6 @@ class Evals(BaseSDK):
             run_id=run_id,
             metric=metric,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -9752,7 +9503,6 @@ class Evals(BaseSDK):
         run_id: str,
         metric: Optional[str] = "reward",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9767,7 +9517,6 @@ class Evals(BaseSDK):
         :param run_id:
         :param metric:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9787,7 +9536,6 @@ class Evals(BaseSDK):
             run_id=run_id,
             metric=metric,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -9869,7 +9617,6 @@ class Evals(BaseSDK):
         include_reasoning: Optional[bool] = False,
         sample_index: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -9894,7 +9641,6 @@ class Evals(BaseSDK):
         :param include_reasoning:
         :param sample_index:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -9924,7 +9670,6 @@ class Evals(BaseSDK):
             include_reasoning=include_reasoning,
             sample_index=sample_index,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -10006,7 +9751,6 @@ class Evals(BaseSDK):
         include_reasoning: Optional[bool] = False,
         sample_index: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10031,7 +9775,6 @@ class Evals(BaseSDK):
         :param include_reasoning:
         :param sample_index:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10061,7 +9804,6 @@ class Evals(BaseSDK):
             include_reasoning=include_reasoning,
             sample_index=sample_index,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -10135,7 +9877,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         task_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10152,7 +9893,6 @@ class Evals(BaseSDK):
         :param model:
         :param task_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10174,7 +9914,6 @@ class Evals(BaseSDK):
             model=model,
             task_id=task_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -10248,7 +9987,6 @@ class Evals(BaseSDK):
         model: Optional[str] = None,
         task_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10265,7 +10003,6 @@ class Evals(BaseSDK):
         :param model:
         :param task_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10287,7 +10024,6 @@ class Evals(BaseSDK):
             model=model,
             task_id=task_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -10361,7 +10097,6 @@ class Evals(BaseSDK):
         task_id: Optional[str] = None,
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10378,7 +10113,6 @@ class Evals(BaseSDK):
         :param task_id:
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10400,7 +10134,6 @@ class Evals(BaseSDK):
             task_id=task_id,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -10476,7 +10209,6 @@ class Evals(BaseSDK):
         task_id: Optional[str] = None,
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10493,7 +10225,6 @@ class Evals(BaseSDK):
         :param task_id:
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10515,7 +10246,6 @@ class Evals(BaseSDK):
             task_id=task_id,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -10592,7 +10322,6 @@ class Evals(BaseSDK):
         task_id: Optional[str] = None,
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         schema_version: Optional[str] = "ATIF-v1.7",
         logs: OptionalNullable[Mapping[str, str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -10612,7 +10341,6 @@ class Evals(BaseSDK):
         :param task_id:
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param schema_version: Interchange format of `steps`. Stored per row so a harness upgrade leaves older trajectories readable.
         :param logs: Bounded tails of the trial's log files, keyed by their path in the trial dir — `trial.log` (the harness's own account of the trial), `verifier/test-stdout.txt` / `test-stderr.txt`, `exception.txt`. The harness tails each file before sending; the whole payload still counts against the trajectory size limit.
         :param retries: Override the default retry configuration for this method
@@ -10636,7 +10364,6 @@ class Evals(BaseSDK):
             task_id=task_id,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UploadEvalSampleTrajectoryRequest(
                 schema_version=schema_version,
                 steps=utils.unmarshal(steps, List[Any]),
@@ -10725,7 +10452,6 @@ class Evals(BaseSDK):
         task_id: Optional[str] = None,
         model: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         schema_version: Optional[str] = "ATIF-v1.7",
         logs: OptionalNullable[Mapping[str, str]] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -10745,7 +10471,6 @@ class Evals(BaseSDK):
         :param task_id:
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param schema_version: Interchange format of `steps`. Stored per row so a harness upgrade leaves older trajectories readable.
         :param logs: Bounded tails of the trial's log files, keyed by their path in the trial dir — `trial.log` (the harness's own account of the trial), `verifier/test-stdout.txt` / `test-stderr.txt`, `exception.txt`. The harness tails each file before sending; the whole payload still counts against the trajectory size limit.
         :param retries: Override the default retry configuration for this method
@@ -10769,7 +10494,6 @@ class Evals(BaseSDK):
             task_id=task_id,
             model=model,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UploadEvalSampleTrajectoryRequest(
                 schema_version=schema_version,
                 steps=utils.unmarshal(steps, List[Any]),
@@ -10854,7 +10578,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10868,7 +10591,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10887,7 +10609,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalArtifactsRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -10958,7 +10679,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -10972,7 +10692,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -10991,7 +10710,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalArtifactsRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -11064,7 +10782,6 @@ class Evals(BaseSDK):
         agent_name: str,
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         suite_version: Optional[int] = None,
         agent_version: OptionalNullable[str] = UNSET,
         agent_effort: OptionalNullable[str] = UNSET,
@@ -11095,7 +10812,6 @@ class Evals(BaseSDK):
         :param agent_name: The harness agent, e.g. `omp`.
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param suite_version: Defaults to the suite's active version.
         :param agent_version:
         :param agent_effort: Reasoning-effort setting, e.g. `medium`. Part of the leaderboard's row identity, so the same agent and model at two efforts stay two rows.
@@ -11123,7 +10839,6 @@ class Evals(BaseSDK):
 
         request = models_.ImportAgentEvalRunRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.ImportAgentRunRequest(
                 suite_id=suite_id,
                 suite_version=suite_version,
@@ -11216,7 +10931,6 @@ class Evals(BaseSDK):
         agent_name: str,
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         suite_version: Optional[int] = None,
         agent_version: OptionalNullable[str] = UNSET,
         agent_effort: OptionalNullable[str] = UNSET,
@@ -11247,7 +10961,6 @@ class Evals(BaseSDK):
         :param agent_name: The harness agent, e.g. `omp`.
         :param model:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param suite_version: Defaults to the suite's active version.
         :param agent_version:
         :param agent_effort: Reasoning-effort setting, e.g. `medium`. Part of the leaderboard's row identity, so the same agent and model at two efforts stay two rows.
@@ -11275,7 +10988,6 @@ class Evals(BaseSDK):
 
         request = models_.ImportAgentEvalRunRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.ImportAgentRunRequest(
                 suite_id=suite_id,
                 suite_version=suite_version,
@@ -11366,7 +11078,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         trials: Optional[
             Union[
                 Iterable[models_.AppendAgentTrialsRequestTrial],
@@ -11387,7 +11098,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param trials: Each trial pins its own `sample_index` (unique per task and model): re-sending a batch replaces the same rows instead of duplicating them, so a retried batch is safe.
         :param finalize: Marks the run completed once these trials land — the last call of a streaming job sends this, usually with an empty `trials`.
         :param retries: Override the default retry configuration for this method
@@ -11408,7 +11118,6 @@ class Evals(BaseSDK):
         request = models_.AppendAgentEvalTrialsRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.AppendAgentTrialsRequest(
                 trials=utils.get_pydantic_model(
                     trials, Optional[List[models_.AppendAgentTrialsRequestTrial]]
@@ -11490,7 +11199,6 @@ class Evals(BaseSDK):
         *,
         run_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         trials: Optional[
             Union[
                 Iterable[models_.AppendAgentTrialsRequestTrial],
@@ -11511,7 +11219,6 @@ class Evals(BaseSDK):
 
         :param run_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param trials: Each trial pins its own `sample_index` (unique per task and model): re-sending a batch replaces the same rows instead of duplicating them, so a retried batch is safe.
         :param finalize: Marks the run completed once these trials land — the last call of a streaming job sends this, usually with an empty `trials`.
         :param retries: Override the default retry configuration for this method
@@ -11532,7 +11239,6 @@ class Evals(BaseSDK):
         request = models_.AppendAgentEvalTrialsRequest(
             run_id=run_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.AppendAgentTrialsRequest(
                 trials=utils.get_pydantic_model(
                     trials, Optional[List[models_.AppendAgentTrialsRequestTrial]]
@@ -11614,7 +11320,6 @@ class Evals(BaseSDK):
         *,
         x_hugging_face_token: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         source: Optional[
             Union[
                 models_.ImportHistoricalEvalResultsRequestSource,
@@ -11641,7 +11346,6 @@ class Evals(BaseSDK):
 
         :param x_hugging_face_token: Caller-owned Hugging Face token with read access to the source dataset repository. Gateway does not use its server-side Hugging Face token for historical imports.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param source:
         :param suite_id: Existing suite to import into. Missing tasks are appended as a new version by default.
         :param suite_name:
@@ -11668,7 +11372,6 @@ class Evals(BaseSDK):
         request = models_.ImportHistoricalEvalResultsRequestRequest(
             x_hugging_face_token=x_hugging_face_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.ImportHistoricalEvalResultsRequest(
                 source=utils.get_pydantic_model(
                     source, Optional[models_.ImportHistoricalEvalResultsRequestSource]
@@ -11758,7 +11461,6 @@ class Evals(BaseSDK):
         *,
         x_hugging_face_token: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         source: Optional[
             Union[
                 models_.ImportHistoricalEvalResultsRequestSource,
@@ -11785,7 +11487,6 @@ class Evals(BaseSDK):
 
         :param x_hugging_face_token: Caller-owned Hugging Face token with read access to the source dataset repository. Gateway does not use its server-side Hugging Face token for historical imports.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param source:
         :param suite_id: Existing suite to import into. Missing tasks are appended as a new version by default.
         :param suite_name:
@@ -11812,7 +11513,6 @@ class Evals(BaseSDK):
         request = models_.ImportHistoricalEvalResultsRequestRequest(
             x_hugging_face_token=x_hugging_face_token,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.ImportHistoricalEvalResultsRequest(
                 source=utils.get_pydantic_model(
                     source, Optional[models_.ImportHistoricalEvalResultsRequestSource]
@@ -11907,7 +11607,6 @@ class Evals(BaseSDK):
             models_.EvalScheduleRunRequestConfigTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         suite_version: Optional[int] = None,
         trigger_mode: Optional[models_.EvalScheduleTriggerMode] = None,
@@ -11934,7 +11633,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param run:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param suite_version: Pin a suite version. Omit to resolve the active version on each fire.
         :param trigger_mode: When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
@@ -11963,7 +11661,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalScheduleRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalScheduleRequest(
                 name=name,
                 description=description,
@@ -12058,7 +11755,6 @@ class Evals(BaseSDK):
             models_.EvalScheduleRunRequestConfigTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         suite_version: Optional[int] = None,
         trigger_mode: Optional[models_.EvalScheduleTriggerMode] = None,
@@ -12085,7 +11781,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param run:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param suite_version: Pin a suite version. Omit to resolve the active version on each fire.
         :param trigger_mode: When this schedule fires: 'cadence' (cron/interval), 'on_agent_version' (automatically whenever a new saved-agent version is created), or 'both'.
@@ -12114,7 +11809,6 @@ class Evals(BaseSDK):
 
         request = models_.CreateEvalScheduleRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.CreateEvalScheduleRequest(
                 name=name,
                 description=description,
@@ -12207,7 +11901,6 @@ class Evals(BaseSDK):
         suite_id: Optional[str] = None,
         enabled: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -12224,7 +11917,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param enabled:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -12246,7 +11938,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             enabled=enabled,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -12320,7 +12011,6 @@ class Evals(BaseSDK):
         suite_id: Optional[str] = None,
         enabled: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -12337,7 +12027,6 @@ class Evals(BaseSDK):
         :param suite_id:
         :param enabled:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -12359,7 +12048,6 @@ class Evals(BaseSDK):
             suite_id=suite_id,
             enabled=enabled,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -12430,7 +12118,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -12444,7 +12131,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -12463,7 +12149,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalScheduleRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -12534,7 +12219,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -12548,7 +12232,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -12567,7 +12250,6 @@ class Evals(BaseSDK):
         request = models_.GetEvalScheduleRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -12638,7 +12320,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         suite_version: OptionalNullable[int] = UNSET,
@@ -12670,7 +12351,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param suite_version:
@@ -12702,7 +12382,6 @@ class Evals(BaseSDK):
         request = models_.UpdateEvalScheduleRequestRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateEvalScheduleRequest(
                 name=name,
                 description=description,
@@ -12793,7 +12472,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         suite_version: OptionalNullable[int] = UNSET,
@@ -12825,7 +12503,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param description:
         :param suite_version:
@@ -12857,7 +12534,6 @@ class Evals(BaseSDK):
         request = models_.UpdateEvalScheduleRequestRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models_.UpdateEvalScheduleRequest(
                 name=name,
                 description=description,
@@ -12948,7 +12624,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -12962,7 +12637,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -12981,7 +12655,6 @@ class Evals(BaseSDK):
         request = models_.DeleteEvalScheduleRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -13052,7 +12725,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -13066,7 +12738,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -13085,7 +12756,6 @@ class Evals(BaseSDK):
         request = models_.DeleteEvalScheduleRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -13156,7 +12826,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -13170,7 +12839,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -13189,7 +12857,6 @@ class Evals(BaseSDK):
         request = models_.TriggerEvalScheduleRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -13262,7 +12929,6 @@ class Evals(BaseSDK):
         *,
         schedule_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -13276,7 +12942,6 @@ class Evals(BaseSDK):
 
         :param schedule_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -13295,7 +12960,6 @@ class Evals(BaseSDK):
         request = models_.TriggerEvalScheduleRequest(
             schedule_id=schedule_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -13373,7 +13037,6 @@ class Evals(BaseSDK):
         suite_version: Optional[int] = None,
         status: Optional[models_.ListEvalScheduleRunsStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -13392,7 +13055,6 @@ class Evals(BaseSDK):
         :param suite_version:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -13416,7 +13078,6 @@ class Evals(BaseSDK):
             suite_version=suite_version,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -13494,7 +13155,6 @@ class Evals(BaseSDK):
         suite_version: Optional[int] = None,
         status: Optional[models_.ListEvalScheduleRunsStatus] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -13513,7 +13173,6 @@ class Evals(BaseSDK):
         :param suite_version:
         :param status:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -13537,7 +13196,6 @@ class Evals(BaseSDK):
             suite_version=suite_version,
             status=status,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

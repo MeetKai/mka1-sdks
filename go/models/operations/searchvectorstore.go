@@ -10,10 +10,8 @@ import (
 type SearchVectorStoreRequest struct {
 	VectorStoreID string `pathParam:"style=simple,explode=false,name=vector_store_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                             `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.SearchVectorStoreRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                             `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.SearchVectorStoreRequest `request:"mediaType=application/json"`
 }
 
 func (s *SearchVectorStoreRequest) GetVectorStoreID() string {
@@ -28,13 +26,6 @@ func (s *SearchVectorStoreRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return s.XOnBehalfOf
-}
-
-func (s *SearchVectorStoreRequest) GetXAppID() *string {
-	if s == nil {
-		return nil
-	}
-	return s.XAppID
 }
 
 func (s *SearchVectorStoreRequest) GetBody() components.SearchVectorStoreRequest {

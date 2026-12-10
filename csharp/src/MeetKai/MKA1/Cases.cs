@@ -32,7 +32,10 @@ namespace MeetKai.MKA1
         /// Support cases visible to the caller, most recently updated first. Requires `read:support`.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListSupportCasesRequest"/> parameter.</param>
+        /// <param name="status">Comma-separated statuses to include: `open`, `waiting_on_customer`, `resolved`.</param>
+        /// <param name="limit">Maximum number of items to return.</param>
+        /// <param name="offset">Number of items to skip.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSupportCasesResponse"/> response envelope when completed.</returns>
@@ -42,7 +45,10 @@ namespace MeetKai.MKA1
         /// <exception cref="SupportApiError">The request is invalid. Thrown when the API returns a 400, 401 or 403 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListSupportCasesResponse> ListAsync(
-            ListSupportCasesRequest? request = null,
+            string? status = null,
+            long? limit = 20,
+            long? offset = 0,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -56,7 +62,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateSupportCaseRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSupportCaseResponse"/> response envelope when completed.</returns>
@@ -69,7 +74,6 @@ namespace MeetKai.MKA1
         public Task<CreateSupportCaseResponse> CreateAsync(
             Types.Components.CreateSupportCaseRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -83,7 +87,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="caseId">The support case id.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSupportCaseResponse"/> response envelope when completed.</returns>
@@ -96,7 +99,6 @@ namespace MeetKai.MKA1
         public Task<GetSupportCaseResponse> GetAsync(
             string caseId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -111,7 +113,6 @@ namespace MeetKai.MKA1
         /// <param name="caseId">The support case id.</param>
         /// <param name="body">A <see cref="SupportCaseCommentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CommentOnSupportCaseResponse"/> response envelope when completed.</returns>
@@ -125,7 +126,6 @@ namespace MeetKai.MKA1
             string caseId,
             SupportCaseCommentRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -139,7 +139,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="caseId">The support case id.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="SupportCaseResolveRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -153,7 +152,6 @@ namespace MeetKai.MKA1
         public Task<ResolveSupportCaseResponse> ResolveAsync(
             string caseId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             SupportCaseResolveRequest? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -180,7 +178,10 @@ namespace MeetKai.MKA1
         /// Support cases visible to the caller, most recently updated first. Requires `read:support`.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListSupportCasesRequest"/> parameter.</param>
+        /// <param name="status">Comma-separated statuses to include: `open`, `waiting_on_customer`, `resolved`.</param>
+        /// <param name="limit">Maximum number of items to return.</param>
+        /// <param name="offset">Number of items to skip.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListSupportCasesResponse"/> response envelope when completed.</returns>
@@ -190,11 +191,21 @@ namespace MeetKai.MKA1
         /// <exception cref="SupportApiError">The request is invalid. Thrown when the API returns a 400, 401 or 403 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListSupportCasesResponse> ListAsync(
-            ListSupportCasesRequest? request = null,
+            string? status = null,
+            long? limit = 20,
+            long? offset = 0,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListSupportCasesRequest() {
+                Status = status,
+                Limit = limit,
+                Offset = offset,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/support/cases", request, null);
 
@@ -357,7 +368,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateSupportCaseRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateSupportCaseResponse"/> response envelope when completed.</returns>
@@ -370,7 +380,6 @@ namespace MeetKai.MKA1
         public async Task<CreateSupportCaseResponse> CreateAsync(
             Types.Components.CreateSupportCaseRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -380,7 +389,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateSupportCaseRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -551,7 +559,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="caseId">The support case id.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetSupportCaseResponse"/> response envelope when completed.</returns>
@@ -564,7 +571,6 @@ namespace MeetKai.MKA1
         public async Task<GetSupportCaseResponse> GetAsync(
             string caseId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -574,7 +580,6 @@ namespace MeetKai.MKA1
             var request = new GetSupportCaseRequest() {
                 CaseId = caseId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -740,7 +745,6 @@ namespace MeetKai.MKA1
         /// <param name="caseId">The support case id.</param>
         /// <param name="body">A <see cref="SupportCaseCommentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CommentOnSupportCaseResponse"/> response envelope when completed.</returns>
@@ -754,7 +758,6 @@ namespace MeetKai.MKA1
             string caseId,
             SupportCaseCommentRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -766,7 +769,6 @@ namespace MeetKai.MKA1
                 CaseId = caseId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -937,7 +939,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="caseId">The support case id.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="body">A <see cref="SupportCaseResolveRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -951,7 +952,6 @@ namespace MeetKai.MKA1
         public async Task<ResolveSupportCaseResponse> ResolveAsync(
             string caseId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             SupportCaseResolveRequest? body = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -962,7 +962,6 @@ namespace MeetKai.MKA1
             var request = new ResolveSupportCaseRequest() {
                 CaseId = caseId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
                 Body = body,
             };
 

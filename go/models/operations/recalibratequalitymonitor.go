@@ -10,10 +10,8 @@ import (
 type RecalibrateQualityMonitorRequest struct {
 	MonitorID string `pathParam:"style=simple,explode=false,name=monitor_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                                     `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.RecalibrateQualityMonitorRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                                     `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.RecalibrateQualityMonitorRequest `request:"mediaType=application/json"`
 }
 
 func (r *RecalibrateQualityMonitorRequest) GetMonitorID() string {
@@ -28,13 +26,6 @@ func (r *RecalibrateQualityMonitorRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return r.XOnBehalfOf
-}
-
-func (r *RecalibrateQualityMonitorRequest) GetXAppID() *string {
-	if r == nil {
-		return nil
-	}
-	return r.XAppID
 }
 
 func (r *RecalibrateQualityMonitorRequest) GetBody() components.RecalibrateQualityMonitorRequest {

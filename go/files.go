@@ -35,10 +35,9 @@ func newFiles(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 // Upload a file that can be used with Assistants, Vector Stores, and other features. Files are uploaded to S3 for durable storage.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) Upload(ctx context.Context, body operations.UploadFileRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UploadFileResponse, error) {
+func (s *Files) Upload(ctx context.Context, body operations.UploadFileRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UploadFileResponse, error) {
 	request := operations.UploadFileRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -492,11 +491,10 @@ func (s *Files) List(ctx context.Context, request operations.ListFilesRequest, o
 // Returns information about a specific file.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) Get(ctx context.Context, fileID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFileResponse, error) {
+func (s *Files) Get(ctx context.Context, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFileResponse, error) {
 	request := operations.GetFileRequest{
 		FileID:      fileID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -718,11 +716,10 @@ func (s *Files) Get(ctx context.Context, fileID string, xOnBehalfOf *string, xAp
 // Delete a file from storage. The file is first removed from every vector store it is attached to, embeddings included, so it no longer appears in vector store search or `file_search` results. If that cannot finish, the file is kept and the request fails; retrying completes the deletion. Returns 400 `feature_unavailable` when the file is attached to a vector store while the search service is unavailable, and 409 when the file was added to a vector store during the deletion.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) Delete(ctx context.Context, fileID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteFileResponse, error) {
+func (s *Files) Delete(ctx context.Context, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteFileResponse, error) {
 	request := operations.DeleteFileRequest{
 		FileID:      fileID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -944,11 +941,10 @@ func (s *Files) Delete(ctx context.Context, fileID string, xOnBehalfOf *string, 
 // Returns the raw binary contents of the specified file with appropriate Content-Type header.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) Content(ctx context.Context, fileID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFileContentResponse, error) {
+func (s *Files) Content(ctx context.Context, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFileContentResponse, error) {
 	request := operations.GetFileContentRequest{
 		FileID:      fileID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1439,11 +1435,10 @@ func (s *Files) Content(ctx context.Context, fileID string, xOnBehalfOf *string,
 // Lists who holds a role on the file: its owner, then its team when that permission is set, then individual principals. Only the file's owner or an admin of its organization can list them (403 otherwise). Admins of the file's organization can always read it and are not listed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) ListPermissions(ctx context.Context, fileID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListFilePermissionsResponse, error) {
+func (s *Files) ListPermissions(ctx context.Context, fileID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFilePermissionsResponse, error) {
 	request := operations.ListFilePermissionsRequest{
 		FileID:      fileID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1665,11 +1660,10 @@ func (s *Files) ListPermissions(ctx context.Context, fileID string, xOnBehalfOf 
 // Grants `reader` or `writer` on the file to one principal, or to every member of the file's team (`grantee_type: team`), replacing any role that principal already held. Only the file's owner or an admin of its organization can grant (403 otherwise). The owner's role is fixed at creation and cannot be granted or changed. The `user_id` is not checked against a directory: an id that names no member of the organization is stored as an end-user id, so a mistyped id is accepted and listed until it is removed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) CreatePermission(ctx context.Context, fileID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateFilePermissionResponse, error) {
+func (s *Files) CreatePermission(ctx context.Context, fileID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateFilePermissionResponse, error) {
 	request := operations.CreateFilePermissionRequest{
 		FileID:      fileID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1899,12 +1893,11 @@ func (s *Files) CreatePermission(ctx context.Context, fileID string, body compon
 // Returns the role a principal effectively holds on the file and where it comes from: `owner`, a permission granted to it (`grant`), the file's `team` permission, or `none`. A principal with `none` can still reach the file as an admin of its organization; that comes from the organization membership the authorization service holds, not from a grant. Only the file's owner or an admin of its organization can retrieve another principal's permission (403 otherwise). Any caller who can read the file can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. For a caller who is neither the owner nor an organization admin that answer is `reader` or `writer`, which is how it learns whether it may write.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) GetPermission(ctx context.Context, fileID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFilePermissionResponse, error) {
+func (s *Files) GetPermission(ctx context.Context, fileID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFilePermissionResponse, error) {
 	request := operations.GetFilePermissionRequest{
 		FileID:      fileID,
 		UserID:      userID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2126,12 +2119,11 @@ func (s *Files) GetPermission(ctx context.Context, fileID string, userID string,
 // Removes every role the principal holds on the file, or the `team` permission. Only the file's owner or an admin of its organization can remove permissions (403 otherwise); the owner's own permission cannot be removed. 404 when the principal holds no permission.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Files) DeletePermission(ctx context.Context, fileID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteFilePermissionResponse, error) {
+func (s *Files) DeletePermission(ctx context.Context, fileID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteFilePermissionResponse, error) {
 	request := operations.DeleteFilePermissionRequest{
 		FileID:      fileID,
 		UserID:      userID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

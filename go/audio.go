@@ -35,10 +35,9 @@ func newAudio(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 // Transcribe a multipart file upload using the OpenAI SDK. Supply model, language, prompt and temperature as multipart fields. Only response_format=json and stream=false are supported; unsupported fields are rejected. The native /speech/transcriptions endpoint and its query parameters are unchanged.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Audio) Transcribe(ctx context.Context, body operations.CreateAudioTranscriptionRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAudioTranscriptionResponse, error) {
+func (s *Audio) Transcribe(ctx context.Context, body operations.CreateAudioTranscriptionRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAudioTranscriptionResponse, error) {
 	request := operations.CreateAudioTranscriptionRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

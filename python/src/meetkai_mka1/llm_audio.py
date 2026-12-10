@@ -18,7 +18,6 @@ class LlmAudio(BaseSDK):
         ],
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         language: Optional[str] = None,
         prompt: Optional[str] = None,
         temperature: Optional[float] = None,
@@ -39,7 +38,6 @@ class LlmAudio(BaseSDK):
         :param file: The audio file to transcribe. Supports chunked transfer encoding for streaming uploads. Maximum file size: 25MB.
         :param model: Transcription model identifier, or auto.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param language: Language hint in ISO-639-1 or BCP-47 format.
         :param prompt: Optional transcription prompt.
         :param temperature:
@@ -61,7 +59,6 @@ class LlmAudio(BaseSDK):
 
         request = models.CreateAudioTranscriptionRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateAudioTranscriptionRequestBody(
                 file=utils.get_pydantic_model(
                     file, models.CreateAudioTranscriptionFile
@@ -152,7 +149,6 @@ class LlmAudio(BaseSDK):
         ],
         model: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         language: Optional[str] = None,
         prompt: Optional[str] = None,
         temperature: Optional[float] = None,
@@ -173,7 +169,6 @@ class LlmAudio(BaseSDK):
         :param file: The audio file to transcribe. Supports chunked transfer encoding for streaming uploads. Maximum file size: 25MB.
         :param model: Transcription model identifier, or auto.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param language: Language hint in ISO-639-1 or BCP-47 format.
         :param prompt: Optional transcription prompt.
         :param temperature:
@@ -195,7 +190,6 @@ class LlmAudio(BaseSDK):
 
         request = models.CreateAudioTranscriptionRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateAudioTranscriptionRequestBody(
                 file=utils.get_pydantic_model(
                     file, models.CreateAudioTranscriptionFile

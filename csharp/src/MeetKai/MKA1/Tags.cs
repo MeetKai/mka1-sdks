@@ -50,7 +50,6 @@ namespace MeetKai.MKA1
         /// <param name="org">The organization URL slug.</param>
         /// <param name="name">The repository name (URL label).</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListRepoTagsResponse"/> response envelope when completed.</returns>
@@ -67,7 +66,6 @@ namespace MeetKai.MKA1
             string org,
             string name,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -89,11 +87,14 @@ namespace MeetKai.MKA1
         /// <br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="DeleteRepoTagRequest"/> parameter.</param>
+        /// <param name="org">The organization URL slug.</param>
+        /// <param name="name">The repository name (URL label).</param>
+        /// <param name="tag">The image tag, exactly as pushed (tags are case-sensitive).</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteRepoTagResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="org"/>, <paramref name="name"/> or <paramref name="tag"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -103,7 +104,10 @@ namespace MeetKai.MKA1
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteRepoTagResponse> DeleteAsync(
-            DeleteRepoTagRequest request,
+            string org,
+            string name,
+            string tag,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -147,7 +151,6 @@ namespace MeetKai.MKA1
         /// <param name="org">The organization URL slug.</param>
         /// <param name="name">The repository name (URL label).</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListRepoTagsResponse"/> response envelope when completed.</returns>
@@ -164,7 +167,6 @@ namespace MeetKai.MKA1
             string org,
             string name,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -176,7 +178,6 @@ namespace MeetKai.MKA1
                 Org = org,
                 Name = name,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -374,11 +375,14 @@ namespace MeetKai.MKA1
         /// <br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="DeleteRepoTagRequest"/> parameter.</param>
+        /// <param name="org">The organization URL slug.</param>
+        /// <param name="name">The repository name (URL label).</param>
+        /// <param name="tag">The image tag, exactly as pushed (tags are case-sensitive).</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteRepoTagResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="org"/>, <paramref name="name"/> or <paramref name="tag"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
@@ -388,12 +392,24 @@ namespace MeetKai.MKA1
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteRepoTagResponse> DeleteAsync(
-            DeleteRepoTagRequest request,
+            string org,
+            string name,
+            string tag,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (org == null) throw new ArgumentNullException(nameof(org));
+            if (name == null) throw new ArgumentNullException(nameof(name));
+            if (tag == null) throw new ArgumentNullException(nameof(tag));
+
+            var request = new DeleteRepoTagRequest() {
+                Org = org,
+                Name = name,
+                Tag = tag,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/repos/{org}/{name}/tags/{tag}", request, null);

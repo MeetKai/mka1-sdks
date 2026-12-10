@@ -34,7 +34,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMemoryStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -46,7 +45,6 @@ namespace MeetKai.MKA1
         public Task<CreateMemoryStoreResponse> CreateAsync(
             Types.Components.CreateMemoryStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -57,7 +55,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListMemoryStoresRequest"/> parameter.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListMemoryStoresOrder"/> parameter.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListMemoryStoresResponse"/> response envelope when completed.</returns>
@@ -66,7 +67,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListMemoryStoresResponse> ListAsync(
-            ListMemoryStoresRequest? request = null,
+            long? limit = 20,
+            ListMemoryStoresOrder? order = MeetKai.MKA1.Types.Requests.ListMemoryStoresOrder.Desc,
+            string? after = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -79,7 +83,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -91,7 +94,6 @@ namespace MeetKai.MKA1
         public Task<GetMemoryStoreResponse> GetAsync(
             string memoryStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -105,7 +107,6 @@ namespace MeetKai.MKA1
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateMemoryStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -118,7 +119,6 @@ namespace MeetKai.MKA1
             string memoryStoreId,
             Types.Components.UpdateMemoryStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -131,7 +131,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -143,7 +142,6 @@ namespace MeetKai.MKA1
         public Task<DeleteMemoryStoreResponse> DeleteAsync(
             string memoryStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -157,7 +155,6 @@ namespace MeetKai.MKA1
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMemoryEntryRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMemoryEntryResponse"/> response envelope when completed.</returns>
@@ -170,7 +167,6 @@ namespace MeetKai.MKA1
             string memoryStoreId,
             Types.Components.CreateMemoryEntryRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -205,7 +201,6 @@ namespace MeetKai.MKA1
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="entryId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetMemoryEntryResponse"/> response envelope when completed.</returns>
@@ -218,7 +213,6 @@ namespace MeetKai.MKA1
             string memoryStoreId,
             string entryId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -229,17 +223,23 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateMemoryEntryRequest"/> parameter.</param>
+        /// <param name="memoryStoreId">Description not available.</param>
+        /// <param name="entryId">Description not available.</param>
+        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateMemoryEntryRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateMemoryEntryResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="memoryStoreId"/>, <paramref name="entryId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateMemoryEntryResponse> UpdateEntryAsync(
-            Types.Requests.UpdateMemoryEntryRequest request,
+            string memoryStoreId,
+            string entryId,
+            Types.Components.UpdateMemoryEntryRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -288,7 +288,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMemoryStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -300,7 +299,6 @@ namespace MeetKai.MKA1
         public async Task<CreateMemoryStoreResponse> CreateAsync(
             Types.Components.CreateMemoryStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -310,7 +308,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateMemoryStoreRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -453,7 +450,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListMemoryStoresRequest"/> parameter.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListMemoryStoresOrder"/> parameter.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListMemoryStoresResponse"/> response envelope when completed.</returns>
@@ -462,11 +462,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListMemoryStoresResponse> ListAsync(
-            ListMemoryStoresRequest? request = null,
+            long? limit = 20,
+            ListMemoryStoresOrder? order = MeetKai.MKA1.Types.Requests.ListMemoryStoresOrder.Desc,
+            string? after = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListMemoryStoresRequest() {
+                Limit = limit,
+                Order = order,
+                After = after,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/memory_stores", request, null);
 
@@ -603,7 +613,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -615,7 +624,6 @@ namespace MeetKai.MKA1
         public async Task<GetMemoryStoreResponse> GetAsync(
             string memoryStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -625,7 +633,6 @@ namespace MeetKai.MKA1
             var request = new GetMemoryStoreRequest() {
                 MemoryStoreId = memoryStoreId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -765,7 +772,6 @@ namespace MeetKai.MKA1
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateMemoryStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -778,7 +784,6 @@ namespace MeetKai.MKA1
             string memoryStoreId,
             Types.Components.UpdateMemoryStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -790,7 +795,6 @@ namespace MeetKai.MKA1
                 MemoryStoreId = memoryStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -935,7 +939,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteMemoryStoreResponse"/> response envelope when completed.</returns>
@@ -947,7 +950,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteMemoryStoreResponse> DeleteAsync(
             string memoryStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -957,7 +959,6 @@ namespace MeetKai.MKA1
             var request = new DeleteMemoryStoreRequest() {
                 MemoryStoreId = memoryStoreId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1097,7 +1098,6 @@ namespace MeetKai.MKA1
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateMemoryEntryRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateMemoryEntryResponse"/> response envelope when completed.</returns>
@@ -1110,7 +1110,6 @@ namespace MeetKai.MKA1
             string memoryStoreId,
             Types.Components.CreateMemoryEntryRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1122,7 +1121,6 @@ namespace MeetKai.MKA1
                 MemoryStoreId = memoryStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1419,7 +1417,6 @@ namespace MeetKai.MKA1
         /// <param name="memoryStoreId">Description not available.</param>
         /// <param name="entryId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetMemoryEntryResponse"/> response envelope when completed.</returns>
@@ -1432,7 +1429,6 @@ namespace MeetKai.MKA1
             string memoryStoreId,
             string entryId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1444,7 +1440,6 @@ namespace MeetKai.MKA1
                 MemoryStoreId = memoryStoreId,
                 EntryId = entryId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1581,22 +1576,37 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateMemoryEntryRequest"/> parameter.</param>
+        /// <param name="memoryStoreId">Description not available.</param>
+        /// <param name="entryId">Description not available.</param>
+        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateMemoryEntryRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateMemoryEntryResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="memoryStoreId"/>, <paramref name="entryId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateMemoryEntryResponse> UpdateEntryAsync(
-            Types.Requests.UpdateMemoryEntryRequest request,
+            string memoryStoreId,
+            string entryId,
+            Types.Components.UpdateMemoryEntryRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (memoryStoreId == null) throw new ArgumentNullException(nameof(memoryStoreId));
+            if (entryId == null) throw new ArgumentNullException(nameof(entryId));
+            if (body == null) throw new ArgumentNullException(nameof(body));
+
+            var request = new Types.Requests.UpdateMemoryEntryRequest() {
+                MemoryStoreId = memoryStoreId,
+                EntryId = entryId,
+                Body = body,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/memory_stores/{memory_store_id}/entries/{entry_id}", request, null);

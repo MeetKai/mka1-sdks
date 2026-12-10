@@ -35,7 +35,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalErrorAnalysisRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalErrorAnalysisResponse"/> response envelope when completed.</returns>
@@ -48,7 +47,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.CreateEvalErrorAnalysisRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -60,17 +58,23 @@ namespace MeetKai.MKA1
         /// Newest first, without the per-sample tags and the report body; fetch one by id for those. Readable by the owner and by shared orgs.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListEvalErrorAnalysesRequest"/> parameter.</param>
+        /// <param name="suiteId">Description not available.</param>
+        /// <param name="model">Description not available.</param>
+        /// <param name="suiteVersion">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalErrorAnalysesResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="suiteId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListEvalErrorAnalysesResponse> ListErrorAnalysesAsync(
-            ListEvalErrorAnalysesRequest request,
+            string suiteId,
+            string? model = null,
+            long? suiteVersion = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -85,7 +89,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="analysisId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalErrorAnalysisResponse"/> response envelope when completed.</returns>
@@ -98,7 +101,6 @@ namespace MeetKai.MKA1
             string suiteId,
             string analysisId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -113,7 +115,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="analysisId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalErrorAnalysisResponse"/> response envelope when completed.</returns>
@@ -126,7 +127,6 @@ namespace MeetKai.MKA1
             string suiteId,
             string analysisId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -140,7 +140,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="kind">A <see cref="EvalErrorAnalysisKind"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalErrorAnalyzersResponse"/> response envelope when completed.</returns>
@@ -151,7 +150,6 @@ namespace MeetKai.MKA1
         public Task<ListEvalErrorAnalyzersResponse> ListErrorAnalyzersAsync(
             EvalErrorAnalysisKind? kind = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -164,7 +162,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListQualityMonitorEvaluatorsResponse"/> response envelope when completed.</returns>
@@ -174,7 +171,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListQualityMonitorEvaluatorsResponse> ListQualityMonitorEvaluatorsAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -186,7 +182,10 @@ namespace MeetKai.MKA1
         /// Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListAllQualityDriftAlertsRequest"/> parameter.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="status">A <see cref="QualityDriftAlertStatus"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAllQualityDriftAlertsResponse"/> response envelope when completed.</returns>
@@ -195,7 +194,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListAllQualityDriftAlertsResponse> ListAllQualityDriftAlertsAsync(
-            ListAllQualityDriftAlertsRequest? request = null,
+            long? limit = 20,
+            string? after = null,
+            QualityDriftAlertStatus? status = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -230,7 +232,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateQualityMonitorRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -242,7 +243,6 @@ namespace MeetKai.MKA1
         public Task<CreateQualityMonitorResponse> CreateQualityMonitorAsync(
             Types.Components.CreateQualityMonitorRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -256,7 +256,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="monitorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -268,7 +267,6 @@ namespace MeetKai.MKA1
         public Task<GetQualityMonitorResponse> GetQualityMonitorAsync(
             string monitorId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -283,7 +281,6 @@ namespace MeetKai.MKA1
         /// <param name="monitorId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateQualityMonitorRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -296,7 +293,6 @@ namespace MeetKai.MKA1
             string monitorId,
             Types.Components.UpdateQualityMonitorRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -310,7 +306,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="monitorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -322,7 +317,6 @@ namespace MeetKai.MKA1
         public Task<DeleteQualityMonitorResponse> DeleteQualityMonitorAsync(
             string monitorId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -336,7 +330,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="monitorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.EvaluateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -348,7 +341,6 @@ namespace MeetKai.MKA1
         public Task<Types.Requests.EvaluateQualityMonitorResponse> EvaluateQualityMonitorAsync(
             string monitorId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -363,7 +355,6 @@ namespace MeetKai.MKA1
         /// <param name="monitorId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.RecalibrateQualityMonitorRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RecalibrateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -376,7 +367,6 @@ namespace MeetKai.MKA1
             string monitorId,
             Types.Components.RecalibrateQualityMonitorRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -432,17 +422,23 @@ namespace MeetKai.MKA1
         /// Marks an active drift alert as acknowledged or resolved.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateQualityDriftAlertRequest"/> parameter.</param>
+        /// <param name="monitorId">Description not available.</param>
+        /// <param name="alertId">Description not available.</param>
+        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateQualityDriftAlertRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateQualityDriftAlertResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="monitorId"/>, <paramref name="alertId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateQualityDriftAlertResponse> UpdateQualityDriftAlertAsync(
-            Types.Requests.UpdateQualityDriftAlertRequest request,
+            string monitorId,
+            string alertId,
+            Types.Components.UpdateQualityDriftAlertRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -455,7 +451,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalBuiltinEvaluatorsResponse"/> response envelope when completed.</returns>
@@ -465,7 +460,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListEvalBuiltinEvaluatorsResponse> ListBuiltinEvaluatorsAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -478,7 +472,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalRedTeamCatalogResponse"/> response envelope when completed.</returns>
@@ -488,7 +481,6 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetEvalRedTeamCatalogResponse> GetRedTeamCatalogAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -502,7 +494,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateRedTeamSuiteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalRedTeamSuiteResponse"/> response envelope when completed.</returns>
@@ -514,7 +505,6 @@ namespace MeetKai.MKA1
         public Task<CreateEvalRedTeamSuiteResponse> CreateRedTeamSuiteAsync(
             CreateRedTeamSuiteRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -528,7 +518,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalSuiteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -540,7 +529,6 @@ namespace MeetKai.MKA1
         public Task<CreateEvalSuiteResponse> CreateSuiteAsync(
             Types.Components.CreateEvalSuiteRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -552,7 +540,10 @@ namespace MeetKai.MKA1
         /// Returns eval suites visible to the authenticated team context.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListEvalSuitesRequest"/> parameter.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="ownedOnly">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalSuitesResponse"/> response envelope when completed.</returns>
@@ -561,7 +552,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListEvalSuitesResponse> ListSuitesAsync(
-            ListEvalSuitesRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            bool? ownedOnly = false,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -575,7 +569,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="suiteId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -587,7 +580,6 @@ namespace MeetKai.MKA1
         public Task<GetEvalSuiteResponse> GetSuiteAsync(
             string suiteId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -602,7 +594,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateEvalSuiteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -615,7 +606,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.UpdateEvalSuiteRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -629,7 +619,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="suiteId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -641,7 +630,6 @@ namespace MeetKai.MKA1
         public Task<DeleteEvalSuiteResponse> DeleteSuiteAsync(
             string suiteId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -656,7 +644,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalSuiteVersionRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalSuiteVersionResponse"/> response envelope when completed.</returns>
@@ -669,7 +656,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.CreateEvalSuiteVersionRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -681,17 +667,23 @@ namespace MeetKai.MKA1
         /// Returns immutable versions for an eval suite, including each version manifest.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListEvalSuiteVersionsRequest"/> parameter.</param>
+        /// <param name="suiteId">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalSuiteVersionsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="suiteId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListEvalSuiteVersionsResponse> ListSuiteVersionsAsync(
-            ListEvalSuiteVersionsRequest request,
+            string suiteId,
+            string? after = null,
+            long? limit = 20,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -706,7 +698,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalSuiteVersionResponse"/> response envelope when completed.</returns>
@@ -719,7 +710,6 @@ namespace MeetKai.MKA1
             string suiteId,
             long version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -733,7 +723,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="suiteId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalSuiteSharesResponse"/> response envelope when completed.</returns>
@@ -745,7 +734,6 @@ namespace MeetKai.MKA1
         public Task<ListEvalSuiteSharesResponse> ListSuiteSharesAsync(
             string suiteId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -760,7 +748,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalSuiteShareRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalSuiteShareResponse"/> response envelope when completed.</returns>
@@ -773,7 +760,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.CreateEvalSuiteShareRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -788,7 +774,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalSuiteShareResponse"/> response envelope when completed.</returns>
@@ -801,7 +786,6 @@ namespace MeetKai.MKA1
             string suiteId,
             string orgId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -860,7 +844,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeasureEvalSuiteTokensBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="MeasureEvalSuiteTokensResponse"/> response envelope when completed.</returns>
@@ -873,7 +856,6 @@ namespace MeetKai.MKA1
             string suiteId,
             MeasureEvalSuiteTokensBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -887,7 +869,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalRunResponse"/> response envelope when completed.</returns>
@@ -899,7 +880,6 @@ namespace MeetKai.MKA1
         public Task<CreateEvalRunResponse> CreateRunAsync(
             Types.Components.CreateEvalRunRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -934,7 +914,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalRunResponse"/> response envelope when completed.</returns>
@@ -946,7 +925,6 @@ namespace MeetKai.MKA1
         public Task<GetEvalRunResponse> GetRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -960,7 +938,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalRunResponse"/> response envelope when completed.</returns>
@@ -972,7 +949,6 @@ namespace MeetKai.MKA1
         public Task<DeleteEvalRunResponse> DeleteRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -986,7 +962,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelEvalRunResponse"/> response envelope when completed.</returns>
@@ -998,7 +973,6 @@ namespace MeetKai.MKA1
         public Task<CancelEvalRunResponse> CancelRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1012,7 +986,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RerunFailedEvalSamplesResponse"/> response envelope when completed.</returns>
@@ -1024,7 +997,6 @@ namespace MeetKai.MKA1
         public Task<RerunFailedEvalSamplesResponse> RerunFailedSamplesAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1038,7 +1010,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RetryFailedEvalRunResponse"/> response envelope when completed.</returns>
@@ -1050,7 +1021,6 @@ namespace MeetKai.MKA1
         public Task<RetryFailedEvalRunResponse> RetryFailedRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1065,7 +1035,6 @@ namespace MeetKai.MKA1
         /// <param name="runId">Description not available.</param>
         /// <param name="metric">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalRunOverviewResponse"/> response envelope when completed.</returns>
@@ -1078,7 +1047,6 @@ namespace MeetKai.MKA1
             string runId,
             string? metric = "reward",
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1180,7 +1148,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalArtifactsResponse"/> response envelope when completed.</returns>
@@ -1192,7 +1159,6 @@ namespace MeetKai.MKA1
         public Task<GetEvalArtifactsResponse> GetArtifactsAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1206,7 +1172,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ImportAgentRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ImportAgentEvalRunResponse"/> response envelope when completed.</returns>
@@ -1218,7 +1183,6 @@ namespace MeetKai.MKA1
         public Task<ImportAgentEvalRunResponse> ImportAgentRunAsync(
             ImportAgentRunRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1233,7 +1197,6 @@ namespace MeetKai.MKA1
         /// <param name="runId">Description not available.</param>
         /// <param name="body">A <see cref="AppendAgentTrialsRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AppendAgentEvalTrialsResponse"/> response envelope when completed.</returns>
@@ -1246,7 +1209,6 @@ namespace MeetKai.MKA1
             string runId,
             AppendAgentTrialsRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1261,7 +1223,6 @@ namespace MeetKai.MKA1
         /// <param name="xHuggingFaceToken">Caller-owned Hugging Face token with read access to the source dataset repository. Gateway does not use its server-side Hugging Face token for historical imports.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ImportHistoricalEvalResultsRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ImportHistoricalEvalResultsResponse"/> response envelope when completed.</returns>
@@ -1274,7 +1235,6 @@ namespace MeetKai.MKA1
             string xHuggingFaceToken,
             Types.Components.ImportHistoricalEvalResultsRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1288,7 +1248,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalScheduleRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -1300,7 +1259,6 @@ namespace MeetKai.MKA1
         public Task<CreateEvalScheduleResponse> CreateScheduleAsync(
             Types.Components.CreateEvalScheduleRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1335,7 +1293,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -1347,7 +1304,6 @@ namespace MeetKai.MKA1
         public Task<GetEvalScheduleResponse> GetScheduleAsync(
             string scheduleId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1362,7 +1318,6 @@ namespace MeetKai.MKA1
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateEvalScheduleRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -1375,7 +1330,6 @@ namespace MeetKai.MKA1
             string scheduleId,
             Types.Components.UpdateEvalScheduleRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1389,7 +1343,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -1401,7 +1354,6 @@ namespace MeetKai.MKA1
         public Task<DeleteEvalScheduleResponse> DeleteScheduleAsync(
             string scheduleId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1415,7 +1367,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TriggerEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -1427,7 +1378,6 @@ namespace MeetKai.MKA1
         public Task<TriggerEvalScheduleResponse> TriggerScheduleAsync(
             string scheduleId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -1478,7 +1428,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalErrorAnalysisRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalErrorAnalysisResponse"/> response envelope when completed.</returns>
@@ -1491,7 +1440,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.CreateEvalErrorAnalysisRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1503,7 +1451,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1647,22 +1594,35 @@ namespace MeetKai.MKA1
         /// Newest first, without the per-sample tags and the report body; fetch one by id for those. Readable by the owner and by shared orgs.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListEvalErrorAnalysesRequest"/> parameter.</param>
+        /// <param name="suiteId">Description not available.</param>
+        /// <param name="model">Description not available.</param>
+        /// <param name="suiteVersion">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalErrorAnalysesResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="suiteId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListEvalErrorAnalysesResponse> ListErrorAnalysesAsync(
-            ListEvalErrorAnalysesRequest request,
+            string suiteId,
+            string? model = null,
+            long? suiteVersion = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (suiteId == null) throw new ArgumentNullException(nameof(suiteId));
+
+            var request = new ListEvalErrorAnalysesRequest() {
+                SuiteId = suiteId,
+                Model = model,
+                SuiteVersion = suiteVersion,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/evals/suites/{suite_id}/error-analyses", request, null);
@@ -1802,7 +1762,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="analysisId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalErrorAnalysisResponse"/> response envelope when completed.</returns>
@@ -1815,7 +1774,6 @@ namespace MeetKai.MKA1
             string suiteId,
             string analysisId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1827,7 +1785,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 AnalysisId = analysisId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1968,7 +1925,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="analysisId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalErrorAnalysisResponse"/> response envelope when completed.</returns>
@@ -1981,7 +1937,6 @@ namespace MeetKai.MKA1
             string suiteId,
             string analysisId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1993,7 +1948,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 AnalysisId = analysisId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2133,7 +2087,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="kind">A <see cref="EvalErrorAnalysisKind"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalErrorAnalyzersResponse"/> response envelope when completed.</returns>
@@ -2144,7 +2097,6 @@ namespace MeetKai.MKA1
         public async Task<ListEvalErrorAnalyzersResponse> ListErrorAnalyzersAsync(
             EvalErrorAnalysisKind? kind = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2152,7 +2104,6 @@ namespace MeetKai.MKA1
             var request = new ListEvalErrorAnalyzersRequest() {
                 Kind = kind,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2291,7 +2242,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListQualityMonitorEvaluatorsResponse"/> response envelope when completed.</returns>
@@ -2301,14 +2251,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListQualityMonitorEvaluatorsResponse> ListQualityMonitorEvaluatorsAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListQualityMonitorEvaluatorsRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2446,7 +2394,10 @@ namespace MeetKai.MKA1
         /// Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListAllQualityDriftAlertsRequest"/> parameter.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="status">A <see cref="QualityDriftAlertStatus"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAllQualityDriftAlertsResponse"/> response envelope when completed.</returns>
@@ -2455,11 +2406,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListAllQualityDriftAlertsResponse> ListAllQualityDriftAlertsAsync(
-            ListAllQualityDriftAlertsRequest? request = null,
+            long? limit = 20,
+            string? after = null,
+            QualityDriftAlertStatus? status = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListAllQualityDriftAlertsRequest() {
+                Limit = limit,
+                After = after,
+                Status = status,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/evals/monitors/alerts", request, null);
 
@@ -2746,7 +2707,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateQualityMonitorRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -2758,7 +2718,6 @@ namespace MeetKai.MKA1
         public async Task<CreateQualityMonitorResponse> CreateQualityMonitorAsync(
             Types.Components.CreateQualityMonitorRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2768,7 +2727,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateQualityMonitorRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2914,7 +2872,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="monitorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -2926,7 +2883,6 @@ namespace MeetKai.MKA1
         public async Task<GetQualityMonitorResponse> GetQualityMonitorAsync(
             string monitorId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2936,7 +2892,6 @@ namespace MeetKai.MKA1
             var request = new GetQualityMonitorRequest() {
                 MonitorId = monitorId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3077,7 +3032,6 @@ namespace MeetKai.MKA1
         /// <param name="monitorId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateQualityMonitorRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -3090,7 +3044,6 @@ namespace MeetKai.MKA1
             string monitorId,
             Types.Components.UpdateQualityMonitorRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3102,7 +3055,6 @@ namespace MeetKai.MKA1
                 MonitorId = monitorId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3248,7 +3200,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="monitorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -3260,7 +3211,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteQualityMonitorResponse> DeleteQualityMonitorAsync(
             string monitorId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3270,7 +3220,6 @@ namespace MeetKai.MKA1
             var request = new DeleteQualityMonitorRequest() {
                 MonitorId = monitorId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3410,7 +3359,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="monitorId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="Types.Requests.EvaluateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -3422,7 +3370,6 @@ namespace MeetKai.MKA1
         public async Task<Types.Requests.EvaluateQualityMonitorResponse> EvaluateQualityMonitorAsync(
             string monitorId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3432,7 +3379,6 @@ namespace MeetKai.MKA1
             var request = new EvaluateQualityMonitorRequest() {
                 MonitorId = monitorId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3573,7 +3519,6 @@ namespace MeetKai.MKA1
         /// <param name="monitorId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.RecalibrateQualityMonitorRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RecalibrateQualityMonitorResponse"/> response envelope when completed.</returns>
@@ -3586,7 +3531,6 @@ namespace MeetKai.MKA1
             string monitorId,
             Types.Components.RecalibrateQualityMonitorRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3598,7 +3542,6 @@ namespace MeetKai.MKA1
                 MonitorId = monitorId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4046,22 +3989,37 @@ namespace MeetKai.MKA1
         /// Marks an active drift alert as acknowledged or resolved.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateQualityDriftAlertRequest"/> parameter.</param>
+        /// <param name="monitorId">Description not available.</param>
+        /// <param name="alertId">Description not available.</param>
+        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateQualityDriftAlertRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateQualityDriftAlertResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="monitorId"/>, <paramref name="alertId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateQualityDriftAlertResponse> UpdateQualityDriftAlertAsync(
-            Types.Requests.UpdateQualityDriftAlertRequest request,
+            string monitorId,
+            string alertId,
+            Types.Components.UpdateQualityDriftAlertRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (monitorId == null) throw new ArgumentNullException(nameof(monitorId));
+            if (alertId == null) throw new ArgumentNullException(nameof(alertId));
+            if (body == null) throw new ArgumentNullException(nameof(body));
+
+            var request = new Types.Requests.UpdateQualityDriftAlertRequest() {
+                MonitorId = monitorId,
+                AlertId = alertId,
+                Body = body,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/evals/monitors/{monitor_id}/alerts/{alert_id}", request, null);
@@ -4205,7 +4163,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalBuiltinEvaluatorsResponse"/> response envelope when completed.</returns>
@@ -4215,14 +4172,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListEvalBuiltinEvaluatorsResponse> ListBuiltinEvaluatorsAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new ListEvalBuiltinEvaluatorsRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4361,7 +4316,6 @@ namespace MeetKai.MKA1
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalRedTeamCatalogResponse"/> response envelope when completed.</returns>
@@ -4371,14 +4325,12 @@ namespace MeetKai.MKA1
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetEvalRedTeamCatalogResponse> GetRedTeamCatalogAsync(
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
             var request = new GetEvalRedTeamCatalogRequest() {
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4518,7 +4470,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="CreateRedTeamSuiteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalRedTeamSuiteResponse"/> response envelope when completed.</returns>
@@ -4530,7 +4481,6 @@ namespace MeetKai.MKA1
         public async Task<CreateEvalRedTeamSuiteResponse> CreateRedTeamSuiteAsync(
             CreateRedTeamSuiteRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4540,7 +4490,6 @@ namespace MeetKai.MKA1
             var request = new CreateEvalRedTeamSuiteRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4686,7 +4635,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalSuiteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -4698,7 +4646,6 @@ namespace MeetKai.MKA1
         public async Task<CreateEvalSuiteResponse> CreateSuiteAsync(
             Types.Components.CreateEvalSuiteRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4708,7 +4655,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateEvalSuiteRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4852,7 +4798,10 @@ namespace MeetKai.MKA1
         /// Returns eval suites visible to the authenticated team context.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListEvalSuitesRequest"/> parameter.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="ownedOnly">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalSuitesResponse"/> response envelope when completed.</returns>
@@ -4861,11 +4810,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListEvalSuitesResponse> ListSuitesAsync(
-            ListEvalSuitesRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            bool? ownedOnly = false,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListEvalSuitesRequest() {
+                After = after,
+                Limit = limit,
+                OwnedOnly = ownedOnly,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/evals/suites", request, null);
 
@@ -5003,7 +4962,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="suiteId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -5015,7 +4973,6 @@ namespace MeetKai.MKA1
         public async Task<GetEvalSuiteResponse> GetSuiteAsync(
             string suiteId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5025,7 +4982,6 @@ namespace MeetKai.MKA1
             var request = new GetEvalSuiteRequest() {
                 SuiteId = suiteId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5166,7 +5122,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateEvalSuiteRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -5179,7 +5134,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.UpdateEvalSuiteRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5191,7 +5145,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5337,7 +5290,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="suiteId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalSuiteResponse"/> response envelope when completed.</returns>
@@ -5349,7 +5301,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteEvalSuiteResponse> DeleteSuiteAsync(
             string suiteId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5359,7 +5310,6 @@ namespace MeetKai.MKA1
             var request = new DeleteEvalSuiteRequest() {
                 SuiteId = suiteId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5500,7 +5450,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalSuiteVersionRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalSuiteVersionResponse"/> response envelope when completed.</returns>
@@ -5513,7 +5462,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.CreateEvalSuiteVersionRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5525,7 +5473,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5669,22 +5616,35 @@ namespace MeetKai.MKA1
         /// Returns immutable versions for an eval suite, including each version manifest.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListEvalSuiteVersionsRequest"/> parameter.</param>
+        /// <param name="suiteId">Description not available.</param>
+        /// <param name="after">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalSuiteVersionsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="suiteId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListEvalSuiteVersionsResponse> ListSuiteVersionsAsync(
-            ListEvalSuiteVersionsRequest request,
+            string suiteId,
+            string? after = null,
+            long? limit = 20,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (suiteId == null) throw new ArgumentNullException(nameof(suiteId));
+
+            var request = new ListEvalSuiteVersionsRequest() {
+                SuiteId = suiteId,
+                After = after,
+                Limit = limit,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/evals/suites/{suite_id}/versions", request, null);
@@ -5824,7 +5784,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="version">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalSuiteVersionResponse"/> response envelope when completed.</returns>
@@ -5837,7 +5796,6 @@ namespace MeetKai.MKA1
             string suiteId,
             long version,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -5848,7 +5806,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 Version = version,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -5988,7 +5945,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="suiteId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListEvalSuiteSharesResponse"/> response envelope when completed.</returns>
@@ -6000,7 +5956,6 @@ namespace MeetKai.MKA1
         public async Task<ListEvalSuiteSharesResponse> ListSuiteSharesAsync(
             string suiteId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6010,7 +5965,6 @@ namespace MeetKai.MKA1
             var request = new ListEvalSuiteSharesRequest() {
                 SuiteId = suiteId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6151,7 +6105,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalSuiteShareRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalSuiteShareResponse"/> response envelope when completed.</returns>
@@ -6164,7 +6117,6 @@ namespace MeetKai.MKA1
             string suiteId,
             Types.Components.CreateEvalSuiteShareRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6176,7 +6128,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6323,7 +6274,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalSuiteShareResponse"/> response envelope when completed.</returns>
@@ -6336,7 +6286,6 @@ namespace MeetKai.MKA1
             string suiteId,
             string orgId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6348,7 +6297,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6793,7 +6741,6 @@ namespace MeetKai.MKA1
         /// <param name="suiteId">Description not available.</param>
         /// <param name="body">A <see cref="MeasureEvalSuiteTokensBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="MeasureEvalSuiteTokensResponse"/> response envelope when completed.</returns>
@@ -6806,7 +6753,6 @@ namespace MeetKai.MKA1
             string suiteId,
             MeasureEvalSuiteTokensBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6818,7 +6764,6 @@ namespace MeetKai.MKA1
                 SuiteId = suiteId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -6964,7 +6909,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalRunResponse"/> response envelope when completed.</returns>
@@ -6976,7 +6920,6 @@ namespace MeetKai.MKA1
         public async Task<CreateEvalRunResponse> CreateRunAsync(
             Types.Components.CreateEvalRunRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -6986,7 +6929,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateEvalRunRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -7281,7 +7223,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalRunResponse"/> response envelope when completed.</returns>
@@ -7293,7 +7234,6 @@ namespace MeetKai.MKA1
         public async Task<GetEvalRunResponse> GetRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7303,7 +7243,6 @@ namespace MeetKai.MKA1
             var request = new GetEvalRunRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -7443,7 +7382,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalRunResponse"/> response envelope when completed.</returns>
@@ -7455,7 +7393,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteEvalRunResponse> DeleteRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7465,7 +7402,6 @@ namespace MeetKai.MKA1
             var request = new DeleteEvalRunRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -7605,7 +7541,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelEvalRunResponse"/> response envelope when completed.</returns>
@@ -7617,7 +7552,6 @@ namespace MeetKai.MKA1
         public async Task<CancelEvalRunResponse> CancelRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7627,7 +7561,6 @@ namespace MeetKai.MKA1
             var request = new CancelEvalRunRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -7767,7 +7700,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RerunFailedEvalSamplesResponse"/> response envelope when completed.</returns>
@@ -7779,7 +7711,6 @@ namespace MeetKai.MKA1
         public async Task<RerunFailedEvalSamplesResponse> RerunFailedSamplesAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7789,7 +7720,6 @@ namespace MeetKai.MKA1
             var request = new RerunFailedEvalSamplesRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -7929,7 +7859,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RetryFailedEvalRunResponse"/> response envelope when completed.</returns>
@@ -7941,7 +7870,6 @@ namespace MeetKai.MKA1
         public async Task<RetryFailedEvalRunResponse> RetryFailedRunAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -7951,7 +7879,6 @@ namespace MeetKai.MKA1
             var request = new RetryFailedEvalRunRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -8092,7 +8019,6 @@ namespace MeetKai.MKA1
         /// <param name="runId">Description not available.</param>
         /// <param name="metric">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalRunOverviewResponse"/> response envelope when completed.</returns>
@@ -8105,7 +8031,6 @@ namespace MeetKai.MKA1
             string runId,
             string? metric = "reward",
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -8116,7 +8041,6 @@ namespace MeetKai.MKA1
                 RunId = runId,
                 Metric = metric,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -8870,7 +8794,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="runId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalArtifactsResponse"/> response envelope when completed.</returns>
@@ -8882,7 +8805,6 @@ namespace MeetKai.MKA1
         public async Task<GetEvalArtifactsResponse> GetArtifactsAsync(
             string runId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -8892,7 +8814,6 @@ namespace MeetKai.MKA1
             var request = new GetEvalArtifactsRequest() {
                 RunId = runId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -9032,7 +8953,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="ImportAgentRunRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ImportAgentEvalRunResponse"/> response envelope when completed.</returns>
@@ -9044,7 +8964,6 @@ namespace MeetKai.MKA1
         public async Task<ImportAgentEvalRunResponse> ImportAgentRunAsync(
             ImportAgentRunRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -9054,7 +8973,6 @@ namespace MeetKai.MKA1
             var request = new ImportAgentEvalRunRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -9201,7 +9119,6 @@ namespace MeetKai.MKA1
         /// <param name="runId">Description not available.</param>
         /// <param name="body">A <see cref="AppendAgentTrialsRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="AppendAgentEvalTrialsResponse"/> response envelope when completed.</returns>
@@ -9214,7 +9131,6 @@ namespace MeetKai.MKA1
             string runId,
             AppendAgentTrialsRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -9226,7 +9142,6 @@ namespace MeetKai.MKA1
                 RunId = runId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -9373,7 +9288,6 @@ namespace MeetKai.MKA1
         /// <param name="xHuggingFaceToken">Caller-owned Hugging Face token with read access to the source dataset repository. Gateway does not use its server-side Hugging Face token for historical imports.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ImportHistoricalEvalResultsRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ImportHistoricalEvalResultsResponse"/> response envelope when completed.</returns>
@@ -9386,7 +9300,6 @@ namespace MeetKai.MKA1
             string xHuggingFaceToken,
             Types.Components.ImportHistoricalEvalResultsRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -9398,7 +9311,6 @@ namespace MeetKai.MKA1
                 XHuggingFaceToken = xHuggingFaceToken,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -9544,7 +9456,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateEvalScheduleRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -9556,7 +9467,6 @@ namespace MeetKai.MKA1
         public async Task<CreateEvalScheduleResponse> CreateScheduleAsync(
             Types.Components.CreateEvalScheduleRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -9566,7 +9476,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateEvalScheduleRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -9861,7 +9770,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -9873,7 +9781,6 @@ namespace MeetKai.MKA1
         public async Task<GetEvalScheduleResponse> GetScheduleAsync(
             string scheduleId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -9883,7 +9790,6 @@ namespace MeetKai.MKA1
             var request = new GetEvalScheduleRequest() {
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -10024,7 +9930,6 @@ namespace MeetKai.MKA1
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateEvalScheduleRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -10037,7 +9942,6 @@ namespace MeetKai.MKA1
             string scheduleId,
             Types.Components.UpdateEvalScheduleRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -10049,7 +9953,6 @@ namespace MeetKai.MKA1
                 ScheduleId = scheduleId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -10195,7 +10098,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -10207,7 +10109,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteEvalScheduleResponse> DeleteScheduleAsync(
             string scheduleId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -10217,7 +10118,6 @@ namespace MeetKai.MKA1
             var request = new DeleteEvalScheduleRequest() {
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -10357,7 +10257,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="scheduleId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="TriggerEvalScheduleResponse"/> response envelope when completed.</returns>
@@ -10369,7 +10268,6 @@ namespace MeetKai.MKA1
         public async Task<TriggerEvalScheduleResponse> TriggerScheduleAsync(
             string scheduleId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -10379,7 +10277,6 @@ namespace MeetKai.MKA1
             var request = new TriggerEvalScheduleRequest() {
                 ScheduleId = scheduleId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

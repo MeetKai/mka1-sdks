@@ -37,10 +37,9 @@ func newResponses(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.
 // Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) Create(ctx context.Context, body components.ResponsesCreateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateResponseResponse, error) {
+func (s *Responses) Create(ctx context.Context, body components.ResponsesCreateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateResponseResponse, error) {
 	request := operations.CreateResponseRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -768,11 +767,10 @@ func (s *Responses) Get(ctx context.Context, request operations.GetResponseReque
 // Update a response's metadata.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) Update(ctx context.Context, responseID string, body components.UpdateResponseRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateResponseResponse, error) {
+func (s *Responses) Update(ctx context.Context, responseID string, body components.UpdateResponseRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateResponseResponse, error) {
 	request := operations.UpdateResponseRequest{
 		ResponseID:  responseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1002,11 +1000,10 @@ func (s *Responses) Update(ctx context.Context, responseID string, body componen
 // Permanently deletes an agent response and all associated data.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) Delete(ctx context.Context, responseID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteResponseResponse, error) {
+func (s *Responses) Delete(ctx context.Context, responseID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteResponseResponse, error) {
 	request := operations.DeleteResponseRequest{
 		ResponseID:  responseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1228,11 +1225,10 @@ func (s *Responses) Delete(ctx context.Context, responseID string, xOnBehalfOf *
 // Cancels an agent response that is currently processing in the background.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) Cancel(ctx context.Context, responseID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CancelResponseResponse, error) {
+func (s *Responses) Cancel(ctx context.Context, responseID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CancelResponseResponse, error) {
 	request := operations.CancelResponseRequest{
 		ResponseID:  responseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1454,11 +1450,10 @@ func (s *Responses) Cancel(ctx context.Context, responseID string, xOnBehalfOf *
 // Interrupts a short sleep tool call on an in-progress background response by providing follow-up input. Wake delivery is polled by the sleeping agent and may take up to one second.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) Wake(ctx context.Context, responseID string, body operations.WakeResponseRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.WakeResponseResponse, error) {
+func (s *Responses) Wake(ctx context.Context, responseID string, body operations.WakeResponseRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.WakeResponseResponse, error) {
 	request := operations.WakeResponseRequest{
 		ResponseID:  responseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1916,10 +1911,9 @@ func (s *Responses) ListInputItems(ctx context.Context, request operations.ListI
 // Creates a compacted summary of the conversation history for a response, reducing context size while preserving key information. Returns a compacted response object.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) Compact(ctx context.Context, body components.CompactResponseRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CompactResponseResponse, error) {
+func (s *Responses) Compact(ctx context.Context, body components.CompactResponseRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CompactResponseResponse, error) {
 	request := operations.CompactResponseRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2149,11 +2143,10 @@ func (s *Responses) Compact(ctx context.Context, body components.CompactResponse
 // Lists who holds a role on the response: its owner, then its team when that permission is set, then individual principals. Only the response's owner or an admin of its organization can list them (403 otherwise). Admins of the response's organization can always read it and are not listed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) ListPermissions(ctx context.Context, responseID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListResponsePermissionsResponse, error) {
+func (s *Responses) ListPermissions(ctx context.Context, responseID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListResponsePermissionsResponse, error) {
 	request := operations.ListResponsePermissionsRequest{
 		ResponseID:  responseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2375,11 +2368,10 @@ func (s *Responses) ListPermissions(ctx context.Context, responseID string, xOnB
 // Grants `reader` or `writer` on the response to one principal, or to every member of the response's team (`grantee_type: team`), replacing any role that principal already held. Only the response's owner or an admin of its organization can grant (403 otherwise). The owner's role is fixed at creation and cannot be granted or changed. The `user_id` is not checked against a directory: an id that names no member of the organization is stored as an end-user id, so a mistyped id is accepted and listed until it is removed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) CreatePermission(ctx context.Context, responseID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateResponsePermissionResponse, error) {
+func (s *Responses) CreatePermission(ctx context.Context, responseID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateResponsePermissionResponse, error) {
 	request := operations.CreateResponsePermissionRequest{
 		ResponseID:  responseID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2609,12 +2601,11 @@ func (s *Responses) CreatePermission(ctx context.Context, responseID string, bod
 // Returns the role a principal effectively holds on the response and where it comes from: `owner`, a permission granted to it (`grant`), the response's `team` permission, or `none`. A principal with `none` can still reach the response as an admin of its organization; that comes from the organization membership the authorization service holds, not from a grant. Only the response's owner or an admin of its organization can retrieve another principal's permission (403 otherwise). Any caller who can read the response can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. For a caller who is neither the owner nor an organization admin that answer is `reader` or `writer`, which is how it learns whether it may write.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) GetPermission(ctx context.Context, responseID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetResponsePermissionResponse, error) {
+func (s *Responses) GetPermission(ctx context.Context, responseID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetResponsePermissionResponse, error) {
 	request := operations.GetResponsePermissionRequest{
 		ResponseID:  responseID,
 		UserID:      userID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2836,12 +2827,11 @@ func (s *Responses) GetPermission(ctx context.Context, responseID string, userID
 // Removes every role the principal holds on the response, or the `team` permission. Only the response's owner or an admin of its organization can remove permissions (403 otherwise); the owner's own permission cannot be removed. 404 when the principal holds no permission.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Responses) DeletePermission(ctx context.Context, responseID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteResponsePermissionResponse, error) {
+func (s *Responses) DeletePermission(ctx context.Context, responseID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteResponsePermissionResponse, error) {
 	request := operations.DeleteResponsePermissionRequest{
 		ResponseID:  responseID,
 		UserID:      userID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -52,10 +52,8 @@ func (c *CreateSkillRequestBody) GetFiles() []CreateSkillFile {
 
 type CreateSkillRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   CreateSkillRequestBody `request:"mediaType=multipart/form-data"`
+	XOnBehalfOf *string                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        CreateSkillRequestBody `request:"mediaType=multipart/form-data"`
 }
 
 func (c *CreateSkillRequest) GetXOnBehalfOf() *string {
@@ -63,13 +61,6 @@ func (c *CreateSkillRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
-}
-
-func (c *CreateSkillRequest) GetXAppID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.XAppID
 }
 
 func (c *CreateSkillRequest) GetBody() CreateSkillRequestBody {

@@ -286,11 +286,10 @@ func (s *Incidents) List(ctx context.Context, request operations.ListStatusIncid
 // One incident with its full timeline of updates.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Incidents) Get(ctx context.Context, incidentID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetStatusIncidentResponse, error) {
+func (s *Incidents) Get(ctx context.Context, incidentID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetStatusIncidentResponse, error) {
 	request := operations.GetStatusIncidentRequest{
 		IncidentID:  incidentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

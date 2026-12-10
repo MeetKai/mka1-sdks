@@ -35,7 +35,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateVectorStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStoreResponse"/> response envelope when completed.</returns>
@@ -47,7 +46,6 @@ namespace MeetKai.MKA1
         public Task<CreateVectorStoreResponse> CreateAsync(
             Types.Components.CreateVectorStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -82,7 +80,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreResponse"/> response envelope when completed.</returns>
@@ -94,7 +91,6 @@ namespace MeetKai.MKA1
         public Task<GetVectorStoreResponse> GetAsync(
             string vectorStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -109,7 +105,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ModifyVectorStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ModifyVectorStoreResponse"/> response envelope when completed.</returns>
@@ -122,7 +117,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.ModifyVectorStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -136,7 +130,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteVectorStoreResponse"/> response envelope when completed.</returns>
@@ -148,7 +141,6 @@ namespace MeetKai.MKA1
         public Task<DeleteVectorStoreResponse> DeleteAsync(
             string vectorStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -163,7 +155,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.SearchVectorStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SearchVectorStoreResponse"/> response envelope when completed.</returns>
@@ -176,7 +167,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.SearchVectorStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -191,7 +181,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateVectorStoreFileRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStoreFileResponse"/> response envelope when completed.</returns>
@@ -204,7 +193,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.CreateVectorStoreFileRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -238,17 +226,23 @@ namespace MeetKai.MKA1
         /// Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetVectorStoreFileRequest"/> parameter.</param>
+        /// <param name="vectorStoreId">Description not available.</param>
+        /// <param name="fileId">Description not available.</param>
+        /// <param name="failedPagesAfter">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreFileResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="vectorStoreId"/> or <paramref name="fileId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetVectorStoreFileResponse> GetFileAsync(
-            GetVectorStoreFileRequest request,
+            string vectorStoreId,
+            string fileId,
+            long? failedPagesAfter = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -260,17 +254,23 @@ namespace MeetKai.MKA1
         /// Updates the metadata attributes attached to a file within a vector store. Returns 410 once the vector store has expired.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateVectorStoreFileAttributesRequest"/> parameter.</param>
+        /// <param name="vectorStoreId">Description not available.</param>
+        /// <param name="fileId">Description not available.</param>
+        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateVectorStoreFileAttributesRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateVectorStoreFileAttributesResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="vectorStoreId"/>, <paramref name="fileId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<UpdateVectorStoreFileAttributesResponse> UpdateFileAsync(
-            Types.Requests.UpdateVectorStoreFileAttributesRequest request,
+            string vectorStoreId,
+            string fileId,
+            Types.Components.UpdateVectorStoreFileAttributesRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -285,7 +285,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteVectorStoreFileResponse"/> response envelope when completed.</returns>
@@ -298,7 +297,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string fileId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -313,7 +311,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreFileContentResponse"/> response envelope when completed.</returns>
@@ -326,7 +323,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string fileId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -341,7 +337,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateVectorStoreFileBatchRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStoreFileBatchResponse"/> response envelope when completed.</returns>
@@ -354,7 +349,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.CreateVectorStoreFileBatchRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -369,7 +363,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreFileBatchResponse"/> response envelope when completed.</returns>
@@ -382,7 +375,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string batchId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -397,7 +389,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelVectorStoreFileBatchResponse"/> response envelope when completed.</returns>
@@ -410,7 +401,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string batchId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -446,7 +436,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListVectorStorePermissionsResponse"/> response envelope when completed.</returns>
@@ -458,7 +447,6 @@ namespace MeetKai.MKA1
         public Task<ListVectorStorePermissionsResponse> ListPermissionsAsync(
             string vectorStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -473,7 +461,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStorePermissionResponse"/> response envelope when completed.</returns>
@@ -486,7 +473,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             CreateVectorStorePermissionRequestUnion body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -501,7 +487,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStorePermissionResponse"/> response envelope when completed.</returns>
@@ -514,7 +499,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -529,7 +513,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteVectorStorePermissionResponse"/> response envelope when completed.</returns>
@@ -542,7 +525,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -577,7 +559,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateVectorStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStoreResponse"/> response envelope when completed.</returns>
@@ -589,7 +570,6 @@ namespace MeetKai.MKA1
         public async Task<CreateVectorStoreResponse> CreateAsync(
             Types.Components.CreateVectorStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -599,7 +579,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateVectorStoreRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -894,7 +873,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreResponse"/> response envelope when completed.</returns>
@@ -906,7 +884,6 @@ namespace MeetKai.MKA1
         public async Task<GetVectorStoreResponse> GetAsync(
             string vectorStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -916,7 +893,6 @@ namespace MeetKai.MKA1
             var request = new GetVectorStoreRequest() {
                 VectorStoreId = vectorStoreId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1057,7 +1033,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ModifyVectorStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ModifyVectorStoreResponse"/> response envelope when completed.</returns>
@@ -1070,7 +1045,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.ModifyVectorStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1082,7 +1056,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1228,7 +1201,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteVectorStoreResponse"/> response envelope when completed.</returns>
@@ -1240,7 +1212,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteVectorStoreResponse> DeleteAsync(
             string vectorStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1250,7 +1221,6 @@ namespace MeetKai.MKA1
             var request = new DeleteVectorStoreRequest() {
                 VectorStoreId = vectorStoreId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1391,7 +1361,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.SearchVectorStoreRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="SearchVectorStoreResponse"/> response envelope when completed.</returns>
@@ -1404,7 +1373,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.SearchVectorStoreRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1416,7 +1384,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1563,7 +1530,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateVectorStoreFileRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStoreFileResponse"/> response envelope when completed.</returns>
@@ -1576,7 +1542,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.CreateVectorStoreFileRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1588,7 +1553,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1884,22 +1848,36 @@ namespace MeetKai.MKA1
         /// Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="GetVectorStoreFileRequest"/> parameter.</param>
+        /// <param name="vectorStoreId">Description not available.</param>
+        /// <param name="fileId">Description not available.</param>
+        /// <param name="failedPagesAfter">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreFileResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="vectorStoreId"/> or <paramref name="fileId"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetVectorStoreFileResponse> GetFileAsync(
-            GetVectorStoreFileRequest request,
+            string vectorStoreId,
+            string fileId,
+            long? failedPagesAfter = null,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (vectorStoreId == null) throw new ArgumentNullException(nameof(vectorStoreId));
+            if (fileId == null) throw new ArgumentNullException(nameof(fileId));
+
+            var request = new GetVectorStoreFileRequest() {
+                VectorStoreId = vectorStoreId,
+                FileId = fileId,
+                FailedPagesAfter = failedPagesAfter,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/vector_stores/{vector_store_id}/files/{file_id}", request, null);
@@ -2036,22 +2014,37 @@ namespace MeetKai.MKA1
         /// Updates the metadata attributes attached to a file within a vector store. Returns 410 once the vector store has expired.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="MeetKai.MKA1.Types.Requests.UpdateVectorStoreFileAttributesRequest"/> parameter.</param>
+        /// <param name="vectorStoreId">Description not available.</param>
+        /// <param name="fileId">Description not available.</param>
+        /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateVectorStoreFileAttributesRequest"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateVectorStoreFileAttributesResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">One of <paramref name="vectorStoreId"/>, <paramref name="fileId"/> or <paramref name="body"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<UpdateVectorStoreFileAttributesResponse> UpdateFileAsync(
-            Types.Requests.UpdateVectorStoreFileAttributesRequest request,
+            string vectorStoreId,
+            string fileId,
+            Types.Components.UpdateVectorStoreFileAttributesRequest body,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (request == null) throw new ArgumentNullException(nameof(request));
+            if (vectorStoreId == null) throw new ArgumentNullException(nameof(vectorStoreId));
+            if (fileId == null) throw new ArgumentNullException(nameof(fileId));
+            if (body == null) throw new ArgumentNullException(nameof(body));
+
+            var request = new Types.Requests.UpdateVectorStoreFileAttributesRequest() {
+                VectorStoreId = vectorStoreId,
+                FileId = fileId,
+                Body = body,
+                XOnBehalfOf = xOnBehalfOf,
+            };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/vector_stores/{vector_store_id}/files/{file_id}", request, null);
@@ -2197,7 +2190,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteVectorStoreFileResponse"/> response envelope when completed.</returns>
@@ -2210,7 +2202,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string fileId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2222,7 +2213,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 FileId = fileId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2363,7 +2353,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="fileId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreFileContentResponse"/> response envelope when completed.</returns>
@@ -2376,7 +2365,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string fileId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2388,7 +2376,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 FileId = fileId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2529,7 +2516,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateVectorStoreFileBatchRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStoreFileBatchResponse"/> response envelope when completed.</returns>
@@ -2542,7 +2528,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             Types.Components.CreateVectorStoreFileBatchRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2554,7 +2539,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2701,7 +2685,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStoreFileBatchResponse"/> response envelope when completed.</returns>
@@ -2714,7 +2697,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string batchId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2726,7 +2708,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 BatchId = batchId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2867,7 +2848,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="batchId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CancelVectorStoreFileBatchResponse"/> response envelope when completed.</returns>
@@ -2880,7 +2860,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string batchId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2892,7 +2871,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 BatchId = batchId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3184,7 +3162,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListVectorStorePermissionsResponse"/> response envelope when completed.</returns>
@@ -3196,7 +3173,6 @@ namespace MeetKai.MKA1
         public async Task<ListVectorStorePermissionsResponse> ListPermissionsAsync(
             string vectorStoreId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3206,7 +3182,6 @@ namespace MeetKai.MKA1
             var request = new ListVectorStorePermissionsRequest() {
                 VectorStoreId = vectorStoreId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3347,7 +3322,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="body">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateVectorStorePermissionResponse"/> response envelope when completed.</returns>
@@ -3360,7 +3334,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             CreateVectorStorePermissionRequestUnion body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3372,7 +3345,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3519,7 +3491,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetVectorStorePermissionResponse"/> response envelope when completed.</returns>
@@ -3532,7 +3503,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3544,7 +3514,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 UserId = userId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3685,7 +3654,6 @@ namespace MeetKai.MKA1
         /// <param name="vectorStoreId">Description not available.</param>
         /// <param name="userId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteVectorStorePermissionResponse"/> response envelope when completed.</returns>
@@ -3698,7 +3666,6 @@ namespace MeetKai.MKA1
             string vectorStoreId,
             string userId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3710,7 +3677,6 @@ namespace MeetKai.MKA1
                 VectorStoreId = vectorStoreId,
                 UserId = userId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

@@ -35,10 +35,9 @@ func newConversations(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *ho
 // Create a conversation to store and retrieve conversation state across Response API calls.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) Create(ctx context.Context, body components.CreateConversationRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsCreateResponse, error) {
+func (s *Conversations) Create(ctx context.Context, body components.CreateConversationRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsCreateResponse, error) {
 	request := operations.ConversationsCreateRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -492,11 +491,10 @@ func (s *Conversations) List(ctx context.Context, request operations.Conversatio
 // Get a conversation by ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) Get(ctx context.Context, conversationID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsRetrieveResponse, error) {
+func (s *Conversations) Get(ctx context.Context, conversationID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsRetrieveResponse, error) {
 	request := operations.ConversationsRetrieveRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -718,11 +716,10 @@ func (s *Conversations) Get(ctx context.Context, conversationID string, xOnBehal
 // Update a conversation's metadata.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) Update(ctx context.Context, conversationID string, body components.Update, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsUpdateResponse, error) {
+func (s *Conversations) Update(ctx context.Context, conversationID string, body components.Update, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsUpdateResponse, error) {
 	request := operations.ConversationsUpdateRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -952,11 +949,10 @@ func (s *Conversations) Update(ctx context.Context, conversationID string, body 
 // Delete a conversation. Items in the conversation will not be deleted.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) Delete(ctx context.Context, conversationID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsDeleteResponse, error) {
+func (s *Conversations) Delete(ctx context.Context, conversationID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsDeleteResponse, error) {
 	request := operations.ConversationsDeleteRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -1402,11 +1398,10 @@ func (s *Conversations) ListItems(ctx context.Context, request operations.Conver
 // Create items in a conversation with the given ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) CreateItems(ctx context.Context, conversationID string, body components.CreateItemsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsItemsCreateResponse, error) {
+func (s *Conversations) CreateItems(ctx context.Context, conversationID string, body components.CreateItemsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsItemsCreateResponse, error) {
 	request := operations.ConversationsItemsCreateRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -1636,11 +1631,10 @@ func (s *Conversations) CreateItems(ctx context.Context, conversationID string, 
 // Delete multiple items from a conversation with the given ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) DeleteItems(ctx context.Context, conversationID string, body operations.ConversationsItemsDeleteManyRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsItemsDeleteManyResponse, error) {
+func (s *Conversations) DeleteItems(ctx context.Context, conversationID string, body operations.ConversationsItemsDeleteManyRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsItemsDeleteManyResponse, error) {
 	request := operations.ConversationsItemsDeleteManyRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -1870,12 +1864,11 @@ func (s *Conversations) DeleteItems(ctx context.Context, conversationID string, 
 // Get a single item from a conversation with the given IDs.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) GetItem(ctx context.Context, conversationID string, itemID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsItemsRetrieveResponse, error) {
+func (s *Conversations) GetItem(ctx context.Context, conversationID string, itemID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsItemsRetrieveResponse, error) {
 	request := operations.ConversationsItemsRetrieveRequest{
 		ConversationID: conversationID,
 		ItemID:         itemID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -2097,12 +2090,11 @@ func (s *Conversations) GetItem(ctx context.Context, conversationID string, item
 // Delete an item from a conversation with the given ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) DeleteItem(ctx context.Context, conversationID string, itemID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConversationsItemsDeleteResponse, error) {
+func (s *Conversations) DeleteItem(ctx context.Context, conversationID string, itemID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConversationsItemsDeleteResponse, error) {
 	request := operations.ConversationsItemsDeleteRequest{
 		ConversationID: conversationID,
 		ItemID:         itemID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -2324,11 +2316,10 @@ func (s *Conversations) DeleteItem(ctx context.Context, conversationID string, i
 // Lists who holds a role on the conversation: its owner, then its team when that permission is set, then individual principals. Only the conversation's owner or an admin of its organization can list them (403 otherwise). Admins of the conversation's organization can always read it and are not listed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) ListPermissions(ctx context.Context, conversationID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListConversationPermissionsResponse, error) {
+func (s *Conversations) ListPermissions(ctx context.Context, conversationID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListConversationPermissionsResponse, error) {
 	request := operations.ListConversationPermissionsRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -2550,11 +2541,10 @@ func (s *Conversations) ListPermissions(ctx context.Context, conversationID stri
 // Grants `reader` or `writer` on the conversation to one principal, or to every member of the conversation's team (`grantee_type: team`), replacing any role that principal already held. Only the conversation's owner or an admin of its organization can grant (403 otherwise). The owner's role is fixed at creation and cannot be granted or changed. The `user_id` is not checked against a directory: an id that names no member of the organization is stored as an end-user id, so a mistyped id is accepted and listed until it is removed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) CreatePermission(ctx context.Context, conversationID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateConversationPermissionResponse, error) {
+func (s *Conversations) CreatePermission(ctx context.Context, conversationID string, body components.CreateResourcePermissionRequestUnion, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateConversationPermissionResponse, error) {
 	request := operations.CreateConversationPermissionRequest{
 		ConversationID: conversationID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -2784,12 +2774,11 @@ func (s *Conversations) CreatePermission(ctx context.Context, conversationID str
 // Returns the role a principal effectively holds on the conversation and where it comes from: `owner`, a permission granted to it (`grant`), the conversation's `team` permission, or `none`. A principal with `none` can still reach the conversation as an admin of its organization; that comes from the organization membership the authorization service holds, not from a grant. Only the conversation's owner or an admin of its organization can retrieve another principal's permission (403 otherwise). Any caller who can read the conversation can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. For a caller who is neither the owner nor an organization admin that answer is `reader` or `writer`, which is how it learns whether it may write.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) GetPermission(ctx context.Context, conversationID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetConversationPermissionResponse, error) {
+func (s *Conversations) GetPermission(ctx context.Context, conversationID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetConversationPermissionResponse, error) {
 	request := operations.GetConversationPermissionRequest{
 		ConversationID: conversationID,
 		UserID:         userID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -3011,12 +3000,11 @@ func (s *Conversations) GetPermission(ctx context.Context, conversationID string
 // Removes every role the principal holds on the conversation, or the `team` permission. Only the conversation's owner or an admin of its organization can remove permissions (403 otherwise); the owner's own permission cannot be removed. 404 when the principal holds no permission.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Conversations) DeletePermission(ctx context.Context, conversationID string, userID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteConversationPermissionResponse, error) {
+func (s *Conversations) DeletePermission(ctx context.Context, conversationID string, userID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteConversationPermissionResponse, error) {
 	request := operations.DeleteConversationPermissionRequest{
 		ConversationID: conversationID,
 		UserID:         userID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}

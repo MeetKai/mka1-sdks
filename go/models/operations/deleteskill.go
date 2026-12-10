@@ -11,8 +11,6 @@ type DeleteSkillRequest struct {
 	SkillID string `pathParam:"style=simple,explode=false,name=skill_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (d *DeleteSkillRequest) GetSkillID() string {
@@ -27,13 +25,6 @@ func (d *DeleteSkillRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
-}
-
-func (d *DeleteSkillRequest) GetXAppID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.XAppID
 }
 
 type DeleteSkillResponse struct {

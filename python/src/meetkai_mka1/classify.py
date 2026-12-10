@@ -16,7 +16,6 @@ class Classify(BaseSDK):
         text: str,
         labels: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         prompt: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -33,7 +32,6 @@ class Classify(BaseSDK):
         :param text: The text content to classify. Must not be empty.
         :param labels: Array of possible classification labels. Must contain at least 2 labels. The model will choose one of these labels to assign to the text.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param prompt: Optional custom system prompt to guide the classification. Use this to provide additional context or instructions to the model about how to perform the classification.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -52,7 +50,6 @@ class Classify(BaseSDK):
 
         request = models.ClassifyTextRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ClassificationRequest(
                 model=model,
                 text=text,
@@ -133,7 +130,6 @@ class Classify(BaseSDK):
         text: str,
         labels: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         prompt: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -150,7 +146,6 @@ class Classify(BaseSDK):
         :param text: The text content to classify. Must not be empty.
         :param labels: Array of possible classification labels. Must contain at least 2 labels. The model will choose one of these labels to assign to the text.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param prompt: Optional custom system prompt to guide the classification. Use this to provide additional context or instructions to the model about how to perform the classification.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -169,7 +164,6 @@ class Classify(BaseSDK):
 
         request = models.ClassifyTextRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ClassificationRequest(
                 model=model,
                 text=text,

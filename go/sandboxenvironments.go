@@ -35,10 +35,9 @@ func newSandboxEnvironments(rootSDK *SDK, sdkConfig config.SDKConfiguration, hoo
 // List the caller's saved environments, plus the per-environment repository limit.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxEnvironments) List(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListSandboxEnvironmentsResponse, error) {
+func (s *SandboxEnvironments) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSandboxEnvironmentsResponse, error) {
 	request := operations.ListSandboxEnvironmentsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -260,10 +259,9 @@ func (s *SandboxEnvironments) List(ctx context.Context, xOnBehalfOf *string, xAp
 // Save a named environment: repositories to clone, environment variables, network access, and an optional bash setup script. Sessions created from it copy these settings. Do not put secrets in `environment_variables`.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxEnvironments) Create(ctx context.Context, body components.SaveEnvironmentRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSandboxEnvironmentResponse, error) {
+func (s *SandboxEnvironments) Create(ctx context.Context, body components.SaveEnvironmentRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSandboxEnvironmentResponse, error) {
 	request := operations.CreateSandboxEnvironmentRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -518,11 +516,10 @@ func (s *SandboxEnvironments) Create(ctx context.Context, body components.SaveEn
 // Return one of the caller's saved environments.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxEnvironments) Get(ctx context.Context, environmentID int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSandboxEnvironmentResponse, error) {
+func (s *SandboxEnvironments) Get(ctx context.Context, environmentID int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSandboxEnvironmentResponse, error) {
 	request := operations.GetSandboxEnvironmentRequest{
 		EnvironmentID: environmentID,
 		XOnBehalfOf:   xOnBehalfOf,
-		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -769,11 +766,10 @@ func (s *SandboxEnvironments) Get(ctx context.Context, environmentID int64, xOnB
 // Replace a saved environment's settings. Omit `network_access` to keep the stored value. Sessions already created from the environment keep the settings they started with.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxEnvironments) Update(ctx context.Context, environmentID int64, body components.SaveEnvironmentRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateSandboxEnvironmentResponse, error) {
+func (s *SandboxEnvironments) Update(ctx context.Context, environmentID int64, body components.SaveEnvironmentRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateSandboxEnvironmentResponse, error) {
 	request := operations.UpdateSandboxEnvironmentRequest{
 		EnvironmentID: environmentID,
 		XOnBehalfOf:   xOnBehalfOf,
-		XAppID:        xAppID,
 		Body:          body,
 	}
 
@@ -1028,11 +1024,10 @@ func (s *SandboxEnvironments) Update(ctx context.Context, environmentID int64, b
 // Delete a saved environment. Sessions already created from it are not affected.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxEnvironments) Delete(ctx context.Context, environmentID int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteSandboxEnvironmentResponse, error) {
+func (s *SandboxEnvironments) Delete(ctx context.Context, environmentID int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteSandboxEnvironmentResponse, error) {
 	request := operations.DeleteSandboxEnvironmentRequest{
 		EnvironmentID: environmentID,
 		XOnBehalfOf:   xOnBehalfOf,
-		XAppID:        xAppID,
 	}
 
 	o := operations.Options{}
@@ -1260,11 +1255,10 @@ func (s *SandboxEnvironments) Delete(ctx context.Context, environmentID int64, x
 // Run the setup script of the environment the session was created from. Call it once the session's repositories have cloned. A `running` status means setup has not finished yet and calling again is safe; once setup has succeeded, later calls return `succeeded` without running it again.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxEnvironments) RunSetup(ctx context.Context, sessionID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RunSandboxEnvironmentSetupResponse, error) {
+func (s *SandboxEnvironments) RunSetup(ctx context.Context, sessionID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RunSandboxEnvironmentSetupResponse, error) {
 	request := operations.RunSandboxEnvironmentSetupRequest{
 		SessionID:   sessionID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

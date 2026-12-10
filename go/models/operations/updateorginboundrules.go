@@ -60,10 +60,8 @@ func (u *UpdateOrgInboundRulesRequestBody) GetRules() []RuleRequest {
 type UpdateOrgInboundRulesRequest struct {
 	OrgID string `pathParam:"style=simple,explode=false,name=orgId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                          `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   UpdateOrgInboundRulesRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                          `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        UpdateOrgInboundRulesRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateOrgInboundRulesRequest) GetOrgID() string {
@@ -78,13 +76,6 @@ func (u *UpdateOrgInboundRulesRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateOrgInboundRulesRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateOrgInboundRulesRequest) GetBody() UpdateOrgInboundRulesRequestBody {

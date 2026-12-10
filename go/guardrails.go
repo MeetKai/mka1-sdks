@@ -36,10 +36,9 @@ func newGuardrails(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks
 // Retrieve the guardrails that apply to the caller's requests. guardrails holds the org-wide policy followed by the caller's team policy; cluster_default lists the cluster default rules enforced beneath them, without their configuration. All are enforced. Policies are managed by org admins via PUT /guardrails; the cluster default is managed by cluster admins.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Guardrails) GetGuardrails(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetGuardrailsResponse, error) {
+func (s *Guardrails) GetGuardrails(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetGuardrailsResponse, error) {
 	request := operations.GetGuardrailsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -261,10 +260,9 @@ func (s *Guardrails) GetGuardrails(ctx context.Context, xOnBehalfOf *string, xAp
 // Replace a guardrails policy. Classifier models must be active and either declare structured-output support or be a decision model that answers the rule's question; replace the example model ID with a suitable model from your organization. Omit team_id to set the org-wide policy (org admin only); provide team_id to set that team's additional policy (org admins may target any team in their org, other callers only their own team). The org-wide policy applies to every team; a team policy is enforced in addition to it — configuring a team policy never weakens the org-wide one.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Guardrails) UpdateGuardrails(ctx context.Context, body components.UpdateGuardrailsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateGuardrailsResponse, error) {
+func (s *Guardrails) UpdateGuardrails(ctx context.Context, body components.UpdateGuardrailsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateGuardrailsResponse, error) {
 	request := operations.UpdateGuardrailsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -494,11 +492,10 @@ func (s *Guardrails) UpdateGuardrails(ctx context.Context, body components.Updat
 // Delete a guardrails policy. Omit team_id to delete the org-wide policy (org admin only); provide team_id to delete that team's policy (org admins may target any team in their org, other callers only their own team). Idempotent: deleting a policy that doesn't exist returns deleted: false.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Guardrails) DeleteGuardrails(ctx context.Context, teamID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteGuardrailsResponse, error) {
+func (s *Guardrails) DeleteGuardrails(ctx context.Context, teamID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteGuardrailsResponse, error) {
 	request := operations.DeleteGuardrailsRequest{
 		TeamID:      teamID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -724,10 +721,9 @@ func (s *Guardrails) DeleteGuardrails(ctx context.Context, teamID *string, xOnBe
 // List the stored guardrails policies visible to the caller: org admins see every policy in their org (the org-wide policy has team_id null, plus each team's additional policy); other callers see the org-wide policy and their own team's policy. Unlike GET /guardrails, rows are returned per scope so a team can see which rules it owns versus which the org mandates. cluster_default lists the cluster default rules enforced beneath them, without their configuration, which only cluster admins can see or change.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Guardrails) ListGuardrailsPolicies(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListGuardrailsPoliciesResponse, error) {
+func (s *Guardrails) ListGuardrailsPolicies(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListGuardrailsPoliciesResponse, error) {
 	request := operations.ListGuardrailsPoliciesRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -949,10 +945,9 @@ func (s *Guardrails) ListGuardrailsPolicies(ctx context.Context, xOnBehalfOf *st
 // Test a piece of content against the caller's effective guardrails (cluster default, org-wide policy and team policy) without generating an answer. Classifier guardrails call their configured model and incur inference usage, so API keys additionally require write:responses and the caller must pass the spend budget gate. Cluster default classifiers are not run here (requests still run them); details.cluster_classifiers_not_tested counts them. When another cluster default rule blocks the content, the result shows only its type and rejection message, with details.cluster_default set. Useful for debugging and validating guardrail configurations. Returns a report indicating whether the content passed and which guardrail was triggered if any.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Guardrails) TestGuardrails(ctx context.Context, body components.TestGuardrailsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TestGuardrailsResponse, error) {
+func (s *Guardrails) TestGuardrails(ctx context.Context, body components.TestGuardrailsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.TestGuardrailsResponse, error) {
 	request := operations.TestGuardrailsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2295,12 +2290,11 @@ func (s *Guardrails) UpdateClusterDefaultGuardrailsOrg(ctx context.Context, orgI
 // Additional guardrails attached to a saved agent in the active team or a catalog model endpoint throughout the organization. Cluster, organization and team policies are always enforced as well. Model aliases resolve to canonical model IDs; auto is not an attachable endpoint. Only organization admins/owners may change these policies. Policies apply to saved-agent versions and future background executions independently of version snapshots. Configured fallback and image-reroute endpoint policies are checked before dispatch as well, even if a fallback is not eventually needed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Guardrails) GetGuardrailsResourcePolicy(ctx context.Context, resourceType operations.ResourceType, resourceID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetGuardrailsResourcePolicyResponse, error) {
+func (s *Guardrails) GetGuardrailsResourcePolicy(ctx context.Context, resourceType operations.ResourceType, resourceID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetGuardrailsResourcePolicyResponse, error) {
 	request := operations.GetGuardrailsResourcePolicyRequest{
 		ResourceType: resourceType,
 		ResourceID:   resourceID,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}

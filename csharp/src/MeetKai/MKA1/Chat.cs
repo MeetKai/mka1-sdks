@@ -35,7 +35,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="OpenAIChatCompletionRequestParams"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateChatCompletionResponse"/> response envelope when completed.</returns>
@@ -48,7 +47,6 @@ namespace MeetKai.MKA1
         public Task<CreateChatCompletionResponse> CreateChatAsync(
             OpenAIChatCompletionRequestParams body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -62,7 +60,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="OpenAIChatCompletionRequestParams"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateChatCompletionStreamResponse"/> response envelope when completed.</returns>
@@ -75,7 +72,6 @@ namespace MeetKai.MKA1
         public Task<CreateChatCompletionStreamResponse> StreamAsync(
             OpenAIChatCompletionRequestParams body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -103,7 +99,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="OpenAIChatCompletionRequestParams"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateChatCompletionResponse"/> response envelope when completed.</returns>
@@ -116,7 +111,6 @@ namespace MeetKai.MKA1
         public async Task<CreateChatCompletionResponse> CreateChatAsync(
             OpenAIChatCompletionRequestParams body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -126,7 +120,6 @@ namespace MeetKai.MKA1
             var request = new CreateChatCompletionRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -283,7 +276,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="OpenAIChatCompletionRequestParams"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateChatCompletionStreamResponse"/> response envelope when completed.</returns>
@@ -296,7 +288,6 @@ namespace MeetKai.MKA1
         public async Task<CreateChatCompletionStreamResponse> StreamAsync(
             OpenAIChatCompletionRequestParams body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -306,7 +297,6 @@ namespace MeetKai.MKA1
             var request = new CreateChatCompletionStreamRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

@@ -14,8 +14,6 @@ type BrowseVectorStoreConnectorRequest struct {
 	Cursor      *string `queryParam:"style=form,explode=true,name=cursor"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (b BrowseVectorStoreConnectorRequest) MarshalJSON() ([]byte, error) {
@@ -62,13 +60,6 @@ func (b *BrowseVectorStoreConnectorRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return b.XOnBehalfOf
-}
-
-func (b *BrowseVectorStoreConnectorRequest) GetXAppID() *string {
-	if b == nil {
-		return nil
-	}
-	return b.XAppID
 }
 
 type BrowseVectorStoreConnectorResponse struct {

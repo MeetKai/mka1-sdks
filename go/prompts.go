@@ -35,10 +35,9 @@ func newPrompts(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 // Creates a new prompt with its first version. The template supports {{variable}} placeholders.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) Create(ctx context.Context, body components.CreatePromptRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreatePromptResponse, error) {
+func (s *Prompts) Create(ctx context.Context, body components.CreatePromptRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreatePromptResponse, error) {
 	request := operations.CreatePromptRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -268,7 +267,14 @@ func (s *Prompts) Create(ctx context.Context, body components.CreatePromptReques
 // Returns a paginated list of prompts owned by the authenticated user.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) List(ctx context.Context, request operations.ListPromptsRequest, opts ...operations.Option) (*operations.ListPromptsResponse, error) {
+func (s *Prompts) List(ctx context.Context, limit *int64, after *string, order *operations.ListPromptsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListPromptsResponse, error) {
+	request := operations.ListPromptsRequest{
+		Limit:       limit,
+		After:       after,
+		Order:       order,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -492,7 +498,14 @@ func (s *Prompts) List(ctx context.Context, request operations.ListPromptsReques
 // Retrieves a prompt by its ID, including the active template. Pass `version` to get a specific version's template. Pass `variables` as a JSON-encoded map to render the template with substitutions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) Get(ctx context.Context, request operations.GetPromptRequest, opts ...operations.Option) (*operations.GetPromptResponse, error) {
+func (s *Prompts) Get(ctx context.Context, id string, version *int64, variables *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetPromptResponse, error) {
+	request := operations.GetPromptRequest{
+		ID:          id,
+		Version:     version,
+		Variables:   variables,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -716,11 +729,10 @@ func (s *Prompts) Get(ctx context.Context, request operations.GetPromptRequest, 
 // Updates prompt metadata. To update the template content, create a new version instead.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) Update(ctx context.Context, id string, body operations.UpdatePromptRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdatePromptResponse, error) {
+func (s *Prompts) Update(ctx context.Context, id string, body operations.UpdatePromptRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdatePromptResponse, error) {
 	request := operations.UpdatePromptRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -950,11 +962,10 @@ func (s *Prompts) Update(ctx context.Context, id string, body operations.UpdateP
 // Deletes a prompt and all its versions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) Delete(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeletePromptResponse, error) {
+func (s *Prompts) Delete(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeletePromptResponse, error) {
 	request := operations.DeletePromptRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1176,11 +1187,10 @@ func (s *Prompts) Delete(ctx context.Context, id string, xOnBehalfOf *string, xA
 // Creates a new version of a prompt. The new version automatically becomes the active version. Fields not provided are carried forward from the previous version.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) CreateVersion(ctx context.Context, id string, body operations.CreatePromptVersionRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreatePromptVersionResponse, error) {
+func (s *Prompts) CreateVersion(ctx context.Context, id string, body operations.CreatePromptVersionRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreatePromptVersionResponse, error) {
 	request := operations.CreatePromptVersionRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1410,7 +1420,14 @@ func (s *Prompts) CreateVersion(ctx context.Context, id string, body operations.
 // Returns the version history of a prompt, ordered by version number.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) ListVersions(ctx context.Context, request operations.ListPromptVersionsRequest, opts ...operations.Option) (*operations.ListPromptVersionsResponse, error) {
+func (s *Prompts) ListVersions(ctx context.Context, id string, limit *int64, order *operations.ListPromptVersionsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListPromptVersionsResponse, error) {
+	request := operations.ListPromptVersionsRequest{
+		ID:          id,
+		Limit:       limit,
+		Order:       order,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1634,12 +1651,11 @@ func (s *Prompts) ListVersions(ctx context.Context, request operations.ListPromp
 // Retrieves a specific version of a prompt by version number.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) GetVersion(ctx context.Context, id string, version int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetPromptVersionResponse, error) {
+func (s *Prompts) GetVersion(ctx context.Context, id string, version int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetPromptVersionResponse, error) {
 	request := operations.GetPromptVersionRequest{
 		ID:          id,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1861,11 +1877,10 @@ func (s *Prompts) GetVersion(ctx context.Context, id string, version int64, xOnB
 // Sets the active version of a prompt to a previous version. This does not delete newer versions — it only changes which version is active.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Prompts) Rollback(ctx context.Context, id string, body operations.RollbackPromptRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RollbackPromptResponse, error) {
+func (s *Prompts) Rollback(ctx context.Context, id string, body operations.RollbackPromptRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.RollbackPromptResponse, error) {
 	request := operations.RollbackPromptRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

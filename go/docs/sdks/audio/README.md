@@ -43,7 +43,7 @@ func main() {
         },
         Model: "auto",
         Language: mka1.Pointer("en"),
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -60,7 +60,6 @@ func main() {
 | `ctx`                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                            | :heavy_check_mark:                                                                                               | The context to use for the request.                                                                              |
 | `body`                                                                                                           | [operations.CreateAudioTranscriptionRequestBody](../../models/operations/createaudiotranscriptionrequestbody.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
 | `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
-| `xAppID`                                                                                                         | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.                   |
 | `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
 
 ### Response

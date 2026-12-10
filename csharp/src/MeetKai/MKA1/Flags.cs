@@ -40,7 +40,6 @@ namespace MeetKai.MKA1
         /// <param name="includeArchived">Description not available.</param>
         /// <param name="projectId">Return only flags assigned to this project. Flag keys remain globally unique.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFeatureFlagsResponse"/> response envelope when completed.</returns>
@@ -53,7 +52,6 @@ namespace MeetKai.MKA1
             bool? includeArchived = false,
             string? projectId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -67,7 +65,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="FeatureFlagCreateRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -80,7 +77,6 @@ namespace MeetKai.MKA1
         public Task<CreateFeatureFlagResponse> CreateAsync(
             FeatureFlagCreateRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -93,7 +89,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -106,7 +101,6 @@ namespace MeetKai.MKA1
         public Task<DeleteFeatureFlagResponse> DeleteAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -119,7 +113,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -132,7 +125,6 @@ namespace MeetKai.MKA1
         public Task<GetFeatureFlagResponse> GetAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -146,7 +138,6 @@ namespace MeetKai.MKA1
         /// <param name="key">Description not available.</param>
         /// <param name="body">A <see cref="FeatureFlagUpdateRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -160,7 +151,6 @@ namespace MeetKai.MKA1
             string key,
             FeatureFlagUpdateRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -174,7 +164,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ArchiveFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -187,7 +176,6 @@ namespace MeetKai.MKA1
         public Task<ArchiveFeatureFlagResponse> ArchiveAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -222,7 +210,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UnarchiveFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -235,7 +222,6 @@ namespace MeetKai.MKA1
         public Task<UnarchiveFeatureFlagResponse> UnarchiveAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -285,7 +271,6 @@ namespace MeetKai.MKA1
         /// <param name="includeArchived">Description not available.</param>
         /// <param name="projectId">Return only flags assigned to this project. Flag keys remain globally unique.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFeatureFlagsResponse"/> response envelope when completed.</returns>
@@ -298,7 +283,6 @@ namespace MeetKai.MKA1
             bool? includeArchived = false,
             string? projectId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -307,7 +291,6 @@ namespace MeetKai.MKA1
                 IncludeArchived = includeArchived,
                 ProjectId = projectId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -472,7 +455,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="FeatureFlagCreateRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -485,7 +467,6 @@ namespace MeetKai.MKA1
         public async Task<CreateFeatureFlagResponse> CreateAsync(
             FeatureFlagCreateRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -495,7 +476,6 @@ namespace MeetKai.MKA1
             var request = new CreateFeatureFlagRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -665,7 +645,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -678,7 +657,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteFeatureFlagResponse> DeleteAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -688,7 +666,6 @@ namespace MeetKai.MKA1
             var request = new DeleteFeatureFlagRequest() {
                 Key = key,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -834,7 +811,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -847,7 +823,6 @@ namespace MeetKai.MKA1
         public async Task<GetFeatureFlagResponse> GetAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -857,7 +832,6 @@ namespace MeetKai.MKA1
             var request = new GetFeatureFlagRequest() {
                 Key = key,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1022,7 +996,6 @@ namespace MeetKai.MKA1
         /// <param name="key">Description not available.</param>
         /// <param name="body">A <see cref="FeatureFlagUpdateRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -1036,7 +1009,6 @@ namespace MeetKai.MKA1
             string key,
             FeatureFlagUpdateRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1048,7 +1020,6 @@ namespace MeetKai.MKA1
                 Key = key,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1219,7 +1190,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ArchiveFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -1232,7 +1202,6 @@ namespace MeetKai.MKA1
         public async Task<ArchiveFeatureFlagResponse> ArchiveAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1242,7 +1211,6 @@ namespace MeetKai.MKA1
             var request = new ArchiveFeatureFlagRequest() {
                 Key = key,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1590,7 +1558,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="key">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UnarchiveFeatureFlagResponse"/> response envelope when completed.</returns>
@@ -1603,7 +1570,6 @@ namespace MeetKai.MKA1
         public async Task<UnarchiveFeatureFlagResponse> UnarchiveAsync(
             string key,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1613,7 +1579,6 @@ namespace MeetKai.MKA1
             var request = new UnarchiveFeatureFlagRequest() {
                 Key = key,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

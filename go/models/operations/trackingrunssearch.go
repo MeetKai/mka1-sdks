@@ -111,10 +111,8 @@ func (t *TrackingRunsSearchRequestBody) GetRunViewType() *RunViewType {
 
 type TrackingRunsSearchRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                       `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   TrackingRunsSearchRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                       `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        TrackingRunsSearchRequestBody `request:"mediaType=application/json"`
 }
 
 func (t *TrackingRunsSearchRequest) GetXOnBehalfOf() *string {
@@ -122,13 +120,6 @@ func (t *TrackingRunsSearchRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
-}
-
-func (t *TrackingRunsSearchRequest) GetXAppID() *string {
-	if t == nil {
-		return nil
-	}
-	return t.XAppID
 }
 
 func (t *TrackingRunsSearchRequest) GetBody() TrackingRunsSearchRequestBody {

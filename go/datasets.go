@@ -34,10 +34,9 @@ func newDatasets(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.H
 // ListGenerators - List Generators
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) ListGenerators(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListGeneratorsAPIV1DatasetsGeneratorsGetResponse, error) {
+func (s *Datasets) ListGenerators(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListGeneratorsAPIV1DatasetsGeneratorsGetResponse, error) {
 	request := operations.ListGeneratorsAPIV1DatasetsGeneratorsGetRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -258,11 +257,10 @@ func (s *Datasets) ListGenerators(ctx context.Context, xOnBehalfOf *string, xApp
 // GetGenerator - Get Generator
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) GetGenerator(ctx context.Context, generatorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetResponse, error) {
+func (s *Datasets) GetGenerator(ctx context.Context, generatorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetResponse, error) {
 	request := operations.GetGeneratorAPIV1DatasetsGeneratorsGeneratorIDGetRequest{
 		GeneratorID: generatorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -508,11 +506,10 @@ func (s *Datasets) GetGenerator(ctx context.Context, generatorID string, xOnBeha
 // QuoteGenerator - Quote Generator
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) QuoteGenerator(ctx context.Context, generatorID string, body components.QuoteRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostResponse, error) {
+func (s *Datasets) QuoteGenerator(ctx context.Context, generatorID string, body components.QuoteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostResponse, error) {
 	request := operations.QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest{
 		GeneratorID: generatorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1017,11 +1014,10 @@ func (s *Datasets) ListGenerations(ctx context.Context, request operations.ListG
 // pinned, and the workflow starts only after the row is committed.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) CreateGeneration(ctx context.Context, idempotencyKey string, body components.CreateGeneration, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateGenerationAPIV1DatasetsGenerationsPostResponse, error) {
+func (s *Datasets) CreateGeneration(ctx context.Context, idempotencyKey string, body components.CreateGeneration, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateGenerationAPIV1DatasetsGenerationsPostResponse, error) {
 	request := operations.CreateGenerationAPIV1DatasetsGenerationsPostRequest{
 		IdempotencyKey: idempotencyKey,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 		Body:           body,
 	}
 
@@ -1275,11 +1271,10 @@ func (s *Datasets) CreateGeneration(ctx context.Context, idempotencyKey string, 
 // GetGeneration - Get Generation
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) GetGeneration(ctx context.Context, generationID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetGenerationAPIV1DatasetsGenerationsGenerationIDGetResponse, error) {
+func (s *Datasets) GetGeneration(ctx context.Context, generationID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetGenerationAPIV1DatasetsGenerationsGenerationIDGetResponse, error) {
 	request := operations.GetGenerationAPIV1DatasetsGenerationsGenerationIDGetRequest{
 		GenerationID: generationID,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -1773,11 +1768,10 @@ func (s *Datasets) GetGenerationLogs(ctx context.Context, request operations.Get
 // GetGenerationEvents - Get Events
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) GetGenerationEvents(ctx context.Context, generationID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEventsAPIV1DatasetsGenerationsGenerationIDEventsGetResponse, error) {
+func (s *Datasets) GetGenerationEvents(ctx context.Context, generationID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEventsAPIV1DatasetsGenerationsGenerationIDEventsGetResponse, error) {
 	request := operations.GetEventsAPIV1DatasetsGenerationsGenerationIDEventsGetRequest{
 		GenerationID: generationID,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -2025,11 +2019,10 @@ func (s *Datasets) GetGenerationEvents(ctx context.Context, generationID string,
 // signal was lost (the retry case) is signalled again.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) CancelGeneration(ctx context.Context, generationID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostResponse, error) {
+func (s *Datasets) CancelGeneration(ctx context.Context, generationID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostResponse, error) {
 	request := operations.CancelGenerationAPIV1DatasetsGenerationsGenerationIDCancelPostRequest{
 		GenerationID: generationID,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -2275,10 +2268,9 @@ func (s *Datasets) CancelGeneration(ctx context.Context, generationID string, xO
 // ListFormats - List Formats
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) ListFormats(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListFormatsAPIV1DatasetsFormatsGetResponse, error) {
+func (s *Datasets) ListFormats(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFormatsAPIV1DatasetsFormatsGetResponse, error) {
 	request := operations.ListFormatsAPIV1DatasetsFormatsGetRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2499,11 +2491,10 @@ func (s *Datasets) ListFormats(ctx context.Context, xOnBehalfOf *string, xAppID 
 // GetFormat - Get Format
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Datasets) GetFormat(ctx context.Context, formatID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFormatAPIV1DatasetsFormatsFormatIDGetResponse, error) {
+func (s *Datasets) GetFormat(ctx context.Context, formatID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFormatAPIV1DatasetsFormatsFormatIDGetResponse, error) {
 	request := operations.GetFormatAPIV1DatasetsFormatsFormatIDGetRequest{
 		FormatID:    formatID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

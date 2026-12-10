@@ -36,8 +36,6 @@ class ExportAuditCaseRequestTypedDict(TypedDict):
     r"""Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization."""
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
-    x_app_id: NotRequired[str]
-    r"""Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports."""
 
 
 class ExportAuditCaseRequest(BaseModel):
@@ -66,19 +64,12 @@ class ExportAuditCaseRequest(BaseModel):
     ] = None
     r"""Optional external end-user identifier forwarded by the API gateway."""
 
-    x_app_id: Annotated[
-        Optional[str],
-        pydantic.Field(alias="X-App-ID"),
-        FieldMetadata(header=HeaderMetadata(style="simple", explode=False)),
-    ] = None
-    r"""Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports."""
-
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["format", "orgId", "X-On-Behalf-Of", "X-App-ID"])
+        optional_fields = set(["format", "orgId", "X-On-Behalf-Of"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

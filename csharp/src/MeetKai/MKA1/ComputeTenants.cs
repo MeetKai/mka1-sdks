@@ -32,7 +32,10 @@ namespace MeetKai.MKA1
         /// Cluster-administrator-only.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListComputeTenantsRequest"/> parameter.</param>
+        /// <param name="enabled">Description not available.</param>
+        /// <param name="cursor">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListComputeTenantsResponse"/> response envelope when completed.</returns>
@@ -41,7 +44,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListComputeTenantsResponse> ListComputeTenantsAsync(
-            ListComputeTenantsRequest? request = null,
+            bool? enabled = null,
+            string? cursor = null,
+            long? limit = 50,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -55,7 +61,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetComputeTenantResponse"/> response envelope when completed.</returns>
@@ -67,7 +72,6 @@ namespace MeetKai.MKA1
         public Task<GetComputeTenantResponse> GetComputeTenantAsync(
             string orgId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -82,7 +86,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="ComputeTenantUpdate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PutComputeTenantResponse"/> response envelope when completed.</returns>
@@ -95,7 +98,6 @@ namespace MeetKai.MKA1
             string orgId,
             ComputeTenantUpdate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -121,7 +123,10 @@ namespace MeetKai.MKA1
         /// Cluster-administrator-only.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="request">A <see cref="ListComputeTenantsRequest"/> parameter.</param>
+        /// <param name="enabled">Description not available.</param>
+        /// <param name="cursor">Description not available.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListComputeTenantsResponse"/> response envelope when completed.</returns>
@@ -130,11 +135,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListComputeTenantsResponse> ListComputeTenantsAsync(
-            ListComputeTenantsRequest? request = null,
+            bool? enabled = null,
+            string? cursor = null,
+            long? limit = 50,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListComputeTenantsRequest() {
+                Enabled = enabled,
+                Cursor = cursor,
+                Limit = limit,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/compute/tenants", request, null);
 
@@ -297,7 +312,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="orgId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetComputeTenantResponse"/> response envelope when completed.</returns>
@@ -309,7 +323,6 @@ namespace MeetKai.MKA1
         public async Task<GetComputeTenantResponse> GetComputeTenantAsync(
             string orgId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -319,7 +332,6 @@ namespace MeetKai.MKA1
             var request = new GetComputeTenantRequest() {
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -485,7 +497,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Description not available.</param>
         /// <param name="body">A <see cref="ComputeTenantUpdate"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="PutComputeTenantResponse"/> response envelope when completed.</returns>
@@ -498,7 +509,6 @@ namespace MeetKai.MKA1
             string orgId,
             ComputeTenantUpdate body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -510,7 +520,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

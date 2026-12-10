@@ -70,10 +70,8 @@ func (u *UpdateCompletionFeedbackRequestBody) GetDescription() optionalnullable.
 type UpdateCompletionFeedbackRequest struct {
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                             `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   UpdateCompletionFeedbackRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                             `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        UpdateCompletionFeedbackRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateCompletionFeedbackRequest) GetID() string {
@@ -88,13 +86,6 @@ func (u *UpdateCompletionFeedbackRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateCompletionFeedbackRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateCompletionFeedbackRequest) GetBody() UpdateCompletionFeedbackRequestBody {

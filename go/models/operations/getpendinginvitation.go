@@ -24,8 +24,6 @@ func (g *GetPendingInvitationSecurity) GetSessionCookie() string {
 type GetPendingInvitationRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetPendingInvitationRequest) GetXOnBehalfOf() *string {
@@ -33,13 +31,6 @@ func (g *GetPendingInvitationRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetPendingInvitationRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 type InvitationCluster struct {

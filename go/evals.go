@@ -35,11 +35,10 @@ func newEvals(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 // Picks the failing samples of one model on one suite version (100 by default, `sample_size` up to 200), sends them (with their audio on speech boards) to the analyzer in two stages and stores a report of error categories, weak tasks, judge and benchmark issues and actionable items. The job runs in the background: poll the returned id until `status` is `done` or `failed`. A finished analysis of the same samples, metric and prompt version is returned as is unless `force` is true; so is an analysis that is still running. Owner org only; shared orgs read reports but cannot start one. Returns 400 for embedding and coding-agent boards, for a row with no failures, and when no chat model is active in the org's model registry to act as the analyzer (or the chosen one takes no audio on a speech board).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateErrorAnalysis(ctx context.Context, suiteID string, body components.CreateEvalErrorAnalysisRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalErrorAnalysisResponse, error) {
+func (s *Evals) CreateErrorAnalysis(ctx context.Context, suiteID string, body components.CreateEvalErrorAnalysisRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalErrorAnalysisResponse, error) {
 	request := operations.CreateEvalErrorAnalysisRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -269,7 +268,14 @@ func (s *Evals) CreateErrorAnalysis(ctx context.Context, suiteID string, body co
 // Newest first, without the per-sample tags and the report body; fetch one by id for those. Readable by the owner and by shared orgs.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListErrorAnalyses(ctx context.Context, request operations.ListEvalErrorAnalysesRequest, opts ...operations.Option) (*operations.ListEvalErrorAnalysesResponse, error) {
+func (s *Evals) ListErrorAnalyses(ctx context.Context, suiteID string, model *string, suiteVersion *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEvalErrorAnalysesResponse, error) {
+	request := operations.ListEvalErrorAnalysesRequest{
+		SuiteID:      suiteID,
+		Model:        model,
+		SuiteVersion: suiteVersion,
+		XOnBehalfOf:  xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -493,12 +499,11 @@ func (s *Evals) ListErrorAnalyses(ctx context.Context, request operations.ListEv
 // One analysis with its analysed sample ids, per-sample tags, the report and its Markdown rendering. Readable by the owner and by shared orgs.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetErrorAnalysis(ctx context.Context, suiteID string, analysisID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalErrorAnalysisResponse, error) {
+func (s *Evals) GetErrorAnalysis(ctx context.Context, suiteID string, analysisID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalErrorAnalysisResponse, error) {
 	request := operations.GetEvalErrorAnalysisRequest{
 		SuiteID:     suiteID,
 		AnalysisID:  analysisID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -720,12 +725,11 @@ func (s *Evals) GetErrorAnalysis(ctx context.Context, suiteID string, analysisID
 // Removes a stored analysis. Owner org only; a running job keeps going but has no row to write to.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) DeleteErrorAnalysis(ctx context.Context, suiteID string, analysisID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteEvalErrorAnalysisResponse, error) {
+func (s *Evals) DeleteErrorAnalysis(ctx context.Context, suiteID string, analysisID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteEvalErrorAnalysisResponse, error) {
 	request := operations.DeleteEvalErrorAnalysisRequest{
 		SuiteID:     suiteID,
 		AnalysisID:  analysisID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -947,11 +951,10 @@ func (s *Evals) DeleteErrorAnalysis(ctx context.Context, suiteID string, analysi
 // The models a caller may name as `analyzer_model` when starting an error analysis: the chat models active in the org's model registry, with the default marked, whether each takes audio (needed on TTS and ASR boards; pass `kind` to list only those) and its effective per-million prices when the cluster has them. Register and activate a model to add an analyzer.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListErrorAnalyzers(ctx context.Context, kind *components.EvalErrorAnalysisKind, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListEvalErrorAnalyzersResponse, error) {
+func (s *Evals) ListErrorAnalyzers(ctx context.Context, kind *components.EvalErrorAnalysisKind, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEvalErrorAnalyzersResponse, error) {
 	request := operations.ListEvalErrorAnalyzersRequest{
 		Kind:        kind,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1177,10 +1180,9 @@ func (s *Evals) ListErrorAnalyzers(ctx context.Context, kind *components.EvalErr
 // Returns the catalog of built-in reference-free evaluators available for live traffic quality monitoring.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListQualityMonitorEvaluators(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListQualityMonitorEvaluatorsResponse, error) {
+func (s *Evals) ListQualityMonitorEvaluators(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListQualityMonitorEvaluatorsResponse, error) {
 	request := operations.ListQualityMonitorEvaluatorsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1402,7 +1404,14 @@ func (s *Evals) ListQualityMonitorEvaluators(ctx context.Context, xOnBehalfOf *s
 // Returns tenant-visible drift alerts across all quality monitors visible to the caller, newest first.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListAllQualityDriftAlerts(ctx context.Context, request operations.ListAllQualityDriftAlertsRequest, opts ...operations.Option) (*operations.ListAllQualityDriftAlertsResponse, error) {
+func (s *Evals) ListAllQualityDriftAlerts(ctx context.Context, limit *int64, after *string, status *components.QualityDriftAlertStatus, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListAllQualityDriftAlertsResponse, error) {
+	request := operations.ListAllQualityDriftAlertsRequest{
+		Limit:       limit,
+		After:       after,
+		Status:      status,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1850,10 +1859,9 @@ func (s *Evals) ListQualityMonitors(ctx context.Context, request operations.List
 // Creates an opt-in live-traffic quality monitor with sampling, privacy, cost, baseline, drift threshold, and notification controls. Requests with `store: false` are never sampled. Organization-wide monitors (`scope: "org"`) require organization admin privileges.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateQualityMonitor(ctx context.Context, body components.CreateQualityMonitorRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateQualityMonitorResponse, error) {
+func (s *Evals) CreateQualityMonitor(ctx context.Context, body components.CreateQualityMonitorRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateQualityMonitorResponse, error) {
 	request := operations.CreateQualityMonitorRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2083,11 +2091,10 @@ func (s *Evals) CreateQualityMonitor(ctx context.Context, body components.Create
 // Returns a quality monitor with its calibrated baselines, current metric states, recent drift alerts, and score time series.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetQualityMonitor(ctx context.Context, monitorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetQualityMonitorResponse, error) {
+func (s *Evals) GetQualityMonitor(ctx context.Context, monitorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetQualityMonitorResponse, error) {
 	request := operations.GetQualityMonitorRequest{
 		MonitorID:   monitorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2309,11 +2316,10 @@ func (s *Evals) GetQualityMonitor(ctx context.Context, monitorID string, xOnBeha
 // Updates sampling, evaluator, privacy, cost, baseline, threshold, or notification settings for a quality monitor.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) UpdateQualityMonitor(ctx context.Context, monitorID string, body components.UpdateQualityMonitorRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateQualityMonitorResponse, error) {
+func (s *Evals) UpdateQualityMonitor(ctx context.Context, monitorID string, body components.UpdateQualityMonitorRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateQualityMonitorResponse, error) {
 	request := operations.UpdateQualityMonitorRequest{
 		MonitorID:   monitorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2543,11 +2549,10 @@ func (s *Evals) UpdateQualityMonitor(ctx context.Context, monitorID string, body
 // Soft-deletes a quality monitor, clears stored sample previews, skips pending samples, and stops live sampling as caches expire.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) DeleteQualityMonitor(ctx context.Context, monitorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteQualityMonitorResponse, error) {
+func (s *Evals) DeleteQualityMonitor(ctx context.Context, monitorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteQualityMonitorResponse, error) {
 	request := operations.DeleteQualityMonitorRequest{
 		MonitorID:   monitorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2769,11 +2774,10 @@ func (s *Evals) DeleteQualityMonitor(ctx context.Context, monitorID string, xOnB
 // Runs one bounded immediate scoring (up to 10 pending samples) and drift-evaluation pass for an active monitor instead of waiting for the background worker tick.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) EvaluateQualityMonitor(ctx context.Context, monitorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.EvaluateQualityMonitorResponse, error) {
+func (s *Evals) EvaluateQualityMonitor(ctx context.Context, monitorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.EvaluateQualityMonitorResponse, error) {
 	request := operations.EvaluateQualityMonitorRequest{
 		MonitorID:   monitorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2995,11 +2999,10 @@ func (s *Evals) EvaluateQualityMonitor(ctx context.Context, monitorID string, xO
 // Resets the monitor baseline to either a new fixed score or a fresh auto-calibration from subsequent scored samples, resolving active and acknowledged drift alerts.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) RecalibrateQualityMonitor(ctx context.Context, monitorID string, body components.RecalibrateQualityMonitorRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RecalibrateQualityMonitorResponse, error) {
+func (s *Evals) RecalibrateQualityMonitor(ctx context.Context, monitorID string, body components.RecalibrateQualityMonitorRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.RecalibrateQualityMonitorResponse, error) {
 	request := operations.RecalibrateQualityMonitorRequest{
 		MonitorID:   monitorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -3677,7 +3680,14 @@ func (s *Evals) ListQualityMonitorAlerts(ctx context.Context, request operations
 // Marks an active drift alert as acknowledged or resolved.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) UpdateQualityDriftAlert(ctx context.Context, request operations.UpdateQualityDriftAlertRequest, opts ...operations.Option) (*operations.UpdateQualityDriftAlertResponse, error) {
+func (s *Evals) UpdateQualityDriftAlert(ctx context.Context, monitorID string, alertID string, body components.UpdateQualityDriftAlertRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateQualityDriftAlertResponse, error) {
+	request := operations.UpdateQualityDriftAlertRequest{
+		MonitorID:   monitorID,
+		AlertID:     alertID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -3904,10 +3914,9 @@ func (s *Evals) UpdateQualityDriftAlert(ctx context.Context, request operations.
 // Returns the versioned catalog of out-of-the-box quality, safety, and agent evaluators (groundedness, toxicity, bias, jailbreak, task_completion, tool_call_accuracy) with calibrated default thresholds and English/Ukrainian benchmark validation metrics.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListBuiltinEvaluators(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListEvalBuiltinEvaluatorsResponse, error) {
+func (s *Evals) ListBuiltinEvaluators(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEvalBuiltinEvaluatorsResponse, error) {
 	request := operations.ListEvalBuiltinEvaluatorsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4129,10 +4138,9 @@ func (s *Evals) ListBuiltinEvaluators(ctx context.Context, xOnBehalfOf *string, 
 // Returns the built-in single-turn red-teaming risk categories, probe counts, and supported languages (English, Portuguese, Ukrainian).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetRedTeamCatalog(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalRedTeamCatalogResponse, error) {
+func (s *Evals) GetRedTeamCatalog(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalRedTeamCatalogResponse, error) {
 	request := operations.GetEvalRedTeamCatalogRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4354,10 +4362,9 @@ func (s *Evals) GetRedTeamCatalog(ctx context.Context, xOnBehalfOf *string, xApp
 // Creates a versioned red-teaming eval suite backed by curated single-turn adversarial probes (one task per risk category, reporting attack_success_rate and defended_by_guardrail), optionally starts an immediate run against the target saved agent, and optionally creates a per-release (on_agent_version) and/or recurring schedule.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateRedTeamSuite(ctx context.Context, body components.CreateRedTeamSuiteRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalRedTeamSuiteResponse, error) {
+func (s *Evals) CreateRedTeamSuite(ctx context.Context, body components.CreateRedTeamSuiteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalRedTeamSuiteResponse, error) {
 	request := operations.CreateEvalRedTeamSuiteRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -4587,10 +4594,9 @@ func (s *Evals) CreateRedTeamSuite(ctx context.Context, body components.CreateRe
 // Creates a team-scoped declarative eval suite. Dataset and Python grader files must be uploaded separately with purpose 'evals'.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateSuite(ctx context.Context, body components.CreateEvalSuiteRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalSuiteResponse, error) {
+func (s *Evals) CreateSuite(ctx context.Context, body components.CreateEvalSuiteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalSuiteResponse, error) {
 	request := operations.CreateEvalSuiteRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -4820,7 +4826,14 @@ func (s *Evals) CreateSuite(ctx context.Context, body components.CreateEvalSuite
 // Returns eval suites visible to the authenticated team context.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListSuites(ctx context.Context, request operations.ListEvalSuitesRequest, opts ...operations.Option) (*operations.ListEvalSuitesResponse, error) {
+func (s *Evals) ListSuites(ctx context.Context, after *string, limit *int64, ownedOnly *bool, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEvalSuitesResponse, error) {
+	request := operations.ListEvalSuitesRequest{
+		After:       after,
+		Limit:       limit,
+		OwnedOnly:   ownedOnly,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -5044,11 +5057,10 @@ func (s *Evals) ListSuites(ctx context.Context, request operations.ListEvalSuite
 // Retrieves an eval suite by ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetSuite(ctx context.Context, suiteID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalSuiteResponse, error) {
+func (s *Evals) GetSuite(ctx context.Context, suiteID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalSuiteResponse, error) {
 	request := operations.GetEvalSuiteRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -5270,11 +5282,10 @@ func (s *Evals) GetSuite(ctx context.Context, suiteID string, xOnBehalfOf *strin
 // Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) UpdateSuite(ctx context.Context, suiteID string, body components.UpdateEvalSuiteRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateEvalSuiteResponse, error) {
+func (s *Evals) UpdateSuite(ctx context.Context, suiteID string, body components.UpdateEvalSuiteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateEvalSuiteResponse, error) {
 	request := operations.UpdateEvalSuiteRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -5504,11 +5515,10 @@ func (s *Evals) UpdateSuite(ctx context.Context, suiteID string, body components
 // Soft-deletes an eval suite and all of its eval runs so they no longer appear in user-facing reads.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) DeleteSuite(ctx context.Context, suiteID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteEvalSuiteResponse, error) {
+func (s *Evals) DeleteSuite(ctx context.Context, suiteID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteEvalSuiteResponse, error) {
 	request := operations.DeleteEvalSuiteRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -5730,11 +5740,10 @@ func (s *Evals) DeleteSuite(ctx context.Context, suiteID string, xOnBehalfOf *st
 // Creates an immutable suite version. Use this endpoint for edits to an existing eval suite.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateSuiteVersion(ctx context.Context, suiteID string, body components.CreateEvalSuiteVersionRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalSuiteVersionResponse, error) {
+func (s *Evals) CreateSuiteVersion(ctx context.Context, suiteID string, body components.CreateEvalSuiteVersionRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalSuiteVersionResponse, error) {
 	request := operations.CreateEvalSuiteVersionRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -5964,7 +5973,14 @@ func (s *Evals) CreateSuiteVersion(ctx context.Context, suiteID string, body com
 // Returns immutable versions for an eval suite, including each version manifest.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListSuiteVersions(ctx context.Context, request operations.ListEvalSuiteVersionsRequest, opts ...operations.Option) (*operations.ListEvalSuiteVersionsResponse, error) {
+func (s *Evals) ListSuiteVersions(ctx context.Context, suiteID string, after *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEvalSuiteVersionsResponse, error) {
+	request := operations.ListEvalSuiteVersionsRequest{
+		SuiteID:     suiteID,
+		After:       after,
+		Limit:       limit,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -6188,12 +6204,11 @@ func (s *Evals) ListSuiteVersions(ctx context.Context, request operations.ListEv
 // Retrieves an immutable eval suite version and its manifest.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetSuiteVersion(ctx context.Context, suiteID string, version int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalSuiteVersionResponse, error) {
+func (s *Evals) GetSuiteVersion(ctx context.Context, suiteID string, version int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalSuiteVersionResponse, error) {
 	request := operations.GetEvalSuiteVersionRequest{
 		SuiteID:     suiteID,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -6415,11 +6430,10 @@ func (s *Evals) GetSuiteVersion(ctx context.Context, suiteID string, version int
 // Lists the orgs this eval suite is shared with. Any member of the owning scope who can see the suite can list its shares (no admin role needed); a recipient org gets 404, as for any suite it does not own; a delegated (on-behalf-of) context is refused with 403, as on the share and unshare routes.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ListSuiteShares(ctx context.Context, suiteID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListEvalSuiteSharesResponse, error) {
+func (s *Evals) ListSuiteShares(ctx context.Context, suiteID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEvalSuiteSharesResponse, error) {
 	request := operations.ListEvalSuiteSharesRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -6641,11 +6655,10 @@ func (s *Evals) ListSuiteShares(ctx context.Context, suiteID string, xOnBehalfOf
 // Grants another org on this cluster read-only access to the suite, its versions and every run under it, including runs by other members of the owning team. Org admins only, and never a delegated (on-behalf-of) context (403); the owning org cannot be the recipient. Sharing again with the same org returns the existing grant.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateSuiteShare(ctx context.Context, suiteID string, body components.CreateEvalSuiteShareRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalSuiteShareResponse, error) {
+func (s *Evals) CreateSuiteShare(ctx context.Context, suiteID string, body components.CreateEvalSuiteShareRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalSuiteShareResponse, error) {
 	request := operations.CreateEvalSuiteShareRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -6875,12 +6888,11 @@ func (s *Evals) CreateSuiteShare(ctx context.Context, suiteID string, body compo
 // Revokes an org's read-only access to the suite. Org admins only, never a delegated (on-behalf-of) context (403).
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) DeleteSuiteShare(ctx context.Context, suiteID string, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteEvalSuiteShareResponse, error) {
+func (s *Evals) DeleteSuiteShare(ctx context.Context, suiteID string, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteEvalSuiteShareResponse, error) {
 	request := operations.DeleteEvalSuiteShareRequest{
 		SuiteID:     suiteID,
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -7550,11 +7562,10 @@ func (s *Evals) GetSuiteLeaderboard(ctx context.Context, request operations.GetE
 // Backfill for rows written before the gateway recorded usage. For samples of the suite's completed runs that have answer or reasoning text but no token figure, counts prompt, reasoning and answer tokens from the stored text (tiktoken o200k_base, one ruler for every model), marks them `tokens_estimated`, and refreshes each run's per-task `tokens` and run totals so the leaderboard's efficiency figures appear. Processes `limit` runs per call, oldest run id first; call again until `remaining_runs` is 0. Samples the provider or the import already measured are left alone, and a sample with no text stays unmeasured. New rows get the same figures at generation or import time, so this is a no-op on a suite with nothing to measure.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) MeasureSuiteTokens(ctx context.Context, suiteID string, body components.MeasureEvalSuiteTokensBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.MeasureEvalSuiteTokensResponse, error) {
+func (s *Evals) MeasureSuiteTokens(ctx context.Context, suiteID string, body components.MeasureEvalSuiteTokensBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.MeasureEvalSuiteTokensResponse, error) {
 	request := operations.MeasureEvalSuiteTokensRequest{
 		SuiteID:     suiteID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -7784,10 +7795,9 @@ func (s *Evals) MeasureSuiteTokens(ctx context.Context, suiteID string, body com
 // Starts a durable eval run over the selected suite version and tasks, using model or pinned saved-agent candidates. Supply exactly one of candidates or the legacy models field.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateRun(ctx context.Context, body components.CreateEvalRunRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalRunResponse, error) {
+func (s *Evals) CreateRun(ctx context.Context, body components.CreateEvalRunRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalRunResponse, error) {
 	request := operations.CreateEvalRunRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -8241,11 +8251,10 @@ func (s *Evals) ListRuns(ctx context.Context, request operations.ListEvalRunsReq
 // Retrieves an eval run by ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetRun(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalRunResponse, error) {
+func (s *Evals) GetRun(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalRunResponse, error) {
 	request := operations.GetEvalRunRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -8467,11 +8476,10 @@ func (s *Evals) GetRun(ctx context.Context, runID string, xOnBehalfOf *string, x
 // Soft-deletes an eval run so it no longer appears in run lists, details, or score leaderboards.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) DeleteRun(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteEvalRunResponse, error) {
+func (s *Evals) DeleteRun(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteEvalRunResponse, error) {
 	request := operations.DeleteEvalRunRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -8693,11 +8701,10 @@ func (s *Evals) DeleteRun(ctx context.Context, runID string, xOnBehalfOf *string
 // Requests cancellation for a queued or running eval run.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CancelRun(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CancelEvalRunResponse, error) {
+func (s *Evals) CancelRun(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CancelEvalRunResponse, error) {
 	request := operations.CancelEvalRunRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -8919,11 +8926,10 @@ func (s *Evals) CancelRun(ctx context.Context, runID string, xOnBehalfOf *string
 // Queues a completed eval run to retry only samples with sample status 'failed'. Retried samples keep the same run ID and sample IDs, replacing errored sample results in place.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) RerunFailedSamples(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RerunFailedEvalSamplesResponse, error) {
+func (s *Evals) RerunFailedSamples(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RerunFailedEvalSamplesResponse, error) {
 	request := operations.RerunFailedEvalSamplesRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -9145,11 +9151,10 @@ func (s *Evals) RerunFailedSamples(ctx context.Context, runID string, xOnBehalfO
 // Queues a failed or cancelled eval run to retry in place. Completed samples keep their results, generated-but-unscored cancelled samples resume at scoring, unfinished samples are requeued, and runs with no persisted samples are prepared from scratch with the same run ID.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) RetryFailedRun(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RetryFailedEvalRunResponse, error) {
+func (s *Evals) RetryFailedRun(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RetryFailedEvalRunResponse, error) {
 	request := operations.RetryFailedEvalRunRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -9371,12 +9376,11 @@ func (s *Evals) RetryFailedRun(ctx context.Context, runID string, xOnBehalfOf *s
 // Aggregate header for one run's trials view: trial counts, average reward, cost, and the input/output/cached token split. Its own route rather than fields on the run object because it scans the run's samples — folding it into `GET /evals/runs/{run_id}` would charge that scan to every run list and to the status polling that runs for the whole length of an eval. `trials.errored` overlaps `trials.failed` instead of partitioning it: a coding-agent trial can carry an agent timeout in `error` and still be completed and scored. `trials.retried` counts trials rerun through rerun-failed, read from the pre-rerun snapshot, since a rerun overwrites the sample in place.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetRunOverview(ctx context.Context, runID string, metric *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalRunOverviewResponse, error) {
+func (s *Evals) GetRunOverview(ctx context.Context, runID string, metric *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalRunOverviewResponse, error) {
 	request := operations.GetEvalRunOverviewRequest{
 		RunID:       runID,
 		Metric:      metric,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -10505,11 +10509,10 @@ func (s *Evals) UploadSampleTrajectory(ctx context.Context, request operations.U
 // Returns generated result and sample artifact file IDs for a completed eval run. Only files the caller can download are listed: artifact files stay owner-scoped, so on a run reached through a suite share the lists are empty.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetArtifacts(ctx context.Context, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalArtifactsResponse, error) {
+func (s *Evals) GetArtifacts(ctx context.Context, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalArtifactsResponse, error) {
 	request := operations.GetEvalArtifactsRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -10731,10 +10734,9 @@ func (s *Evals) GetArtifacts(ctx context.Context, runID string, xOnBehalfOf *str
 // Uploads one completed harness job — the run and its trials — directly, so results never round-trip through external storage the way the Hugging Face importer does. Every `task_id` must already exist in the target suite version's manifest; unknown ids are rejected rather than invented, because a typo would otherwise import as a task the suite does not have and read as a model that never covered the version. The run is recorded as `completed` and is not executed: this is a write, not a run request, so no workflow is started. Trials that cover every task of the version get `task_ids: null`, which is what lets the run rank as a complete sweep. Trajectories are NOT part of this payload — a full 91-task run measured 8.3 MB of them — so upload each one against `PUT /evals/runs/{run_id}/samples/{sample_index}/trajectory` afterwards. Pass `idempotency_key` and a retried upload returns the first run instead of doubling the trials behind a board row.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ImportAgentRun(ctx context.Context, body components.ImportAgentRunRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ImportAgentEvalRunResponse, error) {
+func (s *Evals) ImportAgentRun(ctx context.Context, body components.ImportAgentRunRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ImportAgentEvalRunResponse, error) {
 	request := operations.ImportAgentEvalRunRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -10964,11 +10966,10 @@ func (s *Evals) ImportAgentRun(ctx context.Context, body components.ImportAgentR
 // Adds finished trials to a run opened with `finalize: false`, so a job started from MKA1 can be watched while it runs instead of appearing complete out of nowhere at the end. Each trial pins its own `sample_index` and upserts on (task, model, sample_index): a harness cannot tell a timeout from a lost response, so re-sending a batch is safe and replaces rather than duplicates. The whole batch and its aggregate recompute land in one transaction, serialized per run. Counts, metrics and cost are recomputed from the stored rows on every call, never accumulated from the request, so a replayed batch cannot double them. Send `finalize: true` (usually with an empty `trials`) to close the run — until then it stays `in_progress` and off the leaderboards, which only count completed runs. Appending to an already-completed or cancelled run is rejected: that record is finished, and rewriting it would silently move a number someone may have already read.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) AppendAgentTrials(ctx context.Context, runID string, body components.AppendAgentTrialsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.AppendAgentEvalTrialsResponse, error) {
+func (s *Evals) AppendAgentTrials(ctx context.Context, runID string, body components.AppendAgentTrialsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.AppendAgentEvalTrialsResponse, error) {
 	request := operations.AppendAgentEvalTrialsRequest{
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -11198,11 +11199,10 @@ func (s *Evals) AppendAgentTrials(ctx context.Context, runID string, body compon
 // Imports simplified historical samples.jsonl-style eval results from a Hugging Face dataset repository into a completed eval suite run shape. Aggregates are recomputed from samples and include canonical score metrics for leaderboards.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) ImportHistoricalResults(ctx context.Context, xHuggingFaceToken string, body components.ImportHistoricalEvalResultsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ImportHistoricalEvalResultsResponse, error) {
+func (s *Evals) ImportHistoricalResults(ctx context.Context, xHuggingFaceToken string, body components.ImportHistoricalEvalResultsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ImportHistoricalEvalResultsResponse, error) {
 	request := operations.ImportHistoricalEvalResultsRequest{
 		XHuggingFaceToken: xHuggingFaceToken,
 		XOnBehalfOf:       xOnBehalfOf,
-		XAppID:            xAppID,
 		Body:              body,
 	}
 
@@ -11432,10 +11432,9 @@ func (s *Evals) ImportHistoricalResults(ctx context.Context, xHuggingFaceToken s
 // Schedules an eval run to fire on a cron or interval cadence, with optional webhook notifications of run status.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) CreateSchedule(ctx context.Context, body components.CreateEvalScheduleRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateEvalScheduleResponse, error) {
+func (s *Evals) CreateSchedule(ctx context.Context, body components.CreateEvalScheduleRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateEvalScheduleResponse, error) {
 	request := operations.CreateEvalScheduleRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -11889,11 +11888,10 @@ func (s *Evals) ListSchedules(ctx context.Context, request operations.ListEvalSc
 // Retrieves an eval schedule by ID, including the next scheduled fire time from Temporal when resolvable.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) GetSchedule(ctx context.Context, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetEvalScheduleResponse, error) {
+func (s *Evals) GetSchedule(ctx context.Context, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetEvalScheduleResponse, error) {
 	request := operations.GetEvalScheduleRequest{
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -12115,11 +12113,10 @@ func (s *Evals) GetSchedule(ctx context.Context, scheduleID string, xOnBehalfOf 
 // Updates an eval schedule's cadence, trigger mode, run config, webhook, overlap policy, or enabled state.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) UpdateSchedule(ctx context.Context, scheduleID string, body components.UpdateEvalScheduleRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateEvalScheduleResponse, error) {
+func (s *Evals) UpdateSchedule(ctx context.Context, scheduleID string, body components.UpdateEvalScheduleRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateEvalScheduleResponse, error) {
 	request := operations.UpdateEvalScheduleRequest{
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -12349,11 +12346,10 @@ func (s *Evals) UpdateSchedule(ctx context.Context, scheduleID string, body comp
 // Soft-deletes an eval schedule and removes its Temporal schedule. Historical runs are preserved.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) DeleteSchedule(ctx context.Context, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteEvalScheduleResponse, error) {
+func (s *Evals) DeleteSchedule(ctx context.Context, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteEvalScheduleResponse, error) {
 	request := operations.DeleteEvalScheduleRequest{
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -12575,11 +12571,10 @@ func (s *Evals) DeleteSchedule(ctx context.Context, scheduleID string, xOnBehalf
 // Fires the schedule immediately, in addition to its normal cadence or per-release trigger.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Evals) TriggerSchedule(ctx context.Context, scheduleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TriggerEvalScheduleResponse, error) {
+func (s *Evals) TriggerSchedule(ctx context.Context, scheduleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TriggerEvalScheduleResponse, error) {
 	request := operations.TriggerEvalScheduleRequest{
 		ScheduleID:  scheduleID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -35,10 +35,9 @@ func newComputePricing(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *h
 // The latest version may be scheduled for the next UTC hour. Before the first version is written this route returns pricing_not_configured.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputePricing) GetPricing(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetPricingResponse, error) {
+func (s *ComputePricing) GetPricing(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetPricingResponse, error) {
 	request := operations.GetPricingRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -277,7 +276,14 @@ func (s *ComputePricing) GetPricing(ctx context.Context, xOnBehalfOf *string, xA
 // Cluster administrators only. A version holds every rate the deployment charges and replaces the one before it whole: a rate left out is a rate removed. Every rate belongs to one backend and is keyed by that backend's name; a compute rate is keyed by its backend, then by SKU. Refused with validation_failed: a rate under a name that is no registered backend, a compute rate under a backend whose compute rates Compute does not own, a rate for a GPU model the hardware catalogue does not hold, and a compute table keyed by SKU alone. If-Match: 0 performs the explicit bootstrap. Every version activates at the next UTC-hour boundary; equivalent idempotent replay precedes version comparison.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputePricing) PutPricing(ctx context.Context, request operations.PutPricingRequest, opts ...operations.Option) (*operations.PutPricingResponse, error) {
+func (s *ComputePricing) PutPricing(ctx context.Context, idempotencyKey string, ifMatch string, body components.ComputePricingUpdate, xOnBehalfOf *string, opts ...operations.Option) (*operations.PutPricingResponse, error) {
+	request := operations.PutPricingRequest{
+		IdempotencyKey: idempotencyKey,
+		IfMatch:        ifMatch,
+		XOnBehalfOf:    xOnBehalfOf,
+		Body:           body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

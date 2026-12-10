@@ -10,10 +10,8 @@ import (
 type UpdateMcpServerRequest struct {
 	ServerID string `pathParam:"style=simple,explode=false,name=server_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                           `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.UpdateMcpServerRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                           `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.UpdateMcpServerRequest `request:"mediaType=application/json"`
 }
 
 func (u *UpdateMcpServerRequest) GetServerID() string {
@@ -28,13 +26,6 @@ func (u *UpdateMcpServerRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateMcpServerRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateMcpServerRequest) GetBody() components.UpdateMcpServerRequest {

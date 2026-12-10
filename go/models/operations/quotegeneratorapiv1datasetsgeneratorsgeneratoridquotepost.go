@@ -10,10 +10,8 @@ import (
 type QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest struct {
 	GeneratorID string `pathParam:"style=simple,explode=false,name=generator_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                 `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.QuoteRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                 `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.QuoteRequest `request:"mediaType=application/json"`
 }
 
 func (q *QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest) GetGeneratorID() string {
@@ -28,13 +26,6 @@ func (q *QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest) GetXO
 		return nil
 	}
 	return q.XOnBehalfOf
-}
-
-func (q *QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest) GetXAppID() *string {
-	if q == nil {
-		return nil
-	}
-	return q.XAppID
 }
 
 func (q *QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest) GetBody() components.QuoteRequest {

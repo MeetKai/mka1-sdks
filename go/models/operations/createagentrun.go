@@ -10,10 +10,8 @@ import (
 type CreateAgentRunRequest struct {
 	AgentID string `pathParam:"style=simple,explode=false,name=agent_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                          `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.CreateAgentRunRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                          `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.CreateAgentRunRequest `request:"mediaType=application/json"`
 }
 
 func (c *CreateAgentRunRequest) GetAgentID() string {
@@ -28,13 +26,6 @@ func (c *CreateAgentRunRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
-}
-
-func (c *CreateAgentRunRequest) GetXAppID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.XAppID
 }
 
 func (c *CreateAgentRunRequest) GetBody() components.CreateAgentRunRequest {

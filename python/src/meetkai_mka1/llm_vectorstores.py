@@ -29,7 +29,6 @@ class LlmVectorStores(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
         file_ids: Optional[Iterable[str]] = None,
@@ -66,7 +65,6 @@ class LlmVectorStores(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: The name of the vector store.
         :param description: A description for the vector store. Can be used to describe the vector store's purpose.
         :param file_ids: A list of File IDs that the vector store should use. Useful for tools like file_search that can access files. At most 500 per request.
@@ -96,7 +94,6 @@ class LlmVectorStores(BaseSDK):
 
         request = models.CreateVectorStoreRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateVectorStoreRequest(
                 name=name,
                 description=description,
@@ -189,7 +186,6 @@ class LlmVectorStores(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
         file_ids: Optional[Iterable[str]] = None,
@@ -226,7 +222,6 @@ class LlmVectorStores(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: The name of the vector store.
         :param description: A description for the vector store. Can be used to describe the vector store's purpose.
         :param file_ids: A list of File IDs that the vector store should use. Useful for tools like file_search that can access files. At most 500 per request.
@@ -256,7 +251,6 @@ class LlmVectorStores(BaseSDK):
 
         request = models.CreateVectorStoreRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateVectorStoreRequest(
                 name=name,
                 description=description,
@@ -353,7 +347,6 @@ class LlmVectorStores(BaseSDK):
         after: Optional[str] = None,
         before: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -370,7 +363,6 @@ class LlmVectorStores(BaseSDK):
         :param after:
         :param before:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -392,7 +384,6 @@ class LlmVectorStores(BaseSDK):
             after=after,
             before=before,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -465,7 +456,6 @@ class LlmVectorStores(BaseSDK):
         after: Optional[str] = None,
         before: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -482,7 +472,6 @@ class LlmVectorStores(BaseSDK):
         :param after:
         :param before:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -504,7 +493,6 @@ class LlmVectorStores(BaseSDK):
             after=after,
             before=before,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -574,7 +562,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -588,7 +575,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -607,7 +593,6 @@ class LlmVectorStores(BaseSDK):
         request = models.GetVectorStoreRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -677,7 +662,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -691,7 +675,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -710,7 +693,6 @@ class LlmVectorStores(BaseSDK):
         request = models.GetVectorStoreRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -780,7 +762,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
         expires_after: OptionalNullable[
@@ -806,7 +787,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: The name of the vector store.
         :param description: A description for the vector store. Set null (or empty) to clear it.
         :param expires_after: The expiration policy for a vector store.
@@ -830,7 +810,6 @@ class LlmVectorStores(BaseSDK):
         request = models.ModifyVectorStoreRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ModifyVectorStoreRequest(
                 name=name,
                 description=description,
@@ -915,7 +894,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: OptionalNullable[str] = UNSET,
         description: OptionalNullable[str] = UNSET,
         expires_after: OptionalNullable[
@@ -941,7 +919,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: The name of the vector store.
         :param description: A description for the vector store. Set null (or empty) to clear it.
         :param expires_after: The expiration policy for a vector store.
@@ -965,7 +942,6 @@ class LlmVectorStores(BaseSDK):
         request = models.ModifyVectorStoreRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ModifyVectorStoreRequest(
                 name=name,
                 description=description,
@@ -1050,7 +1026,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1064,7 +1039,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1083,7 +1057,6 @@ class LlmVectorStores(BaseSDK):
         request = models.DeleteVectorStoreRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1153,7 +1126,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1167,7 +1139,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1186,7 +1157,6 @@ class LlmVectorStores(BaseSDK):
         request = models.DeleteVectorStoreRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1257,7 +1227,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         query: Union[models.Query, models.QueryTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         filters: Optional[
             Union[models.FilterUnion, models.FilterUnionTypedDict]
         ] = None,
@@ -1283,7 +1252,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param query: A query string for a search, or an array of query strings.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param filters:
         :param max_num_results: The maximum number of results to return. This number should be between 1 and 50 inclusive.
         :param ranking_options: Ranking options for search.
@@ -1306,7 +1274,6 @@ class LlmVectorStores(BaseSDK):
         request = models.SearchVectorStoreRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SearchVectorStoreRequest(
                 query=utils.unmarshal(query, models.Query),
                 filters=utils.get_pydantic_model(filters, Optional[models.FilterUnion]),
@@ -1390,7 +1357,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         query: Union[models.Query, models.QueryTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         filters: Optional[
             Union[models.FilterUnion, models.FilterUnionTypedDict]
         ] = None,
@@ -1416,7 +1382,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param query: A query string for a search, or an array of query strings.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param filters:
         :param max_num_results: The maximum number of results to return. This number should be between 1 and 50 inclusive.
         :param ranking_options: Ranking options for search.
@@ -1439,7 +1404,6 @@ class LlmVectorStores(BaseSDK):
         request = models.SearchVectorStoreRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SearchVectorStoreRequest(
                 query=utils.unmarshal(query, models.Query),
                 filters=utils.get_pydantic_model(filters, Optional[models.FilterUnion]),
@@ -1523,7 +1487,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         attributes: Optional[
             Union[
                 Mapping[str, models.CreateVectorStoreFileRequestAttributes],
@@ -1550,7 +1513,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param file_id: A File ID that the vector store should use. Useful for tools like file_search that can access files.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param attributes: Key-value pairs to attach to the file. At most 16 key-value pairs; the gateway's own 'filename' and 'purpose' keys, which the file object returns, are not counted. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
         :param chunking_strategy: The chunking strategy used to chunk the file(s). If not set, will use the auto strategy.
         :param retries: Override the default retry configuration for this method
@@ -1571,7 +1533,6 @@ class LlmVectorStores(BaseSDK):
         request = models.CreateVectorStoreFileRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateVectorStoreFileRequest(
                 file_id=file_id,
                 attributes=utils.unmarshal(
@@ -1656,7 +1617,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         attributes: Optional[
             Union[
                 Mapping[str, models.CreateVectorStoreFileRequestAttributes],
@@ -1683,7 +1643,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param file_id: A File ID that the vector store should use. Useful for tools like file_search that can access files.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param attributes: Key-value pairs to attach to the file. At most 16 key-value pairs; the gateway's own 'filename' and 'purpose' keys, which the file object returns, are not counted. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
         :param chunking_strategy: The chunking strategy used to chunk the file(s). If not set, will use the auto strategy.
         :param retries: Override the default retry configuration for this method
@@ -1704,7 +1663,6 @@ class LlmVectorStores(BaseSDK):
         request = models.CreateVectorStoreFileRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateVectorStoreFileRequest(
                 file_id=file_id,
                 attributes=utils.unmarshal(
@@ -1793,7 +1751,6 @@ class LlmVectorStores(BaseSDK):
         before: Optional[str] = None,
         filter_: Optional[models.ListVectorStoreFilesFilter] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1812,7 +1769,6 @@ class LlmVectorStores(BaseSDK):
         :param before:
         :param filter_: Filter by file status. One of in_progress, completed, failed, cancelled.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1836,7 +1792,6 @@ class LlmVectorStores(BaseSDK):
             before=before,
             filter_=filter_,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1911,7 +1866,6 @@ class LlmVectorStores(BaseSDK):
         before: Optional[str] = None,
         filter_: Optional[models.ListVectorStoreFilesFilter] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1930,7 +1884,6 @@ class LlmVectorStores(BaseSDK):
         :param before:
         :param filter_: Filter by file status. One of in_progress, completed, failed, cancelled.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1954,7 +1907,6 @@ class LlmVectorStores(BaseSDK):
             before=before,
             filter_=filter_,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2026,7 +1978,6 @@ class LlmVectorStores(BaseSDK):
         file_id: str,
         failed_pages_after: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2042,7 +1993,6 @@ class LlmVectorStores(BaseSDK):
         :param file_id:
         :param failed_pages_after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2063,7 +2013,6 @@ class LlmVectorStores(BaseSDK):
             file_id=file_id,
             failed_pages_after=failed_pages_after,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2135,7 +2084,6 @@ class LlmVectorStores(BaseSDK):
         file_id: str,
         failed_pages_after: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2151,7 +2099,6 @@ class LlmVectorStores(BaseSDK):
         :param file_id:
         :param failed_pages_after:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2172,7 +2119,6 @@ class LlmVectorStores(BaseSDK):
             file_id=file_id,
             failed_pages_after=failed_pages_after,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2249,7 +2195,6 @@ class LlmVectorStores(BaseSDK):
             ],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2265,7 +2210,6 @@ class LlmVectorStores(BaseSDK):
         :param file_id:
         :param attributes: Key-value pairs to attach to the file. At most 16 key-value pairs; the gateway's own 'filename' and 'purpose' keys, which the file object returns, are not counted. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2285,7 +2229,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateVectorStoreFileAttributesRequest(
                 attributes=utils.unmarshal(
                     attributes,
@@ -2375,7 +2318,6 @@ class LlmVectorStores(BaseSDK):
             ],
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2391,7 +2333,6 @@ class LlmVectorStores(BaseSDK):
         :param file_id:
         :param attributes: Key-value pairs to attach to the file. At most 16 key-value pairs; the gateway's own 'filename' and 'purpose' keys, which the file object returns, are not counted. Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2411,7 +2352,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateVectorStoreFileAttributesRequest(
                 attributes=utils.unmarshal(
                     attributes,
@@ -2495,7 +2435,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2510,7 +2449,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2530,7 +2468,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2603,7 +2540,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2618,7 +2554,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2638,7 +2573,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2711,7 +2645,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2726,7 +2659,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2746,7 +2678,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2817,7 +2748,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         file_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2832,7 +2762,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param file_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2852,7 +2781,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             file_id=file_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2922,7 +2850,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         file_ids: Optional[Iterable[str]] = None,
         files: Optional[
             Union[
@@ -2958,7 +2885,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param file_ids: A list of File IDs that the vector store should use. If attributes or chunking_strategy are provided at the root level, they will be applied to all files in the batch. Mutually exclusive with 'files'. At most 500 per batch.
         :param files: A list of objects that each include a file_id plus optional attributes or chunking_strategy. Use this when you need to override metadata for specific files. Entries without their own attributes or chunking_strategy fall back to the request-level values. Mutually exclusive with 'file_ids'. At most 500 per batch.
         :param attributes: Batch-wide default attributes, applied to every file that does not carry its own (a 'files' entry's attributes override this). Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512. At most 16 key-value pairs; the gateway's own 'filename' and 'purpose' keys, which the file object returns, are not counted.
@@ -2982,7 +2908,6 @@ class LlmVectorStores(BaseSDK):
         request = models.CreateVectorStoreFileBatchRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateVectorStoreFileBatchRequest(
                 file_ids=utils.unmarshal(file_ids, Optional[List[str]]),
                 files=utils.get_pydantic_model(
@@ -3076,7 +3001,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         file_ids: Optional[Iterable[str]] = None,
         files: Optional[
             Union[
@@ -3112,7 +3036,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param file_ids: A list of File IDs that the vector store should use. If attributes or chunking_strategy are provided at the root level, they will be applied to all files in the batch. Mutually exclusive with 'files'. At most 500 per batch.
         :param files: A list of objects that each include a file_id plus optional attributes or chunking_strategy. Use this when you need to override metadata for specific files. Entries without their own attributes or chunking_strategy fall back to the request-level values. Mutually exclusive with 'file_ids'. At most 500 per batch.
         :param attributes: Batch-wide default attributes, applied to every file that does not carry its own (a 'files' entry's attributes override this). Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 1024 characters, booleans, or numbers. The string limit is higher than the OpenAI API's 512. At most 16 key-value pairs; the gateway's own 'filename' and 'purpose' keys, which the file object returns, are not counted.
@@ -3136,7 +3059,6 @@ class LlmVectorStores(BaseSDK):
         request = models.CreateVectorStoreFileBatchRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateVectorStoreFileBatchRequest(
                 file_ids=utils.unmarshal(file_ids, Optional[List[str]]),
                 files=utils.get_pydantic_model(
@@ -3231,7 +3153,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3246,7 +3167,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3266,7 +3186,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3337,7 +3256,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3352,7 +3270,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3372,7 +3289,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3443,7 +3359,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3458,7 +3373,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3478,7 +3392,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3549,7 +3462,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         batch_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3564,7 +3476,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param batch_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3584,7 +3495,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             batch_id=batch_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3660,7 +3570,6 @@ class LlmVectorStores(BaseSDK):
         before: Optional[str] = None,
         filter_: Optional[models.ListVectorStoreFilesInBatchFilter] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3680,7 +3589,6 @@ class LlmVectorStores(BaseSDK):
         :param before:
         :param filter_: Filter by file status. One of in_progress, completed, failed, cancelled.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3705,7 +3613,6 @@ class LlmVectorStores(BaseSDK):
             before=before,
             filter_=filter_,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3781,7 +3688,6 @@ class LlmVectorStores(BaseSDK):
         before: Optional[str] = None,
         filter_: Optional[models.ListVectorStoreFilesInBatchFilter] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3801,7 +3707,6 @@ class LlmVectorStores(BaseSDK):
         :param before:
         :param filter_: Filter by file status. One of in_progress, completed, failed, cancelled.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3826,7 +3731,6 @@ class LlmVectorStores(BaseSDK):
             before=before,
             filter_=filter_,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -3896,7 +3800,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3910,7 +3813,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3929,7 +3831,6 @@ class LlmVectorStores(BaseSDK):
         request = models.ListVectorStorePermissionsRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3999,7 +3900,6 @@ class LlmVectorStores(BaseSDK):
         *,
         vector_store_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4013,7 +3913,6 @@ class LlmVectorStores(BaseSDK):
 
         :param vector_store_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4032,7 +3931,6 @@ class LlmVectorStores(BaseSDK):
         request = models.ListVectorStorePermissionsRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4106,7 +4004,6 @@ class LlmVectorStores(BaseSDK):
             models.CreateVectorStorePermissionRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4121,7 +4018,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4140,7 +4036,6 @@ class LlmVectorStores(BaseSDK):
         request = models.CreateVectorStorePermissionRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateVectorStorePermissionRequest
             ),
@@ -4224,7 +4119,6 @@ class LlmVectorStores(BaseSDK):
             models.CreateVectorStorePermissionRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4239,7 +4133,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4258,7 +4151,6 @@ class LlmVectorStores(BaseSDK):
         request = models.CreateVectorStorePermissionRequestRequest(
             vector_store_id=vector_store_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateVectorStorePermissionRequest
             ),
@@ -4339,7 +4231,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4354,7 +4245,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4374,7 +4264,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4447,7 +4336,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4462,7 +4350,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4482,7 +4369,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -4555,7 +4441,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4570,7 +4455,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4590,7 +4474,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -4663,7 +4546,6 @@ class LlmVectorStores(BaseSDK):
         vector_store_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -4678,7 +4560,6 @@ class LlmVectorStores(BaseSDK):
         :param vector_store_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -4698,7 +4579,6 @@ class LlmVectorStores(BaseSDK):
             vector_store_id=vector_store_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

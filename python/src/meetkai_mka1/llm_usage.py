@@ -24,7 +24,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.CompletionsGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -48,7 +47,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -79,7 +77,6 @@ class LlmUsage(BaseSDK):
             ),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -161,7 +158,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.CompletionsGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -185,7 +181,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -216,7 +211,6 @@ class LlmUsage(BaseSDK):
             ),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -299,7 +293,6 @@ class LlmUsage(BaseSDK):
         models: Optional[Iterable[str]] = None,
         background: Optional[bool] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -324,7 +317,6 @@ class LlmUsage(BaseSDK):
         :param models:
         :param background:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -356,7 +348,6 @@ class LlmUsage(BaseSDK):
             models=utils.unmarshal(models, Optional[List[str]]),
             background=background,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -437,7 +428,6 @@ class LlmUsage(BaseSDK):
         models: Optional[Iterable[str]] = None,
         background: Optional[bool] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -462,7 +452,6 @@ class LlmUsage(BaseSDK):
         :param models:
         :param background:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -494,7 +483,6 @@ class LlmUsage(BaseSDK):
             models=utils.unmarshal(models, Optional[List[str]]),
             background=background,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -573,7 +561,6 @@ class LlmUsage(BaseSDK):
         org_ids: Optional[Iterable[str]] = None,
         group_by: Optional[Iterable[models_.ConversationsGroupBy]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -596,7 +583,6 @@ class LlmUsage(BaseSDK):
         :param org_ids:
         :param group_by:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -626,7 +612,6 @@ class LlmUsage(BaseSDK):
                 group_by, Optional[List[models_.ConversationsGroupBy]]
             ),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -707,7 +692,6 @@ class LlmUsage(BaseSDK):
         org_ids: Optional[Iterable[str]] = None,
         group_by: Optional[Iterable[models_.ConversationsGroupBy]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -730,7 +714,6 @@ class LlmUsage(BaseSDK):
         :param org_ids:
         :param group_by:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -760,7 +743,6 @@ class LlmUsage(BaseSDK):
                 group_by, Optional[List[models_.ConversationsGroupBy]]
             ),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -842,7 +824,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.EmbeddingsGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -866,7 +847,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -897,7 +877,6 @@ class LlmUsage(BaseSDK):
             ),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -977,7 +956,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.EmbeddingsGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1001,7 +979,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1032,7 +1009,6 @@ class LlmUsage(BaseSDK):
             ),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1112,7 +1088,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.RerankGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1136,7 +1111,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1165,7 +1139,6 @@ class LlmUsage(BaseSDK):
             group_by=utils.unmarshal(group_by, Optional[List[models_.RerankGroupBy]]),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1245,7 +1218,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.RerankGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1269,7 +1241,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1298,7 +1269,6 @@ class LlmUsage(BaseSDK):
             group_by=utils.unmarshal(group_by, Optional[List[models_.RerankGroupBy]]),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1378,7 +1348,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.DecisionsGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1402,7 +1371,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1433,7 +1401,6 @@ class LlmUsage(BaseSDK):
             ),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1513,7 +1480,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.DecisionsGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1537,7 +1503,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1568,7 +1533,6 @@ class LlmUsage(BaseSDK):
             ),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1648,7 +1612,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.ExtractGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1672,7 +1635,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1701,7 +1663,6 @@ class LlmUsage(BaseSDK):
             group_by=utils.unmarshal(group_by, Optional[List[models_.ExtractGroupBy]]),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1781,7 +1742,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.ExtractGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1805,7 +1765,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1834,7 +1793,6 @@ class LlmUsage(BaseSDK):
             group_by=utils.unmarshal(group_by, Optional[List[models_.ExtractGroupBy]]),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1914,7 +1872,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.ClassifyGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1938,7 +1895,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1967,7 +1923,6 @@ class LlmUsage(BaseSDK):
             group_by=utils.unmarshal(group_by, Optional[List[models_.ClassifyGroupBy]]),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2047,7 +2002,6 @@ class LlmUsage(BaseSDK):
         group_by: Optional[Iterable[models_.ClassifyGroupBy]] = None,
         models: Optional[Iterable[str]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2071,7 +2025,6 @@ class LlmUsage(BaseSDK):
         :param group_by:
         :param models:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2100,7 +2053,6 @@ class LlmUsage(BaseSDK):
             group_by=utils.unmarshal(group_by, Optional[List[models_.ClassifyGroupBy]]),
             models=utils.unmarshal(models, Optional[List[str]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2179,7 +2131,6 @@ class LlmUsage(BaseSDK):
         org_ids: Optional[Iterable[str]] = None,
         group_by: Optional[Iterable[models_.VectorStoresGroupBy]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2202,7 +2153,6 @@ class LlmUsage(BaseSDK):
         :param org_ids:
         :param group_by:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2232,7 +2182,6 @@ class LlmUsage(BaseSDK):
                 group_by, Optional[List[models_.VectorStoresGroupBy]]
             ),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2313,7 +2262,6 @@ class LlmUsage(BaseSDK):
         org_ids: Optional[Iterable[str]] = None,
         group_by: Optional[Iterable[models_.VectorStoresGroupBy]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2336,7 +2284,6 @@ class LlmUsage(BaseSDK):
         :param org_ids:
         :param group_by:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2366,7 +2313,6 @@ class LlmUsage(BaseSDK):
                 group_by, Optional[List[models_.VectorStoresGroupBy]]
             ),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2447,7 +2393,6 @@ class LlmUsage(BaseSDK):
         org_ids: Optional[Iterable[str]] = None,
         group_by: Optional[Iterable[models_.FilesGroupBy]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2470,7 +2415,6 @@ class LlmUsage(BaseSDK):
         :param org_ids:
         :param group_by:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2498,7 +2442,6 @@ class LlmUsage(BaseSDK):
             org_ids=utils.unmarshal(org_ids, Optional[List[str]]),
             group_by=utils.unmarshal(group_by, Optional[List[models_.FilesGroupBy]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2577,7 +2520,6 @@ class LlmUsage(BaseSDK):
         org_ids: Optional[Iterable[str]] = None,
         group_by: Optional[Iterable[models_.FilesGroupBy]] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2600,7 +2542,6 @@ class LlmUsage(BaseSDK):
         :param org_ids:
         :param group_by:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2628,7 +2569,6 @@ class LlmUsage(BaseSDK):
             org_ids=utils.unmarshal(org_ids, Optional[List[str]]),
             group_by=utils.unmarshal(group_by, Optional[List[models_.FilesGroupBy]]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2703,7 +2643,6 @@ class LlmUsage(BaseSDK):
             Union[models_.GetCostsUsageGroupBy, models_.GetCostsUsageGroupByTypedDict]
         ] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2720,7 +2659,6 @@ class LlmUsage(BaseSDK):
         :param org_id:
         :param group_by: Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2742,7 +2680,6 @@ class LlmUsage(BaseSDK):
             org_id=org_id,
             group_by=utils.unmarshal(group_by, Optional[models_.GetCostsUsageGroupBy]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2817,7 +2754,6 @@ class LlmUsage(BaseSDK):
             Union[models_.GetCostsUsageGroupBy, models_.GetCostsUsageGroupByTypedDict]
         ] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2834,7 +2770,6 @@ class LlmUsage(BaseSDK):
         :param org_id:
         :param group_by: Group cost by model / api_key_id (tenant key) / team_id (sub-tenant within an org) / external_user_id (caller-supplied end user, X-On-Behalf-Of, for resale chargeback) / org_id
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2856,7 +2791,6 @@ class LlmUsage(BaseSDK):
             org_id=org_id,
             group_by=utils.unmarshal(group_by, Optional[models_.GetCostsUsageGroupBy]),
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

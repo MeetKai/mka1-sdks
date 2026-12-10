@@ -33,11 +33,10 @@ func newOrgs(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 
 // AddMember - Add an organization member directly
 // Requires a current human organization owner/admin or an administrative service account enabled for this resource, plus write:org for OAuth tokens and API keys. Adds an existing human user or creates an unverified passwordless user when the email has no account, then adds membership to the organization and its oldest team. No invitation, acceptance, email, password, API key or browser session is created. Optional name applies only to new users and defaults to the email local part. Role defaults to member; admin is also supported. Existing members return already_member without role or profile changes. Directory-managed accounts must be managed at their directory. A matching pending invitation is canceled; a different pending role or team causes a conflict. Use the invitation endpoint when recipient acceptance is desired.
-func (s *Orgs) AddMember(ctx context.Context, security operations.AddOrgMemberSecurity, orgID string, body operations.AddOrgMemberRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.AddOrgMemberResponse, error) {
+func (s *Orgs) AddMember(ctx context.Context, security operations.AddOrgMemberSecurity, orgID string, body operations.AddOrgMemberRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.AddOrgMemberResponse, error) {
 	request := operations.AddOrgMemberRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -461,7 +460,14 @@ func (s *Orgs) AddMember(ctx context.Context, security operations.AddOrgMemberSe
 
 // ListMembers - List organization members
 // Requires human organization membership or an admin-enabled service account allowed on this resource, plus read:org for delegated credentials. Returns up to 100 members with directory-management status. Each member also carries customRoles, the custom roles held next to role, and scopes: what the role may put on an API key for an owner, an admin or a member without a custom role, and the custom role's scopes instead for a member who holds one. For a service account, scopes is what its member role allows, not what its keys carry. No API enforces a custom role yet.
-func (s *Orgs) ListMembers(ctx context.Context, request operations.ListOrgMembersRequest, security operations.ListOrgMembersSecurity, opts ...operations.Option) (*operations.ListOrgMembersResponse, error) {
+func (s *Orgs) ListMembers(ctx context.Context, security operations.ListOrgMembersSecurity, orgID string, limit *string, offset *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListOrgMembersResponse, error) {
+	request := operations.ListOrgMembersRequest{
+		OrgID:       orgID,
+		Limit:       limit,
+		Offset:      offset,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1255,11 +1261,10 @@ func (s *Orgs) ListInvitationHistory(ctx context.Context, request operations.Lis
 
 // InviteMember - Invite an organization member
 // Requires current organization owner/admin and write:org for API keys. Invites member/admin to the default team. A matching retry preserves the invitation role; resend explicitly retries delivery. Directory-managed users must be managed at their directory. email_failed means the invitation was saved and can be resent.
-func (s *Orgs) InviteMember(ctx context.Context, security operations.InviteOrgMemberSecurity, orgID string, body operations.InviteOrgMemberRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.InviteOrgMemberResponse, error) {
+func (s *Orgs) InviteMember(ctx context.Context, security operations.InviteOrgMemberSecurity, orgID string, body operations.InviteOrgMemberRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.InviteOrgMemberResponse, error) {
 	request := operations.InviteOrgMemberRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1683,7 +1688,14 @@ func (s *Orgs) InviteMember(ctx context.Context, security operations.InviteOrgMe
 
 // UpdateMember - Change an organization member's role
 // Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Assigns member/admin to human members. Owners and directory-managed members cannot be changed through this endpoint. A member promoted to admin loses any custom role.
-func (s *Orgs) UpdateMember(ctx context.Context, request operations.UpdateOrgMemberRequest, security operations.UpdateOrgMemberSecurity, opts ...operations.Option) (*operations.UpdateOrgMemberResponse, error) {
+func (s *Orgs) UpdateMember(ctx context.Context, security operations.UpdateOrgMemberSecurity, orgID string, memberID string, body operations.UpdateOrgMemberRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateOrgMemberResponse, error) {
+	request := operations.UpdateOrgMemberRequest{
+		OrgID:       orgID,
+		MemberID:    memberID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2083,12 +2095,11 @@ func (s *Orgs) UpdateMember(ctx context.Context, request operations.UpdateOrgMem
 
 // RemoveMember - Remove an organization member
 // Requires a current human owner/admin or an administrative service account enabled for members, plus write:org for delegated credentials. Removes the human member's organization/team memberships and cancels pending invitations in this organization. Owners and directory-managed members are protected; other organizations are unchanged.
-func (s *Orgs) RemoveMember(ctx context.Context, security operations.RemoveOrgMemberSecurity, orgID string, memberID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RemoveOrgMemberResponse, error) {
+func (s *Orgs) RemoveMember(ctx context.Context, security operations.RemoveOrgMemberSecurity, orgID string, memberID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RemoveOrgMemberResponse, error) {
 	request := operations.RemoveOrgMemberRequest{
 		OrgID:       orgID,
 		MemberID:    memberID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2483,11 +2494,10 @@ func (s *Orgs) RemoveMember(ctx context.Context, security operations.RemoveOrgMe
 
 // ListRoles - List an organization's custom roles
 // Requires a current human organization owner or admin, plus read:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Returns every custom role of the organization (at most 100) and supportedScopes, the scopes custom roles support for now. Clients read that list here and do not keep their own copy. Custom roles are stored and managed only: no API enforces them yet.
-func (s *Orgs) ListRoles(ctx context.Context, security operations.ListOrgRolesSecurity, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListOrgRolesResponse, error) {
+func (s *Orgs) ListRoles(ctx context.Context, security operations.ListOrgRolesSecurity, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListOrgRolesResponse, error) {
 	request := operations.ListOrgRolesRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2882,11 +2892,10 @@ func (s *Orgs) ListRoles(ctx context.Context, security operations.ListOrgRolesSe
 
 // CreateRole - Create a custom role
 // Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role is a name and a set of scopes. The name is 1 to 64 characters after Unicode NFKC normalization, has no comma, control or invisible character, is unique in the organization ignoring case, and cannot be owner, admin or member. Every scope must be in supportedScopes; any other scope returns 400 ROLE_SCOPES_UNSUPPORTED. A taken name returns 409 ROLE_NAME_TAKEN, and the 101st role returns 409 ROLE_LIMIT_REACHED.
-func (s *Orgs) CreateRole(ctx context.Context, security operations.CreateOrgRoleSecurity, orgID string, body operations.CreateOrgRoleRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateOrgRoleResponse, error) {
+func (s *Orgs) CreateRole(ctx context.Context, security operations.CreateOrgRoleSecurity, orgID string, body operations.CreateOrgRoleRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateOrgRoleResponse, error) {
 	request := operations.CreateOrgRoleRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -3289,7 +3298,14 @@ func (s *Orgs) CreateRole(ctx context.Context, security operations.CreateOrgRole
 
 // UpdateRole - Edit a custom role
 // Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. Changes the name, the scopes or both; scopes replaces the whole set. The create rules for names and scopes apply, except that a scope the role already holds is kept even if it has left supportedScopes.
-func (s *Orgs) UpdateRole(ctx context.Context, request operations.UpdateOrgRoleRequest, security operations.UpdateOrgRoleSecurity, opts ...operations.Option) (*operations.UpdateOrgRoleResponse, error) {
+func (s *Orgs) UpdateRole(ctx context.Context, security operations.UpdateOrgRoleSecurity, orgID string, roleID string, body operations.UpdateOrgRoleRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateOrgRoleResponse, error) {
+	request := operations.UpdateOrgRoleRequest{
+		OrgID:       orgID,
+		RoleID:      roleID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -3689,12 +3705,11 @@ func (s *Orgs) UpdateRole(ctx context.Context, request operations.UpdateOrgRoleR
 
 // DeleteRole - Delete a custom role
 // Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. A role of another organization returns 404. A role that a member still holds returns 409 ROLE_IN_USE; remove it from those members first.
-func (s *Orgs) DeleteRole(ctx context.Context, security operations.DeleteOrgRoleSecurity, orgID string, roleID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteOrgRoleResponse, error) {
+func (s *Orgs) DeleteRole(ctx context.Context, security operations.DeleteOrgRoleSecurity, orgID string, roleID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteOrgRoleResponse, error) {
 	request := operations.DeleteOrgRoleRequest{
 		OrgID:       orgID,
 		RoleID:      roleID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4089,7 +4104,14 @@ func (s *Orgs) DeleteRole(ctx context.Context, security operations.DeleteOrgRole
 
 // SetMemberRoles - Set a member's custom roles
 // Requires a current human organization owner or admin, plus write:org for OAuth tokens and API keys. Service accounts are refused, including administrative ones. Browser writes require a live uncached session and trusted Origin. roleIds replaces the member's custom roles; an empty list removes them. At most one role is accepted for now; more returns 400 CUSTOM_ROLE_LIMIT. Only a human whose organization role is member can hold a custom role: an owner, an admin or a service account returns 409 CUSTOM_ROLE_REQUIRES_MEMBER, so change the role to member first. An empty list is accepted for any member. The organization role stays member. A role of another organization returns 404. A member later promoted or removed loses the custom role. Custom roles are not enforced by any API yet: scopes is what the platform shows, not what a key or a request is limited to.
-func (s *Orgs) SetMemberRoles(ctx context.Context, request operations.SetOrgMemberRolesRequest, security operations.SetOrgMemberRolesSecurity, opts ...operations.Option) (*operations.SetOrgMemberRolesResponse, error) {
+func (s *Orgs) SetMemberRoles(ctx context.Context, security operations.SetOrgMemberRolesSecurity, orgID string, memberID string, body operations.SetOrgMemberRolesRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.SetOrgMemberRolesResponse, error) {
+	request := operations.SetOrgMemberRolesRequest{
+		OrgID:       orgID,
+		MemberID:    memberID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -4489,11 +4511,10 @@ func (s *Orgs) SetMemberRoles(ctx context.Context, request operations.SetOrgMemb
 
 // GetMe - Read the caller's role and scopes in an organization
 // Requires current human membership of the organization, plus read:org for OAuth tokens and API keys. Service accounts are refused. Returns the caller's organization role, the custom roles held next to it and scopes. For an owner, an admin or a member without a custom role, scopes is what that role may put on an API key. For a member with a custom role it is that role's scopes instead, read live, so an edit to the role shows on the next call. Clients decide what to show from scopes and never from a custom role's name. No API enforces a custom role yet.
-func (s *Orgs) GetMe(ctx context.Context, security operations.GetOrgMeSecurity, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOrgMeResponse, error) {
+func (s *Orgs) GetMe(ctx context.Context, security operations.GetOrgMeSecurity, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgMeResponse, error) {
 	request := operations.GetOrgMeRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4888,11 +4909,10 @@ func (s *Orgs) GetMe(ctx context.Context, security operations.GetOrgMeSecurity, 
 
 // GetSsoPolicy - Read enterprise SSO role mapping policy
 // Requires a live human browser session and current owner/admin membership in the connection's active customer organization. API keys are not accepted.
-func (s *Orgs) GetSsoPolicy(ctx context.Context, security operations.GetSsoPolicySecurity, providerID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetSsoPolicyResponse, error) {
+func (s *Orgs) GetSsoPolicy(ctx context.Context, security operations.GetSsoPolicySecurity, providerID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetSsoPolicyResponse, error) {
 	request := operations.GetSsoPolicyRequest{
 		ProviderID:  providerID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -5291,10 +5311,9 @@ func (s *Orgs) GetSsoPolicy(ctx context.Context, security operations.GetSsoPolic
 
 // UpdateSsoPolicy - Update enterprise SSO role mapping policy
 // Requires a live human browser session and current owner/admin membership. Enabling a connection requires verified domain ownership. Exact IdP group mappings grant member or admin on subsequent SSO logins; owners are preserved.
-func (s *Orgs) UpdateSsoPolicy(ctx context.Context, security operations.UpdateSsoPolicySecurity, body operations.UpdateSsoPolicyRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateSsoPolicyResponse, error) {
+func (s *Orgs) UpdateSsoPolicy(ctx context.Context, security operations.UpdateSsoPolicySecurity, body operations.UpdateSsoPolicyRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateSsoPolicyResponse, error) {
 	request := operations.UpdateSsoPolicyRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -5697,11 +5716,10 @@ func (s *Orgs) UpdateSsoPolicy(ctx context.Context, security operations.UpdateSs
 
 // GetByID - Get basic organization details
 // Returns basic fields and the full metadata object to a member of the organization or a cluster admin. It never includes member identities, invitations, or API-key details.
-func (s *Orgs) GetByID(ctx context.Context, security operations.GetOrgByIDSecurity, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOrgByIDResponse, error) {
+func (s *Orgs) GetByID(ctx context.Context, security operations.GetOrgByIDSecurity, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgByIDResponse, error) {
 	request := operations.GetOrgByIDRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -6121,11 +6139,10 @@ func (s *Orgs) GetByID(ctx context.Context, security operations.GetOrgByIDSecuri
 
 // Update - Patch organization metadata (cluster-admin)
 // Merges supplied top-level metadata keys while preserving omitted siblings. metadata.codeConfig accepts one releaseManifestUrl; codeConfig:null removes that override.
-func (s *Orgs) Update(ctx context.Context, security operations.UpdateOrganizationSecurity, orgID string, body components.UpdateOrganizationBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateOrganizationResponse, error) {
+func (s *Orgs) Update(ctx context.Context, security operations.UpdateOrganizationSecurity, orgID string, body components.UpdateOrganizationBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateOrganizationResponse, error) {
 	request := operations.UpdateOrganizationRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -6579,11 +6596,10 @@ func (s *Orgs) Update(ctx context.Context, security operations.UpdateOrganizatio
 // GetQuota - Get an org's usage quota
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Orgs) GetQuota(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOrgQuotaResponse, error) {
+func (s *Orgs) GetQuota(ctx context.Context, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgQuotaResponse, error) {
 	request := operations.GetOrgQuotaRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -6979,11 +6995,10 @@ func (s *Orgs) GetQuota(ctx context.Context, orgID string, xOnBehalfOf *string, 
 // UpdateQuota - Set an org's usage quota (cluster-admin)
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Orgs) UpdateQuota(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, body *operations.UpdateOrgQuotaRequestBody, opts ...operations.Option) (*operations.UpdateOrgQuotaResponse, error) {
+func (s *Orgs) UpdateQuota(ctx context.Context, orgID string, xOnBehalfOf *string, body *operations.UpdateOrgQuotaRequestBody, opts ...operations.Option) (*operations.UpdateOrgQuotaResponse, error) {
 	request := operations.UpdateOrgQuotaRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -7387,11 +7402,10 @@ func (s *Orgs) UpdateQuota(ctx context.Context, orgID string, xOnBehalfOf *strin
 // GetRateLimit - Get an org's rate limit
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Orgs) GetRateLimit(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOrgRateLimitResponse, error) {
+func (s *Orgs) GetRateLimit(ctx context.Context, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgRateLimitResponse, error) {
 	request := operations.GetOrgRateLimitRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -7787,11 +7801,10 @@ func (s *Orgs) GetRateLimit(ctx context.Context, orgID string, xOnBehalfOf *stri
 // UpdateRateLimit - Set an org's rate limit (cluster-admin)
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Orgs) UpdateRateLimit(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, body *operations.UpdateOrgRateLimitRequestBody, opts ...operations.Option) (*operations.UpdateOrgRateLimitResponse, error) {
+func (s *Orgs) UpdateRateLimit(ctx context.Context, orgID string, xOnBehalfOf *string, body *operations.UpdateOrgRateLimitRequestBody, opts ...operations.Option) (*operations.UpdateOrgRateLimitResponse, error) {
 	request := operations.UpdateOrgRateLimitRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -8194,11 +8207,10 @@ func (s *Orgs) UpdateRateLimit(ctx context.Context, orgID string, xOnBehalfOf *s
 
 // GetInboundRules - Get an org's inbound IP rules
 // Source-IP allowlist for the org's API keys. `available` mirrors the cluster's INBOUND_RULES_ENABLED flag. Rules are ordered by createdAt, then id.
-func (s *Orgs) GetInboundRules(ctx context.Context, security operations.GetOrgInboundRulesSecurity, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOrgInboundRulesResponse, error) {
+func (s *Orgs) GetInboundRules(ctx context.Context, security operations.GetOrgInboundRulesSecurity, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgInboundRulesResponse, error) {
 	request := operations.GetOrgInboundRulesRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -8593,11 +8605,10 @@ func (s *Orgs) GetInboundRules(ctx context.Context, security operations.GetOrgIn
 
 // UpdateInboundRules - Replace an org's inbound IP rules (org owner/admin, browser session)
 // Replaces the whole policy atomically. Each cidr is normalized (bare 0.0.0.0 / :: mean /0, other bare addresses are /32 or /128, host bits are cleared); duplicates after normalization are a 400. A request carrying an Authorization header is refused with 403.
-func (s *Orgs) UpdateInboundRules(ctx context.Context, security operations.UpdateOrgInboundRulesSecurity, orgID string, body operations.UpdateOrgInboundRulesRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateOrgInboundRulesResponse, error) {
+func (s *Orgs) UpdateInboundRules(ctx context.Context, security operations.UpdateOrgInboundRulesSecurity, orgID string, body operations.UpdateOrgInboundRulesRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateOrgInboundRulesResponse, error) {
 	request := operations.UpdateOrgInboundRulesRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -9000,11 +9011,10 @@ func (s *Orgs) UpdateInboundRules(ctx context.Context, security operations.Updat
 
 // GetServicedBy - Get an org's servicing organization and the orgs it services
 // `servicedBy` is the organization a cluster admin tagged as servicing this one; `servicedOrgs` are the organizations this one services, whose usage records its owners and admins may export. Cluster admins, or owners/admins of the org.
-func (s *Orgs) GetServicedBy(ctx context.Context, security operations.GetOrgServicedBySecurity, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetOrgServicedByResponse, error) {
+func (s *Orgs) GetServicedBy(ctx context.Context, security operations.GetOrgServicedBySecurity, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetOrgServicedByResponse, error) {
 	request := operations.GetOrgServicedByRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -9399,11 +9409,10 @@ func (s *Orgs) GetServicedBy(ctx context.Context, security operations.GetOrgServ
 
 // UpdateServicedBy - Set or clear the organization that services an org (cluster-admin)
 // An organization has at most one servicer, and the relation is not transitive. Setting requires both organizations to be active. The cluster organization may service others but cannot be serviced; `null` clears the tag.
-func (s *Orgs) UpdateServicedBy(ctx context.Context, security operations.UpdateOrgServicedBySecurity, orgID string, body operations.UpdateOrgServicedByRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateOrgServicedByResponse, error) {
+func (s *Orgs) UpdateServicedBy(ctx context.Context, security operations.UpdateOrgServicedBySecurity, orgID string, body operations.UpdateOrgServicedByRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateOrgServicedByResponse, error) {
 	request := operations.UpdateOrgServicedByRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

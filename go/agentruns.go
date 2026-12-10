@@ -285,11 +285,10 @@ func (s *AgentRuns) ListAgentRuns(ctx context.Context, request operations.ListAg
 // Starts an asynchronous background run for a saved agent and returns the queued run record. Use the run retrieval endpoint to poll status or the events endpoint to stream progress. When the agent is already running max_concurrent_runs runs, concurrency_overflow decides: reject returns 429 with error code agent_concurrency_limit and creates no run; queue returns 202 with a waiting run that starts when a slot frees.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) CreateAgentRun(ctx context.Context, agentID string, body components.CreateAgentRunRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAgentRunResponse, error) {
+func (s *AgentRuns) CreateAgentRun(ctx context.Context, agentID string, body components.CreateAgentRunRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentRunResponse, error) {
 	request := operations.CreateAgentRunRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -579,11 +578,10 @@ func (s *AgentRuns) CreateAgentRun(ctx context.Context, agentID string, body com
 // Starts a helper run of a saved agent for one tool call of one of the caller's own runs of that agent, the run whose response is parent_response_id. Used by the helpers tool; requires read:agents and write:agents. The parent must be a run of this agent by exactly the caller's identity (otherwise 404) and must not itself be a helper (400). The helper gets the parent's tools narrowed to the ones tools names, without the helpers, agent, schedule and message tools, plus the approval tool whenever the agent has it; it runs in the parent's approval mode and in the parent's workspace. Repeating a request with the same parent_response_id, parent_call_id and helper_index returns the same run (200). A parent response may start at most 8 helper runs (429 with error code helper_run_limit). A parent whose run has ended is refused with 409 helper_parent_finished. With background true, the helper's result is delivered to the parent's private chat when it ends (503 helper_watcher_unavailable when that cannot be arranged; retry); a chat has at most 4 unfinished background helpers (429 helper_background_limit); a turn that reports a helper's result cannot start background helpers (400 helper_background_from_result); and a background request with the same parent, name, instructions, input and tools returns the helper already running (200), whatever its call id. Read and cancel a helper run like any other run.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) CreateAgentHelperRun(ctx context.Context, agentID string, body components.CreateHelperRunRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAgentHelperRunResponse, error) {
+func (s *AgentRuns) CreateAgentHelperRun(ctx context.Context, agentID string, body components.CreateHelperRunRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentHelperRunResponse, error) {
 	request := operations.CreateAgentHelperRunRequest{
 		AgentID:     agentID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -879,12 +877,11 @@ func (s *AgentRuns) CreateAgentHelperRun(ctx context.Context, agentID string, bo
 // Streams Server-Sent Events for the gateway response linked to this agent run. Terminal runs emit a single terminal event and close.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) StreamAgentRunEvents(ctx context.Context, agentID string, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.StreamAgentRunEventsResponse, error) {
+func (s *AgentRuns) StreamAgentRunEvents(ctx context.Context, agentID string, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.StreamAgentRunEventsResponse, error) {
 	request := operations.StreamAgentRunEventsRequest{
 		AgentID:     agentID,
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1156,12 +1153,11 @@ func (s *AgentRuns) StreamAgentRunEvents(ctx context.Context, agentID string, ru
 // Cancels a waiting or queued run locally before dispatch, or forwards cancellation to its linked gateway response. Locally failed linked runs with an active or missing gateway snapshot are checked upstream before cancellation; genuine terminal work is never relabelled cancelled. Fresh incomplete gateway snapshots are presented as incomplete on subsequent reads while preserving the connector error and completion timestamp, even if cancel returns 409. Repeated cancellation is idempotent. Returns 409 if submission has no linked response yet or a genuine terminal outcome already won. Uses the run's organization, team and delegated-user mutation scope; operator read access does not grant cancellation access. API-key callers also need write:responses for linked cancellation and read:responses to inspect locally failed runs or reconcile a completion race.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) CancelAgentRun(ctx context.Context, agentID string, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CancelAgentRunResponse, error) {
+func (s *AgentRuns) CancelAgentRun(ctx context.Context, agentID string, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CancelAgentRunResponse, error) {
 	request := operations.CancelAgentRunRequest{
 		AgentID:     agentID,
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1439,7 +1435,14 @@ func (s *AgentRuns) CancelAgentRun(ctx context.Context, agentID string, runID st
 // Interrupts a short sleep tool call on a background run by forwarding follow-up input to the gateway response.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) WakeAgentRun(ctx context.Context, request operations.WakeAgentRunRequest, opts ...operations.Option) (*operations.WakeAgentRunResponse, error) {
+func (s *AgentRuns) WakeAgentRun(ctx context.Context, agentID string, runID string, body components.WakeAgentRunRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.WakeAgentRunResponse, error) {
+	request := operations.WakeAgentRunRequest{
+		AgentID:     agentID,
+		RunID:       runID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1722,7 +1725,14 @@ func (s *AgentRuns) WakeAgentRun(ctx context.Context, request operations.WakeAge
 // Answers the approval requests a run stopped for and creates the run that continues it. A run that stopped for approval has status completed and lists the held calls in pending_approvals: an mcp_approval_request for an MCP tool call, a tool_approval_request for a built-in tool call the organization's tool policy holds. Send one decision as the body itself, or several under decisions. One request must decide every pending approval of the run, because the calls left out can never be answered afterwards; otherwise the answer is 409 with error code approvals_incomplete. An expired approval needs no decision and is left out of the continuation. The decision is single-use and bound to the original tool and arguments; a denied call never runs. When the tool policy names approvers for a call, only they decide it, in the approval queue: until one has, the answer is 409 with error code tool_approval_pending, and a decision that differs from the approver's is 409 with error code tool_approval_decision_mismatch. Decisions that pass these checks and are still refused show as a failed continuation run whose error.code is one of those two codes. A run whose approvals were already answered returns 409 with error code approvals_already_answered. Only the caller whose run was held can answer it; a teammate who can read the run gets 403 with error code not_run_caller. API-key callers also need read:responses, which reading the approvals requires.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) DecideAgentRunMcpApproval(ctx context.Context, request operations.DecideAgentRunMcpApprovalRequest, opts ...operations.Option) (*operations.DecideAgentRunMcpApprovalResponse, error) {
+func (s *AgentRuns) DecideAgentRunMcpApproval(ctx context.Context, agentID string, runID string, body operations.DecideAgentRunMcpApprovalRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.DecideAgentRunMcpApprovalResponse, error) {
+	request := operations.DecideAgentRunMcpApprovalRequest{
+		AgentID:     agentID,
+		RunID:       runID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2007,11 +2017,10 @@ func (s *AgentRuns) DecideAgentRunMcpApproval(ctx context.Context, request opera
 // Continues the agent run a held tool call belongs to, once the approvers the organization's tool policy names have decided every held call of that run in the approval queue. Call it after recording a decision there; this endpoint records none and takes no body. The caller must be able to read the approval: the caller whose run was held, or one of its approvers signed in to the same organization. Otherwise the answer is 404 with error code tool_approval_not_found. A held call that no agent run made returns 404 with error code not_an_agent_run. While any call of the run is undecided, including one without approvers that only the run's caller can decide, the answer has status waiting and creates nothing. Once all are decided, one continuation run is created with the identity of the run's caller and carries out each recorded decision; expired approvals are left out. Repeating the request, or two approvers finishing together, returns the same continuation run. When every approval has expired the answer is 409 with error code tool_approval_expired. The continuation is an ordinary run of the agent: it is not delivered to the connector conversation or web chat session that started the held run.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) ResumeAgentRunToolApproval(ctx context.Context, approvalRequestID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ResumeAgentRunToolApprovalResponse, error) {
+func (s *AgentRuns) ResumeAgentRunToolApproval(ctx context.Context, approvalRequestID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ResumeAgentRunToolApprovalResponse, error) {
 	request := operations.ResumeAgentRunToolApprovalRequest{
 		ApprovalRequestID: approvalRequestID,
 		XOnBehalfOf:       xOnBehalfOf,
-		XAppID:            xAppID,
 	}
 
 	o := operations.Options{}
@@ -2290,12 +2299,11 @@ func (s *AgentRuns) ResumeAgentRunToolApproval(ctx context.Context, approvalRequ
 // GetAgentRun - Retrieve an agent run
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentRuns) GetAgentRun(ctx context.Context, agentID string, runID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAgentRunResponse, error) {
+func (s *AgentRuns) GetAgentRun(ctx context.Context, agentID string, runID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAgentRunResponse, error) {
 	request := operations.GetAgentRunRequest{
 		AgentID:     agentID,
 		RunID:       runID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

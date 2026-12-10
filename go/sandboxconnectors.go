@@ -35,10 +35,9 @@ func newSandboxConnectors(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks
 // List the connectors you can connect and your connection to each, or `null` when you have none. `status` is `needs_login` when the connector must be reconnected. `tool_allowlist` set to `null` means sessions may call every tool the connector lists, read or write. Only an environment with `network_access` set to `full` can list connectors, at most `max_per_environment` of them.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) List(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListSandboxConnectorsResponse, error) {
+func (s *SandboxConnectors) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSandboxConnectorsResponse, error) {
 	request := operations.ListSandboxConnectorsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -260,10 +259,9 @@ func (s *SandboxConnectors) List(ctx context.Context, xOnBehalfOf *string, xAppI
 // Start connecting an OAuth connector to your account. Send the user to the returned `authorize_url`. The connector redirects back to the platform callback page with a `code` and the same `state`, which it passes to `POST /connectors/oauth/connections` before `expires_in_seconds` elapses. Each `state` works once, and only for the account that started the sign-in.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) CreateAuthorizationIntent(ctx context.Context, body components.CreateConnectorIntentRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateSandboxConnectorAuthorizationIntentResponse, error) {
+func (s *SandboxConnectors) CreateAuthorizationIntent(ctx context.Context, body components.CreateConnectorIntentRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateSandboxConnectorAuthorizationIntentResponse, error) {
 	request := operations.CreateSandboxConnectorAuthorizationIntentRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -518,10 +516,9 @@ func (s *SandboxConnectors) CreateAuthorizationIntent(ctx context.Context, body 
 // Exchange the `code` and `state` from the connector's redirect for a stored connection. Call it as the same signed-in user who started the sign-in. The sandbox service keeps the token encrypted and never returns it.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) Connect(ctx context.Context, body components.ConnectConnectorRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ConnectSandboxConnectorResponse, error) {
+func (s *SandboxConnectors) Connect(ctx context.Context, body components.ConnectConnectorRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ConnectSandboxConnectorResponse, error) {
 	request := operations.ConnectSandboxConnectorRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -776,11 +773,10 @@ func (s *SandboxConnectors) Connect(ctx context.Context, body components.Connect
 // Connect an API-key connector. The key is checked against the connector before it is stored (422 when the connector refuses it) and is never returned.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) SetAPIKey(ctx context.Context, connectorKey string, body components.SetConnectorAPIKeyRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SetSandboxConnectorAPIKeyResponse, error) {
+func (s *SandboxConnectors) SetAPIKey(ctx context.Context, connectorKey string, body components.SetConnectorAPIKeyRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.SetSandboxConnectorAPIKeyResponse, error) {
 	request := operations.SetSandboxConnectorAPIKeyRequest{
 		ConnectorKey: connectorKey,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 		Body:         body,
 	}
 
@@ -1035,11 +1031,10 @@ func (s *SandboxConnectors) SetAPIKey(ctx context.Context, connectorKey string, 
 // Delete your connection to a connector and revoke its token at the connector when it supports revocation. The connection is deleted even if the connector does not confirm the revocation.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) Disconnect(ctx context.Context, connectorKey string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DisconnectSandboxConnectorResponse, error) {
+func (s *SandboxConnectors) Disconnect(ctx context.Context, connectorKey string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DisconnectSandboxConnectorResponse, error) {
 	request := operations.DisconnectSandboxConnectorRequest{
 		ConnectorKey: connectorKey,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -1267,11 +1262,10 @@ func (s *SandboxConnectors) Disconnect(ctx context.Context, connectorKey string,
 // List the connector's tools now, with whether each is read-only, your tool allowlist, and `allowed`: the tools a session could call. 409 when the connector must be reconnected.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) ListTools(ctx context.Context, connectorKey string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListSandboxConnectorToolsResponse, error) {
+func (s *SandboxConnectors) ListTools(ctx context.Context, connectorKey string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListSandboxConnectorToolsResponse, error) {
 	request := operations.ListSandboxConnectorToolsRequest{
 		ConnectorKey: connectorKey,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -1518,11 +1512,10 @@ func (s *SandboxConnectors) ListTools(ctx context.Context, connectorKey string, 
 // Choose which of the connector's tools sessions may call. Send a list of tool names, or `null` to allow every tool the connector lists, read or write.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *SandboxConnectors) SetTools(ctx context.Context, connectorKey string, body components.SetConnectorToolsRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SetSandboxConnectorToolsResponse, error) {
+func (s *SandboxConnectors) SetTools(ctx context.Context, connectorKey string, body components.SetConnectorToolsRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.SetSandboxConnectorToolsResponse, error) {
 	request := operations.SetSandboxConnectorToolsRequest{
 		ConnectorKey: connectorKey,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 		Body:         body,
 	}
 

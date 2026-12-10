@@ -60,10 +60,8 @@ type UpdateOrgRoleRequest struct {
 	OrgID  string `pathParam:"style=simple,explode=false,name=orgId"`
 	RoleID string `pathParam:"style=simple,explode=false,name=roleId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                  `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   UpdateOrgRoleRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                  `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        UpdateOrgRoleRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateOrgRoleRequest) GetOrgID() string {
@@ -85,13 +83,6 @@ func (u *UpdateOrgRoleRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateOrgRoleRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateOrgRoleRequest) GetBody() UpdateOrgRoleRequestBody {

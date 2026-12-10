@@ -345,7 +345,7 @@ namespace MeetKai.MKA1
         /// </summary>
         /// <param name="bearerAuth">The security configuration to use for API requests. If provided, this will be used as a static security configuration.</param>
         /// <param name="bearerAuthSource">A function that returns the security configuration dynamically. This takes precedence over the static security parameter if both are provided.</param>
-        /// <param name="appId">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
+        /// <param name="appId">Optional ID of your app, 1-255 printable ASCII characters (other values are not sent). Every request carries it as X-App-ID, and usage cost is attributed to it in cost reports.</param>
         /// <param name="serverIndex">The index of the server to use from the predefined server list. Must be between 0 and the length of the server list. Defaults to 0 if not specified.</param>
         /// <param name="serverUrl">A custom server URL to use instead of the predefined server list. If provided with urlParams, the URL will be templated with the provided parameters.</param>
         /// <param name="urlParams">A dictionary of parameters to use for templating the serverUrl. Only used when serverUrl is provided.</param>

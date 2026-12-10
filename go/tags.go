@@ -48,12 +48,11 @@ func newTags(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 // is the paginated, names-only listing every OCI client speaks.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Tags) List(ctx context.Context, org string, name string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListRepoTagsResponse, error) {
+func (s *Tags) List(ctx context.Context, org string, name string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListRepoTagsResponse, error) {
 	request := operations.ListRepoTagsRequest{
 		Org:         org,
 		Name:        name,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -338,7 +337,14 @@ func (s *Tags) List(ctx context.Context, org string, name string, xOnBehalfOf *s
 // names. So delete the tags the listing shows, then switch.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Tags) Delete(ctx context.Context, request operations.DeleteRepoTagRequest, opts ...operations.Option) (*operations.DeleteRepoTagResponse, error) {
+func (s *Tags) Delete(ctx context.Context, org string, name string, tag string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteRepoTagResponse, error) {
+	request := operations.DeleteRepoTagRequest{
+		Org:         org,
+		Name:        name,
+		Tag:         tag,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

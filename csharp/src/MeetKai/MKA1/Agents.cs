@@ -34,7 +34,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListFunctionToolsRequest"/> parameter.</param>
+        /// <param name="after">The last_id from the previous page.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListFunctionToolsOrder"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFunctionToolsResponse"/> response envelope when completed.</returns>
@@ -43,7 +46,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListFunctionToolsResponse> ListFunctionToolsAsync(
-            ListFunctionToolsRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            ListFunctionToolsOrder? order = MeetKai.MKA1.Types.Requests.ListFunctionToolsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -56,7 +62,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="AgentsFunctionToolDefinition"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateFunctionToolResponse"/> response envelope when completed.</returns>
@@ -68,7 +73,6 @@ namespace MeetKai.MKA1
         public Task<CreateFunctionToolResponse> CreateFunctionToolAsync(
             AgentsFunctionToolDefinition body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -81,7 +85,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFunctionToolResponse"/> response envelope when completed.</returns>
@@ -93,7 +96,6 @@ namespace MeetKai.MKA1
         public Task<GetFunctionToolResponse> GetFunctionToolAsync(
             string toolId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -108,7 +110,6 @@ namespace MeetKai.MKA1
         /// <param name="toolId">Description not available.</param>
         /// <param name="body">A <see cref="AgentsFunctionToolDefinition"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateFunctionToolResponse"/> response envelope when completed.</returns>
@@ -121,7 +122,6 @@ namespace MeetKai.MKA1
             string toolId,
             AgentsFunctionToolDefinition body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -135,7 +135,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFunctionToolResponse"/> response envelope when completed.</returns>
@@ -147,7 +146,6 @@ namespace MeetKai.MKA1
         public Task<DeleteFunctionToolResponse> DeleteFunctionToolAsync(
             string toolId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -158,7 +156,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListOpenApiToolSetsRequest"/> parameter.</param>
+        /// <param name="after">The last_id from the previous page.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListOpenApiToolSetsOrder"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOpenApiToolSetsResponse"/> response envelope when completed.</returns>
@@ -167,7 +168,10 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListOpenApiToolSetsResponse> ListOpenApiToolSetsAsync(
-            ListOpenApiToolSetsRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            ListOpenApiToolSetsOrder? order = MeetKai.MKA1.Types.Requests.ListOpenApiToolSetsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -181,7 +185,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ImportOpenApiToolSetRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ImportOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -193,7 +196,6 @@ namespace MeetKai.MKA1
         public Task<ImportOpenApiToolSetResponse> ImportOpenApiToolSetAsync(
             Types.Components.ImportOpenApiToolSetRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -206,7 +208,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolSetId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -218,7 +219,6 @@ namespace MeetKai.MKA1
         public Task<GetOpenApiToolSetResponse> GetOpenApiToolSetAsync(
             string toolSetId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -233,7 +233,6 @@ namespace MeetKai.MKA1
         /// <param name="toolSetId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ImportOpenApiToolSetRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ReimportOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -246,7 +245,6 @@ namespace MeetKai.MKA1
             string toolSetId,
             Types.Components.ImportOpenApiToolSetRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -260,7 +258,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolSetId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -272,7 +269,6 @@ namespace MeetKai.MKA1
         public Task<DeleteOpenApiToolSetResponse> DeleteOpenApiToolSetAsync(
             string toolSetId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -306,7 +302,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateAgentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentResponse"/> response envelope when completed.</returns>
@@ -319,7 +314,6 @@ namespace MeetKai.MKA1
         public Task<CreateAgentResponse> CreateAgentAsync(
             Types.Components.CreateAgentRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -332,7 +326,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentResponse"/> response envelope when completed.</returns>
@@ -345,7 +338,6 @@ namespace MeetKai.MKA1
         public Task<GetAgentResponse> GetAgentAsync(
             string agentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -359,7 +351,6 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateAgentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentResponse"/> response envelope when completed.</returns>
@@ -373,7 +364,6 @@ namespace MeetKai.MKA1
             string agentId,
             Types.Components.UpdateAgentRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -387,7 +377,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentResponse"/> response envelope when completed.</returns>
@@ -400,7 +389,6 @@ namespace MeetKai.MKA1
         public Task<DeleteAgentResponse> DeleteAgentAsync(
             string agentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -414,7 +402,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RestoreAgentResponse"/> response envelope when completed.</returns>
@@ -427,7 +414,6 @@ namespace MeetKai.MKA1
         public Task<RestoreAgentResponse> RestoreAgentAsync(
             string agentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -441,7 +427,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">The agent ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAgentSecretsResponse"/> response envelope when completed.</returns>
@@ -454,7 +439,6 @@ namespace MeetKai.MKA1
         public Task<ListAgentSecretsResponse> ListAgentSecretsAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -469,7 +453,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="CreateAgentSecretRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentSecretResponse"/> response envelope when completed.</returns>
@@ -483,7 +466,6 @@ namespace MeetKai.MKA1
             string id,
             CreateAgentSecretRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -498,7 +480,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="secretId">The secret ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentSecretResponse"/> response envelope when completed.</returns>
@@ -512,7 +493,6 @@ namespace MeetKai.MKA1
             string id,
             string secretId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -527,7 +507,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="secretId">The secret ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentSecretResponse"/> response envelope when completed.</returns>
@@ -541,7 +520,6 @@ namespace MeetKai.MKA1
             string id,
             string secretId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -556,7 +534,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="secretId">The secret ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentSecretResponse"/> response envelope when completed.</returns>
@@ -570,7 +547,6 @@ namespace MeetKai.MKA1
             string id,
             string secretId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -598,7 +574,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListFunctionToolsRequest"/> parameter.</param>
+        /// <param name="after">The last_id from the previous page.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListFunctionToolsOrder"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListFunctionToolsResponse"/> response envelope when completed.</returns>
@@ -607,11 +586,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListFunctionToolsResponse> ListFunctionToolsAsync(
-            ListFunctionToolsRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            ListFunctionToolsOrder? order = MeetKai.MKA1.Types.Requests.ListFunctionToolsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListFunctionToolsRequest() {
+                After = after,
+                Limit = limit,
+                Order = order,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/function-tools", request, null);
 
@@ -748,7 +737,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="AgentsFunctionToolDefinition"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateFunctionToolResponse"/> response envelope when completed.</returns>
@@ -760,7 +748,6 @@ namespace MeetKai.MKA1
         public async Task<CreateFunctionToolResponse> CreateFunctionToolAsync(
             AgentsFunctionToolDefinition body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -770,7 +757,6 @@ namespace MeetKai.MKA1
             var request = new CreateFunctionToolRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -915,7 +901,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetFunctionToolResponse"/> response envelope when completed.</returns>
@@ -927,7 +912,6 @@ namespace MeetKai.MKA1
         public async Task<GetFunctionToolResponse> GetFunctionToolAsync(
             string toolId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -937,7 +921,6 @@ namespace MeetKai.MKA1
             var request = new GetFunctionToolRequest() {
                 ToolId = toolId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1078,7 +1061,6 @@ namespace MeetKai.MKA1
         /// <param name="toolId">Description not available.</param>
         /// <param name="body">A <see cref="AgentsFunctionToolDefinition"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateFunctionToolResponse"/> response envelope when completed.</returns>
@@ -1091,7 +1073,6 @@ namespace MeetKai.MKA1
             string toolId,
             AgentsFunctionToolDefinition body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1103,7 +1084,6 @@ namespace MeetKai.MKA1
                 ToolId = toolId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1249,7 +1229,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteFunctionToolResponse"/> response envelope when completed.</returns>
@@ -1261,7 +1240,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteFunctionToolResponse> DeleteFunctionToolAsync(
             string toolId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1271,7 +1249,6 @@ namespace MeetKai.MKA1
             var request = new DeleteFunctionToolRequest() {
                 ToolId = toolId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1408,7 +1385,10 @@ namespace MeetKai.MKA1
         /// <remarks>
         /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
         /// </remarks>
-        /// <param name="request">A <see cref="ListOpenApiToolSetsRequest"/> parameter.</param>
+        /// <param name="after">The last_id from the previous page.</param>
+        /// <param name="limit">Description not available.</param>
+        /// <param name="order">A <see cref="ListOpenApiToolSetsOrder"/> parameter.</param>
+        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListOpenApiToolSetsResponse"/> response envelope when completed.</returns>
@@ -1417,11 +1397,21 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListOpenApiToolSetsResponse> ListOpenApiToolSetsAsync(
-            ListOpenApiToolSetsRequest? request = null,
+            string? after = null,
+            long? limit = 20,
+            ListOpenApiToolSetsOrder? order = MeetKai.MKA1.Types.Requests.ListOpenApiToolSetsOrder.Desc,
+            string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
+            var request = new ListOpenApiToolSetsRequest() {
+                After = after,
+                Limit = limit,
+                Order = order,
+                XOnBehalfOf = xOnBehalfOf,
+            };
+
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/openapi-tool-sets", request, null);
 
@@ -1559,7 +1549,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ImportOpenApiToolSetRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ImportOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -1571,7 +1560,6 @@ namespace MeetKai.MKA1
         public async Task<ImportOpenApiToolSetResponse> ImportOpenApiToolSetAsync(
             Types.Components.ImportOpenApiToolSetRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1581,7 +1569,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.ImportOpenApiToolSetRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1726,7 +1713,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolSetId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -1738,7 +1724,6 @@ namespace MeetKai.MKA1
         public async Task<GetOpenApiToolSetResponse> GetOpenApiToolSetAsync(
             string toolSetId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1748,7 +1733,6 @@ namespace MeetKai.MKA1
             var request = new GetOpenApiToolSetRequest() {
                 ToolSetId = toolSetId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -1889,7 +1873,6 @@ namespace MeetKai.MKA1
         /// <param name="toolSetId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.ImportOpenApiToolSetRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ReimportOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -1902,7 +1885,6 @@ namespace MeetKai.MKA1
             string toolSetId,
             Types.Components.ImportOpenApiToolSetRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -1914,7 +1896,6 @@ namespace MeetKai.MKA1
                 ToolSetId = toolSetId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2060,7 +2041,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="toolSetId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteOpenApiToolSetResponse"/> response envelope when completed.</returns>
@@ -2072,7 +2052,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteOpenApiToolSetResponse> DeleteOpenApiToolSetAsync(
             string toolSetId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2082,7 +2061,6 @@ namespace MeetKai.MKA1
             var request = new DeleteOpenApiToolSetRequest() {
                 ToolSetId = toolSetId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2395,7 +2373,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateAgentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentResponse"/> response envelope when completed.</returns>
@@ -2408,7 +2385,6 @@ namespace MeetKai.MKA1
         public async Task<CreateAgentResponse> CreateAgentAsync(
             Types.Components.CreateAgentRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2418,7 +2394,6 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateAgentRequest() {
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2588,7 +2563,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentResponse"/> response envelope when completed.</returns>
@@ -2601,7 +2575,6 @@ namespace MeetKai.MKA1
         public async Task<GetAgentResponse> GetAgentAsync(
             string agentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2611,7 +2584,6 @@ namespace MeetKai.MKA1
             var request = new GetAgentRequest() {
                 AgentId = agentId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2776,7 +2748,6 @@ namespace MeetKai.MKA1
         /// <param name="agentId">Description not available.</param>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.UpdateAgentRequest"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentResponse"/> response envelope when completed.</returns>
@@ -2790,7 +2761,6 @@ namespace MeetKai.MKA1
             string agentId,
             Types.Components.UpdateAgentRequest body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2802,7 +2772,6 @@ namespace MeetKai.MKA1
                 AgentId = agentId,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -2973,7 +2942,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentResponse"/> response envelope when completed.</returns>
@@ -2986,7 +2954,6 @@ namespace MeetKai.MKA1
         public async Task<DeleteAgentResponse> DeleteAgentAsync(
             string agentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -2996,7 +2963,6 @@ namespace MeetKai.MKA1
             var request = new DeleteAgentRequest() {
                 AgentId = agentId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3161,7 +3127,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="RestoreAgentResponse"/> response envelope when completed.</returns>
@@ -3174,7 +3139,6 @@ namespace MeetKai.MKA1
         public async Task<RestoreAgentResponse> RestoreAgentAsync(
             string agentId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3184,7 +3148,6 @@ namespace MeetKai.MKA1
             var request = new RestoreAgentRequest() {
                 AgentId = agentId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3349,7 +3312,6 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">The agent ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAgentSecretsResponse"/> response envelope when completed.</returns>
@@ -3362,7 +3324,6 @@ namespace MeetKai.MKA1
         public async Task<ListAgentSecretsResponse> ListAgentSecretsAsync(
             string id,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3372,7 +3333,6 @@ namespace MeetKai.MKA1
             var request = new ListAgentSecretsRequest() {
                 Id = id,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3545,7 +3505,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="body">A <see cref="CreateAgentSecretRequestBody"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreateAgentSecretResponse"/> response envelope when completed.</returns>
@@ -3559,7 +3518,6 @@ namespace MeetKai.MKA1
             string id,
             CreateAgentSecretRequestBody body,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3571,7 +3529,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 Body = body,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3768,7 +3725,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="secretId">The secret ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetAgentSecretResponse"/> response envelope when completed.</returns>
@@ -3782,7 +3738,6 @@ namespace MeetKai.MKA1
             string id,
             string secretId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3794,7 +3749,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 SecretId = secretId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -3967,7 +3921,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="secretId">The secret ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="UpdateAgentSecretResponse"/> response envelope when completed.</returns>
@@ -3981,7 +3934,6 @@ namespace MeetKai.MKA1
             string id,
             string secretId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -3993,7 +3945,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 SecretId = secretId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -4166,7 +4117,6 @@ namespace MeetKai.MKA1
         /// <param name="id">The agent ID.</param>
         /// <param name="secretId">The secret ID.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="DeleteAgentSecretResponse"/> response envelope when completed.</returns>
@@ -4180,7 +4130,6 @@ namespace MeetKai.MKA1
             string id,
             string secretId,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -4192,7 +4141,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 SecretId = secretId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

@@ -11,10 +11,8 @@ type SetupWhatsAppAppWebhookRequest struct {
 	// The agent ID.
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                                `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.WhatsAppWebhookSetupRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.WhatsAppWebhookSetupRequest `request:"mediaType=application/json"`
 }
 
 func (s *SetupWhatsAppAppWebhookRequest) GetID() string {
@@ -29,13 +27,6 @@ func (s *SetupWhatsAppAppWebhookRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return s.XOnBehalfOf
-}
-
-func (s *SetupWhatsAppAppWebhookRequest) GetXAppID() *string {
-	if s == nil {
-		return nil
-	}
-	return s.XAppID
 }
 
 func (s *SetupWhatsAppAppWebhookRequest) GetBody() components.WhatsAppWebhookSetupRequest {

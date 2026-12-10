@@ -34,11 +34,10 @@ func newServiceAccounts(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *
 // Create a non-human principal scoped to this organization. Only a human owner/admin with write:service-accounts may create it or set admin. admin defaults to false; true permits only the configured administrative resources and still requires matching key scopes and organization/team binding. Browser writes require a fresh session and trusted Origin.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) Create(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, body *operations.CreateServiceAccountRequestBody, opts ...operations.Option) (*operations.CreateServiceAccountResponse, error) {
+func (s *ServiceAccounts) Create(ctx context.Context, orgID string, xOnBehalfOf *string, body *operations.CreateServiceAccountRequestBody, opts ...operations.Option) (*operations.CreateServiceAccountResponse, error) {
 	request := operations.CreateServiceAccountRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -442,11 +441,10 @@ func (s *ServiceAccounts) Create(ctx context.Context, orgID string, xOnBehalfOf 
 // List service accounts
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) List(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListServiceAccountsResponse, error) {
+func (s *ServiceAccounts) List(ctx context.Context, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListServiceAccountsResponse, error) {
 	request := operations.ListServiceAccountsRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -843,7 +841,14 @@ func (s *ServiceAccounts) List(ctx context.Context, orgID string, xOnBehalfOf *s
 // Only a current human organization owner/admin with write:service-accounts may grant or revoke admin. Service accounts cannot promote themselves or other accounts. The organization-bound flag is rechecked on each administrative request; revocation blocks new requests immediately. Browser writes require a fresh session and trusted Origin.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) Update(ctx context.Context, request operations.UpdateServiceAccountRequest, opts ...operations.Option) (*operations.UpdateServiceAccountResponse, error) {
+func (s *ServiceAccounts) Update(ctx context.Context, orgID string, saID string, body operations.UpdateServiceAccountRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateServiceAccountResponse, error) {
+	request := operations.UpdateServiceAccountRequest{
+		OrgID:       orgID,
+		SaID:        saID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1244,12 +1249,11 @@ func (s *ServiceAccounts) Update(ctx context.Context, request operations.UpdateS
 // Get a service account
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) Get(ctx context.Context, orgID string, saID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetServiceAccountResponse, error) {
+func (s *ServiceAccounts) Get(ctx context.Context, orgID string, saID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetServiceAccountResponse, error) {
 	request := operations.GetServiceAccountRequest{
 		OrgID:       orgID,
 		SaID:        saID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1645,12 +1649,11 @@ func (s *ServiceAccounts) Get(ctx context.Context, orgID string, saID string, xO
 // Delete a service account
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) Delete(ctx context.Context, orgID string, saID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteServiceAccountResponse, error) {
+func (s *ServiceAccounts) Delete(ctx context.Context, orgID string, saID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteServiceAccountResponse, error) {
 	request := operations.DeleteServiceAccountRequest{
 		OrgID:       orgID,
 		SaID:        saID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2046,12 +2049,11 @@ func (s *ServiceAccounts) Delete(ctx context.Context, orgID string, saID string,
 // ListAPIKeys - List a service account's API keys
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) ListAPIKeys(ctx context.Context, orgID string, saID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListServiceAccountAPIKeysResponse, error) {
+func (s *ServiceAccounts) ListAPIKeys(ctx context.Context, orgID string, saID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListServiceAccountAPIKeysResponse, error) {
 	request := operations.ListServiceAccountAPIKeysRequest{
 		OrgID:       orgID,
 		SaID:        saID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2848,7 +2850,14 @@ func (s *ServiceAccounts) UpdateAPIKey(ctx context.Context, request operations.U
 // DeleteAPIKey - Delete a service-account API key
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) DeleteAPIKey(ctx context.Context, request operations.DeleteServiceAccountAPIKeyRequest, opts ...operations.Option) (*operations.DeleteServiceAccountAPIKeyResponse, error) {
+func (s *ServiceAccounts) DeleteAPIKey(ctx context.Context, orgID string, saID string, keyID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteServiceAccountAPIKeyResponse, error) {
+	request := operations.DeleteServiceAccountAPIKeyRequest{
+		OrgID:       orgID,
+		SaID:        saID,
+		KeyID:       keyID,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -3242,7 +3251,14 @@ func (s *ServiceAccounts) DeleteAPIKey(ctx context.Context, request operations.D
 // RegenerateAPIKey - Rotate a service-account API key's secret
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ServiceAccounts) RegenerateAPIKey(ctx context.Context, request operations.RegenerateServiceAccountAPIKeyRequest, opts ...operations.Option) (*operations.RegenerateServiceAccountAPIKeyResponse, error) {
+func (s *ServiceAccounts) RegenerateAPIKey(ctx context.Context, orgID string, saID string, keyID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RegenerateServiceAccountAPIKeyResponse, error) {
+	request := operations.RegenerateServiceAccountAPIKeyRequest{
+		OrgID:       orgID,
+		SaID:        saID,
+		KeyID:       keyID,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

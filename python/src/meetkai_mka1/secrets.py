@@ -17,7 +17,6 @@ class Secrets(BaseSDK):
         domain: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -35,7 +34,6 @@ class Secrets(BaseSDK):
         :param domain: Exact DNS hostname allowed to receive this secret over HTTPS (port 443), without scheme, port, path, or wildcards.
         :param value: Write-only secret value encrypted at rest and never returned by read endpoints.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param expires_at:
         :param retries: Override the default retry configuration for this method
@@ -55,7 +53,6 @@ class Secrets(BaseSDK):
 
         request = models.CreateSecretRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSecretRequest(
                 name=name,
                 domain=domain,
@@ -137,7 +134,6 @@ class Secrets(BaseSDK):
         domain: str,
         value: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
         expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -155,7 +151,6 @@ class Secrets(BaseSDK):
         :param domain: Exact DNS hostname allowed to receive this secret over HTTPS (port 443), without scheme, port, path, or wildcards.
         :param value: Write-only secret value encrypted at rest and never returned by read endpoints.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param expires_at:
         :param retries: Override the default retry configuration for this method
@@ -175,7 +170,6 @@ class Secrets(BaseSDK):
 
         request = models.CreateSecretRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateSecretRequest(
                 name=name,
                 domain=domain,
@@ -258,7 +252,6 @@ class Secrets(BaseSDK):
         order: Optional[models.ListSecretsOrder] = "desc",
         domain: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -275,7 +268,6 @@ class Secrets(BaseSDK):
         :param order:
         :param domain:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -297,7 +289,6 @@ class Secrets(BaseSDK):
             order=order,
             domain=domain,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -370,7 +361,6 @@ class Secrets(BaseSDK):
         order: Optional[models.ListSecretsOrder] = "desc",
         domain: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -387,7 +377,6 @@ class Secrets(BaseSDK):
         :param order:
         :param domain:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -409,7 +398,6 @@ class Secrets(BaseSDK):
             order=order,
             domain=domain,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -479,7 +467,6 @@ class Secrets(BaseSDK):
         *,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -493,7 +480,6 @@ class Secrets(BaseSDK):
 
         :param secret_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -512,7 +498,6 @@ class Secrets(BaseSDK):
         request = models.GetSecretRequest(
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -582,7 +567,6 @@ class Secrets(BaseSDK):
         *,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -596,7 +580,6 @@ class Secrets(BaseSDK):
 
         :param secret_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -615,7 +598,6 @@ class Secrets(BaseSDK):
         request = models.GetSecretRequest(
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -685,7 +667,6 @@ class Secrets(BaseSDK):
         *,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         domain: Optional[str] = None,
         value: Optional[str] = None,
@@ -704,7 +685,6 @@ class Secrets(BaseSDK):
 
         :param secret_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param domain: Exact DNS hostname allowed to receive this secret over HTTPS (port 443), without scheme, port, path, or wildcards.
         :param value: Write-only secret value encrypted at rest and never returned by read endpoints.
@@ -728,7 +708,6 @@ class Secrets(BaseSDK):
         request = models.UpdateSecretRequestRequest(
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateSecretRequest(
                 name=name,
                 domain=domain,
@@ -808,7 +787,6 @@ class Secrets(BaseSDK):
         *,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         domain: Optional[str] = None,
         value: Optional[str] = None,
@@ -827,7 +805,6 @@ class Secrets(BaseSDK):
 
         :param secret_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name:
         :param domain: Exact DNS hostname allowed to receive this secret over HTTPS (port 443), without scheme, port, path, or wildcards.
         :param value: Write-only secret value encrypted at rest and never returned by read endpoints.
@@ -851,7 +828,6 @@ class Secrets(BaseSDK):
         request = models.UpdateSecretRequestRequest(
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateSecretRequest(
                 name=name,
                 domain=domain,
@@ -931,7 +907,6 @@ class Secrets(BaseSDK):
         *,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -945,7 +920,6 @@ class Secrets(BaseSDK):
 
         :param secret_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -964,7 +938,6 @@ class Secrets(BaseSDK):
         request = models.DeleteSecretRequest(
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1034,7 +1007,6 @@ class Secrets(BaseSDK):
         *,
         secret_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1048,7 +1020,6 @@ class Secrets(BaseSDK):
 
         :param secret_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1067,7 +1038,6 @@ class Secrets(BaseSDK):
         request = models.DeleteSecretRequest(
             secret_id=secret_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

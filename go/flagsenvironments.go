@@ -34,10 +34,9 @@ func newFlagsEnvironments(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks
 // List environments
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsEnvironments) List(ctx context.Context, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListFeatureFlagEnvironmentsResponse, error) {
+func (s *FlagsEnvironments) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFeatureFlagEnvironmentsResponse, error) {
 	request := operations.ListFeatureFlagEnvironmentsRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -286,10 +285,9 @@ func (s *FlagsEnvironments) List(ctx context.Context, xOnBehalfOf *string, xAppI
 // Every existing flag gets a disabled state in the new environment.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsEnvironments) Create(ctx context.Context, body components.FeatureFlagEnvironmentCreateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateFeatureFlagEnvironmentResponse, error) {
+func (s *FlagsEnvironments) Create(ctx context.Context, body components.FeatureFlagEnvironmentCreateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateFeatureFlagEnvironmentResponse, error) {
 	request := operations.CreateFeatureFlagEnvironmentRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -549,11 +547,10 @@ func (s *FlagsEnvironments) Create(ctx context.Context, body components.FeatureF
 // Delete an environment and every flag setting in it
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsEnvironments) Delete(ctx context.Context, env string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteFeatureFlagEnvironmentResponse, error) {
+func (s *FlagsEnvironments) Delete(ctx context.Context, env string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteFeatureFlagEnvironmentResponse, error) {
 	request := operations.DeleteFeatureFlagEnvironmentRequest{
 		Env:         env,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -784,11 +781,10 @@ func (s *FlagsEnvironments) Delete(ctx context.Context, env string, xOnBehalfOf 
 // Update - Rename an environment
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsEnvironments) Update(ctx context.Context, env string, body components.FeatureFlagEnvironmentUpdateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateFeatureFlagEnvironmentResponse, error) {
+func (s *FlagsEnvironments) Update(ctx context.Context, env string, body components.FeatureFlagEnvironmentUpdateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateFeatureFlagEnvironmentResponse, error) {
 	request := operations.UpdateFeatureFlagEnvironmentRequest{
 		Env:         env,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1047,12 +1043,11 @@ func (s *FlagsEnvironments) Update(ctx context.Context, env string, body compone
 
 // Evaluate every flag for an identity
 // Resolves every non-archived flag of the environment for an anonymous caller, or for the identity given in the query. Sends an ETag and answers 304 to a matching If-None-Match after authenticating the environment evaluation key.
-func (s *FlagsEnvironments) Evaluate(ctx context.Context, security operations.EvaluateFeatureFlagsSecurity, env string, identity *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.EvaluateFeatureFlagsResponse, error) {
+func (s *FlagsEnvironments) Evaluate(ctx context.Context, security operations.EvaluateFeatureFlagsSecurity, env string, identity *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.EvaluateFeatureFlagsResponse, error) {
 	request := operations.EvaluateFeatureFlagsRequest{
 		Env:         env,
 		Identity:    identity,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1304,11 +1299,10 @@ func (s *FlagsEnvironments) Evaluate(ctx context.Context, security operations.Ev
 }
 
 // EvaluateWithTraits - Evaluate every flag for an identity with traits
-func (s *FlagsEnvironments) EvaluateWithTraits(ctx context.Context, security operations.EvaluateFeatureFlagsWithTraitsSecurity, env string, body components.FeatureFlagEvaluateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.EvaluateFeatureFlagsWithTraitsResponse, error) {
+func (s *FlagsEnvironments) EvaluateWithTraits(ctx context.Context, security operations.EvaluateFeatureFlagsWithTraitsSecurity, env string, body components.FeatureFlagEvaluateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.EvaluateFeatureFlagsWithTraitsResponse, error) {
 	request := operations.EvaluateFeatureFlagsWithTraitsRequest{
 		Env:         env,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1565,11 +1559,10 @@ func (s *FlagsEnvironments) EvaluateWithTraits(ctx context.Context, security ope
 // Revocation is idempotent while the environment exists.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsEnvironments) RevokeEvaluationKey(ctx context.Context, env string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RevokeFeatureFlagEvaluationKeyResponse, error) {
+func (s *FlagsEnvironments) RevokeEvaluationKey(ctx context.Context, env string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RevokeFeatureFlagEvaluationKeyResponse, error) {
 	request := operations.RevokeFeatureFlagEvaluationKeyRequest{
 		Env:         env,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1801,11 +1794,10 @@ func (s *FlagsEnvironments) RevokeEvaluationKey(ctx context.Context, env string,
 // Returns the new plaintext key once. Only its SHA-256 digest and a display hint are stored; generating another key immediately replaces the previous credential on this replica.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *FlagsEnvironments) GenerateEvaluationKey(ctx context.Context, env string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GenerateFeatureFlagEvaluationKeyResponse, error) {
+func (s *FlagsEnvironments) GenerateEvaluationKey(ctx context.Context, env string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GenerateFeatureFlagEvaluationKeyResponse, error) {
 	request := operations.GenerateFeatureFlagEvaluationKeyRequest{
 		Env:         env,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

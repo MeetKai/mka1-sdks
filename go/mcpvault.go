@@ -35,10 +35,9 @@ func newMcpVault(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.H
 // Creates a user-owned MCP server configuration, optionally shared with the end users the owner calls on behalf of and with the OAuth client they connect through. Secret credentials are stored separately; the OAuth client secret is write-only. With `oauth: {"type": "auto"}` the gateway discovers the server's OAuth provider and registers its own client there (RFC 7591), so only server_url is needed; it answers 422 when the server does not support that and 502 when the provider fails.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) CreateServer(ctx context.Context, body components.CreateMcpServerRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateMcpServerResponse, error) {
+func (s *McpVault) CreateServer(ctx context.Context, body components.CreateMcpServerRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateMcpServerResponse, error) {
 	request := operations.CreateMcpServerRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -268,7 +267,14 @@ func (s *McpVault) CreateServer(ctx context.Context, body components.CreateMcpSe
 // Lists MCP server configurations owned by the authenticated user context.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) ListServers(ctx context.Context, request operations.ListMcpServersRequest, opts ...operations.Option) (*operations.ListMcpServersResponse, error) {
+func (s *McpVault) ListServers(ctx context.Context, limit *int64, after *string, order *operations.ListMcpServersOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListMcpServersResponse, error) {
+	request := operations.ListMcpServersRequest{
+		Limit:       limit,
+		After:       after,
+		Order:       order,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -492,11 +498,10 @@ func (s *McpVault) ListServers(ctx context.Context, request operations.ListMcpSe
 // Returns a user-owned MCP server configuration.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) GetServer(ctx context.Context, serverID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetMcpServerResponse, error) {
+func (s *McpVault) GetServer(ctx context.Context, serverID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetMcpServerResponse, error) {
 	request := operations.GetMcpServerRequest{
 		ServerID:    serverID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -718,11 +723,10 @@ func (s *McpVault) GetServer(ctx context.Context, serverID string, xOnBehalfOf *
 // Partially updates a user-owned MCP server configuration. An oauth object replaces the OAuth client configuration (omit client_secret to keep the stored secret of the same manually entered client_id); null removes it. `{"type": "auto"}` registers a client automatically, and changing server_url or redirect_uris of an automatically registered server registers a new one; a new client revokes the server's OAuth credentials. Setting shared_with_end_users to false revokes every end user's credential on the server.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) UpdateServer(ctx context.Context, serverID string, body components.UpdateMcpServerRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateMcpServerResponse, error) {
+func (s *McpVault) UpdateServer(ctx context.Context, serverID string, body components.UpdateMcpServerRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateMcpServerResponse, error) {
 	request := operations.UpdateMcpServerRequest{
 		ServerID:    serverID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -952,11 +956,10 @@ func (s *McpVault) UpdateServer(ctx context.Context, serverID string, body compo
 // Soft-deletes a user-owned MCP server and revokes every credential stored on it, including its end users' credentials.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) DeleteServer(ctx context.Context, serverID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteMcpServerResponse, error) {
+func (s *McpVault) DeleteServer(ctx context.Context, serverID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteMcpServerResponse, error) {
 	request := operations.DeleteMcpServerRequest{
 		ServerID:    serverID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1178,11 +1181,10 @@ func (s *McpVault) DeleteServer(ctx context.Context, serverID string, xOnBehalfO
 // Stores the caller's own encrypted credentials for an MCP server they own or, for an end user, their developer's server shared with end users. Secret values are never returned.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) CreateCredential(ctx context.Context, serverID string, body components.CreateMcpCredentialRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateMcpCredentialResponse, error) {
+func (s *McpVault) CreateCredential(ctx context.Context, serverID string, body components.CreateMcpCredentialRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateMcpCredentialResponse, error) {
 	request := operations.CreateMcpCredentialRequest{
 		ServerID:    serverID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1636,11 +1638,10 @@ func (s *McpVault) ListCredentials(ctx context.Context, request operations.ListM
 // Revokes a user-owned MCP credential.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) DeleteCredential(ctx context.Context, credentialID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteMcpCredentialResponse, error) {
+func (s *McpVault) DeleteCredential(ctx context.Context, credentialID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteMcpCredentialResponse, error) {
 	request := operations.DeleteMcpCredentialRequest{
 		CredentialID: credentialID,
 		XOnBehalfOf:  xOnBehalfOf,
-		XAppID:       xAppID,
 	}
 
 	o := operations.Options{}
@@ -1862,11 +1863,10 @@ func (s *McpVault) DeleteCredential(ctx context.Context, credentialID string, xO
 // Connects to an MCP server using the authenticated user's stored credential and returns discovered tool names. Failed connections return a 502 error; connection details are retained in redacted server logs.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) TestServer(ctx context.Context, serverID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.TestMcpServerResponse, error) {
+func (s *McpVault) TestServer(ctx context.Context, serverID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.TestMcpServerResponse, error) {
 	request := operations.TestMcpServerRequest{
 		ServerID:    serverID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2088,11 +2088,10 @@ func (s *McpVault) TestServer(ctx context.Context, serverID string, xOnBehalfOf 
 // Starts connecting an MCP server with OAuth as the caller: an end user on their developer's server shared with end users, or the server's owner. Returns the provider authorization URL to open in the end user's browser; its state is single-use and expires after 10 minutes. redirect_uri must equal one of the server's OAuth redirect_uris.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) AuthorizeServerOAuth(ctx context.Context, serverID string, body components.McpOAuthAuthorizeRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.AuthorizeMcpServerOAuthResponse, error) {
+func (s *McpVault) AuthorizeServerOAuth(ctx context.Context, serverID string, body components.McpOAuthAuthorizeRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.AuthorizeMcpServerOAuthResponse, error) {
 	request := operations.AuthorizeMcpServerOAuthRequest{
 		ServerID:    serverID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2322,10 +2321,9 @@ func (s *McpVault) AuthorizeServerOAuth(ctx context.Context, serverID string, bo
 // Completes an OAuth authorization with the state and code the provider sent to redirect_uri. Must be called by the same caller that started it. The gateway exchanges the code and stores the tokens as the caller's oauth credential, replacing their previous oauth credential on the server. Tokens are never returned.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *McpVault) CompleteOAuth(ctx context.Context, body components.McpOAuthCompleteRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CompleteMcpOAuthResponse, error) {
+func (s *McpVault) CompleteOAuth(ctx context.Context, body components.McpOAuthCompleteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CompleteMcpOAuthResponse, error) {
 	request := operations.CompleteMcpOAuthRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

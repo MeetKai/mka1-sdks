@@ -11,10 +11,8 @@ type CreatePrivacyRequestRequest struct {
 	// Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.
 	OrgID *string `queryParam:"style=form,explode=true,name=orgId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                             `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.GdprCreatePrivacyRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                             `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.GdprCreatePrivacyRequest `request:"mediaType=application/json"`
 }
 
 func (c *CreatePrivacyRequestRequest) GetOrgID() *string {
@@ -29,13 +27,6 @@ func (c *CreatePrivacyRequestRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return c.XOnBehalfOf
-}
-
-func (c *CreatePrivacyRequestRequest) GetXAppID() *string {
-	if c == nil {
-		return nil
-	}
-	return c.XAppID
 }
 
 func (c *CreatePrivacyRequestRequest) GetBody() components.GdprCreatePrivacyRequest {

@@ -37,10 +37,9 @@ func newAPIKey(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 // If set, this operation will use [Security.BearerAuth] from the global security.
 //
 // Deprecated: Use auth.apiKeys.exchangeToken() instead. This method will be removed in a future release.. Use ExchangeToken instead.
-func (s *APIKey) GetJwtFromKey(ctx context.Context, body operations.GetJwtFromKeyRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetJwtFromKeyResponse, error) {
+func (s *APIKey) GetJwtFromKey(ctx context.Context, body operations.GetJwtFromKeyRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetJwtFromKeyResponse, error) {
 	request := operations.GetJwtFromKeyRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

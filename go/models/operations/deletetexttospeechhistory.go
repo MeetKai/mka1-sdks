@@ -11,8 +11,6 @@ type DeleteTextToSpeechHistoryRequest struct {
 	TtsID string `pathParam:"style=simple,explode=false,name=tts_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (d *DeleteTextToSpeechHistoryRequest) GetTtsID() string {
@@ -27,13 +25,6 @@ func (d *DeleteTextToSpeechHistoryRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
-}
-
-func (d *DeleteTextToSpeechHistoryRequest) GetXAppID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.XAppID
 }
 
 type DeleteTextToSpeechHistoryResponse struct {

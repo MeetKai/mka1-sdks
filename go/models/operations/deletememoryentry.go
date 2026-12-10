@@ -12,10 +12,8 @@ type DeleteMemoryEntryRequest struct {
 	EntryID       string  `pathParam:"style=simple,explode=false,name=entry_id"`
 	IfMatch       *string `queryParam:"style=form,explode=true,name=if_match"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                              `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   *components.DeleteMemoryEntryRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                              `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        *components.DeleteMemoryEntryRequest `request:"mediaType=application/json"`
 }
 
 func (d DeleteMemoryEntryRequest) MarshalJSON() ([]byte, error) {
@@ -55,13 +53,6 @@ func (d *DeleteMemoryEntryRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return d.XOnBehalfOf
-}
-
-func (d *DeleteMemoryEntryRequest) GetXAppID() *string {
-	if d == nil {
-		return nil
-	}
-	return d.XAppID
 }
 
 func (d *DeleteMemoryEntryRequest) GetBody() *components.DeleteMemoryEntryRequest {

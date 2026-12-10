@@ -35,7 +35,14 @@ func newComputeTenants(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *h
 // Cluster-administrator-only.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeTenants) ListComputeTenants(ctx context.Context, request operations.ListComputeTenantsRequest, opts ...operations.Option) (*operations.ListComputeTenantsResponse, error) {
+func (s *ComputeTenants) ListComputeTenants(ctx context.Context, enabled *bool, cursor *string, limit *int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListComputeTenantsResponse, error) {
+	request := operations.ListComputeTenantsRequest{
+		Enabled:     enabled,
+		Cursor:      cursor,
+		Limit:       limit,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -274,11 +281,10 @@ func (s *ComputeTenants) ListComputeTenants(ctx context.Context, request operati
 // Cluster-administrator-only.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeTenants) GetComputeTenant(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetComputeTenantResponse, error) {
+func (s *ComputeTenants) GetComputeTenant(ctx context.Context, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetComputeTenantResponse, error) {
 	request := operations.GetComputeTenantRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -515,11 +521,10 @@ func (s *ComputeTenants) GetComputeTenant(ctx context.Context, orgID string, xOn
 // Cluster-administrator-only idempotent upsert.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *ComputeTenants) PutComputeTenant(ctx context.Context, orgID string, body components.ComputeTenantUpdate, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.PutComputeTenantResponse, error) {
+func (s *ComputeTenants) PutComputeTenant(ctx context.Context, orgID string, body components.ComputeTenantUpdate, xOnBehalfOf *string, opts ...operations.Option) (*operations.PutComputeTenantResponse, error) {
 	request := operations.PutComputeTenantRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

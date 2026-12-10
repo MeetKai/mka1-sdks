@@ -285,12 +285,11 @@ func (s *AgentVersions) ListAgentVersions(ctx context.Context, request operation
 // GetAgentVersion - Retrieve an agent version
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentVersions) GetAgentVersion(ctx context.Context, agentID string, version int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAgentVersionResponse, error) {
+func (s *AgentVersions) GetAgentVersion(ctx context.Context, agentID string, version int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAgentVersionResponse, error) {
 	request := operations.GetAgentVersionRequest{
 		AgentID:     agentID,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -539,12 +538,11 @@ func (s *AgentVersions) GetAgentVersion(ctx context.Context, agentID string, ver
 // Restores the target version's configuration as a new current version. History is preserved: the restore is appended as a new version rather than deleting later ones.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentVersions) RollbackAgentVersion(ctx context.Context, agentID string, version int64, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.RollbackAgentVersionResponse, error) {
+func (s *AgentVersions) RollbackAgentVersion(ctx context.Context, agentID string, version int64, xOnBehalfOf *string, opts ...operations.Option) (*operations.RollbackAgentVersionResponse, error) {
 	request := operations.RollbackAgentVersionRequest{
 		AgentID:     agentID,
 		Version:     version,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

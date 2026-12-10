@@ -35,7 +35,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.</param>
         /// <param name="status">A <see cref="GdprPrivacyRequestStatus"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListPrivacyRequestsResponse"/> response envelope when completed.</returns>
@@ -48,7 +47,6 @@ namespace MeetKai.MKA1
             string? orgId = null,
             GdprPrivacyRequestStatus? status = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -63,7 +61,6 @@ namespace MeetKai.MKA1
         /// <param name="body">A <see cref="GdprCreatePrivacyRequest"/> parameter.</param>
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreatePrivacyRequestResponse"/> response envelope when completed.</returns>
@@ -77,7 +74,6 @@ namespace MeetKai.MKA1
             GdprCreatePrivacyRequest body,
             string? orgId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -91,7 +87,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetPrivacyRequestResponse"/> response envelope when completed.</returns>
@@ -105,7 +100,6 @@ namespace MeetKai.MKA1
             string id,
             string? orgId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -134,7 +128,6 @@ namespace MeetKai.MKA1
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.</param>
         /// <param name="status">A <see cref="GdprPrivacyRequestStatus"/> parameter.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListPrivacyRequestsResponse"/> response envelope when completed.</returns>
@@ -147,7 +140,6 @@ namespace MeetKai.MKA1
             string? orgId = null,
             GdprPrivacyRequestStatus? status = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -156,7 +148,6 @@ namespace MeetKai.MKA1
                 OrgId = orgId,
                 Status = status,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -348,7 +339,6 @@ namespace MeetKai.MKA1
         /// <param name="body">A <see cref="GdprCreatePrivacyRequest"/> parameter.</param>
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="CreatePrivacyRequestResponse"/> response envelope when completed.</returns>
@@ -362,7 +352,6 @@ namespace MeetKai.MKA1
             GdprCreatePrivacyRequest body,
             string? orgId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -373,7 +362,6 @@ namespace MeetKai.MKA1
                 Body = body,
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
@@ -570,7 +558,6 @@ namespace MeetKai.MKA1
         /// <param name="id">Description not available.</param>
         /// <param name="orgId">Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single request, limits the lookup to that organization.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
-        /// <param name="xAppID">Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="GetPrivacyRequestResponse"/> response envelope when completed.</returns>
@@ -584,7 +571,6 @@ namespace MeetKai.MKA1
             string id,
             string? orgId = null,
             string? xOnBehalfOf = null,
-            string? xAppID = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
@@ -595,7 +581,6 @@ namespace MeetKai.MKA1
                 Id = id,
                 OrgId = orgId,
                 XOnBehalfOf = xOnBehalfOf,
-                XAppID = xAppID,
             };
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();

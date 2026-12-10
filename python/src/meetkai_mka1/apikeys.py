@@ -13,7 +13,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.CreateScopedAPIKeyRequestBody,
@@ -32,7 +31,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -51,7 +49,6 @@ class APIKeys(BaseSDK):
 
         request = models.CreateScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.CreateScopedAPIKeyRequestBody]
             ),
@@ -160,7 +157,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.CreateScopedAPIKeyRequestBody,
@@ -179,7 +175,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -198,7 +193,6 @@ class APIKeys(BaseSDK):
 
         request = models.CreateScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.CreateScopedAPIKeyRequestBody]
             ),
@@ -309,7 +303,6 @@ class APIKeys(BaseSDK):
         org_id: Optional[str] = None,
         team_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -324,7 +317,6 @@ class APIKeys(BaseSDK):
         :param org_id:
         :param team_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -344,7 +336,6 @@ class APIKeys(BaseSDK):
             org_id=org_id,
             team_id=team_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -447,7 +438,6 @@ class APIKeys(BaseSDK):
         org_id: Optional[str] = None,
         team_id: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -462,7 +452,6 @@ class APIKeys(BaseSDK):
         :param org_id:
         :param team_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -482,7 +471,6 @@ class APIKeys(BaseSDK):
             org_id=org_id,
             team_id=team_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -583,7 +571,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.UpdateScopedAPIKeyRequestBody,
@@ -602,7 +589,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -621,7 +607,6 @@ class APIKeys(BaseSDK):
 
         request = models.UpdateScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.UpdateScopedAPIKeyRequestBody]
             ),
@@ -730,7 +715,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.UpdateScopedAPIKeyRequestBody,
@@ -749,7 +733,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -768,7 +751,6 @@ class APIKeys(BaseSDK):
 
         request = models.UpdateScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.UpdateScopedAPIKeyRequestBody]
             ),
@@ -877,7 +859,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.RegenerateScopedAPIKeyRequestBody,
@@ -896,7 +877,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -915,7 +895,6 @@ class APIKeys(BaseSDK):
 
         request = models.RegenerateScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.RegenerateScopedAPIKeyRequestBody]
             ),
@@ -1030,7 +1009,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.RegenerateScopedAPIKeyRequestBody,
@@ -1049,7 +1027,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1068,7 +1045,6 @@ class APIKeys(BaseSDK):
 
         request = models.RegenerateScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.RegenerateScopedAPIKeyRequestBody]
             ),
@@ -1183,7 +1159,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.DeleteScopedAPIKeyRequestBody,
@@ -1202,7 +1177,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1221,7 +1195,6 @@ class APIKeys(BaseSDK):
 
         request = models.DeleteScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.DeleteScopedAPIKeyRequestBody]
             ),
@@ -1330,7 +1303,6 @@ class APIKeys(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         body: Optional[
             Union[
                 models.DeleteScopedAPIKeyRequestBody,
@@ -1349,7 +1321,6 @@ class APIKeys(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param body:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1368,7 +1339,6 @@ class APIKeys(BaseSDK):
 
         request = models.DeleteScopedAPIKeyRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, Optional[models.DeleteScopedAPIKeyRequestBody]
             ),
@@ -1479,7 +1449,6 @@ class APIKeys(BaseSDK):
         audience: str,
         external_user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         expires_in: Optional[float] = 3600.0,
         permissions: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1496,7 +1465,6 @@ class APIKeys(BaseSDK):
         :param audience: JWT audience (aud) claim for the exchanged token. Set this to the target API/service URL that should accept the token.
         :param external_user_id: Your external user identifier to place in the JWT subject (sub) claim. Must be 1–150 printable-ASCII characters and not the wildcard `*`.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_in: Token lifetime in seconds. Must be between 300 (5 minutes) and 2592000 (30 days). Defaults to 3600 (1 hour).
         :param permissions: Optional subset of the API key's scopes to embed in the token (e.g. read:responses). The exchanged token is attenuated to this set at the gateway perimeter. If omitted, all of the key's scopes are embedded (no attenuation).
         :param retries: Override the default retry configuration for this method
@@ -1516,7 +1484,6 @@ class APIKeys(BaseSDK):
 
         request = models.ExchangeAPIKeyTokenRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExchangeAPIKeyTokenRequestBody(
                 audience=audience,
                 external_user_id=external_user_id,
@@ -1632,7 +1599,6 @@ class APIKeys(BaseSDK):
         audience: str,
         external_user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         expires_in: Optional[float] = 3600.0,
         permissions: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1649,7 +1615,6 @@ class APIKeys(BaseSDK):
         :param audience: JWT audience (aud) claim for the exchanged token. Set this to the target API/service URL that should accept the token.
         :param external_user_id: Your external user identifier to place in the JWT subject (sub) claim. Must be 1–150 printable-ASCII characters and not the wildcard `*`.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param expires_in: Token lifetime in seconds. Must be between 300 (5 minutes) and 2592000 (30 days). Defaults to 3600 (1 hour).
         :param permissions: Optional subset of the API key's scopes to embed in the token (e.g. read:responses). The exchanged token is attenuated to this set at the gateway perimeter. If omitted, all of the key's scopes are embedded (no attenuation).
         :param retries: Override the default retry configuration for this method
@@ -1669,7 +1634,6 @@ class APIKeys(BaseSDK):
 
         request = models.ExchangeAPIKeyTokenRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExchangeAPIKeyTokenRequestBody(
                 audience=audience,
                 external_user_id=external_user_id,

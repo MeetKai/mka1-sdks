@@ -15,7 +15,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -30,7 +29,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -50,7 +48,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -131,7 +128,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -146,7 +142,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -166,7 +161,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -247,7 +241,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -262,7 +255,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -282,7 +274,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -365,7 +356,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -380,7 +370,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -400,7 +389,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -484,7 +472,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -498,7 +485,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -519,7 +505,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -603,7 +588,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -617,7 +601,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -638,7 +621,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -722,7 +704,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -736,7 +717,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -757,7 +737,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -846,7 +825,6 @@ class OrgExports(BaseSDK):
         org_id: Optional[str] = None,
         scope: Optional[models.GdprExportScope] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -860,7 +838,6 @@ class OrgExports(BaseSDK):
         :param org_id: Cluster admins only; anyone else gets 403. On create and list, the organization to act on instead of the caller's own. On a single export, limits the lookup to that organization; without it a cluster admin can read any organization's export. Not allowed with scope.
         :param scope: Cluster admins only; anyone else gets 403. The only value is cluster: on create and list, the cluster-wide exports of every organization; on a single export, limits the lookup to those.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -881,7 +858,6 @@ class OrgExports(BaseSDK):
             org_id=org_id,
             scope=scope,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

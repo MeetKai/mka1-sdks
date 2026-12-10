@@ -35,10 +35,9 @@ func newFeedback(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.H
 // Submit user feedback for a specific chat completion to track satisfaction and model performance. Each completion can only receive feedback once.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) CreateCompletionFeedback(ctx context.Context, body components.CreateFeedbackRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateCompletionFeedbackResponse, error) {
+func (s *Feedback) CreateCompletionFeedback(ctx context.Context, body components.CreateFeedbackRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateCompletionFeedbackResponse, error) {
 	request := operations.CreateCompletionFeedbackRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -492,11 +491,10 @@ func (s *Feedback) ListCompletionFeedback(ctx context.Context, request operation
 // Retrieves the existing feedback rating and description for a specific chat completion.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) GetCompletionFeedback(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetCompletionFeedbackResponse, error) {
+func (s *Feedback) GetCompletionFeedback(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetCompletionFeedbackResponse, error) {
 	request := operations.GetCompletionFeedbackRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -718,11 +716,10 @@ func (s *Feedback) GetCompletionFeedback(ctx context.Context, id string, xOnBeha
 // Updates or modifies existing feedback for a specific chat completion. Useful for allowing users to revise their initial submissions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) UpdateCompletionFeedback(ctx context.Context, id string, body operations.UpdateCompletionFeedbackRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateCompletionFeedbackResponse, error) {
+func (s *Feedback) UpdateCompletionFeedback(ctx context.Context, id string, body operations.UpdateCompletionFeedbackRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateCompletionFeedbackResponse, error) {
 	request := operations.UpdateCompletionFeedbackRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -952,10 +949,9 @@ func (s *Feedback) UpdateCompletionFeedback(ctx context.Context, id string, body
 // Retrieves feedback for multiple chat completions in a single batch request.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) BatchGetCompletionFeedback(ctx context.Context, body components.BatchGetFeedbackRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.BatchGetCompletionFeedbackResponse, error) {
+func (s *Feedback) BatchGetCompletionFeedback(ctx context.Context, body components.BatchGetFeedbackRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.BatchGetCompletionFeedbackResponse, error) {
 	request := operations.BatchGetCompletionFeedbackRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1185,10 +1181,9 @@ func (s *Feedback) BatchGetCompletionFeedback(ctx context.Context, body componen
 // Submit user feedback for a specific agent response to track satisfaction and model performance. Each response can only receive feedback once.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) CreateResponseFeedback(ctx context.Context, body components.CreateFeedbackRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateResponseFeedbackResponse, error) {
+func (s *Feedback) CreateResponseFeedback(ctx context.Context, body components.CreateFeedbackRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateResponseFeedbackResponse, error) {
 	request := operations.CreateResponseFeedbackRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1642,11 +1637,10 @@ func (s *Feedback) ListResponseFeedback(ctx context.Context, request operations.
 // Retrieves the existing feedback rating and description for a specific agent response.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) GetResponseFeedback(ctx context.Context, id string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetResponseFeedbackResponse, error) {
+func (s *Feedback) GetResponseFeedback(ctx context.Context, id string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetResponseFeedbackResponse, error) {
 	request := operations.GetResponseFeedbackRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1868,11 +1862,10 @@ func (s *Feedback) GetResponseFeedback(ctx context.Context, id string, xOnBehalf
 // Updates or modifies existing feedback for a specific agent response. Useful for allowing users to revise their initial submissions.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) UpdateResponseFeedback(ctx context.Context, id string, body operations.UpdateResponseFeedbackRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateResponseFeedbackResponse, error) {
+func (s *Feedback) UpdateResponseFeedback(ctx context.Context, id string, body operations.UpdateResponseFeedbackRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateResponseFeedbackResponse, error) {
 	request := operations.UpdateResponseFeedbackRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -2102,10 +2095,9 @@ func (s *Feedback) UpdateResponseFeedback(ctx context.Context, id string, body o
 // Retrieves feedback for multiple agent responses in a single batch request.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Feedback) BatchGetResponseFeedback(ctx context.Context, body components.BatchGetFeedbackRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.BatchGetResponseFeedbackResponse, error) {
+func (s *Feedback) BatchGetResponseFeedback(ctx context.Context, body components.BatchGetFeedbackRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.BatchGetResponseFeedbackResponse, error) {
 	request := operations.BatchGetResponseFeedbackRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

@@ -22,10 +22,8 @@ type UpdateTeamRequest struct {
 	OrgID  string `pathParam:"style=simple,explode=false,name=orgId"`
 	TeamID string `pathParam:"style=simple,explode=false,name=teamId"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   *UpdateTeamRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        *UpdateTeamRequestBody `request:"mediaType=application/json"`
 }
 
 func (u UpdateTeamRequest) MarshalJSON() ([]byte, error) {
@@ -58,13 +56,6 @@ func (u *UpdateTeamRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateTeamRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateTeamRequest) GetBody() *UpdateTeamRequestBody {

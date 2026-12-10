@@ -28,10 +28,8 @@ func (t *TrackingRunsLogInputsRequestBody) GetDatasets() []components.DatasetInp
 
 type TrackingRunsLogInputsRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                          `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   TrackingRunsLogInputsRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                          `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        TrackingRunsLogInputsRequestBody `request:"mediaType=application/json"`
 }
 
 func (t *TrackingRunsLogInputsRequest) GetXOnBehalfOf() *string {
@@ -39,13 +37,6 @@ func (t *TrackingRunsLogInputsRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return t.XOnBehalfOf
-}
-
-func (t *TrackingRunsLogInputsRequest) GetXAppID() *string {
-	if t == nil {
-		return nil
-	}
-	return t.XAppID
 }
 
 func (t *TrackingRunsLogInputsRequest) GetBody() TrackingRunsLogInputsRequestBody {

@@ -13,7 +13,6 @@ class Conversations(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         items: Optional[
             Union[Iterable[models.Item], Iterable[models.ItemTypedDict]]
         ] = None,
@@ -30,7 +29,6 @@ class Conversations(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param items: Initial items to include in the conversation context. Max 20 items at a time.
         :param metadata: Set of 16 key-value pairs for storing additional information.
         :param retries: Override the default retry configuration for this method
@@ -50,7 +48,6 @@ class Conversations(BaseSDK):
 
         request = models.ConversationsCreateRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateConversationRequest(
                 items=utils.get_pydantic_model(items, Optional[List[models.Item]]),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
@@ -126,7 +123,6 @@ class Conversations(BaseSDK):
         self,
         *,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         items: Optional[
             Union[Iterable[models.Item], Iterable[models.ItemTypedDict]]
         ] = None,
@@ -143,7 +139,6 @@ class Conversations(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param items: Initial items to include in the conversation context. Max 20 items at a time.
         :param metadata: Set of 16 key-value pairs for storing additional information.
         :param retries: Override the default retry configuration for this method
@@ -163,7 +158,6 @@ class Conversations(BaseSDK):
 
         request = models.ConversationsCreateRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateConversationRequest(
                 items=utils.get_pydantic_model(items, Optional[List[models.Item]]),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
@@ -249,7 +243,6 @@ class Conversations(BaseSDK):
         ] = None,
         search: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -267,7 +260,6 @@ class Conversations(BaseSDK):
         :param metadata: Filter conversations by metadata key-value pairs (JSON string or object). Only conversations with matching metadata will be returned.
         :param search:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -292,7 +284,6 @@ class Conversations(BaseSDK):
             ),
             search=search,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -371,7 +362,6 @@ class Conversations(BaseSDK):
         ] = None,
         search: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -389,7 +379,6 @@ class Conversations(BaseSDK):
         :param metadata: Filter conversations by metadata key-value pairs (JSON string or object). Only conversations with matching metadata will be returned.
         :param search:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -414,7 +403,6 @@ class Conversations(BaseSDK):
             ),
             search=search,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -484,7 +472,6 @@ class Conversations(BaseSDK):
         *,
         conversation_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -498,7 +485,6 @@ class Conversations(BaseSDK):
 
         :param conversation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -517,7 +503,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsRetrieveRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -587,7 +572,6 @@ class Conversations(BaseSDK):
         *,
         conversation_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -601,7 +585,6 @@ class Conversations(BaseSDK):
 
         :param conversation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -620,7 +603,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsRetrieveRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -691,7 +673,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         metadata: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -706,7 +687,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param metadata: Set of 16 key-value pairs to update.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -725,7 +705,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsUpdateRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.Update(
                 metadata=utils.unmarshal(metadata, Dict[str, str]),
             ),
@@ -802,7 +781,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         metadata: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -817,7 +795,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param metadata: Set of 16 key-value pairs to update.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -836,7 +813,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsUpdateRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.Update(
                 metadata=utils.unmarshal(metadata, Dict[str, str]),
             ),
@@ -912,7 +888,6 @@ class Conversations(BaseSDK):
         *,
         conversation_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -926,7 +901,6 @@ class Conversations(BaseSDK):
 
         :param conversation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -945,7 +919,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsDeleteRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1015,7 +988,6 @@ class Conversations(BaseSDK):
         *,
         conversation_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1029,7 +1001,6 @@ class Conversations(BaseSDK):
 
         :param conversation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1048,7 +1019,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsDeleteRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1122,7 +1092,6 @@ class Conversations(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ConversationsItemsListOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1140,7 +1109,6 @@ class Conversations(BaseSDK):
         :param limit:
         :param order: The order to return the input items in. Default is `asc`.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1163,7 +1131,6 @@ class Conversations(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1239,7 +1206,6 @@ class Conversations(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ConversationsItemsListOrder] = "asc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1257,7 +1223,6 @@ class Conversations(BaseSDK):
         :param limit:
         :param order: The order to return the input items in. Default is `asc`.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1280,7 +1245,6 @@ class Conversations(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1353,7 +1317,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         items: Union[Iterable[models.Item], Iterable[models.ItemTypedDict]],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         include: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1369,7 +1332,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param items: Items to add to the conversation. Min 1, max 20 items at a time.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param include: Additional fields to include (TODO: not implemented yet)
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1389,7 +1351,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsItemsCreateRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateItemsRequest(
                 items=utils.get_pydantic_model(items, List[models.Item]),
                 include=utils.unmarshal(include, Optional[List[str]]),
@@ -1469,7 +1430,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         items: Union[Iterable[models.Item], Iterable[models.ItemTypedDict]],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         include: Optional[Iterable[str]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1485,7 +1445,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param items: Items to add to the conversation. Min 1, max 20 items at a time.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param include: Additional fields to include (TODO: not implemented yet)
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1505,7 +1464,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsItemsCreateRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateItemsRequest(
                 items=utils.get_pydantic_model(items, List[models.Item]),
                 include=utils.unmarshal(include, Optional[List[str]]),
@@ -1585,7 +1543,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         item_ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1600,7 +1557,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param item_ids: Array of item IDs to delete
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1619,7 +1575,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsItemsDeleteManyRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ConversationsItemsDeleteManyRequestBody(
                 item_ids=utils.unmarshal(item_ids, List[str]),
             ),
@@ -1700,7 +1655,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         item_ids: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1715,7 +1669,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param item_ids: Array of item IDs to delete
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1734,7 +1687,6 @@ class Conversations(BaseSDK):
         request = models.ConversationsItemsDeleteManyRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ConversationsItemsDeleteManyRequestBody(
                 item_ids=utils.unmarshal(item_ids, List[str]),
             ),
@@ -1815,7 +1767,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         item_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1830,7 +1781,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param item_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1850,7 +1800,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1923,7 +1872,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         item_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1938,7 +1886,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param item_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1958,7 +1905,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2031,7 +1977,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         item_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2046,7 +1991,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param item_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2066,7 +2010,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2137,7 +2080,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         item_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2152,7 +2094,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param item_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2172,7 +2113,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             item_id=item_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2242,7 +2182,6 @@ class Conversations(BaseSDK):
         *,
         conversation_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2256,7 +2195,6 @@ class Conversations(BaseSDK):
 
         :param conversation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2275,7 +2213,6 @@ class Conversations(BaseSDK):
         request = models.ListConversationPermissionsRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2345,7 +2282,6 @@ class Conversations(BaseSDK):
         *,
         conversation_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2359,7 +2295,6 @@ class Conversations(BaseSDK):
 
         :param conversation_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2378,7 +2313,6 @@ class Conversations(BaseSDK):
         request = models.ListConversationPermissionsRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2452,7 +2386,6 @@ class Conversations(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2467,7 +2400,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2486,7 +2418,6 @@ class Conversations(BaseSDK):
         request = models.CreateConversationPermissionRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -2570,7 +2501,6 @@ class Conversations(BaseSDK):
             models.CreateResourcePermissionRequestUnionTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2585,7 +2515,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2604,7 +2533,6 @@ class Conversations(BaseSDK):
         request = models.CreateConversationPermissionRequest(
             conversation_id=conversation_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(
                 body, models.CreateResourcePermissionRequestUnion
             ),
@@ -2685,7 +2613,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2700,7 +2627,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2720,7 +2646,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2793,7 +2718,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2808,7 +2732,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2828,7 +2751,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -2901,7 +2823,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2916,7 +2837,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2936,7 +2856,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -3009,7 +2928,6 @@ class Conversations(BaseSDK):
         conversation_id: str,
         user_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -3024,7 +2942,6 @@ class Conversations(BaseSDK):
         :param conversation_id:
         :param user_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -3044,7 +2961,6 @@ class Conversations(BaseSDK):
             conversation_id=conversation_id,
             user_id=user_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

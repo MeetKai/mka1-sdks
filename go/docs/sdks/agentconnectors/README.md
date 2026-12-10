@@ -40,9 +40,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentConnectors.ListAgentConnectors(ctx, operations.ListAgentConnectorsRequest{
-        ID: "<id>",
-    })
+    res, err := s.AgentConnectors.ListAgentConnectors(ctx, "<id>", mka1.Pointer[int64](20), operations.ListAgentConnectorsOrderDesc.ToPointer(), nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -54,11 +52,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
-| `request`                                                                                      | [operations.ListAgentConnectorsRequest](../../models/operations/listagentconnectorsrequest.md) | :heavy_check_mark:                                                                             | The request object to use for the request.                                                     |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+| Parameter                                                                                   | Type                                                                                        | Required                                                                                    | Description                                                                                 |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                       | [context.Context](https://pkg.go.dev/context#Context)                                       | :heavy_check_mark:                                                                          | The context to use for the request.                                                         |
+| `id`                                                                                        | `string`                                                                                    | :heavy_check_mark:                                                                          | The agent ID.                                                                               |
+| `limit`                                                                                     | `*int64`                                                                                    | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `order`                                                                                     | [*operations.ListAgentConnectorsOrder](../../models/operations/listagentconnectorsorder.md) | :heavy_minus_sign:                                                                          | N/A                                                                                         |
+| `xOnBehalfOf`                                                                               | `*string`                                                                                   | :heavy_minus_sign:                                                                          | Optional external end-user identifier forwarded by the API gateway.                         |
+| `opts`                                                                                      | [][operations.Option](../../models/operations/option.md)                                    | :heavy_minus_sign:                                                                          | The options for this request.                                                               |
 
 ### Response
 
@@ -109,7 +110,7 @@ func main() {
                 },
             },
         },
-    ), nil, nil)
+    ), nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -127,7 +128,6 @@ func main() {
 | `id`                                                                                             | `string`                                                                                         | :heavy_check_mark:                                                                               | The agent ID.                                                                                    |
 | `body`                                                                                           | [components.CreateAgentConnectorRequest](../../models/components/createagentconnectorrequest.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
 | `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
-| `xAppID`                                                                                         | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.   |
 | `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
 
 ### Response
@@ -168,7 +168,7 @@ func main() {
 
     res, err := s.AgentConnectors.SetupWhatsAppAppWebhook(ctx, "<id>", components.WhatsAppWebhookSetupRequest{
         AppID: "<id>",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -186,7 +186,6 @@ func main() {
 | `id`                                                                                             | `string`                                                                                         | :heavy_check_mark:                                                                               | The agent ID.                                                                                    |
 | `body`                                                                                           | [components.WhatsAppWebhookSetupRequest](../../models/components/whatsappwebhooksetuprequest.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
 | `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
-| `xAppID`                                                                                         | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.   |
 | `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
 
 ### Response
@@ -228,7 +227,7 @@ func main() {
     res, err := s.AgentConnectors.SendAgentMessage(ctx, "<id>", operations.SendAgentMessageRequestBody{
         Target: "<value>",
         Text: "<value>",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -246,7 +245,6 @@ func main() {
 | `id`                                                                                             | `string`                                                                                         | :heavy_check_mark:                                                                               | The agent ID.                                                                                    |
 | `body`                                                                                           | [operations.SendAgentMessageRequestBody](../../models/operations/sendagentmessagerequestbody.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
 | `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
-| `xAppID`                                                                                         | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.   |
 | `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
 
 ### Response
@@ -288,7 +286,7 @@ func main() {
     res, err := s.AgentConnectors.ReactToAgentChatMessage(ctx, "<id>", operations.ReactToAgentChatMessageRequestBody{
         ConnectorEventID: "<id>",
         Emoji: "<value>",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -306,7 +304,6 @@ func main() {
 | `id`                                                                                                           | `string`                                                                                                       | :heavy_check_mark:                                                                                             | The agent ID.                                                                                                  |
 | `body`                                                                                                         | [operations.ReactToAgentChatMessageRequestBody](../../models/operations/reacttoagentchatmessagerequestbody.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
 | `xOnBehalfOf`                                                                                                  | `*string`                                                                                                      | :heavy_minus_sign:                                                                                             | Optional external end-user identifier forwarded by the API gateway.                                            |
-| `xAppID`                                                                                                       | `*string`                                                                                                      | :heavy_minus_sign:                                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.                 |
 | `opts`                                                                                                         | [][operations.Option](../../models/operations/option.md)                                                       | :heavy_minus_sign:                                                                                             | The options for this request.                                                                                  |
 
 ### Response
@@ -344,7 +341,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentConnectors.GetAgentConnector(ctx, "<id>", "<id>", nil, nil)
+    res, err := s.AgentConnectors.GetAgentConnector(ctx, "<id>", "<id>", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -356,14 +353,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | The agent ID.                                                                                  |
-| `connectorID`                                                                                  | `string`                                                                                       | :heavy_check_mark:                                                                             | The connector ID.                                                                              |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `connectorID`                                                       | `string`                                                            | :heavy_check_mark:                                                  | The connector ID.                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
 
 ### Response
 
@@ -400,13 +396,9 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentConnectors.UpdateAgentConnectorAccess(ctx, operations.UpdateAgentConnectorAccessRequest{
-        ID: "<id>",
-        ConnectorID: "<id>",
-        Body: operations.UpdateAgentConnectorAccessRequestBody{
-            Access: operations.Access{},
-        },
-    })
+    res, err := s.AgentConnectors.UpdateAgentConnectorAccess(ctx, "<id>", "<id>", operations.UpdateAgentConnectorAccessRequestBody{
+        Access: operations.Access{},
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -418,11 +410,14 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                                    | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
-| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `ctx`                                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                                        | :heavy_check_mark:                                                                                           | The context to use for the request.                                                                          |
-| `request`                                                                                                    | [operations.UpdateAgentConnectorAccessRequest](../../models/operations/updateagentconnectoraccessrequest.md) | :heavy_check_mark:                                                                                           | The request object to use for the request.                                                                   |
-| `opts`                                                                                                       | [][operations.Option](../../models/operations/option.md)                                                     | :heavy_minus_sign:                                                                                           | The options for this request.                                                                                |
+| Parameter                                                                                                            | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                | :heavy_check_mark:                                                                                                   | The context to use for the request.                                                                                  |
+| `id`                                                                                                                 | `string`                                                                                                             | :heavy_check_mark:                                                                                                   | The agent ID.                                                                                                        |
+| `connectorID`                                                                                                        | `string`                                                                                                             | :heavy_check_mark:                                                                                                   | The connector ID.                                                                                                    |
+| `body`                                                                                                               | [operations.UpdateAgentConnectorAccessRequestBody](../../models/operations/updateagentconnectoraccessrequestbody.md) | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `xOnBehalfOf`                                                                                                        | `*string`                                                                                                            | :heavy_minus_sign:                                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                                  |
+| `opts`                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                             | :heavy_minus_sign:                                                                                                   | The options for this request.                                                                                        |
 
 ### Response
 
@@ -458,7 +453,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentConnectors.DeleteAgentConnector(ctx, "<id>", "<id>", nil, nil)
+    res, err := s.AgentConnectors.DeleteAgentConnector(ctx, "<id>", "<id>", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -470,14 +465,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | The agent ID.                                                                                  |
-| `connectorID`                                                                                  | `string`                                                                                       | :heavy_check_mark:                                                                             | The connector ID.                                                                              |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `connectorID`                                                       | `string`                                                            | :heavy_check_mark:                                                  | The connector ID.                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
 
 ### Response
 
@@ -514,7 +508,7 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.AgentConnectors.ActivateAgentConnector(ctx, "<id>", "<id>", nil, nil)
+    res, err := s.AgentConnectors.ActivateAgentConnector(ctx, "<id>", "<id>", nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -526,14 +520,13 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
-| `id`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | The agent ID.                                                                                  |
-| `connectorID`                                                                                  | `string`                                                                                       | :heavy_check_mark:                                                                             | The connector ID.                                                                              |
-| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
-| `xAppID`                                                                                       | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports. |
-| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | The agent ID.                                                       |
+| `connectorID`                                                       | `string`                                                            | :heavy_check_mark:                                                  | The connector ID.                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
 
 ### Response
 

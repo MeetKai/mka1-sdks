@@ -28,7 +28,6 @@ class Repos(BaseSDK):
         *,
         kind: Optional[models.RepoKind] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -48,7 +47,6 @@ class Repos(BaseSDK):
             untyped ones included.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -67,7 +65,6 @@ class Repos(BaseSDK):
         request = models.ListReposRequest(
             kind=kind,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -144,7 +141,6 @@ class Repos(BaseSDK):
         *,
         kind: Optional[models.RepoKind] = None,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -164,7 +160,6 @@ class Repos(BaseSDK):
             untyped ones included.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -183,7 +178,6 @@ class Repos(BaseSDK):
         request = models.ListReposRequest(
             kind=kind,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -260,7 +254,6 @@ class Repos(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         kind: Optional[models.CreateRepoRequestKind] = "repo",
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -283,7 +276,6 @@ class Repos(BaseSDK):
             be ≤100 characters of `[A-Za-z0-9._-]`.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param kind: What the repository will hold. Defaults to `repo`.
         :param retries: Override the default retry configuration for this method
@@ -303,7 +295,6 @@ class Repos(BaseSDK):
 
         request = models.CreateRepoRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateRepoRequest(
                 description=description,
                 kind=kind,
@@ -390,7 +381,6 @@ class Repos(BaseSDK):
         *,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         kind: Optional[models.CreateRepoRequestKind] = "repo",
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -413,7 +403,6 @@ class Repos(BaseSDK):
             be ≤100 characters of `[A-Za-z0-9._-]`.
 
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param kind: What the repository will hold. Defaults to `repo`.
         :param retries: Override the default retry configuration for this method
@@ -433,7 +422,6 @@ class Repos(BaseSDK):
 
         request = models.CreateRepoRequestRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.CreateRepoRequest(
                 description=description,
                 kind=kind,
@@ -521,7 +509,6 @@ class Repos(BaseSDK):
         org: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -538,7 +525,6 @@ class Repos(BaseSDK):
         :param org: The organization URL slug.
         :param name: The repository name (URL label).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -558,7 +544,6 @@ class Repos(BaseSDK):
             org=org,
             name=name,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -636,7 +621,6 @@ class Repos(BaseSDK):
         org: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -653,7 +637,6 @@ class Repos(BaseSDK):
         :param org: The organization URL slug.
         :param name: The repository name (URL label).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -673,7 +656,6 @@ class Repos(BaseSDK):
             org=org,
             name=name,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -751,7 +733,6 @@ class Repos(BaseSDK):
         org: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -768,7 +749,6 @@ class Repos(BaseSDK):
         :param org: The organization URL slug.
         :param name: The repository name (URL label).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -788,7 +768,6 @@ class Repos(BaseSDK):
             org=org,
             name=name,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -863,7 +842,6 @@ class Repos(BaseSDK):
         org: str,
         name: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -880,7 +858,6 @@ class Repos(BaseSDK):
         :param org: The organization URL slug.
         :param name: The repository name (URL label).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -900,7 +877,6 @@ class Repos(BaseSDK):
             org=org,
             name=name,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -975,7 +951,6 @@ class Repos(BaseSDK):
         org: str,
         name_param: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         kind: Optional[models.RepoKind] = None,
         name: Optional[str] = None,
@@ -1008,7 +983,6 @@ class Repos(BaseSDK):
         :param org: The organization URL slug.
         :param name_param: The repository name (URL label).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param kind: Switch the repository's kind (see the operation description for
             the rules). Cannot be `null`: a kind is never un-set.
@@ -1033,7 +1007,6 @@ class Repos(BaseSDK):
             org=org,
             name_param=name_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.PatchRepoRequest(
                 description=description,
                 kind=kind,
@@ -1121,7 +1094,6 @@ class Repos(BaseSDK):
         org: str,
         name_param: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         kind: Optional[models.RepoKind] = None,
         name: Optional[str] = None,
@@ -1154,7 +1126,6 @@ class Repos(BaseSDK):
         :param org: The organization URL slug.
         :param name_param: The repository name (URL label).
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description:
         :param kind: Switch the repository's kind (see the operation description for
             the rules). Cannot be `null`: a kind is never un-set.
@@ -1179,7 +1150,6 @@ class Repos(BaseSDK):
             org=org,
             name_param=name_param,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.PatchRepoRequest(
                 description=description,
                 kind=kind,

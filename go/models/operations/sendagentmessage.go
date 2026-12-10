@@ -108,10 +108,8 @@ type SendAgentMessageRequest struct {
 	// The agent ID.
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                     `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   SendAgentMessageRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                     `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        SendAgentMessageRequestBody `request:"mediaType=application/json"`
 }
 
 func (s *SendAgentMessageRequest) GetID() string {
@@ -126,13 +124,6 @@ func (s *SendAgentMessageRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return s.XOnBehalfOf
-}
-
-func (s *SendAgentMessageRequest) GetXAppID() *string {
-	if s == nil {
-		return nil
-	}
-	return s.XAppID
 }
 
 func (s *SendAgentMessageRequest) GetBody() SendAgentMessageRequestBody {

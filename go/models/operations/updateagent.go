@@ -10,10 +10,8 @@ import (
 type UpdateAgentRequest struct {
 	AgentID string `pathParam:"style=simple,explode=false,name=agent_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                       `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.UpdateAgentRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                       `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.UpdateAgentRequest `request:"mediaType=application/json"`
 }
 
 func (u *UpdateAgentRequest) GetAgentID() string {
@@ -28,13 +26,6 @@ func (u *UpdateAgentRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateAgentRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateAgentRequest) GetBody() components.UpdateAgentRequest {

@@ -35,7 +35,14 @@ func newAgentConnectors(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *
 // Lists messaging-channel connectors configured for the agent. Connector credentials are never returned.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) ListAgentConnectors(ctx context.Context, request operations.ListAgentConnectorsRequest, opts ...operations.Option) (*operations.ListAgentConnectorsResponse, error) {
+func (s *AgentConnectors) ListAgentConnectors(ctx context.Context, id string, limit *int64, order *operations.ListAgentConnectorsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListAgentConnectorsResponse, error) {
+	request := operations.ListAgentConnectorsRequest{
+		ID:          id,
+		Limit:       limit,
+		Order:       order,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -288,11 +295,10 @@ func (s *AgentConnectors) ListAgentConnectors(ctx context.Context, request opera
 // Connects the agent to a Telegram bot or WhatsApp Business phone number, validates the provider credentials, and registers the agent's webhook. WhatsApp connector support is beta. Text, photos, and gateway-supported documents can invoke the agent; inbound media additionally requires write:files. Managed outbound files require read:files, and generated images require both file scopes so their transient provider URLs can be materialized before delivery. The optional write:feedback scope enables native thumbs reaction synchronization to gateway response feedback. These conditional scopes are deliberately not part of x-required-scopes because text-only connectors do not need them. An API key with every listed scope is required; its identity tuple and current scopes are stored as a non-widening ceiling, then revalidated with mk-authentication before every connector run; session and delegated end-user contexts are rejected. The required access policy controls which provider users or chats may invoke the agent. A web connector (provider web) needs no provider credentials or access policy: it is active immediately and returns an embed object with an iframe URL and snippet for an anonymous web chat widget whose visitors are limited by signed sessions, rate limits and the optional allowed_origins list. Creating a web connector returns 409 when the deployment has not enabled web chat.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) CreateAgentConnector(ctx context.Context, id string, body components.CreateAgentConnectorRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateAgentConnectorResponse, error) {
+func (s *AgentConnectors) CreateAgentConnector(ctx context.Context, id string, body components.CreateAgentConnectorRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentConnectorResponse, error) {
 	request := operations.CreateAgentConnectorRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -582,11 +588,10 @@ func (s *AgentConnectors) CreateAgentConnector(ctx context.Context, id string, b
 // Beta. Returns the app-level callback URL and verification token that must be saved in Meta before the first WhatsApp phone connector is created. The caller must be allowed to manage the agent. The stable verification token is returned only in this no-store response and is not a Meta access token.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) SetupWhatsAppAppWebhook(ctx context.Context, id string, body components.WhatsAppWebhookSetupRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SetupWhatsAppAppWebhookResponse, error) {
+func (s *AgentConnectors) SetupWhatsAppAppWebhook(ctx context.Context, id string, body components.WhatsAppWebhookSetupRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.SetupWhatsAppAppWebhookResponse, error) {
 	request := operations.SetupWhatsAppAppWebhookRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -874,11 +879,10 @@ func (s *AgentConnectors) SetupWhatsAppAppWebhook(ctx context.Context, id string
 // Posts a new message, not a reply, to a Slack channel the agent's Slack bot is in. The post starts a thread whose conversation already holds the post, so a reply in that thread reaches the agent, without a mention, with the context of what it said. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) SendAgentMessage(ctx context.Context, id string, body operations.SendAgentMessageRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.SendAgentMessageResponse, error) {
+func (s *AgentConnectors) SendAgentMessage(ctx context.Context, id string, body operations.SendAgentMessageRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.SendAgentMessageResponse, error) {
 	request := operations.SendAgentMessageRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1170,11 +1174,10 @@ func (s *AgentConnectors) SendAgentMessage(ctx context.Context, id string, body 
 // Adds or removes the agent's emoji reaction on the Slack message its running agent is answering, for example eyes while it works and white_check_mark when done. Only the run answering that message, as the identity it runs as, may react, and only while it runs. The Slack app needs the reactions:write scope (422 slack_missing_scope otherwise). Adding a reaction already there, or removing one that is not, succeeds. The agent's react tool calls this.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) ReactToAgentChatMessage(ctx context.Context, id string, body operations.ReactToAgentChatMessageRequestBody, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ReactToAgentChatMessageResponse, error) {
+func (s *AgentConnectors) ReactToAgentChatMessage(ctx context.Context, id string, body operations.ReactToAgentChatMessageRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.ReactToAgentChatMessageResponse, error) {
 	request := operations.ReactToAgentChatMessageRequest{
 		ID:          id,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1445,12 +1448,11 @@ func (s *AgentConnectors) ReactToAgentChatMessage(ctx context.Context, id string
 // Retrieves connector configuration and status without exposing credentials.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) GetAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetAgentConnectorResponse, error) {
+func (s *AgentConnectors) GetAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetAgentConnectorResponse, error) {
 	request := operations.GetAgentConnectorRequest{
 		ID:          id,
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1701,7 +1703,14 @@ func (s *AgentConnectors) GetAgentConnector(ctx context.Context, id string, conn
 // Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, without touching its credentials. The new settings apply to the next incoming message. Web connectors have no access settings.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) UpdateAgentConnectorAccess(ctx context.Context, request operations.UpdateAgentConnectorAccessRequest, opts ...operations.Option) (*operations.UpdateAgentConnectorAccessResponse, error) {
+func (s *AgentConnectors) UpdateAgentConnectorAccess(ctx context.Context, id string, connectorID string, body operations.UpdateAgentConnectorAccessRequestBody, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateAgentConnectorAccessResponse, error) {
+	request := operations.UpdateAgentConnectorAccessRequest{
+		ID:          id,
+		ConnectorID: connectorID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -1961,12 +1970,11 @@ func (s *AgentConnectors) UpdateAgentConnectorAccess(ctx context.Context, reques
 // Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) DeleteAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteAgentConnectorResponse, error) {
+func (s *AgentConnectors) DeleteAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteAgentConnectorResponse, error) {
 	request := operations.DeleteAgentConnectorRequest{
 		ID:          id,
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2242,12 +2250,11 @@ func (s *AgentConnectors) DeleteAgentConnector(ctx context.Context, id string, c
 // Revalidates the stored provider credentials and registers the provider webhook. Use this to retry a connector left in an error state. API-key authentication with every listed scope is required; session authentication is rejected, and the key must belong to the connector's original user or service-account principal so existing conversations keep the same owner. Web connectors have no provider webhook; activation only re-authorizes the stored API-key identity.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) ActivateAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ActivateAgentConnectorResponse, error) {
+func (s *AgentConnectors) ActivateAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ActivateAgentConnectorResponse, error) {
 	request := operations.ActivateAgentConnectorRequest{
 		ID:          id,
 		ConnectorID: connectorID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

@@ -110,10 +110,8 @@ func (u *UpdateSsoPolicyRequestBody) GetMappings() []MappingRequest {
 
 type UpdateSsoPolicyRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                    `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   UpdateSsoPolicyRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                    `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        UpdateSsoPolicyRequestBody `request:"mediaType=application/json"`
 }
 
 func (u *UpdateSsoPolicyRequest) GetXOnBehalfOf() *string {
@@ -121,13 +119,6 @@ func (u *UpdateSsoPolicyRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return u.XOnBehalfOf
-}
-
-func (u *UpdateSsoPolicyRequest) GetXAppID() *string {
-	if u == nil {
-		return nil
-	}
-	return u.XAppID
 }
 
 func (u *UpdateSsoPolicyRequest) GetBody() UpdateSsoPolicyRequestBody {

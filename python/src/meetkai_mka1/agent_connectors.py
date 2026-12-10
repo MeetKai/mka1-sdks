@@ -18,7 +18,6 @@ class AgentConnectors(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentConnectorsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -34,7 +33,6 @@ class AgentConnectors(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -55,7 +53,6 @@ class AgentConnectors(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -125,7 +122,6 @@ class AgentConnectors(BaseSDK):
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentConnectorsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -141,7 +137,6 @@ class AgentConnectors(BaseSDK):
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -162,7 +157,6 @@ class AgentConnectors(BaseSDK):
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -234,7 +228,6 @@ class AgentConnectors(BaseSDK):
             models.CreateAgentConnectorRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -249,7 +242,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -268,7 +260,6 @@ class AgentConnectors(BaseSDK):
         request = models.CreateAgentConnectorRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(body, models.CreateAgentConnectorRequest),
         )
 
@@ -356,7 +347,6 @@ class AgentConnectors(BaseSDK):
             models.CreateAgentConnectorRequestTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -371,7 +361,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param body:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -390,7 +379,6 @@ class AgentConnectors(BaseSDK):
         request = models.CreateAgentConnectorRequestRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=utils.get_pydantic_model(body, models.CreateAgentConnectorRequest),
         )
 
@@ -475,7 +463,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         app_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -490,7 +477,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param app_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -509,7 +495,6 @@ class AgentConnectors(BaseSDK):
         request = models.SetupWhatsAppAppWebhookRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.WhatsAppWebhookSetupRequest(
                 app_id=app_id,
             ),
@@ -595,7 +580,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         app_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -610,7 +594,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param app_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -629,7 +612,6 @@ class AgentConnectors(BaseSDK):
         request = models.SetupWhatsAppAppWebhookRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.WhatsAppWebhookSetupRequest(
                 app_id=app_id,
             ),
@@ -716,7 +698,6 @@ class AgentConnectors(BaseSDK):
         target: str,
         text: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         connector_event_id: Optional[str] = None,
         connector_id: Optional[str] = None,
         idempotency_key: Optional[str] = None,
@@ -738,7 +719,6 @@ class AgentConnectors(BaseSDK):
         :param target: slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
         :param text: The message, in Markdown.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param connector_event_id: With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
         :param connector_id: Which Slack connector to post with, when the agent has more than one.
         :param idempotency_key:
@@ -761,7 +741,6 @@ class AgentConnectors(BaseSDK):
         request = models.SendAgentMessageRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SendAgentMessageRequestBody(
                 target=target,
                 connector_event_id=connector_event_id,
@@ -847,7 +826,6 @@ class AgentConnectors(BaseSDK):
         target: str,
         text: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         connector_event_id: Optional[str] = None,
         connector_id: Optional[str] = None,
         idempotency_key: Optional[str] = None,
@@ -869,7 +847,6 @@ class AgentConnectors(BaseSDK):
         :param target: slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
         :param text: The message, in Markdown.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param connector_event_id: With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
         :param connector_id: Which Slack connector to post with, when the agent has more than one.
         :param idempotency_key:
@@ -892,7 +869,6 @@ class AgentConnectors(BaseSDK):
         request = models.SendAgentMessageRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.SendAgentMessageRequestBody(
                 target=target,
                 connector_event_id=connector_event_id,
@@ -978,7 +954,6 @@ class AgentConnectors(BaseSDK):
         connector_event_id: str,
         emoji: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         remove: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -995,7 +970,6 @@ class AgentConnectors(BaseSDK):
         :param connector_event_id: The chat message being answered.
         :param emoji: A Slack emoji name, with or without colons, such as eyes or :white_check_mark:.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param remove: Take the reaction away instead.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1015,7 +989,6 @@ class AgentConnectors(BaseSDK):
         request = models.ReactToAgentChatMessageRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ReactToAgentChatMessageRequestBody(
                 connector_event_id=connector_event_id,
                 emoji=emoji,
@@ -1102,7 +1075,6 @@ class AgentConnectors(BaseSDK):
         connector_event_id: str,
         emoji: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         remove: Optional[bool] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1119,7 +1091,6 @@ class AgentConnectors(BaseSDK):
         :param connector_event_id: The chat message being answered.
         :param emoji: A Slack emoji name, with or without colons, such as eyes or :white_check_mark:.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param remove: Take the reaction away instead.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1139,7 +1110,6 @@ class AgentConnectors(BaseSDK):
         request = models.ReactToAgentChatMessageRequest(
             id=id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ReactToAgentChatMessageRequestBody(
                 connector_event_id=connector_event_id,
                 emoji=emoji,
@@ -1225,7 +1195,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1240,7 +1209,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1260,7 +1228,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1329,7 +1296,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1344,7 +1310,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1364,7 +1329,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1437,7 +1401,6 @@ class AgentConnectors(BaseSDK):
             models.UpdateAgentConnectorAccessAccessTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1453,7 +1416,6 @@ class AgentConnectors(BaseSDK):
         :param connector_id: The connector ID.
         :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1473,7 +1435,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateAgentConnectorAccessRequestBody(
                 access=utils.get_pydantic_model(
                     access, models.UpdateAgentConnectorAccessAccess
@@ -1560,7 +1521,6 @@ class AgentConnectors(BaseSDK):
             models.UpdateAgentConnectorAccessAccessTypedDict,
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1576,7 +1536,6 @@ class AgentConnectors(BaseSDK):
         :param connector_id: The connector ID.
         :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1596,7 +1555,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateAgentConnectorAccessRequestBody(
                 access=utils.get_pydantic_model(
                     access, models.UpdateAgentConnectorAccessAccess
@@ -1679,7 +1637,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1694,7 +1651,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1714,7 +1670,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1786,7 +1741,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1801,7 +1755,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1821,7 +1774,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1893,7 +1845,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1908,7 +1859,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1928,7 +1878,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -2009,7 +1958,6 @@ class AgentConnectors(BaseSDK):
         id: str,
         connector_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -2024,7 +1972,6 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -2044,7 +1991,6 @@ class AgentConnectors(BaseSDK):
             id=id,
             connector_id=connector_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(

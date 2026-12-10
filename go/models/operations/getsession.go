@@ -11,8 +11,6 @@ type GetSessionRequest struct {
 	SessionID string `pathParam:"style=simple,explode=false,name=session_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 
 func (g *GetSessionRequest) GetSessionID() string {
@@ -27,13 +25,6 @@ func (g *GetSessionRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return g.XOnBehalfOf
-}
-
-func (g *GetSessionRequest) GetXAppID() *string {
-	if g == nil {
-		return nil
-	}
-	return g.XAppID
 }
 
 type GetSessionResponse struct {

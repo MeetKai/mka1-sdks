@@ -42,12 +42,11 @@ func newFlags(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 // Every flag with a per-environment digest of its state.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) List(ctx context.Context, includeArchived *bool, projectID *string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListFeatureFlagsResponse, error) {
+func (s *Flags) List(ctx context.Context, includeArchived *bool, projectID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListFeatureFlagsResponse, error) {
 	request := operations.ListFeatureFlagsRequest{
 		IncludeArchived: includeArchived,
 		ProjectID:       projectID,
 		XOnBehalfOf:     xOnBehalfOf,
-		XAppID:          xAppID,
 	}
 
 	o := operations.Options{}
@@ -304,10 +303,9 @@ func (s *Flags) List(ctx context.Context, includeArchived *bool, projectID *stri
 // The flag starts disabled in every environment and belongs to Default when project_id is omitted.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) Create(ctx context.Context, body components.FeatureFlagCreateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.CreateFeatureFlagResponse, error) {
+func (s *Flags) Create(ctx context.Context, body components.FeatureFlagCreateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateFeatureFlagResponse, error) {
 	request := operations.CreateFeatureFlagRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -569,11 +567,10 @@ func (s *Flags) Create(ctx context.Context, body components.FeatureFlagCreateReq
 // Delete a flag and its settings in every environment
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) Delete(ctx context.Context, key string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteFeatureFlagResponse, error) {
+func (s *Flags) Delete(ctx context.Context, key string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteFeatureFlagResponse, error) {
 	request := operations.DeleteFeatureFlagRequest{
 		Key:         key,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -804,11 +801,10 @@ func (s *Flags) Delete(ctx context.Context, key string, xOnBehalfOf *string, xAp
 // Get a flag
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) Get(ctx context.Context, key string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetFeatureFlagResponse, error) {
+func (s *Flags) Get(ctx context.Context, key string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetFeatureFlagResponse, error) {
 	request := operations.GetFeatureFlagRequest{
 		Key:         key,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1058,11 +1054,10 @@ func (s *Flags) Get(ctx context.Context, key string, xOnBehalfOf *string, xAppID
 // Update a flag's name, description, default value, or project
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) Update(ctx context.Context, key string, body components.FeatureFlagUpdateRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UpdateFeatureFlagResponse, error) {
+func (s *Flags) Update(ctx context.Context, key string, body components.FeatureFlagUpdateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateFeatureFlagResponse, error) {
 	request := operations.UpdateFeatureFlagRequest{
 		Key:         key,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -1323,11 +1318,10 @@ func (s *Flags) Update(ctx context.Context, key string, body components.FeatureF
 // Archived flags are excluded from evaluation in every environment; their settings are kept.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) Archive(ctx context.Context, key string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ArchiveFeatureFlagResponse, error) {
+func (s *Flags) Archive(ctx context.Context, key string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ArchiveFeatureFlagResponse, error) {
 	request := operations.ArchiveFeatureFlagRequest{
 		Key:         key,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1840,11 +1834,10 @@ func (s *Flags) SetEnvironmentState(ctx context.Context, request operations.SetF
 // Unarchive - Restore an archived flag
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Flags) Unarchive(ctx context.Context, key string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.UnarchiveFeatureFlagResponse, error) {
+func (s *Flags) Unarchive(ctx context.Context, key string, xOnBehalfOf *string, opts ...operations.Option) (*operations.UnarchiveFeatureFlagResponse, error) {
 	request := operations.UnarchiveFeatureFlagRequest{
 		Key:         key,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}

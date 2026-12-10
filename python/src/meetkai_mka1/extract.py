@@ -16,7 +16,6 @@ class Extract(BaseSDK):
         schema: str,
         file: Union[models.ExtractFile, models.ExtractFileTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: Optional[str] = None,
         prompt: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -34,7 +33,6 @@ class Extract(BaseSDK):
         :param schema: JSON Schema object or JSON string defining the structure of data to extract
         :param file: The file to extract structured data from
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata: Optional metadata as JSON object or JSON string
         :param prompt: Optional custom system prompt to guide extraction
         :param retries: Override the default retry configuration for this method
@@ -54,7 +52,6 @@ class Extract(BaseSDK):
 
         request = models.ExtractRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExtractRequestBody(
                 model=model,
                 schema_=schema,
@@ -136,7 +133,6 @@ class Extract(BaseSDK):
         schema: str,
         file: Union[models.ExtractFile, models.ExtractFileTypedDict],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         metadata: Optional[str] = None,
         prompt: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -154,7 +150,6 @@ class Extract(BaseSDK):
         :param schema: JSON Schema object or JSON string defining the structure of data to extract
         :param file: The file to extract structured data from
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param metadata: Optional metadata as JSON object or JSON string
         :param prompt: Optional custom system prompt to guide extraction
         :param retries: Override the default retry configuration for this method
@@ -174,7 +169,6 @@ class Extract(BaseSDK):
 
         request = models.ExtractRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExtractRequestBody(
                 model=model,
                 schema_=schema,
@@ -255,7 +249,6 @@ class Extract(BaseSDK):
         name: str,
         schema: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -272,7 +265,6 @@ class Extract(BaseSDK):
         :param name: Name of the extraction schema. Must be between 1 and 100 characters. Used to identify and reference the schema.
         :param schema: JSON Schema object defining the structure of data to extract. Specifies the fields, types, and validation rules for the extracted data.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description: Optional description of the schema. Maximum 500 characters. Helps document the purpose and usage of the schema.
         :param metadata: Optional metadata for the schema. Can store additional information like version, author, or custom properties.
         :param retries: Override the default retry configuration for this method
@@ -292,7 +284,6 @@ class Extract(BaseSDK):
 
         request = models.CreateExtractSchemaRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExtractionSchema(
                 name=name,
                 description=description,
@@ -372,7 +363,6 @@ class Extract(BaseSDK):
         name: str,
         schema: Mapping[str, Any],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         description: Optional[str] = None,
         metadata: Optional[Mapping[str, Any]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -389,7 +379,6 @@ class Extract(BaseSDK):
         :param name: Name of the extraction schema. Must be between 1 and 100 characters. Used to identify and reference the schema.
         :param schema: JSON Schema object defining the structure of data to extract. Specifies the fields, types, and validation rules for the extracted data.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param description: Optional description of the schema. Maximum 500 characters. Helps document the purpose and usage of the schema.
         :param metadata: Optional metadata for the schema. Can store additional information like version, author, or custom properties.
         :param retries: Override the default retry configuration for this method
@@ -409,7 +398,6 @@ class Extract(BaseSDK):
 
         request = models.CreateExtractSchemaRequest(
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExtractionSchema(
                 name=name,
                 description=description,
@@ -488,7 +476,6 @@ class Extract(BaseSDK):
         *,
         schema_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -502,7 +489,6 @@ class Extract(BaseSDK):
 
         :param schema_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -521,7 +507,6 @@ class Extract(BaseSDK):
         request = models.GetExtractSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -591,7 +576,6 @@ class Extract(BaseSDK):
         *,
         schema_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -605,7 +589,6 @@ class Extract(BaseSDK):
 
         :param schema_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -624,7 +607,6 @@ class Extract(BaseSDK):
         request = models.GetExtractSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -694,7 +676,6 @@ class Extract(BaseSDK):
         *,
         schema_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
         schema: Optional[Mapping[str, Any]] = None,
@@ -712,7 +693,6 @@ class Extract(BaseSDK):
 
         :param schema_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Optional new name for the extraction schema
         :param description: Optional new description for the schema
         :param schema: Optional updated JSON Schema definition
@@ -735,7 +715,6 @@ class Extract(BaseSDK):
         request = models.UpdateExtractSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateExtractSchemaRequestBody(
                 name=name,
                 description=description,
@@ -818,7 +797,6 @@ class Extract(BaseSDK):
         *,
         schema_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         name: Optional[str] = None,
         description: Optional[str] = None,
         schema: Optional[Mapping[str, Any]] = None,
@@ -836,7 +814,6 @@ class Extract(BaseSDK):
 
         :param schema_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param name: Optional new name for the extraction schema
         :param description: Optional new description for the schema
         :param schema: Optional updated JSON Schema definition
@@ -859,7 +836,6 @@ class Extract(BaseSDK):
         request = models.UpdateExtractSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.UpdateExtractSchemaRequestBody(
                 name=name,
                 description=description,
@@ -942,7 +918,6 @@ class Extract(BaseSDK):
         *,
         schema_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -956,7 +931,6 @@ class Extract(BaseSDK):
 
         :param schema_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -975,7 +949,6 @@ class Extract(BaseSDK):
         request = models.DeleteExtractSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request(
@@ -1045,7 +1018,6 @@ class Extract(BaseSDK):
         *,
         schema_id: str,
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -1059,7 +1031,6 @@ class Extract(BaseSDK):
 
         :param schema_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1078,7 +1049,6 @@ class Extract(BaseSDK):
         request = models.DeleteExtractSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
         )
 
         req = self._build_request_async(
@@ -1152,7 +1122,6 @@ class Extract(BaseSDK):
             models.ExtractWithSchemaFile, models.ExtractWithSchemaFileTypedDict
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         prompt: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1169,7 +1138,6 @@ class Extract(BaseSDK):
         :param model: ID of the model to use for extraction
         :param file: The file to extract structured data from
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param prompt: Optional custom system prompt to guide extraction
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1189,7 +1157,6 @@ class Extract(BaseSDK):
         request = models.ExtractWithSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExtractWithSchemaRequestBody(
                 model=model,
                 file=utils.get_pydantic_model(file, models.ExtractWithSchemaFile),
@@ -1275,7 +1242,6 @@ class Extract(BaseSDK):
             models.ExtractWithSchemaFile, models.ExtractWithSchemaFileTypedDict
         ],
         x_on_behalf_of: Optional[str] = None,
-        x_app_id: Optional[str] = None,
         prompt: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1292,7 +1258,6 @@ class Extract(BaseSDK):
         :param model: ID of the model to use for extraction
         :param file: The file to extract structured data from
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param x_app_id: Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
         :param prompt: Optional custom system prompt to guide extraction
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1312,7 +1277,6 @@ class Extract(BaseSDK):
         request = models.ExtractWithSchemaRequest(
             schema_id=schema_id,
             x_on_behalf_of=x_on_behalf_of,
-            x_app_id=x_app_id,
             body=models.ExtractWithSchemaRequestBody(
                 model=model,
                 file=utils.get_pydantic_model(file, models.ExtractWithSchemaFile),

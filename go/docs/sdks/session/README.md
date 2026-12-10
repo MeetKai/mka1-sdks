@@ -31,7 +31,7 @@ func main() {
 
     res, err := s.Session.GetPendingInvitation(ctx, operations.GetPendingInvitationSecurity{
         SessionCookie: "<YOUR_API_KEY_HERE>",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -56,7 +56,6 @@ func main() {
 | `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
 | `security`                                                                                         | [operations.GetPendingInvitationSecurity](../../models/operations/getpendinginvitationsecurity.md) | :heavy_check_mark:                                                                                 | The security requirements to use for the request.                                                  |
 | `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
-| `xAppID`                                                                                           | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.     |
 | `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
 
 ### Response
@@ -97,7 +96,7 @@ func main() {
         SessionCookie: "<YOUR_API_KEY_HERE>",
     }, operations.ExchangeSessionTokenRequestBody{
         Audience: "https://apigw.mka1.com",
-    }, nil, nil)
+    }, nil)
     if err != nil {
         log.Fatal(err)
     }
@@ -115,7 +114,6 @@ func main() {
 | `security`                                                                                               | [operations.ExchangeSessionTokenSecurity](../../models/operations/exchangesessiontokensecurity.md)       | :heavy_check_mark:                                                                                       | The security requirements to use for the request.                                                        |
 | `body`                                                                                                   | [operations.ExchangeSessionTokenRequestBody](../../models/operations/exchangesessiontokenrequestbody.md) | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
 | `xOnBehalfOf`                                                                                            | `*string`                                                                                                | :heavy_minus_sign:                                                                                       | Optional external end-user identifier forwarded by the API gateway.                                      |
-| `xAppID`                                                                                                 | `*string`                                                                                                | :heavy_minus_sign:                                                                                       | Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.           |
 | `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
 
 ### Response

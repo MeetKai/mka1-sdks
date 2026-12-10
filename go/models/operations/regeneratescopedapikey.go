@@ -20,10 +20,8 @@ func (r *RegenerateScopedAPIKeyRequestBody) GetKeyID() string {
 
 type RegenerateScopedAPIKeyRequest struct {
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                            `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   *RegenerateScopedAPIKeyRequestBody `request:"mediaType=application/json"`
+	XOnBehalfOf *string                            `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        *RegenerateScopedAPIKeyRequestBody `request:"mediaType=application/json"`
 }
 
 func (r RegenerateScopedAPIKeyRequest) MarshalJSON() ([]byte, error) {
@@ -42,13 +40,6 @@ func (r *RegenerateScopedAPIKeyRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return r.XOnBehalfOf
-}
-
-func (r *RegenerateScopedAPIKeyRequest) GetXAppID() *string {
-	if r == nil {
-		return nil
-	}
-	return r.XAppID
 }
 
 func (r *RegenerateScopedAPIKeyRequest) GetBody() *RegenerateScopedAPIKeyRequestBody {

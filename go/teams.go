@@ -33,12 +33,11 @@ func newTeams(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hook
 
 // GetNetworkPolicyAccess - Read current network policy management access
 // Current human membership and administrator permissions, verified with cookie caching disabled. A signed-in session is required; API keys cannot administer network policy. Expected IDs must match the active workspace.
-func (s *Teams) GetNetworkPolicyAccess(ctx context.Context, security operations.GetNetworkPolicyAccessSecurity, organizationID string, teamID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetNetworkPolicyAccessResponse, error) {
+func (s *Teams) GetNetworkPolicyAccess(ctx context.Context, security operations.GetNetworkPolicyAccessSecurity, organizationID string, teamID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetNetworkPolicyAccessResponse, error) {
 	request := operations.GetNetworkPolicyAccessRequest{
 		OrganizationID: organizationID,
 		TeamID:         teamID,
 		XOnBehalfOf:    xOnBehalfOf,
-		XAppID:         xAppID,
 	}
 
 	o := operations.Options{}
@@ -438,11 +437,10 @@ func (s *Teams) GetNetworkPolicyAccess(ctx context.Context, security operations.
 // Create a team
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) Create(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, body *operations.CreateTeamRequestBody, opts ...operations.Option) (*operations.CreateTeamResponse, error) {
+func (s *Teams) Create(ctx context.Context, orgID string, xOnBehalfOf *string, body *operations.CreateTeamRequestBody, opts ...operations.Option) (*operations.CreateTeamResponse, error) {
 	request := operations.CreateTeamRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 
@@ -846,11 +844,10 @@ func (s *Teams) Create(ctx context.Context, orgID string, xOnBehalfOf *string, x
 // List teams in an org
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) List(ctx context.Context, orgID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListTeamsResponse, error) {
+func (s *Teams) List(ctx context.Context, orgID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListTeamsResponse, error) {
 	request := operations.ListTeamsRequest{
 		OrgID:       orgID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1246,12 +1243,11 @@ func (s *Teams) List(ctx context.Context, orgID string, xOnBehalfOf *string, xAp
 // Get a team
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) Get(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.GetTeamResponse, error) {
+func (s *Teams) Get(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetTeamResponse, error) {
 	request := operations.GetTeamRequest{
 		OrgID:       orgID,
 		TeamID:      teamID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -1647,7 +1643,14 @@ func (s *Teams) Get(ctx context.Context, orgID string, teamID string, xOnBehalfO
 // Update - Rename a team
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) Update(ctx context.Context, request operations.UpdateTeamRequest, opts ...operations.Option) (*operations.UpdateTeamResponse, error) {
+func (s *Teams) Update(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, body *operations.UpdateTeamRequestBody, opts ...operations.Option) (*operations.UpdateTeamResponse, error) {
+	request := operations.UpdateTeamRequest{
+		OrgID:       orgID,
+		TeamID:      teamID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2048,12 +2051,11 @@ func (s *Teams) Update(ctx context.Context, request operations.UpdateTeamRequest
 // Delete a team
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) Delete(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.DeleteTeamResponse, error) {
+func (s *Teams) Delete(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteTeamResponse, error) {
 	request := operations.DeleteTeamRequest{
 		OrgID:       orgID,
 		TeamID:      teamID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -2450,7 +2452,14 @@ func (s *Teams) Delete(ctx context.Context, orgID string, teamID string, xOnBeha
 // Attach a principal (user or service account) to the team by its userId.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) AddMember(ctx context.Context, request operations.AddTeamMemberRequest, opts ...operations.Option) (*operations.AddTeamMemberResponse, error) {
+func (s *Teams) AddMember(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, body *operations.AddTeamMemberRequestBody, opts ...operations.Option) (*operations.AddTeamMemberResponse, error) {
+	request := operations.AddTeamMemberRequest{
+		OrgID:       orgID,
+		TeamID:      teamID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -2852,12 +2861,11 @@ func (s *Teams) AddMember(ctx context.Context, request operations.AddTeamMemberR
 // Returns the team's direct members only. Users who are members of the team through an attached group are not listed here; list the team's groups, then each group's users.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) ListMembers(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListTeamMembersResponse, error) {
+func (s *Teams) ListMembers(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListTeamMembersResponse, error) {
 	request := operations.ListTeamMembersRequest{
 		OrgID:       orgID,
 		TeamID:      teamID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -3655,7 +3663,14 @@ func (s *Teams) UpdateMember(ctx context.Context, request operations.UpdateTeamM
 // RemoveMember - Remove a team member
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) RemoveMember(ctx context.Context, request operations.RemoveTeamMemberRequest, opts ...operations.Option) (*operations.RemoveTeamMemberResponse, error) {
+func (s *Teams) RemoveMember(ctx context.Context, orgID string, teamID string, memberID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RemoveTeamMemberResponse, error) {
+	request := operations.RemoveTeamMemberRequest{
+		OrgID:       orgID,
+		TeamID:      teamID,
+		MemberID:    memberID,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -4050,7 +4065,14 @@ func (s *Teams) RemoveMember(ctx context.Context, request operations.RemoveTeamM
 // Organization owner/admin only; API keys and OAuth tokens need write:teams. The group's users become members of the team: they can use its API keys, have it as their session's team and reach everything shared with it. They do not become team admins. The team and the group must both belong to the organization: either one elsewhere answers 404. Attaching a group that is already attached changes nothing and answers 200 with the existing attachment. A team managed through directory sync answers 403 with code SCIM_MANAGED_TEAM.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) AttachGroup(ctx context.Context, request operations.AttachTeamGroupRequest, opts ...operations.Option) (*operations.AttachTeamGroupResponse, error) {
+func (s *Teams) AttachGroup(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, body *operations.AttachTeamGroupRequestBody, opts ...operations.Option) (*operations.AttachTeamGroupResponse, error) {
+	request := operations.AttachTeamGroupRequest{
+		OrgID:       orgID,
+		TeamID:      teamID,
+		XOnBehalfOf: xOnBehalfOf,
+		Body:        body,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -4473,12 +4495,11 @@ func (s *Teams) AttachGroup(ctx context.Context, request operations.AttachTeamGr
 // Any organization member; API keys and OAuth tokens need read:teams.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) ListGroups(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.ListTeamGroupsResponse, error) {
+func (s *Teams) ListGroups(ctx context.Context, orgID string, teamID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListTeamGroupsResponse, error) {
 	request := operations.ListTeamGroupsRequest{
 		OrgID:       orgID,
 		TeamID:      teamID,
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 	}
 
 	o := operations.Options{}
@@ -4875,7 +4896,14 @@ func (s *Teams) ListGroups(ctx context.Context, orgID string, teamID string, xOn
 // Organization owner/admin only; API keys and OAuth tokens need write:teams. The returned id is the group's. The group itself and its users are unchanged.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Teams) DetachGroup(ctx context.Context, request operations.DetachTeamGroupRequest, opts ...operations.Option) (*operations.DetachTeamGroupResponse, error) {
+func (s *Teams) DetachGroup(ctx context.Context, orgID string, teamID string, groupID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DetachTeamGroupResponse, error) {
+	request := operations.DetachTeamGroupRequest{
+		OrgID:       orgID,
+		TeamID:      teamID,
+		GroupID:     groupID,
+		XOnBehalfOf: xOnBehalfOf,
+	}
+
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,

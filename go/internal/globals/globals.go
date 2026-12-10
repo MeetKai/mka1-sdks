@@ -3,7 +3,7 @@
 package globals
 
 type Globals struct {
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
+	// Optional ID of your app, 1-255 printable ASCII characters (other values are not sent). Every request carries it as X-App-ID, and usage cost is attributed to it in cost reports.
 	AppID *string `header:"style=simple,explode=false,name=X-App-ID"`
 }
 

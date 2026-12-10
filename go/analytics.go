@@ -47,10 +47,9 @@ func newAnalytics(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.
 
 // Capture - Durably accept a batch of events
 // Send a batch of events using the project's X-Analytics-Key header. A 202 response confirms the batch is stored; events become available to queries after background processing. Retry with the same idempotency_key and unchanged events if you do not receive a response.
-func (s *Analytics) Capture(ctx context.Context, security operations.AnalyticsCaptureSecurity, body components.AnalyticsCaptureRequest, xOnBehalfOf *string, xAppID *string, opts ...operations.Option) (*operations.AnalyticsCaptureResponse, error) {
+func (s *Analytics) Capture(ctx context.Context, security operations.AnalyticsCaptureSecurity, body components.AnalyticsCaptureRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.AnalyticsCaptureResponse, error) {
 	request := operations.AnalyticsCaptureRequest{
 		XOnBehalfOf: xOnBehalfOf,
-		XAppID:      xAppID,
 		Body:        body,
 	}
 

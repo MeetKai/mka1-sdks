@@ -10,10 +10,8 @@ import (
 type PublishLabellingExportRequest struct {
 	ExportID string `pathParam:"style=simple,explode=false,name=export_id"`
 	// Optional external end-user identifier forwarded by the API gateway.
-	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
-	// Optional ID of your app, up to 255 characters. Usage cost is attributed to it in cost reports.
-	XAppID *string                                  `header:"style=simple,explode=false,name=X-App-ID"`
-	Body   components.PublishLabellingExportRequest `request:"mediaType=application/json"`
+	XOnBehalfOf *string                                  `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+	Body        components.PublishLabellingExportRequest `request:"mediaType=application/json"`
 }
 
 func (p *PublishLabellingExportRequest) GetExportID() string {
@@ -28,13 +26,6 @@ func (p *PublishLabellingExportRequest) GetXOnBehalfOf() *string {
 		return nil
 	}
 	return p.XOnBehalfOf
-}
-
-func (p *PublishLabellingExportRequest) GetXAppID() *string {
-	if p == nil {
-		return nil
-	}
-	return p.XAppID
 }
 
 func (p *PublishLabellingExportRequest) GetBody() components.PublishLabellingExportRequest {
