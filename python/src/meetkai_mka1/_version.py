@@ -3,10 +3,10 @@
 import importlib.metadata
 
 __title__: str = "meetkai-mka1"
-__version__: str = "0.25.1"
+__version__: str = "0.25.2"
 __openapi_doc_version__: str = "1.1.0"
-__gen_version__: str = "2.970.2"
-__user_agent__: str = "speakeasy-sdk/python 0.25.1 2.970.2 1.1.0 meetkai-mka1"
+__gen_version__: str = "2.973.1"
+__user_agent__: str = "speakeasy-sdk/python 0.25.2 2.973.1 1.1.0 meetkai-mka1"
 
 try:
     if __package__ is not None:

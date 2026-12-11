@@ -16,6 +16,7 @@ generation:
     sharedNestedComponentsJan2026: true
     nameOverrideFeb2026: true
     openSingleValueEnumsOct2026: true
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: true
     oAuth2PasswordEnabled: true
@@ -34,7 +35,7 @@ generation:
   repoSubDirectory: go
   repoUrl: https://github.com/MeetKai/mka1-sdks
 go:
-  version: 0.13.1
+  version: 0.13.2
   additionalDependencies: {}
   baseErrorName: SDKError
   clientServerStatusCodesAsErrors: true

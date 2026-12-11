@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.13.2 — 2026-12-11
+No SDK method changes.
+
 ## v0.13.1 — 2026-12-10
 ### Other changes
 * `Sdk.AgentConnectors.CreateAgentConnector()`: `request.Body.union(telegram)` Changed

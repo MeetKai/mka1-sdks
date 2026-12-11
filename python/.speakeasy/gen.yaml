@@ -16,6 +16,7 @@ generation:
     sharedNestedComponentsJan2026: true
     nameOverrideFeb2026: true
     openSingleValueEnumsOct2026: false
+    binaryContentMediaTypeDec2026: false
   auth:
     oAuth2ClientCredentialsEnabled: true
     oAuth2PasswordEnabled: true
@@ -32,7 +33,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 python:
-  version: 0.25.1
+  version: 0.25.2
   additionalDependencies:
     dev: {}
     main: {}

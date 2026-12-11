@@ -476,7 +476,7 @@ namespace MeetKai.MKA1
         /// </summary>
         public class SDKBuilder
         {
-            private SDKConfig _sdkConfig = new SDKConfig(client: new SDKHttpClient());
+            private SDKConfig _sdkConfig = new SDKConfig(client: null, createDefaultClient: false);
 
             public SDKBuilder()
             {
@@ -557,6 +557,7 @@ namespace MeetKai.MKA1
             /// </summary>
             public SDK Build()
             {
+                _sdkConfig.Client ??= new SDKHttpClient();
                 return new SDK(_sdkConfig);
             }
         }

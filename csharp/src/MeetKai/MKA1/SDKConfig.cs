@@ -42,13 +42,17 @@ namespace MeetKai.MKA1
         /// <summary>
         /// Initializes a new instance of the SDKConfig struct with default values.
         /// </summary>
-        public SDKConfig(ISDKHttpClient? client = null)
+        public SDKConfig(ISDKHttpClient? client = null) : this(client, createDefaultClient: true)
         {
-            Client = client ?? new SDKHttpClient();
+        }
+
+        internal SDKConfig(ISDKHttpClient? client, bool createDefaultClient)
+        {
+            Client = client ?? (createDefaultClient ? new SDKHttpClient() : null!);
             ServerUrl = "";
             ServerIndex = 0;
             AppId = null;
-            UserAgent = "speakeasy-sdk/csharp 0.26.1 2.970.2 1.1.0 MeetKai.MKA1";
+            UserAgent = "speakeasy-sdk/csharp 0.26.2 2.973.1 1.1.0 MeetKai.MKA1";
             SecuritySource = null;
             Hooks = new SDKHooks();
             RetryConfig = null;
