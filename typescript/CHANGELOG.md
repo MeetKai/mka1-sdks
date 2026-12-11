@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.69.2 — 2026-12-11
+No SDK method changes.
+
 ## v0.69.1 — 2026-12-10
 ### Other changes
 * `sdk.agentConnectors.createAgentConnector()`: `request.createAgentConnectorRequest.union(telegram)` Changed
