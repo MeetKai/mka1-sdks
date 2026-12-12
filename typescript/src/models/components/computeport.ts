@@ -26,6 +26,9 @@ export type Protocol = ClosedEnum<typeof Protocol>;
 
 export type ComputePort = {
   containerPort: number;
+  /**
+   * 1 to 15 lowercase letters, digits and hyphens, starting and ending with a letter or a digit. Any other name is refused with 422 validation_failed on container.ports[i].name.
+   */
   name: string;
   /**
    * Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.

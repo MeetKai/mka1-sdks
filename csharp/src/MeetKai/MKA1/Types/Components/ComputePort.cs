@@ -19,6 +19,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("container_port")]
         public long ContainerPort { get; set; } = default!;
 
+        /// <summary>
+        /// 1 to 15 lowercase letters, digits and hyphens, starting and ending with a letter or a digit. Any other name is refused with 422 validation_failed on container.ports[i].name.
+        /// </summary>
         [JsonProperty("name")]
         public string Name { get; set; } = default!;
 

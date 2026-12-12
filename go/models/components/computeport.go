@@ -42,8 +42,9 @@ func (e *Protocol) UnmarshalJSON(data []byte) error {
 }
 
 type ComputePort struct {
-	ContainerPort int64  `json:"container_port"`
-	Name          string `json:"name"`
+	ContainerPort int64 `json:"container_port"`
+	// 1 to 15 lowercase letters, digits and hyphens, starting and ending with a letter or a digit. Any other name is refused with 422 validation_failed on container.ports[i].name.
+	Name string `json:"name"`
 	// Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.

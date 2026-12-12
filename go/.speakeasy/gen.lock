@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: f0fec579aae3f6bf1472e0a9ba9064a5
+  docChecksum: 8d276a7fa1c27701afd3b119e2227d33
   docVersion: 1.1.0
   speakeasyVersion: 1.814.3
   generationVersion: 2.973.1
-  releaseVersion: 0.13.2
-  configChecksum: f5a439bb8267317e7844b3fc9dbb07eb
+  releaseVersion: 0.13.3
+  configChecksum: c9f22eb677af0cbbe82a525a71d396aa
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: bb14e038-edd1-4e38-a4ca-fff96c35e964
-  pristine_commit_hash: a1f520fdfd122515fcd04359d4877e4903031634
-  pristine_tree_hash: 7e52ca5a88df5ca02fbf9476b400b0e043179855
+  generation_id: 8c7ade59-bc14-44a6-800f-343404a8d654
+  pristine_commit_hash: c1706ad783a509feeb7dc1f22b7601fbc122f859
+  pristine_tree_hash: d4fbd2f7a33c6e98191b40c2ac0d21ef65bbb64b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3847,8 +3847,8 @@ trackedFiles:
     pristine_git_object: beb3f1ca15c3d53821c80d3a9a5a883d8e2c6df2
   docs/models/components/computeport.md:
     id: b54e2623cf02
-    last_write_checksum: sha1:7bf9550f91f4eeced530278c831082e9e4838113
-    pristine_git_object: dc515fb5c3b7112f7941462fd82cf2631bda0ab5
+    last_write_checksum: sha1:e29177968d6c0d2471708929918d870fb2fab6fb
+    pristine_git_object: 9b7415c1c19367f86c4b5603e93d1f978661a918
   docs/models/components/computepricerange.md:
     id: be27c9ffd16b
     last_write_checksum: sha1:e8680cb95083db98d6fd44b58b8077fdbf63321a
@@ -20931,8 +20931,8 @@ trackedFiles:
     pristine_git_object: ca90955235bb096cfeb3ce33f0adf7b3a26a0677
   models/components/computeport.go:
     id: 94bce8a52474
-    last_write_checksum: sha1:60e8e5e4ec786d70b67d16cb84daf37a6d674e69
-    pristine_git_object: 13439fc58ebfd56888568838a6ce7670ce5a187a
+    last_write_checksum: sha1:a66126724ca5ed7b223e1e624c6e1a2db6ae8c79
+    pristine_git_object: 3ae22778792d0b7994b7531ba1c8509ce377c73d
   models/components/computepricerange.go:
     id: 67da5f04e91c
     last_write_checksum: sha1:3ea5839e04aaf32b431073b2f874fe9f03c4a333
@@ -27455,8 +27455,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:ffd0fb7e02e9148fbbb1d37992ba6554015ea9d5
-    pristine_git_object: be4c202db26c8517242b83549867824947b18aa3
+    last_write_checksum: sha1:b717c9e92489cb5b0008e37ad69956774ae8b0b3
+    pristine_git_object: b6683a8aadee5e573cb27bd91ff36717bddfefee
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be

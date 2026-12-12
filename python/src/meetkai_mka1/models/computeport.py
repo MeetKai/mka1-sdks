@@ -21,6 +21,7 @@ r"""Deprecated and ignored: every port is HTTP. Omit it. Any other value is refu
 class ComputePortTypedDict(TypedDict):
     container_port: int
     name: str
+    r"""1 to 15 lowercase letters, digits and hyphens, starting and ending with a letter or a digit. Any other name is refused with 422 validation_failed on container.ports[i].name."""
     protocol: NotRequired[Protocol]
     r"""Deprecated and ignored: every port is HTTP. Omit it. Any other value is refused with 422."""
 
@@ -29,6 +30,7 @@ class ComputePort(BaseModel):
     container_port: int
 
     name: str
+    r"""1 to 15 lowercase letters, digits and hyphens, starting and ending with a letter or a digit. Any other name is refused with 422 validation_failed on container.ports[i].name."""
 
     protocol: Annotated[
         Optional[Protocol],
