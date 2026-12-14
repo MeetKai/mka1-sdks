@@ -22,6 +22,49 @@ from typing_extensions import NotRequired, TypedDict
 AgentConnectorObject = Literal["agent.connector",]
 
 
+class AgentConnectorUsageTypedDict(TypedDict):
+    r"""List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot."""
+
+    runs_today: int
+    r"""Runs charged since midnight UTC."""
+    bots_total: NotRequired[int]
+    people_total: NotRequired[int]
+
+
+class AgentConnectorUsage(BaseModel):
+    r"""List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot."""
+
+    runs_today: int
+    r"""Runs charged since midnight UTC."""
+
+    bots_total: Optional[int] = None
+
+    people_total: Optional[int] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["bots_total", "people_total"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
 ProviderEnum = Union[
     Literal[
         "telegram",
@@ -93,6 +136,8 @@ class AgentConnectorTypedDict(TypedDict):
     deleted_at: Nullable[datetime]
     embed: Nullable[AgentConnectorEmbedTypedDict]
     r"""Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL."""
+    usage: NotRequired[AgentConnectorUsageTypedDict]
+    r"""List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot."""
     slack_setup: NotRequired[Nullable[SlackSetupTypedDict]]
     r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
 
@@ -134,6 +179,9 @@ class AgentConnector(BaseModel):
     embed: Nullable[AgentConnectorEmbed]
     r"""Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL."""
 
+    usage: Optional[AgentConnectorUsage] = None
+    r"""List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot."""
+
     slack_setup: OptionalNullable[SlackSetup] = UNSET
     r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
 
@@ -142,7 +190,7 @@ class AgentConnector(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["slack_setup"])
+        optional_fields = set(["usage", "slack_setup"])
         nullable_fields = set(
             [
                 "name",

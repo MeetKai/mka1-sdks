@@ -20,6 +20,18 @@ namespace MeetKai.MKA1.Types.Requests
         [SpeakeasyMetadata("pathParam:style=simple,explode=false,name=id")]
         public string Id { get; set; } = default!;
 
+        /// <summary>
+        /// The last_id from the preceding page, with the same order and filter.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=after")]
+        public string? After { get; set; }
+
+        /// <summary>
+        /// A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=managed_by")]
+        public string? ManagedBy { get; set; }
+
         [SpeakeasyMetadata("queryParam:style=form,explode=true,name=limit")]
         public long? Limit { get; set; } = 20;
 

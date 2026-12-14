@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.25.8 — 2026-12-14
+### Other changes
+* `sdk.agent_connectors.list_agent_connectors()`:
+  * `request` Changed
+  * `response` Changed
+* `sdk.agent_connectors.create_agent_connector()`:
+  * `request` Changed
+  * `response.usage` Added
+* `sdk.agent_connectors.get_agent_connector()`: `response.usage` Added
+* `sdk.agent_connectors.update_agent_connector_access()`:
+  * `request.bot_setup.signups_closed` Added
+  * `response.usage` Added
+* `sdk.agent_connectors.delete_agent_connector()`: `error.status[409]` Added
+* `sdk.agent_connectors.activate_agent_connector()`:
+  * `request.required_scopes` Added
+  * `response.usage` Added
+
 ## v0.25.7 — 2026-12-14
 ### Other changes
 * `sdk.llm.conversations.get_permission()`: `response` Changed

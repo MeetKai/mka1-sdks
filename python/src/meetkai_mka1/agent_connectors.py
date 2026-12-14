@@ -15,6 +15,8 @@ class AgentConnectors(BaseSDK):
         self,
         *,
         id: str,
+        after: Optional[str] = None,
+        managed_by: Optional[str] = None,
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentConnectorsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
@@ -30,6 +32,8 @@ class AgentConnectors(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id: The agent ID.
+        :param after: The last_id from the preceding page, with the same order and filter.
+        :param managed_by: A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots.
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
@@ -50,6 +54,8 @@ class AgentConnectors(BaseSDK):
 
         request = models.ListAgentConnectorsRequest(
             id=id,
+            after=after,
+            managed_by=managed_by,
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
@@ -119,6 +125,8 @@ class AgentConnectors(BaseSDK):
         self,
         *,
         id: str,
+        after: Optional[str] = None,
+        managed_by: Optional[str] = None,
         limit: Optional[int] = 20,
         order: Optional[models.ListAgentConnectorsOrder] = "desc",
         x_on_behalf_of: Optional[str] = None,
@@ -134,6 +142,8 @@ class AgentConnectors(BaseSDK):
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id: The agent ID.
+        :param after: The last_id from the preceding page, with the same order and filter.
+        :param managed_by: A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots.
         :param limit:
         :param order:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
@@ -154,6 +164,8 @@ class AgentConnectors(BaseSDK):
 
         request = models.ListAgentConnectorsRequest(
             id=id,
+            after=after,
+            managed_by=managed_by,
             limit=limit,
             order=order,
             x_on_behalf_of=x_on_behalf_of,
@@ -227,6 +239,7 @@ class AgentConnectors(BaseSDK):
             models.CreateAgentConnectorRequest,
             models.CreateAgentConnectorRequestTypedDict,
         ],
+        required_scopes: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -241,6 +254,7 @@ class AgentConnectors(BaseSDK):
 
         :param id: The agent ID.
         :param body:
+        :param required_scopes: Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -259,6 +273,7 @@ class AgentConnectors(BaseSDK):
 
         request = models.CreateAgentConnectorRequestRequest(
             id=id,
+            required_scopes=required_scopes,
             x_on_behalf_of=x_on_behalf_of,
             body=utils.get_pydantic_model(body, models.CreateAgentConnectorRequest),
         )
@@ -346,6 +361,7 @@ class AgentConnectors(BaseSDK):
             models.CreateAgentConnectorRequest,
             models.CreateAgentConnectorRequestTypedDict,
         ],
+        required_scopes: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -360,6 +376,7 @@ class AgentConnectors(BaseSDK):
 
         :param id: The agent ID.
         :param body:
+        :param required_scopes: Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -378,6 +395,7 @@ class AgentConnectors(BaseSDK):
 
         request = models.CreateAgentConnectorRequestRequest(
             id=id,
+            required_scopes=required_scopes,
             x_on_behalf_of=x_on_behalf_of,
             body=utils.get_pydantic_model(body, models.CreateAgentConnectorRequest),
         )
@@ -1662,7 +1680,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnectorDeleted:
         r"""Delete a connector
 
-        Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.
+        Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1738,7 +1756,9 @@ class AgentConnectors(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.AgentConnectorDeleted, http_res)
-        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+        if utils.match_response(
+            http_res, ["401", "403", "404", "409"], "application/json"
+        ):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "502", "application/json"):
@@ -1766,7 +1786,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnectorDeleted:
         r"""Delete a connector
 
-        Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.
+        Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1842,7 +1862,9 @@ class AgentConnectors(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.AgentConnectorDeleted, http_res)
-        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+        if utils.match_response(
+            http_res, ["401", "403", "404", "409"], "application/json"
+        ):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "502", "application/json"):
@@ -1862,6 +1884,7 @@ class AgentConnectors(BaseSDK):
         *,
         id: str,
         connector_id: str,
+        required_scopes: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1876,6 +1899,7 @@ class AgentConnectors(BaseSDK):
 
         :param id: The agent ID.
         :param connector_id: The connector ID.
+        :param required_scopes: Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1895,6 +1919,7 @@ class AgentConnectors(BaseSDK):
         request = models.ActivateAgentConnectorRequest(
             id=id,
             connector_id=connector_id,
+            required_scopes=required_scopes,
             x_on_behalf_of=x_on_behalf_of,
         )
 
@@ -1975,6 +2000,7 @@ class AgentConnectors(BaseSDK):
         *,
         id: str,
         connector_id: str,
+        required_scopes: Optional[str] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1989,6 +2015,7 @@ class AgentConnectors(BaseSDK):
 
         :param id: The agent ID.
         :param connector_id: The connector ID.
+        :param required_scopes: Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -2008,6 +2035,7 @@ class AgentConnectors(BaseSDK):
         request = models.ActivateAgentConnectorRequest(
             id=id,
             connector_id=connector_id,
+            required_scopes=required_scopes,
             x_on_behalf_of=x_on_behalf_of,
         )
 

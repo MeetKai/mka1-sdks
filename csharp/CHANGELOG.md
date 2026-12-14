@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.28.0 — 2026-12-14
+### ⚠️ Breaking changes
+* `Sdk.AgentConnectors.ListAgentConnectors()`: `request` Changed
+### Other changes
+* `Sdk.AgentConnectors.ListAgentConnectors()`: `response` Changed
+* `Sdk.AgentConnectors.CreateAgentConnector()`:
+  * `request` Changed
+  * `response.usage` Added
+* `Sdk.AgentConnectors.GetAgentConnector()`: `response.usage` Added
+* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`:
+  * `request.body.BotSetup.SignupsClosed` Added
+  * `response.usage` Added
+* `Sdk.AgentConnectors.DeleteAgentConnector()`: `error.status[409]` Added
+* `Sdk.AgentConnectors.ActivateAgentConnector()`:
+  * `request.requiredScopes` Added
+  * `response.usage` Added
+
 ## v0.27.0 — 2026-12-14
 ### ⚠️ Breaking changes
 * `Sdk.Llm.Conversations.GetPermission()`: `response` Changed

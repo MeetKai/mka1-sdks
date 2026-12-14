@@ -35,24 +35,18 @@ namespace MeetKai.MKA1
         /// Lists messaging-channel connectors configured for the agent. Connector credentials are never returned.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="id">The agent ID.</param>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="order">A <see cref="ListAgentConnectorsOrder"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListAgentConnectorsRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAgentConnectorsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403 or 404 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListAgentConnectorsResponse> ListAgentConnectorsAsync(
-            string id,
-            long? limit = 20,
-            ListAgentConnectorsOrder? order = MeetKai.MKA1.Types.Requests.ListAgentConnectorsOrder.Desc,
-            string? xOnBehalfOf = null,
+            ListAgentConnectorsRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -66,6 +60,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">The agent ID.</param>
         /// <param name="body">Description not available.</param>
+        /// <param name="requiredScopes">Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -79,6 +74,7 @@ namespace MeetKai.MKA1
         public Task<CreateAgentConnectorResponse> CreateAgentConnectorAsync(
             string id,
             Types.Components.CreateAgentConnectorRequest body,
+            string? requiredScopes = null,
             string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -225,7 +221,7 @@ namespace MeetKai.MKA1
         /// Delete a connector.
         /// </summary>
         /// <remarks>
-        /// Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.<br/>
+        /// Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="id">The agent ID.</param>
@@ -238,7 +234,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
-        /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403, 404 or 502 response.</exception>
+        /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403, 404, 409 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteAgentConnectorResponse> DeleteAgentConnectorAsync(
             string id,
@@ -257,6 +253,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
+        /// <param name="requiredScopes">Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -270,6 +267,7 @@ namespace MeetKai.MKA1
         public Task<ActivateAgentConnectorResponse> ActivateAgentConnectorAsync(
             string id,
             string connectorId,
+            string? requiredScopes = null,
             string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -299,36 +297,23 @@ namespace MeetKai.MKA1
         /// Lists messaging-channel connectors configured for the agent. Connector credentials are never returned.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="id">The agent ID.</param>
-        /// <param name="limit">Description not available.</param>
-        /// <param name="order">A <see cref="ListAgentConnectorsOrder"/> parameter.</param>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListAgentConnectorsRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListAgentConnectorsResponse"/> response envelope when completed.</returns>
-        /// <exception cref="ArgumentNullException">The required parameter <paramref name="id"/> is null.</exception>
+        /// <exception cref="ArgumentNullException">The required parameter <paramref name="request"/> is null.</exception>
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403 or 404 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListAgentConnectorsResponse> ListAgentConnectorsAsync(
-            string id,
-            long? limit = 20,
-            ListAgentConnectorsOrder? order = MeetKai.MKA1.Types.Requests.ListAgentConnectorsOrder.Desc,
-            string? xOnBehalfOf = null,
+            ListAgentConnectorsRequest request,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            if (id == null) throw new ArgumentNullException(nameof(id));
-
-            var request = new ListAgentConnectorsRequest() {
-                Id = id,
-                Limit = limit,
-                Order = order,
-                XOnBehalfOf = xOnBehalfOf,
-            };
+            if (request == null) throw new ArgumentNullException(nameof(request));
 
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
             var urlString = URLBuilder.Build(baseUrl, "/api/v1/agents/{id}/connectors", request, null);
@@ -492,6 +477,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">The agent ID.</param>
         /// <param name="body">Description not available.</param>
+        /// <param name="requiredScopes">Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -505,6 +491,7 @@ namespace MeetKai.MKA1
         public async Task<CreateAgentConnectorResponse> CreateAgentConnectorAsync(
             string id,
             Types.Components.CreateAgentConnectorRequest body,
+            string? requiredScopes = null,
             string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -516,6 +503,7 @@ namespace MeetKai.MKA1
             var request = new Types.Requests.CreateAgentConnectorRequest() {
                 Id = id,
                 Body = body,
+                RequiredScopes = requiredScopes,
                 XOnBehalfOf = xOnBehalfOf,
             };
 
@@ -1738,7 +1726,7 @@ namespace MeetKai.MKA1
         /// Delete a connector.
         /// </summary>
         /// <remarks>
-        /// Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.<br/>
+        /// Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="id">The agent ID.</param>
@@ -1751,7 +1739,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
-        /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403, 404 or 502 response.</exception>
+        /// <exception cref="ErrorEnvelope">Error response. Thrown when the API returns a 401, 403, 404, 409 or 502 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteAgentConnectorResponse> DeleteAgentConnectorAsync(
             string id,
@@ -1886,7 +1874,7 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
-            else if (new List<int> { 401, 403, 404 }.Contains(responseStatusCode))
+            else if (new List<int> { 401, 403, 404, 409 }.Contains(responseStatusCode))
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
@@ -1957,6 +1945,7 @@ namespace MeetKai.MKA1
         /// </remarks>
         /// <param name="id">The agent ID.</param>
         /// <param name="connectorId">The connector ID.</param>
+        /// <param name="requiredScopes">Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.</param>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
@@ -1970,6 +1959,7 @@ namespace MeetKai.MKA1
         public async Task<ActivateAgentConnectorResponse> ActivateAgentConnectorAsync(
             string id,
             string connectorId,
+            string? requiredScopes = null,
             string? xOnBehalfOf = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
@@ -1981,6 +1971,7 @@ namespace MeetKai.MKA1
             var request = new ActivateAgentConnectorRequest() {
                 Id = id,
                 ConnectorId = connectorId,
+                RequiredScopes = requiredScopes,
                 XOnBehalfOf = xOnBehalfOf,
             };
 

@@ -21,6 +21,12 @@ namespace MeetKai.MKA1.Types.Requests
         public string Id { get; set; } = default!;
 
         /// <summary>
+        /// Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=required_scopes")]
+        public string? RequiredScopes { get; set; }
+
+        /// <summary>
         /// Optional external end-user identifier forwarded by the API gateway.
         /// </summary>
         [SpeakeasyMetadata("header:style=simple,explode=false,name=X-On-Behalf-Of")]

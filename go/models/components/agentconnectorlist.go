@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+)
+
 type AgentConnectorListObject string
 
 const (
@@ -30,12 +34,45 @@ func (e *AgentConnectorListObject) IsExact() bool {
 	return false
 }
 
+// Impact - When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots.
+type Impact struct {
+	BotsTotal   int64 `json:"bots_total"`
+	PeopleTotal int64 `json:"people_total"`
+}
+
+func (i *Impact) GetBotsTotal() int64 {
+	if i == nil {
+		return 0
+	}
+	return i.BotsTotal
+}
+
+func (i *Impact) GetPeopleTotal() int64 {
+	if i == nil {
+		return 0
+	}
+	return i.PeopleTotal
+}
+
 type AgentConnectorList struct {
-	Object  AgentConnectorListObject `json:"object"`
-	Data    []AgentConnector         `json:"data"`
-	FirstID *string                  `json:"first_id"`
-	LastID  *string                  `json:"last_id"`
-	HasMore bool                     `json:"has_more"`
+	Object AgentConnectorListObject `json:"object"`
+	Data   []AgentConnector         `json:"data"`
+	// When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots.
+	Impact  *Impact `json:"impact,omitzero"`
+	FirstID *string `json:"first_id"`
+	LastID  *string `json:"last_id"`
+	HasMore bool    `json:"has_more"`
+}
+
+func (a AgentConnectorList) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AgentConnectorList) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (a *AgentConnectorList) GetObject() AgentConnectorListObject {
@@ -50,6 +87,13 @@ func (a *AgentConnectorList) GetData() []AgentConnector {
 		return []AgentConnector{}
 	}
 	return a.Data
+}
+
+func (a *AgentConnectorList) GetImpact() *Impact {
+	if a == nil {
+		return nil
+	}
+	return a.Impact
 }
 
 func (a *AgentConnectorList) GetFirstID() *string {

@@ -22,6 +22,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("data")]
         public List<AgentConnector> Data { get; set; } = default!;
 
+        /// <summary>
+        /// When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots.
+        /// </summary>
+        [JsonProperty("impact")]
+        public Impact? Impact { get; set; }
+
         [JsonProperty("first_id", NullValueHandling = NullValueHandling.Include)]
         public string? FirstId { get; set; }
 

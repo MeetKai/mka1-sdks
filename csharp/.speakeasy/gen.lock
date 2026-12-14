@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 8444e7010756214a74d667a1450a8982
+  docChecksum: 676e4737bc479f81869438ec0e3c7a83
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.27.0
-  configChecksum: a14d2d0064e8229d5709f5d3382a1ecc
+  releaseVersion: 0.28.0
+  configChecksum: 2f7f10c12f13d23cf0d8a6dbcce4ec81
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: b76854de-f844-405e-820f-82c5a2eb1ee0
-  pristine_commit_hash: 17425398d7a7bee098c21322d15e9a5f47bfb469
-  pristine_tree_hash: ba224b7b10287738cf2bf3fc940199a95ee4e093
+  generation_id: 6f6f8232-6dc7-4d5e-9474-9004e2bfc8ff
+  pristine_commit_hash: 18ad1b6ecfde72a44deabafa1ad7c67e32a4819e
+  pristine_tree_hash: 77ec7a56e22bc3eaad6e8320bde538d8ee6cf112
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -58,8 +58,8 @@ trackedFiles:
     pristine_git_object: ef3195af86a7d6ef1e34296c380fd52d85b696fd
   src/MeetKai/MKA1/AgentConnectors.cs:
     id: 31ba4d1c6804
-    last_write_checksum: sha1:d4af7919e26f2a716b61638f60ea254bd4742f33
-    pristine_git_object: c7dd022c48bee7fd83b2d64d346e37f2673d8c65
+    last_write_checksum: sha1:7bcbfa4b67e562c80f8deba1a54fbfd56c0a618a
+    pristine_git_object: fa13ebb9c8f8180c121b010f1d4d02ad521eb47f
   src/MeetKai/MKA1/AgentRuns.cs:
     id: d095390b5db9
     last_write_checksum: sha1:a461dc0412876c809d9cdcffd19f55bee443b0e0
@@ -290,8 +290,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:e9057f52456f2d24ebc62cc2899371334d969fde
-    pristine_git_object: 30daace70a0d9a74d45dcdc914dd6939950c07fa
+    last_write_checksum: sha1:efea2a44591455e336ae6dcc9abde46f9d9ca5a9
+    pristine_git_object: fb8f539733cfa35a51410f366d0231278f119c90
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -358,8 +358,8 @@ trackedFiles:
     pristine_git_object: f08008c6e22ec6701d4b346f94d4fccc19fc5f75
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:d9152552cd0debc06c576a592e5e321f5ea37bd4
-    pristine_git_object: 229570fcac3a8eab0e270b42d3cb5bb512170772
+    last_write_checksum: sha1:ad45d8459c6792b83df79d55e870b10af983f1d1
+    pristine_git_object: 3c3b1c5f598bed95fbe7057b0c6f3bb7e4f8e0db
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:5e41b359526bfc2a6bef65bdf44e3d8205c2eb5d
@@ -670,8 +670,8 @@ trackedFiles:
     pristine_git_object: 3b3e22412fd42718f58a30d716e4e1916c23f287
   src/MeetKai/MKA1/Types/Components/AgentConnector.cs:
     id: 57380c42a14b
-    last_write_checksum: sha1:68f20e3c563ef5d6f58c49d19c71517c41e7cd5f
-    pristine_git_object: b6dc8560285e4fb1be37da69cfe064c388a9be8e
+    last_write_checksum: sha1:5f64b69ad5b86a491c5d3d82b06e0650b10e5f4b
+    pristine_git_object: 870fafc37476a837a469cd54400540454703a61c
   src/MeetKai/MKA1/Types/Components/AgentConnectorDeleted.cs:
     id: 21d6a725a416
     last_write_checksum: sha1:227be877efbef71f72a00c2ab4fa9cfd515ab88f
@@ -686,8 +686,8 @@ trackedFiles:
     pristine_git_object: 87f44804076d5263c9ebf63b62f9f995bf24ef14
   src/MeetKai/MKA1/Types/Components/AgentConnectorList.cs:
     id: 97d8550b8421
-    last_write_checksum: sha1:8701f9d8db9ac830ba17fc104ba2a2f45688e1ec
-    pristine_git_object: f64a4d9c22013c782e02b206de04fa68e3dfc9c5
+    last_write_checksum: sha1:73a80474e4f2e74fd3cf5c2ea2cfba345639658f
+    pristine_git_object: 921cb7797370e7907ff9e0a598b2d7739337875a
   src/MeetKai/MKA1/Types/Components/AgentConnectorListObject.cs:
     id: 0e8b998e480c
     last_write_checksum: sha1:1c397cc78f5586ba059907ea906874b9062b788f
@@ -700,6 +700,10 @@ trackedFiles:
     id: ebc5d7312025
     last_write_checksum: sha1:9836875ab7d6b03ea919d4c503d35dc9f046e859
     pristine_git_object: 1ef2efd3247b8c16a14b21495b7baf0ff520bd7f
+  src/MeetKai/MKA1/Types/Components/AgentConnectorUsage.cs:
+    id: a2464b1fec2b
+    last_write_checksum: sha1:47d0976ca4db428e5ca7512cb8ca3a5b3a036c9d
+    pristine_git_object: 129837a4e369cd2e9b3e228ae2aee257a88b4928
   src/MeetKai/MKA1/Types/Components/AgentList.cs:
     id: 5bf13e603b73
     last_write_checksum: sha1:4ca2ee9dfe178f1ef7baae7c5c8014eff5c89dd0
@@ -1218,8 +1222,8 @@ trackedFiles:
     pristine_git_object: bf10ec098f0402894ffc7f1086c55300f537a6b5
   src/MeetKai/MKA1/Types/Components/BotSetupSettings.cs:
     id: 080d8150e090
-    last_write_checksum: sha1:5d3b8d8e1427fa3ff866c8477a6cd2234eaa51d9
-    pristine_git_object: 9cffc0203dc66dfda0ff09033ec19a14dbcc08e7
+    last_write_checksum: sha1:3ad76df6dd9467de8fed253136082a36d7edfaea
+    pristine_git_object: c95982782b35283ab6f8404053e4f4e362de2afd
   src/MeetKai/MKA1/Types/Components/BrowserToolDefinition.cs:
     id: 7e800270af44
     last_write_checksum: sha1:5c100b77e6e648fa548604263808e602b03e233f
@@ -1606,8 +1610,8 @@ trackedFiles:
     pristine_git_object: 56d64802dd89cfcabb3962589390be70ddb38856
   src/MeetKai/MKA1/Types/Components/ComputeEndpoint.cs:
     id: 7d9f6a804b8d
-    last_write_checksum: sha1:8d05bb32cc3b2c075bb777d981f9cc3406f9c906
-    pristine_git_object: d7a9ec89f705c4649c51e8984ba81ab46a57cb21
+    last_write_checksum: sha1:7679278169f9bfdce923a956d08c18e31ab2a59b
+    pristine_git_object: 385d4f85d8bd27dedba914b20226aa8219e723e2
   src/MeetKai/MKA1/Types/Components/ComputeError.cs:
     id: f1bece7a767b
     last_write_checksum: sha1:f6558ccb0ef2125edb56e27e383b93ba30c00691
@@ -4012,6 +4016,10 @@ trackedFiles:
     id: 3e00d7f9e79f
     last_write_checksum: sha1:502d5539c6f7ee92933aec284a94d5156d8b4ae5
     pristine_git_object: 8802981b2a37db6eb481ecaaab63ac68f89877e6
+  src/MeetKai/MKA1/Types/Components/Impact.cs:
+    id: 502d4cd9534e
+    last_write_checksum: sha1:409f9b2de18e3ef5338328c849e01ce25b44f280
+    pristine_git_object: 93875a1f651f53a7e4defe3685ea31ad50b4315a
   src/MeetKai/MKA1/Types/Components/ImportAgentRunRequest.cs:
     id: 4bbdc2a6433a
     last_write_checksum: sha1:b53508b5123b13e925ed3ce617e740475ad69a7c
@@ -10918,8 +10926,8 @@ trackedFiles:
     pristine_git_object: 2c83c15beb8109e3718a26e8e79617aa0027f74f
   src/MeetKai/MKA1/Types/Requests/ActivateAgentConnectorRequest.cs:
     id: 532066dafb6f
-    last_write_checksum: sha1:e0dde157488228d5080f11ea86252867faf202e9
-    pristine_git_object: 5c6060cdd5e8495aab82169117586bbf88678026
+    last_write_checksum: sha1:f7e8575a3a13721c82ce18175aea54725654e9e5
+    pristine_git_object: 65853d017ec3a1f55ed091ad0ea7c1a29d0f1127
   src/MeetKai/MKA1/Types/Requests/ActivateAgentConnectorResponse.cs:
     id: 7f0cd185203a
     last_write_checksum: sha1:abd7c3a478a9ed275610e88033e5efc6c5df2dc2
@@ -11706,8 +11714,8 @@ trackedFiles:
     pristine_git_object: 28f08d6f4bc96b7d9f29e70a838e4830d4e27e37
   src/MeetKai/MKA1/Types/Requests/CreateAgentConnectorRequest.cs:
     id: 16494d4d315a
-    last_write_checksum: sha1:8629c96e402e2baa41e4d27436fd3d5dc7c2fdfe
-    pristine_git_object: 91eadc02dc5d9695b2322f4420b28d9e6aed20e8
+    last_write_checksum: sha1:5e4ff77a06f1230f2596b63b2415085cf4b10006
+    pristine_git_object: 1cc39c4646e128a5d4dd9e77bf4f2a93439f27cc
   src/MeetKai/MKA1/Types/Requests/CreateAgentConnectorResponse.cs:
     id: d62c16b856be
     last_write_checksum: sha1:a026fb6a777497b273f5c8c0618c7cc6916e65ca
@@ -15794,8 +15802,8 @@ trackedFiles:
     pristine_git_object: 00869c8331ab00369e781a21ff1a206827038a78
   src/MeetKai/MKA1/Types/Requests/ListAgentConnectorsRequest.cs:
     id: 921d82adfe21
-    last_write_checksum: sha1:d6c020173da5152bba4989179f4cc537dff12e7e
-    pristine_git_object: 9a6fbb37c9de607d8e1a8997f4423fc7e10c4e1b
+    last_write_checksum: sha1:d501019d3c0d7a59485cf225496cdec623d90a73
+    pristine_git_object: 19d83f83a3bd05da73da84c4b70b08ad607486b7
   src/MeetKai/MKA1/Types/Requests/ListAgentConnectorsResponse.cs:
     id: e2b717a36bf8
     last_write_checksum: sha1:f07e043d5ddc9fd547d4c890662e637ea4b59777
@@ -20418,8 +20426,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:b74ac4729f8a14969fbc17a1ae969adeb5acd1be
-    pristine_git_object: 57889b737dd0597ce5c70927a1a0281122bd0793
+    last_write_checksum: sha1:fa0a54c439eeddf39c64079cfaa51628adabf45f
+    pristine_git_object: b97703cc9951f0c8b1b65a90b19c6e225dec824e
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -29882,10 +29890,4 @@ examples:
         "429":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.Llm.Conversations.GetPermission()`:  `response` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Files.GetPermission()`:  `response` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Responses.GetPermission()`:  `response` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Skills.GetPermission()`:  `response` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.VectorStores.GetPermission()`:  `response` **Changed** (Breaking ⚠️)
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.AgentConnectors.ListAgentConnectors()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `Sdk.AgentConnectors.CreateAgentConnector()`: \n  *  `request` **Changed**\n  *  `response.usage` **Added**\n* `Sdk.AgentConnectors.GetAgentConnector()`:  `response.usage` **Added**\n* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: \n  *  `request.body.BotSetup.SignupsClosed` **Added**\n  *  `response.usage` **Added**\n* `Sdk.AgentConnectors.DeleteAgentConnector()`:  `error.status[409]` **Added**\n* `Sdk.AgentConnectors.ActivateAgentConnector()`: \n  *  `request.requiredScopes` **Added**\n  *  `response.usage` **Added**\n"

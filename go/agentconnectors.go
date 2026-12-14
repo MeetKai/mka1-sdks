@@ -35,14 +35,7 @@ func newAgentConnectors(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *
 // Lists messaging-channel connectors configured for the agent. Connector credentials are never returned.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) ListAgentConnectors(ctx context.Context, id string, limit *int64, order *operations.ListAgentConnectorsOrder, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListAgentConnectorsResponse, error) {
-	request := operations.ListAgentConnectorsRequest{
-		ID:          id,
-		Limit:       limit,
-		Order:       order,
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *AgentConnectors) ListAgentConnectors(ctx context.Context, request operations.ListAgentConnectorsRequest, opts ...operations.Option) (*operations.ListAgentConnectorsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -295,11 +288,12 @@ func (s *AgentConnectors) ListAgentConnectors(ctx context.Context, id string, li
 // Connects the agent to a Telegram bot or WhatsApp Business phone number, validates the provider credentials, and registers the agent's webhook. WhatsApp connector support is beta. Text, photos, gateway-supported documents, and Telegram voice notes can invoke the agent; inbound media additionally requires write:files. A Telegram voice note is transcribed for the agent instead, which requires write:speech; without it the agent is told the voice note could not be transcribed. Managed outbound files require read:files, and generated images require both file scopes so their transient provider URLs can be materialized before delivery. The optional write:feedback scope enables native thumbs reaction synchronization to gateway response feedback. These conditional scopes are deliberately not part of x-required-scopes because text-only connectors do not need them. An API key with every listed scope is required; its identity tuple and current scopes are stored as a non-widening ceiling, then revalidated with mk-authentication before every connector run; session and delegated end-user contexts are rejected. The required access policy controls which provider users or chats may invoke the agent. A web connector (provider web) needs no provider credentials or access policy: it is active immediately and returns an embed object with an iframe URL and snippet for an anonymous web chat widget whose visitors are limited by signed sessions, rate limits and the optional allowed_origins list. Creating a web connector returns 409 when the deployment has not enabled web chat.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) CreateAgentConnector(ctx context.Context, id string, body components.CreateAgentConnectorRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentConnectorResponse, error) {
+func (s *AgentConnectors) CreateAgentConnector(ctx context.Context, id string, body components.CreateAgentConnectorRequest, requiredScopes *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateAgentConnectorResponse, error) {
 	request := operations.CreateAgentConnectorRequest{
-		ID:          id,
-		XOnBehalfOf: xOnBehalfOf,
-		Body:        body,
+		ID:             id,
+		RequiredScopes: requiredScopes,
+		XOnBehalfOf:    xOnBehalfOf,
+		Body:           body,
 	}
 
 	o := operations.Options{}
@@ -361,6 +355,10 @@ func (s *AgentConnectors) CreateAgentConnector(ctx context.Context, id string, b
 	}
 
 	utils.PopulateHeaders(ctx, req, request, nil)
+
+	if err := utils.PopulateQueryParams(ctx, req, request, nil, nil); err != nil {
+		return nil, fmt.Errorf("error populating query params: %w", err)
+	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security, "BearerAuth"); err != nil {
 		return nil, err
@@ -1967,7 +1965,7 @@ func (s *AgentConnectors) UpdateAgentConnectorAccess(ctx context.Context, id str
 }
 
 // DeleteAgentConnector - Delete a connector
-// Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.
+// Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *AgentConnectors) DeleteAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteAgentConnectorResponse, error) {
@@ -2173,6 +2171,8 @@ func (s *AgentConnectors) DeleteAgentConnector(ctx context.Context, id string, c
 	case httpRes.StatusCode == 403:
 		fallthrough
 	case httpRes.StatusCode == 404:
+		fallthrough
+	case httpRes.StatusCode == 409:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
@@ -2250,11 +2250,12 @@ func (s *AgentConnectors) DeleteAgentConnector(ctx context.Context, id string, c
 // Revalidates the stored provider credentials and registers the provider webhook. Use this to retry a connector left in an error state. API-key authentication with every listed scope is required; session authentication is rejected, and the key must belong to the connector's original user or service-account principal so existing conversations keep the same owner. Web connectors have no provider webhook; activation only re-authorizes the stored API-key identity.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *AgentConnectors) ActivateAgentConnector(ctx context.Context, id string, connectorID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ActivateAgentConnectorResponse, error) {
+func (s *AgentConnectors) ActivateAgentConnector(ctx context.Context, id string, connectorID string, requiredScopes *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ActivateAgentConnectorResponse, error) {
 	request := operations.ActivateAgentConnectorRequest{
-		ID:          id,
-		ConnectorID: connectorID,
-		XOnBehalfOf: xOnBehalfOf,
+		ID:             id,
+		ConnectorID:    connectorID,
+		RequiredScopes: requiredScopes,
+		XOnBehalfOf:    xOnBehalfOf,
 	}
 
 	o := operations.Options{}
@@ -2309,6 +2310,10 @@ func (s *AgentConnectors) ActivateAgentConnector(ctx context.Context, id string,
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
 
 	utils.PopulateHeaders(ctx, req, request, nil)
+
+	if err := utils.PopulateQueryParams(ctx, req, request, nil, nil); err != nil {
+		return nil, fmt.Errorf("error populating query params: %w", err)
+	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security, "BearerAuth"); err != nil {
 		return nil, err

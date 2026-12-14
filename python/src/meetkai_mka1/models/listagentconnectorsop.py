@@ -29,6 +29,10 @@ ListAgentConnectorsOrder = Literal[
 class ListAgentConnectorsRequestTypedDict(TypedDict):
     id: str
     r"""The agent ID."""
+    after: NotRequired[str]
+    r"""The last_id from the preceding page, with the same order and filter."""
+    managed_by: NotRequired[str]
+    r"""A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots."""
     limit: NotRequired[int]
     order: NotRequired[ListAgentConnectorsOrder]
     x_on_behalf_of: NotRequired[str]
@@ -40,6 +44,18 @@ class ListAgentConnectorsRequest(BaseModel):
         str, FieldMetadata(path=PathParamMetadata(style="simple", explode=False))
     ]
     r"""The agent ID."""
+
+    after: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""The last_id from the preceding page, with the same order and filter."""
+
+    managed_by: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots."""
 
     limit: Annotated[
         Optional[int],
@@ -63,7 +79,9 @@ class ListAgentConnectorsRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["limit", "order", "X-On-Behalf-Of"])
+        optional_fields = set(
+            ["after", "managed_by", "limit", "order", "X-On-Behalf-Of"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

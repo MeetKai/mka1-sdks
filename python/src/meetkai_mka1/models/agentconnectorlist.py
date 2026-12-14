@@ -11,11 +11,26 @@ from meetkai_mka1.types import (
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Literal
-from typing_extensions import TypedDict
+from typing import List, Literal, Optional
+from typing_extensions import NotRequired, TypedDict
 
 
 AgentConnectorListObject = Literal["list",]
+
+
+class ImpactTypedDict(TypedDict):
+    r"""When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots."""
+
+    bots_total: int
+    people_total: int
+
+
+class Impact(BaseModel):
+    r"""When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots."""
+
+    bots_total: int
+
+    people_total: int
 
 
 class AgentConnectorListTypedDict(TypedDict):
@@ -24,6 +39,8 @@ class AgentConnectorListTypedDict(TypedDict):
     first_id: Nullable[str]
     last_id: Nullable[str]
     has_more: bool
+    impact: NotRequired[ImpactTypedDict]
+    r"""When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots."""
 
 
 class AgentConnectorList(BaseModel):
@@ -37,11 +54,16 @@ class AgentConnectorList(BaseModel):
 
     has_more: bool
 
+    impact: Optional[Impact] = None
+    r"""When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["impact"])
+        nullable_fields = set(["first_id", "last_id"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -52,8 +74,17 @@ class AgentConnectorList(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

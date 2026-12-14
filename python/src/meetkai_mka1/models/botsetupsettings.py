@@ -16,6 +16,8 @@ from typing_extensions import NotRequired, TypedDict
 class BotSetupSettingsTypedDict(TypedDict):
     r"""A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval)."""
 
+    signups_closed: NotRequired[bool]
+    r"""Block new private bots. Existing owners can still open and run their bots."""
     paused: NotRequired[bool]
     r"""The kill switch: no new bots, and no runs for any bot it made."""
     max_bots_per_person: NotRequired[int]
@@ -30,6 +32,9 @@ class BotSetupSettingsTypedDict(TypedDict):
 
 class BotSetupSettings(BaseModel):
     r"""A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval)."""
+
+    signups_closed: Optional[bool] = False
+    r"""Block new private bots. Existing owners can still open and run their bots."""
 
     paused: Optional[bool] = False
     r"""The kill switch: no new bots, and no runs for any bot it made."""
@@ -54,6 +59,7 @@ class BotSetupSettings(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "signups_closed",
                 "paused",
                 "max_bots_per_person",
                 "max_bots_total",

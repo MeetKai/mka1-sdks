@@ -18,6 +18,12 @@ namespace MeetKai.MKA1.Types.Components
     public class BotSetupSettings
     {
         /// <summary>
+        /// Block new private bots. Existing owners can still open and run their bots.
+        /// </summary>
+        [JsonProperty("signups_closed")]
+        public bool? SignupsClosed { get; set; } = false;
+
+        /// <summary>
         /// The kill switch: no new bots, and no runs for any bot it made.
         /// </summary>
         [JsonProperty("paused")]

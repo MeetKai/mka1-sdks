@@ -8,7 +8,12 @@ from meetkai_mka1.types import (
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
-from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, PathParamMetadata
+from meetkai_mka1.utils import (
+    FieldMetadata,
+    HeaderMetadata,
+    PathParamMetadata,
+    QueryParamMetadata,
+)
 import pydantic
 from pydantic import model_serializer
 from typing import Optional
@@ -20,6 +25,8 @@ class ActivateAgentConnectorRequestTypedDict(TypedDict):
     r"""The agent ID."""
     connector_id: str
     r"""The connector ID."""
+    required_scopes: NotRequired[str]
+    r"""Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access."""
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
 
@@ -37,6 +44,12 @@ class ActivateAgentConnectorRequest(BaseModel):
     ]
     r"""The connector ID."""
 
+    required_scopes: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access."""
+
     x_on_behalf_of: Annotated[
         Optional[str],
         pydantic.Field(alias="X-On-Behalf-Of"),
@@ -49,7 +62,7 @@ class ActivateAgentConnectorRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["X-On-Behalf-Of"])
+        optional_fields = set(["required_scopes", "X-On-Behalf-Of"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

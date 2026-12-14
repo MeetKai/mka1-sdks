@@ -36,6 +36,35 @@ func (e *AgentConnectorObject) IsExact() bool {
 	return false
 }
 
+// AgentConnectorUsage - List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot.
+type AgentConnectorUsage struct {
+	// Runs charged since midnight UTC.
+	RunsToday   int64  `json:"runs_today"`
+	BotsTotal   *int64 `json:"bots_total,omitzero"`
+	PeopleTotal *int64 `json:"people_total,omitzero"`
+}
+
+func (a *AgentConnectorUsage) GetRunsToday() int64 {
+	if a == nil {
+		return 0
+	}
+	return a.RunsToday
+}
+
+func (a *AgentConnectorUsage) GetBotsTotal() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.BotsTotal
+}
+
+func (a *AgentConnectorUsage) GetPeopleTotal() *int64 {
+	if a == nil {
+		return nil
+	}
+	return a.PeopleTotal
+}
+
 type AgentConnectorProvider string
 
 const (
@@ -91,7 +120,9 @@ func (s *SlackSetup) GetInteractivityRequestURL() *string {
 }
 
 type AgentConnector struct {
-	Object   AgentConnectorObject   `json:"object"`
+	Object AgentConnectorObject `json:"object"`
+	// List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot.
+	Usage    *AgentConnectorUsage   `json:"usage,omitzero"`
 	ID       string                 `json:"id"`
 	AgentID  string                 `json:"agent_id"`
 	Provider AgentConnectorProvider `json:"provider"`
@@ -132,6 +163,13 @@ func (a *AgentConnector) GetObject() AgentConnectorObject {
 		return AgentConnectorObject("")
 	}
 	return a.Object
+}
+
+func (a *AgentConnector) GetUsage() *AgentConnectorUsage {
+	if a == nil {
+		return nil
+	}
+	return a.Usage
 }
 
 func (a *AgentConnector) GetID() string {

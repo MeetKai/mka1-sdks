@@ -8,6 +8,8 @@ import (
 
 // BotSetupSettings - A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
 type BotSetupSettings struct {
+	// Block new private bots. Existing owners can still open and run their bots.
+	SignupsClosed *bool `default:"false" json:"signups_closed"`
 	// The kill switch: no new bots, and no runs for any bot it made.
 	Paused           *bool  `default:"false" json:"paused"`
 	MaxBotsPerPerson *int64 `default:"1" json:"max_bots_per_person"`
@@ -29,6 +31,13 @@ func (b *BotSetupSettings) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (b *BotSetupSettings) GetSignupsClosed() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.SignupsClosed
 }
 
 func (b *BotSetupSettings) GetPaused() *bool {

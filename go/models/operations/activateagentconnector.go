@@ -12,6 +12,8 @@ type ActivateAgentConnectorRequest struct {
 	ID string `pathParam:"style=simple,explode=false,name=id"`
 	// The connector ID.
 	ConnectorID string `pathParam:"style=simple,explode=false,name=connectorId"`
+	// Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
+	RequiredScopes *string `queryParam:"style=form,explode=true,name=required_scopes"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
 }
@@ -28,6 +30,13 @@ func (a *ActivateAgentConnectorRequest) GetConnectorID() string {
 		return ""
 	}
 	return a.ConnectorID
+}
+
+func (a *ActivateAgentConnectorRequest) GetRequiredScopes() *string {
+	if a == nil {
+		return nil
+	}
+	return a.RequiredScopes
 }
 
 func (a *ActivateAgentConnectorRequest) GetXOnBehalfOf() *string {

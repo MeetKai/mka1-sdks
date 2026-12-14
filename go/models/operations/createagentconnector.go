@@ -10,6 +10,8 @@ import (
 type CreateAgentConnectorRequest struct {
 	// The agent ID.
 	ID string `pathParam:"style=simple,explode=false,name=id"`
+	// Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
+	RequiredScopes *string `queryParam:"style=form,explode=true,name=required_scopes"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string                                `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
 	Body        components.CreateAgentConnectorRequest `request:"mediaType=application/json"`
@@ -20,6 +22,13 @@ func (c *CreateAgentConnectorRequest) GetID() string {
 		return ""
 	}
 	return c.ID
+}
+
+func (c *CreateAgentConnectorRequest) GetRequiredScopes() *string {
+	if c == nil {
+		return nil
+	}
+	return c.RequiredScopes
 }
 
 func (c *CreateAgentConnectorRequest) GetXOnBehalfOf() *string {

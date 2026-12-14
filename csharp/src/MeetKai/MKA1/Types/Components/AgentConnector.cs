@@ -19,6 +19,12 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("object")]
         public AgentConnectorObject Object { get; set; } = default!;
 
+        /// <summary>
+        /// List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot.
+        /// </summary>
+        [JsonProperty("usage")]
+        public AgentConnectorUsage? Usage { get; set; }
+
         [JsonProperty("id")]
         public string Id { get; set; } = default!;
 

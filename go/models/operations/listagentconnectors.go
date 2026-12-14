@@ -45,9 +45,13 @@ func (e *ListAgentConnectorsOrder) UnmarshalJSON(data []byte) error {
 
 type ListAgentConnectorsRequest struct {
 	// The agent ID.
-	ID    string                    `pathParam:"style=simple,explode=false,name=id"`
-	Limit *int64                    `default:"20" queryParam:"style=form,explode=true,name=limit"`
-	Order *ListAgentConnectorsOrder `default:"desc" queryParam:"style=form,explode=true,name=order"`
+	ID string `pathParam:"style=simple,explode=false,name=id"`
+	// The last_id from the preceding page, with the same order and filter.
+	After *string `queryParam:"style=form,explode=true,name=after"`
+	// A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots.
+	ManagedBy *string                   `queryParam:"style=form,explode=true,name=managed_by"`
+	Limit     *int64                    `default:"20" queryParam:"style=form,explode=true,name=limit"`
+	Order     *ListAgentConnectorsOrder `default:"desc" queryParam:"style=form,explode=true,name=order"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
 }
@@ -68,6 +72,20 @@ func (l *ListAgentConnectorsRequest) GetID() string {
 		return ""
 	}
 	return l.ID
+}
+
+func (l *ListAgentConnectorsRequest) GetAfter() *string {
+	if l == nil {
+		return nil
+	}
+	return l.After
+}
+
+func (l *ListAgentConnectorsRequest) GetManagedBy() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ManagedBy
 }
 
 func (l *ListAgentConnectorsRequest) GetLimit() *int64 {
