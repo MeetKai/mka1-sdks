@@ -15,6 +15,10 @@ export type CreateAgentConnectorRequest = {
    */
   id: string;
   /**
+   * Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
+   */
+  requiredScopes?: string | undefined;
+  /**
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
@@ -29,11 +33,13 @@ export const CreateAgentConnectorRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    required_scopes: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
     CreateAgentConnectorRequest:
       components.CreateAgentConnectorRequest$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
+      "required_scopes": "requiredScopes",
       "X-On-Behalf-Of": "xOnBehalfOf",
       "CreateAgentConnectorRequest": "createAgentConnectorRequest",
     });
@@ -42,6 +48,7 @@ export const CreateAgentConnectorRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type CreateAgentConnectorRequest$Outbound = {
   id: string;
+  required_scopes?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
   CreateAgentConnectorRequest: components.CreateAgentConnectorRequest$Outbound;
 };
@@ -54,11 +61,13 @@ export const CreateAgentConnectorRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    requiredScopes: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
     createAgentConnectorRequest:
       components.CreateAgentConnectorRequest$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
+      requiredScopes: "required_scopes",
       xOnBehalfOf: "X-On-Behalf-Of",
       createAgentConnectorRequest: "CreateAgentConnectorRequest",
     });

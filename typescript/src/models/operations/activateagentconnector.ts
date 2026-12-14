@@ -18,6 +18,10 @@ export type ActivateAgentConnectorRequest = {
    */
   connectorId: string;
   /**
+   * Comma-separated additional scopes to check before activation, e.g. write:speech,write:mcp-vault. A 403 lists missing scopes. This check never grants access.
+   */
+  requiredScopes?: string | undefined;
+  /**
    * Optional external end-user identifier forwarded by the API gateway.
    */
   xOnBehalfOf?: string | undefined;
@@ -32,9 +36,11 @@ export const ActivateAgentConnectorRequest$inboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     connectorId: z.string(),
+    required_scopes: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "required_scopes": "requiredScopes",
       "X-On-Behalf-Of": "xOnBehalfOf",
     });
   })
@@ -43,6 +49,7 @@ export const ActivateAgentConnectorRequest$inboundSchema: z.ZodType<
 export type ActivateAgentConnectorRequest$Outbound = {
   id: string;
   connectorId: string;
+  required_scopes?: string | undefined;
   "X-On-Behalf-Of"?: string | undefined;
 };
 
@@ -55,9 +62,11 @@ export const ActivateAgentConnectorRequest$outboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     connectorId: z.string(),
+    requiredScopes: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      requiredScopes: "required_scopes",
       xOnBehalfOf: "X-On-Behalf-Of",
     });
   })

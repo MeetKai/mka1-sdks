@@ -44,6 +44,8 @@ export function buildAgentConnectorsListAgentConnectorsQuery(
 } {
   return {
     queryKey: queryKeyAgentConnectorsListAgentConnectors(request.id, {
+      after: request.after,
+      managedBy: request.managedBy,
       limit: request.limit,
       order: request.order,
       xOnBehalfOf: request.xOnBehalfOf,
@@ -74,6 +76,8 @@ export function buildAgentConnectorsListAgentConnectorsQuery(
 export function queryKeyAgentConnectorsListAgentConnectors(
   id: string,
   parameters: {
+    after?: string | undefined;
+    managedBy?: string | undefined;
     limit?: number | undefined;
     order?: operations.ListAgentConnectorsQueryParamOrder | undefined;
     xOnBehalfOf?: string | undefined;

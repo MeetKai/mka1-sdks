@@ -20,6 +20,18 @@ export const AgentConnectorObject = {
 } as const;
 export type AgentConnectorObject = ClosedEnum<typeof AgentConnectorObject>;
 
+/**
+ * List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot.
+ */
+export type AgentConnectorUsage = {
+  /**
+   * Runs charged since midnight UTC.
+   */
+  runsToday: number;
+  botsTotal?: number | undefined;
+  peopleTotal?: number | undefined;
+};
+
 export const Provider = {
   Telegram: "telegram",
   Whatsapp: "whatsapp",
@@ -38,6 +50,10 @@ export type SlackSetup = {
 
 export type AgentConnector = {
   object: AgentConnectorObject;
+  /**
+   * List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot.
+   */
+  usage?: AgentConnectorUsage | undefined;
   id: string;
   agentId: string;
   provider: Provider;
@@ -84,6 +100,67 @@ export const AgentConnectorObject$inboundSchema: z.ZodNativeEnum<
 export const AgentConnectorObject$outboundSchema: z.ZodNativeEnum<
   typeof AgentConnectorObject
 > = AgentConnectorObject$inboundSchema;
+
+/** @internal */
+export const AgentConnectorUsage$inboundSchema: z.ZodType<
+  AgentConnectorUsage,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    runs_today: z.number().int(),
+    bots_total: z.number().int().optional(),
+    people_total: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "runs_today": "runsToday",
+      "bots_total": "botsTotal",
+      "people_total": "peopleTotal",
+    });
+  })
+);
+/** @internal */
+export type AgentConnectorUsage$Outbound = {
+  runs_today: number;
+  bots_total?: number | undefined;
+  people_total?: number | undefined;
+};
+
+/** @internal */
+export const AgentConnectorUsage$outboundSchema: z.ZodType<
+  AgentConnectorUsage$Outbound,
+  z.ZodTypeDef,
+  AgentConnectorUsage
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    runsToday: z.number().int(),
+    botsTotal: z.number().int().optional(),
+    peopleTotal: z.number().int().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      runsToday: "runs_today",
+      botsTotal: "bots_total",
+      peopleTotal: "people_total",
+    });
+  })
+);
+
+export function agentConnectorUsageToJSON(
+  agentConnectorUsage: AgentConnectorUsage,
+): string {
+  return JSON.stringify(
+    AgentConnectorUsage$outboundSchema.parse(agentConnectorUsage),
+  );
+}
+export function agentConnectorUsageFromJSON(
+  jsonString: string,
+): SafeParseResult<AgentConnectorUsage, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AgentConnectorUsage$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AgentConnectorUsage' from JSON`,
+  );
+}
 
 /** @internal */
 export const Provider$inboundSchema: z.ZodNativeEnum<typeof Provider> =
@@ -152,6 +229,7 @@ export const AgentConnector$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     object: AgentConnectorObject$inboundSchema,
+    usage: z.lazy(() => AgentConnectorUsage$inboundSchema).optional(),
     id: z.string(),
     agent_id: z.string(),
     provider: Provider$inboundSchema,
@@ -190,6 +268,7 @@ export const AgentConnector$inboundSchema: z.ZodType<
 /** @internal */
 export type AgentConnector$Outbound = {
   object: string;
+  usage?: AgentConnectorUsage$Outbound | undefined;
   id: string;
   agent_id: string;
   provider: string;
@@ -215,6 +294,7 @@ export const AgentConnector$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     object: AgentConnectorObject$outboundSchema,
+    usage: z.lazy(() => AgentConnectorUsage$outboundSchema).optional(),
     id: z.string(),
     agentId: z.string(),
     provider: Provider$outboundSchema,

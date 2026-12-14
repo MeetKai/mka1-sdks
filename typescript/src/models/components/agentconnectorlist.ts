@@ -22,9 +22,21 @@ export type AgentConnectorListObject = ClosedEnum<
   typeof AgentConnectorListObject
 >;
 
+/**
+ * When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots.
+ */
+export type Impact = {
+  botsTotal: number;
+  peopleTotal: number;
+};
+
 export type AgentConnectorList = {
   object: AgentConnectorListObject;
   data: Array<AgentConnector>;
+  /**
+   * When managed_by=none, the private bots and distinct people affected by editing this agent, across all signup bots.
+   */
+  impact?: Impact | undefined;
   firstId: string | null;
   lastId: string | null;
   hasMore: boolean;
@@ -40,6 +52,55 @@ export const AgentConnectorListObject$outboundSchema: z.ZodNativeEnum<
 > = AgentConnectorListObject$inboundSchema;
 
 /** @internal */
+export const Impact$inboundSchema: z.ZodType<Impact, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      bots_total: z.number().int(),
+      people_total: z.number().int(),
+    }).transform((v) => {
+      return remap$(v, {
+        "bots_total": "botsTotal",
+        "people_total": "peopleTotal",
+      });
+    })
+  );
+/** @internal */
+export type Impact$Outbound = {
+  bots_total: number;
+  people_total: number;
+};
+
+/** @internal */
+export const Impact$outboundSchema: z.ZodType<
+  Impact$Outbound,
+  z.ZodTypeDef,
+  Impact
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    botsTotal: z.number().int(),
+    peopleTotal: z.number().int(),
+  }).transform((v) => {
+    return remap$(v, {
+      botsTotal: "bots_total",
+      peopleTotal: "people_total",
+    });
+  })
+);
+
+export function impactToJSON(impact: Impact): string {
+  return JSON.stringify(Impact$outboundSchema.parse(impact));
+}
+export function impactFromJSON(
+  jsonString: string,
+): SafeParseResult<Impact, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Impact$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Impact' from JSON`,
+  );
+}
+
+/** @internal */
 export const AgentConnectorList$inboundSchema: z.ZodType<
   AgentConnectorList,
   z.ZodTypeDef,
@@ -48,6 +109,7 @@ export const AgentConnectorList$inboundSchema: z.ZodType<
   z.object({
     object: AgentConnectorListObject$inboundSchema,
     data: z.array(AgentConnector$inboundSchema),
+    impact: z.lazy(() => Impact$inboundSchema).optional(),
     first_id: z.nullable(z.string()),
     last_id: z.nullable(z.string()),
     has_more: z.boolean(),
@@ -63,6 +125,7 @@ export const AgentConnectorList$inboundSchema: z.ZodType<
 export type AgentConnectorList$Outbound = {
   object: string;
   data: Array<AgentConnector$Outbound>;
+  impact?: Impact$Outbound | undefined;
   first_id: string | null;
   last_id: string | null;
   has_more: boolean;
@@ -77,6 +140,7 @@ export const AgentConnectorList$outboundSchema: z.ZodType<
   z.object({
     object: AgentConnectorListObject$outboundSchema,
     data: z.array(AgentConnector$outboundSchema),
+    impact: z.lazy(() => Impact$outboundSchema).optional(),
     firstId: z.nullable(z.string()),
     lastId: z.nullable(z.string()),
     hasMore: z.boolean(),

@@ -13,6 +13,10 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  */
 export type BotSetupSettings = {
   /**
+   * Block new private bots. Existing owners can still open and run their bots.
+   */
+  signupsClosed?: boolean | undefined;
+  /**
    * The kill switch: no new bots, and no runs for any bot it made.
    */
   paused?: boolean | undefined;
@@ -39,6 +43,7 @@ export const BotSetupSettings$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    signups_closed: z.boolean().default(false),
     paused: z.boolean().default(false),
     max_bots_per_person: z.number().int().default(1),
     max_bots_total: z.number().int().default(50),
@@ -47,6 +52,7 @@ export const BotSetupSettings$inboundSchema: z.ZodType<
     max_runs_per_day: z.number().int().default(1000),
   }).transform((v) => {
     return remap$(v, {
+      "signups_closed": "signupsClosed",
       "max_bots_per_person": "maxBotsPerPerson",
       "max_bots_total": "maxBotsTotal",
       "max_runs_per_person_per_day": "maxRunsPerPersonPerDay",
@@ -57,6 +63,7 @@ export const BotSetupSettings$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type BotSetupSettings$Outbound = {
+  signups_closed: boolean;
   paused: boolean;
   max_bots_per_person: number;
   max_bots_total: number;
@@ -72,6 +79,7 @@ export const BotSetupSettings$outboundSchema: z.ZodType<
   BotSetupSettings
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    signupsClosed: z.boolean().default(false),
     paused: z.boolean().default(false),
     maxBotsPerPerson: z.number().int().default(1),
     maxBotsTotal: z.number().int().default(50),
@@ -80,6 +88,7 @@ export const BotSetupSettings$outboundSchema: z.ZodType<
     maxRunsPerDay: z.number().int().default(1000),
   }).transform((v) => {
     return remap$(v, {
+      signupsClosed: "signups_closed",
       maxBotsPerPerson: "max_bots_per_person",
       maxBotsTotal: "max_bots_total",
       maxRunsPerPersonPerDay: "max_runs_per_person_per_day",

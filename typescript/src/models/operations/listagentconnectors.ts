@@ -22,6 +22,14 @@ export type ListAgentConnectorsRequest = {
    * The agent ID.
    */
   id: string;
+  /**
+   * The last_id from the preceding page, with the same order and filter.
+   */
+  after?: string | undefined;
+  /**
+   * A signup connector ID lists its private bots. Use none to list top-level channels with signup bots first, including deleted managers with remaining bots.
+   */
+  managedBy?: string | undefined;
   limit?: number | undefined;
   order?: ListAgentConnectorsQueryParamOrder | undefined;
   /**
@@ -49,11 +57,14 @@ export const ListAgentConnectorsRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    after: z.string().optional(),
+    managed_by: z.string().optional(),
     limit: z.number().int().default(20),
     order: ListAgentConnectorsQueryParamOrder$inboundSchema.default("desc"),
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "managed_by": "managedBy",
       "X-On-Behalf-Of": "xOnBehalfOf",
     });
   })
@@ -61,6 +72,8 @@ export const ListAgentConnectorsRequest$inboundSchema: z.ZodType<
 /** @internal */
 export type ListAgentConnectorsRequest$Outbound = {
   id: string;
+  after?: string | undefined;
+  managed_by?: string | undefined;
   limit: number;
   order: string;
   "X-On-Behalf-Of"?: string | undefined;
@@ -74,11 +87,14 @@ export const ListAgentConnectorsRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    after: z.string().optional(),
+    managedBy: z.string().optional(),
     limit: z.number().int().default(20),
     order: ListAgentConnectorsQueryParamOrder$outboundSchema.default("desc"),
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      managedBy: "managed_by",
       xOnBehalfOf: "X-On-Behalf-Of",
     });
   })

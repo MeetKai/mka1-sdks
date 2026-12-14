@@ -111,6 +111,8 @@ export function setAgentConnectorsListAgentConnectorsData(
   queryKeyBase: [
     id: string,
     parameters: {
+      after?: string | undefined;
+      managedBy?: string | undefined;
       limit?: number | undefined;
       order?: operations.ListAgentConnectorsQueryParamOrder | undefined;
       xOnBehalfOf?: string | undefined;
@@ -132,6 +134,8 @@ export function invalidateAgentConnectorsListAgentConnectors(
     [
       id: string,
       parameters: {
+        after?: string | undefined;
+        managedBy?: string | undefined;
         limit?: number | undefined;
         order?: operations.ListAgentConnectorsQueryParamOrder | undefined;
         xOnBehalfOf?: string | undefined;

@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Delete a connector
  *
  * @remarks
- * Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately.
+ * Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -193,7 +193,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.AgentConnectorDeleted$inboundSchema),
-    M.jsonErr([401, 403, 404], errors.ErrorEnvelope$inboundSchema),
+    M.jsonErr([401, 403, 404, 409], errors.ErrorEnvelope$inboundSchema),
     M.jsonErr(502, errors.ErrorEnvelope$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),

@@ -105,7 +105,9 @@ async function $do(
   const path = pathResult.value;
 
   const query = encodeFormQuery({
+    "after": payload.after,
     "limit": payload.limit,
+    "managed_by": payload.managed_by,
     "order": payload.order,
   });
 
