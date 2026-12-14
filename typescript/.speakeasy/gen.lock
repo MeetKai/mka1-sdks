@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 676e4737bc479f81869438ec0e3c7a83
+  docChecksum: 1d0ec6752296cec4dee7b0ba0fe79548
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.70.1
-  configChecksum: 223e2c1dc4df97ef8519b4945e621f8f
+  releaseVersion: 0.70.2
+  configChecksum: a759186247ea4a661b29ea0f26aebbae
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: fc505fae-7c85-4c86-a7b7-b3182f283324
-  pristine_commit_hash: 461e2ecc17769713d2a6e4f82b0ca8ae4af57914
-  pristine_tree_hash: 6aeb141fda4b6d6ba820855eb032bb5312aad84c
+  generation_id: b8d682e7-da80-46cc-b47b-f447fb2d07cd
+  pristine_commit_hash: 0dfe5edd4bb751d79ef3be27a9ab2b178796ed21
+  pristine_tree_hash: f2bfbd6a7a219723177f27b19c6fcf001b96b766
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:10b5b1bc755bd24ab27c90f2f1d8f1ca2fa9fcba
-    pristine_git_object: 863c039ae6fa266da1f8c23cd41423de26fc1483
+    last_write_checksum: sha1:cecb24713e4c3e45435dd00acad78619a20baea3
+    pristine_git_object: efd705817a834dec1ae00606d8b7cd8ba5b6e09e
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:87be825d917a14a82cb77ff48844be6c07673a94
-    pristine_git_object: d2c56c14b782fab9d867fbecd1529727af8448f4
+    last_write_checksum: sha1:c1ac681814c06443299877c861f7294b69e26464
+    pristine_git_object: e9e38e081225f9d74a0d1e4e77b45f608cc6917b
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2900,8 +2900,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:7f8f810f0f2c7246020a09d9726569a64160d886
-    pristine_git_object: 72571b62ac6be80a084c9a3bf2e90da807b7f381
+    last_write_checksum: sha1:280523a790dd18431dc61bc385ae3bb42bf7ca5f
+    pristine_git_object: 558497b15ecffef80a43257a35aa25ae56aabcc4
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2976,8 +2976,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:97feaddd358065c55fb625595a84004a9d90afd1
-    pristine_git_object: a67b92e477072fa570e2d69f3bedb042956d3d05
+    last_write_checksum: sha1:9e77b336811d72bf82fb65ba9b4f035cedd3ad7f
+    pristine_git_object: 91f44511ca09b419ada7712a7912aba959db12e4
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2992,8 +2992,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:09d080848acf8c6a7495ad863cb6f84131f7d959
-    pristine_git_object: f00616beae45a22fc3823cb1a33dec693cf08dc1
+    last_write_checksum: sha1:953a4b999025a3a3dd57799363ee2b91b10694e2
+    pristine_git_object: a2a6840247475332cdaf797100c55cda1e38e47b
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -6176,8 +6176,8 @@ trackedFiles:
     pristine_git_object: db21a38a83321ae6ac5d2a8da0b4eb0be561d434
   src/models/components/computeinstance.ts:
     id: 61bbaf51cc4e
-    last_write_checksum: sha1:36a032fabc7d0ed99fd6afe6a2e63861a0a7b904
-    pristine_git_object: 6fae127c187598bf07209fa66f830beaea15b967
+    last_write_checksum: sha1:05643c2e8c76c7461d4a5cdd7ece1ab77920316c
+    pristine_git_object: 513c763f302180beeba64bd599ae3e204973908a
   src/models/components/computeinstancelist.ts:
     id: f5ce6e39a0e2
     last_write_checksum: sha1:6b3e5d205c33a6fa916d6cba915f4cf14dee9e73
@@ -6188,8 +6188,8 @@ trackedFiles:
     pristine_git_object: da69291dc454ee4ed242cee9e5824695e63b067b
   src/models/components/computejob.ts:
     id: f1416dd25d1f
-    last_write_checksum: sha1:2713a5145bcd9e431cc24bda1bc22b44e635c2bb
-    pristine_git_object: 642a8ba5aeacacd2a1b2257b550a6c5491434d58
+    last_write_checksum: sha1:056571724707b435e8c3c7a973a05091999d75e7
+    pristine_git_object: 2b8aebddc93ab3b3235b2f1481da27aca6a5e8b9
   src/models/components/computejobcreate.ts:
     id: 7dc7673726be
     last_write_checksum: sha1:e7f3e7c083e85841b4fa823285a3046be9c4eb01
@@ -6356,8 +6356,8 @@ trackedFiles:
     pristine_git_object: 375f133135575e79880af4a733fbe036966a8f85
   src/models/components/computeservice.ts:
     id: 8b0def0f86b5
-    last_write_checksum: sha1:ef1ea4c9f024b9fc499bb1945ff4eb970da86616
-    pristine_git_object: 401392f57f14a70608a9ee9733bc07f161f58892
+    last_write_checksum: sha1:19cde3d852d62615b629a82f03a460c0f3f77d1b
+    pristine_git_object: 042ef6eb481148bafbb4874d082a3789c6ee6d5c
   src/models/components/computeserviceinput.ts:
     id: 520a2e5f89d4
     last_write_checksum: sha1:50a3b22cb6b7285862f9eed97afab8c717950d12
@@ -29095,7 +29095,6 @@ examples:
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `sdk.agentConnectors.listAgentConnectors()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `sdk.agentConnectors.createAgentConnector()`: \n  *  `request` **Changed**\n  *  `response.usage` **Added**\n* `sdk.agentConnectors.getAgentConnector()`:  `response.usage` **Added**\n* `sdk.agentConnectors.updateAgentConnectorAccess()`: \n  *  `request.requestBody.botSetup.signupsClosed` **Added**\n  *  `response.usage` **Added**\n* `sdk.agentConnectors.deleteAgentConnector()`:  `error.status[409]` **Added**\n* `sdk.agentConnectors.activateAgentConnector()`: \n  *  `request.requiredScopes` **Added**\n  *  `response.usage` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

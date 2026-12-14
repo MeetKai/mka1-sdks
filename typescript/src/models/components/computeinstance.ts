@@ -40,6 +40,9 @@ import {
 export type ComputeInstance = {
   allocatedAt?: Date | undefined;
   createdAt?: Date | undefined;
+  /**
+   * An instance of a resource that has ended (succeeded, failed or terminated) lists none.
+   */
   endpoints: Array<ComputeEndpoint>;
   exitCode?: number | undefined;
   hardware: ComputeHardware;

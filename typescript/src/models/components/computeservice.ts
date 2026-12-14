@@ -69,6 +69,9 @@ export type ComputeService = {
   allocatedAt?: Date | undefined;
   compute: ComputeRequest;
   createdAt: Date;
+  /**
+   * A resource that has ended (succeeded, failed or terminated) lists none.
+   */
   endpoints: Array<ComputeEndpoint>;
   hardware?: ComputeHardware | undefined;
   id: string;
