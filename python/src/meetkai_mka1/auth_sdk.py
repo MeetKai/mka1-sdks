@@ -3,6 +3,7 @@
 from .basesdk import BaseSDK
 from .sdkconfiguration import SDKConfiguration
 from meetkai_mka1.apikeys import APIKeys
+from meetkai_mka1.apps import Apps
 from meetkai_mka1.auth_apikey import AuthAPIKey
 from meetkai_mka1.cluster import Cluster
 from meetkai_mka1.groups import Groups
@@ -20,6 +21,7 @@ class AuthSDK(BaseSDK):
     api_keys: APIKeys
     groups: Groups
     service_accounts: ServiceAccounts
+    apps: Apps
     cluster: Cluster
     model_access: ModelAccess
     oauth: Oauth
@@ -40,6 +42,7 @@ class AuthSDK(BaseSDK):
         self.service_accounts = ServiceAccounts(
             self.sdk_configuration, parent_ref=self.parent_ref
         )
+        self.apps = Apps(self.sdk_configuration, parent_ref=self.parent_ref)
         self.cluster = Cluster(self.sdk_configuration, parent_ref=self.parent_ref)
         self.model_access = ModelAccess(
             self.sdk_configuration, parent_ref=self.parent_ref

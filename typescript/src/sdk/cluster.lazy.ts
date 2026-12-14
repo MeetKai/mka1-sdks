@@ -323,6 +323,130 @@ const authClusterRejectOwnerKeyRecovery =
       ),
     )) as typeof import("../funcs/authClusterRejectOwnerKeyRecovery.js").authClusterRejectOwnerKeyRecovery;
 
+let authClusterListApps$module:
+  | Promise<typeof import("../funcs/authClusterListApps.js")>
+  | undefined;
+const authClusterListApps =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterListApps.js").authClusterListApps
+    >
+  ) =>
+    new APIPromise(
+      (authClusterListApps$module ??= import("../funcs/authClusterListApps.js")
+        .catch((error: unknown) => {
+          authClusterListApps$module = undefined;
+          throw error;
+        })).then((module) => module.authClusterListApps(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterListApps.js").authClusterListApps;
+
+let authClusterGetApp$module:
+  | Promise<typeof import("../funcs/authClusterGetApp.js")>
+  | undefined;
+const authClusterGetApp =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterGetApp.js").authClusterGetApp
+    >
+  ) =>
+    new APIPromise(
+      (authClusterGetApp$module ??= import("../funcs/authClusterGetApp.js")
+        .catch((error: unknown) => {
+          authClusterGetApp$module = undefined;
+          throw error;
+        })).then((module) => module.authClusterGetApp(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterGetApp.js").authClusterGetApp;
+
+let authClusterApproveApp$module:
+  | Promise<typeof import("../funcs/authClusterApproveApp.js")>
+  | undefined;
+const authClusterApproveApp =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterApproveApp.js").authClusterApproveApp
+    >
+  ) =>
+    new APIPromise(
+      (authClusterApproveApp$module ??= import(
+        "../funcs/authClusterApproveApp.js"
+      ).catch((error: unknown) => {
+        authClusterApproveApp$module = undefined;
+        throw error;
+      })).then((module) => module.authClusterApproveApp(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterApproveApp.js").authClusterApproveApp;
+
+let authClusterRejectApp$module:
+  | Promise<typeof import("../funcs/authClusterRejectApp.js")>
+  | undefined;
+const authClusterRejectApp =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterRejectApp.js").authClusterRejectApp
+    >
+  ) =>
+    new APIPromise(
+      (authClusterRejectApp$module ??= import(
+        "../funcs/authClusterRejectApp.js"
+      ).catch((error: unknown) => {
+        authClusterRejectApp$module = undefined;
+        throw error;
+      })).then((module) => module.authClusterRejectApp(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterRejectApp.js").authClusterRejectApp;
+
+let authClusterSuspendApp$module:
+  | Promise<typeof import("../funcs/authClusterSuspendApp.js")>
+  | undefined;
+const authClusterSuspendApp =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterSuspendApp.js").authClusterSuspendApp
+    >
+  ) =>
+    new APIPromise(
+      (authClusterSuspendApp$module ??= import(
+        "../funcs/authClusterSuspendApp.js"
+      ).catch((error: unknown) => {
+        authClusterSuspendApp$module = undefined;
+        throw error;
+      })).then((module) => module.authClusterSuspendApp(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterSuspendApp.js").authClusterSuspendApp;
+
+let authClusterUnsuspendApp$module:
+  | Promise<typeof import("../funcs/authClusterUnsuspendApp.js")>
+  | undefined;
+const authClusterUnsuspendApp =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterUnsuspendApp.js").authClusterUnsuspendApp
+    >
+  ) =>
+    new APIPromise(
+      (authClusterUnsuspendApp$module ??= import(
+        "../funcs/authClusterUnsuspendApp.js"
+      ).catch((error: unknown) => {
+        authClusterUnsuspendApp$module = undefined;
+        throw error;
+      })).then((module) => module.authClusterUnsuspendApp(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterUnsuspendApp.js").authClusterUnsuspendApp;
+
+let authClusterDeleteApp$module:
+  | Promise<typeof import("../funcs/authClusterDeleteApp.js")>
+  | undefined;
+const authClusterDeleteApp =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterDeleteApp.js").authClusterDeleteApp
+    >
+  ) =>
+    new APIPromise(
+      (authClusterDeleteApp$module ??= import(
+        "../funcs/authClusterDeleteApp.js"
+      ).catch((error: unknown) => {
+        authClusterDeleteApp$module = undefined;
+        throw error;
+      })).then((module) => module.authClusterDeleteApp(...args).$inspect()),
+    )) as typeof import("../funcs/authClusterDeleteApp.js").authClusterDeleteApp;
+
 let authClusterInviteInfo$module:
   | Promise<typeof import("../funcs/authClusterInviteInfo.js")>
   | undefined;
@@ -632,6 +756,139 @@ export class Cluster extends ClientSDK {
   ): Promise<operations.RejectOwnerKeyRecoveryResponseBody> {
     return unwrapAsync(authClusterRejectOwnerKeyRecovery(
       this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List org-registered OAuth apps for review
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Newest first; filter with `status`.
+   */
+  async listApps(
+    security: operations.ListClusterAppsSecurity,
+    request: operations.ListClusterAppsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListClusterAppsResponseBody> {
+    return unwrapAsync(authClusterListApps(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an org-registered OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session.
+   */
+  async getApp(
+    security: operations.GetClusterAppSecurity,
+    request: operations.GetClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetClusterAppResponseBody> {
+    return unwrapAsync(authClusterGetApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Approve an OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves an `in_review` app to `active`. The app's organization owners/admins are emailed.
+   */
+  async approveApp(
+    security: operations.ApproveClusterAppSecurity,
+    request: operations.ApproveClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ApproveClusterAppResponseBody> {
+    return unwrapAsync(authClusterApproveApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reject an OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves an `in_review` app to `rejected`; the note is shown to the organization. The app's organization owners/admins are emailed.
+   */
+  async rejectApp(
+    security: operations.RejectClusterAppSecurity,
+    request: operations.RejectClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RejectClusterAppResponseBody> {
+    return unwrapAsync(authClusterRejectApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Suspend an OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves an `active` app to `suspended`, which blocks sign-ins and requests. The app's organization owners/admins are emailed.
+   */
+  async suspendApp(
+    security: operations.SuspendClusterAppSecurity,
+    request: operations.SuspendClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.SuspendClusterAppResponseBody> {
+    return unwrapAsync(authClusterSuspendApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reinstate a suspended OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves a `suspended` app back to `active`. The app's organization owners/admins are emailed.
+   */
+  async unsuspendApp(
+    security: operations.UnsuspendClusterAppSecurity,
+    request: operations.UnsuspendClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UnsuspendClusterAppResponseBody> {
+    return unwrapAsync(authClusterUnsuspendApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete an org-registered OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Its client ID, tokens and consents stop working at once. The optional note goes in the email to the app's organization owners/admins.
+   */
+  async deleteApp(
+    security: operations.DeleteClusterAppSecurity,
+    request: operations.DeleteClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteClusterAppResponseBody> {
+    return unwrapAsync(authClusterDeleteApp(
+      this,
+      security,
       request,
       options,
     ));

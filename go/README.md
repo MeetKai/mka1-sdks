@@ -271,6 +271,16 @@ func main() {
 * [Delete](docs/sdks/apikeys/README.md#delete) - Delete a scoped API key
 * [ExchangeToken](docs/sdks/apikeys/README.md#exchangetoken) - Exchange API key for a JWT token
 
+### [Auth.Apps](docs/sdks/apps/README.md)
+
+* [List](docs/sdks/apps/README.md#list) - List the OAuth apps an organization registered
+* [Create](docs/sdks/apps/README.md#create) - Register an OAuth app
+* [Get](docs/sdks/apps/README.md#get) - Get an OAuth app the organization registered
+* [Update](docs/sdks/apps/README.md#update) - Change an OAuth app
+* [Delete](docs/sdks/apps/README.md#delete) - Delete an OAuth app
+* [Submit](docs/sdks/apps/README.md#submit) - Submit an OAuth app for review
+* [RotateSecret](docs/sdks/apps/README.md#rotatesecret) - Issue a new client secret for an OAuth app
+
 ### [Auth.Cluster](docs/sdks/cluster/README.md)
 
 * [CreateInvite](docs/sdks/cluster/README.md#createinvite) - Create a cluster invitation
@@ -290,6 +300,13 @@ func main() {
 * [GetOwnerKeyRecovery](docs/sdks/cluster/README.md#getownerkeyrecovery) - Get an owner-key recovery request
 * [ApproveOwnerKeyRecovery](docs/sdks/cluster/README.md#approveownerkeyrecovery) - Approve an owner-key recovery
 * [RejectOwnerKeyRecovery](docs/sdks/cluster/README.md#rejectownerkeyrecovery) - Reject an owner-key recovery
+* [ListApps](docs/sdks/cluster/README.md#listapps) - List org-registered OAuth apps for review
+* [GetApp](docs/sdks/cluster/README.md#getapp) - Get an org-registered OAuth app
+* [ApproveApp](docs/sdks/cluster/README.md#approveapp) - Approve an OAuth app
+* [RejectApp](docs/sdks/cluster/README.md#rejectapp) - Reject an OAuth app
+* [SuspendApp](docs/sdks/cluster/README.md#suspendapp) - Suspend an OAuth app
+* [UnsuspendApp](docs/sdks/cluster/README.md#unsuspendapp) - Reinstate a suspended OAuth app
+* [DeleteApp](docs/sdks/cluster/README.md#deleteapp) - Delete an org-registered OAuth app
 * [InviteInfo](docs/sdks/cluster/README.md#inviteinfo) - Read cluster-invite info (public)
 * [AcceptInvite](docs/sdks/cluster/README.md#acceptinvite) - Accept a cluster invitation (public)
 

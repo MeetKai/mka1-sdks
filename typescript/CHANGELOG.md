@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.69.4 — 2026-12-14
+### Other changes
+* `sdk.auth.apps.list()`: Added
+* `sdk.auth.apps.create()`: Added
+* `sdk.auth.apps.get()`: Added
+* `sdk.auth.apps.update()`: Added
+* `sdk.auth.apps.delete()`: Added
+* `sdk.auth.apps.submit()`: Added
+* `sdk.auth.apps.rotateSecret()`: Added
+* `sdk.auth.cluster.listApps()`: Added
+* `sdk.auth.cluster.getApp()`: Added
+* `sdk.auth.cluster.approveApp()`: Added
+* `sdk.auth.cluster.rejectApp()`: Added
+* `sdk.auth.cluster.suspendApp()`: Added
+* `sdk.auth.cluster.unsuspendApp()`: Added
+* `sdk.auth.cluster.deleteApp()`: Added
+
 ## v0.69.3 — 2026-12-12
 No SDK method changes.
 

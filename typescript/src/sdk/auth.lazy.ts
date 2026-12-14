@@ -5,6 +5,7 @@
 import { ClientSDK } from "../lib/sdks.js";
 import { ApiKey } from "./apikey.lazy.js";
 import { ApiKeys } from "./apikeys.lazy.js";
+import { Apps } from "./apps.lazy.js";
 import { Cluster } from "./cluster.lazy.js";
 import { Groups } from "./groups.lazy.js";
 import { ModelAccess } from "./modelaccess.lazy.js";
@@ -37,6 +38,11 @@ export class Auth extends ClientSDK {
   private _serviceAccounts?: ServiceAccounts;
   get serviceAccounts(): ServiceAccounts {
     return (this._serviceAccounts ??= new ServiceAccounts(this._options));
+  }
+
+  private _apps?: Apps;
+  get apps(): Apps {
+    return (this._apps ??= new Apps(this._options));
   }
 
   private _cluster?: Cluster;

@@ -21,6 +21,13 @@
 * [GetOwnerKeyRecovery](#getownerkeyrecovery) - Get an owner-key recovery request
 * [ApproveOwnerKeyRecovery](#approveownerkeyrecovery) - Approve an owner-key recovery
 * [RejectOwnerKeyRecovery](#rejectownerkeyrecovery) - Reject an owner-key recovery
+* [ListApps](#listapps) - List org-registered OAuth apps for review
+* [GetApp](#getapp) - Get an org-registered OAuth app
+* [ApproveApp](#approveapp) - Approve an OAuth app
+* [RejectApp](#rejectapp) - Reject an OAuth app
+* [SuspendApp](#suspendapp) - Suspend an OAuth app
+* [UnsuspendApp](#unsuspendapp) - Reinstate a suspended OAuth app
+* [DeleteApp](#deleteapp) - Delete an org-registered OAuth app
 * [InviteInfo](#inviteinfo) - Read cluster-invite info (public)
 * [AcceptInvite](#acceptinvite) - Accept a cluster invitation (public)
 
@@ -1051,6 +1058,438 @@ func main() {
 | apierrors.RejectOwnerKeyRecoveryGoneError            | 410                                                  | application/json                                     |
 | apierrors.RejectOwnerKeyRecoveryTooManyRequestsError | 429                                                  | application/json                                     |
 | apierrors.APIError                                   | 4XX, 5XX                                             | \*/\*                                                |
+
+## ListApps
+
+Cluster owners/admins on a browser session. Newest first; filter with `status`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listClusterApps" method="get" path="/api/v1/authentication/admin/cluster/apps" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.ListApps(ctx, operations.ListClusterAppsSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                | Type                                                                                     | Required                                                                                 | Description                                                                              |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `ctx`                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                    | :heavy_check_mark:                                                                       | The context to use for the request.                                                      |
+| `security`                                                                               | [operations.ListClusterAppsSecurity](../../models/operations/listclusterappssecurity.md) | :heavy_check_mark:                                                                       | The security requirements to use for the request.                                        |
+| `status`                                                                                 | `*string`                                                                                | :heavy_minus_sign:                                                                       | N/A                                                                                      |
+| `xOnBehalfOf`                                                                            | `*string`                                                                                | :heavy_minus_sign:                                                                       | Optional external end-user identifier forwarded by the API gateway.                      |
+| `opts`                                                                                   | [][operations.Option](../../models/operations/option.md)                                 | :heavy_minus_sign:                                                                       | The options for this request.                                                            |
+
+### Response
+
+**[*operations.ListClusterAppsResponse](../../models/operations/listclusterappsresponse.md), error**
+
+### Errors
+
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| apierrors.ListClusterAppsBadRequestError      | 400                                           | application/json                              |
+| apierrors.ListClusterAppsUnauthorizedError    | 401                                           | application/json                              |
+| apierrors.ListClusterAppsForbiddenError       | 403                                           | application/json                              |
+| apierrors.ListClusterAppsNotFoundError        | 404                                           | application/json                              |
+| apierrors.ListClusterAppsConflictError        | 409                                           | application/json                              |
+| apierrors.ListClusterAppsGoneError            | 410                                           | application/json                              |
+| apierrors.ListClusterAppsTooManyRequestsError | 429                                           | application/json                              |
+| apierrors.APIError                            | 4XX, 5XX                                      | \*/\*                                         |
+
+## GetApp
+
+Cluster owners/admins on a browser session.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getClusterApp" method="get" path="/api/v1/authentication/admin/cluster/apps/{clientId}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.GetApp(ctx, operations.GetClusterAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                            | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `ctx`                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                | :heavy_check_mark:                                                                   | The context to use for the request.                                                  |
+| `security`                                                                           | [operations.GetClusterAppSecurity](../../models/operations/getclusterappsecurity.md) | :heavy_check_mark:                                                                   | The security requirements to use for the request.                                    |
+| `clientID`                                                                           | `string`                                                                             | :heavy_check_mark:                                                                   | N/A                                                                                  |
+| `xOnBehalfOf`                                                                        | `*string`                                                                            | :heavy_minus_sign:                                                                   | Optional external end-user identifier forwarded by the API gateway.                  |
+| `opts`                                                                               | [][operations.Option](../../models/operations/option.md)                             | :heavy_minus_sign:                                                                   | The options for this request.                                                        |
+
+### Response
+
+**[*operations.GetClusterAppResponse](../../models/operations/getclusterappresponse.md), error**
+
+### Errors
+
+| Error Type                                  | Status Code                                 | Content Type                                |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| apierrors.GetClusterAppBadRequestError      | 400                                         | application/json                            |
+| apierrors.GetClusterAppUnauthorizedError    | 401                                         | application/json                            |
+| apierrors.GetClusterAppForbiddenError       | 403                                         | application/json                            |
+| apierrors.GetClusterAppNotFoundError        | 404                                         | application/json                            |
+| apierrors.GetClusterAppConflictError        | 409                                         | application/json                            |
+| apierrors.GetClusterAppGoneError            | 410                                         | application/json                            |
+| apierrors.GetClusterAppTooManyRequestsError | 429                                         | application/json                            |
+| apierrors.APIError                          | 4XX, 5XX                                    | \*/\*                                       |
+
+## ApproveApp
+
+Cluster owners/admins on a browser session. Moves an `in_review` app to `active`. The app's organization owners/admins are emailed.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="approveClusterApp" method="post" path="/api/v1/authentication/admin/cluster/apps/{clientId}/approve" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.ApproveApp(ctx, operations.ApproveClusterAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `security`                                                                                   | [operations.ApproveClusterAppSecurity](../../models/operations/approveclusterappsecurity.md) | :heavy_check_mark:                                                                           | The security requirements to use for the request.                                            |
+| `clientID`                                                                                   | `string`                                                                                     | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| `xOnBehalfOf`                                                                                | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Optional external end-user identifier forwarded by the API gateway.                          |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.ApproveClusterAppResponse](../../models/operations/approveclusterappresponse.md), error**
+
+### Errors
+
+| Error Type                                      | Status Code                                     | Content Type                                    |
+| ----------------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| apierrors.ApproveClusterAppBadRequestError      | 400                                             | application/json                                |
+| apierrors.ApproveClusterAppUnauthorizedError    | 401                                             | application/json                                |
+| apierrors.ApproveClusterAppForbiddenError       | 403                                             | application/json                                |
+| apierrors.ApproveClusterAppNotFoundError        | 404                                             | application/json                                |
+| apierrors.ApproveClusterAppConflictError        | 409                                             | application/json                                |
+| apierrors.ApproveClusterAppGoneError            | 410                                             | application/json                                |
+| apierrors.ApproveClusterAppTooManyRequestsError | 429                                             | application/json                                |
+| apierrors.APIError                              | 4XX, 5XX                                        | \*/\*                                           |
+
+## RejectApp
+
+Cluster owners/admins on a browser session. Moves an `in_review` app to `rejected`; the note is shown to the organization. The app's organization owners/admins are emailed.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="rejectClusterApp" method="post" path="/api/v1/authentication/admin/cluster/apps/{clientId}/reject" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.RejectApp(ctx, operations.RejectClusterAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", operations.RejectClusterAppRequestBody{
+        Note: "<value>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `security`                                                                                       | [operations.RejectClusterAppSecurity](../../models/operations/rejectclusterappsecurity.md)       | :heavy_check_mark:                                                                               | The security requirements to use for the request.                                                |
+| `clientID`                                                                                       | `string`                                                                                         | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `body`                                                                                           | [operations.RejectClusterAppRequestBody](../../models/operations/rejectclusterapprequestbody.md) | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.RejectClusterAppResponse](../../models/operations/rejectclusterappresponse.md), error**
+
+### Errors
+
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| apierrors.RejectClusterAppBadRequestError      | 400                                            | application/json                               |
+| apierrors.RejectClusterAppUnauthorizedError    | 401                                            | application/json                               |
+| apierrors.RejectClusterAppForbiddenError       | 403                                            | application/json                               |
+| apierrors.RejectClusterAppNotFoundError        | 404                                            | application/json                               |
+| apierrors.RejectClusterAppConflictError        | 409                                            | application/json                               |
+| apierrors.RejectClusterAppGoneError            | 410                                            | application/json                               |
+| apierrors.RejectClusterAppTooManyRequestsError | 429                                            | application/json                               |
+| apierrors.APIError                             | 4XX, 5XX                                       | \*/\*                                          |
+
+## SuspendApp
+
+Cluster owners/admins on a browser session. Moves an `active` app to `suspended`, which blocks sign-ins and requests. The app's organization owners/admins are emailed.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="suspendClusterApp" method="post" path="/api/v1/authentication/admin/cluster/apps/{clientId}/suspend" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.SuspendApp(ctx, operations.SuspendClusterAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                           | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                               | [context.Context](https://pkg.go.dev/context#Context)                                               | :heavy_check_mark:                                                                                  | The context to use for the request.                                                                 |
+| `security`                                                                                          | [operations.SuspendClusterAppSecurity](../../models/operations/suspendclusterappsecurity.md)        | :heavy_check_mark:                                                                                  | The security requirements to use for the request.                                                   |
+| `clientID`                                                                                          | `string`                                                                                            | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `xOnBehalfOf`                                                                                       | `*string`                                                                                           | :heavy_minus_sign:                                                                                  | Optional external end-user identifier forwarded by the API gateway.                                 |
+| `body`                                                                                              | [*operations.SuspendClusterAppRequestBody](../../models/operations/suspendclusterapprequestbody.md) | :heavy_minus_sign:                                                                                  | N/A                                                                                                 |
+| `opts`                                                                                              | [][operations.Option](../../models/operations/option.md)                                            | :heavy_minus_sign:                                                                                  | The options for this request.                                                                       |
+
+### Response
+
+**[*operations.SuspendClusterAppResponse](../../models/operations/suspendclusterappresponse.md), error**
+
+### Errors
+
+| Error Type                                      | Status Code                                     | Content Type                                    |
+| ----------------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| apierrors.SuspendClusterAppBadRequestError      | 400                                             | application/json                                |
+| apierrors.SuspendClusterAppUnauthorizedError    | 401                                             | application/json                                |
+| apierrors.SuspendClusterAppForbiddenError       | 403                                             | application/json                                |
+| apierrors.SuspendClusterAppNotFoundError        | 404                                             | application/json                                |
+| apierrors.SuspendClusterAppConflictError        | 409                                             | application/json                                |
+| apierrors.SuspendClusterAppGoneError            | 410                                             | application/json                                |
+| apierrors.SuspendClusterAppTooManyRequestsError | 429                                             | application/json                                |
+| apierrors.APIError                              | 4XX, 5XX                                        | \*/\*                                           |
+
+## UnsuspendApp
+
+Cluster owners/admins on a browser session. Moves a `suspended` app back to `active`. The app's organization owners/admins are emailed.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="unsuspendClusterApp" method="post" path="/api/v1/authentication/admin/cluster/apps/{clientId}/unsuspend" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.UnsuspendApp(ctx, operations.UnsuspendClusterAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                        | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                            | :heavy_check_mark:                                                                               | The context to use for the request.                                                              |
+| `security`                                                                                       | [operations.UnsuspendClusterAppSecurity](../../models/operations/unsuspendclusterappsecurity.md) | :heavy_check_mark:                                                                               | The security requirements to use for the request.                                                |
+| `clientID`                                                                                       | `string`                                                                                         | :heavy_check_mark:                                                                               | N/A                                                                                              |
+| `xOnBehalfOf`                                                                                    | `*string`                                                                                        | :heavy_minus_sign:                                                                               | Optional external end-user identifier forwarded by the API gateway.                              |
+| `opts`                                                                                           | [][operations.Option](../../models/operations/option.md)                                         | :heavy_minus_sign:                                                                               | The options for this request.                                                                    |
+
+### Response
+
+**[*operations.UnsuspendClusterAppResponse](../../models/operations/unsuspendclusterappresponse.md), error**
+
+### Errors
+
+| Error Type                                        | Status Code                                       | Content Type                                      |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| apierrors.UnsuspendClusterAppBadRequestError      | 400                                               | application/json                                  |
+| apierrors.UnsuspendClusterAppUnauthorizedError    | 401                                               | application/json                                  |
+| apierrors.UnsuspendClusterAppForbiddenError       | 403                                               | application/json                                  |
+| apierrors.UnsuspendClusterAppNotFoundError        | 404                                               | application/json                                  |
+| apierrors.UnsuspendClusterAppConflictError        | 409                                               | application/json                                  |
+| apierrors.UnsuspendClusterAppGoneError            | 410                                               | application/json                                  |
+| apierrors.UnsuspendClusterAppTooManyRequestsError | 429                                               | application/json                                  |
+| apierrors.APIError                                | 4XX, 5XX                                          | \*/\*                                             |
+
+## DeleteApp
+
+Cluster owners/admins on a browser session. Its client ID, tokens and consents stop working at once. The optional note goes in the email to the app's organization owners/admins.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteClusterApp" method="post" path="/api/v1/authentication/admin/cluster/apps/{clientId}/delete" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Cluster.DeleteApp(ctx, operations.DeleteClusterAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                         | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                             | [context.Context](https://pkg.go.dev/context#Context)                                             | :heavy_check_mark:                                                                                | The context to use for the request.                                                               |
+| `security`                                                                                        | [operations.DeleteClusterAppSecurity](../../models/operations/deleteclusterappsecurity.md)        | :heavy_check_mark:                                                                                | The security requirements to use for the request.                                                 |
+| `clientID`                                                                                        | `string`                                                                                          | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `xOnBehalfOf`                                                                                     | `*string`                                                                                         | :heavy_minus_sign:                                                                                | Optional external end-user identifier forwarded by the API gateway.                               |
+| `body`                                                                                            | [*operations.DeleteClusterAppRequestBody](../../models/operations/deleteclusterapprequestbody.md) | :heavy_minus_sign:                                                                                | N/A                                                                                               |
+| `opts`                                                                                            | [][operations.Option](../../models/operations/option.md)                                          | :heavy_minus_sign:                                                                                | The options for this request.                                                                     |
+
+### Response
+
+**[*operations.DeleteClusterAppResponse](../../models/operations/deleteclusterappresponse.md), error**
+
+### Errors
+
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| apierrors.DeleteClusterAppBadRequestError      | 400                                            | application/json                               |
+| apierrors.DeleteClusterAppUnauthorizedError    | 401                                            | application/json                               |
+| apierrors.DeleteClusterAppForbiddenError       | 403                                            | application/json                               |
+| apierrors.DeleteClusterAppNotFoundError        | 404                                            | application/json                               |
+| apierrors.DeleteClusterAppConflictError        | 409                                            | application/json                               |
+| apierrors.DeleteClusterAppGoneError            | 410                                            | application/json                               |
+| apierrors.DeleteClusterAppTooManyRequestsError | 429                                            | application/json                               |
+| apierrors.APIError                             | 4XX, 5XX                                       | \*/\*                                          |
 
 ## InviteInfo
 

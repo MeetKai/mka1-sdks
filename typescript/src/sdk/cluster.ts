@@ -4,21 +4,28 @@
 
 import { authClusterAcceptInvite } from "../funcs/authClusterAcceptInvite.js";
 import { authClusterAddOrgMember } from "../funcs/authClusterAddOrgMember.js";
+import { authClusterApproveApp } from "../funcs/authClusterApproveApp.js";
 import { authClusterApproveOwnerKeyRecovery } from "../funcs/authClusterApproveOwnerKeyRecovery.js";
 import { authClusterCreateInvite } from "../funcs/authClusterCreateInvite.js";
 import { authClusterCreateOrg } from "../funcs/authClusterCreateOrg.js";
+import { authClusterDeleteApp } from "../funcs/authClusterDeleteApp.js";
 import { authClusterDeleteOrg } from "../funcs/authClusterDeleteOrg.js";
+import { authClusterGetApp } from "../funcs/authClusterGetApp.js";
 import { authClusterGetOrg } from "../funcs/authClusterGetOrg.js";
 import { authClusterGetOwnerKeyRecovery } from "../funcs/authClusterGetOwnerKeyRecovery.js";
 import { authClusterInviteInfo } from "../funcs/authClusterInviteInfo.js";
 import { authClusterInviteOrgMembers } from "../funcs/authClusterInviteOrgMembers.js";
+import { authClusterListApps } from "../funcs/authClusterListApps.js";
 import { authClusterListInvites } from "../funcs/authClusterListInvites.js";
 import { authClusterListOrgs } from "../funcs/authClusterListOrgs.js";
 import { authClusterListOwnerKeyRecoveries } from "../funcs/authClusterListOwnerKeyRecoveries.js";
+import { authClusterRejectApp } from "../funcs/authClusterRejectApp.js";
 import { authClusterRejectOwnerKeyRecovery } from "../funcs/authClusterRejectOwnerKeyRecovery.js";
 import { authClusterRequestOwnerKeyRecovery } from "../funcs/authClusterRequestOwnerKeyRecovery.js";
 import { authClusterRevokeInvite } from "../funcs/authClusterRevokeInvite.js";
+import { authClusterSuspendApp } from "../funcs/authClusterSuspendApp.js";
 import { authClusterSuspendOrg } from "../funcs/authClusterSuspendOrg.js";
+import { authClusterUnsuspendApp } from "../funcs/authClusterUnsuspendApp.js";
 import { authClusterUnsuspendOrg } from "../funcs/authClusterUnsuspendOrg.js";
 import { authClusterUpdateInvite } from "../funcs/authClusterUpdateInvite.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -298,6 +305,139 @@ export class Cluster extends ClientSDK {
   ): Promise<operations.RejectOwnerKeyRecoveryResponseBody> {
     return unwrapAsync(authClusterRejectOwnerKeyRecovery(
       this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List org-registered OAuth apps for review
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Newest first; filter with `status`.
+   */
+  async listApps(
+    security: operations.ListClusterAppsSecurity,
+    request: operations.ListClusterAppsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListClusterAppsResponseBody> {
+    return unwrapAsync(authClusterListApps(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an org-registered OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session.
+   */
+  async getApp(
+    security: operations.GetClusterAppSecurity,
+    request: operations.GetClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetClusterAppResponseBody> {
+    return unwrapAsync(authClusterGetApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Approve an OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves an `in_review` app to `active`. The app's organization owners/admins are emailed.
+   */
+  async approveApp(
+    security: operations.ApproveClusterAppSecurity,
+    request: operations.ApproveClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ApproveClusterAppResponseBody> {
+    return unwrapAsync(authClusterApproveApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reject an OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves an `in_review` app to `rejected`; the note is shown to the organization. The app's organization owners/admins are emailed.
+   */
+  async rejectApp(
+    security: operations.RejectClusterAppSecurity,
+    request: operations.RejectClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RejectClusterAppResponseBody> {
+    return unwrapAsync(authClusterRejectApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Suspend an OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves an `active` app to `suspended`, which blocks sign-ins and requests. The app's organization owners/admins are emailed.
+   */
+  async suspendApp(
+    security: operations.SuspendClusterAppSecurity,
+    request: operations.SuspendClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.SuspendClusterAppResponseBody> {
+    return unwrapAsync(authClusterSuspendApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Reinstate a suspended OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Moves a `suspended` app back to `active`. The app's organization owners/admins are emailed.
+   */
+  async unsuspendApp(
+    security: operations.UnsuspendClusterAppSecurity,
+    request: operations.UnsuspendClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UnsuspendClusterAppResponseBody> {
+    return unwrapAsync(authClusterUnsuspendApp(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete an org-registered OAuth app
+   *
+   * @remarks
+   * Cluster owners/admins on a browser session. Its client ID, tokens and consents stop working at once. The optional note goes in the email to the app's organization owners/admins.
+   */
+  async deleteApp(
+    security: operations.DeleteClusterAppSecurity,
+    request: operations.DeleteClusterAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteClusterAppResponseBody> {
+    return unwrapAsync(authClusterDeleteApp(
+      this,
+      security,
       request,
       options,
     ));

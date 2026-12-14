@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 8d276a7fa1c27701afd3b119e2227d33
+  docChecksum: 461b121d277aa3754b9f7d6960a24551
   docVersion: 1.1.0
-  speakeasyVersion: 1.814.3
-  generationVersion: 2.973.1
-  releaseVersion: 0.25.3
-  configChecksum: 27132edf731f60b49cc541802fb953f9
+  speakeasyVersion: 1.814.4
+  generationVersion: 2.973.3
+  releaseVersion: 0.25.4
+  configChecksum: 5b797387615752f06dc5661585d5a8db
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: e4d48bec-3fb8-4c02-ba32-a1787b43a316
-  pristine_commit_hash: 639dfa3169340b968f22a9d8cd6428e398ea7db8
-  pristine_tree_hash: adf488f08e2ee32bfab7e71b431f16825f225e65
+  generation_id: 16ad565b-abea-433a-939e-56e9e8e88e12
+  pristine_commit_hash: 837e41078dd3e8662e96959e3658890020ad3f23
+  pristine_tree_hash: 335a2e728a2ce72932acd10dc21f6415bbd04a59
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:b7c123c03906c3882de585384476a914d5a82d6d
-    pristine_git_object: 1d50219835becaa19ad152af298818400996e75d
+    last_write_checksum: sha1:7cfe5f3f21a1ad20aeff691655cc502925117ba7
+    pristine_git_object: 6fdef7edcf8e62e00e320784bc2ead513dc1870a
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:971c3812427ca832d92215c97cb0ca71233d431a
-    pristine_git_object: ecb8921c4e22d1e23c47788884866cfea50b3b35
+    last_write_checksum: sha1:d1450ea3f3f478607c24cab6eca119c181761d60
+    pristine_git_object: 41477f3a7a89ec58172c37b82a22737a6019f0ef
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:b503c452184677a44055b91f2625863712ff052a
@@ -128,6 +128,10 @@ trackedFiles:
     id: 24e172b17b52
     last_write_checksum: sha1:b3d6451d77c43e1cccb07daf712b8a8660c063b3
     pristine_git_object: 9b8ddc9266904ccef17fdbabeaa418c8960e48af
+  src/meetkai_mka1/apps.py:
+    id: 775d323b31de
+    last_write_checksum: sha1:b0e9ab5ba27e3e98dae4501ef0860cbc299039c5
+    pristine_git_object: dc64b8496469c5901c8f498ac6884078f6a0c415
   src/meetkai_mka1/audit.py:
     id: 244e5326f90e
     last_write_checksum: sha1:09b36b3f60de1203d3441d7e2314bb6e210a7170
@@ -138,8 +142,8 @@ trackedFiles:
     pristine_git_object: 9a8ac0d8842bdf1d5e48222d6e9a2dc41bb80729
   src/meetkai_mka1/auth_sdk.py:
     id: 509ae897d8c2
-    last_write_checksum: sha1:44d86139ab3cee699c408f5d6f7e6942a16ed558
-    pristine_git_object: 689acf780ab0dd6b74538f41c71b2afb1d5f5a73
+    last_write_checksum: sha1:aac59ed2a4700b5afebe96b94f275a878b2fce5c
+    pristine_git_object: 6e94fec5effacd993a5b4d0ca889c5f728cc0178
   src/meetkai_mka1/basesdk.py:
     id: b992f56eef96
     last_write_checksum: sha1:f8113e0af85436134bf938806fcc08fb55bbb03e
@@ -170,8 +174,8 @@ trackedFiles:
     pristine_git_object: 2d5bb97e59d0d334594d97a35473662cbb529824
   src/meetkai_mka1/cluster.py:
     id: 8115aed0b6da
-    last_write_checksum: sha1:b761283d90314a59fdae15f78f5e9b49db9a256f
-    pristine_git_object: 70c8ecdcfda585054573ea00107a34089d9e64a2
+    last_write_checksum: sha1:6ba8bbcd1246152ab9f69dc7cf4535c08f902f5e
+    pristine_git_object: f14256d49532013b86e6426619d7adcb824d3de8
   src/meetkai_mka1/compute_catalog.py:
     id: a6995da7004d
     last_write_checksum: sha1:c47a84655e55a6c8bca3c8f460a845c27b71ebbe
@@ -222,8 +226,8 @@ trackedFiles:
     pristine_git_object: 9c73835977e1dd0548e6a4986af5cfb6b041cc8e
   src/meetkai_mka1/errors/__init__.py:
     id: 1dbc3dd68f9b
-    last_write_checksum: sha1:0d60b062ff6de232409ffe3bed11c3e5ee88531b
-    pristine_git_object: 04c6a6aa26216111166e0fa2188f5c2af5f99885
+    last_write_checksum: sha1:3dae68c85b387d0c6d9b60e6e5d4b157b74251c6
+    pristine_git_object: c24676f2c36ef82a46abc9ee263e2effeae9fd4a
   src/meetkai_mka1/errors/acceptclusterinviteop.py:
     id: 211a2fbcc3d1
     last_write_checksum: sha1:e8d9511d367286dc0496197da444b4fa1b455301
@@ -248,6 +252,10 @@ trackedFiles:
     id: 14903b3a968e
     last_write_checksum: sha1:127f1657ee2c38fd72ebc4f96e4c0a15a3a81bb2
     pristine_git_object: 85bcfae0a7a18c8038daba5d49ac942c4597f10b
+  src/meetkai_mka1/errors/approveclusterappop.py:
+    id: f1bcebe9928f
+    last_write_checksum: sha1:901f5e11ccc5726ca234215051424c028520e691
+    pristine_git_object: d33d3c08464e964676f34243ff9fd6349c2d05eb
   src/meetkai_mka1/errors/approveownerkeyrecoveryop.py:
     id: f0b791bae1ac
     last_write_checksum: sha1:27e96ef62aadc4883e37818a6c6f2779c728dc87
@@ -288,6 +296,10 @@ trackedFiles:
     id: b02e7e0bc794
     last_write_checksum: sha1:a0f1b633c15ad53a3b1a5f710335d88b10b21d87
     pristine_git_object: 1ace4199b4627a62fec26c75d7e3751dcd5735f8
+  src/meetkai_mka1/errors/deleteclusterappop.py:
+    id: b708a775999b
+    last_write_checksum: sha1:5d7b2e9ae8b5d78cd555dc63d9c6c1d652107edb
+    pristine_git_object: b88d73cb4d0228ada0b3388cfe013fd3e8568939
   src/meetkai_mka1/errors/deleteclusterorgop.py:
     id: 512e211bfc44
     last_write_checksum: sha1:c42b6b7cbf2a6d930ca280422d4b8cb03a115a27
@@ -296,6 +308,10 @@ trackedFiles:
     id: b67c9d7d15ab
     last_write_checksum: sha1:55dd9de6d35c9d0454b6f147ac355ef6840132d1
     pristine_git_object: 690aac66ec81105fdfc76ceea1175d9bbe45cbdb
+  src/meetkai_mka1/errors/deleteorgappop.py:
+    id: 0c913b37574e
+    last_write_checksum: sha1:e16ec1438fda2b6efe244b06a7ea79938eee67e4
+    pristine_git_object: 0ae475139cef5d4090af1dbbd1fbdd91fda3092f
   src/meetkai_mka1/errors/deleteorgroleop.py:
     id: 3ccd3f982680
     last_write_checksum: sha1:72ed26abf4a3fcf38e6891a2379cb70bc5533b50
@@ -340,6 +356,10 @@ trackedFiles:
     id: b7f022ec072f
     last_write_checksum: sha1:ae6d7ddbeb0cea3316c5357ef2565aadbc98ca32
     pristine_git_object: 03abe3c57d97bc6a7f526fd04882850a28bb6484
+  src/meetkai_mka1/errors/getclusterappop.py:
+    id: c48b2971d31b
+    last_write_checksum: sha1:243ac697f88ed2ff5d18d265621eca0c976ac1bf
+    pristine_git_object: d85961c37ff60fe4b49a39671341c5fe1ec16f88
   src/meetkai_mka1/errors/getclusterinviteinfoop.py:
     id: 4459d9424f21
     last_write_checksum: sha1:359febe1c65a53c62391a2fe40b36815f54d82ee
@@ -368,6 +388,10 @@ trackedFiles:
     id: 0571a7153a51
     last_write_checksum: sha1:5ca1b4289029a665d710a46108ddee7e5b68157d
     pristine_git_object: d46a960110cf055a180540acb9758f1b5918ac40
+  src/meetkai_mka1/errors/getorgappop.py:
+    id: b73f5765daa4
+    last_write_checksum: sha1:92578b7a7272b30dcffe64c7a64d30ac47522074
+    pristine_git_object: 6398a19d7df88edfd4e42923f8fc5aa33bce70f5
   src/meetkai_mka1/errors/getorgbyidop.py:
     id: 0d0f27acde9b
     last_write_checksum: sha1:b3ad3193d3bc690e8b7d465d681ba9c1a4db6e7b
@@ -428,6 +452,10 @@ trackedFiles:
     id: 4ab3c18a851d
     last_write_checksum: sha1:25c5f415d3c3562a9f86697b35e6f9f7bc2d5a31
     pristine_git_object: dc6860e8a8fb38246573f736e6e4edc25ad4b522
+  src/meetkai_mka1/errors/listclusterappsop.py:
+    id: d735d29dbe4b
+    last_write_checksum: sha1:e82261b0d53c3e30bde4ad894870006eb68c4ae0
+    pristine_git_object: 870757e2e47bf6da4334d1a3ffcac10208de164d
   src/meetkai_mka1/errors/listclusterinvitesop.py:
     id: c0432ebf9035
     last_write_checksum: sha1:8c09edbe01bbc3ad8eb76cdac3558039344aec93
@@ -448,6 +476,10 @@ trackedFiles:
     id: 29654b26f6a3
     last_write_checksum: sha1:8f48c3a482c254a6e3eced48e10631be63d0c8a3
     pristine_git_object: 820460478c955513e9574fe797ba8c2958e8e8d0
+  src/meetkai_mka1/errors/listorgappsop.py:
+    id: dc569c7a7e1f
+    last_write_checksum: sha1:68e1c77f78e374f7e41ac352a3e30f46a81185a4
+    pristine_git_object: ff13f2cb86999390110219f793c9c7ff9a7787e8
   src/meetkai_mka1/errors/listorgmembersop.py:
     id: 488080a32c22
     last_write_checksum: sha1:4d8558306cbf1db2dcb6a97cdc096c05bc1e33b4
@@ -496,6 +528,14 @@ trackedFiles:
     id: 804e8a6604e9
     last_write_checksum: sha1:6e15cc830283a74548aad4ddb80c8012f0fa1e3c
     pristine_git_object: c38c9ffcc1977c9b61c56c6d5f92e23674b49ee8
+  src/meetkai_mka1/errors/registerorgappop.py:
+    id: 017849249f47
+    last_write_checksum: sha1:9afce185ed1dca4481d2d12b08df2d9df520c1f4
+    pristine_git_object: 098a76831a2f9ecadae38c67756255f7d9c774c1
+  src/meetkai_mka1/errors/rejectclusterappop.py:
+    id: 5963a5074d11
+    last_write_checksum: sha1:d3b87b003a55db1d722fc6ac76f653884c8ffa2b
+    pristine_git_object: 13e37d77003748007d27a699333c045886f84bd4
   src/meetkai_mka1/errors/rejectownerkeyrecoveryop.py:
     id: 49ba515a57ce
     last_write_checksum: sha1:d7e89753d5cddc22e93a82209a122e85c07d5648
@@ -528,6 +568,10 @@ trackedFiles:
     id: 62103c947fa8
     last_write_checksum: sha1:dc1adcd9e5c19ddc907b722ed8eea57d2c0d07c3
     pristine_git_object: 0a6f4e9b6ba8e99b82a2d17705242ff9e90cbc1d
+  src/meetkai_mka1/errors/rotateorgappsecretop.py:
+    id: d885f309594f
+    last_write_checksum: sha1:9fe6899268d4d30c3717c200b76d6bfe56d6b09d
+    pristine_git_object: 7fd1bf84766267ea6af1914ceb5dcd948973de53
   src/meetkai_mka1/errors/sdkdefaulterror.py:
     id: 9ba931ded9d2
     last_write_checksum: sha1:6a913d7ba17d9d0f12891f8cfd6c9322682b7f74
@@ -548,14 +592,26 @@ trackedFiles:
     id: e11ef9b959bd
     last_write_checksum: sha1:0658419f77ef8e5167ebb191b026cf7fc7787af5
     pristine_git_object: 1c4c1f76f9c1b5e8bb2dc94d92ce7fab06cc646c
+  src/meetkai_mka1/errors/submitorgappop.py:
+    id: e9e7753903af
+    last_write_checksum: sha1:efc5dbe0a62d9ff3ac9b2da2f8c7a19338f2caef
+    pristine_git_object: 46f435f72b71fdba7a877c5960d0f7af6923e83e
   src/meetkai_mka1/errors/supportapierror.py:
     id: 05a1387542ef
     last_write_checksum: sha1:bed5e8e9d3dda66fb93b141707f254acf7c1c8f0
     pristine_git_object: f2cb27ea6aef3eec2c169555a2ddaec2817c53ad
+  src/meetkai_mka1/errors/suspendclusterappop.py:
+    id: 8a6f6e3135b6
+    last_write_checksum: sha1:c8cd34626694cda26635724741a86a77ca3dee47
+    pristine_git_object: f611e8ab39c60a8aaeaaad2ab019c45aa7d876f1
   src/meetkai_mka1/errors/suspendclusterorgop.py:
     id: 6e0c8d60da79
     last_write_checksum: sha1:3ca37d5f1998bc2a45064f2f530cecc91853e0c6
     pristine_git_object: e82af8d1b05e3f3fecd2efe4713009b6c093ead6
+  src/meetkai_mka1/errors/unsuspendclusterappop.py:
+    id: e2ac620c7e0e
+    last_write_checksum: sha1:cabfc59c108dc3645d5dc9d8a0aa3fe2b08e6672
+    pristine_git_object: 2f830a9d20e7e0ceb17fa00020a3cac21e6c3562
   src/meetkai_mka1/errors/unsuspendclusterorgop.py:
     id: 8e9d493b8769
     last_write_checksum: sha1:e8fb6c2b45804f62f409e2b80e5eb7caba349cd3
@@ -572,6 +628,10 @@ trackedFiles:
     id: 3542b73749b2
     last_write_checksum: sha1:524d9c9601a1eb9e0d10ecfcf37774308674d20f
     pristine_git_object: a30766344244c8b8d6e45226cd298e987020621e
+  src/meetkai_mka1/errors/updateorgappop.py:
+    id: c18f039955b8
+    last_write_checksum: sha1:c2b50fbce1db1552c53e304393c0fe0c9035978c
+    pristine_git_object: 3b6633000d1e27f7dd0033954fe2b2ca16f9ab0e
   src/meetkai_mka1/errors/updateorginboundrulesop.py:
     id: 42b6d9bf6a7d
     last_write_checksum: sha1:0f6f4d56b42dbf4796f7d81b49c09c9ba94b4a92
@@ -742,8 +802,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:1b9e135e7d2c8aa1f2d1f83fbf7be67a417c659d
-    pristine_git_object: f6883e937cff030101cd1ff2958d2b4e9ba3fa5b
+    last_write_checksum: sha1:c12b6bebc8086361e0e16147d3653255b50f0219
+    pristine_git_object: 7ff5ff619b25277e7362cd5e45ac8733841f9e04
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1064,6 +1124,10 @@ trackedFiles:
     id: 3e720b950ef0
     last_write_checksum: sha1:718c50085f13ac7b83d971ed9a3cc72e6b4432cb
     pristine_git_object: ab5888407625b0bec5eebb8a58056c8159dba35d
+  src/meetkai_mka1/models/approveclusterappop.py:
+    id: 8c8d0d7d4b28
+    last_write_checksum: sha1:4d71310634733973f5cbe7020a7c2695e937362e
+    pristine_git_object: 7b64fa94e5bcb91e8af86aab025d8f661d83059c
   src/meetkai_mka1/models/approveownerkeyrecoveryop.py:
     id: 4a1d0a9b6c40
     last_write_checksum: sha1:1878971ccf7548d95e83dcd024b6a7ca35e71e60
@@ -2484,6 +2548,10 @@ trackedFiles:
     id: c2945994a379
     last_write_checksum: sha1:d524f6d50dad4ed5b249ffb97d517aa4287e2366
     pristine_git_object: b28e66bb05b881d2ac8a8138e3bdcff24bd0194e
+  src/meetkai_mka1/models/deleteclusterappop.py:
+    id: ddd9f72d67e5
+    last_write_checksum: sha1:c21c5abb74c326dd37f73d6eaa86bbed6f52e019
+    pristine_git_object: 72f813af112a5f9ee0307d7545fabaa0982e44d0
   src/meetkai_mka1/models/deleteclusterorgop.py:
     id: 90086f21b46b
     last_write_checksum: sha1:302d33092e961e65d74ea8dc297eb8c2f9de70a6
@@ -2616,6 +2684,10 @@ trackedFiles:
     id: 9c697629f40b
     last_write_checksum: sha1:219c03feb521c87471436e483c62c5a20f0de3be
     pristine_git_object: 7394948d46cf70c99ad0470076f6847460828d8b
+  src/meetkai_mka1/models/deleteorgappop.py:
+    id: 884a907f9a52
+    last_write_checksum: sha1:51708ff0bdcad48eb76fba209856a22f07d8af19
+    pristine_git_object: 4635876439041f730f4799169dba1953975402a2
   src/meetkai_mka1/models/deleteorgautomodelop.py:
     id: 184c93dbf43b
     last_write_checksum: sha1:52cecb3cb63a43d68dd98b8b72cd7a5f2f731d8e
@@ -3588,6 +3660,10 @@ trackedFiles:
     id: 3adc4f9ddaaf
     last_write_checksum: sha1:2af76c5eb8874bd59b06dc423717da4a6d322f98
     pristine_git_object: a0a7dc4c69fad7b13ebc3b09d9a7b26220955ba4
+  src/meetkai_mka1/models/getclusterappop.py:
+    id: 541b253c6e77
+    last_write_checksum: sha1:5f1ea80c4e5caaad785ae0809c0bdfc058ea5ba0
+    pristine_git_object: 4d0052a4800c1be1b8d5c521b0d8466fd484f575
   src/meetkai_mka1/models/getclustercontentmarkingop.py:
     id: a007e8891453
     last_write_checksum: sha1:dc7d4c037da1d020acc8b45bc3c99e7066d2f623
@@ -3856,6 +3932,10 @@ trackedFiles:
     id: 7a54e9a69f73
     last_write_checksum: sha1:aedcfb41238a327b55cb68b6599a1f27bf1a7f41
     pristine_git_object: c784d15e83801a008add9e2fb130406613f08962
+  src/meetkai_mka1/models/getorgappop.py:
+    id: 8006239c136a
+    last_write_checksum: sha1:bbf802c8d2f8ea52c46afd0b245a8d81d232a13e
+    pristine_git_object: bb7e719889b2795fb07a31f542c394b882b37a1d
   src/meetkai_mka1/models/getorgbudgetenforcementop.py:
     id: 8cd5a6b509f2
     last_write_checksum: sha1:2264bef9b1ebb5cac30080c8abc30569451708e0
@@ -4508,6 +4588,10 @@ trackedFiles:
     id: 1c605a32e115
     last_write_checksum: sha1:b5b0cf901bd94b8d77db91430160400fec019db5
     pristine_git_object: e5dfe96ef68bae500f299e862453e89edacca00e
+  src/meetkai_mka1/models/listclusterappsop.py:
+    id: fc4a0dc1ef49
+    last_write_checksum: sha1:5c1925c703a6efde172e163e62b0cdf16926b03c
+    pristine_git_object: 4c8684dcc5fcf1e3dc645a08e6a81aebfe7b4ead
   src/meetkai_mka1/models/listclusterinvitesop.py:
     id: 1f309b0ea440
     last_write_checksum: sha1:3c9c739b4a72983ea7286f5a6ce16b49fd39c7d6
@@ -4776,6 +4860,10 @@ trackedFiles:
     id: 0848d6759ab0
     last_write_checksum: sha1:53903f63a0d2d58d4c05919d69e1fdac62c88442
     pristine_git_object: ee796878d0558c2a5ff7643eca5a9cc2027920da
+  src/meetkai_mka1/models/listorgappsop.py:
+    id: c47937d9346e
+    last_write_checksum: sha1:d3c7e9a6914fd0982555e119505082ac47573099
+    pristine_git_object: 0cebc3ad66293745e4eee7557ca50f34f302ab0f
   src/meetkai_mka1/models/listorgautomodelsresponse.py:
     id: f63ebfbcf430
     last_write_checksum: sha1:51427e260146a67d6497dafdaae64611bcd87fb4
@@ -5744,6 +5832,10 @@ trackedFiles:
     id: 6d1249aaff46
     last_write_checksum: sha1:2f524196b39a7f851d0a1d972e780ef805461a40
     pristine_git_object: 4e5b00caf3a3f463c8e9ca63c74cc1d9d7808c60
+  src/meetkai_mka1/models/registerorgappop.py:
+    id: 9814c165d63a
+    last_write_checksum: sha1:d8d4e2dcf74373a0e44119755568e297586d19a1
+    pristine_git_object: 512625de4f7d75afed4ff1d884d489b644c16bae
   src/meetkai_mka1/models/registryentryresponse.py:
     id: f990a542af8d
     last_write_checksum: sha1:17fb1a73657dcc70bf4bb425a6c0ebf94801428a
@@ -5772,6 +5864,10 @@ trackedFiles:
     id: dc1c26676dde
     last_write_checksum: sha1:2cbe263d6f44fe6bc90c5c3b9dedeff80fa14603
     pristine_git_object: 3e9046d3eba4831fc66894b1d510903f25df09ed
+  src/meetkai_mka1/models/rejectclusterappop.py:
+    id: 01954ad1a3c1
+    last_write_checksum: sha1:ada4734e5cfa88e3c3195baf2831399fcdb4ea8a
+    pristine_git_object: 6e07059638267d0007bdff6bd617e3841688b815
   src/meetkai_mka1/models/rejectownerkeyrecoveryop.py:
     id: 7d3a1e52db15
     last_write_checksum: sha1:1a5a4d2259e6f28a1a8d2c22dae9b9cad7acaf31
@@ -6340,6 +6436,10 @@ trackedFiles:
     id: 2822f17f3f97
     last_write_checksum: sha1:4916ae449ec60623aa96d4ed34f189366ed1f1b1
     pristine_git_object: f1afeaa22f0226bfe486b36776210d93423874e9
+  src/meetkai_mka1/models/rotateorgappsecretop.py:
+    id: cd5410d7f6a7
+    last_write_checksum: sha1:c7daa479f32575e08b3b3485a95d17db708176a7
+    pristine_git_object: 2e24a09e3b5b5a9eab35ad700ce777ef410c2410
   src/meetkai_mka1/models/run.py:
     id: 452d492bd8bc
     last_write_checksum: sha1:0b9d652c38e110d7662446cb28ef0a34feccfddb
@@ -6856,6 +6956,10 @@ trackedFiles:
     id: 4ffc098e0f20
     last_write_checksum: sha1:eb0cd82173683082c0977b1d218a63dc3bbd12b1
     pristine_git_object: 24edfb30234ab52f573c445946e0132d6e6034e8
+  src/meetkai_mka1/models/submitorgappop.py:
+    id: ea8cc7939eeb
+    last_write_checksum: sha1:771af1bba105840beb7b38f6ddeefa8f52024ac6
+    pristine_git_object: 1fb9875acaf8a8fd8e341263ee94f12b43382fc1
   src/meetkai_mka1/models/summarytext.py:
     id: f78ef8b35c44
     last_write_checksum: sha1:7d425aaa2a07b552bfb35b008be7ddda227612bc
@@ -6892,6 +6996,10 @@ trackedFiles:
     id: 467dc3bd01aa
     last_write_checksum: sha1:cd75cbb5831411c51e6164bb90cd5c2e05b15ff7
     pristine_git_object: 64b462d311cf668fbc773500cf8ed048370f0193
+  src/meetkai_mka1/models/suspendclusterappop.py:
+    id: e85cf8ad5ea6
+    last_write_checksum: sha1:e7d63d086c47f5c3037c5570995a33be5ccf2351
+    pristine_git_object: 89cd2cf802072a5f6247fdf112b03733796a945d
   src/meetkai_mka1/models/suspendclusterorgop.py:
     id: 6282f25366e1
     last_write_checksum: sha1:322f1b92821e92f5cd22bf81adda07c72de3c0a5
@@ -7148,6 +7256,10 @@ trackedFiles:
     id: 432c71eb41d8
     last_write_checksum: sha1:47e27e3fb4c813cf17937354931e0ae9be9cb79c
     pristine_git_object: 637a3b2641eb8afad78c604984708ba0454b1725
+  src/meetkai_mka1/models/unsuspendclusterappop.py:
+    id: a5e7509998c6
+    last_write_checksum: sha1:104d4a24d7ad88fb5d3bcdb5b7102320b62483aa
+    pristine_git_object: cdd8942def3b02bf5c7a00354523649ec6d74ff3
   src/meetkai_mka1/models/unsuspendclusterorgop.py:
     id: 85d04fff5f58
     last_write_checksum: sha1:9a52c725463e0266a8d8717b1ddd58dacf3463ff
@@ -7312,6 +7424,10 @@ trackedFiles:
     id: c8d4047db6a2
     last_write_checksum: sha1:1346b894b22c5932871701b3c7610c5e349163b0
     pristine_git_object: dfb6a79771208f5dbbe74ab2a99a445b4b1d3944
+  src/meetkai_mka1/models/updateorgappop.py:
+    id: b76ec36a2266
+    last_write_checksum: sha1:589641058c184699174b54e4ef0d42877d85f32b
+    pristine_git_object: 8e897e6e2e03fe7cde6c1b6852457272f969314d
   src/meetkai_mka1/models/updateorginboundrulesop.py:
     id: 2abd6ccb45a8
     last_write_checksum: sha1:15cddf77c2216b5271b8e2979251ca63b64384b1
@@ -16989,4 +17105,336 @@ examples:
           application/json: {"error": {"message": "<value>"}}
         "502":
           application/json: {"error": {"message": "<value>"}}
+  listOrgApps:
+    speakeasy-default-list-org-apps:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"available": false, "apps": [{"clientId": "<id>", "name": "<value>", "status": "testing", "homepageUrl": "https://zealous-brace.org/", "iconUrl": null, "redirectUris": ["<value 1>"], "reviewNote": "<value>", "reviewedAt": null, "createdAt": "1705460044861", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}]}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  registerOrgApp:
+    speakeasy-default-register-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+      requestBody:
+        application/json: {"name": "<value>", "redirectUris": ["https://jittery-pliers.biz/", "https://warmhearted-whack.name"]}
+      responses:
+        "201":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "in_review", "homepageUrl": "https://untried-comparison.com", "iconUrl": "https://dual-clavicle.com/", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1732009132858", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}, "clientSecret": "<value>"}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  getOrgApp:
+    speakeasy-default-get-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "suspended", "homepageUrl": "https://rowdy-window.name/", "iconUrl": "https://memorable-resource.com/", "redirectUris": ["<value 1>", "<value 2>", "<value 3>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1716370265232", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  updateOrgApp:
+    speakeasy-default-update-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+          clientId: "<id>"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "active", "homepageUrl": "https://ragged-hunger.org/", "iconUrl": "https://eminent-jet.net", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1711699976759", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  deleteOrgApp:
+    speakeasy-default-delete-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"deleted": true, "clientId": "<id>"}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  submitOrgApp:
+    speakeasy-default-submit-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "testing", "homepageUrl": "https://awesome-tuba.org", "iconUrl": null, "redirectUris": [], "reviewNote": null, "reviewedAt": "<value>", "createdAt": "1713887750759", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  rotateOrgAppSecret:
+    speakeasy-default-rotate-org-app-secret:
+      parameters:
+        path:
+          orgId: "<id>"
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"clientSecret": "<value>"}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  listClusterApps:
+    speakeasy-default-list-cluster-apps:
+      responses:
+        "200":
+          application/json: {"available": false, "apps": [{"clientId": "<id>", "name": "<value>", "status": "in_review", "homepageUrl": "https://sparkling-transom.info", "iconUrl": "https://quarrelsome-detective.name/", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1728640264240", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}]}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  getClusterApp:
+    speakeasy-default-get-cluster-app:
+      parameters:
+        path:
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "rejected", "homepageUrl": "https://international-cook.com/", "iconUrl": "https://shady-stall.name", "redirectUris": ["<value 1>"], "reviewNote": null, "reviewedAt": "<value>", "createdAt": "1714777021072", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  approveClusterApp:
+    speakeasy-default-approve-cluster-app:
+      parameters:
+        path:
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "testing", "homepageUrl": "https://unconscious-doubter.name/", "iconUrl": "https://bulky-swim.com/", "redirectUris": ["<value 1>", "<value 2>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1714094703660", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  rejectClusterApp:
+    speakeasy-default-reject-cluster-app:
+      parameters:
+        path:
+          clientId: "<id>"
+      requestBody:
+        application/json: {"note": "<value>"}
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "active", "homepageUrl": "https://wiggly-icebreaker.name/", "iconUrl": "https://probable-polarisation.info", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1707437419203", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  suspendClusterApp:
+    speakeasy-default-suspend-cluster-app:
+      parameters:
+        path:
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "active", "homepageUrl": "https://wide-eyed-minister.net", "iconUrl": null, "redirectUris": ["<value 1>", "<value 2>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1726993721671", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  unsuspendClusterApp:
+    speakeasy-default-unsuspend-cluster-app:
+      parameters:
+        path:
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "in_review", "homepageUrl": "https://possible-lamp.net", "iconUrl": "https://utilized-restaurant.name", "redirectUris": ["<value 1>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1706595228930", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  deleteClusterApp:
+    speakeasy-default-delete-cluster-app:
+      parameters:
+        path:
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"deleted": true, "clientId": "<id>"}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.auth.apps.list()`: **Added**
+  * `sdk.auth.apps.create()`: **Added**
+  * `sdk.auth.apps.get()`: **Added**
+  * `sdk.auth.apps.update()`: **Added**
+  * `sdk.auth.apps.delete()`: **Added**
+  * `sdk.auth.apps.submit()`: **Added**
+  * `sdk.auth.apps.rotate_secret()`: **Added**
+  * `sdk.auth.cluster.list_apps()`: **Added**
+  * `sdk.auth.cluster.get_app()`: **Added**
+  * `sdk.auth.cluster.approve_app()`: **Added**
+  * `sdk.auth.cluster.reject_app()`: **Added**
+  * `sdk.auth.cluster.suspend_app()`: **Added**
+  * `sdk.auth.cluster.unsuspend_app()`: **Added**
+  * `sdk.auth.cluster.delete_app()`: **Added**

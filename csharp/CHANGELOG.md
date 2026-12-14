@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.26.4 — 2026-12-14
+### Other changes
+* `Sdk.Auth.Apps.List()`: Added
+* `Sdk.Auth.Apps.Create()`: Added
+* `Sdk.Auth.Apps.Get()`: Added
+* `Sdk.Auth.Apps.Update()`: Added
+* `Sdk.Auth.Apps.Delete()`: Added
+* `Sdk.Auth.Apps.Submit()`: Added
+* `Sdk.Auth.Apps.RotateSecret()`: Added
+* `Sdk.Auth.Cluster.ListApps()`: Added
+* `Sdk.Auth.Cluster.GetApp()`: Added
+* `Sdk.Auth.Cluster.ApproveApp()`: Added
+* `Sdk.Auth.Cluster.RejectApp()`: Added
+* `Sdk.Auth.Cluster.SuspendApp()`: Added
+* `Sdk.Auth.Cluster.UnsuspendApp()`: Added
+* `Sdk.Auth.Cluster.DeleteApp()`: Added
+
 ## v0.26.3 — 2026-12-12
 No SDK method changes.
 

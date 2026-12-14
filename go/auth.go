@@ -13,6 +13,7 @@ type Auth struct {
 	APIKeys         *APIKeys
 	Groups          *Groups
 	ServiceAccounts *ServiceAccounts
+	Apps            *Apps
 	Cluster         *Cluster
 	ModelAccess     *ModelAccess
 	Oauth           *Oauth
@@ -33,6 +34,7 @@ func newAuth(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 		APIKeys:          newAPIKeys(rootSDK, sdkConfig, hooks),
 		Groups:           newGroups(rootSDK, sdkConfig, hooks),
 		ServiceAccounts:  newServiceAccounts(rootSDK, sdkConfig, hooks),
+		Apps:             newApps(rootSDK, sdkConfig, hooks),
 		Cluster:          newCluster(rootSDK, sdkConfig, hooks),
 		ModelAccess:      newModelAccess(rootSDK, sdkConfig, hooks),
 		Oauth:            newOauth(rootSDK, sdkConfig, hooks),
