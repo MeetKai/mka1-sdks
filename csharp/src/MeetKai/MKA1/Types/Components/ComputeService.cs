@@ -32,6 +32,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("created_at")]
         public DateTime CreatedAt { get; set; } = default!;
 
+        /// <summary>
+        /// A resource that has ended (succeeded, failed or terminated) lists none.
+        /// </summary>
         [JsonProperty("endpoints")]
         public List<ComputeEndpoint> Endpoints { get; set; } = default!;
 

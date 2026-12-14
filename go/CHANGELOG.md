@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.14.1 — 2026-12-14
+No SDK method changes.
+
 ## v0.14.0 — 2026-12-14
 ### ⚠️ Breaking changes
 * `Sdk.AgentConnectors.ListAgentConnectors()`: `request` Changed

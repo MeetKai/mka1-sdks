@@ -33,6 +33,7 @@ class ComputeServiceTypedDict(TypedDict):
     compute: ComputeRequestTypedDict
     created_at: datetime
     endpoints: List[ComputeEndpointTypedDict]
+    r"""A resource that has ended (succeeded, failed or terminated) lists none."""
     id: str
     limits: ComputeLimitsTypedDict
     reason: Nullable[ComputeReasonTypedDict]
@@ -61,6 +62,7 @@ class ComputeService(BaseModel):
     created_at: datetime
 
     endpoints: List[ComputeEndpoint]
+    r"""A resource that has ended (succeeded, failed or terminated) lists none."""
 
     id: str
 

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 676e4737bc479f81869438ec0e3c7a83
+  docChecksum: 1d0ec6752296cec4dee7b0ba0fe79548
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.25.8
-  configChecksum: 5b24ae0c9ecfb0f05a51057a2c053b1a
+  releaseVersion: 0.25.9
+  configChecksum: 8cdb17e6a3d91d74e62f6daacc90d74a
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: a994290d-5e4d-417c-9b20-db42d26ed9ff
-  pristine_commit_hash: 8b0990ceec7f511a74eb5d57ca25a934fab4f1ab
-  pristine_tree_hash: 9fba19e31b273f59c0e39b15a8f53f1141f130bf
+  generation_id: dffe6d98-6c7a-4a47-b39b-7d2e63a2dfde
+  pristine_commit_hash: a891ed89c98fb0d03c6c6715099869b9f00d06b7
+  pristine_tree_hash: 75a0c43d537f4d109226c0c173c2e3439c9d2ab4
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:15d645bd7fbc0e40130c0feffec0fc5aa016e50e
-    pristine_git_object: 39240255911d0df50042485b4abaf3a39705e548
+    last_write_checksum: sha1:196e44b6836301df13a1c734cf7664dfc92cc54f
+    pristine_git_object: 5c91ef56e62fa834b77d1bfeadf7908b4d0e976d
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:a6efa13c1a1c212218f0049acc4f9886053d1b3e
-    pristine_git_object: 5bf9d890383dd68b256fa55a501f5a9f66582881
+    last_write_checksum: sha1:d35424a163c0b525fe0a1a61dd7a097ac4389df7
+    pristine_git_object: 7f479bc398ef9bc48e352dc99e3490f58d03236f
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:06f628fb22da9ce6069325c62f69a79e55034a6f
@@ -1578,8 +1578,8 @@ trackedFiles:
     pristine_git_object: d64c6116eb7cca5e708bcbe9a95e17333433ae25
   src/meetkai_mka1/models/computeinstance.py:
     id: 98901f43d802
-    last_write_checksum: sha1:1048a5e7086faf03ca7ecb9f8753a9acbc29cddf
-    pristine_git_object: 93ddfbef6335475aece5c2f07e6ab95068f7ce32
+    last_write_checksum: sha1:b5d5328b9bf765aa17f213468c4c7d225d93913f
+    pristine_git_object: 1ea99204c5c05931a21e601a8178a3110e4c81f8
   src/meetkai_mka1/models/computeinstancelist.py:
     id: c7a681a3ccc0
     last_write_checksum: sha1:d0c58fbc42d1a021327aee45e3ac0d46ccf3006f
@@ -1590,8 +1590,8 @@ trackedFiles:
     pristine_git_object: 8d95f6cbbe917ef7c04a6e53ab850afd94df819f
   src/meetkai_mka1/models/computejob.py:
     id: ead80e41ac43
-    last_write_checksum: sha1:9eccca9ba5b6ad40b453c3897ed6a8f0b1b304af
-    pristine_git_object: 53843e6c4ad456ad0ef4a67b3191834f855458fe
+    last_write_checksum: sha1:fa25069ca6e95b3e881d49d4dc8df018edfb84b8
+    pristine_git_object: feab6fc0b5b4d4f877f785cbd39380ac6cf4ae5e
   src/meetkai_mka1/models/computejobcreate.py:
     id: "811941781484"
     last_write_checksum: sha1:5bdf160daae80f165c0a667e623b7ee56ed703d6
@@ -1758,8 +1758,8 @@ trackedFiles:
     pristine_git_object: b714ea4f9a05c6751f033e0a899ffe7251f13a6c
   src/meetkai_mka1/models/computeservice.py:
     id: 4fccc3312ecc
-    last_write_checksum: sha1:185bdc4ecb2408e7d84983709c1c3a282ae7da9d
-    pristine_git_object: e88fcb07c23dc0bc5305d985268d8be32a09b0f1
+    last_write_checksum: sha1:9cc1581e06b0f6c4cf237eea530e782ae545a4f1
+    pristine_git_object: 023802a9358cb9235eb44c81e5ced2e561be3f0e
   src/meetkai_mka1/models/computeserviceinput.py:
     id: a68843c7d489
     last_write_checksum: sha1:3f55bde459593d0574a3f0b84f2b2bc9f22802af
@@ -17430,4 +17430,3 @@ examples:
         "429":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.agent_connectors.list_agent_connectors()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n* `sdk.agent_connectors.create_agent_connector()`: \n  *  `request` **Changed**\n  *  `response.usage` **Added**\n* `sdk.agent_connectors.get_agent_connector()`:  `response.usage` **Added**\n* `sdk.agent_connectors.update_agent_connector_access()`: \n  *  `request.bot_setup.signups_closed` **Added**\n  *  `response.usage` **Added**\n* `sdk.agent_connectors.delete_agent_connector()`:  `error.status[409]` **Added**\n* `sdk.agent_connectors.activate_agent_connector()`: \n  *  `request.required_scopes` **Added**\n  *  `response.usage` **Added**\n"

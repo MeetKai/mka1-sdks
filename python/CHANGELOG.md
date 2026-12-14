@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.25.9 — 2026-12-14
+No SDK method changes.
+
 ## v0.25.8 — 2026-12-14
 ### Other changes
 * `sdk.agent_connectors.list_agent_connectors()`:

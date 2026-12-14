@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 676e4737bc479f81869438ec0e3c7a83
+  docChecksum: 1d0ec6752296cec4dee7b0ba0fe79548
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.0
-  configChecksum: 7489a44bb114271c578638fc793fdd68
+  releaseVersion: 0.14.1
+  configChecksum: 472a6ab39ed4e93d6d35fa9d199ebb4f
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 01cfadf6-bfa6-4369-a3b1-3b7f01e8a62a
-  pristine_commit_hash: 88543994f5162a0981ea802b98519bedb31f035b
-  pristine_tree_hash: 0c2763b0ac979ce024a7ec498f89323ae98efa1e
+  generation_id: b4017995-78bf-4d96-a35b-76ac35ae6789
+  pristine_commit_hash: 89c2ffa7ff8354b95cad12bb599ae38f358994dd
+  pristine_tree_hash: a9ff4a00d18a8e2e2f6d9d18f5370e2418fc2200
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4179,8 +4179,8 @@ trackedFiles:
     pristine_git_object: e85683911556d7f31c452e883497b9ac5ee7d9aa
   docs/models/components/computeinstance.md:
     id: db2b3acbe25f
-    last_write_checksum: sha1:f7d007ee15fb1fb0eba83efd685e72f33bfad991
-    pristine_git_object: 3dc9b9732f3a66dc0b2c53988c35610cfe4b0ee0
+    last_write_checksum: sha1:a145eb9bc62e3f43aa47930dd2ec3012a333158b
+    pristine_git_object: 2790ea0d88a5400257bc60266f14f72893cd6ec0
   docs/models/components/computeinstancelist.md:
     id: 5fcccb343a74
     last_write_checksum: sha1:27dee59f9ae95e92cd554fc399398bacdd32a353
@@ -4191,8 +4191,8 @@ trackedFiles:
     pristine_git_object: e751fc33d67d62db211d0bc056bc83028e985e18
   docs/models/components/computejob.md:
     id: e31eed50938d
-    last_write_checksum: sha1:2979377e9a3d83c58d998d98023b4bb5476e5cd7
-    pristine_git_object: 79decf34e4ce4175e2e5576cdc4bf6e3a6f6af18
+    last_write_checksum: sha1:5549a878297e209cc059c6d31252e066c7906d4a
+    pristine_git_object: 908a14152cb420f7ed7b927a80b972dd867cc6d2
   docs/models/components/computejobcreate.md:
     id: b624f597fcef
     last_write_checksum: sha1:a80f3aa27983e847d82b9fa4c1927a4bcfd48366
@@ -4395,8 +4395,8 @@ trackedFiles:
     pristine_git_object: a0e18d25b90c3d273eca3f7edab531fa8085a265
   docs/models/components/computeservice.md:
     id: 5505de1f7728
-    last_write_checksum: sha1:665c28abf4e1b503fa9bc3a74061956e07844893
-    pristine_git_object: 15b5e040c2c0f5aea3f31ff1401e824b38fae84a
+    last_write_checksum: sha1:3b4f3b697c84c77827d6d3a402287d1f0f3ea9b1
+    pristine_git_object: 759d9f181df764259c853a34bba46504a469fb99
   docs/models/components/computeserviceinput.md:
     id: 84895de9436d
     last_write_checksum: sha1:96649621fcfda180d88eaaca0632383594147d25
@@ -21723,8 +21723,8 @@ trackedFiles:
     pristine_git_object: 369a164f80d48d22cdb94bb3cfca600e06605f37
   models/components/computeinstance.go:
     id: dc4eac4cf48a
-    last_write_checksum: sha1:2792b74d71e9ab860be2c4e450d36b3036bc7b3c
-    pristine_git_object: 009cdd1607652d4bb339feccddf3c5761c6b5238
+    last_write_checksum: sha1:d6156c9827d47615dbf4bd9ddb5744fb65d2b62e
+    pristine_git_object: e568dcb7c6c9a85f7afefeedb086a10e85bc4e35
   models/components/computeinstancelist.go:
     id: 44fa1fe36415
     last_write_checksum: sha1:b6b54b39785c9b99a2b40ee6b589cc040a839599
@@ -21735,8 +21735,8 @@ trackedFiles:
     pristine_git_object: 61e7c92260e5b04b2d84e5c64bfdbb2077d74ac2
   models/components/computejob.go:
     id: ee0e65312b6a
-    last_write_checksum: sha1:90885fecbb631ca9f87fdbb3ce989e698634601e
-    pristine_git_object: 0c8708d48fdc0e41d86377d8f879514334bc9c97
+    last_write_checksum: sha1:c84bf3c6f19c4074e48a61c517867bd8cbab3336
+    pristine_git_object: 66dbcea70a65b6ed4f873ac94ce4140e9ef909d4
   models/components/computejobcreate.go:
     id: b2a487c71bab
     last_write_checksum: sha1:906d479dc8fd0aebf3edf2632de0742f1362f330
@@ -21903,8 +21903,8 @@ trackedFiles:
     pristine_git_object: 9ea408da514fc61a53e9a51d9236c4f3bba16808
   models/components/computeservice.go:
     id: 63bd34157153
-    last_write_checksum: sha1:6aa32cf23f6f05f6f02f3f14571d6f71ddf8ebdd
-    pristine_git_object: 3140e8e9afe5aeb68fb582e93ea2565246520dc0
+    last_write_checksum: sha1:d79587f65a2d00839399ca13d2c655a7eb3cd652
+    pristine_git_object: feaa0384d4896106a163b3a550d2fcb25c10bdd7
   models/components/computeserviceinput.go:
     id: 297060fbfc43
     last_write_checksum: sha1:9908073f45f9175b16a9967375d72fde6d33a3fb
@@ -28367,8 +28367,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:5705a218a552e27e295b689cb6aee9d4ec89832f
-    pristine_git_object: 4f6f8a929eeeadfda30c0e2c7b798a9c2d577755
+    last_write_checksum: sha1:3aabae9b52c6d2201a6db71e0a2991a5d4b94d6e
+    pristine_git_object: 7eb18f2ed246b6f8f28b32eaf07fed62ce06ffa2
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36322,4 +36322,3 @@ examples:
         "429":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.AgentConnectors.ListAgentConnectors()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response` **Changed**\n* `Sdk.AgentConnectors.CreateAgentConnector()`: \n  *  `request` **Changed**\n  *  `response.Usage` **Added**\n* `Sdk.AgentConnectors.GetAgentConnector()`:  `response.Usage` **Added**\n* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: \n  *  `request.Body.BotSetup.SignupsClosed` **Added**\n  *  `response.Usage` **Added**\n* `Sdk.AgentConnectors.DeleteAgentConnector()`:  `error.status[409]` **Added**\n* `Sdk.AgentConnectors.ActivateAgentConnector()`: \n  *  `request.RequiredScopes` **Added**\n  *  `response.Usage` **Added**\n"

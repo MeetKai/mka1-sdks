@@ -9,10 +9,11 @@ import (
 
 type ComputeJob struct {
 	// Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. A minute is recorded once it is over, so the figure trails a running resource by up to about two minutes. Provisional while the resource runs. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final.
-	AccruedUsd         float64           `json:"accrued_usd"`
-	AllocatedAt        *time.Time        `json:"allocated_at,omitzero"`
-	Compute            ComputeRequest    `json:"compute"`
-	CreatedAt          time.Time         `json:"created_at"`
+	AccruedUsd  float64        `json:"accrued_usd"`
+	AllocatedAt *time.Time     `json:"allocated_at,omitzero"`
+	Compute     ComputeRequest `json:"compute"`
+	CreatedAt   time.Time      `json:"created_at"`
+	// A resource that has ended (succeeded, failed or terminated) lists none.
 	Endpoints          []ComputeEndpoint `json:"endpoints"`
 	Hardware           *ComputeHardware  `json:"hardware,omitzero"`
 	ID                 string            `json:"id"`
