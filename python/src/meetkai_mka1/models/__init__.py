@@ -6290,6 +6290,7 @@ if TYPE_CHECKING:
         ResolveSupportCaseRequest,
         ResolveSupportCaseRequestTypedDict,
     )
+    from .resourceeffectivepermissionrole import ResourceEffectivePermissionRole
     from .resourcepermissiongranteetype import ResourcePermissionGranteeType
     from .resourcepermissionrole import ResourcePermissionRole
     from .resourcepermissionsource import ResourcePermissionSource
@@ -8650,6 +8651,7 @@ if TYPE_CHECKING:
         VectorStoreEffectivePermission,
         VectorStoreEffectivePermissionTypedDict,
     )
+    from .vectorstoreeffectivepermissionrole import VectorStoreEffectivePermissionRole
     from .vectorstorefile import (
         VectorStoreFile,
         VectorStoreFileAttributes,
@@ -13471,6 +13473,7 @@ __all__ = [
     "ResolveSupportCaseRequestTypedDict",
     "ResolvedReference",
     "ResolvedReferenceTypedDict",
+    "ResourceEffectivePermissionRole",
     "ResourcePermissionGranteeType",
     "ResourcePermissionRole",
     "ResourcePermissionSource",
@@ -15256,6 +15259,7 @@ __all__ = [
     "VectorStoreDeletionStatus",
     "VectorStoreDeletionStatusTypedDict",
     "VectorStoreEffectivePermission",
+    "VectorStoreEffectivePermissionRole",
     "VectorStoreEffectivePermissionTypedDict",
     "VectorStoreExpiresAfter",
     "VectorStoreExpiresAfterTypedDict",
@@ -20100,6 +20104,7 @@ _dynamic_imports: dict[str, str] = {
     "ResolveReferenceRequestTypedDict": ".resolvereferencerequest",
     "ResolveSupportCaseRequest": ".resolvesupportcaseop",
     "ResolveSupportCaseRequestTypedDict": ".resolvesupportcaseop",
+    "ResourceEffectivePermissionRole": ".resourceeffectivepermissionrole",
     "ResourcePermissionGranteeType": ".resourcepermissiongranteetype",
     "ResourcePermissionRole": ".resourcepermissionrole",
     "ResourcePermissionSource": ".resourcepermissionsource",
@@ -21856,6 +21861,7 @@ _dynamic_imports: dict[str, str] = {
     "VectorStoreDeletionStatusTypedDict": ".vectorstoredeletionstatus",
     "VectorStoreEffectivePermission": ".vectorstoreeffectivepermission",
     "VectorStoreEffectivePermissionTypedDict": ".vectorstoreeffectivepermission",
+    "VectorStoreEffectivePermissionRole": ".vectorstoreeffectivepermissionrole",
     "VectorStoreFile": ".vectorstorefile",
     "VectorStoreFileAttributes": ".vectorstorefile",
     "VectorStoreFileAttributesTypedDict": ".vectorstorefile",

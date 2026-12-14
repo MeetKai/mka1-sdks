@@ -8,15 +8,15 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  VectorStoreEffectivePermissionRole,
+  VectorStoreEffectivePermissionRole$inboundSchema,
+  VectorStoreEffectivePermissionRole$outboundSchema,
+} from "./vectorstoreeffectivepermissionrole.js";
+import {
   VectorStorePermissionGranteeType,
   VectorStorePermissionGranteeType$inboundSchema,
   VectorStorePermissionGranteeType$outboundSchema,
 } from "./vectorstorepermissiongranteetype.js";
-import {
-  VectorStorePermissionRole,
-  VectorStorePermissionRole$inboundSchema,
-  VectorStorePermissionRole$outboundSchema,
-} from "./vectorstorepermissionrole.js";
 import {
   VectorStorePermissionSource,
   VectorStorePermissionSource$inboundSchema,
@@ -41,11 +41,13 @@ export type VectorStoreEffectivePermission = {
   granteeType: VectorStorePermissionGranteeType;
   userId: string | null;
   /**
-   * The highest role the principal holds on the store, or null when it holds none.
+   * The highest role the principal holds on the store, or null when it holds none. `manager` is an admin of the store's organization asking about itself.
    */
-  role: VectorStorePermissionRole | null;
+  role: VectorStoreEffectivePermissionRole | null;
   /**
-   * Where the role comes from: the store's owner, a permission held by this principal, the store's `team` permission, or nothing — the principal reaches the store only as an admin of its org, if at all.
+   * Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the store's owner (`owner`), a permission held by this principal (`grant`), the store's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   source: VectorStorePermissionSource;
 };
@@ -61,7 +63,7 @@ export const VectorStoreEffectivePermission$inboundSchema: z.ZodType<
     vector_store_id: z.string(),
     grantee_type: VectorStorePermissionGranteeType$inboundSchema,
     user_id: z.nullable(z.string()),
-    role: z.nullable(VectorStorePermissionRole$inboundSchema),
+    role: z.nullable(VectorStoreEffectivePermissionRole$inboundSchema),
     source: VectorStorePermissionSource$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
@@ -92,7 +94,7 @@ export const VectorStoreEffectivePermission$outboundSchema: z.ZodType<
     vectorStoreId: z.string(),
     granteeType: VectorStorePermissionGranteeType$outboundSchema,
     userId: z.nullable(z.string()),
-    role: z.nullable(VectorStorePermissionRole$outboundSchema),
+    role: z.nullable(VectorStoreEffectivePermissionRole$outboundSchema),
     source: VectorStorePermissionSource$outboundSchema,
   }).transform((v) => {
     return remap$(v, {

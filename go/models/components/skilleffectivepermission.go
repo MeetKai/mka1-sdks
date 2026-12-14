@@ -17,9 +17,11 @@ type SkillEffectivePermission struct {
 	GranteeType ResourcePermissionGranteeType `json:"grantee_type"`
 	// The principal the permission applies to: a member's user id, or the end-user id a request is delegated to with `X-On-Behalf-Of`. `null` when the permission applies to the skill's team.
 	UserID *string `json:"user_id"`
-	// The highest role the principal holds on the skill, or null when it holds none.
-	Role *ResourcePermissionRole `json:"role"`
-	// Where the role comes from: the resource's owner, a permission held by this principal, the resource's `team` permission, or nothing — the principal reaches the resource only as an admin of its org, if at all.
+	// The highest role the principal holds on the skill, or null when it holds none. `manager` is an admin of the skill's organization asking about itself.
+	Role *ResourceEffectivePermissionRole `json:"role"`
+	// Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the resource's owner (`owner`), a permission held by this principal (`grant`), the resource's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Source ResourcePermissionSource `json:"source"`
 }
 
@@ -59,7 +61,7 @@ func (s *SkillEffectivePermission) GetUserID() *string {
 	return s.UserID
 }
 
-func (s *SkillEffectivePermission) GetRole() *ResourcePermissionRole {
+func (s *SkillEffectivePermission) GetRole() *ResourceEffectivePermissionRole {
 	if s == nil {
 		return nil
 	}

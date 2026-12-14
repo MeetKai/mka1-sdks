@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.13.7 — 2026-12-14
+### Other changes
+* `Sdk.Llm.Conversations.GetPermission()`: `response` Changed
+* `Sdk.Llm.Files.GetPermission()`: `response` Changed
+* `Sdk.Llm.Responses.GetPermission()`: `response` Changed
+* `Sdk.Llm.Skills.GetPermission()`: `response` Changed
+* `Sdk.Llm.VectorStores.GetPermission()`: `response` Changed
+
 ## v0.13.6 — 2026-12-14
 No SDK method changes.
 

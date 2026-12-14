@@ -16,9 +16,11 @@ type VectorStoreEffectivePermission struct {
 	// Who the permission applies to: one principal (`user`), or every member of the store's team (`team`).
 	GranteeType VectorStorePermissionGranteeType `json:"grantee_type"`
 	UserID      *string                          `json:"user_id"`
-	// The highest role the principal holds on the store, or null when it holds none.
-	Role *VectorStorePermissionRole `json:"role"`
-	// Where the role comes from: the store's owner, a permission held by this principal, the store's `team` permission, or nothing — the principal reaches the store only as an admin of its org, if at all.
+	// The highest role the principal holds on the store, or null when it holds none. `manager` is an admin of the store's organization asking about itself.
+	Role *VectorStoreEffectivePermissionRole `json:"role"`
+	// Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the store's owner (`owner`), a permission held by this principal (`grant`), the store's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
+	//
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	Source VectorStorePermissionSource `json:"source"`
 }
 
@@ -58,7 +60,7 @@ func (v *VectorStoreEffectivePermission) GetUserID() *string {
 	return v.UserID
 }
 
-func (v *VectorStoreEffectivePermission) GetRole() *VectorStorePermissionRole {
+func (v *VectorStoreEffectivePermission) GetRole() *VectorStoreEffectivePermissionRole {
 	if v == nil {
 		return nil
 	}

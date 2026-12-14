@@ -8,15 +8,15 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  ResourceEffectivePermissionRole,
+  ResourceEffectivePermissionRole$inboundSchema,
+  ResourceEffectivePermissionRole$outboundSchema,
+} from "./resourceeffectivepermissionrole.js";
+import {
   ResourcePermissionGranteeType,
   ResourcePermissionGranteeType$inboundSchema,
   ResourcePermissionGranteeType$outboundSchema,
 } from "./resourcepermissiongranteetype.js";
-import {
-  ResourcePermissionRole,
-  ResourcePermissionRole$inboundSchema,
-  ResourcePermissionRole$outboundSchema,
-} from "./resourcepermissionrole.js";
 import {
   ResourcePermissionSource,
   ResourcePermissionSource$inboundSchema,
@@ -44,11 +44,13 @@ export type FileEffectivePermission = {
    */
   userId: string | null;
   /**
-   * The highest role the principal holds on the file, or null when it holds none.
+   * The highest role the principal holds on the file, or null when it holds none. `manager` is an admin of the file's organization asking about itself.
    */
-  role: ResourcePermissionRole | null;
+  role: ResourceEffectivePermissionRole | null;
   /**
-   * Where the role comes from: the resource's owner, a permission held by this principal, the resource's `team` permission, or nothing — the principal reaches the resource only as an admin of its org, if at all.
+   * Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the resource's owner (`owner`), a permission held by this principal (`grant`), the resource's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
+   *
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   source: ResourcePermissionSource;
 };
@@ -64,7 +66,7 @@ export const FileEffectivePermission$inboundSchema: z.ZodType<
     file_id: z.string(),
     grantee_type: ResourcePermissionGranteeType$inboundSchema,
     user_id: z.nullable(z.string()),
-    role: z.nullable(ResourcePermissionRole$inboundSchema),
+    role: z.nullable(ResourceEffectivePermissionRole$inboundSchema),
     source: ResourcePermissionSource$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
@@ -95,7 +97,7 @@ export const FileEffectivePermission$outboundSchema: z.ZodType<
     fileId: z.string(),
     granteeType: ResourcePermissionGranteeType$outboundSchema,
     userId: z.nullable(z.string()),
-    role: z.nullable(ResourcePermissionRole$outboundSchema),
+    role: z.nullable(ResourceEffectivePermissionRole$outboundSchema),
     source: ResourcePermissionSource$outboundSchema,
   }).transform((v) => {
     return remap$(v, {

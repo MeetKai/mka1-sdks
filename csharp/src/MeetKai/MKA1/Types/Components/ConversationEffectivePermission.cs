@@ -12,6 +12,7 @@ namespace MeetKai.MKA1.Types.Components
     using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System;
 
     /// <summary>
     /// The effective permission of one principal on a conversation, with where it comes from.
@@ -43,14 +44,15 @@ namespace MeetKai.MKA1.Types.Components
         public string? UserId { get; set; }
 
         /// <summary>
-        /// The highest role the principal holds on the conversation, or null when it holds none.
+        /// The highest role the principal holds on the conversation, or null when it holds none. `manager` is an admin of the conversation's organization asking about itself.
         /// </summary>
         [JsonProperty("role", NullValueHandling = NullValueHandling.Include)]
-        public ResourcePermissionRole? Role { get; set; }
+        public ResourceEffectivePermissionRole? Role { get; set; }
 
         /// <summary>
-        /// Where the role comes from: the resource's owner, a permission held by this principal, the resource's `team` permission, or nothing — the principal reaches the resource only as an admin of its org, if at all.
+        /// Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the resource's owner (`owner`), a permission held by this principal (`grant`), the resource's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
         /// </summary>
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible")]
         [JsonProperty("source")]
         public ResourcePermissionSource Source { get; set; } = default!;
     }

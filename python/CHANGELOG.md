@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.25.7 — 2026-12-14
+### Other changes
+* `sdk.llm.conversations.get_permission()`: `response` Changed
+* `sdk.llm.files.get_permission()`: `response` Changed
+* `sdk.llm.responses.get_permission()`: `response` Changed
+* `sdk.llm.skills.get_permission()`: `response` Changed
+* `sdk.llm.vector_stores.get_permission()`: `response` Changed
+
 ## v0.25.6 — 2026-12-14
 No SDK method changes.
 

@@ -7,7 +7,9 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 
 /**
- * Where the role comes from: the store's owner, a permission held by this principal, the store's `team` permission, or nothing — the principal reaches the store only as an admin of its org, if at all.
+ * Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the store's owner (`owner`), a permission held by this principal (`grant`), the store's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export const VectorStorePermissionSource = {
   Owner: "owner",
@@ -16,7 +18,9 @@ export const VectorStorePermissionSource = {
   None: "none",
 } as const;
 /**
- * Where the role comes from: the store's owner, a permission held by this principal, the store's `team` permission, or nothing — the principal reaches the store only as an admin of its org, if at all.
+ * Deprecated: read `role`, and the permission list for what is stored. `role` and the list carry the same information. Where the role comes from: the store's owner (`owner`), a permission held by this principal (`grant`), the store's `team` permission (`team`), or neither (`none`), which is also the value for a `manager`.
+ *
+ * @deprecated enum: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export type VectorStorePermissionSource = ClosedEnum<
   typeof VectorStorePermissionSource
