@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: ddd3e27de2f721e7798871877a1d404f
+  docChecksum: 8b142fc3a916dc09fbf89a2ff95fcf65
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.69.5
-  configChecksum: abb95dbdafbf88e19b334d7e10196f2c
+  releaseVersion: 0.69.6
+  configChecksum: 3e6d305a32ce9dc9e26773d65538d027
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 457e0ff1-6b01-446f-bf0e-6da87f141ca3
-  pristine_commit_hash: c00f2de2b66238bad5f69f65043c3e2506e466c5
-  pristine_tree_hash: 00ecafdcbffdacfc8cb2ce85ad347c908386c04d
+  generation_id: fe4d43d2-cd84-46a3-b355-abcab70f59e3
+  pristine_commit_hash: c7d05170b2932cc06caa3502017d6f33a64327e0
+  pristine_tree_hash: d48e925aa7b1d9b1f1b95f2852caa9777d4075dd
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:6846b7549c3d23216d54457ceb493b84e5e8eae9
-    pristine_git_object: ab88f94de0815ed37515a7cb88699117116e65dc
+    last_write_checksum: sha1:fa393d24c5b5f49457f7eadf041d631df55ef955
+    pristine_git_object: 5f9bd224b32f26cc001b0f89b5c574483dd95859
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:c2c6667f4524ba3dea4af5cf6d585addce5f2e27
-    pristine_git_object: 182b12596b1e3ff6d14912d3dca19d415476d2cc
+    last_write_checksum: sha1:4666fda0745f07031e40268d49bd393f33e8730c
+    pristine_git_object: 7d042f621de9431d549e037b87105df230ba0f96
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2900,8 +2900,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:1c52ad6cf1a5605dda2db24c93da90f127a1ece5
-    pristine_git_object: 341a287e8a176c9c5440a2f13ea354154f1803b8
+    last_write_checksum: sha1:631877354a106b5465dd6497170d011aa2db22e0
+    pristine_git_object: a909505feac5150b779f531ca4c431929ac2947b
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2976,8 +2976,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:2b58671cafe9a86b8e4beba1c01377775d970250
-    pristine_git_object: d656b711fa78f10a9eab4e600f12dc8954dd310a
+    last_write_checksum: sha1:f38d9cd795d8319f797e813e594b8ff8d23d0dcc
+    pristine_git_object: 76830e3d2264d242af04d63667f5e94d8a5d43d6
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2992,8 +2992,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:1c5c9845a99288b471d299ea748a8e14a1b33cf3
-    pristine_git_object: d194d26a388e6eccb68fd8f4ce0c0f831401aef6
+    last_write_checksum: sha1:b133983486b20198a90ed034f65a64d641b2a2a9
+    pristine_git_object: 9fe816330848c1d17c7469d7f1810a9bce31bd95
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -6152,8 +6152,8 @@ trackedFiles:
     pristine_git_object: 914f27123548f07d869ddbc74982003c7a6d3668
   src/models/components/computeendpoint.ts:
     id: ff95a59b098f
-    last_write_checksum: sha1:937f66451e1b5287dab5635c02cdcfe556ba871c
-    pristine_git_object: ce9fef7c816a5981fd9daa5bd19a0811c02bb75b
+    last_write_checksum: sha1:eadc543ac9569f3557ca4d01611eaa552b33b66e
+    pristine_git_object: e3753b9de959cecd3e182c45581bc0a5710d7a86
   src/models/components/computeerror.ts:
     id: 1b95819f75db
     last_write_checksum: sha1:80259dcf7deeb3d769480e1098d7412b613549cc

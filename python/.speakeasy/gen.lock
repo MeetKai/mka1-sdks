@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: ddd3e27de2f721e7798871877a1d404f
+  docChecksum: 8b142fc3a916dc09fbf89a2ff95fcf65
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.25.5
-  configChecksum: a1e0217f1605fde63d89676e66be05a1
+  releaseVersion: 0.25.6
+  configChecksum: 93fb08002a1ddf810707fbbbff3ab57f
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: ee057830-bb20-45bc-87ac-4b49416d4d00
-  pristine_commit_hash: 523431659fef166540186f4ada16eff3a5fb5304
-  pristine_tree_hash: 51e4f08a565a67bd756f9b68a0f610bceda908d2
+  generation_id: 54153a08-8853-4708-bd0d-1bbb537e287d
+  pristine_commit_hash: 2b2c6c09dfd6f3e25d7e4fb3a796e4382f21c9a5
+  pristine_tree_hash: 0ef099fc32c44d536f917b583b2a1da2e103f61a
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:55a687ef85252b25fa9a4c4cc73682a68fd87b19
-    pristine_git_object: 9324e034ada6ad7c932b7ea5fc9d3e9653ed71d5
+    last_write_checksum: sha1:639e7d535d48a07b62b4f94843a7b4eebbc82b07
+    pristine_git_object: b53ddd2456a92565dca0a0cfe062be34878e4fa3
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:712a0c809e7bad6f7a2d54031f724ec6210ae67c
-    pristine_git_object: 5cf07ef8476980963d7d3d394c88ed5b9fdcbc4c
+    last_write_checksum: sha1:fb88b6139f7a6ebba4469352a8dd65b18af6d90e
+    pristine_git_object: e06f01825185995450b5823b19ae5a8068970088
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:b503c452184677a44055b91f2625863712ff052a
@@ -1554,8 +1554,8 @@ trackedFiles:
     pristine_git_object: b0ac6d5dc26ae88df6fe02f0a2b6db41a3a4cf20
   src/meetkai_mka1/models/computeendpoint.py:
     id: 4ae5c70b6da2
-    last_write_checksum: sha1:5d08244a6c4e493cd7668344fe674926a555cbeb
-    pristine_git_object: 01b6c7a48a4b108eb3ed5931d008d2fc5f623233
+    last_write_checksum: sha1:c7c72d97e3109b42f65ec4c122816820e6911d03
+    pristine_git_object: 65fb5691f2e08944092fe90bcdc9390649890c03
   src/meetkai_mka1/models/computeerror.py:
     id: d9ba8d26b74f
     last_write_checksum: sha1:378af544c8615dd3bfc35348073f0af1753c06d6
