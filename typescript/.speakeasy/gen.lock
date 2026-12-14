@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 461b121d277aa3754b9f7d6960a24551
+  docChecksum: ddd3e27de2f721e7798871877a1d404f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.69.4
-  configChecksum: a9d8b135802da793635c97aae53730bc
+  releaseVersion: 0.69.5
+  configChecksum: abb95dbdafbf88e19b334d7e10196f2c
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: d263480a-1aaa-4f44-b3d1-8c35610243db
-  pristine_commit_hash: 2a3925da5d1701a3b950dcdaca99cafdd9c649b8
-  pristine_tree_hash: 18472152ae2d7228a5826ae31d8f878cd7cefb25
+  generation_id: 457e0ff1-6b01-446f-bf0e-6da87f141ca3
+  pristine_commit_hash: c00f2de2b66238bad5f69f65043c3e2506e466c5
+  pristine_tree_hash: 00ecafdcbffdacfc8cb2ce85ad347c908386c04d
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:aedbddaab3a67c56057f57aea9acb5ca094a95c9
-    pristine_git_object: a23081bdcd75a3500b68379ae7444015e24e5bea
+    last_write_checksum: sha1:6846b7549c3d23216d54457ceb493b84e5e8eae9
+    pristine_git_object: ab88f94de0815ed37515a7cb88699117116e65dc
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:1a142f1b7529adf74b0ba19c8dd9668f2257b0ad
-    pristine_git_object: 57e4fcbec0e70c4316f6c153507c58104e0158b3
+    last_write_checksum: sha1:c2c6667f4524ba3dea4af5cf6d585addce5f2e27
+    pristine_git_object: 182b12596b1e3ff6d14912d3dca19d415476d2cc
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2900,8 +2900,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:09d1a34d379d07aeb845b1af904f420301873745
-    pristine_git_object: b773463031a0cb3c12127ef50f5a61cd75c544dc
+    last_write_checksum: sha1:1c52ad6cf1a5605dda2db24c93da90f127a1ece5
+    pristine_git_object: 341a287e8a176c9c5440a2f13ea354154f1803b8
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -2976,8 +2976,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:dace6bbf78fd3af3b1ddedfd65ccd92bdb4846e6
-    pristine_git_object: 97b3adfb88e06ed47773ad73d2eba188a076824c
+    last_write_checksum: sha1:2b58671cafe9a86b8e4beba1c01377775d970250
+    pristine_git_object: d656b711fa78f10a9eab4e600f12dc8954dd310a
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -2992,8 +2992,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:0ef2df2eb92464c40ca90b4ed850bed25e402e6e
-    pristine_git_object: 4de6813c8126551a38215139846dfc965f042de9
+    last_write_checksum: sha1:1c5c9845a99288b471d299ea748a8e14a1b33cf3
+    pristine_git_object: d194d26a388e6eccb68fd8f4ce0c0f831401aef6
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -6152,8 +6152,8 @@ trackedFiles:
     pristine_git_object: 914f27123548f07d869ddbc74982003c7a6d3668
   src/models/components/computeendpoint.ts:
     id: ff95a59b098f
-    last_write_checksum: sha1:f45766c797ac4359a110def1917073d4e1e21bfd
-    pristine_git_object: 9725121dcfa5dc3dd8b42cbbbedc62364a62d406
+    last_write_checksum: sha1:937f66451e1b5287dab5635c02cdcfe556ba871c
+    pristine_git_object: ce9fef7c816a5981fd9daa5bd19a0811c02bb75b
   src/models/components/computeerror.ts:
     id: 1b95819f75db
     last_write_checksum: sha1:80259dcf7deeb3d769480e1098d7412b613549cc
@@ -29087,22 +29087,6 @@ examples:
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `sdk.auth.apps.list()`: **Added**
-  * `sdk.auth.apps.create()`: **Added**
-  * `sdk.auth.apps.get()`: **Added**
-  * `sdk.auth.apps.update()`: **Added**
-  * `sdk.auth.apps.delete()`: **Added**
-  * `sdk.auth.apps.submit()`: **Added**
-  * `sdk.auth.apps.rotateSecret()`: **Added**
-  * `sdk.auth.cluster.listApps()`: **Added**
-  * `sdk.auth.cluster.getApp()`: **Added**
-  * `sdk.auth.cluster.approveApp()`: **Added**
-  * `sdk.auth.cluster.rejectApp()`: **Added**
-  * `sdk.auth.cluster.suspendApp()`: **Added**
-  * `sdk.auth.cluster.unsuspendApp()`: **Added**
-  * `sdk.auth.cluster.deleteApp()`: **Added**
 generatedFiles:
   - .gitattributes
   - .npmignore

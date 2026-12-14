@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 461b121d277aa3754b9f7d6960a24551
+  docChecksum: ddd3e27de2f721e7798871877a1d404f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.13.4
-  configChecksum: 03a8f5279e99e4a00f82d508e29488bf
+  releaseVersion: 0.13.5
+  configChecksum: e803a4e407dd078504a71f68d9d3be13
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: de3129fd-e709-448b-be86-39ecc1ce185b
-  pristine_commit_hash: 44348418fa0cd8abe1176bed3aa8ece0eb32592d
-  pristine_tree_hash: 5993f10221c51c9e7fed8a0463690260b70753eb
+  generation_id: f535cf45-1e47-43bc-82ab-ca128b8efef5
+  pristine_commit_hash: 5cf76fe786786ea99b43f482a3ee3fa70d31a9ad
+  pristine_tree_hash: 0e5b7710bb160a955bd02fbf921e7d86e257bcbe
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4151,8 +4151,8 @@ trackedFiles:
     pristine_git_object: bff98a573d658019a28518a3073545b3a76a7116
   docs/models/components/computeendpoint.md:
     id: 565dcf6cee87
-    last_write_checksum: sha1:0c4ca29a3363f9906fa5a7110604030a6311483e
-    pristine_git_object: d0c8625d69646bb9b78298eab60a1d825128fb48
+    last_write_checksum: sha1:4516bc3895a542e75dafa2c54faae6bfb8bbfab8
+    pristine_git_object: 95c56d7579b58aeac3448561e7d77cd04639eacd
   docs/models/components/computeerror.md:
     id: 28dd233ec08b
     last_write_checksum: sha1:182bb8326302110278fc75a52d99cffcdb25ada1
@@ -21683,8 +21683,8 @@ trackedFiles:
     pristine_git_object: 3d9e76ccfd76f63efdfe6579d52d9abb1ae92c72
   models/components/computeendpoint.go:
     id: e65f018c0d86
-    last_write_checksum: sha1:9d2a637b34d6250ef46942afb7b85748d1885ec1
-    pristine_git_object: e50eaed2464e580d2d91d5269d58003a973f787b
+    last_write_checksum: sha1:524f74324051ebdded6193fb7502a9b466fb3fd4
+    pristine_git_object: c812f4742b11427673cefdc98e591752f2df8f44
   models/components/computeerror.go:
     id: 0a9ed22df2db
     last_write_checksum: sha1:b67711d0cb19013af06b222db1f042f952027f1d
@@ -28343,8 +28343,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:4918811ab6f1ee427fb80c4780da56329bac3ef7
-    pristine_git_object: fb1ba7960487bfff8d4850daf9d5d4addcf52853
+    last_write_checksum: sha1:2e0bf17752bb505b44e52aeced8be17f81bfa3f6
+    pristine_git_object: 80f0fda4e777eac6e9ec14600a57644df170179e
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36298,19 +36298,3 @@ examples:
         "429":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Auth.Apps.List()`: **Added**
-  * `Sdk.Auth.Apps.Create()`: **Added**
-  * `Sdk.Auth.Apps.Get()`: **Added**
-  * `Sdk.Auth.Apps.Update()`: **Added**
-  * `Sdk.Auth.Apps.Delete()`: **Added**
-  * `Sdk.Auth.Apps.Submit()`: **Added**
-  * `Sdk.Auth.Apps.RotateSecret()`: **Added**
-  * `Sdk.Auth.Cluster.ListApps()`: **Added**
-  * `Sdk.Auth.Cluster.GetApp()`: **Added**
-  * `Sdk.Auth.Cluster.ApproveApp()`: **Added**
-  * `Sdk.Auth.Cluster.RejectApp()`: **Added**
-  * `Sdk.Auth.Cluster.SuspendApp()`: **Added**
-  * `Sdk.Auth.Cluster.UnsuspendApp()`: **Added**
-  * `Sdk.Auth.Cluster.DeleteApp()`: **Added**

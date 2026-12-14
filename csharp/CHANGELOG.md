@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.26.5 — 2026-12-14
+No SDK method changes.
+
 ## v0.26.4 — 2026-12-14
 ### Other changes
 * `Sdk.Auth.Apps.List()`: Added
