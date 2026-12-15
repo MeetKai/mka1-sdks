@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: b8e740aea7f2391a2e57a52dce3f6de5
+  docChecksum: e05c131bb12722b7e2ee4de564875200
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.2
-  configChecksum: ca2743bf7c6b8bc783f9c624431bcf1c
+  releaseVersion: 0.14.3
+  configChecksum: 7b6a9214234955d89d6f1cf9d9dfdb6a
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 050affc2-88e7-475f-9c6b-0461080a8dc3
-  pristine_commit_hash: a8e8eed20b3c347e1437ff924a6530d957ef1e19
-  pristine_tree_hash: 0b6a5d5d25dbcc1f725b89159e49638a553c2e80
+  generation_id: 53164878-ce68-4686-885e-68c6f151bad6
+  pristine_commit_hash: 9ae778a222a2af644fafd4630a67d69142abb85b
+  pristine_tree_hash: 41d5843d5732fbfd44fc73033f355a26fd418a1b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4155,8 +4155,8 @@ trackedFiles:
     pristine_git_object: bff98a573d658019a28518a3073545b3a76a7116
   docs/models/components/computeendpoint.md:
     id: 565dcf6cee87
-    last_write_checksum: sha1:1f00cf3a28c3048b477eb5d454733f4825e4886c
-    pristine_git_object: 2635345203fa56fe1bac9ad8572b875922cb2781
+    last_write_checksum: sha1:9326134aa641c690096e90cf1b370a33c6a9a63c
+    pristine_git_object: 0da243753567ba321d9b07dbcfa44432c691399e
   docs/models/components/computeerror.md:
     id: 28dd233ec08b
     last_write_checksum: sha1:182bb8326302110278fc75a52d99cffcdb25ada1
@@ -21699,8 +21699,8 @@ trackedFiles:
     pristine_git_object: 0900d4b6e8c348062f016b2ebcddf553bae0ca5d
   models/components/computeendpoint.go:
     id: e65f018c0d86
-    last_write_checksum: sha1:e3e9e5f6e00ef47822ffbae5f9a8b6d7146f4c9f
-    pristine_git_object: ab642da76335ce78e3a53d96f36326de970cd946
+    last_write_checksum: sha1:504694f5413d20d1ee4c4ad3335764eae127085e
+    pristine_git_object: 285303254143f6e0e91269463e78913629cd6653
   models/components/computeerror.go:
     id: 0a9ed22df2db
     last_write_checksum: sha1:b67711d0cb19013af06b222db1f042f952027f1d
@@ -28367,8 +28367,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:c8afdb650651f38c61ce47879ef53d3ba1f60711
-    pristine_git_object: 150e07a36a9706ed0304cdb13f0bed4286bef1dd
+    last_write_checksum: sha1:c8efb60c09258ea0028440f78a21a65c481fc84c
+    pristine_git_object: b22dbcbd570eeb57a054e8f35cd7374c11240411
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
