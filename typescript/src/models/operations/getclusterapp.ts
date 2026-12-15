@@ -39,6 +39,7 @@ export type GetClusterAppOrganization = {
 export type GetClusterAppApp = {
   clientId: string;
   name: string;
+  description: string | null;
   status: GetClusterAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -220,6 +221,7 @@ export const GetClusterAppApp$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: GetClusterAppStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -234,6 +236,7 @@ export const GetClusterAppApp$inboundSchema: z.ZodType<
 export type GetClusterAppApp$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -253,6 +256,7 @@ export const GetClusterAppApp$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: GetClusterAppStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

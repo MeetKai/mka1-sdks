@@ -41,6 +41,7 @@ export type ListOrgAppCatalogOrganization = {
 export type ListOrgAppCatalogApps = {
   clientId: string;
   name: string;
+  description: string | null;
   status: ListOrgAppCatalogStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -222,6 +223,7 @@ export const ListOrgAppCatalogApps$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: ListOrgAppCatalogStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -233,6 +235,7 @@ export const ListOrgAppCatalogApps$inboundSchema: z.ZodType<
 export type ListOrgAppCatalogApps$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -249,6 +252,7 @@ export const ListOrgAppCatalogApps$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: ListOrgAppCatalogStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

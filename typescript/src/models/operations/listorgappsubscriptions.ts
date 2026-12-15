@@ -41,6 +41,7 @@ export type ListOrgAppSubscriptionsOrganization = {
 export type ListOrgAppSubscriptionsApps = {
   clientId: string;
   name: string;
+  description: string | null;
   status: ListOrgAppSubscriptionsStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -229,6 +230,7 @@ export const ListOrgAppSubscriptionsApps$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: ListOrgAppSubscriptionsStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -242,6 +244,7 @@ export const ListOrgAppSubscriptionsApps$inboundSchema: z.ZodType<
 export type ListOrgAppSubscriptionsApps$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -258,6 +261,7 @@ export const ListOrgAppSubscriptionsApps$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: ListOrgAppSubscriptionsStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

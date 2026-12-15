@@ -15,6 +15,10 @@ export type RegisterOrgAppSecurity = {
 
 export type RegisterOrgAppRequestBody = {
   name: string;
+  /**
+   * What the app does, shown to other organizations in the app catalog. Null clears it.
+   */
+  description?: string | null | undefined;
   homepageUrl?: string | undefined;
   iconUrl?: string | undefined;
   redirectUris: Array<string>;
@@ -47,6 +51,7 @@ export type RegisterOrgAppOrganization = {
 export type App = {
   clientId: string;
   name: string;
+  description: string | null;
   status: RegisterOrgAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -116,6 +121,7 @@ export const RegisterOrgAppRequestBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string(),
+    description: z.nullable(z.string()).optional(),
     homepageUrl: z.string().optional(),
     iconUrl: z.string().optional(),
     redirectUris: z.array(z.string()),
@@ -124,6 +130,7 @@ export const RegisterOrgAppRequestBody$inboundSchema: z.ZodType<
 /** @internal */
 export type RegisterOrgAppRequestBody$Outbound = {
   name: string;
+  description?: string | null | undefined;
   homepageUrl?: string | undefined;
   iconUrl?: string | undefined;
   redirectUris: Array<string>;
@@ -137,6 +144,7 @@ export const RegisterOrgAppRequestBody$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string(),
+    description: z.nullable(z.string()).optional(),
     homepageUrl: z.string().optional(),
     iconUrl: z.string().optional(),
     redirectUris: z.array(z.string()),
@@ -283,6 +291,7 @@ export const App$inboundSchema: z.ZodType<App, z.ZodTypeDef, unknown> =
     z.object({
       clientId: z.string(),
       name: z.string(),
+      description: z.nullable(z.string()),
       status: RegisterOrgAppStatus$inboundSchema,
       homepageUrl: z.nullable(z.string()),
       iconUrl: z.nullable(z.string()),
@@ -297,6 +306,7 @@ export const App$inboundSchema: z.ZodType<App, z.ZodTypeDef, unknown> =
 export type App$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -313,6 +323,7 @@ export const App$outboundSchema: z.ZodType<App$Outbound, z.ZodTypeDef, App> =
     z.object({
       clientId: z.string(),
       name: z.string(),
+      description: z.nullable(z.string()),
       status: RegisterOrgAppStatus$outboundSchema,
       homepageUrl: z.nullable(z.string()),
       iconUrl: z.nullable(z.string()),

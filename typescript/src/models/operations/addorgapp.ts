@@ -44,6 +44,7 @@ export type AddOrgAppOrganization = {
 export type AddOrgAppApp = {
   clientId: string;
   name: string;
+  description: string | null;
   status: AddOrgAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -270,6 +271,7 @@ export const AddOrgAppApp$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: AddOrgAppStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -281,6 +283,7 @@ export const AddOrgAppApp$inboundSchema: z.ZodType<
 export type AddOrgAppApp$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -297,6 +300,7 @@ export const AddOrgAppApp$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: AddOrgAppStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

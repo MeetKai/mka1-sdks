@@ -46,6 +46,7 @@ export type SuspendClusterAppOrganization = {
 export type SuspendClusterAppApp = {
   clientId: string;
   name: string;
+  description: string | null;
   status: SuspendClusterAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -281,6 +282,7 @@ export const SuspendClusterAppApp$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: SuspendClusterAppStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -295,6 +297,7 @@ export const SuspendClusterAppApp$inboundSchema: z.ZodType<
 export type SuspendClusterAppApp$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -314,6 +317,7 @@ export const SuspendClusterAppApp$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: SuspendClusterAppStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

@@ -15,6 +15,10 @@ export type UpdateOrgAppSecurity = {
 
 export type UpdateOrgAppRequestBody = {
   name?: string | undefined;
+  /**
+   * What the app does, shown to other organizations in the app catalog. Null clears it.
+   */
+  description?: string | null | undefined;
   homepageUrl?: string | undefined;
   iconUrl?: string | undefined;
   redirectUris?: Array<string> | undefined;
@@ -48,6 +52,7 @@ export type UpdateOrgAppOrganization = {
 export type UpdateOrgAppApp = {
   clientId: string;
   name: string;
+  description: string | null;
   status: UpdateOrgAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -116,6 +121,7 @@ export const UpdateOrgAppRequestBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string().optional(),
+    description: z.nullable(z.string()).optional(),
     homepageUrl: z.string().optional(),
     iconUrl: z.string().optional(),
     redirectUris: z.array(z.string()).optional(),
@@ -124,6 +130,7 @@ export const UpdateOrgAppRequestBody$inboundSchema: z.ZodType<
 /** @internal */
 export type UpdateOrgAppRequestBody$Outbound = {
   name?: string | undefined;
+  description?: string | null | undefined;
   homepageUrl?: string | undefined;
   iconUrl?: string | undefined;
   redirectUris?: Array<string> | undefined;
@@ -137,6 +144,7 @@ export const UpdateOrgAppRequestBody$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string().optional(),
+    description: z.nullable(z.string()).optional(),
     homepageUrl: z.string().optional(),
     iconUrl: z.string().optional(),
     redirectUris: z.array(z.string()).optional(),
@@ -289,6 +297,7 @@ export const UpdateOrgAppApp$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: UpdateOrgAppStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -303,6 +312,7 @@ export const UpdateOrgAppApp$inboundSchema: z.ZodType<
 export type UpdateOrgAppApp$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -322,6 +332,7 @@ export const UpdateOrgAppApp$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: UpdateOrgAppStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

@@ -41,6 +41,7 @@ export type ApproveClusterAppOrganization = {
 export type ApproveClusterAppApp = {
   clientId: string;
   name: string;
+  description: string | null;
   status: ApproveClusterAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -224,6 +225,7 @@ export const ApproveClusterAppApp$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: ApproveClusterAppStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -238,6 +240,7 @@ export const ApproveClusterAppApp$inboundSchema: z.ZodType<
 export type ApproveClusterAppApp$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -257,6 +260,7 @@ export const ApproveClusterAppApp$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: ApproveClusterAppStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),

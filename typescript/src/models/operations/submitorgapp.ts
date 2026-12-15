@@ -40,6 +40,7 @@ export type SubmitOrgAppOrganization = {
 export type SubmitOrgAppApp = {
   clientId: string;
   name: string;
+  description: string | null;
   status: SubmitOrgAppStatus;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -224,6 +225,7 @@ export const SubmitOrgAppApp$inboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: SubmitOrgAppStatus$inboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
@@ -238,6 +240,7 @@ export const SubmitOrgAppApp$inboundSchema: z.ZodType<
 export type SubmitOrgAppApp$Outbound = {
   clientId: string;
   name: string;
+  description: string | null;
   status: string;
   homepageUrl: string | null;
   iconUrl: string | null;
@@ -257,6 +260,7 @@ export const SubmitOrgAppApp$outboundSchema: z.ZodType<
   z.object({
     clientId: z.string(),
     name: z.string(),
+    description: z.nullable(z.string()),
     status: SubmitOrgAppStatus$outboundSchema,
     homepageUrl: z.nullable(z.string()),
     iconUrl: z.nullable(z.string()),
