@@ -43,6 +43,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("registry_credential")]
         public ComputeRegistryCredential? RegistryCredential { get; set; }
 
+        /// <summary>
+        /// A Bash script, run with /bin/bash -lc, as the base64 of UTF-8 text without a zero byte, on every backend. Any other is refused at create with 422 validation_failed naming container.script_b64.
+        /// </summary>
         [JsonProperty("script_b64")]
         public string? ScriptB64 { get; set; }
 

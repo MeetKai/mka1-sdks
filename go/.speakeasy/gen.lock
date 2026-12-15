@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 1d0ec6752296cec4dee7b0ba0fe79548
+  docChecksum: b8e740aea7f2391a2e57a52dce3f6de5
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.1
-  configChecksum: 472a6ab39ed4e93d6d35fa9d199ebb4f
+  releaseVersion: 0.14.2
+  configChecksum: ca2743bf7c6b8bc783f9c624431bcf1c
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: b4017995-78bf-4d96-a35b-76ac35ae6789
-  pristine_commit_hash: 89c2ffa7ff8354b95cad12bb599ae38f358994dd
-  pristine_tree_hash: a9ff4a00d18a8e2e2f6d9d18f5370e2418fc2200
+  generation_id: 050affc2-88e7-475f-9c6b-0461080a8dc3
+  pristine_commit_hash: a8e8eed20b3c347e1437ff924a6530d957ef1e19
+  pristine_tree_hash: 0b6a5d5d25dbcc1f725b89159e49638a553c2e80
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4143,12 +4143,12 @@ trackedFiles:
     pristine_git_object: 2bf853b8eded7fe4e92c3b2aa1e4985fb4dc5d29
   docs/models/components/computecontainercreate1.md:
     id: cb9037506748
-    last_write_checksum: sha1:da2f64b077a89cf828906a015155a91f7a7076a5
-    pristine_git_object: 781fd9d07e05db11c06091e5354ae640161f385a
+    last_write_checksum: sha1:98c4cc4827e0aab53fe6e5aafb5bf707734aa6a8
+    pristine_git_object: ad64ac33d82a19dc5c51312575dd0b76bcba1f6c
   docs/models/components/computecontainercreate2.md:
     id: ac1e9c10c185
-    last_write_checksum: sha1:68a59f208d189aaeec545504bc65d6414404e709
-    pristine_git_object: 0d2da633369b09a8d8e7688abc5b7d567e8c34de
+    last_write_checksum: sha1:40f5f4a2ecc081e3bf22f3b8ab375dcb8fe35876
+    pristine_git_object: fbefc067efbd7520092af44d1d11920c88704f70
   docs/models/components/computecontainercreateunion.md:
     id: 80198bdd9191
     last_write_checksum: sha1:a63b673e55d6505cebd2a22aac7af4bba79c4cf2
@@ -4323,8 +4323,8 @@ trackedFiles:
     pristine_git_object: e695c082c9fef84b884b31e22a545fb9ac1751b4
   docs/models/components/computerequest.md:
     id: 0a40c8c845be
-    last_write_checksum: sha1:2b30c07328828497b0d67f02addd277bd754e123
-    pristine_git_object: 9625f4cc7d7a1c2bf6a0a01bd13a0aa269e14c19
+    last_write_checksum: sha1:e4bf68ff1d14729e2b21626f8ebf1741c62b052a
+    pristine_git_object: e38fc6055bbaf19aa655a9125d59ed018a6dd5cb
   docs/models/components/computeresourcecreate.md:
     id: 2a0bd0e7a397
     last_write_checksum: sha1:504b391d4dfb0c5c1e740df5648ace57f691dc83
@@ -21695,8 +21695,8 @@ trackedFiles:
     pristine_git_object: 07ebeb3d5e22429f2dc0631eea6f327340b6edcb
   models/components/computecontainercreateunion.go:
     id: 805bc2549abe
-    last_write_checksum: sha1:ee39ef6745d57a6dadc58eabdeb0371c44b2cc16
-    pristine_git_object: 3d9e76ccfd76f63efdfe6579d52d9abb1ae92c72
+    last_write_checksum: sha1:60e7114d7848a29fb524924e8a9e9b0bcb3d5cfa
+    pristine_git_object: 0900d4b6e8c348062f016b2ebcddf553bae0ca5d
   models/components/computeendpoint.go:
     id: e65f018c0d86
     last_write_checksum: sha1:e3e9e5f6e00ef47822ffbae5f9a8b6d7146f4c9f
@@ -21835,8 +21835,8 @@ trackedFiles:
     pristine_git_object: cc40acfbcc026c84270c75f59f1766897fd74b32
   models/components/computerequest.go:
     id: f73b5269475d
-    last_write_checksum: sha1:13cb5fc2e9d2d77493f014b4949e64c3a3e2ee38
-    pristine_git_object: 376d2af86c532f2ed74c01d5fd0cab0f8d43ed78
+    last_write_checksum: sha1:2f16726422fc19fc04c67a5be231ed9170c4f0e1
+    pristine_git_object: 558382b7a0acf1345090c4ea37d07b6128eec3a1
   models/components/computeresourcecreate.go:
     id: f653159b45a0
     last_write_checksum: sha1:ab17f172eeba8fc36de32498a66d7be3af954a50
@@ -28367,8 +28367,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:3aabae9b52c6d2201a6db71e0a2991a5d4b94d6e
-    pristine_git_object: 7eb18f2ed246b6f8f28b32eaf07fed62ce06ffa2
+    last_write_checksum: sha1:c8afdb650651f38c61ce47879ef53d3ba1f60711
+    pristine_git_object: 150e07a36a9706ed0304cdb13f0bed4286bef1dd
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be

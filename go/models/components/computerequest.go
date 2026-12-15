@@ -3,8 +3,9 @@
 package components
 
 type ComputeRequest struct {
-	Accelerator     string `json:"accelerator"`
-	EphemeralDiskGb int64  `json:"ephemeral_disk_gb"`
+	Accelerator string `json:"accelerator"`
+	// The workload's ephemeral disk in GB. On every backend, one larger than any offer of the request's shape takes, by the largest disk each offer names, is refused at create with 422 unsupported_configuration (details.capability capacity); it matches no offer, so a quote of an otherwise valid request with it is unavailable. Where the backend lists no offer of the shape, or an offer of the shape has an adjustable disk that names no maximum, it is not refused; an offer with a fixed disk takes up to its size, so one fixed at zero takes none.
+	EphemeralDiskGb int64 `json:"ephemeral_disk_gb"`
 	// Attached GPUs. Zero is valid only for CPU-class catalogue entries and required for one.
 	GpuCount int64 `json:"gpu_count"`
 	// Identical cooperating execution instances per allocation. Omission means one.

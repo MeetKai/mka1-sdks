@@ -17,6 +17,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("accelerator")]
         public string Accelerator { get; set; } = default!;
 
+        /// <summary>
+        /// The workload's ephemeral disk in GB. On every backend, one larger than any offer of the request's shape takes, by the largest disk each offer names, is refused at create with 422 unsupported_configuration (details.capability capacity); it matches no offer, so a quote of an otherwise valid request with it is unavailable. Where the backend lists no offer of the shape, or an offer of the shape has an adjustable disk that names no maximum, it is not refused; an offer with a fixed disk takes up to its size, so one fixed at zero takes none.
+        /// </summary>
         [JsonProperty("ephemeral_disk_gb")]
         public long EphemeralDiskGb { get; set; } = default!;
 
