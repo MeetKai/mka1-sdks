@@ -299,7 +299,7 @@ namespace MeetKai.MKA1
         /// List the apps an organization added.
         /// </summary>
         /// <remarks>
-        /// Organization owners/admins on a browser session. Newest first, in any status: an app that is no longer active stays listed so it can be removed, but nobody can use it.
+        /// Any member of the organization on a browser session. Newest first, in any status: an app that is no longer active stays listed so owners/admins can remove it, but nobody can use it. A member can authorize an active one when their role grants the scopes it requires.
         /// </remarks>
         /// <param name="security">A <see cref="ListOrgAppSubscriptionsSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
@@ -3205,7 +3205,7 @@ namespace MeetKai.MKA1
         /// List the apps an organization added.
         /// </summary>
         /// <remarks>
-        /// Organization owners/admins on a browser session. Newest first, in any status: an app that is no longer active stays listed so it can be removed, but nobody can use it.
+        /// Any member of the organization on a browser session. Newest first, in any status: an app that is no longer active stays listed so owners/admins can remove it, but nobody can use it. A member can authorize an active one when their role grants the scopes it requires.
         /// </remarks>
         /// <param name="security">A <see cref="ListOrgAppSubscriptionsSecurity"/> parameter.</param>
         /// <param name="orgId">Description not available.</param>
