@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.70.6 — 2026-12-15
+No SDK method changes.
+
 ## v0.70.5 — 2026-12-15
 ### Other changes
 * `sdk.auth.apps.catalog()`: Added

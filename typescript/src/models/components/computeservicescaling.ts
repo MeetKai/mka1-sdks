@@ -21,8 +21,17 @@ import {
 } from "./computescalingreplicas.js";
 
 export type ComputeServiceScaling = {
+  /**
+   * The policy Compute has handed to the service's backend; null until it has handed one. It does not say that copies are running: use replicas to see how many are.
+   */
   applied: ComputeScalingInput | null;
+  /**
+   * When Compute handed the applied policy to the backend; null until it has handed one.
+   */
   appliedAt: Date | null;
+  /**
+   * The generation of the applied policy; 0 until Compute has handed one to the backend.
+   */
   appliedGeneration: number;
   desired: ComputeScalingInput;
   desiredGeneration: number;
