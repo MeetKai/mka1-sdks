@@ -21,8 +21,11 @@ from typing_extensions import TypedDict
 
 class ComputeServiceScalingTypedDict(TypedDict):
     applied: Nullable[ComputeScalingInputTypedDict]
+    r"""The policy Compute has handed to the service's backend; null until it has handed one. It does not say that copies are running: use replicas to see how many are."""
     applied_at: Nullable[datetime]
+    r"""When Compute handed the applied policy to the backend; null until it has handed one."""
     applied_generation: int
+    r"""The generation of the applied policy; 0 until Compute has handed one to the backend."""
     desired: ComputeScalingInputTypedDict
     desired_generation: int
     desired_updated_at: datetime
@@ -31,10 +34,13 @@ class ComputeServiceScalingTypedDict(TypedDict):
 
 class ComputeServiceScaling(BaseModel):
     applied: Nullable[ComputeScalingInput]
+    r"""The policy Compute has handed to the service's backend; null until it has handed one. It does not say that copies are running: use replicas to see how many are."""
 
     applied_at: Nullable[datetime]
+    r"""When Compute handed the applied policy to the backend; null until it has handed one."""
 
     applied_generation: int
+    r"""The generation of the applied policy; 0 until Compute has handed one to the backend."""
 
     desired: ComputeScalingInput
 

@@ -8,8 +8,11 @@ import (
 )
 
 type ComputeServiceScaling struct {
-	Applied           *ComputeScalingInput   `json:"applied"`
-	AppliedAt         *time.Time             `json:"applied_at"`
+	// The policy Compute has handed to the service's backend; null until it has handed one. It does not say that copies are running: use replicas to see how many are.
+	Applied *ComputeScalingInput `json:"applied"`
+	// When Compute handed the applied policy to the backend; null until it has handed one.
+	AppliedAt *time.Time `json:"applied_at"`
+	// The generation of the applied policy; 0 until Compute has handed one to the backend.
 	AppliedGeneration int64                  `json:"applied_generation"`
 	Desired           ComputeScalingInput    `json:"desired"`
 	DesiredGeneration int64                  `json:"desired_generation"`

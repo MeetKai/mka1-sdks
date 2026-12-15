@@ -124,7 +124,7 @@ namespace MeetKai.MKA1
         /// List observed job instances.
         /// </summary>
         /// <remarks>
-        /// The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster currently lists none, in any state.<br/>
+        /// The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster lists one instance from when its first Pod is scheduled onto a node: rank 0, whose id is the run's id followed by -0, whose provider_resource_type is execution, with its hardware, region, price_usd_hr, started_at and exit_code. One created on the mka1 cluster before Compute's engine ran new cluster workloads lists none, in any state.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="ListJobInstancesRequest"/> parameter.</param>
@@ -942,7 +942,7 @@ namespace MeetKai.MKA1
         /// List observed job instances.
         /// </summary>
         /// <remarks>
-        /// The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster currently lists none, in any state.<br/>
+        /// The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster lists one instance from when its first Pod is scheduled onto a node: rank 0, whose id is the run's id followed by -0, whose provider_resource_type is execution, with its hardware, region, price_usd_hr, started_at and exit_code. One created on the mka1 cluster before Compute's engine ran new cluster workloads lists none, in any state.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="ListJobInstancesRequest"/> parameter.</param>

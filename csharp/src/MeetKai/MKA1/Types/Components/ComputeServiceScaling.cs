@@ -16,12 +16,21 @@ namespace MeetKai.MKA1.Types.Components
 
     public class ComputeServiceScaling
     {
+        /// <summary>
+        /// The policy Compute has handed to the service's backend; null until it has handed one. It does not say that copies are running: use replicas to see how many are.
+        /// </summary>
         [JsonProperty("applied", NullValueHandling = NullValueHandling.Include)]
         public ComputeScalingInput? Applied { get; set; }
 
+        /// <summary>
+        /// When Compute handed the applied policy to the backend; null until it has handed one.
+        /// </summary>
         [JsonProperty("applied_at", NullValueHandling = NullValueHandling.Include)]
         public DateTime? AppliedAt { get; set; }
 
+        /// <summary>
+        /// The generation of the applied policy; 0 until Compute has handed one to the backend.
+        /// </summary>
         [JsonProperty("applied_generation")]
         public long AppliedGeneration { get; set; } = default!;
 
