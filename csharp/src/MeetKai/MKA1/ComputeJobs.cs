@@ -124,7 +124,8 @@ namespace MeetKai.MKA1
         /// List observed job instances.
         /// </summary>
         /// <remarks>
-        /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
+        /// The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster currently lists none, in any state.<br/>
+        /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="ListJobInstancesRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
@@ -941,7 +942,8 @@ namespace MeetKai.MKA1
         /// List observed job instances.
         /// </summary>
         /// <remarks>
-        /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
+        /// The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster currently lists none, in any state.<br/>
+        /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="ListJobInstancesRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>

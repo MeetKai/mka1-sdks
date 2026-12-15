@@ -124,7 +124,8 @@ namespace MeetKai.MKA1
         /// List observed service instances.
         /// </summary>
         /// <remarks>
-        /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
+        /// The instances of the service's latest allocated run, listed together with its allocated_at, hardware and provider, as the service's allocated_at says: none until that run first holds hardware, and so none while the service is allocating for the first time. A service on the mka1 cluster currently lists none, in any state.<br/>
+        /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="ListServiceInstancesRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
@@ -962,7 +963,8 @@ namespace MeetKai.MKA1
         /// List observed service instances.
         /// </summary>
         /// <remarks>
-        /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
+        /// The instances of the service's latest allocated run, listed together with its allocated_at, hardware and provider, as the service's allocated_at says: none until that run first holds hardware, and so none while the service is allocating for the first time. A service on the mka1 cluster currently lists none, in any state.<br/>
+        /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="ListServiceInstancesRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>

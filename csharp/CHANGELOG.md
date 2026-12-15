@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.28.5 — 2026-12-15
+No SDK method changes.
+
 ## v0.28.4 — 2026-12-15
 ### Other changes
 * `Sdk.Auth.Apps.Catalog()`: Added

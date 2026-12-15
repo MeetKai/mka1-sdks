@@ -9,18 +9,20 @@ import (
 
 type ComputeService struct {
 	// Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. A minute is recorded once it is over, so the figure trails a running resource by up to about two minutes. Provisional while the resource runs. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final.
-	AccruedUsd  float64        `json:"accrued_usd"`
+	AccruedUsd float64 `json:"accrued_usd"`
+	// When the resource's latest allocated run first held hardware. hardware, provider, ssh, the URLs in endpoints and the instances its instances operation lists describe that run too, and appear together with allocated_at; until then none of them is shown and no instance is listed. A resource on the mka1 cluster currently lists no instance, in any state; its allocated_at, hardware and provider appear when its first Pod is scheduled onto a node. A run billed as one unit (runpod, a mka1-runai job) holds hardware from its allocation. For a run whose replicas are each billed (a mka1-runai service, a workload on the mka1 cluster) it is the earliest start among its replicas' holds: its first Pod scheduled onto a node, or placed on a GPU. That can move earlier once, if a replica listed later began earlier. On mka1-runai it is the time Run:ai gives for the Pod's placement where Compute has read it, and otherwise the time of the look that first listed the Pod, so it can be a little before or after the run's allocation. The resource normally leaves allocating at that moment, so on a first attempt none of these is shown while it is allocating. They part in four cases: a resource retried on another offer is allocating again and shows the run before, where that run held hardware, until its next run is allocated; a resource made provisioning because its container was reported started before any replica was listed shows none of them until one is; a resource whose run ended with no replica ever listed shows none of them; and a resource torn down while allocating whose first replica only its teardown's look listed ends without ever being provisioning, and shows them.
 	AllocatedAt *time.Time     `json:"allocated_at,omitzero"`
 	Compute     ComputeRequest `json:"compute"`
 	CreatedAt   time.Time      `json:"created_at"`
 	// A resource that has ended (succeeded, failed or terminated) lists none.
-	Endpoints          []ComputeEndpoint `json:"endpoints"`
-	Hardware           *ComputeHardware  `json:"hardware,omitzero"`
-	ID                 string            `json:"id"`
-	InstancePriceUsdHr *float64          `json:"instance_price_usd_hr,omitzero"`
-	Limits             ComputeLimits     `json:"limits"`
-	Name               *string           `json:"name,omitzero"`
-	PriceUsdHr         *float64          `json:"price_usd_hr,omitzero"`
+	Endpoints []ComputeEndpoint `json:"endpoints"`
+	Hardware  *ComputeHardware  `json:"hardware,omitzero"`
+	ID        string            `json:"id"`
+	// A service's rate in USD an hour for one replica, which each replica is billed at; price_usd_hr is this times the most replicas the service may hold. A job shows none, and neither does a service whose replicas are billed together as one unit, as a runpod service's are.
+	InstancePriceUsdHr *float64      `json:"instance_price_usd_hr,omitzero"`
+	Limits             ComputeLimits `json:"limits"`
+	Name               *string       `json:"name,omitzero"`
+	PriceUsdHr         *float64      `json:"price_usd_hr,omitzero"`
 	// The name a deployment registered a backend under: a lowercase DNS label, unique in the deployment and spelled exactly as registered. It is what a request selects a backend by and what every record names it by. A deployment accepts the names it registered, which GET /catalog/providers lists with each backend's kind. MeetKai's deployments register mka1 (kind kubernetes), mka1-runai (kind runai) and runpod (kind runpod).
 	Provider   *string                        `json:"provider,omitzero"`
 	Reason     *ComputeReason                 `json:"reason"`
