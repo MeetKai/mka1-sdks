@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * List the apps an organization added
  *
  * @remarks
- * Organization owners/admins on a browser session. Newest first, in any status: an app that is no longer active stays listed so it can be removed, but nobody can use it.
+ * Any member of the organization on a browser session. Newest first, in any status: an app that is no longer active stays listed so owners/admins can remove it, but nobody can use it. A member can authorize an active one when their role grants the scopes it requires.
  */
 export function authAppsListSubscriptions(
   client: SDKCore,
