@@ -28,7 +28,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class ComputeJobTypedDict(TypedDict):
     accrued_usd: float
-    r"""Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. A minute is recorded once it is over, so the figure trails a running resource by up to about two minutes. Provisional while the resource runs. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final."""
+    r"""Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. A minute is recorded once it is over, so the figure trails a running resource by up to about two minutes. Provisional while the resource runs. A job or service shows as ended only once its usage is recorded through the time it stopped. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final."""
     compute: ComputeRequestTypedDict
     created_at: datetime
     endpoints: List[ComputeEndpointTypedDict]
@@ -55,7 +55,7 @@ class ComputeJobTypedDict(TypedDict):
 
 class ComputeJob(BaseModel):
     accrued_usd: float
-    r"""Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. A minute is recorded once it is over, so the figure trails a running resource by up to about two minutes. Provisional while the resource runs. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final."""
+    r"""Lifetime cost in USD recorded in the usage ledger for this resource, compute plus any volume billed to it. A minute is recorded once it is over, so the figure trails a running resource by up to about two minutes. Provisional while the resource runs. A job or service shows as ended only once its usage is recorded through the time it stopped. Final once the meter has recorded its usage through the time it stopped and 24 hours (the usage settlement window) have passed since then; a meter that falls behind backfills the missed minutes later, so age alone does not make it final."""
 
     compute: ComputeRequest
 

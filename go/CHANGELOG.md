@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.14.7 — 2026-12-15
+No SDK method changes.
+
 ## v0.14.6 — 2026-12-15
 No SDK method changes.
 
