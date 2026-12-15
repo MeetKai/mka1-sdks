@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: e05c131bb12722b7e2ee4de564875200
+  docChecksum: ab6bbdec83e8e8a58e83c83135419cbb
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.3
-  configChecksum: 7b6a9214234955d89d6f1cf9d9dfdb6a
+  releaseVersion: 0.14.4
+  configChecksum: 8642819f817284a9817711f3f1328ed0
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 53164878-ce68-4686-885e-68c6f151bad6
-  pristine_commit_hash: 9ae778a222a2af644fafd4630a67d69142abb85b
-  pristine_tree_hash: 41d5843d5732fbfd44fc73033f355a26fd418a1b
+  generation_id: daf0f54f-6913-45c1-9a80-11bbe77becab
+  pristine_commit_hash: d1ea1ad492437cc5da4e46c50b9ba511f0904a0b
+  pristine_tree_hash: b3a1300d0670a80fe7d02ef7c4a1e41d11f75da1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -91,8 +91,8 @@ trackedFiles:
     pristine_git_object: 961f62811ce1421eba440663724cdc2a61e0c136
   apps.go:
     id: 278ed0b2f47c
-    last_write_checksum: sha1:892015ff04ace7db99a0548225b40d7a877abbfa
-    pristine_git_object: 55233170897d312cd6ad997e75010eaf94d9a9a2
+    last_write_checksum: sha1:a6f446edc0d0d5056cae4ea61c20f2c0d3bd8ecb
+    pristine_git_object: 4a303701a8a0b7a1afc2705a84e45744bf430648
   audio.go:
     id: b60d266bcc02
     last_write_checksum: sha1:08c3f883bdc9ea45a1fb1f21bab42c1a335b6e13
@@ -265,6 +265,34 @@ trackedFiles:
     id: 3bdd23b374a3
     last_write_checksum: sha1:96c70be267caeef05a3b2fdd8c234b7c25c51a66
     pristine_git_object: 74a4dbb20614f3d052baedfce9e36f594691c0a8
+  docs/models/apierrors/addorgappbadrequesterror.md:
+    id: 4a9b9d20aca7
+    last_write_checksum: sha1:d7074eedd450c927961400086713c49ffaf34b0a
+    pristine_git_object: b072a0943df535a0a058ea8733af8659fbf80309
+  docs/models/apierrors/addorgappconflicterror.md:
+    id: a0800455c76c
+    last_write_checksum: sha1:26845e4ebfe681aafab4649b5cff764ba4cdd4dc
+    pristine_git_object: 5be3d72fe81da04882147edac39927bb6d482160
+  docs/models/apierrors/addorgappforbiddenerror.md:
+    id: 1f9c45fb4f6f
+    last_write_checksum: sha1:9ad16915972f94faba5af8e5b14c1776e95c4903
+    pristine_git_object: b98b6d99702e2c261a0b6c3da5da7b672781fbb9
+  docs/models/apierrors/addorgappgoneerror.md:
+    id: 12a9541576f9
+    last_write_checksum: sha1:7f8b06438db2d858a3fffaceb7ce6902393f1ce6
+    pristine_git_object: 7b4b3be8f8c739b0c8d10cf54f6105f3caa3a071
+  docs/models/apierrors/addorgappnotfounderror.md:
+    id: 23410558c212
+    last_write_checksum: sha1:3bb8009bf2e87e6fa4c0a05e15d2929b08d7f437
+    pristine_git_object: c67c3bd14e9c317c3698ed094efcf24438c71366
+  docs/models/apierrors/addorgapptoomanyrequestserror.md:
+    id: 82dcef6b848f
+    last_write_checksum: sha1:eaa82e092b72b91e457c373831850e4f6264ec13
+    pristine_git_object: f7e48d5469670d0afc480ff61b91bcf2a0f110fb
+  docs/models/apierrors/addorgappunauthorizederror.md:
+    id: 392b6c81cfad
+    last_write_checksum: sha1:291ff74140e8556aad0a61fd611e9c3cc9b73ba9
+    pristine_git_object: 8cb98dfdf6786c3d50f435e1ab4fe9661ff3e7fe
   docs/models/apierrors/addorgmemberbadrequesterror.md:
     id: 737e8e529676
     last_write_checksum: sha1:5a9b9dbbe935fdede17e4c6942195b121a1e8090
@@ -1709,6 +1737,34 @@ trackedFiles:
     id: 81c198f345a1
     last_write_checksum: sha1:70b66f0d7bcecf808b25555facafcc3f24f0ad82
     pristine_git_object: bb11777e72f21a38f0fb81e8610734a8a5c7ac07
+  docs/models/apierrors/listorgappcatalogbadrequesterror.md:
+    id: 7d7fcd3a32c2
+    last_write_checksum: sha1:f60cc008bb47ba11516fd7623837997d0959a5dd
+    pristine_git_object: 24863d9fb638efb03f7bc76719041b4451a89554
+  docs/models/apierrors/listorgappcatalogconflicterror.md:
+    id: 860d6133f2e2
+    last_write_checksum: sha1:02b6f9ffce74094b6fa6f692ae1f5621fd46510a
+    pristine_git_object: f7f25b127bd0a2d1d694e3b7fef100a8b2db33de
+  docs/models/apierrors/listorgappcatalogforbiddenerror.md:
+    id: df1223c450ec
+    last_write_checksum: sha1:da608d80c1006bbf6663ba4bbfdb6e40e47846ce
+    pristine_git_object: 5be7d5183c1443aa241470cfa853f4491357ca8c
+  docs/models/apierrors/listorgappcataloggoneerror.md:
+    id: fd35e7faddbf
+    last_write_checksum: sha1:1689896e15126abb44cf8e819d71dc769973e491
+    pristine_git_object: 9213fef7d696d64d4133e1b1e83e3b10f1461e24
+  docs/models/apierrors/listorgappcatalognotfounderror.md:
+    id: 8fa21be7e109
+    last_write_checksum: sha1:821efe7bf8c48fbc18f58022dc861e36debbab28
+    pristine_git_object: 30673bb0a216ab2cec369767d86ad06015a45b99
+  docs/models/apierrors/listorgappcatalogtoomanyrequestserror.md:
+    id: 212931b28913
+    last_write_checksum: sha1:7a9c490401b335ff97366804bcf9847c88f14f27
+    pristine_git_object: 4a353bf54e39f45bc93064a91b1fb0cc44d8f0a6
+  docs/models/apierrors/listorgappcatalogunauthorizederror.md:
+    id: 9ccb0051d6ee
+    last_write_checksum: sha1:e0c81542cfebe404031a5d7ce85f9ffb8a7afb4d
+    pristine_git_object: b29f0efbd4b1e5253517d1411cad3f8d3b88a507
   docs/models/apierrors/listorgappsbadrequesterror.md:
     id: 5fec91b4e5f5
     last_write_checksum: sha1:208af20de1552bff3a37b4a18e26564ca9a167b4
@@ -1733,6 +1789,34 @@ trackedFiles:
     id: 2a2722b076bd
     last_write_checksum: sha1:c662c1983f7b761bcfdd76950d727a76aa9106ea
     pristine_git_object: 0ecfb0ca142e2823405c7ccbacf0251fd62e5637
+  docs/models/apierrors/listorgappsubscriptionsbadrequesterror.md:
+    id: ce043730c7d4
+    last_write_checksum: sha1:e5b9a6c2e2569556f678b88ae5e4125ce64aa803
+    pristine_git_object: 9968eef3aaffcc9ed6635da366223fa35bab2009
+  docs/models/apierrors/listorgappsubscriptionsconflicterror.md:
+    id: f46626af71cb
+    last_write_checksum: sha1:69f322bf193c8dd964de5f379eb85c6b574a30ce
+    pristine_git_object: d1302571641a1809d4f8795f625cf48717cf8ce6
+  docs/models/apierrors/listorgappsubscriptionsforbiddenerror.md:
+    id: 4f3f389aeb1f
+    last_write_checksum: sha1:d6e5b93b1fae2f2bfedbaa706d3309c16c866461
+    pristine_git_object: d2271e6ce886f81931a603cffb8bd6c555010e37
+  docs/models/apierrors/listorgappsubscriptionsgoneerror.md:
+    id: 490323d4610a
+    last_write_checksum: sha1:63a426c92f29fe746449feccc93f010dd6eccff9
+    pristine_git_object: 8c8c58ecb63a47f699a09a8afd167fb00127a8f8
+  docs/models/apierrors/listorgappsubscriptionsnotfounderror.md:
+    id: ab1d8df8ccb3
+    last_write_checksum: sha1:e89f065db40c9668b67d69f81f259d572a694c25
+    pristine_git_object: e9ee12de539d3e6962dd4182eb6e22f49002fa25
+  docs/models/apierrors/listorgappsubscriptionstoomanyrequestserror.md:
+    id: a139ae0182e7
+    last_write_checksum: sha1:e1e7fe477fd4160d2cc30778085139715a5f5304
+    pristine_git_object: 69456c78add78796effa919cfab92ca136695976
+  docs/models/apierrors/listorgappsubscriptionsunauthorizederror.md:
+    id: acc074493b19
+    last_write_checksum: sha1:ebd18c4d826345da7c1a74f4a20a0ac6f0436cc2
+    pristine_git_object: ac4ec2aae18a03382e90703600731e903ee7231c
   docs/models/apierrors/listorgappsunauthorizederror.md:
     id: 92ee5ba8ad0d
     last_write_checksum: sha1:08f2efafe61f4759b8c9a37b08f137ae2fb9382f
@@ -2157,6 +2241,34 @@ trackedFiles:
     id: 80265688ede7
     last_write_checksum: sha1:7139909e090e706ff13f486475e97cfe2145b71d
     pristine_git_object: 24145ab32bf10c1a02f4bd03588142ceaf0f56be
+  docs/models/apierrors/removeorgappbadrequesterror.md:
+    id: 175013337c2e
+    last_write_checksum: sha1:bce39afd34bb679f659628d17ab7d2b41dbc9e7b
+    pristine_git_object: d4087e84562e62bafe69a5551301f52de700a6b3
+  docs/models/apierrors/removeorgappconflicterror.md:
+    id: e3f1639229a2
+    last_write_checksum: sha1:6b377391476a9dbd906790eefcd269f08687563c
+    pristine_git_object: ff7042173f9a0fa1994f0d9599ff5ec2cddf6217
+  docs/models/apierrors/removeorgappforbiddenerror.md:
+    id: 1e17618ec657
+    last_write_checksum: sha1:e5143a30966c4cba8f6ca9a2a333b09be4efffd3
+    pristine_git_object: eac669cafbdb581bdb5641dfb123666804c0b076
+  docs/models/apierrors/removeorgappgoneerror.md:
+    id: f2701454a06e
+    last_write_checksum: sha1:29ab3450f7c7245026c69d08aebeac2f5c38bb83
+    pristine_git_object: 878e778e121bae16af3e54b977183aea654e8102
+  docs/models/apierrors/removeorgappnotfounderror.md:
+    id: f034712f4b85
+    last_write_checksum: sha1:916c2ee80b3e9061c05683ef6a4ab66fad16fd6a
+    pristine_git_object: aa8ec5682c0a0afaedfb052e668dd1b7b3b933e6
+  docs/models/apierrors/removeorgapptoomanyrequestserror.md:
+    id: 692b123d6502
+    last_write_checksum: sha1:2b04ce5a074db4dedbca03e3a4d3d7fa2e5e9474
+    pristine_git_object: 806a98fc58db008d8f15d1c5dba08f6d19077096
+  docs/models/apierrors/removeorgappunauthorizederror.md:
+    id: ed2e078088ef
+    last_write_checksum: sha1:16ac0d61f23d9d8a581ba27c9eea9463eb054e25
+    pristine_git_object: ec86408ed12907ff31cb9a63c1a75d625a38cb7e
   docs/models/apierrors/removeorgmemberbadrequesterror.md:
     id: 54cd20cd4d64
     last_write_checksum: sha1:ff56ec23126dfe9621c011190370c142b2eafed4
@@ -10753,6 +10865,38 @@ trackedFiles:
     id: 562982b4fd9f
     last_write_checksum: sha1:40bdeb4045299cbdc07ef8900e84e07e127061ec
     pristine_git_object: 8d8fa1d5b7dce4aed45eefaf42ce9bd63990ff02
+  docs/models/operations/addorgappapp.md:
+    id: 850699cdfe2c
+    last_write_checksum: sha1:b6e86959deb912ca45728697f8b02ad939fcb055
+    pristine_git_object: 0a9134e1abafb095fb660396366355a0e1142c37
+  docs/models/operations/addorgapporganization.md:
+    id: a6a8e7487044
+    last_write_checksum: sha1:f86bf9d96b33de3256d734117adc7b82e14a8001
+    pristine_git_object: b06185f513457acddea65ff87b07de8284ebe1c5
+  docs/models/operations/addorgapprequest.md:
+    id: ff9a2ed8fcd7
+    last_write_checksum: sha1:3fbea11514539391c9c63f5c13ad73b3c9908124
+    pristine_git_object: 9d18a1840964497b6be3a7e1f99190a27cc480a9
+  docs/models/operations/addorgapprequestbody.md:
+    id: 9b6e08db23ca
+    last_write_checksum: sha1:a8907af311befc9c6f267fc8702f99ac47c31e25
+    pristine_git_object: dbcaefced09c2f67c372909094ad93fac4d6e7c8
+  docs/models/operations/addorgappresponse.md:
+    id: 9192b87f43a7
+    last_write_checksum: sha1:5b7816e67dca635bc47afd8676f40ec8dfa1b28a
+    pristine_git_object: 6fb04070b989c8d6cf4609d39c58f339a02634b1
+  docs/models/operations/addorgappresponsebody.md:
+    id: c9e4815d94f7
+    last_write_checksum: sha1:8282070e4720528bee39ad28bf1ac0e4e7795236
+    pristine_git_object: 36de205e925350dc6cab03a1538f98c474aa4b67
+  docs/models/operations/addorgappsecurity.md:
+    id: f2a9230b1728
+    last_write_checksum: sha1:2ddde4c695bbb9796a44deee2ab192410730af15
+    pristine_git_object: 61ffece89f64742b9d4e4f7d4aac9faa6d6545bc
+  docs/models/operations/addorgappstatus.md:
+    id: 506af02ae090
+    last_write_checksum: sha1:424bd14d1f62b6f278162b83c5b51c028be8f6d0
+    pristine_git_object: f519929693e53805ff28b3fa24b0acddb9e3c01b
   docs/models/operations/addorgmemberrequest.md:
     id: e72ad1a4a883
     last_write_checksum: sha1:e8f456379cf47703817b1dec54856a7cd8aa15ce
@@ -16597,6 +16741,34 @@ trackedFiles:
     id: a110d08a1129
     last_write_checksum: sha1:38d4d586f4f6c9216f7d559050bb830b59556a69
     pristine_git_object: df5252887e38c659fcf2fff9f0a539800fd2f9cc
+  docs/models/operations/listorgappcatalogapp.md:
+    id: 65140a2a3fdb
+    last_write_checksum: sha1:e6fa751ce76e7e25292f82fb1159e4a4eb9f4780
+    pristine_git_object: 3a5afb86dc73e94bf92de2bacb674b9b773be7b7
+  docs/models/operations/listorgappcatalogorganization.md:
+    id: 95c638e13e62
+    last_write_checksum: sha1:f457784ad41624e4c1ff7101d515749317fc01c2
+    pristine_git_object: d677416c6a9b211277d33167d7e38c61e33976ca
+  docs/models/operations/listorgappcatalogrequest.md:
+    id: 294fecb69820
+    last_write_checksum: sha1:c9d5896c7f14aea74e30f9ec5960358102631b92
+    pristine_git_object: 7a5d0c0fe4a9d8e54de32aadeefcb61c25d851c1
+  docs/models/operations/listorgappcatalogresponse.md:
+    id: c524decea7cd
+    last_write_checksum: sha1:a02ef4be27454d3b72426f6983c03b34811c2985
+    pristine_git_object: 40c54c29cfd2fee072571edfee555f9bc09f3830
+  docs/models/operations/listorgappcatalogresponsebody.md:
+    id: 0c772f486a32
+    last_write_checksum: sha1:8ddef02f9c37458f6d8839fed4c7b88a2d137930
+    pristine_git_object: 4a988586a30be5733f5c79f5d2f2d782de77f57c
+  docs/models/operations/listorgappcatalogsecurity.md:
+    id: bbc8ffa34067
+    last_write_checksum: sha1:5d721b24351e3e6d89c6f2417b915a491abe3275
+    pristine_git_object: c08434e68aa756e7e0039ccdca3fa6a3f8372ea3
+  docs/models/operations/listorgappcatalogstatus.md:
+    id: 1bcf10c961dd
+    last_write_checksum: sha1:d8388212d285041eb48ce8129f7297ce07d93164
+    pristine_git_object: 2c7c874beb03b492c12c7a410cf0fb186d2371e5
   docs/models/operations/listorgappsapp.md:
     id: 69f215a73c30
     last_write_checksum: sha1:771f9d628187cdc77ce5eb2fc64cbd3a15df967f
@@ -16625,6 +16797,34 @@ trackedFiles:
     id: 6ddcd5e115e3
     last_write_checksum: sha1:e853557679deacfe9c57647991f011b73e38c054
     pristine_git_object: c3afe1509c4ada7316f6760bec2c33d259d1659c
+  docs/models/operations/listorgappsubscriptionsapp.md:
+    id: b0ab09da897f
+    last_write_checksum: sha1:954199cdf1378a33a88166b183f3f450a84d0fe5
+    pristine_git_object: 3b6af05355defc34e73778e71b928f7d20117728
+  docs/models/operations/listorgappsubscriptionsorganization.md:
+    id: 1891a1c3b5f3
+    last_write_checksum: sha1:5cee1824cd12071cd81d2c185714f8d9112ac6f8
+    pristine_git_object: 0be0c1605aa88c005c3111227a74113a7a5a9351
+  docs/models/operations/listorgappsubscriptionsrequest.md:
+    id: 3227b354de43
+    last_write_checksum: sha1:133fd36fee2448a483d4da4c66f5e025d891f0b1
+    pristine_git_object: 91a19b7bed3420e2c112b19fd0d49d103bc6c2d2
+  docs/models/operations/listorgappsubscriptionsresponse.md:
+    id: 40540cf38593
+    last_write_checksum: sha1:34357ba4d162b4addfa875a8ca8ef842f874b174
+    pristine_git_object: 30087b5daff40eb2a3a83655b198546671ece620
+  docs/models/operations/listorgappsubscriptionsresponsebody.md:
+    id: c5395ccd3a1d
+    last_write_checksum: sha1:bb7e431df680717bfee043c8cc00dffe0295ca22
+    pristine_git_object: 439d49d79e9a9a35a27320c3546f4ae534a0c2b3
+  docs/models/operations/listorgappsubscriptionssecurity.md:
+    id: b78b94b07ed5
+    last_write_checksum: sha1:b30d794d3ccdc9e66a90aa9a5771bf86d7c8a7b5
+    pristine_git_object: d3925ba78029d43d0f8b538c47a5606b533a8855
+  docs/models/operations/listorgappsubscriptionsstatus.md:
+    id: ff57e20ee514
+    last_write_checksum: sha1:242547b1df61dd50d6c8fd314470d65042c8fd28
+    pristine_git_object: 04322401d78d07bb2c1afa85c246ea1eac039c29
   docs/models/operations/listorgautomodelsresponse.md:
     id: 2a9023f023d9
     last_write_checksum: sha1:0c24b7113a3b8f6b7481372caa49d1751db261a8
@@ -17681,6 +17881,22 @@ trackedFiles:
     id: a4b332ef1c9f
     last_write_checksum: sha1:1bbc488052a567e805144427b5bc9fb4ab3325af
     pristine_git_object: d7da92caa31a62fa20b9163acf68f12a76195b96
+  docs/models/operations/removeorgapprequest.md:
+    id: 4c87a8025a03
+    last_write_checksum: sha1:c1cbc999a9b5fc81a1866b126efbb5e2622d0645
+    pristine_git_object: 607d75952733a216f3f7da2c771c76100b8adb1d
+  docs/models/operations/removeorgappresponse.md:
+    id: 9dd8e040df4d
+    last_write_checksum: sha1:73ee5339e83bc19dbc467564f7a38b5e3f59cccc
+    pristine_git_object: cc435ee06a3fa16f1ab05db2b52a2636b666d418
+  docs/models/operations/removeorgappresponsebody.md:
+    id: 651ec90b4847
+    last_write_checksum: sha1:0680bd294c38edb935473f8ce077082f718c233d
+    pristine_git_object: 33479081e4ea2c64b31bd8bb3d3d11cec39a70b3
+  docs/models/operations/removeorgappsecurity.md:
+    id: cdcabd1ba391
+    last_write_checksum: sha1:803396f984cc76a314f4909c533786c8923e7288
+    pristine_git_object: d03b81248ce12e56f82363cd997d78c55136f960
   docs/models/operations/removeorgmemberrequest.md:
     id: a203d49efa29
     last_write_checksum: sha1:d95d2fec371ecc16327ad7c9eab2062944f08794
@@ -20203,8 +20419,8 @@ trackedFiles:
     pristine_git_object: 8ea560b6d5f3c0709107fd854fb4e3e0dce43eb2
   docs/sdks/apps/README.md:
     id: 9c9c1a6527a3
-    last_write_checksum: sha1:512215b32b407cdd8c49bdd8208f2a2018c96a8a
-    pristine_git_object: 5fe41b76e4f2845fac5b3abfe687653eb4d0d8f2
+    last_write_checksum: sha1:a85225fe3645d7634771b9bd17f37e3d1cf38a0f
+    pristine_git_object: 8d551fb4ce5747cfe41fa40fc0e707aacd6a4697
   docs/sdks/audio/README.md:
     id: 64d3ca033e28
     last_write_checksum: sha1:0a3f753800ac3a1c1a90ae191b5e40110d82252a
@@ -20701,6 +20917,10 @@ trackedFiles:
     id: ac88008a7803
     last_write_checksum: sha1:6c90059d8838be1c8309047da9038e8d19d1c054
     pristine_git_object: cfba26c56297bb6cc95de617871cab86bb3b3787
+  models/apierrors/addorgapp.go:
+    id: 0ea89d9ddbd4
+    last_write_checksum: sha1:8d9bc67c03beccc3e26593d08491d71fb49cefdd
+    pristine_git_object: 2f106c6fcb18d73d746e21434b174a14e8f304b5
   models/apierrors/addorgmember.go:
     id: d3a999c8a4c3
     last_write_checksum: sha1:eb7170aac4c321e7e49e04b7d64edcceb221177f
@@ -20941,10 +21161,18 @@ trackedFiles:
     id: c47849a725c5
     last_write_checksum: sha1:670cda26f56eec68406c2ac80b85e05fd25cb77e
     pristine_git_object: 0aa5c67e37b39c20ff8631032df7c16b961749de
+  models/apierrors/listorgappcatalog.go:
+    id: f25ed5b51c95
+    last_write_checksum: sha1:019b27704e0cf55b9c0ceffc35f3106e77813d81
+    pristine_git_object: 0b9bcb2900a9e066a5637b1ae5094ce13dd8e621
   models/apierrors/listorgapps.go:
     id: 6b4257b94dff
     last_write_checksum: sha1:cb71b785e32f47c6062abfb97ff44b0a77ef5956
     pristine_git_object: 7468fa16f860531a382e19b76db685089dec8f06
+  models/apierrors/listorgappsubscriptions.go:
+    id: 1abd861b5b8a
+    last_write_checksum: sha1:2d11e3cebd766094ebe337c71a7bc282bee4b0ae
+    pristine_git_object: 22256958eaa8f4ca3d0555678224cd28dbb64c55
   models/apierrors/listorgmembers.go:
     id: cfc21b85515a
     last_write_checksum: sha1:00d00e6eb0648f670beebac102a2b5b5dd721ccf
@@ -21005,6 +21233,10 @@ trackedFiles:
     id: 3b67fcf55d74
     last_write_checksum: sha1:f5194fedca6fc97035b6ba10072f7d1b05c60a6f
     pristine_git_object: c3daeba666afc798fca3844eaa939a523470ca04
+  models/apierrors/removeorgapp.go:
+    id: 0297fff581a3
+    last_write_checksum: sha1:f7d91cbabefde46c3b965cf9705ee40ebe4de7ba
+    pristine_git_object: b9c3b9ec0e3ed12e497a6a7a0f686f7103fccf04
   models/apierrors/removeorgmember.go:
     id: 7085b9eaa7f5
     last_write_checksum: sha1:fc24a49513d50b6e5bb3a45ea6d1eae39dc48394
@@ -25545,6 +25777,10 @@ trackedFiles:
     id: 65f9e52c00ba
     last_write_checksum: sha1:5b333e9653ea36050d3be93205b8c4f8004a8041
     pristine_git_object: 8ace2fccbdee2effe349a61a31ed1a35b2b2b755
+  models/operations/addorgapp.go:
+    id: f7412905549a
+    last_write_checksum: sha1:26045aee49cb8c3e58bf96de0492f56d70f4eb97
+    pristine_git_object: 46a1a5bc46a9ae3002b8c9e86d2cb6433a426972
   models/operations/addorgmember.go:
     id: a0f07387f2a0
     last_write_checksum: sha1:12697c56986a59e1312f4e13df906d051893f9e2
@@ -27349,10 +27585,18 @@ trackedFiles:
     id: 2695a982d5b6
     last_write_checksum: sha1:147c77f16f01f88bad04f702809090f7d33301e8
     pristine_git_object: 444443129dca7f6236b9cd0effe09664819a45bd
+  models/operations/listorgappcatalog.go:
+    id: 388f9e18e66f
+    last_write_checksum: sha1:39c61be1e7c2f81707d1686034b34981e0d36625
+    pristine_git_object: 6ddfc88f460cd6e0996fff7256b0e5402bc890c6
   models/operations/listorgapps.go:
     id: f67dd393a531
     last_write_checksum: sha1:9aa7cd88714aa4fde728741554020684b016eead
     pristine_git_object: 17f544b0329f29fbbc99cc7120cc0f54c0e61ab4
+  models/operations/listorgappsubscriptions.go:
+    id: 34c89d9e764f
+    last_write_checksum: sha1:aa8dbeb4f64a8fd0680ab54d15572e7e4d30daf8
+    pristine_git_object: 8d7115c1d783ef7d431690496fb22b4af9849394
   models/operations/listorgautomodels.go:
     id: 24c39bdf44d5
     last_write_checksum: sha1:60e530fc38d2fef4be95b36eb6e7e5f0607c5888
@@ -27689,6 +27933,10 @@ trackedFiles:
     id: 8b0a091774fc
     last_write_checksum: sha1:47042fc49b756ea103f266c2eec040e39ce85fec
     pristine_git_object: 231d0640a1b219998b5380db77ae79f773840dbc
+  models/operations/removeorgapp.go:
+    id: a44cf87aff49
+    last_write_checksum: sha1:0cea622301c148598e3d6f40c0b6dd9ebc3c4f40
+    pristine_git_object: 0522136dffe482bd30956a5194a4fa4a0bb76936
   models/operations/removeorgmember.go:
     id: 25ed88d9c2a7
     last_write_checksum: sha1:b5d2560d7d65c5957636da4f3902e9dccaf975d9
@@ -28367,8 +28615,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:c8efb60c09258ea0028440f78a21a65c481fc84c
-    pristine_git_object: b22dbcbd570eeb57a054e8f35cd7374c11240411
+    last_write_checksum: sha1:811d3730fc580a016b02d01170975d3d023b2afe
+    pristine_git_object: 6dd6b65217c2430a6d7174032d9b1ec390270b01
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36321,4 +36569,101 @@ examples:
           application/json: {"message": "<value>"}
         "429":
           application/json: {"message": "<value>"}
+  listOrgAppCatalog:
+    speakeasy-default-list-org-app-catalog:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"available": false, "apps": []}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  listOrgAppSubscriptions:
+    speakeasy-default-list-org-app-subscriptions:
+      parameters:
+        path:
+          orgId: "<id>"
+      responses:
+        "200":
+          application/json: {"available": false, "apps": []}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  addOrgApp:
+    speakeasy-default-add-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+      requestBody:
+        application/json: {"clientId": "<id>"}
+      responses:
+        "200":
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "rejected", "homepageUrl": "https://agreeable-presume.com/", "iconUrl": "https://enraged-sideboard.net/", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}, "addedAt": "<value>"}}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
+  removeOrgApp:
+    speakeasy-default-remove-org-app:
+      parameters:
+        path:
+          orgId: "<id>"
+          clientId: "<id>"
+      responses:
+        "200":
+          application/json: {"removed": true, "clientId": "<id>"}
+        "400":
+          application/json: {"message": "<value>"}
+        "401":
+          application/json: {"message": "<value>"}
+        "403":
+          application/json: {"message": "<value>"}
+        "404":
+          application/json: {"message": "<value>"}
+        "409":
+          application/json: {"message": "<value>"}
+        "410":
+          application/json: {"message": "<value>"}
+        "429":
+          application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Auth.Apps.Catalog()`: **Added**
+  * `Sdk.Auth.Apps.ListSubscriptions()`: **Added**
+  * `Sdk.Auth.Apps.Subscribe()`: **Added**
+  * `Sdk.Auth.Apps.Unsubscribe()`: **Added**

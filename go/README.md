@@ -280,6 +280,10 @@ func main() {
 * [Delete](docs/sdks/apps/README.md#delete) - Delete an OAuth app
 * [Submit](docs/sdks/apps/README.md#submit) - Submit an OAuth app for review
 * [RotateSecret](docs/sdks/apps/README.md#rotatesecret) - Issue a new client secret for an OAuth app
+* [Catalog](docs/sdks/apps/README.md#catalog) - List other organizations' apps the organization can add
+* [ListSubscriptions](docs/sdks/apps/README.md#listsubscriptions) - List the apps an organization added
+* [Subscribe](docs/sdks/apps/README.md#subscribe) - Add another organization's app
+* [Unsubscribe](docs/sdks/apps/README.md#unsubscribe) - Remove an app the organization added
 
 ### [Auth.Cluster](docs/sdks/cluster/README.md)
 

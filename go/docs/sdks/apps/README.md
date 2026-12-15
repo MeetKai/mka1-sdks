@@ -11,6 +11,10 @@
 * [Delete](#delete) - Delete an OAuth app
 * [Submit](#submit) - Submit an OAuth app for review
 * [RotateSecret](#rotatesecret) - Issue a new client secret for an OAuth app
+* [Catalog](#catalog) - List other organizations' apps the organization can add
+* [ListSubscriptions](#listsubscriptions) - List the apps an organization added
+* [Subscribe](#subscribe) - Add another organization's app
+* [Unsubscribe](#unsubscribe) - Remove an app the organization added
 
 ## List
 
@@ -451,3 +455,251 @@ func main() {
 | apierrors.RotateOrgAppSecretGoneError            | 410                                              | application/json                                 |
 | apierrors.RotateOrgAppSecretTooManyRequestsError | 429                                              | application/json                                 |
 | apierrors.APIError                               | 4XX, 5XX                                         | \*/\*                                            |
+
+## Catalog
+
+Organization owners/admins on a browser session. Active apps other organizations registered, by name; `addedAt` is set on the ones this organization added. `available` is false when apps cannot be added on this cluster.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOrgAppCatalog" method="get" path="/api/v1/authentication/orgs/{orgId}/app-catalog" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Apps.Catalog(ctx, operations.ListOrgAppCatalogSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `security`                                                                                   | [operations.ListOrgAppCatalogSecurity](../../models/operations/listorgappcatalogsecurity.md) | :heavy_check_mark:                                                                           | The security requirements to use for the request.                                            |
+| `orgID`                                                                                      | `string`                                                                                     | :heavy_check_mark:                                                                           | N/A                                                                                          |
+| `xOnBehalfOf`                                                                                | `*string`                                                                                    | :heavy_minus_sign:                                                                           | Optional external end-user identifier forwarded by the API gateway.                          |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.ListOrgAppCatalogResponse](../../models/operations/listorgappcatalogresponse.md), error**
+
+### Errors
+
+| Error Type                                      | Status Code                                     | Content Type                                    |
+| ----------------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| apierrors.ListOrgAppCatalogBadRequestError      | 400                                             | application/json                                |
+| apierrors.ListOrgAppCatalogUnauthorizedError    | 401                                             | application/json                                |
+| apierrors.ListOrgAppCatalogForbiddenError       | 403                                             | application/json                                |
+| apierrors.ListOrgAppCatalogNotFoundError        | 404                                             | application/json                                |
+| apierrors.ListOrgAppCatalogConflictError        | 409                                             | application/json                                |
+| apierrors.ListOrgAppCatalogGoneError            | 410                                             | application/json                                |
+| apierrors.ListOrgAppCatalogTooManyRequestsError | 429                                             | application/json                                |
+| apierrors.APIError                              | 4XX, 5XX                                        | \*/\*                                           |
+
+## ListSubscriptions
+
+Organization owners/admins on a browser session. Newest first, in any status: an app that is no longer active stays listed so it can be removed, but nobody can use it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOrgAppSubscriptions" method="get" path="/api/v1/authentication/orgs/{orgId}/app-subscriptions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Apps.ListSubscriptions(ctx, operations.ListOrgAppSubscriptionsSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `security`                                                                                               | [operations.ListOrgAppSubscriptionsSecurity](../../models/operations/listorgappsubscriptionssecurity.md) | :heavy_check_mark:                                                                                       | The security requirements to use for the request.                                                        |
+| `orgID`                                                                                                  | `string`                                                                                                 | :heavy_check_mark:                                                                                       | N/A                                                                                                      |
+| `xOnBehalfOf`                                                                                            | `*string`                                                                                                | :heavy_minus_sign:                                                                                       | Optional external end-user identifier forwarded by the API gateway.                                      |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.ListOrgAppSubscriptionsResponse](../../models/operations/listorgappsubscriptionsresponse.md), error**
+
+### Errors
+
+| Error Type                                            | Status Code                                           | Content Type                                          |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| apierrors.ListOrgAppSubscriptionsBadRequestError      | 400                                                   | application/json                                      |
+| apierrors.ListOrgAppSubscriptionsUnauthorizedError    | 401                                                   | application/json                                      |
+| apierrors.ListOrgAppSubscriptionsForbiddenError       | 403                                                   | application/json                                      |
+| apierrors.ListOrgAppSubscriptionsNotFoundError        | 404                                                   | application/json                                      |
+| apierrors.ListOrgAppSubscriptionsConflictError        | 409                                                   | application/json                                      |
+| apierrors.ListOrgAppSubscriptionsGoneError            | 410                                                   | application/json                                      |
+| apierrors.ListOrgAppSubscriptionsTooManyRequestsError | 429                                                   | application/json                                      |
+| apierrors.APIError                                    | 4XX, 5XX                                              | \*/\*                                                 |
+
+## Subscribe
+
+Organization owners/admins on a browser session. The organization's members can then authorize and use the app. Only an active app from the catalog can be added; adding one again keeps the first `addedAt`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="addOrgApp" method="post" path="/api/v1/authentication/orgs/{orgId}/app-subscriptions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Apps.Subscribe(ctx, operations.AddOrgAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", operations.AddOrgAppRequestBody{
+        ClientID: "<id>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
+| `security`                                                                         | [operations.AddOrgAppSecurity](../../models/operations/addorgappsecurity.md)       | :heavy_check_mark:                                                                 | The security requirements to use for the request.                                  |
+| `orgID`                                                                            | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `body`                                                                             | [operations.AddOrgAppRequestBody](../../models/operations/addorgapprequestbody.md) | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |
+| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+
+### Response
+
+**[*operations.AddOrgAppResponse](../../models/operations/addorgappresponse.md), error**
+
+### Errors
+
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| apierrors.AddOrgAppBadRequestError      | 400                                     | application/json                        |
+| apierrors.AddOrgAppUnauthorizedError    | 401                                     | application/json                        |
+| apierrors.AddOrgAppForbiddenError       | 403                                     | application/json                        |
+| apierrors.AddOrgAppNotFoundError        | 404                                     | application/json                        |
+| apierrors.AddOrgAppConflictError        | 409                                     | application/json                        |
+| apierrors.AddOrgAppGoneError            | 410                                     | application/json                        |
+| apierrors.AddOrgAppTooManyRequestsError | 429                                     | application/json                        |
+| apierrors.APIError                      | 4XX, 5XX                                | \*/\*                                   |
+
+## Unsubscribe
+
+Organization owners/admins on a browser session. The organization's members stop being able to use the app at once, including tokens already issued.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="removeOrgApp" method="delete" path="/api/v1/authentication/orgs/{orgId}/app-subscriptions/{clientId}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Apps.Unsubscribe(ctx, operations.RemoveOrgAppSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |
+| `security`                                                                         | [operations.RemoveOrgAppSecurity](../../models/operations/removeorgappsecurity.md) | :heavy_check_mark:                                                                 | The security requirements to use for the request.                                  |
+| `orgID`                                                                            | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `clientID`                                                                         | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                |
+| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |
+| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |
+
+### Response
+
+**[*operations.RemoveOrgAppResponse](../../models/operations/removeorgappresponse.md), error**
+
+### Errors
+
+| Error Type                                 | Status Code                                | Content Type                               |
+| ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
+| apierrors.RemoveOrgAppBadRequestError      | 400                                        | application/json                           |
+| apierrors.RemoveOrgAppUnauthorizedError    | 401                                        | application/json                           |
+| apierrors.RemoveOrgAppForbiddenError       | 403                                        | application/json                           |
+| apierrors.RemoveOrgAppNotFoundError        | 404                                        | application/json                           |
+| apierrors.RemoveOrgAppConflictError        | 409                                        | application/json                           |
+| apierrors.RemoveOrgAppGoneError            | 410                                        | application/json                           |
+| apierrors.RemoveOrgAppTooManyRequestsError | 429                                        | application/json                           |
+| apierrors.APIError                         | 4XX, 5XX                                   | \*/\*                                      |

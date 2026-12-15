@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.14.4 — 2026-12-15
+### Other changes
+* `Sdk.Auth.Apps.Catalog()`: Added
+* `Sdk.Auth.Apps.ListSubscriptions()`: Added
+* `Sdk.Auth.Apps.Subscribe()`: Added
+* `Sdk.Auth.Apps.Unsubscribe()`: Added
+
 ## v0.14.3 — 2026-12-15
 No SDK method changes.
 

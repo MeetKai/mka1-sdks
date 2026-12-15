@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.25.12 — 2026-12-15
+### Other changes
+* `sdk.auth.apps.catalog()`: Added
+* `sdk.auth.apps.list_subscriptions()`: Added
+* `sdk.auth.apps.subscribe()`: Added
+* `sdk.auth.apps.unsubscribe()`: Added
+
 ## v0.25.11 — 2026-12-15
 No SDK method changes.
 
