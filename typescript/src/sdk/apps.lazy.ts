@@ -129,6 +129,78 @@ const authAppsRotateSecret =
       })).then((module) => module.authAppsRotateSecret(...args).$inspect()),
     )) as typeof import("../funcs/authAppsRotateSecret.js").authAppsRotateSecret;
 
+let authAppsCatalog$module:
+  | Promise<typeof import("../funcs/authAppsCatalog.js")>
+  | undefined;
+const authAppsCatalog =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authAppsCatalog.js").authAppsCatalog
+    >
+  ) =>
+    new APIPromise(
+      (authAppsCatalog$module ??= import("../funcs/authAppsCatalog.js").catch(
+        (error: unknown) => {
+          authAppsCatalog$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.authAppsCatalog(...args).$inspect()),
+    )) as typeof import("../funcs/authAppsCatalog.js").authAppsCatalog;
+
+let authAppsListSubscriptions$module:
+  | Promise<typeof import("../funcs/authAppsListSubscriptions.js")>
+  | undefined;
+const authAppsListSubscriptions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authAppsListSubscriptions.js").authAppsListSubscriptions
+    >
+  ) =>
+    new APIPromise(
+      (authAppsListSubscriptions$module ??= import(
+        "../funcs/authAppsListSubscriptions.js"
+      ).catch((error: unknown) => {
+        authAppsListSubscriptions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authAppsListSubscriptions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authAppsListSubscriptions.js").authAppsListSubscriptions;
+
+let authAppsSubscribe$module:
+  | Promise<typeof import("../funcs/authAppsSubscribe.js")>
+  | undefined;
+const authAppsSubscribe =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authAppsSubscribe.js").authAppsSubscribe
+    >
+  ) =>
+    new APIPromise(
+      (authAppsSubscribe$module ??= import("../funcs/authAppsSubscribe.js")
+        .catch((error: unknown) => {
+          authAppsSubscribe$module = undefined;
+          throw error;
+        })).then((module) => module.authAppsSubscribe(...args).$inspect()),
+    )) as typeof import("../funcs/authAppsSubscribe.js").authAppsSubscribe;
+
+let authAppsUnsubscribe$module:
+  | Promise<typeof import("../funcs/authAppsUnsubscribe.js")>
+  | undefined;
+const authAppsUnsubscribe =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authAppsUnsubscribe.js").authAppsUnsubscribe
+    >
+  ) =>
+    new APIPromise(
+      (authAppsUnsubscribe$module ??= import("../funcs/authAppsUnsubscribe.js")
+        .catch((error: unknown) => {
+          authAppsUnsubscribe$module = undefined;
+          throw error;
+        })).then((module) => module.authAppsUnsubscribe(...args).$inspect()),
+    )) as typeof import("../funcs/authAppsUnsubscribe.js").authAppsUnsubscribe;
+
 export class Apps extends ClientSDK {
   /**
    * List the OAuth apps an organization registered
@@ -256,6 +328,82 @@ export class Apps extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.RotateOrgAppSecretResponseBody> {
     return unwrapAsync(authAppsRotateSecret(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List other organizations' apps the organization can add
+   *
+   * @remarks
+   * Organization owners/admins on a browser session. Active apps other organizations registered, by name; `addedAt` is set on the ones this organization added. `available` is false when apps cannot be added on this cluster.
+   */
+  async catalog(
+    security: operations.ListOrgAppCatalogSecurity,
+    request: operations.ListOrgAppCatalogRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListOrgAppCatalogResponseBody> {
+    return unwrapAsync(authAppsCatalog(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the apps an organization added
+   *
+   * @remarks
+   * Organization owners/admins on a browser session. Newest first, in any status: an app that is no longer active stays listed so it can be removed, but nobody can use it.
+   */
+  async listSubscriptions(
+    security: operations.ListOrgAppSubscriptionsSecurity,
+    request: operations.ListOrgAppSubscriptionsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListOrgAppSubscriptionsResponseBody> {
+    return unwrapAsync(authAppsListSubscriptions(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Add another organization's app
+   *
+   * @remarks
+   * Organization owners/admins on a browser session. The organization's members can then authorize and use the app. Only an active app from the catalog can be added; adding one again keeps the first `addedAt`.
+   */
+  async subscribe(
+    security: operations.AddOrgAppSecurity,
+    request: operations.AddOrgAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.AddOrgAppResponseBody> {
+    return unwrapAsync(authAppsSubscribe(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Remove an app the organization added
+   *
+   * @remarks
+   * Organization owners/admins on a browser session. The organization's members stop being able to use the app at once, including tokens already issued.
+   */
+  async unsubscribe(
+    security: operations.RemoveOrgAppSecurity,
+    request: operations.RemoveOrgAppRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RemoveOrgAppResponseBody> {
+    return unwrapAsync(authAppsUnsubscribe(
       this,
       security,
       request,

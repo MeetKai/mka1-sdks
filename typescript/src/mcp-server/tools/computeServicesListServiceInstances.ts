@@ -14,7 +14,9 @@ export const tool$computeServicesListServiceInstances: ToolDefinition<
   typeof args
 > = {
   name: "compute-services-list-service-instances",
-  description: `List observed service instances`,
+  description: `List observed service instances
+
+The instances of the service's latest allocated run, listed together with its allocated_at, hardware and provider, as the service's allocated_at says: none until that run first holds hardware, and so none while the service is allocating for the first time. A service on the mka1 cluster currently lists none, in any state.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await computeServicesListServiceInstances(

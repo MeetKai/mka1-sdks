@@ -12,7 +12,9 @@ const args = {
 
 export const tool$computeJobsListJobInstances: ToolDefinition<typeof args> = {
   name: "compute-jobs-list-job-instances",
-  description: `List observed job instances`,
+  description: `List observed job instances
+
+The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster currently lists none, in any state.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await computeJobsListJobInstances(

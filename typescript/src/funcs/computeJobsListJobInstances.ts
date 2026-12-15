@@ -27,6 +27,9 @@ import { Result } from "../types/fp.js";
 /**
  * List observed job instances
  *
+ * @remarks
+ * The instances of the job's latest allocated run, listed together with its allocated_at, hardware and provider, as the job's allocated_at says: none until that run first holds hardware, and so none while the job is allocating for the first time. A job on the mka1 cluster currently lists none, in any state.
+ *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
 export function computeJobsListJobInstances(
