@@ -112,6 +112,7 @@ func (s *SubmitOrgAppOrganization) GetSlug() string {
 type SubmitOrgAppApp struct {
 	ClientID     string                   `json:"clientId"`
 	Name         string                   `json:"name"`
+	Description  *string                  `json:"description"`
 	Status       SubmitOrgAppStatus       `json:"status"`
 	HomepageURL  *string                  `json:"homepageUrl"`
 	IconURL      *string                  `json:"iconUrl"`
@@ -134,6 +135,13 @@ func (s *SubmitOrgAppApp) GetName() string {
 		return ""
 	}
 	return s.Name
+}
+
+func (s *SubmitOrgAppApp) GetDescription() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Description
 }
 
 func (s *SubmitOrgAppApp) GetStatus() SubmitOrgAppStatus {

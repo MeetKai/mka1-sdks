@@ -104,6 +104,7 @@ func (u *UnsuspendClusterAppOrganization) GetSlug() string {
 type UnsuspendClusterAppApp struct {
 	ClientID     string                          `json:"clientId"`
 	Name         string                          `json:"name"`
+	Description  *string                         `json:"description"`
 	Status       UnsuspendClusterAppStatus       `json:"status"`
 	HomepageURL  *string                         `json:"homepageUrl"`
 	IconURL      *string                         `json:"iconUrl"`
@@ -126,6 +127,13 @@ func (u *UnsuspendClusterAppApp) GetName() string {
 		return ""
 	}
 	return u.Name
+}
+
+func (u *UnsuspendClusterAppApp) GetDescription() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Description
 }
 
 func (u *UnsuspendClusterAppApp) GetStatus() UnsuspendClusterAppStatus {

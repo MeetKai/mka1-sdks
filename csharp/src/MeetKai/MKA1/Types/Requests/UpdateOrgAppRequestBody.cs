@@ -18,6 +18,12 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("name")]
         public string? Name { get; set; }
 
+        /// <summary>
+        /// What the app does, shown to other organizations in the app catalog. Null clears it.
+        /// </summary>
+        [JsonProperty("description")]
+        public string? Description { get; set; } = null;
+
         [JsonProperty("homepageUrl")]
         public string? HomepageUrl { get; set; }
 

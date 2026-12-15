@@ -123,6 +123,7 @@ func (a *AddOrgAppOrganization) GetSlug() string {
 type AddOrgAppApp struct {
 	ClientID     string                `json:"clientId"`
 	Name         string                `json:"name"`
+	Description  *string               `json:"description"`
 	Status       AddOrgAppStatus       `json:"status"`
 	HomepageURL  *string               `json:"homepageUrl"`
 	IconURL      *string               `json:"iconUrl"`
@@ -142,6 +143,13 @@ func (a *AddOrgAppApp) GetName() string {
 		return ""
 	}
 	return a.Name
+}
+
+func (a *AddOrgAppApp) GetDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Description
 }
 
 func (a *AddOrgAppApp) GetStatus() AddOrgAppStatus {

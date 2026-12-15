@@ -123,6 +123,7 @@ func (r *RejectClusterAppOrganization) GetSlug() string {
 type RejectClusterAppApp struct {
 	ClientID     string                       `json:"clientId"`
 	Name         string                       `json:"name"`
+	Description  *string                      `json:"description"`
 	Status       RejectClusterAppStatus       `json:"status"`
 	HomepageURL  *string                      `json:"homepageUrl"`
 	IconURL      *string                      `json:"iconUrl"`
@@ -145,6 +146,13 @@ func (r *RejectClusterAppApp) GetName() string {
 		return ""
 	}
 	return r.Name
+}
+
+func (r *RejectClusterAppApp) GetDescription() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Description
 }
 
 func (r *RejectClusterAppApp) GetStatus() RejectClusterAppStatus {

@@ -128,6 +128,7 @@ class AddOrgAppOrganization(BaseModel):
 class AddOrgAppAppTypedDict(TypedDict):
     client_id: str
     name: str
+    description: Nullable[str]
     status: AddOrgAppStatus
     homepage_url: Nullable[str]
     icon_url: Nullable[str]
@@ -139,6 +140,8 @@ class AddOrgAppApp(BaseModel):
     client_id: Annotated[str, pydantic.Field(alias="clientId")]
 
     name: str
+
+    description: Nullable[str]
 
     status: AddOrgAppStatus
 

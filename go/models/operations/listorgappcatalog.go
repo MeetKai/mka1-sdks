@@ -104,6 +104,7 @@ func (l *ListOrgAppCatalogOrganization) GetSlug() string {
 type ListOrgAppCatalogApp struct {
 	ClientID     string                        `json:"clientId"`
 	Name         string                        `json:"name"`
+	Description  *string                       `json:"description"`
 	Status       ListOrgAppCatalogStatus       `json:"status"`
 	HomepageURL  *string                       `json:"homepageUrl"`
 	IconURL      *string                       `json:"iconUrl"`
@@ -123,6 +124,13 @@ func (l *ListOrgAppCatalogApp) GetName() string {
 		return ""
 	}
 	return l.Name
+}
+
+func (l *ListOrgAppCatalogApp) GetDescription() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Description
 }
 
 func (l *ListOrgAppCatalogApp) GetStatus() ListOrgAppCatalogStatus {

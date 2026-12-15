@@ -3,9 +3,10 @@
 
 ## Fields
 
-| Field              | Type               | Required           | Description        |
-| ------------------ | ------------------ | ------------------ | ------------------ |
-| `Name`             | `*string`          | :heavy_minus_sign: | N/A                |
-| `HomepageURL`      | `*string`          | :heavy_minus_sign: | N/A                |
-| `IconURL`          | `*string`          | :heavy_minus_sign: | N/A                |
-| `RedirectUris`     | []`string`         | :heavy_minus_sign: | N/A                |
+| Field                                                                               | Type                                                                                | Required                                                                            | Description                                                                         |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `Name`                                                                              | `*string`                                                                           | :heavy_minus_sign:                                                                  | N/A                                                                                 |
+| `Description`                                                                       | optionalnullable.OptionalNullable[`string`]                                         | :heavy_minus_sign:                                                                  | What the app does, shown to other organizations in the app catalog. Null clears it. |
+| `HomepageURL`                                                                       | `*string`                                                                           | :heavy_minus_sign:                                                                  | N/A                                                                                 |
+| `IconURL`                                                                           | `*string`                                                                           | :heavy_minus_sign:                                                                  | N/A                                                                                 |
+| `RedirectUris`                                                                      | []`string`                                                                          | :heavy_minus_sign:                                                                  | N/A                                                                                 |

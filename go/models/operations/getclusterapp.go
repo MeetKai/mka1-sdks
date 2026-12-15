@@ -104,6 +104,7 @@ func (g *GetClusterAppOrganization) GetSlug() string {
 type GetClusterAppApp struct {
 	ClientID     string                    `json:"clientId"`
 	Name         string                    `json:"name"`
+	Description  *string                   `json:"description"`
 	Status       GetClusterAppStatus       `json:"status"`
 	HomepageURL  *string                   `json:"homepageUrl"`
 	IconURL      *string                   `json:"iconUrl"`
@@ -126,6 +127,13 @@ func (g *GetClusterAppApp) GetName() string {
 		return ""
 	}
 	return g.Name
+}
+
+func (g *GetClusterAppApp) GetDescription() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Description
 }
 
 func (g *GetClusterAppApp) GetStatus() GetClusterAppStatus {

@@ -4,6 +4,8 @@ from __future__ import annotations
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -43,6 +45,8 @@ class UpdateOrgAppSecurity(BaseModel):
 
 class UpdateOrgAppRequestBodyTypedDict(TypedDict):
     name: NotRequired[str]
+    description: NotRequired[Nullable[str]]
+    r"""What the app does, shown to other organizations in the app catalog. Null clears it."""
     homepage_url: NotRequired[str]
     icon_url: NotRequired[str]
     redirect_uris: NotRequired[List[str]]
@@ -50,6 +54,9 @@ class UpdateOrgAppRequestBodyTypedDict(TypedDict):
 
 class UpdateOrgAppRequestBody(BaseModel):
     name: Optional[str] = None
+
+    description: OptionalNullable[str] = UNSET
+    r"""What the app does, shown to other organizations in the app catalog. Null clears it."""
 
     homepage_url: Annotated[Optional[str], pydantic.Field(alias="homepageUrl")] = None
 
@@ -64,7 +71,10 @@ class UpdateOrgAppRequestBody(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["name", "homepageUrl", "iconUrl", "redirectUris"])
+        optional_fields = set(
+            ["name", "description", "homepageUrl", "iconUrl", "redirectUris"]
+        )
+        nullable_fields = set(["description"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -75,9 +85,17 @@ class UpdateOrgAppRequestBody(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m
@@ -169,6 +187,7 @@ class UpdateOrgAppOrganization(BaseModel):
 class UpdateOrgAppAppTypedDict(TypedDict):
     client_id: str
     name: str
+    description: Nullable[str]
     status: UpdateOrgAppStatus
     homepage_url: Nullable[str]
     icon_url: Nullable[str]
@@ -183,6 +202,8 @@ class UpdateOrgAppApp(BaseModel):
     client_id: Annotated[str, pydantic.Field(alias="clientId")]
 
     name: str
+
+    description: Nullable[str]
 
     status: UpdateOrgAppStatus
 

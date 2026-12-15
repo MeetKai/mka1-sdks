@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.28.9 — 2026-12-15
+### Other changes
+* `Sdk.Auth.Apps.List()`: `response.apps[].Description` Added
+* `Sdk.Auth.Apps.Create()`:
+  * `request.body.Description` Added
+  * `response.app.Description` Added
+* `Sdk.Auth.Apps.Get()`: `response.app.Description` Added
+* `Sdk.Auth.Apps.Update()`:
+  * `request.body.Description` Added
+  * `response.app.Description` Added
+* `Sdk.Auth.Apps.Submit()`: `response.app.Description` Added
+* `Sdk.Auth.Apps.Catalog()`: `response.apps[].Description` Added
+* `Sdk.Auth.Apps.ListSubscriptions()`: `response.apps[].Description` Added
+* `Sdk.Auth.Apps.Subscribe()`: `response.app.Description` Added
+* `Sdk.Auth.Cluster.ListApps()`: `response.apps[].Description` Added
+* `Sdk.Auth.Cluster.GetApp()`: `response.app.Description` Added
+* `Sdk.Auth.Cluster.ApproveApp()`: `response.app.Description` Added
+* `Sdk.Auth.Cluster.RejectApp()`: `response.app.Description` Added
+* `Sdk.Auth.Cluster.SuspendApp()`: `response.app.Description` Added
+* `Sdk.Auth.Cluster.UnsuspendApp()`: `response.app.Description` Added
+
 ## v0.28.8 — 2026-12-15
 No SDK method changes.
 

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: e9c57349547dd1e897e1832d7fafea7d
+  docChecksum: 13fc9d07cd3992e05083c5151ada7c8e
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.28.8
-  configChecksum: 1a103b289991cb83b734e70826dc6d54
+  releaseVersion: 0.28.9
+  configChecksum: bc1ce05fb2c873c0ee2488f6eca3c5b0
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 7afdb96f-ed40-45f0-8e2b-53a130332e5d
-  pristine_commit_hash: 6c0aa64d0b69cb8d383fb1ac032081c7ad7cea55
-  pristine_tree_hash: 61777a413e78ba7b00bdc7ee41d02f2a9ca5490a
+  generation_id: f8642e4b-6027-46cc-8381-5b4dd4dcb379
+  pristine_commit_hash: 93689b2d39c957fe0fbbb693cce31362a3905eef
+  pristine_tree_hash: da5b884c74ec05b028328e3a2f668539afe03ce5
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -290,8 +290,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:55f87f96a061c56eab72ed8782f89c42c1bb4076
-    pristine_git_object: 3e0b1b233ffb746afc1059957263c599acaa8efc
+    last_write_checksum: sha1:19ed4a3dbf8a475d4ed8c182b4815b58371da16e
+    pristine_git_object: be7e7e0551107d5f30133f15f3878eb66051bc3f
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -358,8 +358,8 @@ trackedFiles:
     pristine_git_object: f08008c6e22ec6701d4b346f94d4fccc19fc5f75
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:70ef97a4ef4c688725a1a6958248a832ffbf9948
-    pristine_git_object: 8baf9fb83abd34de652102cda731c15cc02f250e
+    last_write_checksum: sha1:8b61bfa6251612c8681700ee0ff78c78ee9e26ce
+    pristine_git_object: 0dc076138580eaa7cad15a6c34bd2d72e2877e78
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:5e41b359526bfc2a6bef65bdf44e3d8205c2eb5d
@@ -11118,8 +11118,8 @@ trackedFiles:
     pristine_git_object: 3af58a2874df686d26db3eba55f36210f2311f72
   src/MeetKai/MKA1/Types/Requests/AddOrgAppApp.cs:
     id: a5655732d4b0
-    last_write_checksum: sha1:0f933180c42e0753b55a72c9f2a74331aadb214d
-    pristine_git_object: 426a8479f13e68cc741511042c9547b337001750
+    last_write_checksum: sha1:2b300c3410d5620e731573b4b415a9ebc85938f8
+    pristine_git_object: f6b78776ae8e619d41e5077057a96301394f795d
   src/MeetKai/MKA1/Types/Requests/AddOrgAppOrganization.cs:
     id: 0336385f6ca0
     last_write_checksum: sha1:bafa66eb2bd0f4e0808d54504fd3f6bd6ae7f979
@@ -11350,8 +11350,8 @@ trackedFiles:
     pristine_git_object: dd83840e8f346ea37e009b4b36c73c1359f34a1c
   src/MeetKai/MKA1/Types/Requests/ApproveClusterAppApp.cs:
     id: cf3553c3d6ab
-    last_write_checksum: sha1:b6af0d3ec4a4dfd05d74997e0f7fc6df7d1d09a9
-    pristine_git_object: 8e0431e33b6d298edadd75fbca7fc8a440e60631
+    last_write_checksum: sha1:562c03c6e20a45a75d88d1fb825bd1e880ecf0f1
+    pristine_git_object: 9cf851b452d35877d35f92b7e9a45d3d00443974
   src/MeetKai/MKA1/Types/Requests/ApproveClusterAppOrganization.cs:
     id: dc8eee8b04d6
     last_write_checksum: sha1:316ca96c398da7833a0f4e6222e3935805e9ec6b
@@ -13894,8 +13894,8 @@ trackedFiles:
     pristine_git_object: 091f13c4229a538ba6e102a850c154e14040b5d2
   src/MeetKai/MKA1/Types/Requests/GetClusterAppApp.cs:
     id: 0cf5c05087b9
-    last_write_checksum: sha1:3500098fb22077b5bf533cfd41dd3056642f240c
-    pristine_git_object: 544453e363cd92f930268231d6f0fb00670e5fb2
+    last_write_checksum: sha1:b24851416a38c1ad9c93857755e6ee8c852b0b5c
+    pristine_git_object: 83e68a0ebf8dd3a9fcf7149487acf7e03336c9ca
   src/MeetKai/MKA1/Types/Requests/GetClusterAppOrganization.cs:
     id: 042ef1d3e9f7
     last_write_checksum: sha1:7b0cc75e68811ae9e54657829a4e8bcd73efdf3b
@@ -14802,8 +14802,8 @@ trackedFiles:
     pristine_git_object: 3290c12bc197e10cc68b650bec36a67765edde3b
   src/MeetKai/MKA1/Types/Requests/GetOrgAppApp.cs:
     id: b4347b8b5c70
-    last_write_checksum: sha1:b3bbed76332befb98c908a69e812ad115cc01030
-    pristine_git_object: 254a860880921bf6d3b513d6c724677460d7ce20
+    last_write_checksum: sha1:73ab3f70d29ccd00fe760652e091eedc63a2f9ab
+    pristine_git_object: 1b59ed75e2360a822e8c605cbc960bce263386fd
   src/MeetKai/MKA1/Types/Requests/GetOrgAppOrganization.cs:
     id: b679d407cc60
     last_write_checksum: sha1:638b037f574eb5ee9d5f25e65f9a5a76bcdf08f5
@@ -16114,8 +16114,8 @@ trackedFiles:
     pristine_git_object: a5922f4ccb23e6574548b5b607958677692d4c61
   src/MeetKai/MKA1/Types/Requests/ListClusterAppsApp.cs:
     id: 08ed54c4abc0
-    last_write_checksum: sha1:faec837296061afce4cd30521f70d90954a4cb78
-    pristine_git_object: 85b9cfd2fa776a718dfb00e5d0b6cdedd13cafde
+    last_write_checksum: sha1:38d38917d817c5d28a1970753b4371ce62811b2e
+    pristine_git_object: 9369ecaf391d06ef048378dfab91f7144b44323d
   src/MeetKai/MKA1/Types/Requests/ListClusterAppsOrganization.cs:
     id: dd2476871ceb
     last_write_checksum: sha1:650c762fed4f6b49ae38a2c9a3d63e6e892343a5
@@ -16958,8 +16958,8 @@ trackedFiles:
     pristine_git_object: a76e778e3f305fd338e629c7bacd74f9a8f67add
   src/MeetKai/MKA1/Types/Requests/ListOrgAppCatalogApp.cs:
     id: d067c380575e
-    last_write_checksum: sha1:e149e226ec0fd5f00a9f7559a5bb07ffceb633e4
-    pristine_git_object: 4422187436d31e60b619ce7d5425c0166035f8ce
+    last_write_checksum: sha1:19240fe5b3339b87e353cd112882fe400c8b2786
+    pristine_git_object: 2e4b6096f37112970606b0a390a8ff630e11682e
   src/MeetKai/MKA1/Types/Requests/ListOrgAppCatalogOrganization.cs:
     id: 80064e961c6b
     last_write_checksum: sha1:6debd34fffa3b9bbf5e384b508a55adcade7f746
@@ -16986,8 +16986,8 @@ trackedFiles:
     pristine_git_object: 1af08ca13fa026f8f50f79cf06fad58764eb9c86
   src/MeetKai/MKA1/Types/Requests/ListOrgAppSubscriptionsApp.cs:
     id: 6cff0c65efd5
-    last_write_checksum: sha1:383ca113e581814e2f0cac582cf38f1ed42e874e
-    pristine_git_object: 4129df93b16e43c278c6d9f0888921b2359f4032
+    last_write_checksum: sha1:acc809d0c2181de1a0c3ff8c59f938d4bd70de3f
+    pristine_git_object: 617e27884b559e2aab7d51b9089f20db173b5d00
   src/MeetKai/MKA1/Types/Requests/ListOrgAppSubscriptionsOrganization.cs:
     id: c174ab83c7bc
     last_write_checksum: sha1:6ff3bf89c274c98eb80db7208bc741d28c1b4659
@@ -17014,8 +17014,8 @@ trackedFiles:
     pristine_git_object: 4924f4b07855316841b91f5830fd9e1a0bc4092c
   src/MeetKai/MKA1/Types/Requests/ListOrgAppsApp.cs:
     id: 37a3ad0572c4
-    last_write_checksum: sha1:d77d9dc56b72eb0c0f7059d1a65828888efb64b4
-    pristine_git_object: d745da7e10ec1d8b45e9e1f73f6a68ee564ae0cf
+    last_write_checksum: sha1:941dc748bf798c0c8d7f117963306b54a68f5296
+    pristine_git_object: 954cf632e0a695008417b49d3322ccff1122c90e
   src/MeetKai/MKA1/Types/Requests/ListOrgAppsOrganization.cs:
     id: 73dcdff48dda
     last_write_checksum: sha1:abc6ad40a0d0e80f825dc7d723cfdc60e132f7bc
@@ -18006,8 +18006,8 @@ trackedFiles:
     pristine_git_object: 7888bbacdaaff5477736791d5be992af5bf7f4fa
   src/MeetKai/MKA1/Types/Requests/RegisterOrgAppApp.cs:
     id: 296d78d4d20f
-    last_write_checksum: sha1:adcd6ccde35eeaaca304c5f2ebbbee710987c573
-    pristine_git_object: a1eae53889fa68268c7908eab29a53225fa9bf38
+    last_write_checksum: sha1:bb3df5cca125dd272377aa6794f2124fd3fa5fed
+    pristine_git_object: 04b47a1e83b7c74d50da872db00880e660649495
   src/MeetKai/MKA1/Types/Requests/RegisterOrgAppOrganization.cs:
     id: f99eb93ddac3
     last_write_checksum: sha1:734d702e1555e7e60ce9a21ac0b0af0d8e50e8f9
@@ -18018,8 +18018,8 @@ trackedFiles:
     pristine_git_object: 6343e2fb253e92a4537e22ca75c1ec8335fd76af
   src/MeetKai/MKA1/Types/Requests/RegisterOrgAppRequestBody.cs:
     id: 3f3d117d5545
-    last_write_checksum: sha1:7a72df97f2e8f859ac5c7426394e12403adbbfde
-    pristine_git_object: 14328d663701ac1ba41f1c8aeaf5969a351da7ce
+    last_write_checksum: sha1:1b369a925cd9cceffbc44923060934ea53939625
+    pristine_git_object: 32de36fd99feaf5610c0809898972bced7193560
   src/MeetKai/MKA1/Types/Requests/RegisterOrgAppResponse.cs:
     id: 3247085fbbd4
     last_write_checksum: sha1:a6e2a3f56291542fc1044ecb9ec69d7e9e27f11a
@@ -18046,8 +18046,8 @@ trackedFiles:
     pristine_git_object: 11ed2d4a1a5aa2ae06b64df293b1f8ef50f86430
   src/MeetKai/MKA1/Types/Requests/RejectClusterAppApp.cs:
     id: 47fcf1557e16
-    last_write_checksum: sha1:573ae012b4cc32991f4f53963ce393a44116d0a7
-    pristine_git_object: e646c68ec1f7ef367004672a2ff51a7fe3492910
+    last_write_checksum: sha1:dc1ad5978c6bda75fa952b043abbaec3e2122e41
+    pristine_git_object: f23df0c1b2039d32c92fbe581548af39210a52a5
   src/MeetKai/MKA1/Types/Requests/RejectClusterAppOrganization.cs:
     id: 9417a48567da
     last_write_checksum: sha1:d52fd2f2ebc5216ad657222d9036858baad08051
@@ -19262,8 +19262,8 @@ trackedFiles:
     pristine_git_object: 92f5d83b2042d544d568a6557b0ee8a1e4dd27f0
   src/MeetKai/MKA1/Types/Requests/SubmitOrgAppApp.cs:
     id: a0935afbd472
-    last_write_checksum: sha1:7b8d1c463b6af09c4563bfab0af0c060853af6de
-    pristine_git_object: 901df67b2a16cc11d03731750cd0abb612f44279
+    last_write_checksum: sha1:5f9734e193f609db0a6bfe2bb67bc042e47c7cab
+    pristine_git_object: 5511750043756c10aed357ae50666bf206155f3e
   src/MeetKai/MKA1/Types/Requests/SubmitOrgAppOrganization.cs:
     id: 84d414937bec
     last_write_checksum: sha1:8830c70fe8aca4c1459fcc79444a9f03adf6197f
@@ -19290,8 +19290,8 @@ trackedFiles:
     pristine_git_object: b2193330f1cc86aa6b4a27f58497fb730cdf8518
   src/MeetKai/MKA1/Types/Requests/SuspendClusterAppApp.cs:
     id: 6ec866fe9037
-    last_write_checksum: sha1:a12a2cc04e0d45ef31f4359c95a4f1c07e999e0f
-    pristine_git_object: 3a972c9506b186b1015666da18356e9d462de97a
+    last_write_checksum: sha1:abf881c8f23bdae955aea3d9a01acabdb256b58f
+    pristine_git_object: 41541ee5aa2f46e3501d37709bc1c10c7a705975
   src/MeetKai/MKA1/Types/Requests/SuspendClusterAppOrganization.cs:
     id: 5c9d4c2dc2e2
     last_write_checksum: sha1:702613304429f7eaa6b65d29d2466c6182f379e0
@@ -19754,8 +19754,8 @@ trackedFiles:
     pristine_git_object: 5f2d9f95ea565078638f05571954f24583c5c43a
   src/MeetKai/MKA1/Types/Requests/UnsuspendClusterAppApp.cs:
     id: 255140c75f90
-    last_write_checksum: sha1:3e6eb981ad5cfc766417518b40f8a8ba587c2375
-    pristine_git_object: 4a9f38f879487151bcd60c5e24303ed0c52867cd
+    last_write_checksum: sha1:c5d229b56dbb86cdc12889fd6bd68acda84a0cb4
+    pristine_git_object: cfd55c3821f25004c454ff7e27e525bac0b34c00
   src/MeetKai/MKA1/Types/Requests/UnsuspendClusterAppOrganization.cs:
     id: 54e1b018906e
     last_write_checksum: sha1:a3d9e29eb4dd7de0e2186a4137213fa1b5b454e0
@@ -20054,8 +20054,8 @@ trackedFiles:
     pristine_git_object: a6ff63b93ff4993f116a1151ec96f40a50b18e3d
   src/MeetKai/MKA1/Types/Requests/UpdateOrgAppApp.cs:
     id: 304f561cc58f
-    last_write_checksum: sha1:7117f573c5abf1b74a80ada329d63cb43c631acc
-    pristine_git_object: 11f67ee9fb4fec9d3e64466fcc4c1afbb60815bd
+    last_write_checksum: sha1:ca44fcb6db18f98a99cdfb043f68c88c9f1a98c5
+    pristine_git_object: d3e4a5c98a2aa079d09aed3b58bb0b5a705ab1d4
   src/MeetKai/MKA1/Types/Requests/UpdateOrgAppOrganization.cs:
     id: e7dc436b0936
     last_write_checksum: sha1:987be3f17c201a3cb52b34efe67e6f4afa118cc9
@@ -20066,8 +20066,8 @@ trackedFiles:
     pristine_git_object: 5467d40efabf2511a3b63e385065d429afcf912d
   src/MeetKai/MKA1/Types/Requests/UpdateOrgAppRequestBody.cs:
     id: c325eb8f922e
-    last_write_checksum: sha1:87fd8e2635895dd4090eaf40bfbe5427eb1d0bd0
-    pristine_git_object: fdbff755489de48d3c6b6a420a94e9c4d707c9f7
+    last_write_checksum: sha1:3569535a039f9220f1289f9e9e84918aef2d3024
+    pristine_git_object: 649ae970f97d46f2c258a14aa75e6749faf50324
   src/MeetKai/MKA1/Types/Requests/UpdateOrgAppResponse.cs:
     id: 31b8b91dc3b9
     last_write_checksum: sha1:277ab4926ed9c04f1becf3d3d1d9d6b4140a3c66
@@ -20642,8 +20642,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:269997f6dbc21a14d504bb5dbcef009b498f9874
-    pristine_git_object: 2ada6cfefb823590b9452f674c4d3fbae86f549b
+    last_write_checksum: sha1:cb36c3ec428ce66d3c42d4e65747b9b53a9ce51d
+    pristine_git_object: 9e2bf85ab29d6adf8cd44eb65c387fb0a417df72
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -29796,7 +29796,7 @@ examples:
           orgId: "<id>"
       responses:
         "200":
-          application/json: {"available": false, "apps": [{"clientId": "<id>", "name": "<value>", "status": "testing", "homepageUrl": "https://zealous-brace.org/", "iconUrl": null, "redirectUris": ["<value 1>"], "reviewNote": "<value>", "reviewedAt": null, "createdAt": "1705460044861", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}]}
+          application/json: {"available": false, "apps": [{"clientId": "<id>", "name": "<value>", "description": "because painfully custody boohoo after negligible because phooey huzzah boohoo", "status": "testing", "homepageUrl": "https://zealous-brace.org/", "iconUrl": null, "redirectUris": ["<value 1>"], "reviewNote": "<value>", "reviewedAt": null, "createdAt": "1705460044861", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}]}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -29820,7 +29820,7 @@ examples:
         application/json: {"name": "<value>", "redirectUris": ["https://jittery-pliers.biz/", "https://warmhearted-whack.name"]}
       responses:
         "201":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "in_review", "homepageUrl": "https://untried-comparison.com", "iconUrl": "https://dual-clavicle.com/", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1732009132858", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}, "clientSecret": "<value>"}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "noted demonstrate whereas lightly unsteady", "status": "in_review", "homepageUrl": "https://untried-comparison.com", "iconUrl": "https://dual-clavicle.com/", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1732009132858", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}, "clientSecret": "<value>"}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -29843,7 +29843,7 @@ examples:
           clientId: "<id>"
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "suspended", "homepageUrl": "https://rowdy-window.name/", "iconUrl": "https://memorable-resource.com/", "redirectUris": ["<value 1>", "<value 2>", "<value 3>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1716370265232", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "microblog gurn around cultivated intrigue sick esteemed likewise overconfidently", "status": "suspended", "homepageUrl": "https://rowdy-window.name/", "iconUrl": "https://memorable-resource.com/", "redirectUris": ["<value 1>", "<value 2>", "<value 3>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1716370265232", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -29868,7 +29868,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "active", "homepageUrl": "https://ragged-hunger.org/", "iconUrl": "https://eminent-jet.net", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1711699976759", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "deny evil section phew blond dowse", "status": "active", "homepageUrl": "https://ragged-hunger.org/", "iconUrl": "https://eminent-jet.net", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1711699976759", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -29914,7 +29914,7 @@ examples:
           clientId: "<id>"
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "testing", "homepageUrl": "https://awesome-tuba.org", "iconUrl": null, "redirectUris": [], "reviewNote": null, "reviewedAt": "<value>", "createdAt": "1713887750759", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "blindly ridge celebrate investigate till under", "status": "testing", "homepageUrl": "https://awesome-tuba.org", "iconUrl": null, "redirectUris": [], "reviewNote": null, "reviewedAt": "<value>", "createdAt": "1713887750759", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -29956,7 +29956,7 @@ examples:
     speakeasy-default-list-cluster-apps:
       responses:
         "200":
-          application/json: {"available": false, "apps": [{"clientId": "<id>", "name": "<value>", "status": "in_review", "homepageUrl": "https://sparkling-transom.info", "iconUrl": "https://quarrelsome-detective.name/", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1728640264240", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}]}
+          application/json: {"available": false, "apps": [{"clientId": "<id>", "name": "<value>", "description": "customise out round taxicab shark and address rural sweet very", "status": "in_review", "homepageUrl": "https://sparkling-transom.info", "iconUrl": "https://quarrelsome-detective.name/", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1728640264240", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}]}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -29978,7 +29978,7 @@ examples:
           clientId: "<id>"
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "rejected", "homepageUrl": "https://international-cook.com/", "iconUrl": "https://shady-stall.name", "redirectUris": ["<value 1>"], "reviewNote": null, "reviewedAt": "<value>", "createdAt": "1714777021072", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "mmm incidentally gorgeous ghost what ack drat spark why", "status": "rejected", "homepageUrl": "https://international-cook.com/", "iconUrl": "https://shady-stall.name", "redirectUris": ["<value 1>"], "reviewNote": null, "reviewedAt": "<value>", "createdAt": "1714777021072", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -30000,7 +30000,7 @@ examples:
           clientId: "<id>"
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "testing", "homepageUrl": "https://unconscious-doubter.name/", "iconUrl": "https://bulky-swim.com/", "redirectUris": ["<value 1>", "<value 2>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1714094703660", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "boo besides off mortally gadzooks upright", "status": "testing", "homepageUrl": "https://unconscious-doubter.name/", "iconUrl": "https://bulky-swim.com/", "redirectUris": ["<value 1>", "<value 2>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1714094703660", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -30024,7 +30024,7 @@ examples:
         application/json: {"note": "<value>"}
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "active", "homepageUrl": "https://wiggly-icebreaker.name/", "iconUrl": "https://probable-polarisation.info", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1707437419203", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "procrastinate alongside gah march by gee how avalanche", "status": "active", "homepageUrl": "https://wiggly-icebreaker.name/", "iconUrl": "https://probable-polarisation.info", "redirectUris": [], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1707437419203", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -30046,7 +30046,7 @@ examples:
           clientId: "<id>"
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "active", "homepageUrl": "https://wide-eyed-minister.net", "iconUrl": null, "redirectUris": ["<value 1>", "<value 2>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1726993721671", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "draw intermarry up thigh microchip", "status": "active", "homepageUrl": "https://wide-eyed-minister.net", "iconUrl": null, "redirectUris": ["<value 1>", "<value 2>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1726993721671", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -30068,7 +30068,7 @@ examples:
           clientId: "<id>"
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "in_review", "homepageUrl": "https://possible-lamp.net", "iconUrl": "https://utilized-restaurant.name", "redirectUris": ["<value 1>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1706595228930", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "utilized bobble off misreport", "status": "in_review", "homepageUrl": "https://possible-lamp.net", "iconUrl": "https://utilized-restaurant.name", "redirectUris": ["<value 1>"], "reviewNote": "<value>", "reviewedAt": "<value>", "createdAt": "1706595228930", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -30158,7 +30158,7 @@ examples:
         application/json: {"clientId": "<id>"}
       responses:
         "200":
-          application/json: {"app": {"clientId": "<id>", "name": "<value>", "status": "rejected", "homepageUrl": "https://agreeable-presume.com/", "iconUrl": "https://enraged-sideboard.net/", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}, "addedAt": "<value>"}}
+          application/json: {"app": {"clientId": "<id>", "name": "<value>", "description": "dereference wry mortise bare sheepishly worth low maroon during instead", "status": "rejected", "homepageUrl": "https://agreeable-presume.com/", "iconUrl": "https://enraged-sideboard.net/", "organization": {"id": "<id>", "name": "<value>", "slug": "<value>"}, "addedAt": "<value>"}}
         "400":
           application/json: {"message": "<value>"}
         "401":
@@ -30197,3 +30197,4 @@ examples:
         "429":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Auth.Apps.List()`:  `response.apps[].Description` **Added**\n* `Sdk.Auth.Apps.Create()`: \n  *  `request.body.Description` **Added**\n  *  `response.app.Description` **Added**\n* `Sdk.Auth.Apps.Get()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Apps.Update()`: \n  *  `request.body.Description` **Added**\n  *  `response.app.Description` **Added**\n* `Sdk.Auth.Apps.Submit()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Apps.Catalog()`:  `response.apps[].Description` **Added**\n* `Sdk.Auth.Apps.ListSubscriptions()`:  `response.apps[].Description` **Added**\n* `Sdk.Auth.Apps.Subscribe()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Cluster.ListApps()`:  `response.apps[].Description` **Added**\n* `Sdk.Auth.Cluster.GetApp()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Cluster.ApproveApp()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Cluster.RejectApp()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Cluster.SuspendApp()`:  `response.app.Description` **Added**\n* `Sdk.Auth.Cluster.UnsuspendApp()`:  `response.app.Description` **Added**\n"

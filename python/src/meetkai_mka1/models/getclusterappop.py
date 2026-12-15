@@ -113,6 +113,7 @@ class GetClusterAppOrganization(BaseModel):
 class GetClusterAppAppTypedDict(TypedDict):
     client_id: str
     name: str
+    description: Nullable[str]
     status: GetClusterAppStatus
     homepage_url: Nullable[str]
     icon_url: Nullable[str]
@@ -127,6 +128,8 @@ class GetClusterAppApp(BaseModel):
     client_id: Annotated[str, pydantic.Field(alias="clientId")]
 
     name: str
+
+    description: Nullable[str]
 
     status: GetClusterAppStatus
 

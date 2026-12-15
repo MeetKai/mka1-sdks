@@ -22,6 +22,9 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("name")]
         public string Name { get; set; } = default!;
 
+        [JsonProperty("description", NullValueHandling = NullValueHandling.Include)]
+        public string? Description { get; set; }
+
         [JsonProperty("status")]
         public RegisterOrgAppStatus Status { get; set; } = default!;
 

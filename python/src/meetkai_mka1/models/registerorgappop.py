@@ -4,6 +4,8 @@ from __future__ import annotations
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -44,6 +46,8 @@ class RegisterOrgAppSecurity(BaseModel):
 class RegisterOrgAppRequestBodyTypedDict(TypedDict):
     name: str
     redirect_uris: List[str]
+    description: NotRequired[Nullable[str]]
+    r"""What the app does, shown to other organizations in the app catalog. Null clears it."""
     homepage_url: NotRequired[str]
     icon_url: NotRequired[str]
 
@@ -52,6 +56,9 @@ class RegisterOrgAppRequestBody(BaseModel):
     name: str
 
     redirect_uris: Annotated[List[str], pydantic.Field(alias="redirectUris")]
+
+    description: OptionalNullable[str] = UNSET
+    r"""What the app does, shown to other organizations in the app catalog. Null clears it."""
 
     homepage_url: Annotated[Optional[str], pydantic.Field(alias="homepageUrl")] = None
 
@@ -62,7 +69,8 @@ class RegisterOrgAppRequestBody(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["homepageUrl", "iconUrl"])
+        optional_fields = set(["description", "homepageUrl", "iconUrl"])
+        nullable_fields = set(["description"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -73,9 +81,17 @@ class RegisterOrgAppRequestBody(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m
@@ -160,6 +176,7 @@ class RegisterOrgAppOrganization(BaseModel):
 class RegisterOrgAppAppTypedDict(TypedDict):
     client_id: str
     name: str
+    description: Nullable[str]
     status: RegisterOrgAppStatus
     homepage_url: Nullable[str]
     icon_url: Nullable[str]
@@ -174,6 +191,8 @@ class RegisterOrgAppApp(BaseModel):
     client_id: Annotated[str, pydantic.Field(alias="clientId")]
 
     name: str
+
+    description: Nullable[str]
 
     status: RegisterOrgAppStatus
 

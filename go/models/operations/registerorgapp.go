@@ -5,6 +5,7 @@ package operations
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 )
 
 type RegisterOrgAppSecurity struct {
@@ -19,10 +20,12 @@ func (r *RegisterOrgAppSecurity) GetSessionCookie() string {
 }
 
 type RegisterOrgAppRequestBody struct {
-	Name         string   `json:"name"`
-	HomepageURL  *string  `json:"homepageUrl,omitzero"`
-	IconURL      *string  `json:"iconUrl,omitzero"`
-	RedirectUris []string `json:"redirectUris"`
+	Name string `json:"name"`
+	// What the app does, shown to other organizations in the app catalog. Null clears it.
+	Description  optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
+	HomepageURL  *string                                   `json:"homepageUrl,omitzero"`
+	IconURL      *string                                   `json:"iconUrl,omitzero"`
+	RedirectUris []string                                  `json:"redirectUris"`
 }
 
 func (r *RegisterOrgAppRequestBody) GetName() string {
@@ -30,6 +33,13 @@ func (r *RegisterOrgAppRequestBody) GetName() string {
 		return ""
 	}
 	return r.Name
+}
+
+func (r *RegisterOrgAppRequestBody) GetDescription() optionalnullable.OptionalNullable[string] {
+	if r == nil {
+		return nil
+	}
+	return r.Description
 }
 
 func (r *RegisterOrgAppRequestBody) GetHomepageURL() *string {
@@ -147,6 +157,7 @@ func (r *RegisterOrgAppOrganization) GetSlug() string {
 type RegisterOrgAppApp struct {
 	ClientID     string                     `json:"clientId"`
 	Name         string                     `json:"name"`
+	Description  *string                    `json:"description"`
 	Status       RegisterOrgAppStatus       `json:"status"`
 	HomepageURL  *string                    `json:"homepageUrl"`
 	IconURL      *string                    `json:"iconUrl"`
@@ -169,6 +180,13 @@ func (r *RegisterOrgAppApp) GetName() string {
 		return ""
 	}
 	return r.Name
+}
+
+func (r *RegisterOrgAppApp) GetDescription() *string {
+	if r == nil {
+		return nil
+	}
+	return r.Description
 }
 
 func (r *RegisterOrgAppApp) GetStatus() RegisterOrgAppStatus {

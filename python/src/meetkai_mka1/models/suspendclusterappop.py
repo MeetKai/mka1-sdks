@@ -151,6 +151,7 @@ class SuspendClusterAppOrganization(BaseModel):
 class SuspendClusterAppAppTypedDict(TypedDict):
     client_id: str
     name: str
+    description: Nullable[str]
     status: SuspendClusterAppStatus
     homepage_url: Nullable[str]
     icon_url: Nullable[str]
@@ -165,6 +166,8 @@ class SuspendClusterAppApp(BaseModel):
     client_id: Annotated[str, pydantic.Field(alias="clientId")]
 
     name: str
+
+    description: Nullable[str]
 
     status: SuspendClusterAppStatus
 

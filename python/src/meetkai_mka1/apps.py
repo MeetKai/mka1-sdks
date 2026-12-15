@@ -281,6 +281,7 @@ class Apps(BaseSDK):
         name: str,
         redirect_uris: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
         homepage_url: Optional[str] = None,
         icon_url: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -297,6 +298,7 @@ class Apps(BaseSDK):
         :param name:
         :param redirect_uris:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param description: What the app does, shown to other organizations in the app catalog. Null clears it.
         :param homepage_url:
         :param icon_url:
         :param retries: Override the default retry configuration for this method
@@ -319,6 +321,7 @@ class Apps(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.RegisterOrgAppRequestBody(
                 name=name,
+                description=description,
                 homepage_url=homepage_url,
                 icon_url=icon_url,
                 redirect_uris=utils.unmarshal(redirect_uris, List[str]),
@@ -429,6 +432,7 @@ class Apps(BaseSDK):
         name: str,
         redirect_uris: Iterable[str],
         x_on_behalf_of: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
         homepage_url: Optional[str] = None,
         icon_url: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -445,6 +449,7 @@ class Apps(BaseSDK):
         :param name:
         :param redirect_uris:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param description: What the app does, shown to other organizations in the app catalog. Null clears it.
         :param homepage_url:
         :param icon_url:
         :param retries: Override the default retry configuration for this method
@@ -467,6 +472,7 @@ class Apps(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.RegisterOrgAppRequestBody(
                 name=name,
+                description=description,
                 homepage_url=homepage_url,
                 icon_url=icon_url,
                 redirect_uris=utils.unmarshal(redirect_uris, List[str]),
@@ -841,6 +847,7 @@ class Apps(BaseSDK):
         client_id: str,
         x_on_behalf_of: Optional[str] = None,
         name: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
         homepage_url: Optional[str] = None,
         icon_url: Optional[str] = None,
         redirect_uris: Optional[Iterable[str]] = None,
@@ -858,6 +865,7 @@ class Apps(BaseSDK):
         :param client_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param name:
+        :param description: What the app does, shown to other organizations in the app catalog. Null clears it.
         :param homepage_url:
         :param icon_url:
         :param redirect_uris:
@@ -882,6 +890,7 @@ class Apps(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.UpdateOrgAppRequestBody(
                 name=name,
+                description=description,
                 homepage_url=homepage_url,
                 icon_url=icon_url,
                 redirect_uris=utils.unmarshal(redirect_uris, Optional[List[str]]),
@@ -992,6 +1001,7 @@ class Apps(BaseSDK):
         client_id: str,
         x_on_behalf_of: Optional[str] = None,
         name: Optional[str] = None,
+        description: OptionalNullable[str] = UNSET,
         homepage_url: Optional[str] = None,
         icon_url: Optional[str] = None,
         redirect_uris: Optional[Iterable[str]] = None,
@@ -1009,6 +1019,7 @@ class Apps(BaseSDK):
         :param client_id:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param name:
+        :param description: What the app does, shown to other organizations in the app catalog. Null clears it.
         :param homepage_url:
         :param icon_url:
         :param redirect_uris:
@@ -1033,6 +1044,7 @@ class Apps(BaseSDK):
             x_on_behalf_of=x_on_behalf_of,
             body=models.UpdateOrgAppRequestBody(
                 name=name,
+                description=description,
                 homepage_url=homepage_url,
                 icon_url=icon_url,
                 redirect_uris=utils.unmarshal(redirect_uris, Optional[List[str]]),

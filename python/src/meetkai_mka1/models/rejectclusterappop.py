@@ -128,6 +128,7 @@ class RejectClusterAppOrganization(BaseModel):
 class RejectClusterAppAppTypedDict(TypedDict):
     client_id: str
     name: str
+    description: Nullable[str]
     status: RejectClusterAppStatus
     homepage_url: Nullable[str]
     icon_url: Nullable[str]
@@ -142,6 +143,8 @@ class RejectClusterAppApp(BaseModel):
     client_id: Annotated[str, pydantic.Field(alias="clientId")]
 
     name: str
+
+    description: Nullable[str]
 
     status: RejectClusterAppStatus
 

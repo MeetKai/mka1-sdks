@@ -5,6 +5,7 @@ package operations
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 )
 
 type UpdateOrgAppSecurity struct {
@@ -19,10 +20,12 @@ func (u *UpdateOrgAppSecurity) GetSessionCookie() string {
 }
 
 type UpdateOrgAppRequestBody struct {
-	Name         *string  `json:"name,omitzero"`
-	HomepageURL  *string  `json:"homepageUrl,omitzero"`
-	IconURL      *string  `json:"iconUrl,omitzero"`
-	RedirectUris []string `json:"redirectUris,omitzero"`
+	Name *string `json:"name,omitzero"`
+	// What the app does, shown to other organizations in the app catalog. Null clears it.
+	Description  optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
+	HomepageURL  *string                                   `json:"homepageUrl,omitzero"`
+	IconURL      *string                                   `json:"iconUrl,omitzero"`
+	RedirectUris []string                                  `json:"redirectUris,omitzero"`
 }
 
 func (u UpdateOrgAppRequestBody) MarshalJSON() ([]byte, error) {
@@ -41,6 +44,13 @@ func (u *UpdateOrgAppRequestBody) GetName() *string {
 		return nil
 	}
 	return u.Name
+}
+
+func (u *UpdateOrgAppRequestBody) GetDescription() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.Description
 }
 
 func (u *UpdateOrgAppRequestBody) GetHomepageURL() *string {
@@ -166,6 +176,7 @@ func (u *UpdateOrgAppOrganization) GetSlug() string {
 type UpdateOrgAppApp struct {
 	ClientID     string                   `json:"clientId"`
 	Name         string                   `json:"name"`
+	Description  *string                  `json:"description"`
 	Status       UpdateOrgAppStatus       `json:"status"`
 	HomepageURL  *string                  `json:"homepageUrl"`
 	IconURL      *string                  `json:"iconUrl"`
@@ -188,6 +199,13 @@ func (u *UpdateOrgAppApp) GetName() string {
 		return ""
 	}
 	return u.Name
+}
+
+func (u *UpdateOrgAppApp) GetDescription() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Description
 }
 
 func (u *UpdateOrgAppApp) GetStatus() UpdateOrgAppStatus {

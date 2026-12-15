@@ -104,6 +104,7 @@ func (a *ApproveClusterAppOrganization) GetSlug() string {
 type ApproveClusterAppApp struct {
 	ClientID     string                        `json:"clientId"`
 	Name         string                        `json:"name"`
+	Description  *string                       `json:"description"`
 	Status       ApproveClusterAppStatus       `json:"status"`
 	HomepageURL  *string                       `json:"homepageUrl"`
 	IconURL      *string                       `json:"iconUrl"`
@@ -126,6 +127,13 @@ func (a *ApproveClusterAppApp) GetName() string {
 		return ""
 	}
 	return a.Name
+}
+
+func (a *ApproveClusterAppApp) GetDescription() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Description
 }
 
 func (a *ApproveClusterAppApp) GetStatus() ApproveClusterAppStatus {
