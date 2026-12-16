@@ -585,7 +585,9 @@ import { tool$sandboxConnectorsListTools } from "./tools/sandboxConnectorsListTo
 import { tool$sandboxConnectorsSetApiKey } from "./tools/sandboxConnectorsSetApiKey.js";
 import { tool$sandboxConnectorsSetTools } from "./tools/sandboxConnectorsSetTools.js";
 import { tool$sandboxCreate } from "./tools/sandboxCreate.js";
+import { tool$sandboxDeleteBrowserFile } from "./tools/sandboxDeleteBrowserFile.js";
 import { tool$sandboxDownloadArchive } from "./tools/sandboxDownloadArchive.js";
+import { tool$sandboxDownloadBrowserFile } from "./tools/sandboxDownloadBrowserFile.js";
 import { tool$sandboxDownloadFile } from "./tools/sandboxDownloadFile.js";
 import { tool$sandboxEnvironmentsCreate } from "./tools/sandboxEnvironmentsCreate.js";
 import { tool$sandboxEnvironmentsDelete } from "./tools/sandboxEnvironmentsDelete.js";
@@ -611,6 +613,7 @@ import { tool$sandboxGithubPush } from "./tools/sandboxGithubPush.js";
 import { tool$sandboxGithubRefreshRepositories } from "./tools/sandboxGithubRefreshRepositories.js";
 import { tool$sandboxGithubResolveReference } from "./tools/sandboxGithubResolveReference.js";
 import { tool$sandboxList } from "./tools/sandboxList.js";
+import { tool$sandboxListBrowserFiles } from "./tools/sandboxListBrowserFiles.js";
 import { tool$sandboxNetworkPoliciesEffective } from "./tools/sandboxNetworkPoliciesEffective.js";
 import { tool$sandboxNetworkPoliciesGet } from "./tools/sandboxNetworkPoliciesGet.js";
 import { tool$sandboxNetworkPoliciesSet } from "./tools/sandboxNetworkPoliciesSet.js";
@@ -622,6 +625,7 @@ import { tool$sandboxRunCommand } from "./tools/sandboxRunCommand.js";
 import { tool$sandboxSetPricing } from "./tools/sandboxSetPricing.js";
 import { tool$sandboxTerminate } from "./tools/sandboxTerminate.js";
 import { tool$sandboxUploadArchive } from "./tools/sandboxUploadArchive.js";
+import { tool$sandboxUploadBrowserFile } from "./tools/sandboxUploadBrowserFile.js";
 import { tool$sandboxUploadFile } from "./tools/sandboxUploadFile.js";
 import { tool$statusGet } from "./tools/statusGet.js";
 import { tool$statusIncidentsGet } from "./tools/statusIncidentsGet.js";
@@ -671,7 +675,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.70.11",
+    version: "0.70.12",
   });
 
   const client = new SDKCore({
@@ -734,6 +738,10 @@ export function createMCPServer(deps: {
   tool(tool$sandboxGetPricing);
   tool(tool$sandboxSetPricing);
   tool(tool$sandboxGetBrowserUrl);
+  tool(tool$sandboxListBrowserFiles);
+  tool(tool$sandboxDownloadBrowserFile);
+  tool(tool$sandboxUploadBrowserFile);
+  tool(tool$sandboxDeleteBrowserFile);
   tool(tool$sandboxProxyBrowserPortRequest);
   tool(tool$sandboxRunCommand);
   tool(tool$sandboxRunCode);

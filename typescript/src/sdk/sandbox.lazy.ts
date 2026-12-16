@@ -131,6 +131,80 @@ const sandboxGetUrl =
       )).then((module) => module.sandboxGetUrl(...args).$inspect()),
     )) as typeof import("../funcs/sandboxGetUrl.js").sandboxGetUrl;
 
+let sandboxListBrowserFiles$module:
+  | Promise<typeof import("../funcs/sandboxListBrowserFiles.js")>
+  | undefined;
+const sandboxListBrowserFiles =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxListBrowserFiles.js").sandboxListBrowserFiles
+    >
+  ) =>
+    new APIPromise(
+      (sandboxListBrowserFiles$module ??= import(
+        "../funcs/sandboxListBrowserFiles.js"
+      ).catch((error: unknown) => {
+        sandboxListBrowserFiles$module = undefined;
+        throw error;
+      })).then((module) => module.sandboxListBrowserFiles(...args).$inspect()),
+    )) as typeof import("../funcs/sandboxListBrowserFiles.js").sandboxListBrowserFiles;
+
+let sandboxDownloadBrowserFile$module:
+  | Promise<typeof import("../funcs/sandboxDownloadBrowserFile.js")>
+  | undefined;
+const sandboxDownloadBrowserFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxDownloadBrowserFile.js").sandboxDownloadBrowserFile
+    >
+  ) =>
+    new APIPromise(
+      (sandboxDownloadBrowserFile$module ??= import(
+        "../funcs/sandboxDownloadBrowserFile.js"
+      ).catch((error: unknown) => {
+        sandboxDownloadBrowserFile$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.sandboxDownloadBrowserFile(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/sandboxDownloadBrowserFile.js").sandboxDownloadBrowserFile;
+
+let sandboxUploadBrowserFile$module:
+  | Promise<typeof import("../funcs/sandboxUploadBrowserFile.js")>
+  | undefined;
+const sandboxUploadBrowserFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxUploadBrowserFile.js").sandboxUploadBrowserFile
+    >
+  ) =>
+    new APIPromise(
+      (sandboxUploadBrowserFile$module ??= import(
+        "../funcs/sandboxUploadBrowserFile.js"
+      ).catch((error: unknown) => {
+        sandboxUploadBrowserFile$module = undefined;
+        throw error;
+      })).then((module) => module.sandboxUploadBrowserFile(...args).$inspect()),
+    )) as typeof import("../funcs/sandboxUploadBrowserFile.js").sandboxUploadBrowserFile;
+
+let sandboxDeleteBrowserFile$module:
+  | Promise<typeof import("../funcs/sandboxDeleteBrowserFile.js")>
+  | undefined;
+const sandboxDeleteBrowserFile =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxDeleteBrowserFile.js").sandboxDeleteBrowserFile
+    >
+  ) =>
+    new APIPromise(
+      (sandboxDeleteBrowserFile$module ??= import(
+        "../funcs/sandboxDeleteBrowserFile.js"
+      ).catch((error: unknown) => {
+        sandboxDeleteBrowserFile$module = undefined;
+        throw error;
+      })).then((module) => module.sandboxDeleteBrowserFile(...args).$inspect()),
+    )) as typeof import("../funcs/sandboxDeleteBrowserFile.js").sandboxDeleteBrowserFile;
+
 let sandboxProxyBrowserPortRequest$module:
   | Promise<typeof import("../funcs/sandboxProxyBrowserPortRequest.js")>
   | undefined;
@@ -430,6 +504,74 @@ export class Sandbox extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.SessionUrlResponse> {
     return unwrapAsync(sandboxGetUrl(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Browser Session Files
+   *
+   * @remarks
+   * List regular files staged in a browser session's transfer directory (`downloads` or `uploads`).
+   */
+  async listBrowserFiles(
+    request: operations.ListBrowserSessionFilesRequest,
+    options?: RequestOptions,
+  ): Promise<any> {
+    return unwrapAsync(sandboxListBrowserFiles(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Download Browser Session File
+   *
+   * @remarks
+   * Download raw bytes of a regular file from a browser session's transfer directory (`downloads/...` or `uploads/...`), up to 50 MiB.
+   */
+  async downloadBrowserFile(
+    request: operations.DownloadBrowserSessionFileRequest,
+    options?: RequestOptions,
+  ): Promise<ReadableStream<Uint8Array>> {
+    return unwrapAsync(sandboxDownloadBrowserFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Upload Browser Session File
+   *
+   * @remarks
+   * Stage raw file bytes under a browser session's `uploads/` transfer directory (up to 50 MiB) so a page `<input type="file">` can attach it.
+   */
+  async uploadBrowserFile(
+    request: operations.UploadBrowserSessionFileRequest,
+    options?: RequestOptions,
+  ): Promise<any> {
+    return unwrapAsync(sandboxUploadBrowserFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete Browser Session File
+   *
+   * @remarks
+   * Delete a regular staged file from a browser session's `downloads/` or `uploads/` transfer directory.
+   */
+  async deleteBrowserFile(
+    request: operations.DeleteBrowserSessionFileRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(sandboxDeleteBrowserFile(
       this,
       request,
       options,

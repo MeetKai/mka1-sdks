@@ -3,7 +3,9 @@
  */
 
 import { sandboxCreate } from "../funcs/sandboxCreate.js";
+import { sandboxDeleteBrowserFile } from "../funcs/sandboxDeleteBrowserFile.js";
 import { sandboxDownloadArchive } from "../funcs/sandboxDownloadArchive.js";
+import { sandboxDownloadBrowserFile } from "../funcs/sandboxDownloadBrowserFile.js";
 import { sandboxDownloadFile } from "../funcs/sandboxDownloadFile.js";
 import { sandboxGet } from "../funcs/sandboxGet.js";
 import { sandboxGetBrowserUrl } from "../funcs/sandboxGetBrowserUrl.js";
@@ -11,12 +13,14 @@ import { sandboxGetPricing } from "../funcs/sandboxGetPricing.js";
 import { sandboxGetUrl } from "../funcs/sandboxGetUrl.js";
 import { sandboxGetWorkspace } from "../funcs/sandboxGetWorkspace.js";
 import { sandboxList } from "../funcs/sandboxList.js";
+import { sandboxListBrowserFiles } from "../funcs/sandboxListBrowserFiles.js";
 import { sandboxProxyBrowserPortRequest } from "../funcs/sandboxProxyBrowserPortRequest.js";
 import { sandboxRunCode } from "../funcs/sandboxRunCode.js";
 import { sandboxRunCommand } from "../funcs/sandboxRunCommand.js";
 import { sandboxSetPricing } from "../funcs/sandboxSetPricing.js";
 import { sandboxTerminate } from "../funcs/sandboxTerminate.js";
 import { sandboxUploadArchive } from "../funcs/sandboxUploadArchive.js";
+import { sandboxUploadBrowserFile } from "../funcs/sandboxUploadBrowserFile.js";
 import { sandboxUploadFile } from "../funcs/sandboxUploadFile.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -167,6 +171,74 @@ export class Sandbox extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.SessionUrlResponse> {
     return unwrapAsync(sandboxGetUrl(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List Browser Session Files
+   *
+   * @remarks
+   * List regular files staged in a browser session's transfer directory (`downloads` or `uploads`).
+   */
+  async listBrowserFiles(
+    request: operations.ListBrowserSessionFilesRequest,
+    options?: RequestOptions,
+  ): Promise<any> {
+    return unwrapAsync(sandboxListBrowserFiles(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Download Browser Session File
+   *
+   * @remarks
+   * Download raw bytes of a regular file from a browser session's transfer directory (`downloads/...` or `uploads/...`), up to 50 MiB.
+   */
+  async downloadBrowserFile(
+    request: operations.DownloadBrowserSessionFileRequest,
+    options?: RequestOptions,
+  ): Promise<ReadableStream<Uint8Array>> {
+    return unwrapAsync(sandboxDownloadBrowserFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Upload Browser Session File
+   *
+   * @remarks
+   * Stage raw file bytes under a browser session's `uploads/` transfer directory (up to 50 MiB) so a page `<input type="file">` can attach it.
+   */
+  async uploadBrowserFile(
+    request: operations.UploadBrowserSessionFileRequest,
+    options?: RequestOptions,
+  ): Promise<any> {
+    return unwrapAsync(sandboxUploadBrowserFile(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete Browser Session File
+   *
+   * @remarks
+   * Delete a regular staged file from a browser session's `downloads/` or `uploads/` transfer directory.
+   */
+  async deleteBrowserFile(
+    request: operations.DeleteBrowserSessionFileRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(sandboxDeleteBrowserFile(
       this,
       request,
       options,
