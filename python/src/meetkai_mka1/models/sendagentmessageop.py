@@ -43,21 +43,21 @@ class Block(BaseModel):
 
 class SendAgentMessageRequestBodyTypedDict(TypedDict):
     target: str
-    r"""slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends."""
+    r"""slack:<channel ID> to start a new thread, telegram:<chat ID> to message an allowed Telegram chat, telegram/slack/channel:<label> to send a one-off message to a linked personal channel without moving the active channel, or reply to post now into the chat (Slack or Telegram) of the message the running agent is answering."""
     text: str
     r"""The message, in Markdown."""
     connector_event_id: NotRequired[str]
     r"""With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished)."""
     connector_id: NotRequired[str]
-    r"""Which Slack connector to post with, when the agent has more than one."""
+    r"""Which connector to post with, when the agent has more than one for that provider."""
     idempotency_key: NotRequired[str]
     blocks: NotRequired[List[BlockTypedDict]]
-    r"""Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks."""
+    r"""Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). Supported on Slack targets only."""
 
 
 class SendAgentMessageRequestBody(BaseModel):
     target: str
-    r"""slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends."""
+    r"""slack:<channel ID> to start a new thread, telegram:<chat ID> to message an allowed Telegram chat, telegram/slack/channel:<label> to send a one-off message to a linked personal channel without moving the active channel, or reply to post now into the chat (Slack or Telegram) of the message the running agent is answering."""
 
     text: str
     r"""The message, in Markdown."""
@@ -66,12 +66,12 @@ class SendAgentMessageRequestBody(BaseModel):
     r"""With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished)."""
 
     connector_id: Optional[str] = None
-    r"""Which Slack connector to post with, when the agent has more than one."""
+    r"""Which connector to post with, when the agent has more than one for that provider."""
 
     idempotency_key: Optional[str] = None
 
     blocks: Optional[List[Block]] = None
-    r"""Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks."""
+    r"""Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). Supported on Slack targets only."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

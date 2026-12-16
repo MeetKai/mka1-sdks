@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: b2db99d3184aaf58a164edd2645302e6
+  docChecksum: a61dd42ec373cc6cd2405197371d3ee6
   docVersion: 1.1.0
-  speakeasyVersion: 1.814.4
+  speakeasyVersion: 1.814.5
   generationVersion: 2.973.3
-  releaseVersion: 0.25.22
-  configChecksum: 40438aa1b2c496d41c36398e4a907471
+  releaseVersion: 0.25.23
+  configChecksum: 0b23a82c28ecf1da2888841d2e233cf7
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 05ee391b-cc0e-4959-ae81-a2bed925abc5
-  pristine_commit_hash: 2ac2487e4b96ac36a280a30d67025f39e2a1b772
-  pristine_tree_hash: 99dcc0696b6d515ffe521ae7de1ad156bd185dfb
+  generation_id: f8100a6a-4615-40f8-ae0c-75683d63c1e4
+  pristine_commit_hash: a1b5d7edfd945efef524c2c54d37d582ee251d10
+  pristine_tree_hash: 846f384346a35d04fb158ac6ea501f72e1da9383
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:f272e736a3e393013d3880949f7a5dc6770e8be1
-    pristine_git_object: f6601055c55cb256300205c69884c02ee189bf9b
+    last_write_checksum: sha1:dd41ea4941215dd196f6a9b5fd1d779b0f9d0309
+    pristine_git_object: ec9717e1b6a236bb24a7067fa4b7a3efbcc19914
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,20 +94,20 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:d72778220fd63e7431c24f602868bdf4a6eb9ced
-    pristine_git_object: 8742ded8135e039444ef8d5c92e12e1b7bf97cbb
+    last_write_checksum: sha1:e89d41e219f138c4a0579bf023e3f9e9f986107e
+    pristine_git_object: be363b1f2057e71d36afa815d1d248a387e79e4a
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
-    last_write_checksum: sha1:06f628fb22da9ce6069325c62f69a79e55034a6f
-    pristine_git_object: 34a4b0ec547370741b487217961aa64a72e40647
+    last_write_checksum: sha1:4dcb566cf812dd6e77967f1c6f57359049d5639f
+    pristine_git_object: 652f23f2988c61cc9e6b704e9d5305120535fcd1
   src/meetkai_mka1/agent_runs.py:
     id: bb3928fe39ea
     last_write_checksum: sha1:0f2f9666b15753eff9b648ce2884b6806b0a2cb5
     pristine_git_object: ba0d6a9b678282163a8fbea6e3341fb4cef6b246
   src/meetkai_mka1/agent_schedules.py:
     id: 010c6d15e441
-    last_write_checksum: sha1:9654a6b7143c85faa9ce46ac4bb2465ca6f4f230
-    pristine_git_object: a789c8d4e03a7d2e28ee195da907bc88cdaa47ea
+    last_write_checksum: sha1:76bb15541707947d2e42c79b77a40654ac3794a7
+    pristine_git_object: f6790a81d587f87207b53c40c7e6356e24ab3ea8
   src/meetkai_mka1/agent_versions.py:
     id: da3a575e2752
     last_write_checksum: sha1:7cf1414e9df255ac7202f8e80d5cd02be739cac3
@@ -818,8 +818,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:f289f5b4e7dc8651cb0a4fd14f0d3f8529781480
-    pristine_git_object: e9ffd03217254bda94a6c5b968aa279b0ca65da4
+    last_write_checksum: sha1:bc1aeed41d3d25efdb8d4680acc2d1a169905261
+    pristine_git_object: 918bd1da7c961540e044de6cb3446010eb655ba3
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -962,8 +962,8 @@ trackedFiles:
     pristine_git_object: 1bf9ec736b54f8d784a9e3b481822dae8f4a2a87
   src/meetkai_mka1/models/agentschedule.py:
     id: f77a27a8d5be
-    last_write_checksum: sha1:8b1432e6bbceb15ea265731af3e7657cf3a1e09e
-    pristine_git_object: 6a567b4a12431562f6085c0110cc3df0083cec77
+    last_write_checksum: sha1:109cfd98e0e55e838d514f6ada76df776cd5d6b1
+    pristine_git_object: eb923d34c9691773d8ab25b3e3f7683b7002f2be
   src/meetkai_mka1/models/agentschedulelist.py:
     id: 0e49bc7c4ed7
     last_write_checksum: sha1:c6f1838597345b683d33e197451026770876706f
@@ -2042,8 +2042,8 @@ trackedFiles:
     pristine_git_object: 438d5445038c04f5a942e0a55ead2070e3586bbc
   src/meetkai_mka1/models/createagentschedulerequest.py:
     id: f8076643b2a6
-    last_write_checksum: sha1:436b218efc8d108a03700875536677a9e33a36bb
-    pristine_git_object: a4771a8f5d862f44ec9bc7441c9606c70b974234
+    last_write_checksum: sha1:849b3680d1e5944685c34e423a6751cae7f05e0a
+    pristine_git_object: 7684c318f0e9491418e7e7e38beb1b2745d0cd9d
   src/meetkai_mka1/models/createagentsecretop.py:
     id: 1e1a48f51f42
     last_write_checksum: sha1:b146e55a3e27d4cc02d3d93ea32afe1beaca6d3a
@@ -5436,6 +5436,10 @@ trackedFiles:
     id: 82043875ba44
     last_write_checksum: sha1:9de283f8ea3e4cccb33932602f7bace32a2a2dc1
     pristine_git_object: aebd321cdb7f9422d0c5ec205b8cc543f484efc9
+  src/meetkai_mka1/models/moveagentconversationop.py:
+    id: 15548586ee38
+    last_write_checksum: sha1:e9a52b8f1b708282d86ebc53a94eb22a9725ec75
+    pristine_git_object: 38478db02b67570e57adcd57815e406102a6f046
   src/meetkai_mka1/models/networkaccess.py:
     id: 72725b78d869
     last_write_checksum: sha1:56bfcd56a1046076e0f7805913528eec2525c0c1
@@ -6666,8 +6670,8 @@ trackedFiles:
     pristine_git_object: 215221c81beb5c2024181f37f71aaef2ae8adf03
   src/meetkai_mka1/models/sendagentmessageop.py:
     id: 46e82efc01b5
-    last_write_checksum: sha1:de0d927a5126729857b0c84ec1218482e6860773
-    pristine_git_object: 3183b260c14805e253107c27cacf0a85e603699d
+    last_write_checksum: sha1:aff78d5633b87e81de0dff84cdd047ec9ff2638a
+    pristine_git_object: 13260e59e45cf731ea48525c62110b04f4fa7a90
   src/meetkai_mka1/models/sendhttprequestop.py:
     id: 9cd1479fc26d
     last_write_checksum: sha1:4ad3240b5ffa592eaceaceed18733b81ea68d9b7
@@ -17618,4 +17622,17 @@ examples:
       responses:
         "422":
           application/json: {}
+  moveAgentConversation:
+    speakeasy-default-move-agent-conversation:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"target": "<value>"}
+      responses:
+        "200":
+          application/json: {"object": "agent.conversation.moved", "from_channel": "<value>", "from_kind": "<value>", "to_channel": "<value>", "to_kind": "<value>", "moved": true}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Python SDK Changes:\n* `sdk.agent_connectors.move_agent_conversation()`: **Added**\n* `sdk.agent_schedules.list_agent_schedules()`:  `response.data[].deliver_to_channel` **Added**\n* `sdk.agent_schedules.create_agent_schedule()`: \n  *  `request.deliver_to_channel` **Added**\n  *  `response.deliver_to_channel` **Added**\n* `sdk.agent_schedules.get_agent_schedule()`:  `response.deliver_to_channel` **Added**\n* `sdk.agent_schedules.update_agent_schedule()`:  `response.deliver_to_channel` **Added**\n* `sdk.agent_schedules.pause_agent_schedule()`:  `response.deliver_to_channel` **Added**\n* `sdk.agent_schedules.resume_agent_schedule()`:  `response.deliver_to_channel` **Added**\n"

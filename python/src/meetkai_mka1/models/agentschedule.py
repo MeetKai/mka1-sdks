@@ -10,6 +10,8 @@ from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -18,7 +20,7 @@ from meetkai_mka1.types import (
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
 from typing import Any, Dict, List, Literal, Union
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
 AgentScheduleObject = Literal["agent.schedule",]
@@ -36,7 +38,7 @@ AgentScheduleStatus = Union[
 
 
 AgentScheduleDeliverTo = Literal["chat",]
-r"""chat when each run replies in a Telegram chat; null when it only starts a run."""
+r"""chat when each run replies in a chat or linked personal channel; null when it only starts a run."""
 
 
 class AgentScheduleTypedDict(TypedDict):
@@ -53,7 +55,7 @@ class AgentScheduleTypedDict(TypedDict):
     context_management: Nullable[List[AgentCompactionContextManagementTypedDict]]
     metadata: Nullable[Dict[str, str]]
     deliver_to: Nullable[AgentScheduleDeliverTo]
-    r"""chat when each run replies in a Telegram chat; null when it only starts a run."""
+    r"""chat when each run replies in a chat or linked personal channel; null when it only starts a run."""
     temporal_schedule_id: Nullable[str]
     last_run_at: Nullable[datetime]
     last_run_id: Nullable[str]
@@ -69,6 +71,8 @@ class AgentScheduleTypedDict(TypedDict):
     created_at: datetime
     updated_at: datetime
     deleted_at: Nullable[datetime]
+    deliver_to_channel: NotRequired[Nullable[str]]
+    r"""Linked channel label when pinned to a specific personal channel; omitted otherwise."""
 
 
 class AgentSchedule(BaseModel):
@@ -96,7 +100,7 @@ class AgentSchedule(BaseModel):
     metadata: Nullable[Dict[str, str]]
 
     deliver_to: Nullable[AgentScheduleDeliverTo]
-    r"""chat when each run replies in a Telegram chat; null when it only starts a run."""
+    r"""chat when each run replies in a chat or linked personal channel; null when it only starts a run."""
 
     temporal_schedule_id: Nullable[str]
 
@@ -124,11 +128,34 @@ class AgentSchedule(BaseModel):
 
     deleted_at: Nullable[datetime]
 
+    deliver_to_channel: OptionalNullable[str] = UNSET
+    r"""Linked channel label when pinned to a specific personal channel; omitted otherwise."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["deliver_to_channel"])
+        nullable_fields = set(
+            [
+                "name",
+                "conversation",
+                "previous_response_id",
+                "context_management",
+                "metadata",
+                "deliver_to",
+                "deliver_to_channel",
+                "temporal_schedule_id",
+                "last_run_at",
+                "last_run_id",
+                "last_run_status",
+                "last_error",
+                "next_run_at",
+                "stalled",
+                "deleted_at",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -139,8 +166,17 @@ class AgentSchedule(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

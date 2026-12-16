@@ -33,13 +33,13 @@ export type Input2 = {
 export type CreateAgentScheduleRequestInput = string | Array<Input2>;
 
 /**
- * chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+ * chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
  */
 export const CreateAgentScheduleRequestDeliverTo = {
   Chat: "chat",
 } as const;
 /**
- * chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+ * chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
  */
 export type CreateAgentScheduleRequestDeliverTo = ClosedEnum<
   typeof CreateAgentScheduleRequestDeliverTo
@@ -60,9 +60,13 @@ export type CreateAgentScheduleRequest = {
   contextManagement?: Array<AgentCompactionContextManagement> | undefined;
   metadata?: { [k: string]: string } | undefined;
   /**
-   * chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+   * chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
    */
   deliverTo?: CreateAgentScheduleRequestDeliverTo | undefined;
+  /**
+   * Optional linked channel selector (telegram, slack, or channel:<label>) pinning delivery to a specific linked personal channel when deliver_to is chat.
+   */
+  deliverToChannel?: string | undefined;
 };
 
 /** @internal */
@@ -182,11 +186,13 @@ export const CreateAgentScheduleRequest$inboundSchema: z.ZodType<
       .optional(),
     metadata: z.record(z.string()).optional(),
     deliver_to: CreateAgentScheduleRequestDeliverTo$inboundSchema.optional(),
+    deliver_to_channel: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "previous_response_id": "previousResponseId",
       "context_management": "contextManagement",
       "deliver_to": "deliverTo",
+      "deliver_to_channel": "deliverToChannel",
     });
   })
 );
@@ -202,6 +208,7 @@ export type CreateAgentScheduleRequest$Outbound = {
     | undefined;
   metadata?: { [k: string]: string } | undefined;
   deliver_to?: string | undefined;
+  deliver_to_channel?: string | undefined;
 };
 
 /** @internal */
@@ -220,11 +227,13 @@ export const CreateAgentScheduleRequest$outboundSchema: z.ZodType<
       .optional(),
     metadata: z.record(z.string()).optional(),
     deliverTo: CreateAgentScheduleRequestDeliverTo$outboundSchema.optional(),
+    deliverToChannel: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       previousResponseId: "previous_response_id",
       contextManagement: "context_management",
       deliverTo: "deliver_to",
+      deliverToChannel: "deliver_to_channel",
     });
   })
 );

@@ -375,730 +375,730 @@ with SDK(
 
 
 **Inherit from [`SDKError`](./src/meetkai_mka1/errors/sdkerror.py)**:
-* [`HTTPValidationError`](./src/meetkai_mka1/errors/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 53 of 702 methods.*
-* [`ErrorEnvelope`](./src/meetkai_mka1/errors/errorenvelope.py): Error response. Applicable to 39 of 702 methods.*
-* [`FeatureFlagError`](./src/meetkai_mka1/errors/featureflagerror.py): The request is malformed or fails validation. Applicable to 22 of 702 methods.*
-* [`AnalyticsError`](./src/meetkai_mka1/errors/analyticserror.py): Request failed. Applicable to 12 of 702 methods.*
-* [`AuditAPIError`](./src/meetkai_mka1/errors/auditapierror.py): The request is invalid. Applicable to 9 of 702 methods.*
-* [`SupportAPIError`](./src/meetkai_mka1/errors/supportapierror.py): Applicable to 8 of 702 methods.*
-* [`GdprProblemError`](./src/meetkai_mka1/errors/gdprproblemerror.py): The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Applicable to 7 of 702 methods.*
-* [`RepoError`](./src/meetkai_mka1/errors/repoerror.py): The uniform error envelope. `error` is a stable machine-readable code (never an internal reason); `correlation_id` echoes the request's `X-Correlation-ID` for log correlation. Applicable to 7 of 702 methods.*
-* [`ExchangeSessionTokenBadRequestError`](./src/meetkai_mka1/errors/exchangesessiontokenbadrequesterror.py): Invalid request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetFileContentBadRequestError`](./src/meetkai_mka1/errors/getfilecontentbadrequesterror.py): Invalid request - File ID is required. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberBadRequestError`](./src/meetkai_mka1/errors/addorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersBadRequestError`](./src/meetkai_mka1/errors/listorgmembersbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryBadRequestError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberBadRequestError`](./src/meetkai_mka1/errors/inviteorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberBadRequestError`](./src/meetkai_mka1/errors/updateorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberBadRequestError`](./src/meetkai_mka1/errors/removeorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesBadRequestError`](./src/meetkai_mka1/errors/listorgrolesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleBadRequestError`](./src/meetkai_mka1/errors/createorgrolebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleBadRequestError`](./src/meetkai_mka1/errors/updateorgrolebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleBadRequestError`](./src/meetkai_mka1/errors/deleteorgrolebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesBadRequestError`](./src/meetkai_mka1/errors/setorgmemberrolesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeBadRequestError`](./src/meetkai_mka1/errors/getorgmebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyBadRequestError`](./src/meetkai_mka1/errors/getssopolicybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyBadRequestError`](./src/meetkai_mka1/errors/updatessopolicybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDBadRequestError`](./src/meetkai_mka1/errors/getorgbyidbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationBadRequestError`](./src/meetkai_mka1/errors/updateorganizationbadrequesterror.py): Invalid JSON or metadata patch. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaBadRequestError`](./src/meetkai_mka1/errors/getorgquotabadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaBadRequestError`](./src/meetkai_mka1/errors/updateorgquotabadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitBadRequestError`](./src/meetkai_mka1/errors/getorgratelimitbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitBadRequestError`](./src/meetkai_mka1/errors/updateorgratelimitbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesBadRequestError`](./src/meetkai_mka1/errors/getorginboundrulesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesBadRequestError`](./src/meetkai_mka1/errors/updateorginboundrulesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByBadRequestError`](./src/meetkai_mka1/errors/getorgservicedbybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByBadRequestError`](./src/meetkai_mka1/errors/updateorgservicedbybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessBadRequestError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateTeamBadRequestError`](./src/meetkai_mka1/errors/createteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListTeamsBadRequestError`](./src/meetkai_mka1/errors/listteamsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetTeamBadRequestError`](./src/meetkai_mka1/errors/getteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamBadRequestError`](./src/meetkai_mka1/errors/updateteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamBadRequestError`](./src/meetkai_mka1/errors/deleteteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberBadRequestError`](./src/meetkai_mka1/errors/addteammemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersBadRequestError`](./src/meetkai_mka1/errors/listteammembersbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberBadRequestError`](./src/meetkai_mka1/errors/updateteammemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberBadRequestError`](./src/meetkai_mka1/errors/removeteammemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupBadRequestError`](./src/meetkai_mka1/errors/attachteamgroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsBadRequestError`](./src/meetkai_mka1/errors/listteamgroupsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupBadRequestError`](./src/meetkai_mka1/errors/detachteamgroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/createscopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysBadRequestError`](./src/meetkai_mka1/errors/listscopedapikeysbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/updatescopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/regeneratescopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/deletescopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenBadRequestError`](./src/meetkai_mka1/errors/exchangeapikeytokenbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateGroupBadRequestError`](./src/meetkai_mka1/errors/creategroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListGroupsBadRequestError`](./src/meetkai_mka1/errors/listgroupsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetGroupBadRequestError`](./src/meetkai_mka1/errors/getgroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupBadRequestError`](./src/meetkai_mka1/errors/updategroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupBadRequestError`](./src/meetkai_mka1/errors/deletegroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserBadRequestError`](./src/meetkai_mka1/errors/addgroupuserbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersBadRequestError`](./src/meetkai_mka1/errors/listgroupusersbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserBadRequestError`](./src/meetkai_mka1/errors/removegroupuserbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountBadRequestError`](./src/meetkai_mka1/errors/createserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsBadRequestError`](./src/meetkai_mka1/errors/listserviceaccountsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountBadRequestError`](./src/meetkai_mka1/errors/updateserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountBadRequestError`](./src/meetkai_mka1/errors/getserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountBadRequestError`](./src/meetkai_mka1/errors/deleteserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysBadRequestError`](./src/meetkai_mka1/errors/listserviceaccountapikeysbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyBadRequestError`](./src/meetkai_mka1/errors/updateserviceaccountapikeybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyBadRequestError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyBadRequestError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsBadRequestError`](./src/meetkai_mka1/errors/listorgappsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppBadRequestError`](./src/meetkai_mka1/errors/registerorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppBadRequestError`](./src/meetkai_mka1/errors/getorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppBadRequestError`](./src/meetkai_mka1/errors/updateorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppBadRequestError`](./src/meetkai_mka1/errors/deleteorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppBadRequestError`](./src/meetkai_mka1/errors/submitorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretBadRequestError`](./src/meetkai_mka1/errors/rotateorgappsecretbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogBadRequestError`](./src/meetkai_mka1/errors/listorgappcatalogbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsBadRequestError`](./src/meetkai_mka1/errors/listorgappsubscriptionsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppBadRequestError`](./src/meetkai_mka1/errors/addorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppBadRequestError`](./src/meetkai_mka1/errors/removeorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteBadRequestError`](./src/meetkai_mka1/errors/createclusterinvitebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesBadRequestError`](./src/meetkai_mka1/errors/listclusterinvitesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteBadRequestError`](./src/meetkai_mka1/errors/updateclusterinvitebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteBadRequestError`](./src/meetkai_mka1/errors/revokeclusterinvitebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgBadRequestError`](./src/meetkai_mka1/errors/createclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsBadRequestError`](./src/meetkai_mka1/errors/listclusterorgsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgBadRequestError`](./src/meetkai_mka1/errors/getclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgBadRequestError`](./src/meetkai_mka1/errors/deleteclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberBadRequestError`](./src/meetkai_mka1/errors/addclusterorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersBadRequestError`](./src/meetkai_mka1/errors/inviteclusterorgmembersbadrequesterror.py): Invalid body or batch size. Status code `400`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgBadRequestError`](./src/meetkai_mka1/errors/suspendclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgBadRequestError`](./src/meetkai_mka1/errors/unsuspendclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/requestownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesBadRequestError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/getownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/approveownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsBadRequestError`](./src/meetkai_mka1/errors/listclusterappsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppBadRequestError`](./src/meetkai_mka1/errors/getclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppBadRequestError`](./src/meetkai_mka1/errors/approveclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppBadRequestError`](./src/meetkai_mka1/errors/rejectclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppBadRequestError`](./src/meetkai_mka1/errors/suspendclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppBadRequestError`](./src/meetkai_mka1/errors/unsuspendclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppBadRequestError`](./src/meetkai_mka1/errors/deleteclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoBadRequestError`](./src/meetkai_mka1/errors/getclusterinviteinfobadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteBadRequestError`](./src/meetkai_mka1/errors/acceptclusterinvitebadrequesterror.py): Bad request. `code: "reserved_org_slug"` distinguishes a slug that nobody may hold from the 409 returned when another org already holds it. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetMemberModelAccessBadRequestError`](./src/meetkai_mka1/errors/getmembermodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 702 methods.*
-* [`SetMemberModelAccessBadRequestError`](./src/meetkai_mka1/errors/setmembermodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetTeamModelAccessBadRequestError`](./src/meetkai_mka1/errors/getteammodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 702 methods.*
-* [`SetTeamModelAccessBadRequestError`](./src/meetkai_mka1/errors/setteammodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetJwtFromKeyBadRequestError`](./src/meetkai_mka1/errors/getjwtfromkeybadrequesterror.py): Invalid request body. Status code `400`. Applicable to 1 of 702 methods.*
-* [`GetPendingInvitationUnauthorizedError`](./src/meetkai_mka1/errors/getpendinginvitationunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ExchangeSessionTokenUnauthorizedError`](./src/meetkai_mka1/errors/exchangesessiontokenunauthorizederror.py): Missing, invalid, revoked or expiring session. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetFileContentUnauthorizedError`](./src/meetkai_mka1/errors/getfilecontentunauthorizederror.py): Unauthorized - Invalid or missing authentication. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/addorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersUnauthorizedError`](./src/meetkai_mka1/errors/listorgmembersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryUnauthorizedError`](./src/meetkai_mka1/errors/listorganizationinvitationhistoryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/inviteorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/updateorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/removeorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesUnauthorizedError`](./src/meetkai_mka1/errors/listorgrolesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleUnauthorizedError`](./src/meetkai_mka1/errors/createorgroleunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleUnauthorizedError`](./src/meetkai_mka1/errors/updateorgroleunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleUnauthorizedError`](./src/meetkai_mka1/errors/deleteorgroleunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesUnauthorizedError`](./src/meetkai_mka1/errors/setorgmemberrolesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeUnauthorizedError`](./src/meetkai_mka1/errors/getorgmeunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyUnauthorizedError`](./src/meetkai_mka1/errors/getssopolicyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyUnauthorizedError`](./src/meetkai_mka1/errors/updatessopolicyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDUnauthorizedError`](./src/meetkai_mka1/errors/getorgbyidunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationUnauthorizedError`](./src/meetkai_mka1/errors/updateorganizationunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaUnauthorizedError`](./src/meetkai_mka1/errors/getorgquotaunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaUnauthorizedError`](./src/meetkai_mka1/errors/updateorgquotaunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitUnauthorizedError`](./src/meetkai_mka1/errors/getorgratelimitunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitUnauthorizedError`](./src/meetkai_mka1/errors/updateorgratelimitunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesUnauthorizedError`](./src/meetkai_mka1/errors/getorginboundrulesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesUnauthorizedError`](./src/meetkai_mka1/errors/updateorginboundrulesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByUnauthorizedError`](./src/meetkai_mka1/errors/getorgservicedbyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByUnauthorizedError`](./src/meetkai_mka1/errors/updateorgservicedbyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessUnauthorizedError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateTeamUnauthorizedError`](./src/meetkai_mka1/errors/createteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListTeamsUnauthorizedError`](./src/meetkai_mka1/errors/listteamsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetTeamUnauthorizedError`](./src/meetkai_mka1/errors/getteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamUnauthorizedError`](./src/meetkai_mka1/errors/updateteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamUnauthorizedError`](./src/meetkai_mka1/errors/deleteteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberUnauthorizedError`](./src/meetkai_mka1/errors/addteammemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersUnauthorizedError`](./src/meetkai_mka1/errors/listteammembersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberUnauthorizedError`](./src/meetkai_mka1/errors/updateteammemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberUnauthorizedError`](./src/meetkai_mka1/errors/removeteammemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupUnauthorizedError`](./src/meetkai_mka1/errors/attachteamgroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsUnauthorizedError`](./src/meetkai_mka1/errors/listteamgroupsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupUnauthorizedError`](./src/meetkai_mka1/errors/detachteamgroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/createscopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysUnauthorizedError`](./src/meetkai_mka1/errors/listscopedapikeysunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/updatescopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/regeneratescopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/deletescopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenUnauthorizedError`](./src/meetkai_mka1/errors/exchangeapikeytokenunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateGroupUnauthorizedError`](./src/meetkai_mka1/errors/creategroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListGroupsUnauthorizedError`](./src/meetkai_mka1/errors/listgroupsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetGroupUnauthorizedError`](./src/meetkai_mka1/errors/getgroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupUnauthorizedError`](./src/meetkai_mka1/errors/updategroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupUnauthorizedError`](./src/meetkai_mka1/errors/deletegroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserUnauthorizedError`](./src/meetkai_mka1/errors/addgroupuserunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersUnauthorizedError`](./src/meetkai_mka1/errors/listgroupusersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserUnauthorizedError`](./src/meetkai_mka1/errors/removegroupuserunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/createserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsUnauthorizedError`](./src/meetkai_mka1/errors/listserviceaccountsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/updateserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/getserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/deleteserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysUnauthorizedError`](./src/meetkai_mka1/errors/listserviceaccountapikeysunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/updateserviceaccountapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsUnauthorizedError`](./src/meetkai_mka1/errors/listorgappsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/registerorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/getorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/updateorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/deleteorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/submitorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretUnauthorizedError`](./src/meetkai_mka1/errors/rotateorgappsecretunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogUnauthorizedError`](./src/meetkai_mka1/errors/listorgappcatalogunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsUnauthorizedError`](./src/meetkai_mka1/errors/listorgappsubscriptionsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/addorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/removeorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/createclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesUnauthorizedError`](./src/meetkai_mka1/errors/listclusterinvitesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/updateclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/revokeclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/createclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsUnauthorizedError`](./src/meetkai_mka1/errors/listclusterorgsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/getclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/deleteclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/addclusterorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersUnauthorizedError`](./src/meetkai_mka1/errors/inviteclusterorgmembersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/suspendclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/unsuspendclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/requestownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesUnauthorizedError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/getownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/approveownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/rejectownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsUnauthorizedError`](./src/meetkai_mka1/errors/listclusterappsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/getclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/approveclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/rejectclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/suspendclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/unsuspendclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/deleteclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoUnauthorizedError`](./src/meetkai_mka1/errors/getclusterinviteinfounauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/acceptclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetMemberModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/getmembermodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`SetMemberModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/setmembermodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetTeamModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/getteammodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`SetTeamModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/setteammodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetJwtFromKeyUnauthorizedError`](./src/meetkai_mka1/errors/getjwtfromkeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 702 methods.*
-* [`GetPendingInvitationForbiddenError`](./src/meetkai_mka1/errors/getpendinginvitationforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ExchangeSessionTokenForbiddenError`](./src/meetkai_mka1/errors/exchangesessiontokenforbiddenerror.py): Active organization or team is missing or inaccessible. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberForbiddenError`](./src/meetkai_mka1/errors/addorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersForbiddenError`](./src/meetkai_mka1/errors/listorgmembersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryForbiddenError`](./src/meetkai_mka1/errors/listorganizationinvitationhistoryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberForbiddenError`](./src/meetkai_mka1/errors/inviteorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberForbiddenError`](./src/meetkai_mka1/errors/updateorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberForbiddenError`](./src/meetkai_mka1/errors/removeorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesForbiddenError`](./src/meetkai_mka1/errors/listorgrolesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleForbiddenError`](./src/meetkai_mka1/errors/createorgroleforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleForbiddenError`](./src/meetkai_mka1/errors/updateorgroleforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleForbiddenError`](./src/meetkai_mka1/errors/deleteorgroleforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesForbiddenError`](./src/meetkai_mka1/errors/setorgmemberrolesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeForbiddenError`](./src/meetkai_mka1/errors/getorgmeforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyForbiddenError`](./src/meetkai_mka1/errors/getssopolicyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyForbiddenError`](./src/meetkai_mka1/errors/updatessopolicyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDForbiddenError`](./src/meetkai_mka1/errors/getorgbyidforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationForbiddenError`](./src/meetkai_mka1/errors/updateorganizationforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaForbiddenError`](./src/meetkai_mka1/errors/getorgquotaforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaForbiddenError`](./src/meetkai_mka1/errors/updateorgquotaforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitForbiddenError`](./src/meetkai_mka1/errors/getorgratelimitforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitForbiddenError`](./src/meetkai_mka1/errors/updateorgratelimitforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesForbiddenError`](./src/meetkai_mka1/errors/getorginboundrulesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesForbiddenError`](./src/meetkai_mka1/errors/updateorginboundrulesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByForbiddenError`](./src/meetkai_mka1/errors/getorgservicedbyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByForbiddenError`](./src/meetkai_mka1/errors/updateorgservicedbyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessForbiddenError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateTeamForbiddenError`](./src/meetkai_mka1/errors/createteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListTeamsForbiddenError`](./src/meetkai_mka1/errors/listteamsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetTeamForbiddenError`](./src/meetkai_mka1/errors/getteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamForbiddenError`](./src/meetkai_mka1/errors/updateteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamForbiddenError`](./src/meetkai_mka1/errors/deleteteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberForbiddenError`](./src/meetkai_mka1/errors/addteammemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersForbiddenError`](./src/meetkai_mka1/errors/listteammembersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberForbiddenError`](./src/meetkai_mka1/errors/updateteammemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberForbiddenError`](./src/meetkai_mka1/errors/removeteammemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupForbiddenError`](./src/meetkai_mka1/errors/attachteamgroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsForbiddenError`](./src/meetkai_mka1/errors/listteamgroupsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupForbiddenError`](./src/meetkai_mka1/errors/detachteamgroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/createscopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysForbiddenError`](./src/meetkai_mka1/errors/listscopedapikeysforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/updatescopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/regeneratescopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/deletescopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenForbiddenError`](./src/meetkai_mka1/errors/exchangeapikeytokenforbiddenerror.py): `inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateGroupForbiddenError`](./src/meetkai_mka1/errors/creategroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListGroupsForbiddenError`](./src/meetkai_mka1/errors/listgroupsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetGroupForbiddenError`](./src/meetkai_mka1/errors/getgroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupForbiddenError`](./src/meetkai_mka1/errors/updategroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupForbiddenError`](./src/meetkai_mka1/errors/deletegroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserForbiddenError`](./src/meetkai_mka1/errors/addgroupuserforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersForbiddenError`](./src/meetkai_mka1/errors/listgroupusersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserForbiddenError`](./src/meetkai_mka1/errors/removegroupuserforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountForbiddenError`](./src/meetkai_mka1/errors/createserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsForbiddenError`](./src/meetkai_mka1/errors/listserviceaccountsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountForbiddenError`](./src/meetkai_mka1/errors/updateserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountForbiddenError`](./src/meetkai_mka1/errors/getserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountForbiddenError`](./src/meetkai_mka1/errors/deleteserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysForbiddenError`](./src/meetkai_mka1/errors/listserviceaccountapikeysforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyForbiddenError`](./src/meetkai_mka1/errors/updateserviceaccountapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyForbiddenError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyForbiddenError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsForbiddenError`](./src/meetkai_mka1/errors/listorgappsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppForbiddenError`](./src/meetkai_mka1/errors/registerorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppForbiddenError`](./src/meetkai_mka1/errors/getorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppForbiddenError`](./src/meetkai_mka1/errors/updateorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppForbiddenError`](./src/meetkai_mka1/errors/deleteorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppForbiddenError`](./src/meetkai_mka1/errors/submitorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretForbiddenError`](./src/meetkai_mka1/errors/rotateorgappsecretforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogForbiddenError`](./src/meetkai_mka1/errors/listorgappcatalogforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsForbiddenError`](./src/meetkai_mka1/errors/listorgappsubscriptionsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppForbiddenError`](./src/meetkai_mka1/errors/addorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppForbiddenError`](./src/meetkai_mka1/errors/removeorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteForbiddenError`](./src/meetkai_mka1/errors/createclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesForbiddenError`](./src/meetkai_mka1/errors/listclusterinvitesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteForbiddenError`](./src/meetkai_mka1/errors/updateclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteForbiddenError`](./src/meetkai_mka1/errors/revokeclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgForbiddenError`](./src/meetkai_mka1/errors/createclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsForbiddenError`](./src/meetkai_mka1/errors/listclusterorgsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgForbiddenError`](./src/meetkai_mka1/errors/getclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgForbiddenError`](./src/meetkai_mka1/errors/deleteclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberForbiddenError`](./src/meetkai_mka1/errors/addclusterorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersForbiddenError`](./src/meetkai_mka1/errors/inviteclusterorgmembersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgForbiddenError`](./src/meetkai_mka1/errors/suspendclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgForbiddenError`](./src/meetkai_mka1/errors/unsuspendclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/requestownerkeyrecoveryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesForbiddenError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/getownerkeyrecoveryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/approveownerkeyrecoveryforbiddenerror.py): `requester_cannot_approve`, `approver_too_new`, `invalid_token` (the link was sent to another admin), `untrusted_origin`, or `forbidden`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/rejectownerkeyrecoveryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsForbiddenError`](./src/meetkai_mka1/errors/listclusterappsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppForbiddenError`](./src/meetkai_mka1/errors/getclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppForbiddenError`](./src/meetkai_mka1/errors/approveclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppForbiddenError`](./src/meetkai_mka1/errors/rejectclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppForbiddenError`](./src/meetkai_mka1/errors/suspendclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppForbiddenError`](./src/meetkai_mka1/errors/unsuspendclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppForbiddenError`](./src/meetkai_mka1/errors/deleteclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoForbiddenError`](./src/meetkai_mka1/errors/getclusterinviteinfoforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteForbiddenError`](./src/meetkai_mka1/errors/acceptclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetMemberModelAccessForbiddenError`](./src/meetkai_mka1/errors/getmembermodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 702 methods.*
-* [`SetMemberModelAccessForbiddenError`](./src/meetkai_mka1/errors/setmembermodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetTeamModelAccessForbiddenError`](./src/meetkai_mka1/errors/getteammodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 702 methods.*
-* [`SetTeamModelAccessForbiddenError`](./src/meetkai_mka1/errors/setteammodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetJwtFromKeyForbiddenError`](./src/meetkai_mka1/errors/getjwtfromkeyforbiddenerror.py): `inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Status code `403`. Applicable to 1 of 702 methods.*
-* [`GetFileContentNotFoundError`](./src/meetkai_mka1/errors/getfilecontentnotfounderror.py): File not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberNotFoundError`](./src/meetkai_mka1/errors/addorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersNotFoundError`](./src/meetkai_mka1/errors/listorgmembersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryNotFoundError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberNotFoundError`](./src/meetkai_mka1/errors/inviteorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberNotFoundError`](./src/meetkai_mka1/errors/updateorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberNotFoundError`](./src/meetkai_mka1/errors/removeorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesNotFoundError`](./src/meetkai_mka1/errors/listorgrolesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleNotFoundError`](./src/meetkai_mka1/errors/createorgrolenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleNotFoundError`](./src/meetkai_mka1/errors/updateorgrolenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleNotFoundError`](./src/meetkai_mka1/errors/deleteorgrolenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesNotFoundError`](./src/meetkai_mka1/errors/setorgmemberrolesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeNotFoundError`](./src/meetkai_mka1/errors/getorgmenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyNotFoundError`](./src/meetkai_mka1/errors/getssopolicynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyNotFoundError`](./src/meetkai_mka1/errors/updatessopolicynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDNotFoundError`](./src/meetkai_mka1/errors/getorgbyidnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationNotFoundError`](./src/meetkai_mka1/errors/updateorganizationnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaNotFoundError`](./src/meetkai_mka1/errors/getorgquotanotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaNotFoundError`](./src/meetkai_mka1/errors/updateorgquotanotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitNotFoundError`](./src/meetkai_mka1/errors/getorgratelimitnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitNotFoundError`](./src/meetkai_mka1/errors/updateorgratelimitnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesNotFoundError`](./src/meetkai_mka1/errors/getorginboundrulesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesNotFoundError`](./src/meetkai_mka1/errors/updateorginboundrulesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByNotFoundError`](./src/meetkai_mka1/errors/getorgservicedbynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByNotFoundError`](./src/meetkai_mka1/errors/updateorgservicedbynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessNotFoundError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateTeamNotFoundError`](./src/meetkai_mka1/errors/createteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListTeamsNotFoundError`](./src/meetkai_mka1/errors/listteamsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetTeamNotFoundError`](./src/meetkai_mka1/errors/getteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamNotFoundError`](./src/meetkai_mka1/errors/updateteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamNotFoundError`](./src/meetkai_mka1/errors/deleteteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberNotFoundError`](./src/meetkai_mka1/errors/addteammembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersNotFoundError`](./src/meetkai_mka1/errors/listteammembersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberNotFoundError`](./src/meetkai_mka1/errors/updateteammembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberNotFoundError`](./src/meetkai_mka1/errors/removeteammembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupNotFoundError`](./src/meetkai_mka1/errors/attachteamgroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsNotFoundError`](./src/meetkai_mka1/errors/listteamgroupsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupNotFoundError`](./src/meetkai_mka1/errors/detachteamgroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/createscopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysNotFoundError`](./src/meetkai_mka1/errors/listscopedapikeysnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/updatescopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/regeneratescopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/deletescopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenNotFoundError`](./src/meetkai_mka1/errors/exchangeapikeytokennotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateGroupNotFoundError`](./src/meetkai_mka1/errors/creategroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListGroupsNotFoundError`](./src/meetkai_mka1/errors/listgroupsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetGroupNotFoundError`](./src/meetkai_mka1/errors/getgroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupNotFoundError`](./src/meetkai_mka1/errors/updategroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupNotFoundError`](./src/meetkai_mka1/errors/deletegroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserNotFoundError`](./src/meetkai_mka1/errors/addgroupusernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersNotFoundError`](./src/meetkai_mka1/errors/listgroupusersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserNotFoundError`](./src/meetkai_mka1/errors/removegroupusernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountNotFoundError`](./src/meetkai_mka1/errors/createserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsNotFoundError`](./src/meetkai_mka1/errors/listserviceaccountsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountNotFoundError`](./src/meetkai_mka1/errors/updateserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountNotFoundError`](./src/meetkai_mka1/errors/getserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountNotFoundError`](./src/meetkai_mka1/errors/deleteserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysNotFoundError`](./src/meetkai_mka1/errors/listserviceaccountapikeysnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyNotFoundError`](./src/meetkai_mka1/errors/updateserviceaccountapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyNotFoundError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyNotFoundError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsNotFoundError`](./src/meetkai_mka1/errors/listorgappsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppNotFoundError`](./src/meetkai_mka1/errors/registerorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppNotFoundError`](./src/meetkai_mka1/errors/getorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppNotFoundError`](./src/meetkai_mka1/errors/updateorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppNotFoundError`](./src/meetkai_mka1/errors/deleteorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppNotFoundError`](./src/meetkai_mka1/errors/submitorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretNotFoundError`](./src/meetkai_mka1/errors/rotateorgappsecretnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogNotFoundError`](./src/meetkai_mka1/errors/listorgappcatalognotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsNotFoundError`](./src/meetkai_mka1/errors/listorgappsubscriptionsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppNotFoundError`](./src/meetkai_mka1/errors/addorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppNotFoundError`](./src/meetkai_mka1/errors/removeorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteNotFoundError`](./src/meetkai_mka1/errors/createclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesNotFoundError`](./src/meetkai_mka1/errors/listclusterinvitesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteNotFoundError`](./src/meetkai_mka1/errors/updateclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteNotFoundError`](./src/meetkai_mka1/errors/revokeclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgNotFoundError`](./src/meetkai_mka1/errors/createclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsNotFoundError`](./src/meetkai_mka1/errors/listclusterorgsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgNotFoundError`](./src/meetkai_mka1/errors/getclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgNotFoundError`](./src/meetkai_mka1/errors/deleteclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberNotFoundError`](./src/meetkai_mka1/errors/addclusterorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersNotFoundError`](./src/meetkai_mka1/errors/inviteclusterorgmembersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgNotFoundError`](./src/meetkai_mka1/errors/suspendclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgNotFoundError`](./src/meetkai_mka1/errors/unsuspendclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/requestownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesNotFoundError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/getownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/approveownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsNotFoundError`](./src/meetkai_mka1/errors/listclusterappsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppNotFoundError`](./src/meetkai_mka1/errors/getclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppNotFoundError`](./src/meetkai_mka1/errors/approveclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppNotFoundError`](./src/meetkai_mka1/errors/rejectclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppNotFoundError`](./src/meetkai_mka1/errors/suspendclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppNotFoundError`](./src/meetkai_mka1/errors/unsuspendclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppNotFoundError`](./src/meetkai_mka1/errors/deleteclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoNotFoundError`](./src/meetkai_mka1/errors/getclusterinviteinfonotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteNotFoundError`](./src/meetkai_mka1/errors/acceptclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetMemberModelAccessNotFoundError`](./src/meetkai_mka1/errors/getmembermodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 702 methods.*
-* [`SetMemberModelAccessNotFoundError`](./src/meetkai_mka1/errors/setmembermodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 702 methods.*
-* [`GetTeamModelAccessNotFoundError`](./src/meetkai_mka1/errors/getteammodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 702 methods.*
-* [`SetTeamModelAccessNotFoundError`](./src/meetkai_mka1/errors/setteammodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberConflictError`](./src/meetkai_mka1/errors/addorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersConflictError`](./src/meetkai_mka1/errors/listorgmembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryConflictError`](./src/meetkai_mka1/errors/listorganizationinvitationhistoryconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberConflictError`](./src/meetkai_mka1/errors/inviteorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberConflictError`](./src/meetkai_mka1/errors/updateorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberConflictError`](./src/meetkai_mka1/errors/removeorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesConflictError`](./src/meetkai_mka1/errors/listorgrolesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleConflictError`](./src/meetkai_mka1/errors/createorgroleconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleConflictError`](./src/meetkai_mka1/errors/updateorgroleconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleConflictError`](./src/meetkai_mka1/errors/deleteorgroleconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesConflictError`](./src/meetkai_mka1/errors/setorgmemberrolesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeConflictError`](./src/meetkai_mka1/errors/getorgmeconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyConflictError`](./src/meetkai_mka1/errors/getssopolicyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyConflictError`](./src/meetkai_mka1/errors/updatessopolicyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDConflictError`](./src/meetkai_mka1/errors/getorgbyidconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationConflictError`](./src/meetkai_mka1/errors/updateorganizationconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaConflictError`](./src/meetkai_mka1/errors/getorgquotaconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaConflictError`](./src/meetkai_mka1/errors/updateorgquotaconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitConflictError`](./src/meetkai_mka1/errors/getorgratelimitconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitConflictError`](./src/meetkai_mka1/errors/updateorgratelimitconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesConflictError`](./src/meetkai_mka1/errors/getorginboundrulesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesConflictError`](./src/meetkai_mka1/errors/updateorginboundrulesconflicterror.py): Conflict. `code: "inbound_rules_unavailable"` means enabling was refused because inbound rules are not enabled on this cluster; a disabled policy can still be saved. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByConflictError`](./src/meetkai_mka1/errors/getorgservicedbyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByConflictError`](./src/meetkai_mka1/errors/updateorgservicedbyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessConflictError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateTeamConflictError`](./src/meetkai_mka1/errors/createteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListTeamsConflictError`](./src/meetkai_mka1/errors/listteamsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetTeamConflictError`](./src/meetkai_mka1/errors/getteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamConflictError`](./src/meetkai_mka1/errors/updateteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamConflictError`](./src/meetkai_mka1/errors/deleteteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberConflictError`](./src/meetkai_mka1/errors/addteammemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersConflictError`](./src/meetkai_mka1/errors/listteammembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberConflictError`](./src/meetkai_mka1/errors/updateteammemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberConflictError`](./src/meetkai_mka1/errors/removeteammemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupConflictError`](./src/meetkai_mka1/errors/attachteamgroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsConflictError`](./src/meetkai_mka1/errors/listteamgroupsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupConflictError`](./src/meetkai_mka1/errors/detachteamgroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/createscopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysConflictError`](./src/meetkai_mka1/errors/listscopedapikeysconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/updatescopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/regeneratescopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/deletescopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenConflictError`](./src/meetkai_mka1/errors/exchangeapikeytokenconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateGroupConflictError`](./src/meetkai_mka1/errors/creategroupconflicterror.py): `group_name_taken`: the organization already has a group with this name. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListGroupsConflictError`](./src/meetkai_mka1/errors/listgroupsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetGroupConflictError`](./src/meetkai_mka1/errors/getgroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupConflictError`](./src/meetkai_mka1/errors/updategroupconflicterror.py): `group_name_taken`: the organization already has a group with this name. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupConflictError`](./src/meetkai_mka1/errors/deletegroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserConflictError`](./src/meetkai_mka1/errors/addgroupuserconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersConflictError`](./src/meetkai_mka1/errors/listgroupusersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserConflictError`](./src/meetkai_mka1/errors/removegroupuserconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountConflictError`](./src/meetkai_mka1/errors/createserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsConflictError`](./src/meetkai_mka1/errors/listserviceaccountsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountConflictError`](./src/meetkai_mka1/errors/updateserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountConflictError`](./src/meetkai_mka1/errors/getserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountConflictError`](./src/meetkai_mka1/errors/deleteserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysConflictError`](./src/meetkai_mka1/errors/listserviceaccountapikeysconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyConflictError`](./src/meetkai_mka1/errors/updateserviceaccountapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyConflictError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyConflictError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsConflictError`](./src/meetkai_mka1/errors/listorgappsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppConflictError`](./src/meetkai_mka1/errors/registerorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. `code: "app_limit_reached"` means the organization already has the most apps it may register. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppConflictError`](./src/meetkai_mka1/errors/getorgappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppConflictError`](./src/meetkai_mka1/errors/updateorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppConflictError`](./src/meetkai_mka1/errors/deleteorgappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppConflictError`](./src/meetkai_mka1/errors/submitorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretConflictError`](./src/meetkai_mka1/errors/rotateorgappsecretconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogConflictError`](./src/meetkai_mka1/errors/listorgappcatalogconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsConflictError`](./src/meetkai_mka1/errors/listorgappsubscriptionsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppConflictError`](./src/meetkai_mka1/errors/addorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means apps cannot be added on this cluster. `code: "own_app"` means the app belongs to this organization, whose members can already use it. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppConflictError`](./src/meetkai_mka1/errors/removeorgappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteConflictError`](./src/meetkai_mka1/errors/createclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesConflictError`](./src/meetkai_mka1/errors/listclusterinvitesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteConflictError`](./src/meetkai_mka1/errors/updateclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteConflictError`](./src/meetkai_mka1/errors/revokeclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgConflictError`](./src/meetkai_mka1/errors/createclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsConflictError`](./src/meetkai_mka1/errors/listclusterorgsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgConflictError`](./src/meetkai_mka1/errors/getclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgConflictError`](./src/meetkai_mka1/errors/deleteclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberConflictError`](./src/meetkai_mka1/errors/addclusterorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersConflictError`](./src/meetkai_mka1/errors/inviteclusterorgmembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgConflictError`](./src/meetkai_mka1/errors/suspendclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgConflictError`](./src/meetkai_mka1/errors/unsuspendclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/requestownerkeyrecoveryconflicterror.py): `pending_exists` (with `requestId`): the org already has a pending request. `org_inactive`: the org is suspended or deleted. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesConflictError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/getownerkeyrecoveryconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/approveownerkeyrecoveryconflicterror.py): `not_pending`, `expired`, `org_inactive` or `target_invalid`, with the request. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/rejectownerkeyrecoveryconflicterror.py): `not_pending` or `expired`, with the request. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsConflictError`](./src/meetkai_mka1/errors/listclusterappsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppConflictError`](./src/meetkai_mka1/errors/getclusterappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppConflictError`](./src/meetkai_mka1/errors/approveclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppConflictError`](./src/meetkai_mka1/errors/rejectclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppConflictError`](./src/meetkai_mka1/errors/suspendclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppConflictError`](./src/meetkai_mka1/errors/unsuspendclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppConflictError`](./src/meetkai_mka1/errors/deleteclusterappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoConflictError`](./src/meetkai_mka1/errors/getclusterinviteinfoconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteConflictError`](./src/meetkai_mka1/errors/acceptclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberGoneError`](./src/meetkai_mka1/errors/addorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersGoneError`](./src/meetkai_mka1/errors/listorgmembersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryGoneError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberGoneError`](./src/meetkai_mka1/errors/inviteorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberGoneError`](./src/meetkai_mka1/errors/updateorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberGoneError`](./src/meetkai_mka1/errors/removeorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesGoneError`](./src/meetkai_mka1/errors/listorgrolesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleGoneError`](./src/meetkai_mka1/errors/createorgrolegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleGoneError`](./src/meetkai_mka1/errors/updateorgrolegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleGoneError`](./src/meetkai_mka1/errors/deleteorgrolegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesGoneError`](./src/meetkai_mka1/errors/setorgmemberrolesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeGoneError`](./src/meetkai_mka1/errors/getorgmegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyGoneError`](./src/meetkai_mka1/errors/getssopolicygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyGoneError`](./src/meetkai_mka1/errors/updatessopolicygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDGoneError`](./src/meetkai_mka1/errors/getorgbyidgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationGoneError`](./src/meetkai_mka1/errors/updateorganizationgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaGoneError`](./src/meetkai_mka1/errors/getorgquotagoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaGoneError`](./src/meetkai_mka1/errors/updateorgquotagoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitGoneError`](./src/meetkai_mka1/errors/getorgratelimitgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitGoneError`](./src/meetkai_mka1/errors/updateorgratelimitgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesGoneError`](./src/meetkai_mka1/errors/getorginboundrulesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesGoneError`](./src/meetkai_mka1/errors/updateorginboundrulesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByGoneError`](./src/meetkai_mka1/errors/getorgservicedbygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByGoneError`](./src/meetkai_mka1/errors/updateorgservicedbygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessGoneError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateTeamGoneError`](./src/meetkai_mka1/errors/createteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListTeamsGoneError`](./src/meetkai_mka1/errors/listteamsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetTeamGoneError`](./src/meetkai_mka1/errors/getteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamGoneError`](./src/meetkai_mka1/errors/updateteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamGoneError`](./src/meetkai_mka1/errors/deleteteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberGoneError`](./src/meetkai_mka1/errors/addteammembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersGoneError`](./src/meetkai_mka1/errors/listteammembersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberGoneError`](./src/meetkai_mka1/errors/updateteammembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberGoneError`](./src/meetkai_mka1/errors/removeteammembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupGoneError`](./src/meetkai_mka1/errors/attachteamgroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsGoneError`](./src/meetkai_mka1/errors/listteamgroupsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupGoneError`](./src/meetkai_mka1/errors/detachteamgroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/createscopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysGoneError`](./src/meetkai_mka1/errors/listscopedapikeysgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/updatescopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/regeneratescopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/deletescopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenGoneError`](./src/meetkai_mka1/errors/exchangeapikeytokengoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateGroupGoneError`](./src/meetkai_mka1/errors/creategroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListGroupsGoneError`](./src/meetkai_mka1/errors/listgroupsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetGroupGoneError`](./src/meetkai_mka1/errors/getgroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupGoneError`](./src/meetkai_mka1/errors/updategroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupGoneError`](./src/meetkai_mka1/errors/deletegroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserGoneError`](./src/meetkai_mka1/errors/addgroupusergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersGoneError`](./src/meetkai_mka1/errors/listgroupusersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserGoneError`](./src/meetkai_mka1/errors/removegroupusergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountGoneError`](./src/meetkai_mka1/errors/createserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsGoneError`](./src/meetkai_mka1/errors/listserviceaccountsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountGoneError`](./src/meetkai_mka1/errors/updateserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountGoneError`](./src/meetkai_mka1/errors/getserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountGoneError`](./src/meetkai_mka1/errors/deleteserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysGoneError`](./src/meetkai_mka1/errors/listserviceaccountapikeysgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyGoneError`](./src/meetkai_mka1/errors/updateserviceaccountapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyGoneError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyGoneError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsGoneError`](./src/meetkai_mka1/errors/listorgappsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppGoneError`](./src/meetkai_mka1/errors/registerorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppGoneError`](./src/meetkai_mka1/errors/getorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppGoneError`](./src/meetkai_mka1/errors/updateorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppGoneError`](./src/meetkai_mka1/errors/deleteorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppGoneError`](./src/meetkai_mka1/errors/submitorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretGoneError`](./src/meetkai_mka1/errors/rotateorgappsecretgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogGoneError`](./src/meetkai_mka1/errors/listorgappcataloggoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsGoneError`](./src/meetkai_mka1/errors/listorgappsubscriptionsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppGoneError`](./src/meetkai_mka1/errors/addorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppGoneError`](./src/meetkai_mka1/errors/removeorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteGoneError`](./src/meetkai_mka1/errors/createclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesGoneError`](./src/meetkai_mka1/errors/listclusterinvitesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteGoneError`](./src/meetkai_mka1/errors/updateclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteGoneError`](./src/meetkai_mka1/errors/revokeclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgGoneError`](./src/meetkai_mka1/errors/createclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsGoneError`](./src/meetkai_mka1/errors/listclusterorgsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgGoneError`](./src/meetkai_mka1/errors/getclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgGoneError`](./src/meetkai_mka1/errors/deleteclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberGoneError`](./src/meetkai_mka1/errors/addclusterorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersGoneError`](./src/meetkai_mka1/errors/inviteclusterorgmembersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgGoneError`](./src/meetkai_mka1/errors/suspendclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgGoneError`](./src/meetkai_mka1/errors/unsuspendclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/requestownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesGoneError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/getownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/approveownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsGoneError`](./src/meetkai_mka1/errors/listclusterappsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppGoneError`](./src/meetkai_mka1/errors/getclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppGoneError`](./src/meetkai_mka1/errors/approveclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppGoneError`](./src/meetkai_mka1/errors/rejectclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppGoneError`](./src/meetkai_mka1/errors/suspendclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppGoneError`](./src/meetkai_mka1/errors/unsuspendclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppGoneError`](./src/meetkai_mka1/errors/deleteclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoGoneError`](./src/meetkai_mka1/errors/getclusterinviteinfogoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteGoneError`](./src/meetkai_mka1/errors/acceptclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 702 methods.*
-* [`ExchangeSessionTokenRequestEntityTooLargeError`](./src/meetkai_mka1/errors/exchangesessiontokenrequestentitytoolargeerror.py): Request body exceeds the endpoint's 4 KiB limit. Status code `413`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationRequestEntityTooLargeError`](./src/meetkai_mka1/errors/updateorganizationrequestentitytoolargeerror.py): Request or merged metadata exceeds 64 KiB. Status code `413`. Applicable to 1 of 702 methods.*
-* [`ExchangeSessionTokenTooManyRequestsError`](./src/meetkai_mka1/errors/exchangesessiontokentoomanyrequestserror.py): Per-session or per-user mint rate exceeded. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AddOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/addorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOrgMembersTooManyRequestsError`](./src/meetkai_mka1/errors/listorgmemberstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOrganizationInvitationHistoryTooManyRequestsError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`InviteOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/inviteorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/removeorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOrgRolesTooManyRequestsError`](./src/meetkai_mka1/errors/listorgrolestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateOrgRoleTooManyRequestsError`](./src/meetkai_mka1/errors/createorgroletoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRoleTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgroletoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgRoleTooManyRequestsError`](./src/meetkai_mka1/errors/deleteorgroletoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`SetOrgMemberRolesTooManyRequestsError`](./src/meetkai_mka1/errors/setorgmemberrolestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgMeTooManyRequestsError`](./src/meetkai_mka1/errors/getorgmetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetSsoPolicyTooManyRequestsError`](./src/meetkai_mka1/errors/getssopolicytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateSsoPolicyTooManyRequestsError`](./src/meetkai_mka1/errors/updatessopolicytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDTooManyRequestsError`](./src/meetkai_mka1/errors/getorgbyidtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationTooManyRequestsError`](./src/meetkai_mka1/errors/updateorganizationtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgQuotaTooManyRequestsError`](./src/meetkai_mka1/errors/getorgquotatoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgQuotaTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgquotatoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgRateLimitTooManyRequestsError`](./src/meetkai_mka1/errors/getorgratelimittoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgRateLimitTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgratelimittoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgInboundRulesTooManyRequestsError`](./src/meetkai_mka1/errors/getorginboundrulestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgInboundRulesTooManyRequestsError`](./src/meetkai_mka1/errors/updateorginboundrulestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgServicedByTooManyRequestsError`](./src/meetkai_mka1/errors/getorgservicedbytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgServicedByTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgservicedbytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetNetworkPolicyAccessTooManyRequestsError`](./src/meetkai_mka1/errors/getnetworkpolicyaccesstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateTeamTooManyRequestsError`](./src/meetkai_mka1/errors/createteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListTeamsTooManyRequestsError`](./src/meetkai_mka1/errors/listteamstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetTeamTooManyRequestsError`](./src/meetkai_mka1/errors/getteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamTooManyRequestsError`](./src/meetkai_mka1/errors/updateteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteTeamTooManyRequestsError`](./src/meetkai_mka1/errors/deleteteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AddTeamMemberTooManyRequestsError`](./src/meetkai_mka1/errors/addteammembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListTeamMembersTooManyRequestsError`](./src/meetkai_mka1/errors/listteammemberstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateTeamMemberTooManyRequestsError`](./src/meetkai_mka1/errors/updateteammembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RemoveTeamMemberTooManyRequestsError`](./src/meetkai_mka1/errors/removeteammembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AttachTeamGroupTooManyRequestsError`](./src/meetkai_mka1/errors/attachteamgrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListTeamGroupsTooManyRequestsError`](./src/meetkai_mka1/errors/listteamgroupstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DetachTeamGroupTooManyRequestsError`](./src/meetkai_mka1/errors/detachteamgrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/createscopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListScopedAPIKeysTooManyRequestsError`](./src/meetkai_mka1/errors/listscopedapikeystoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/updatescopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RegenerateScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/regeneratescopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/deletescopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ExchangeAPIKeyTokenTooManyRequestsError`](./src/meetkai_mka1/errors/exchangeapikeytokentoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateGroupTooManyRequestsError`](./src/meetkai_mka1/errors/creategrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListGroupsTooManyRequestsError`](./src/meetkai_mka1/errors/listgroupstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetGroupTooManyRequestsError`](./src/meetkai_mka1/errors/getgrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateGroupTooManyRequestsError`](./src/meetkai_mka1/errors/updategrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteGroupTooManyRequestsError`](./src/meetkai_mka1/errors/deletegrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AddGroupUserTooManyRequestsError`](./src/meetkai_mka1/errors/addgroupusertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListGroupUsersTooManyRequestsError`](./src/meetkai_mka1/errors/listgroupuserstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RemoveGroupUserTooManyRequestsError`](./src/meetkai_mka1/errors/removegroupusertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/createserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountsTooManyRequestsError`](./src/meetkai_mka1/errors/listserviceaccountstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/updateserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/getserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/deleteserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListServiceAccountAPIKeysTooManyRequestsError`](./src/meetkai_mka1/errors/listserviceaccountapikeystoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateServiceAccountAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/updateserviceaccountapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteServiceAccountAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RegenerateServiceAccountAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppsTooManyRequestsError`](./src/meetkai_mka1/errors/listorgappstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RegisterOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/registerorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/getorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/deleteorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`SubmitOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/submitorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RotateOrgAppSecretTooManyRequestsError`](./src/meetkai_mka1/errors/rotateorgappsecrettoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppCatalogTooManyRequestsError`](./src/meetkai_mka1/errors/listorgappcatalogtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOrgAppSubscriptionsTooManyRequestsError`](./src/meetkai_mka1/errors/listorgappsubscriptionstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AddOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/addorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RemoveOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/removeorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/createclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListClusterInvitesTooManyRequestsError`](./src/meetkai_mka1/errors/listclusterinvitestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UpdateClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/updateclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RevokeClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/revokeclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/createclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListClusterOrgsTooManyRequestsError`](./src/meetkai_mka1/errors/listclusterorgstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/getclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/deleteclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AddClusterOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/addclusterorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`InviteClusterOrgMembersTooManyRequestsError`](./src/meetkai_mka1/errors/inviteclusterorgmemberstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/suspendclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/unsuspendclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RequestOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/requestownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListOwnerKeyRecoveriesTooManyRequestsError`](./src/meetkai_mka1/errors/listownerkeyrecoveriestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/getownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ApproveOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/approveownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RejectOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ListClusterAppsTooManyRequestsError`](./src/meetkai_mka1/errors/listclusterappstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/getclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ApproveClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/approveclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`RejectClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/rejectclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`SuspendClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/suspendclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`UnsuspendClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/unsuspendclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`DeleteClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/deleteclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`GetClusterInviteInfoTooManyRequestsError`](./src/meetkai_mka1/errors/getclusterinviteinfotoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/acceptclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 702 methods.*
-* [`ExchangeSessionTokenInternalServerError`](./src/meetkai_mka1/errors/exchangesessiontokeninternalservererror.py): Internal server error. Status code `500`. Applicable to 1 of 702 methods.*
-* [`GetFileContentInternalServerError`](./src/meetkai_mka1/errors/getfilecontentinternalservererror.py): Internal server error. Status code `500`. Applicable to 1 of 702 methods.*
-* [`GetOrgByIDInternalServerError`](./src/meetkai_mka1/errors/getorgbyidinternalservererror.py): Stored organization metadata is invalid. Status code `500`. Applicable to 1 of 702 methods.*
-* [`UpdateOrganizationInternalServerError`](./src/meetkai_mka1/errors/updateorganizationinternalservererror.py): Stored organization metadata is invalid. Status code `500`. Applicable to 1 of 702 methods.*
-* [`GetJwtFromKeyInternalServerError`](./src/meetkai_mka1/errors/getjwtfromkeyinternalservererror.py): Internal server error. Status code `500`. Applicable to 1 of 702 methods.*
-* [`CreateClusterOrgServiceUnavailableError`](./src/meetkai_mka1/errors/createclusterorgserviceunavailableerror.py): Default guardrails could not be confirmed; no organization was created. Status code `503`. Applicable to 1 of 702 methods.*
-* [`AcceptClusterInviteServiceUnavailableError`](./src/meetkai_mka1/errors/acceptclusterinviteserviceunavailableerror.py): The invitation spend limit could not be confirmed. The organization and invitation claim were rolled back; retry acceptance. Status code `503`. Applicable to 1 of 702 methods.*
+* [`HTTPValidationError`](./src/meetkai_mka1/errors/httpvalidationerror.py): Validation Error. Status code `422`. Applicable to 53 of 703 methods.*
+* [`ErrorEnvelope`](./src/meetkai_mka1/errors/errorenvelope.py): Error response. Applicable to 40 of 703 methods.*
+* [`FeatureFlagError`](./src/meetkai_mka1/errors/featureflagerror.py): The request is malformed or fails validation. Applicable to 22 of 703 methods.*
+* [`AnalyticsError`](./src/meetkai_mka1/errors/analyticserror.py): Request failed. Applicable to 12 of 703 methods.*
+* [`AuditAPIError`](./src/meetkai_mka1/errors/auditapierror.py): The request is invalid. Applicable to 9 of 703 methods.*
+* [`SupportAPIError`](./src/meetkai_mka1/errors/supportapierror.py): Applicable to 8 of 703 methods.*
+* [`GdprProblemError`](./src/meetkai_mka1/errors/gdprproblemerror.py): The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Applicable to 7 of 703 methods.*
+* [`RepoError`](./src/meetkai_mka1/errors/repoerror.py): The uniform error envelope. `error` is a stable machine-readable code (never an internal reason); `correlation_id` echoes the request's `X-Correlation-ID` for log correlation. Applicable to 7 of 703 methods.*
+* [`ExchangeSessionTokenBadRequestError`](./src/meetkai_mka1/errors/exchangesessiontokenbadrequesterror.py): Invalid request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetFileContentBadRequestError`](./src/meetkai_mka1/errors/getfilecontentbadrequesterror.py): Invalid request - File ID is required. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberBadRequestError`](./src/meetkai_mka1/errors/addorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersBadRequestError`](./src/meetkai_mka1/errors/listorgmembersbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryBadRequestError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberBadRequestError`](./src/meetkai_mka1/errors/inviteorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberBadRequestError`](./src/meetkai_mka1/errors/updateorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberBadRequestError`](./src/meetkai_mka1/errors/removeorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesBadRequestError`](./src/meetkai_mka1/errors/listorgrolesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleBadRequestError`](./src/meetkai_mka1/errors/createorgrolebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleBadRequestError`](./src/meetkai_mka1/errors/updateorgrolebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleBadRequestError`](./src/meetkai_mka1/errors/deleteorgrolebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesBadRequestError`](./src/meetkai_mka1/errors/setorgmemberrolesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeBadRequestError`](./src/meetkai_mka1/errors/getorgmebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyBadRequestError`](./src/meetkai_mka1/errors/getssopolicybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyBadRequestError`](./src/meetkai_mka1/errors/updatessopolicybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDBadRequestError`](./src/meetkai_mka1/errors/getorgbyidbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationBadRequestError`](./src/meetkai_mka1/errors/updateorganizationbadrequesterror.py): Invalid JSON or metadata patch. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaBadRequestError`](./src/meetkai_mka1/errors/getorgquotabadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaBadRequestError`](./src/meetkai_mka1/errors/updateorgquotabadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitBadRequestError`](./src/meetkai_mka1/errors/getorgratelimitbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitBadRequestError`](./src/meetkai_mka1/errors/updateorgratelimitbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesBadRequestError`](./src/meetkai_mka1/errors/getorginboundrulesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesBadRequestError`](./src/meetkai_mka1/errors/updateorginboundrulesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByBadRequestError`](./src/meetkai_mka1/errors/getorgservicedbybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByBadRequestError`](./src/meetkai_mka1/errors/updateorgservicedbybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessBadRequestError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateTeamBadRequestError`](./src/meetkai_mka1/errors/createteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListTeamsBadRequestError`](./src/meetkai_mka1/errors/listteamsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetTeamBadRequestError`](./src/meetkai_mka1/errors/getteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamBadRequestError`](./src/meetkai_mka1/errors/updateteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamBadRequestError`](./src/meetkai_mka1/errors/deleteteambadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberBadRequestError`](./src/meetkai_mka1/errors/addteammemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersBadRequestError`](./src/meetkai_mka1/errors/listteammembersbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberBadRequestError`](./src/meetkai_mka1/errors/updateteammemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberBadRequestError`](./src/meetkai_mka1/errors/removeteammemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupBadRequestError`](./src/meetkai_mka1/errors/attachteamgroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsBadRequestError`](./src/meetkai_mka1/errors/listteamgroupsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupBadRequestError`](./src/meetkai_mka1/errors/detachteamgroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/createscopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysBadRequestError`](./src/meetkai_mka1/errors/listscopedapikeysbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/updatescopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/regeneratescopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyBadRequestError`](./src/meetkai_mka1/errors/deletescopedapikeybadrequesterror.py): Bad request. Schema validation failures include field-level details. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenBadRequestError`](./src/meetkai_mka1/errors/exchangeapikeytokenbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateGroupBadRequestError`](./src/meetkai_mka1/errors/creategroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListGroupsBadRequestError`](./src/meetkai_mka1/errors/listgroupsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetGroupBadRequestError`](./src/meetkai_mka1/errors/getgroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupBadRequestError`](./src/meetkai_mka1/errors/updategroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupBadRequestError`](./src/meetkai_mka1/errors/deletegroupbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserBadRequestError`](./src/meetkai_mka1/errors/addgroupuserbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersBadRequestError`](./src/meetkai_mka1/errors/listgroupusersbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserBadRequestError`](./src/meetkai_mka1/errors/removegroupuserbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountBadRequestError`](./src/meetkai_mka1/errors/createserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsBadRequestError`](./src/meetkai_mka1/errors/listserviceaccountsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountBadRequestError`](./src/meetkai_mka1/errors/updateserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountBadRequestError`](./src/meetkai_mka1/errors/getserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountBadRequestError`](./src/meetkai_mka1/errors/deleteserviceaccountbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysBadRequestError`](./src/meetkai_mka1/errors/listserviceaccountapikeysbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyBadRequestError`](./src/meetkai_mka1/errors/updateserviceaccountapikeybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyBadRequestError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyBadRequestError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsBadRequestError`](./src/meetkai_mka1/errors/listorgappsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppBadRequestError`](./src/meetkai_mka1/errors/registerorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppBadRequestError`](./src/meetkai_mka1/errors/getorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppBadRequestError`](./src/meetkai_mka1/errors/updateorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppBadRequestError`](./src/meetkai_mka1/errors/deleteorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppBadRequestError`](./src/meetkai_mka1/errors/submitorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretBadRequestError`](./src/meetkai_mka1/errors/rotateorgappsecretbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogBadRequestError`](./src/meetkai_mka1/errors/listorgappcatalogbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsBadRequestError`](./src/meetkai_mka1/errors/listorgappsubscriptionsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppBadRequestError`](./src/meetkai_mka1/errors/addorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppBadRequestError`](./src/meetkai_mka1/errors/removeorgappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteBadRequestError`](./src/meetkai_mka1/errors/createclusterinvitebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesBadRequestError`](./src/meetkai_mka1/errors/listclusterinvitesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteBadRequestError`](./src/meetkai_mka1/errors/updateclusterinvitebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteBadRequestError`](./src/meetkai_mka1/errors/revokeclusterinvitebadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgBadRequestError`](./src/meetkai_mka1/errors/createclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsBadRequestError`](./src/meetkai_mka1/errors/listclusterorgsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgBadRequestError`](./src/meetkai_mka1/errors/getclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgBadRequestError`](./src/meetkai_mka1/errors/deleteclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberBadRequestError`](./src/meetkai_mka1/errors/addclusterorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersBadRequestError`](./src/meetkai_mka1/errors/inviteclusterorgmembersbadrequesterror.py): Invalid body or batch size. Status code `400`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgBadRequestError`](./src/meetkai_mka1/errors/suspendclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgBadRequestError`](./src/meetkai_mka1/errors/unsuspendclusterorgbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/requestownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesBadRequestError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/getownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/approveownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryBadRequestError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverybadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsBadRequestError`](./src/meetkai_mka1/errors/listclusterappsbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppBadRequestError`](./src/meetkai_mka1/errors/getclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppBadRequestError`](./src/meetkai_mka1/errors/approveclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppBadRequestError`](./src/meetkai_mka1/errors/rejectclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppBadRequestError`](./src/meetkai_mka1/errors/suspendclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppBadRequestError`](./src/meetkai_mka1/errors/unsuspendclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppBadRequestError`](./src/meetkai_mka1/errors/deleteclusterappbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoBadRequestError`](./src/meetkai_mka1/errors/getclusterinviteinfobadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteBadRequestError`](./src/meetkai_mka1/errors/acceptclusterinvitebadrequesterror.py): Bad request. `code: "reserved_org_slug"` distinguishes a slug that nobody may hold from the 409 returned when another org already holds it. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetMemberModelAccessBadRequestError`](./src/meetkai_mka1/errors/getmembermodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 703 methods.*
+* [`SetMemberModelAccessBadRequestError`](./src/meetkai_mka1/errors/setmembermodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetTeamModelAccessBadRequestError`](./src/meetkai_mka1/errors/getteammodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 703 methods.*
+* [`SetTeamModelAccessBadRequestError`](./src/meetkai_mka1/errors/setteammodelaccessbadrequesterror.py): Invalid policy. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetJwtFromKeyBadRequestError`](./src/meetkai_mka1/errors/getjwtfromkeybadrequesterror.py): Invalid request body. Status code `400`. Applicable to 1 of 703 methods.*
+* [`GetPendingInvitationUnauthorizedError`](./src/meetkai_mka1/errors/getpendinginvitationunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ExchangeSessionTokenUnauthorizedError`](./src/meetkai_mka1/errors/exchangesessiontokenunauthorizederror.py): Missing, invalid, revoked or expiring session. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetFileContentUnauthorizedError`](./src/meetkai_mka1/errors/getfilecontentunauthorizederror.py): Unauthorized - Invalid or missing authentication. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/addorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersUnauthorizedError`](./src/meetkai_mka1/errors/listorgmembersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryUnauthorizedError`](./src/meetkai_mka1/errors/listorganizationinvitationhistoryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/inviteorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/updateorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/removeorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesUnauthorizedError`](./src/meetkai_mka1/errors/listorgrolesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleUnauthorizedError`](./src/meetkai_mka1/errors/createorgroleunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleUnauthorizedError`](./src/meetkai_mka1/errors/updateorgroleunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleUnauthorizedError`](./src/meetkai_mka1/errors/deleteorgroleunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesUnauthorizedError`](./src/meetkai_mka1/errors/setorgmemberrolesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeUnauthorizedError`](./src/meetkai_mka1/errors/getorgmeunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyUnauthorizedError`](./src/meetkai_mka1/errors/getssopolicyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyUnauthorizedError`](./src/meetkai_mka1/errors/updatessopolicyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDUnauthorizedError`](./src/meetkai_mka1/errors/getorgbyidunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationUnauthorizedError`](./src/meetkai_mka1/errors/updateorganizationunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaUnauthorizedError`](./src/meetkai_mka1/errors/getorgquotaunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaUnauthorizedError`](./src/meetkai_mka1/errors/updateorgquotaunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitUnauthorizedError`](./src/meetkai_mka1/errors/getorgratelimitunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitUnauthorizedError`](./src/meetkai_mka1/errors/updateorgratelimitunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesUnauthorizedError`](./src/meetkai_mka1/errors/getorginboundrulesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesUnauthorizedError`](./src/meetkai_mka1/errors/updateorginboundrulesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByUnauthorizedError`](./src/meetkai_mka1/errors/getorgservicedbyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByUnauthorizedError`](./src/meetkai_mka1/errors/updateorgservicedbyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessUnauthorizedError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateTeamUnauthorizedError`](./src/meetkai_mka1/errors/createteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListTeamsUnauthorizedError`](./src/meetkai_mka1/errors/listteamsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetTeamUnauthorizedError`](./src/meetkai_mka1/errors/getteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamUnauthorizedError`](./src/meetkai_mka1/errors/updateteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamUnauthorizedError`](./src/meetkai_mka1/errors/deleteteamunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberUnauthorizedError`](./src/meetkai_mka1/errors/addteammemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersUnauthorizedError`](./src/meetkai_mka1/errors/listteammembersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberUnauthorizedError`](./src/meetkai_mka1/errors/updateteammemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberUnauthorizedError`](./src/meetkai_mka1/errors/removeteammemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupUnauthorizedError`](./src/meetkai_mka1/errors/attachteamgroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsUnauthorizedError`](./src/meetkai_mka1/errors/listteamgroupsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupUnauthorizedError`](./src/meetkai_mka1/errors/detachteamgroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/createscopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysUnauthorizedError`](./src/meetkai_mka1/errors/listscopedapikeysunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/updatescopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/regeneratescopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/deletescopedapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenUnauthorizedError`](./src/meetkai_mka1/errors/exchangeapikeytokenunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateGroupUnauthorizedError`](./src/meetkai_mka1/errors/creategroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListGroupsUnauthorizedError`](./src/meetkai_mka1/errors/listgroupsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetGroupUnauthorizedError`](./src/meetkai_mka1/errors/getgroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupUnauthorizedError`](./src/meetkai_mka1/errors/updategroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupUnauthorizedError`](./src/meetkai_mka1/errors/deletegroupunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserUnauthorizedError`](./src/meetkai_mka1/errors/addgroupuserunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersUnauthorizedError`](./src/meetkai_mka1/errors/listgroupusersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserUnauthorizedError`](./src/meetkai_mka1/errors/removegroupuserunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/createserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsUnauthorizedError`](./src/meetkai_mka1/errors/listserviceaccountsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/updateserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/getserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountUnauthorizedError`](./src/meetkai_mka1/errors/deleteserviceaccountunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysUnauthorizedError`](./src/meetkai_mka1/errors/listserviceaccountapikeysunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/updateserviceaccountapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyUnauthorizedError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsUnauthorizedError`](./src/meetkai_mka1/errors/listorgappsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/registerorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/getorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/updateorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/deleteorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/submitorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretUnauthorizedError`](./src/meetkai_mka1/errors/rotateorgappsecretunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogUnauthorizedError`](./src/meetkai_mka1/errors/listorgappcatalogunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsUnauthorizedError`](./src/meetkai_mka1/errors/listorgappsubscriptionsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/addorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppUnauthorizedError`](./src/meetkai_mka1/errors/removeorgappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/createclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesUnauthorizedError`](./src/meetkai_mka1/errors/listclusterinvitesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/updateclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/revokeclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/createclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsUnauthorizedError`](./src/meetkai_mka1/errors/listclusterorgsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/getclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/deleteclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberUnauthorizedError`](./src/meetkai_mka1/errors/addclusterorgmemberunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersUnauthorizedError`](./src/meetkai_mka1/errors/inviteclusterorgmembersunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/suspendclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgUnauthorizedError`](./src/meetkai_mka1/errors/unsuspendclusterorgunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/requestownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesUnauthorizedError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/getownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/approveownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryUnauthorizedError`](./src/meetkai_mka1/errors/rejectownerkeyrecoveryunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsUnauthorizedError`](./src/meetkai_mka1/errors/listclusterappsunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/getclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/approveclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/rejectclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/suspendclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/unsuspendclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppUnauthorizedError`](./src/meetkai_mka1/errors/deleteclusterappunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoUnauthorizedError`](./src/meetkai_mka1/errors/getclusterinviteinfounauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteUnauthorizedError`](./src/meetkai_mka1/errors/acceptclusterinviteunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetMemberModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/getmembermodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`SetMemberModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/setmembermodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetTeamModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/getteammodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`SetTeamModelAccessUnauthorizedError`](./src/meetkai_mka1/errors/setteammodelaccessunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetJwtFromKeyUnauthorizedError`](./src/meetkai_mka1/errors/getjwtfromkeyunauthorizederror.py): Unauthorized. Status code `401`. Applicable to 1 of 703 methods.*
+* [`GetPendingInvitationForbiddenError`](./src/meetkai_mka1/errors/getpendinginvitationforbiddenerror.py): Forbidden. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ExchangeSessionTokenForbiddenError`](./src/meetkai_mka1/errors/exchangesessiontokenforbiddenerror.py): Active organization or team is missing or inaccessible. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberForbiddenError`](./src/meetkai_mka1/errors/addorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersForbiddenError`](./src/meetkai_mka1/errors/listorgmembersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryForbiddenError`](./src/meetkai_mka1/errors/listorganizationinvitationhistoryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberForbiddenError`](./src/meetkai_mka1/errors/inviteorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberForbiddenError`](./src/meetkai_mka1/errors/updateorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberForbiddenError`](./src/meetkai_mka1/errors/removeorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesForbiddenError`](./src/meetkai_mka1/errors/listorgrolesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleForbiddenError`](./src/meetkai_mka1/errors/createorgroleforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleForbiddenError`](./src/meetkai_mka1/errors/updateorgroleforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleForbiddenError`](./src/meetkai_mka1/errors/deleteorgroleforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesForbiddenError`](./src/meetkai_mka1/errors/setorgmemberrolesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeForbiddenError`](./src/meetkai_mka1/errors/getorgmeforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyForbiddenError`](./src/meetkai_mka1/errors/getssopolicyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyForbiddenError`](./src/meetkai_mka1/errors/updatessopolicyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDForbiddenError`](./src/meetkai_mka1/errors/getorgbyidforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationForbiddenError`](./src/meetkai_mka1/errors/updateorganizationforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaForbiddenError`](./src/meetkai_mka1/errors/getorgquotaforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaForbiddenError`](./src/meetkai_mka1/errors/updateorgquotaforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitForbiddenError`](./src/meetkai_mka1/errors/getorgratelimitforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitForbiddenError`](./src/meetkai_mka1/errors/updateorgratelimitforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesForbiddenError`](./src/meetkai_mka1/errors/getorginboundrulesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesForbiddenError`](./src/meetkai_mka1/errors/updateorginboundrulesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByForbiddenError`](./src/meetkai_mka1/errors/getorgservicedbyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByForbiddenError`](./src/meetkai_mka1/errors/updateorgservicedbyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessForbiddenError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateTeamForbiddenError`](./src/meetkai_mka1/errors/createteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListTeamsForbiddenError`](./src/meetkai_mka1/errors/listteamsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetTeamForbiddenError`](./src/meetkai_mka1/errors/getteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamForbiddenError`](./src/meetkai_mka1/errors/updateteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamForbiddenError`](./src/meetkai_mka1/errors/deleteteamforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberForbiddenError`](./src/meetkai_mka1/errors/addteammemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersForbiddenError`](./src/meetkai_mka1/errors/listteammembersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberForbiddenError`](./src/meetkai_mka1/errors/updateteammemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberForbiddenError`](./src/meetkai_mka1/errors/removeteammemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupForbiddenError`](./src/meetkai_mka1/errors/attachteamgroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsForbiddenError`](./src/meetkai_mka1/errors/listteamgroupsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupForbiddenError`](./src/meetkai_mka1/errors/detachteamgroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/createscopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysForbiddenError`](./src/meetkai_mka1/errors/listscopedapikeysforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/updatescopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/regeneratescopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyForbiddenError`](./src/meetkai_mka1/errors/deletescopedapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenForbiddenError`](./src/meetkai_mka1/errors/exchangeapikeytokenforbiddenerror.py): `inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateGroupForbiddenError`](./src/meetkai_mka1/errors/creategroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListGroupsForbiddenError`](./src/meetkai_mka1/errors/listgroupsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetGroupForbiddenError`](./src/meetkai_mka1/errors/getgroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupForbiddenError`](./src/meetkai_mka1/errors/updategroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupForbiddenError`](./src/meetkai_mka1/errors/deletegroupforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserForbiddenError`](./src/meetkai_mka1/errors/addgroupuserforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersForbiddenError`](./src/meetkai_mka1/errors/listgroupusersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserForbiddenError`](./src/meetkai_mka1/errors/removegroupuserforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountForbiddenError`](./src/meetkai_mka1/errors/createserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsForbiddenError`](./src/meetkai_mka1/errors/listserviceaccountsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountForbiddenError`](./src/meetkai_mka1/errors/updateserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountForbiddenError`](./src/meetkai_mka1/errors/getserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountForbiddenError`](./src/meetkai_mka1/errors/deleteserviceaccountforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysForbiddenError`](./src/meetkai_mka1/errors/listserviceaccountapikeysforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyForbiddenError`](./src/meetkai_mka1/errors/updateserviceaccountapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyForbiddenError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyForbiddenError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeyforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsForbiddenError`](./src/meetkai_mka1/errors/listorgappsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppForbiddenError`](./src/meetkai_mka1/errors/registerorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppForbiddenError`](./src/meetkai_mka1/errors/getorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppForbiddenError`](./src/meetkai_mka1/errors/updateorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppForbiddenError`](./src/meetkai_mka1/errors/deleteorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppForbiddenError`](./src/meetkai_mka1/errors/submitorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretForbiddenError`](./src/meetkai_mka1/errors/rotateorgappsecretforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogForbiddenError`](./src/meetkai_mka1/errors/listorgappcatalogforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsForbiddenError`](./src/meetkai_mka1/errors/listorgappsubscriptionsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppForbiddenError`](./src/meetkai_mka1/errors/addorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppForbiddenError`](./src/meetkai_mka1/errors/removeorgappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteForbiddenError`](./src/meetkai_mka1/errors/createclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesForbiddenError`](./src/meetkai_mka1/errors/listclusterinvitesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteForbiddenError`](./src/meetkai_mka1/errors/updateclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteForbiddenError`](./src/meetkai_mka1/errors/revokeclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgForbiddenError`](./src/meetkai_mka1/errors/createclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsForbiddenError`](./src/meetkai_mka1/errors/listclusterorgsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgForbiddenError`](./src/meetkai_mka1/errors/getclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgForbiddenError`](./src/meetkai_mka1/errors/deleteclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberForbiddenError`](./src/meetkai_mka1/errors/addclusterorgmemberforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersForbiddenError`](./src/meetkai_mka1/errors/inviteclusterorgmembersforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgForbiddenError`](./src/meetkai_mka1/errors/suspendclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgForbiddenError`](./src/meetkai_mka1/errors/unsuspendclusterorgforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/requestownerkeyrecoveryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesForbiddenError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/getownerkeyrecoveryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/approveownerkeyrecoveryforbiddenerror.py): `requester_cannot_approve`, `approver_too_new`, `invalid_token` (the link was sent to another admin), `untrusted_origin`, or `forbidden`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryForbiddenError`](./src/meetkai_mka1/errors/rejectownerkeyrecoveryforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsForbiddenError`](./src/meetkai_mka1/errors/listclusterappsforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppForbiddenError`](./src/meetkai_mka1/errors/getclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppForbiddenError`](./src/meetkai_mka1/errors/approveclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppForbiddenError`](./src/meetkai_mka1/errors/rejectclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppForbiddenError`](./src/meetkai_mka1/errors/suspendclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppForbiddenError`](./src/meetkai_mka1/errors/unsuspendclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppForbiddenError`](./src/meetkai_mka1/errors/deleteclusterappforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoForbiddenError`](./src/meetkai_mka1/errors/getclusterinviteinfoforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteForbiddenError`](./src/meetkai_mka1/errors/acceptclusterinviteforbiddenerror.py): Forbidden. An `mk-` key presented from a source address outside the organization's inbound IP rules gets `{"message":"inbound_ip_denied","code":"inbound_ip_denied"}`. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetMemberModelAccessForbiddenError`](./src/meetkai_mka1/errors/getmembermodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 703 methods.*
+* [`SetMemberModelAccessForbiddenError`](./src/meetkai_mka1/errors/setmembermodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetTeamModelAccessForbiddenError`](./src/meetkai_mka1/errors/getteammodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 703 methods.*
+* [`SetTeamModelAccessForbiddenError`](./src/meetkai_mka1/errors/setteammodelaccessforbiddenerror.py): Organization admin required. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetJwtFromKeyForbiddenError`](./src/meetkai_mka1/errors/getjwtfromkeyforbiddenerror.py): `inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Status code `403`. Applicable to 1 of 703 methods.*
+* [`GetFileContentNotFoundError`](./src/meetkai_mka1/errors/getfilecontentnotfounderror.py): File not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberNotFoundError`](./src/meetkai_mka1/errors/addorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersNotFoundError`](./src/meetkai_mka1/errors/listorgmembersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryNotFoundError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberNotFoundError`](./src/meetkai_mka1/errors/inviteorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberNotFoundError`](./src/meetkai_mka1/errors/updateorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberNotFoundError`](./src/meetkai_mka1/errors/removeorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesNotFoundError`](./src/meetkai_mka1/errors/listorgrolesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleNotFoundError`](./src/meetkai_mka1/errors/createorgrolenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleNotFoundError`](./src/meetkai_mka1/errors/updateorgrolenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleNotFoundError`](./src/meetkai_mka1/errors/deleteorgrolenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesNotFoundError`](./src/meetkai_mka1/errors/setorgmemberrolesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeNotFoundError`](./src/meetkai_mka1/errors/getorgmenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyNotFoundError`](./src/meetkai_mka1/errors/getssopolicynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyNotFoundError`](./src/meetkai_mka1/errors/updatessopolicynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDNotFoundError`](./src/meetkai_mka1/errors/getorgbyidnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationNotFoundError`](./src/meetkai_mka1/errors/updateorganizationnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaNotFoundError`](./src/meetkai_mka1/errors/getorgquotanotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaNotFoundError`](./src/meetkai_mka1/errors/updateorgquotanotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitNotFoundError`](./src/meetkai_mka1/errors/getorgratelimitnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitNotFoundError`](./src/meetkai_mka1/errors/updateorgratelimitnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesNotFoundError`](./src/meetkai_mka1/errors/getorginboundrulesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesNotFoundError`](./src/meetkai_mka1/errors/updateorginboundrulesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByNotFoundError`](./src/meetkai_mka1/errors/getorgservicedbynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByNotFoundError`](./src/meetkai_mka1/errors/updateorgservicedbynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessNotFoundError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateTeamNotFoundError`](./src/meetkai_mka1/errors/createteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListTeamsNotFoundError`](./src/meetkai_mka1/errors/listteamsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetTeamNotFoundError`](./src/meetkai_mka1/errors/getteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamNotFoundError`](./src/meetkai_mka1/errors/updateteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamNotFoundError`](./src/meetkai_mka1/errors/deleteteamnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberNotFoundError`](./src/meetkai_mka1/errors/addteammembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersNotFoundError`](./src/meetkai_mka1/errors/listteammembersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberNotFoundError`](./src/meetkai_mka1/errors/updateteammembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberNotFoundError`](./src/meetkai_mka1/errors/removeteammembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupNotFoundError`](./src/meetkai_mka1/errors/attachteamgroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsNotFoundError`](./src/meetkai_mka1/errors/listteamgroupsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupNotFoundError`](./src/meetkai_mka1/errors/detachteamgroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/createscopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysNotFoundError`](./src/meetkai_mka1/errors/listscopedapikeysnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/updatescopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/regeneratescopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyNotFoundError`](./src/meetkai_mka1/errors/deletescopedapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenNotFoundError`](./src/meetkai_mka1/errors/exchangeapikeytokennotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateGroupNotFoundError`](./src/meetkai_mka1/errors/creategroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListGroupsNotFoundError`](./src/meetkai_mka1/errors/listgroupsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetGroupNotFoundError`](./src/meetkai_mka1/errors/getgroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupNotFoundError`](./src/meetkai_mka1/errors/updategroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupNotFoundError`](./src/meetkai_mka1/errors/deletegroupnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserNotFoundError`](./src/meetkai_mka1/errors/addgroupusernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersNotFoundError`](./src/meetkai_mka1/errors/listgroupusersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserNotFoundError`](./src/meetkai_mka1/errors/removegroupusernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountNotFoundError`](./src/meetkai_mka1/errors/createserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsNotFoundError`](./src/meetkai_mka1/errors/listserviceaccountsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountNotFoundError`](./src/meetkai_mka1/errors/updateserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountNotFoundError`](./src/meetkai_mka1/errors/getserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountNotFoundError`](./src/meetkai_mka1/errors/deleteserviceaccountnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysNotFoundError`](./src/meetkai_mka1/errors/listserviceaccountapikeysnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyNotFoundError`](./src/meetkai_mka1/errors/updateserviceaccountapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyNotFoundError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyNotFoundError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsNotFoundError`](./src/meetkai_mka1/errors/listorgappsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppNotFoundError`](./src/meetkai_mka1/errors/registerorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppNotFoundError`](./src/meetkai_mka1/errors/getorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppNotFoundError`](./src/meetkai_mka1/errors/updateorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppNotFoundError`](./src/meetkai_mka1/errors/deleteorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppNotFoundError`](./src/meetkai_mka1/errors/submitorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretNotFoundError`](./src/meetkai_mka1/errors/rotateorgappsecretnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogNotFoundError`](./src/meetkai_mka1/errors/listorgappcatalognotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsNotFoundError`](./src/meetkai_mka1/errors/listorgappsubscriptionsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppNotFoundError`](./src/meetkai_mka1/errors/addorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppNotFoundError`](./src/meetkai_mka1/errors/removeorgappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteNotFoundError`](./src/meetkai_mka1/errors/createclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesNotFoundError`](./src/meetkai_mka1/errors/listclusterinvitesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteNotFoundError`](./src/meetkai_mka1/errors/updateclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteNotFoundError`](./src/meetkai_mka1/errors/revokeclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgNotFoundError`](./src/meetkai_mka1/errors/createclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsNotFoundError`](./src/meetkai_mka1/errors/listclusterorgsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgNotFoundError`](./src/meetkai_mka1/errors/getclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgNotFoundError`](./src/meetkai_mka1/errors/deleteclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberNotFoundError`](./src/meetkai_mka1/errors/addclusterorgmembernotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersNotFoundError`](./src/meetkai_mka1/errors/inviteclusterorgmembersnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgNotFoundError`](./src/meetkai_mka1/errors/suspendclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgNotFoundError`](./src/meetkai_mka1/errors/unsuspendclusterorgnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/requestownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesNotFoundError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/getownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/approveownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryNotFoundError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverynotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsNotFoundError`](./src/meetkai_mka1/errors/listclusterappsnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppNotFoundError`](./src/meetkai_mka1/errors/getclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppNotFoundError`](./src/meetkai_mka1/errors/approveclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppNotFoundError`](./src/meetkai_mka1/errors/rejectclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppNotFoundError`](./src/meetkai_mka1/errors/suspendclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppNotFoundError`](./src/meetkai_mka1/errors/unsuspendclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppNotFoundError`](./src/meetkai_mka1/errors/deleteclusterappnotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoNotFoundError`](./src/meetkai_mka1/errors/getclusterinviteinfonotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteNotFoundError`](./src/meetkai_mka1/errors/acceptclusterinvitenotfounderror.py): Not found. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetMemberModelAccessNotFoundError`](./src/meetkai_mka1/errors/getmembermodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+* [`SetMemberModelAccessNotFoundError`](./src/meetkai_mka1/errors/setmembermodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+* [`GetTeamModelAccessNotFoundError`](./src/meetkai_mka1/errors/getteammodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+* [`SetTeamModelAccessNotFoundError`](./src/meetkai_mka1/errors/setteammodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberConflictError`](./src/meetkai_mka1/errors/addorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersConflictError`](./src/meetkai_mka1/errors/listorgmembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryConflictError`](./src/meetkai_mka1/errors/listorganizationinvitationhistoryconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberConflictError`](./src/meetkai_mka1/errors/inviteorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberConflictError`](./src/meetkai_mka1/errors/updateorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberConflictError`](./src/meetkai_mka1/errors/removeorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesConflictError`](./src/meetkai_mka1/errors/listorgrolesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleConflictError`](./src/meetkai_mka1/errors/createorgroleconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleConflictError`](./src/meetkai_mka1/errors/updateorgroleconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleConflictError`](./src/meetkai_mka1/errors/deleteorgroleconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesConflictError`](./src/meetkai_mka1/errors/setorgmemberrolesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeConflictError`](./src/meetkai_mka1/errors/getorgmeconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyConflictError`](./src/meetkai_mka1/errors/getssopolicyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyConflictError`](./src/meetkai_mka1/errors/updatessopolicyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDConflictError`](./src/meetkai_mka1/errors/getorgbyidconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationConflictError`](./src/meetkai_mka1/errors/updateorganizationconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaConflictError`](./src/meetkai_mka1/errors/getorgquotaconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaConflictError`](./src/meetkai_mka1/errors/updateorgquotaconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitConflictError`](./src/meetkai_mka1/errors/getorgratelimitconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitConflictError`](./src/meetkai_mka1/errors/updateorgratelimitconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesConflictError`](./src/meetkai_mka1/errors/getorginboundrulesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesConflictError`](./src/meetkai_mka1/errors/updateorginboundrulesconflicterror.py): Conflict. `code: "inbound_rules_unavailable"` means enabling was refused because inbound rules are not enabled on this cluster; a disabled policy can still be saved. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByConflictError`](./src/meetkai_mka1/errors/getorgservicedbyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByConflictError`](./src/meetkai_mka1/errors/updateorgservicedbyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessConflictError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateTeamConflictError`](./src/meetkai_mka1/errors/createteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListTeamsConflictError`](./src/meetkai_mka1/errors/listteamsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetTeamConflictError`](./src/meetkai_mka1/errors/getteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamConflictError`](./src/meetkai_mka1/errors/updateteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamConflictError`](./src/meetkai_mka1/errors/deleteteamconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberConflictError`](./src/meetkai_mka1/errors/addteammemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersConflictError`](./src/meetkai_mka1/errors/listteammembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberConflictError`](./src/meetkai_mka1/errors/updateteammemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberConflictError`](./src/meetkai_mka1/errors/removeteammemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupConflictError`](./src/meetkai_mka1/errors/attachteamgroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsConflictError`](./src/meetkai_mka1/errors/listteamgroupsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupConflictError`](./src/meetkai_mka1/errors/detachteamgroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/createscopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysConflictError`](./src/meetkai_mka1/errors/listscopedapikeysconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/updatescopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/regeneratescopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyConflictError`](./src/meetkai_mka1/errors/deletescopedapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenConflictError`](./src/meetkai_mka1/errors/exchangeapikeytokenconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateGroupConflictError`](./src/meetkai_mka1/errors/creategroupconflicterror.py): `group_name_taken`: the organization already has a group with this name. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListGroupsConflictError`](./src/meetkai_mka1/errors/listgroupsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetGroupConflictError`](./src/meetkai_mka1/errors/getgroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupConflictError`](./src/meetkai_mka1/errors/updategroupconflicterror.py): `group_name_taken`: the organization already has a group with this name. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupConflictError`](./src/meetkai_mka1/errors/deletegroupconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserConflictError`](./src/meetkai_mka1/errors/addgroupuserconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersConflictError`](./src/meetkai_mka1/errors/listgroupusersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserConflictError`](./src/meetkai_mka1/errors/removegroupuserconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountConflictError`](./src/meetkai_mka1/errors/createserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsConflictError`](./src/meetkai_mka1/errors/listserviceaccountsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountConflictError`](./src/meetkai_mka1/errors/updateserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountConflictError`](./src/meetkai_mka1/errors/getserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountConflictError`](./src/meetkai_mka1/errors/deleteserviceaccountconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysConflictError`](./src/meetkai_mka1/errors/listserviceaccountapikeysconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyConflictError`](./src/meetkai_mka1/errors/updateserviceaccountapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyConflictError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyConflictError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeyconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsConflictError`](./src/meetkai_mka1/errors/listorgappsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppConflictError`](./src/meetkai_mka1/errors/registerorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. `code: "app_limit_reached"` means the organization already has the most apps it may register. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppConflictError`](./src/meetkai_mka1/errors/getorgappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppConflictError`](./src/meetkai_mka1/errors/updateorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppConflictError`](./src/meetkai_mka1/errors/deleteorgappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppConflictError`](./src/meetkai_mka1/errors/submitorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretConflictError`](./src/meetkai_mka1/errors/rotateorgappsecretconflicterror.py): Conflict. `code: "app_registration_unavailable"` means app registration is not enabled on this cluster. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogConflictError`](./src/meetkai_mka1/errors/listorgappcatalogconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsConflictError`](./src/meetkai_mka1/errors/listorgappsubscriptionsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppConflictError`](./src/meetkai_mka1/errors/addorgappconflicterror.py): Conflict. `code: "app_registration_unavailable"` means apps cannot be added on this cluster. `code: "own_app"` means the app belongs to this organization, whose members can already use it. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppConflictError`](./src/meetkai_mka1/errors/removeorgappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteConflictError`](./src/meetkai_mka1/errors/createclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesConflictError`](./src/meetkai_mka1/errors/listclusterinvitesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteConflictError`](./src/meetkai_mka1/errors/updateclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteConflictError`](./src/meetkai_mka1/errors/revokeclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgConflictError`](./src/meetkai_mka1/errors/createclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsConflictError`](./src/meetkai_mka1/errors/listclusterorgsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgConflictError`](./src/meetkai_mka1/errors/getclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgConflictError`](./src/meetkai_mka1/errors/deleteclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberConflictError`](./src/meetkai_mka1/errors/addclusterorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersConflictError`](./src/meetkai_mka1/errors/inviteclusterorgmembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgConflictError`](./src/meetkai_mka1/errors/suspendclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgConflictError`](./src/meetkai_mka1/errors/unsuspendclusterorgconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/requestownerkeyrecoveryconflicterror.py): `pending_exists` (with `requestId`): the org already has a pending request. `org_inactive`: the org is suspended or deleted. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesConflictError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/getownerkeyrecoveryconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/approveownerkeyrecoveryconflicterror.py): `not_pending`, `expired`, `org_inactive` or `target_invalid`, with the request. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryConflictError`](./src/meetkai_mka1/errors/rejectownerkeyrecoveryconflicterror.py): `not_pending` or `expired`, with the request. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsConflictError`](./src/meetkai_mka1/errors/listclusterappsconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppConflictError`](./src/meetkai_mka1/errors/getclusterappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppConflictError`](./src/meetkai_mka1/errors/approveclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppConflictError`](./src/meetkai_mka1/errors/rejectclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppConflictError`](./src/meetkai_mka1/errors/suspendclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppConflictError`](./src/meetkai_mka1/errors/unsuspendclusterappconflicterror.py): Conflict. `code: "invalid_app_status"` means the app's status does not allow this change. Status code `409`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppConflictError`](./src/meetkai_mka1/errors/deleteclusterappconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoConflictError`](./src/meetkai_mka1/errors/getclusterinviteinfoconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteConflictError`](./src/meetkai_mka1/errors/acceptclusterinviteconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberGoneError`](./src/meetkai_mka1/errors/addorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersGoneError`](./src/meetkai_mka1/errors/listorgmembersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryGoneError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberGoneError`](./src/meetkai_mka1/errors/inviteorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberGoneError`](./src/meetkai_mka1/errors/updateorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberGoneError`](./src/meetkai_mka1/errors/removeorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesGoneError`](./src/meetkai_mka1/errors/listorgrolesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleGoneError`](./src/meetkai_mka1/errors/createorgrolegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleGoneError`](./src/meetkai_mka1/errors/updateorgrolegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleGoneError`](./src/meetkai_mka1/errors/deleteorgrolegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesGoneError`](./src/meetkai_mka1/errors/setorgmemberrolesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeGoneError`](./src/meetkai_mka1/errors/getorgmegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyGoneError`](./src/meetkai_mka1/errors/getssopolicygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyGoneError`](./src/meetkai_mka1/errors/updatessopolicygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDGoneError`](./src/meetkai_mka1/errors/getorgbyidgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationGoneError`](./src/meetkai_mka1/errors/updateorganizationgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaGoneError`](./src/meetkai_mka1/errors/getorgquotagoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaGoneError`](./src/meetkai_mka1/errors/updateorgquotagoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitGoneError`](./src/meetkai_mka1/errors/getorgratelimitgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitGoneError`](./src/meetkai_mka1/errors/updateorgratelimitgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesGoneError`](./src/meetkai_mka1/errors/getorginboundrulesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesGoneError`](./src/meetkai_mka1/errors/updateorginboundrulesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByGoneError`](./src/meetkai_mka1/errors/getorgservicedbygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByGoneError`](./src/meetkai_mka1/errors/updateorgservicedbygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessGoneError`](./src/meetkai_mka1/errors/getnetworkpolicyaccessgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateTeamGoneError`](./src/meetkai_mka1/errors/createteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListTeamsGoneError`](./src/meetkai_mka1/errors/listteamsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetTeamGoneError`](./src/meetkai_mka1/errors/getteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamGoneError`](./src/meetkai_mka1/errors/updateteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamGoneError`](./src/meetkai_mka1/errors/deleteteamgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberGoneError`](./src/meetkai_mka1/errors/addteammembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersGoneError`](./src/meetkai_mka1/errors/listteammembersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberGoneError`](./src/meetkai_mka1/errors/updateteammembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberGoneError`](./src/meetkai_mka1/errors/removeteammembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupGoneError`](./src/meetkai_mka1/errors/attachteamgroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsGoneError`](./src/meetkai_mka1/errors/listteamgroupsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupGoneError`](./src/meetkai_mka1/errors/detachteamgroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/createscopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysGoneError`](./src/meetkai_mka1/errors/listscopedapikeysgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/updatescopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/regeneratescopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyGoneError`](./src/meetkai_mka1/errors/deletescopedapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenGoneError`](./src/meetkai_mka1/errors/exchangeapikeytokengoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateGroupGoneError`](./src/meetkai_mka1/errors/creategroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListGroupsGoneError`](./src/meetkai_mka1/errors/listgroupsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetGroupGoneError`](./src/meetkai_mka1/errors/getgroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupGoneError`](./src/meetkai_mka1/errors/updategroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupGoneError`](./src/meetkai_mka1/errors/deletegroupgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserGoneError`](./src/meetkai_mka1/errors/addgroupusergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersGoneError`](./src/meetkai_mka1/errors/listgroupusersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserGoneError`](./src/meetkai_mka1/errors/removegroupusergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountGoneError`](./src/meetkai_mka1/errors/createserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsGoneError`](./src/meetkai_mka1/errors/listserviceaccountsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountGoneError`](./src/meetkai_mka1/errors/updateserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountGoneError`](./src/meetkai_mka1/errors/getserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountGoneError`](./src/meetkai_mka1/errors/deleteserviceaccountgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysGoneError`](./src/meetkai_mka1/errors/listserviceaccountapikeysgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyGoneError`](./src/meetkai_mka1/errors/updateserviceaccountapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyGoneError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyGoneError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsGoneError`](./src/meetkai_mka1/errors/listorgappsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppGoneError`](./src/meetkai_mka1/errors/registerorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppGoneError`](./src/meetkai_mka1/errors/getorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppGoneError`](./src/meetkai_mka1/errors/updateorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppGoneError`](./src/meetkai_mka1/errors/deleteorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppGoneError`](./src/meetkai_mka1/errors/submitorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretGoneError`](./src/meetkai_mka1/errors/rotateorgappsecretgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogGoneError`](./src/meetkai_mka1/errors/listorgappcataloggoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsGoneError`](./src/meetkai_mka1/errors/listorgappsubscriptionsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppGoneError`](./src/meetkai_mka1/errors/addorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppGoneError`](./src/meetkai_mka1/errors/removeorgappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteGoneError`](./src/meetkai_mka1/errors/createclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesGoneError`](./src/meetkai_mka1/errors/listclusterinvitesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteGoneError`](./src/meetkai_mka1/errors/updateclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteGoneError`](./src/meetkai_mka1/errors/revokeclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgGoneError`](./src/meetkai_mka1/errors/createclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsGoneError`](./src/meetkai_mka1/errors/listclusterorgsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgGoneError`](./src/meetkai_mka1/errors/getclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgGoneError`](./src/meetkai_mka1/errors/deleteclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberGoneError`](./src/meetkai_mka1/errors/addclusterorgmembergoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersGoneError`](./src/meetkai_mka1/errors/inviteclusterorgmembersgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgGoneError`](./src/meetkai_mka1/errors/suspendclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgGoneError`](./src/meetkai_mka1/errors/unsuspendclusterorggoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/requestownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesGoneError`](./src/meetkai_mka1/errors/listownerkeyrecoveriesgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/getownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/approveownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryGoneError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverygoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsGoneError`](./src/meetkai_mka1/errors/listclusterappsgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppGoneError`](./src/meetkai_mka1/errors/getclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppGoneError`](./src/meetkai_mka1/errors/approveclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppGoneError`](./src/meetkai_mka1/errors/rejectclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppGoneError`](./src/meetkai_mka1/errors/suspendclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppGoneError`](./src/meetkai_mka1/errors/unsuspendclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppGoneError`](./src/meetkai_mka1/errors/deleteclusterappgoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoGoneError`](./src/meetkai_mka1/errors/getclusterinviteinfogoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteGoneError`](./src/meetkai_mka1/errors/acceptclusterinvitegoneerror.py): Gone. Status code `410`. Applicable to 1 of 703 methods.*
+* [`ExchangeSessionTokenRequestEntityTooLargeError`](./src/meetkai_mka1/errors/exchangesessiontokenrequestentitytoolargeerror.py): Request body exceeds the endpoint's 4 KiB limit. Status code `413`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationRequestEntityTooLargeError`](./src/meetkai_mka1/errors/updateorganizationrequestentitytoolargeerror.py): Request or merged metadata exceeds 64 KiB. Status code `413`. Applicable to 1 of 703 methods.*
+* [`ExchangeSessionTokenTooManyRequestsError`](./src/meetkai_mka1/errors/exchangesessiontokentoomanyrequestserror.py): Per-session or per-user mint rate exceeded. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AddOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/addorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOrgMembersTooManyRequestsError`](./src/meetkai_mka1/errors/listorgmemberstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOrganizationInvitationHistoryTooManyRequestsError`](./src/meetkai_mka1/errors/listorganizationinvitationhistorytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`InviteOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/inviteorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/removeorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOrgRolesTooManyRequestsError`](./src/meetkai_mka1/errors/listorgrolestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateOrgRoleTooManyRequestsError`](./src/meetkai_mka1/errors/createorgroletoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRoleTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgroletoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgRoleTooManyRequestsError`](./src/meetkai_mka1/errors/deleteorgroletoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`SetOrgMemberRolesTooManyRequestsError`](./src/meetkai_mka1/errors/setorgmemberrolestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgMeTooManyRequestsError`](./src/meetkai_mka1/errors/getorgmetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetSsoPolicyTooManyRequestsError`](./src/meetkai_mka1/errors/getssopolicytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateSsoPolicyTooManyRequestsError`](./src/meetkai_mka1/errors/updatessopolicytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDTooManyRequestsError`](./src/meetkai_mka1/errors/getorgbyidtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationTooManyRequestsError`](./src/meetkai_mka1/errors/updateorganizationtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgQuotaTooManyRequestsError`](./src/meetkai_mka1/errors/getorgquotatoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgQuotaTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgquotatoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgRateLimitTooManyRequestsError`](./src/meetkai_mka1/errors/getorgratelimittoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgRateLimitTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgratelimittoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgInboundRulesTooManyRequestsError`](./src/meetkai_mka1/errors/getorginboundrulestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgInboundRulesTooManyRequestsError`](./src/meetkai_mka1/errors/updateorginboundrulestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgServicedByTooManyRequestsError`](./src/meetkai_mka1/errors/getorgservicedbytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgServicedByTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgservicedbytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetNetworkPolicyAccessTooManyRequestsError`](./src/meetkai_mka1/errors/getnetworkpolicyaccesstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateTeamTooManyRequestsError`](./src/meetkai_mka1/errors/createteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListTeamsTooManyRequestsError`](./src/meetkai_mka1/errors/listteamstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetTeamTooManyRequestsError`](./src/meetkai_mka1/errors/getteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamTooManyRequestsError`](./src/meetkai_mka1/errors/updateteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteTeamTooManyRequestsError`](./src/meetkai_mka1/errors/deleteteamtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AddTeamMemberTooManyRequestsError`](./src/meetkai_mka1/errors/addteammembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListTeamMembersTooManyRequestsError`](./src/meetkai_mka1/errors/listteammemberstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateTeamMemberTooManyRequestsError`](./src/meetkai_mka1/errors/updateteammembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RemoveTeamMemberTooManyRequestsError`](./src/meetkai_mka1/errors/removeteammembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AttachTeamGroupTooManyRequestsError`](./src/meetkai_mka1/errors/attachteamgrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListTeamGroupsTooManyRequestsError`](./src/meetkai_mka1/errors/listteamgroupstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DetachTeamGroupTooManyRequestsError`](./src/meetkai_mka1/errors/detachteamgrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/createscopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListScopedAPIKeysTooManyRequestsError`](./src/meetkai_mka1/errors/listscopedapikeystoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/updatescopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RegenerateScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/regeneratescopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteScopedAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/deletescopedapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ExchangeAPIKeyTokenTooManyRequestsError`](./src/meetkai_mka1/errors/exchangeapikeytokentoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateGroupTooManyRequestsError`](./src/meetkai_mka1/errors/creategrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListGroupsTooManyRequestsError`](./src/meetkai_mka1/errors/listgroupstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetGroupTooManyRequestsError`](./src/meetkai_mka1/errors/getgrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateGroupTooManyRequestsError`](./src/meetkai_mka1/errors/updategrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteGroupTooManyRequestsError`](./src/meetkai_mka1/errors/deletegrouptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AddGroupUserTooManyRequestsError`](./src/meetkai_mka1/errors/addgroupusertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListGroupUsersTooManyRequestsError`](./src/meetkai_mka1/errors/listgroupuserstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RemoveGroupUserTooManyRequestsError`](./src/meetkai_mka1/errors/removegroupusertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/createserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountsTooManyRequestsError`](./src/meetkai_mka1/errors/listserviceaccountstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/updateserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/getserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountTooManyRequestsError`](./src/meetkai_mka1/errors/deleteserviceaccounttoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListServiceAccountAPIKeysTooManyRequestsError`](./src/meetkai_mka1/errors/listserviceaccountapikeystoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateServiceAccountAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/updateserviceaccountapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteServiceAccountAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/deleteserviceaccountapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RegenerateServiceAccountAPIKeyTooManyRequestsError`](./src/meetkai_mka1/errors/regenerateserviceaccountapikeytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppsTooManyRequestsError`](./src/meetkai_mka1/errors/listorgappstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RegisterOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/registerorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/getorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/updateorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/deleteorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`SubmitOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/submitorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RotateOrgAppSecretTooManyRequestsError`](./src/meetkai_mka1/errors/rotateorgappsecrettoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppCatalogTooManyRequestsError`](./src/meetkai_mka1/errors/listorgappcatalogtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOrgAppSubscriptionsTooManyRequestsError`](./src/meetkai_mka1/errors/listorgappsubscriptionstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AddOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/addorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RemoveOrgAppTooManyRequestsError`](./src/meetkai_mka1/errors/removeorgapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/createclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListClusterInvitesTooManyRequestsError`](./src/meetkai_mka1/errors/listclusterinvitestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UpdateClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/updateclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RevokeClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/revokeclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/createclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListClusterOrgsTooManyRequestsError`](./src/meetkai_mka1/errors/listclusterorgstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/getclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/deleteclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AddClusterOrgMemberTooManyRequestsError`](./src/meetkai_mka1/errors/addclusterorgmembertoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`InviteClusterOrgMembersTooManyRequestsError`](./src/meetkai_mka1/errors/inviteclusterorgmemberstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/suspendclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterOrgTooManyRequestsError`](./src/meetkai_mka1/errors/unsuspendclusterorgtoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RequestOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/requestownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListOwnerKeyRecoveriesTooManyRequestsError`](./src/meetkai_mka1/errors/listownerkeyrecoveriestoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/getownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ApproveOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/approveownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RejectOwnerKeyRecoveryTooManyRequestsError`](./src/meetkai_mka1/errors/rejectownerkeyrecoverytoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ListClusterAppsTooManyRequestsError`](./src/meetkai_mka1/errors/listclusterappstoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/getclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ApproveClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/approveclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`RejectClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/rejectclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`SuspendClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/suspendclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`UnsuspendClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/unsuspendclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`DeleteClusterAppTooManyRequestsError`](./src/meetkai_mka1/errors/deleteclusterapptoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`GetClusterInviteInfoTooManyRequestsError`](./src/meetkai_mka1/errors/getclusterinviteinfotoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteTooManyRequestsError`](./src/meetkai_mka1/errors/acceptclusterinvitetoomanyrequestserror.py): Rate limited. Status code `429`. Applicable to 1 of 703 methods.*
+* [`ExchangeSessionTokenInternalServerError`](./src/meetkai_mka1/errors/exchangesessiontokeninternalservererror.py): Internal server error. Status code `500`. Applicable to 1 of 703 methods.*
+* [`GetFileContentInternalServerError`](./src/meetkai_mka1/errors/getfilecontentinternalservererror.py): Internal server error. Status code `500`. Applicable to 1 of 703 methods.*
+* [`GetOrgByIDInternalServerError`](./src/meetkai_mka1/errors/getorgbyidinternalservererror.py): Stored organization metadata is invalid. Status code `500`. Applicable to 1 of 703 methods.*
+* [`UpdateOrganizationInternalServerError`](./src/meetkai_mka1/errors/updateorganizationinternalservererror.py): Stored organization metadata is invalid. Status code `500`. Applicable to 1 of 703 methods.*
+* [`GetJwtFromKeyInternalServerError`](./src/meetkai_mka1/errors/getjwtfromkeyinternalservererror.py): Internal server error. Status code `500`. Applicable to 1 of 703 methods.*
+* [`CreateClusterOrgServiceUnavailableError`](./src/meetkai_mka1/errors/createclusterorgserviceunavailableerror.py): Default guardrails could not be confirmed; no organization was created. Status code `503`. Applicable to 1 of 703 methods.*
+* [`AcceptClusterInviteServiceUnavailableError`](./src/meetkai_mka1/errors/acceptclusterinviteserviceunavailableerror.py): The invitation spend limit could not be confirmed. The organization and invitation claim were rolled back; retry acceptance. Status code `503`. Applicable to 1 of 703 methods.*
 * [`ResponseValidationError`](./src/meetkai_mka1/errors/responsevalidationerror.py): Type mismatch between the response data and the expected Pydantic model. Provides access to the Pydantic validation error via the `cause` attribute.
 
 </details>

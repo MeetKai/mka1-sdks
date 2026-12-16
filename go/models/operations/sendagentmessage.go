@@ -38,16 +38,16 @@ func (b *Block) GetAdditionalProperties() map[string]any {
 }
 
 type SendAgentMessageRequestBody struct {
-	// slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
+	// slack:<channel ID> to start a new thread, telegram:<chat ID> to message an allowed Telegram chat, telegram/slack/channel:<label> to send a one-off message to a linked personal channel without moving the active channel, or reply to post now into the chat (Slack or Telegram) of the message the running agent is answering.
 	Target string `json:"target"`
 	// With target reply: the chat message being answered. Only the run answering it, as the identity it runs as, may reply, and only while it runs (404 otherwise, 409 once the run has finished).
 	ConnectorEventID *string `json:"connector_event_id,omitzero"`
 	// The message, in Markdown.
 	Text string `json:"text"`
-	// Which Slack connector to post with, when the agent has more than one.
+	// Which connector to post with, when the agent has more than one for that provider.
 	ConnectorID    *string `json:"connector_id,omitzero"`
 	IdempotencyKey *string `json:"idempotency_key,omitzero"`
-	// Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
+	// Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). Supported on Slack targets only.
 	Blocks []Block `json:"blocks,omitzero"`
 }
 

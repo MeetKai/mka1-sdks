@@ -158,6 +158,7 @@ func main() {
 * [CreateAgentConnector](docs/sdks/agentconnectors/README.md#createagentconnector) - Create a connector
 * [SetupWhatsAppAppWebhook](docs/sdks/agentconnectors/README.md#setupwhatsappappwebhook) - Set up a WhatsApp app webhook (Beta)
 * [SendAgentMessage](docs/sdks/agentconnectors/README.md#sendagentmessage) - Post a message to a chat channel
+* [MoveAgentConversation](docs/sdks/agentconnectors/README.md#moveagentconversation) - Move active personal conversation channel
 * [ReactToAgentChatMessage](docs/sdks/agentconnectors/README.md#reacttoagentchatmessage) - React to the chat message being answered
 * [GetAgentConnector](docs/sdks/agentconnectors/README.md#getagentconnector) - Retrieve a connector
 * [UpdateAgentConnectorAccess](docs/sdks/agentconnectors/README.md#updateagentconnectoraccess) - Change who a connector answers

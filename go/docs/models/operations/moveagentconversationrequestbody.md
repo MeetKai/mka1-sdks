@@ -1,0 +1,9 @@
+# MoveAgentConversationRequestBody
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `Target`                                                                                              | `string`                                                                                              | :heavy_check_mark:                                                                                    | Target linked channel selector: telegram, slack, or channel:<label>.                                  |
+| `ConnectorEventID`                                                                                    | `*string`                                                                                             | :heavy_minus_sign:                                                                                    | Optional chat message being answered so the current turn delivers its final reply to the new channel. |

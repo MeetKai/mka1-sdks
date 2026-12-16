@@ -10,6 +10,7 @@ export * from "./agentConnectorsCreateAgentConnector.js";
 export * from "./agentConnectorsDeleteAgentConnector.js";
 export * from "./agentConnectorsGetAgentConnector.js";
 export * from "./agentConnectorsListAgentConnectors.js";
+export * from "./agentConnectorsMoveAgentConversation.js";
 export * from "./agentConnectorsReactToAgentChatMessage.js";
 export * from "./agentConnectorsSendAgentMessage.js";
 export * from "./agentConnectorsSetupWhatsAppAppWebhook.js";

@@ -18,6 +18,7 @@ import { tool$agentConnectorsCreateAgentConnector } from "./tools/agentConnector
 import { tool$agentConnectorsDeleteAgentConnector } from "./tools/agentConnectorsDeleteAgentConnector.js";
 import { tool$agentConnectorsGetAgentConnector } from "./tools/agentConnectorsGetAgentConnector.js";
 import { tool$agentConnectorsListAgentConnectors } from "./tools/agentConnectorsListAgentConnectors.js";
+import { tool$agentConnectorsMoveAgentConversation } from "./tools/agentConnectorsMoveAgentConversation.js";
 import { tool$agentConnectorsReactToAgentChatMessage } from "./tools/agentConnectorsReactToAgentChatMessage.js";
 import { tool$agentConnectorsSendAgentMessage } from "./tools/agentConnectorsSendAgentMessage.js";
 import { tool$agentConnectorsSetupWhatsAppAppWebhook } from "./tools/agentConnectorsSetupWhatsAppAppWebhook.js";
@@ -675,7 +676,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.70.14",
+    version: "0.70.15",
   });
 
   const client = new SDKCore({
@@ -779,6 +780,7 @@ export function createMCPServer(deps: {
   tool(tool$agentConnectorsCreateAgentConnector);
   tool(tool$agentConnectorsSetupWhatsAppAppWebhook);
   tool(tool$agentConnectorsSendAgentMessage);
+  tool(tool$agentConnectorsMoveAgentConversation);
   tool(tool$agentConnectorsReactToAgentChatMessage);
   tool(tool$agentConnectorsGetAgentConnector);
   tool(tool$agentConnectorsUpdateAgentConnectorAccess);

@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.14.15 — 2026-12-16
+### Other changes
+* `Sdk.AgentConnectors.MoveAgentConversation()`: Added
+* `Sdk.AgentSchedules.ListAgentSchedules()`: `response.Data[].DeliverToChannel` Added
+* `Sdk.AgentSchedules.CreateAgentSchedule()`:
+  * `request.Body.DeliverToChannel` Added
+  * `response.DeliverToChannel` Added
+* `Sdk.AgentSchedules.GetAgentSchedule()`: `response.DeliverToChannel` Added
+* `Sdk.AgentSchedules.UpdateAgentSchedule()`: `response.DeliverToChannel` Added
+* `Sdk.AgentSchedules.PauseAgentSchedule()`: `response.DeliverToChannel` Added
+* `Sdk.AgentSchedules.ResumeAgentSchedule()`: `response.DeliverToChannel` Added
+
 ## v0.14.14 — 2026-12-16
 No SDK method changes.
 

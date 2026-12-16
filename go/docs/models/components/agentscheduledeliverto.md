@@ -1,6 +1,6 @@
 # AgentScheduleDeliverTo
 
-chat when each run replies in a Telegram chat; null when it only starts a run.
+chat when each run replies in a chat or linked personal channel; null when it only starts a run.
 
 ## Example Usage
 

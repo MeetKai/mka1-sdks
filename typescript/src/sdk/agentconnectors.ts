@@ -7,6 +7,7 @@ import { agentConnectorsCreateAgentConnector } from "../funcs/agentConnectorsCre
 import { agentConnectorsDeleteAgentConnector } from "../funcs/agentConnectorsDeleteAgentConnector.js";
 import { agentConnectorsGetAgentConnector } from "../funcs/agentConnectorsGetAgentConnector.js";
 import { agentConnectorsListAgentConnectors } from "../funcs/agentConnectorsListAgentConnectors.js";
+import { agentConnectorsMoveAgentConversation } from "../funcs/agentConnectorsMoveAgentConversation.js";
 import { agentConnectorsReactToAgentChatMessage } from "../funcs/agentConnectorsReactToAgentChatMessage.js";
 import { agentConnectorsSendAgentMessage } from "../funcs/agentConnectorsSendAgentMessage.js";
 import { agentConnectorsSetupWhatsAppAppWebhook } from "../funcs/agentConnectorsSetupWhatsAppAppWebhook.js";
@@ -72,13 +73,30 @@ export class AgentConnectors extends ClientSDK {
    * Post a message to a chat channel
    *
    * @remarks
-   * Posts a new message, not a reply, to a Slack channel the agent's Slack bot is in. The post starts a thread whose conversation already holds the post, so a reply in that thread reaches the agent, without a mention, with the context of what it said. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.
+   * Posts a message to a Slack channel (`slack:<channel ID>` starts a new thread), a Telegram chat (`telegram:<chat ID>`), a linked personal channel (`telegram`, `slack`, `channel:<label>`), or as an interim `reply` to the chat message being answered. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.
    */
   async sendAgentMessage(
     request: operations.SendAgentMessageRequest,
     options?: RequestOptions,
   ): Promise<components.AgentMessage> {
     return unwrapAsync(agentConnectorsSendAgentMessage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Move active personal conversation channel
+   *
+   * @remarks
+   * Switches the active channel of the caller's linked personal conversation to another linked channel (`telegram`, `slack`, or `channel:<label>`). When called with connector_event_id during an active turn, the turn's final reply and subsequent follow-ups route to the new channel.
+   */
+  async moveAgentConversation(
+    request: operations.MoveAgentConversationRequest,
+    options?: RequestOptions,
+  ): Promise<operations.MoveAgentConversationResponseBody> {
+    return unwrapAsync(agentConnectorsMoveAgentConversation(
       this,
       request,
       options,

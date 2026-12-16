@@ -35,13 +35,13 @@ export const AgentScheduleStatus = {
 export type AgentScheduleStatus = ClosedEnum<typeof AgentScheduleStatus>;
 
 /**
- * chat when each run replies in a Telegram chat; null when it only starts a run.
+ * chat when each run replies in a chat or linked personal channel; null when it only starts a run.
  */
 export const DeliverTo = {
   Chat: "chat",
 } as const;
 /**
- * chat when each run replies in a Telegram chat; null when it only starts a run.
+ * chat when each run replies in a chat or linked personal channel; null when it only starts a run.
  */
 export type DeliverTo = ClosedEnum<typeof DeliverTo>;
 
@@ -61,9 +61,13 @@ export type AgentSchedule = {
   contextManagement: Array<AgentCompactionContextManagement> | null;
   metadata: { [k: string]: string } | null;
   /**
-   * chat when each run replies in a Telegram chat; null when it only starts a run.
+   * chat when each run replies in a chat or linked personal channel; null when it only starts a run.
    */
   deliverTo: DeliverTo | null;
+  /**
+   * Linked channel label when pinned to a specific personal channel; omitted otherwise.
+   */
+  deliverToChannel?: string | null | undefined;
   temporalScheduleId: string | null;
   lastRunAt: Date | null;
   lastRunId: string | null;
@@ -135,6 +139,7 @@ export const AgentSchedule$inboundSchema: z.ZodType<
     ),
     metadata: z.nullable(z.record(z.string())),
     deliver_to: z.nullable(DeliverTo$inboundSchema),
+    deliver_to_channel: z.nullable(z.string()).optional(),
     temporal_schedule_id: z.nullable(z.string()),
     last_run_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
@@ -162,6 +167,7 @@ export const AgentSchedule$inboundSchema: z.ZodType<
       "previous_response_id": "previousResponseId",
       "context_management": "contextManagement",
       "deliver_to": "deliverTo",
+      "deliver_to_channel": "deliverToChannel",
       "temporal_schedule_id": "temporalScheduleId",
       "last_run_at": "lastRunAt",
       "last_run_id": "lastRunId",
@@ -189,6 +195,7 @@ export type AgentSchedule$Outbound = {
   context_management: Array<AgentCompactionContextManagement$Outbound> | null;
   metadata: { [k: string]: string } | null;
   deliver_to: string | null;
+  deliver_to_channel?: string | null | undefined;
   temporal_schedule_id: string | null;
   last_run_at: string | null;
   last_run_id: string | null;
@@ -223,6 +230,7 @@ export const AgentSchedule$outboundSchema: z.ZodType<
     ),
     metadata: z.nullable(z.record(z.string())),
     deliverTo: z.nullable(DeliverTo$outboundSchema),
+    deliverToChannel: z.nullable(z.string()).optional(),
     temporalScheduleId: z.nullable(z.string()),
     lastRunAt: z.nullable(z.date().transform(v => v.toISOString())),
     lastRunId: z.nullable(z.string()),
@@ -240,6 +248,7 @@ export const AgentSchedule$outboundSchema: z.ZodType<
       previousResponseId: "previous_response_id",
       contextManagement: "context_management",
       deliverTo: "deliver_to",
+      deliverToChannel: "deliver_to_channel",
       temporalScheduleId: "temporal_schedule_id",
       lastRunAt: "last_run_at",
       lastRunId: "last_run_id",

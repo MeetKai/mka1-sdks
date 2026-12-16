@@ -135,7 +135,7 @@ func (u CreateAgentScheduleRequestInputUnion) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type CreateAgentScheduleRequestInputUnion: all fields are null")
 }
 
-// CreateAgentScheduleRequestDeliverTo - chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+// CreateAgentScheduleRequestDeliverTo - chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
 type CreateAgentScheduleRequestDeliverTo string
 
 const (
@@ -176,8 +176,10 @@ type CreateAgentScheduleRequest struct {
 	// Context management strategies to apply during agent-run response generation. Supports compaction, which summarizes older conversation history when the context exceeds a token threshold.
 	ContextManagement []AgentCompactionContextManagement `json:"context_management,omitzero"`
 	Metadata          map[string]string                  `json:"metadata,omitzero"`
-	// chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+	// chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
 	DeliverTo *CreateAgentScheduleRequestDeliverTo `json:"deliver_to,omitzero"`
+	// Optional linked channel selector (telegram, slack, or channel:<label>) pinning delivery to a specific linked personal channel when deliver_to is chat.
+	DeliverToChannel *string `json:"deliver_to_channel,omitzero"`
 }
 
 func (c CreateAgentScheduleRequest) MarshalJSON() ([]byte, error) {
@@ -257,4 +259,11 @@ func (c *CreateAgentScheduleRequest) GetDeliverTo() *CreateAgentScheduleRequestD
 		return nil
 	}
 	return c.DeliverTo
+}
+
+func (c *CreateAgentScheduleRequest) GetDeliverToChannel() *string {
+	if c == nil {
+		return nil
+	}
+	return c.DeliverToChannel
 }

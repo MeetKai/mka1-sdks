@@ -17,7 +17,7 @@ namespace MeetKai.MKA1.Types.Requests
     public class SendAgentMessageRequestBody
     {
         /// <summary>
-        /// slack:&lt;channel ID&gt;, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
+        /// slack:&lt;channel ID&gt; to start a new thread, telegram:&lt;chat ID&gt; to message an allowed Telegram chat, telegram/slack/channel:&lt;label&gt; to send a one-off message to a linked personal channel without moving the active channel, or reply to post now into the chat (Slack or Telegram) of the message the running agent is answering.
         /// </summary>
         [JsonProperty("target")]
         public string Target { get; set; } = default!;
@@ -35,7 +35,7 @@ namespace MeetKai.MKA1.Types.Requests
         public string Text { get; set; } = default!;
 
         /// <summary>
-        /// Which Slack connector to post with, when the agent has more than one.
+        /// Which connector to post with, when the agent has more than one for that provider.
         /// </summary>
         [JsonProperty("connector_id")]
         public string? ConnectorId { get; set; }
@@ -44,7 +44,7 @@ namespace MeetKai.MKA1.Types.Requests
         public string? IdempotencyKey { get; set; }
 
         /// <summary>
-        /// Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
+        /// Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). Supported on Slack targets only.
         /// </summary>
         [JsonProperty("blocks")]
         public List<Block>? Blocks { get; set; }

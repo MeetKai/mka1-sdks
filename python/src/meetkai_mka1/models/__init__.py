@@ -5666,6 +5666,15 @@ if TYPE_CHECKING:
         ModifyVectorStoreRequestTypedDict,
     )
     from .moveaction import MoveAction, MoveActionTypedDict
+    from .moveagentconversationop import (
+        MoveAgentConversationObject,
+        MoveAgentConversationRequest,
+        MoveAgentConversationRequestBody,
+        MoveAgentConversationRequestBodyTypedDict,
+        MoveAgentConversationRequestTypedDict,
+        MoveAgentConversationResponse,
+        MoveAgentConversationResponseTypedDict,
+    )
     from .networkaccess import NetworkAccess
     from .openaichatcompletion import (
         OpenAIChatCompletion,
@@ -13035,6 +13044,13 @@ __all__ = [
     "ModifyVectorStoreRequestTypedDict",
     "MoveAction",
     "MoveActionTypedDict",
+    "MoveAgentConversationObject",
+    "MoveAgentConversationRequest",
+    "MoveAgentConversationRequestBody",
+    "MoveAgentConversationRequestBodyTypedDict",
+    "MoveAgentConversationRequestTypedDict",
+    "MoveAgentConversationResponse",
+    "MoveAgentConversationResponseTypedDict",
     "MyRole",
     "NetworkAccess",
     "NotFoundError",
@@ -19733,6 +19749,13 @@ _dynamic_imports: dict[str, str] = {
     "ModifyVectorStoreRequestTypedDict": ".modifyvectorstorerequest",
     "MoveAction": ".moveaction",
     "MoveActionTypedDict": ".moveaction",
+    "MoveAgentConversationObject": ".moveagentconversationop",
+    "MoveAgentConversationRequest": ".moveagentconversationop",
+    "MoveAgentConversationRequestBody": ".moveagentconversationop",
+    "MoveAgentConversationRequestBodyTypedDict": ".moveagentconversationop",
+    "MoveAgentConversationRequestTypedDict": ".moveagentconversationop",
+    "MoveAgentConversationResponse": ".moveagentconversationop",
+    "MoveAgentConversationResponseTypedDict": ".moveagentconversationop",
     "NetworkAccess": ".networkaccess",
     "OpenAIChatCompletion": ".openaichatcompletion",
     "OpenAIChatCompletionCompletionTokensDetails": ".openaichatcompletion",

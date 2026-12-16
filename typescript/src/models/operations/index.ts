@@ -512,6 +512,7 @@ export * from "./listvectorstores.js";
 export * from "./livekittoken.js";
 export * from "./measureevalsuitetokens.js";
 export * from "./modifyvectorstore.js";
+export * from "./moveagentconversation.js";
 export * from "./patchrepo.js";
 export * from "./pauseagentschedule.js";
 export * from "./pausefinetuningjob.js";

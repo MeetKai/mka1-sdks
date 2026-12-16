@@ -79,7 +79,7 @@ CreateAgentScheduleRequestInputUnion = TypeAliasType(
 
 
 CreateAgentScheduleRequestDeliverTo = Literal["chat",]
-r"""chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing."""
+r"""chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that)."""
 
 
 class CreateAgentScheduleRequestTypedDict(TypedDict):
@@ -93,7 +93,9 @@ class CreateAgentScheduleRequestTypedDict(TypedDict):
     r"""Context management strategies to apply during agent-run response generation. Supports compaction, which summarizes older conversation history when the context exceeds a token threshold."""
     metadata: NotRequired[Dict[str, str]]
     deliver_to: NotRequired[CreateAgentScheduleRequestDeliverTo]
-    r"""chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing."""
+    r"""chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that)."""
+    deliver_to_channel: NotRequired[str]
+    r"""Optional linked channel selector (telegram, slack, or channel:<label>) pinning delivery to a specific linked personal channel when deliver_to is chat."""
 
 
 class CreateAgentScheduleRequest(BaseModel):
@@ -114,7 +116,10 @@ class CreateAgentScheduleRequest(BaseModel):
     metadata: Optional[Dict[str, str]] = None
 
     deliver_to: Optional[CreateAgentScheduleRequestDeliverTo] = None
-    r"""chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing."""
+    r"""chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that)."""
+
+    deliver_to_channel: Optional[str] = None
+    r"""Optional linked channel selector (telegram, slack, or channel:<label>) pinning delivery to a specific linked personal channel when deliver_to is chat."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -129,6 +134,7 @@ class CreateAgentScheduleRequest(BaseModel):
                 "context_management",
                 "metadata",
                 "deliver_to",
+                "deliver_to_channel",
             ]
         )
         exclude_none = current_exclude_none()

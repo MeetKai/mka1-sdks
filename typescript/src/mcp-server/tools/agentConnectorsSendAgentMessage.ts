@@ -15,7 +15,7 @@ export const tool$agentConnectorsSendAgentMessage: ToolDefinition<typeof args> =
     name: "agent-connectors-send-agent-message",
     description: `Post a message to a chat channel
 
-Posts a new message, not a reply, to a Slack channel the agent's Slack bot is in. The post starts a thread whose conversation already holds the post, so a reply in that thread reaches the agent, without a mention, with the context of what it said. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.`,
+Posts a message to a Slack channel (\`slack:<channel ID>\` starts a new thread), a Telegram chat (\`telegram:<chat ID>\`), a linked personal channel (\`telegram\`, \`slack\`, \`channel:<label>\`), or as an interim \`reply\` to the chat message being answered. The same idempotency_key from the same caller returns the first post instead of posting again. The agent's message tool calls this as the caller.`,
     args,
     tool: async (client, args, ctx) => {
       const [result, apiCall] = await agentConnectorsSendAgentMessage(

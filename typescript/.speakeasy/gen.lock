@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: b2db99d3184aaf58a164edd2645302e6
+  docChecksum: a61dd42ec373cc6cd2405197371d3ee6
   docVersion: 1.1.0
-  speakeasyVersion: 1.814.4
+  speakeasyVersion: 1.814.5
   generationVersion: 2.973.3
-  releaseVersion: 0.70.14
-  configChecksum: 654657565d95bfb1ff22eb97eb17ebc6
+  releaseVersion: 0.70.15
+  configChecksum: 13da5421a6591f025d0a127c49bc7d0c
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: bf6370f4-67f5-488d-87bb-bdd3d77aa7b6
-  pristine_commit_hash: 34dca8d5bdd288f033a932198db0a4553834a54c
-  pristine_tree_hash: 9d34a81ce4a2f4c0d6b4a73b77943fa9273e02ca
+  generation_id: 9c4722b8-1f0f-41bf-96cc-31071b8d7352
+  pristine_commit_hash: 2650218ec276cd49a7bb1f80c9db62ffc742d1e1
+  pristine_tree_hash: 3b07c287fd4cc02c5dd1b7abf641f0567fdab805
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:39ae3e45e517a1eb5d4c2902e95e4a19d24c934a
-    pristine_git_object: d9cd4ae07659371c544a0ab947dc1fd24c991e33
+    last_write_checksum: sha1:1679a9073aa20feb14bf5912ecff4de8809ae67c
+    pristine_git_object: d077b5ac954835b6dcfd5f9dad54938576aa740c
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:eaa17af767a428c8f081d62827ce549914effbc7
-    pristine_git_object: 4301c02e12b0cee3324572c93b50391410bba8b8
+    last_write_checksum: sha1:53ec38f4040e3ce1ca75e9b36fcdf747245ffd20
+    pristine_git_object: df0452e624b9cbf153d9c6d294e8c4d4bc980217
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -122,14 +122,18 @@ trackedFiles:
     id: e625866498b5
     last_write_checksum: sha1:9b6b69f08cd76c0332233b202ca1193b844857ad
     pristine_git_object: d3f5b7e37cf46f6929adefd4e52622d5c7633b5d
+  src/funcs/agentConnectorsMoveAgentConversation.ts:
+    id: 3eea6f6e1ec1
+    last_write_checksum: sha1:af0880f8fa31837cee1934127397b07c6b46a5f7
+    pristine_git_object: db707bb808eee6d2951a5dd13ee78f5319f8f573
   src/funcs/agentConnectorsReactToAgentChatMessage.ts:
     id: 7957bc7916da
     last_write_checksum: sha1:401f521a20f9c24c8716c45110c6b9f85c1e047d
     pristine_git_object: 9f216f92a6875f29071fdf19a7bb142b74ee3bac
   src/funcs/agentConnectorsSendAgentMessage.ts:
     id: d7626fad6e61
-    last_write_checksum: sha1:d003a3ba9aefe5565cd77494242f1d636991862a
-    pristine_git_object: 8ec913737ea23d6550ea48b6d5b4caa003346c25
+    last_write_checksum: sha1:919af943e82b3eb0e23dc04f639f2625559dfc75
+    pristine_git_object: b1028c8a8e402c167f7a75157f310ffac263856b
   src/funcs/agentConnectorsSetupWhatsAppAppWebhook.ts:
     id: 182430fbcd23
     last_write_checksum: sha1:05428d6d80a435c70cf009ae9d6bac6627abc5b2
@@ -2932,8 +2936,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:acf97acc9f784f40fdc9aaa26799eea68aad2a41
-    pristine_git_object: efa941ae44c709b2368d4844e0d9d9e70db73c59
+    last_write_checksum: sha1:dadc2f00788c6a1b406af2cb12330d738624ca22
+    pristine_git_object: 0c835a6b6b2b2411f1afa209b9b94cc967ed1ab1
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -3008,8 +3012,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:34fd4ad4024995e0728522f2c075acb993a29ca7
-    pristine_git_object: 1d9ce5044fb540acb6aa9a11c20b76ebd6018b3b
+    last_write_checksum: sha1:644364e492e4d04b3d6d4a9b57b28e8cd2adea34
+    pristine_git_object: fc99afde3ea34e1038890c87afb21d7a7e021109
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -3024,8 +3028,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:3f5bd26d7d62bc450cb85fc676a6dd297b3f38c4
-    pristine_git_object: 2139448baaa70a509f317ce9078116635e890379
+    last_write_checksum: sha1:5196b89ecfc0a46cb1998e15cca435b999699cde
+    pristine_git_object: 50afc5fa08ba5810943c498aacb09d0ee0c3e3b2
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -3054,14 +3058,18 @@ trackedFiles:
     id: f911b2ecef01
     last_write_checksum: sha1:5d38f3f92c926f3935084b7d85fd291fe1c3ead3
     pristine_git_object: b4cd5c5c69140a154b2f464ba3bd69d1b4d96f03
+  src/mcp-server/tools/agentConnectorsMoveAgentConversation.ts:
+    id: 5d32dfad18dd
+    last_write_checksum: sha1:2e22521480a20f880e5e69b6d19c018bf18c28e2
+    pristine_git_object: b5861d4daa96d0839a0aee056db844656d9ee8df
   src/mcp-server/tools/agentConnectorsReactToAgentChatMessage.ts:
     id: 7f5e6d3a21dd
     last_write_checksum: sha1:21886359161e1c8cd29a044ef047ee8b18f25934
     pristine_git_object: 712089ec28d5d577e1fc7df7cd1163b0a4995ad0
   src/mcp-server/tools/agentConnectorsSendAgentMessage.ts:
     id: 744bf246e8ed
-    last_write_checksum: sha1:93fa7762e67398be4a1c38a4272984aa8b716d14
-    pristine_git_object: 658774b24092903480bfa8a6a8d7279ecc940c1f
+    last_write_checksum: sha1:236d023b8237052338b4a4094c38ec5502d4861b
+    pristine_git_object: 6a2690edb61a7b3a13e78380f82bc05860862a95
   src/mcp-server/tools/agentConnectorsSetupWhatsAppAppWebhook.ts:
     id: cd60044fe870
     last_write_checksum: sha1:cb127cf07651bec56eebdf2c5c0719a94d625f02
@@ -5732,8 +5740,8 @@ trackedFiles:
     pristine_git_object: 67b9ea90e7fc4aa3c88c40beb5ca928c4f20843d
   src/models/components/agentschedule.ts:
     id: acd066c92ea0
-    last_write_checksum: sha1:738d0bf42254afc6adb4e2db578fed0364baa68c
-    pristine_git_object: 3da30cd2082ab62fdfa093ad3fc8dd5700b8a8ed
+    last_write_checksum: sha1:7af11aaa63f94f31fe8436580f14cd0f4bcd72af
+    pristine_git_object: 92bca1a980d34febc9301784c474faa5c913c698
   src/models/components/agentschedulelist.ts:
     id: e34e1383c318
     last_write_checksum: sha1:ce47e67816107c3579723117f60006d8927deab5
@@ -6592,8 +6600,8 @@ trackedFiles:
     pristine_git_object: 8408b9bd321a1069a1913355a4354de2a8f14068
   src/models/components/createagentschedulerequest.ts:
     id: 2c270c5f5555
-    last_write_checksum: sha1:bf01478f9eb14b515d1834e785d3640061ddfd46
-    pristine_git_object: 0238f842c10f0bd6f65e6e42f1b160b431f59d8b
+    last_write_checksum: sha1:a2fa4738d30744484de4a7ba0337f5ccbfef1a05
+    pristine_git_object: 4976f76c092459de73fe6d4961c608cffe5121f7
   src/models/components/createbatchrequest.ts:
     id: 4d99bc1a11a8
     last_write_checksum: sha1:2e66e4b96c34e70affafdf94123b51c94715670c
@@ -11968,8 +11976,8 @@ trackedFiles:
     pristine_git_object: 16576cdd8d2843cf7e056edfa06c44fc38bb81e5
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:5e2ea3795349fccac566478257823410ee57a6bd
-    pristine_git_object: b91065f8cbe72a5fdd46ac6d8d0c343d0b632fd8
+    last_write_checksum: sha1:4cc2d490781363a8fec51d0caeb0ace8b4aa1a2e
+    pristine_git_object: 6ec6dd59174c0c51015e44eff241476abc0b367e
   src/models/operations/inviteclusterorgmembers.ts:
     id: fa38bd0dbee8
     last_write_checksum: sha1:660d537940bef2424e579adff47a02051c647a4f
@@ -12530,6 +12538,10 @@ trackedFiles:
     id: 47ba6aafc74b
     last_write_checksum: sha1:71f48c9531f32db41373bcc77215db9d340ae6f0
     pristine_git_object: 96397a0b2b607791375076c4acf571c1a0d532c1
+  src/models/operations/moveagentconversation.ts:
+    id: d16f4852014c
+    last_write_checksum: sha1:dbb01d216dfa2ea1240e77bfc1533aaaac8a903e
+    pristine_git_object: 132918060c1db5b3119a40777e4ff5b97c57dd9d
   src/models/operations/patchrepo.ts:
     id: 25863f91c354
     last_write_checksum: sha1:c2ac7dcdeb6af79702432fa82d172ee0ef1cdfdd
@@ -12724,8 +12736,8 @@ trackedFiles:
     pristine_git_object: b1279c4ea0a7b393d6d6f1574acf85dbf3fe273a
   src/models/operations/sendagentmessage.ts:
     id: 53e00e59d86b
-    last_write_checksum: sha1:64e5bbd98f77be12a76930398de68a86a55d00d8
-    pristine_git_object: 6a347e49436a2dfdaf21816946895acbb9143211
+    last_write_checksum: sha1:853ec93f72672c7ecd7f31c2c1326964b3206190
+    pristine_git_object: 6ce4669e5b8c4d35c476131d3cd084692e00933e
   src/models/operations/sendhttprequest.ts:
     id: 4eb510a04219
     last_write_checksum: sha1:cd1d69108451422c35dff41b4a7566aaede4afa2
@@ -13226,14 +13238,18 @@ trackedFiles:
     id: 9b9264ffc163
     last_write_checksum: sha1:4d8b4a1fb5fdafad4edad914099a4cfc86d447ed
     pristine_git_object: 22540c7fc3d3c07f07f7f676243a0488f30860cf
+  src/react-query/agentConnectorsMoveAgentConversation.ts:
+    id: da3b13b88fa9
+    last_write_checksum: sha1:e2f021c4d74042bef4e338d6bded32089bf9ec5a
+    pristine_git_object: 3b55ba2352909ee41208c0c06ae67b62bb6a8ab7
   src/react-query/agentConnectorsReactToAgentChatMessage.ts:
     id: aa22da8a9313
     last_write_checksum: sha1:089becdabbbb1f7309a0ec6f52fed6558343e652
     pristine_git_object: 65aa98d0224af37b5ad71463b1e4d189d81328d6
   src/react-query/agentConnectorsSendAgentMessage.ts:
     id: be6577ba3c68
-    last_write_checksum: sha1:ff47e87898af252bf20443d785a7e6395d4e8ee4
-    pristine_git_object: c2015376d2d558ace1ed4cebd99bfeff87bedf59
+    last_write_checksum: sha1:3263a3edb23ff9fa215e8fd1af7c204d99999c1b
+    pristine_git_object: c59e006ad75b04b2629f830e91392142d41fbc23
   src/react-query/agentConnectorsSetupWhatsAppAppWebhook.ts:
     id: 36fa92162543
     last_write_checksum: sha1:5eac9dee73f4157a9cc905f6355af0cf3ba11760
@@ -14980,8 +14996,8 @@ trackedFiles:
     pristine_git_object: 6e664d3fa1150796438e89c363280d143c903b28
   src/react-query/index.ts:
     id: 9e975471aa65
-    last_write_checksum: sha1:2c9864ec5eca1868ea445230688faa7c4c8e3294
-    pristine_git_object: 8a913a5b7c1a7ea5e1b45336f67dde06326e6bb5
+    last_write_checksum: sha1:d1036ac5d6c9c3d83ba575bd4136fea95cbc79da
+    pristine_git_object: 75c44cdbb57488e5a45db9a05de05bfdbe7b39f9
   src/react-query/llmAudioTranscribe.ts:
     id: a6abde21a9cf
     last_write_checksum: sha1:1a7e3e4da591bb5ae7aa3080e93c600dbf2bdd0e
@@ -17284,12 +17300,12 @@ trackedFiles:
     pristine_git_object: 145e52fceaf02420db4d68c9016387c8caa796da
   src/sdk/agentconnectors.lazy.ts:
     id: 7eb8f4ed86cd
-    last_write_checksum: sha1:399fed5eacc7df04b4d386c3e33703719ad0b341
-    pristine_git_object: 6971ad7ff3c6eddd4c8d57d46720e5ecac563e52
+    last_write_checksum: sha1:ba8f91771b80b3efb6f53ebc7ce0f2ca2f1a0518
+    pristine_git_object: 62e619587bf8b326e9abc6c0051be97f9efb47c8
   src/sdk/agentconnectors.ts:
     id: 67924fc7829d
-    last_write_checksum: sha1:f05e0858144fe35df8a1370ba849389dcfc94eba
-    pristine_git_object: c280de35778f3817e16e40ba079925d1f61f85d4
+    last_write_checksum: sha1:1c385aa580c3dec90999aac1acca62be302176ed
+    pristine_git_object: a87d9e0ae2b433cdd80e3674456d7cf14df755f5
   src/sdk/agentruns.lazy.ts:
     id: ad51be7b2e76
     last_write_checksum: sha1:90a9d3b775c1da53b1f6d726a55ee656461d98f2
@@ -29378,8 +29394,21 @@ examples:
       responses:
         "422":
           application/json: {}
+  moveAgentConversation:
+    speakeasy-default-move-agent-conversation:
+      parameters:
+        path:
+          id: "<id>"
+      requestBody:
+        application/json: {"target": "<value>"}
+      responses:
+        "200":
+          application/json: {"object": "agent.conversation.moved", "from_channel": "<value>", "from_kind": "<value>", "to_channel": "<value>", "to_kind": "<value>", "moved": true}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.agentConnectors.moveAgentConversation()`: **Added**\n* `sdk.agentSchedules.listAgentSchedules()`:  `response.data[].deliverToChannel` **Added**\n* `sdk.agentSchedules.createAgentSchedule()`: \n  *  `request.createAgentScheduleRequest.deliverToChannel` **Added**\n  *  `response.deliverToChannel` **Added**\n* `sdk.agentSchedules.getAgentSchedule()`:  `response.deliverToChannel` **Added**\n* `sdk.agentSchedules.updateAgentSchedule()`:  `response.deliverToChannel` **Added**\n* `sdk.agentSchedules.pauseAgentSchedule()`:  `response.deliverToChannel` **Added**\n* `sdk.agentSchedules.resumeAgentSchedule()`:  `response.deliverToChannel` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

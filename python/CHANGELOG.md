@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.25.23 — 2026-12-16
+### Other changes
+* `sdk.agent_connectors.move_agent_conversation()`: Added
+* `sdk.agent_schedules.list_agent_schedules()`: `response.data[].deliver_to_channel` Added
+* `sdk.agent_schedules.create_agent_schedule()`:
+  * `request.deliver_to_channel` Added
+  * `response.deliver_to_channel` Added
+* `sdk.agent_schedules.get_agent_schedule()`: `response.deliver_to_channel` Added
+* `sdk.agent_schedules.update_agent_schedule()`: `response.deliver_to_channel` Added
+* `sdk.agent_schedules.pause_agent_schedule()`: `response.deliver_to_channel` Added
+* `sdk.agent_schedules.resume_agent_schedule()`: `response.deliver_to_channel` Added
+
 ## v0.25.22 — 2026-12-16
 No SDK method changes.
 

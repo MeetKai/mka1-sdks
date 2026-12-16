@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
@@ -69,7 +70,7 @@ func (e *AgentScheduleStatus) IsExact() bool {
 	return false
 }
 
-// AgentScheduleDeliverTo - chat when each run replies in a Telegram chat; null when it only starts a run.
+// AgentScheduleDeliverTo - chat when each run replies in a chat or linked personal channel; null when it only starts a run.
 type AgentScheduleDeliverTo string
 
 const (
@@ -111,11 +112,13 @@ type AgentSchedule struct {
 	PreviousResponseID *string                            `json:"previous_response_id"`
 	ContextManagement  []AgentCompactionContextManagement `json:"context_management"`
 	Metadata           map[string]string                  `json:"metadata"`
-	// chat when each run replies in a Telegram chat; null when it only starts a run.
-	DeliverTo          *AgentScheduleDeliverTo `json:"deliver_to"`
-	TemporalScheduleID *string                 `json:"temporal_schedule_id"`
-	LastRunAt          *time.Time              `json:"last_run_at"`
-	LastRunID          *string                 `json:"last_run_id"`
+	// chat when each run replies in a chat or linked personal channel; null when it only starts a run.
+	DeliverTo *AgentScheduleDeliverTo `json:"deliver_to"`
+	// Linked channel label when pinned to a specific personal channel; omitted otherwise.
+	DeliverToChannel   optionalnullable.OptionalNullable[string] `json:"deliver_to_channel,omitzero"`
+	TemporalScheduleID *string                                   `json:"temporal_schedule_id"`
+	LastRunAt          *time.Time                                `json:"last_run_at"`
+	LastRunID          *string                                   `json:"last_run_id"`
 	// Outcome of the most recent occurrence: the created run's status (updated when the run finishes), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence.
 	LastRunStatus *string `json:"last_run_status"`
 	// Error message from the most recent occurrence, or null when it produced a run without error.
@@ -235,6 +238,13 @@ func (a *AgentSchedule) GetDeliverTo() *AgentScheduleDeliverTo {
 		return nil
 	}
 	return a.DeliverTo
+}
+
+func (a *AgentSchedule) GetDeliverToChannel() optionalnullable.OptionalNullable[string] {
+	if a == nil {
+		return nil
+	}
+	return a.DeliverToChannel
 }
 
 func (a *AgentSchedule) GetTemporalScheduleID() *string {

@@ -248,6 +248,7 @@ class AgentSchedules(BaseSDK):
         ] = None,
         metadata: Optional[Mapping[str, str]] = None,
         deliver_to: Optional[models.CreateAgentScheduleRequestDeliverTo] = None,
+        deliver_to_channel: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -268,7 +269,8 @@ class AgentSchedules(BaseSDK):
         :param previous_response_id:
         :param context_management: Context management strategies to apply during agent-run response generation. Supports compaction, which summarizes older conversation history when the context exceeds a token threshold.
         :param metadata:
-        :param deliver_to: chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+        :param deliver_to: chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
+        :param deliver_to_channel: Optional linked channel selector (telegram, slack, or channel:<label>) pinning delivery to a specific linked personal channel when deliver_to is chat.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -301,6 +303,7 @@ class AgentSchedules(BaseSDK):
                 ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 deliver_to=deliver_to,
+                deliver_to_channel=deliver_to_channel,
             ),
         )
 
@@ -391,6 +394,7 @@ class AgentSchedules(BaseSDK):
         ] = None,
         metadata: Optional[Mapping[str, str]] = None,
         deliver_to: Optional[models.CreateAgentScheduleRequestDeliverTo] = None,
+        deliver_to_channel: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -411,7 +415,8 @@ class AgentSchedules(BaseSDK):
         :param previous_response_id:
         :param context_management: Context management strategies to apply during agent-run response generation. Supports compaction, which summarizes older conversation history when the context exceeds a token threshold.
         :param metadata:
-        :param deliver_to: chat: each run replies in the caller's own Telegram chat with this agent, as that chat, in its conversation. The caller must be a chat user of one of this agent's active Telegram connectors (its X-On-Behalf-Of is the chat's external user id). The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that). The run sees the input framed as a follow-up the user set up earlier, not as the user speaking, and a whole reply of exactly NO_REPLY sends nothing.
+        :param deliver_to: chat: each run replies in the caller's own private chat (or active linked personal channel) with this agent, in its conversation. The caller must be a chat user or linked PersonOwner of this agent. The input must be a single text message, conversation, previous_response_id and context_management cannot be set, a repeat can be at most once an hour (interval_seconds of at least 3600, or a five-field cron with a single minute), and a chat holds at most 20 schedules (409 beyond that).
+        :param deliver_to_channel: Optional linked channel selector (telegram, slack, or channel:<label>) pinning delivery to a specific linked personal channel when deliver_to is chat.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -444,6 +449,7 @@ class AgentSchedules(BaseSDK):
                 ),
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, str]]),
                 deliver_to=deliver_to,
+                deliver_to_channel=deliver_to_channel,
             ),
         )
 

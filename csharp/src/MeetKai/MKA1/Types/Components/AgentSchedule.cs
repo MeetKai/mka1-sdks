@@ -69,10 +69,16 @@ namespace MeetKai.MKA1.Types.Components
         public Dictionary<string, string>? Metadata { get; set; }
 
         /// <summary>
-        /// chat when each run replies in a Telegram chat; null when it only starts a run.
+        /// chat when each run replies in a chat or linked personal channel; null when it only starts a run.
         /// </summary>
         [JsonProperty("deliver_to", NullValueHandling = NullValueHandling.Include)]
         public AgentScheduleDeliverTo? DeliverTo { get; set; }
+
+        /// <summary>
+        /// Linked channel label when pinned to a specific personal channel; omitted otherwise.
+        /// </summary>
+        [JsonProperty("deliver_to_channel")]
+        public string? DeliverToChannel { get; set; } = null;
 
         [JsonProperty("temporal_schedule_id", NullValueHandling = NullValueHandling.Include)]
         public string? TemporalScheduleId { get; set; }

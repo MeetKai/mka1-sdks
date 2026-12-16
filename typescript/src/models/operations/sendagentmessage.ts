@@ -19,7 +19,7 @@ export type Blocks = {
 
 export type SendAgentMessageRequestBody = {
   /**
-   * slack:<channel ID>, such as slack:C0123ABCD, to start a new post; or reply, to post now into the chat (thread or DM) of the message the running agent is answering, before its run ends.
+   * slack:<channel ID> to start a new thread, telegram:<chat ID> to message an allowed Telegram chat, telegram/slack/channel:<label> to send a one-off message to a linked personal channel without moving the active channel, or reply to post now into the chat (Slack or Telegram) of the message the running agent is answering.
    */
   target: string;
   /**
@@ -31,12 +31,12 @@ export type SendAgentMessageRequestBody = {
    */
   text: string;
   /**
-   * Which Slack connector to post with, when the agent has more than one.
+   * Which connector to post with, when the agent has more than one for that provider.
    */
   connectorId?: string | undefined;
   idempotencyKey?: string | undefined;
   /**
-   * Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). text is then the notification fallback and what the thread's conversation holds, and the post is one message. Slack refusing the blocks is a 422 with slack_error invalid_blocks.
+   * Slack Block Kit blocks to lay the post out with (at most 50, as Slack allows). Supported on Slack targets only.
    */
   blocks?: Array<Blocks> | undefined;
 };
