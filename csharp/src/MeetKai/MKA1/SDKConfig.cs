@@ -52,7 +52,7 @@ namespace MeetKai.MKA1
             ServerUrl = "";
             ServerIndex = 0;
             AppId = null;
-            UserAgent = "speakeasy-sdk/csharp 0.28.15 2.973.3 1.1.0 MeetKai.MKA1";
+            UserAgent = "speakeasy-sdk/csharp 0.28.16 2.973.3 1.1.0 MeetKai.MKA1";
             SecuritySource = null;
             Hooks = new SDKHooks();
             RetryConfig = null;

@@ -6,7 +6,7 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// ScheduleToolDefinition - Schedule tool definition: Lets the model create, list and cancel its own follow-ups, such as "remind me Friday at 9". Each is a schedule of the saved agent in MKA1 Agents with deliver_to chat, created as the caller, so it replies in the Telegram chat the caller is talking in. MKA1 Agents enforces at most once an hour and 20 per chat.
+// ScheduleToolDefinition - Schedule tool definition: Lets the model create, list and cancel its own follow-ups, such as "remind me Friday at 9". Each is a schedule of the saved agent in MKA1 Agents with deliver_to chat, created as the caller, so it replies in the private chat or active linked channel the caller is talking in (optionally pinned via channel). MKA1 Agents enforces at most once an hour and 20 per chat.
 type ScheduleToolDefinition struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"schedule" json:"type"`

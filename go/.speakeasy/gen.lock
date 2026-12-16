@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: a61dd42ec373cc6cd2405197371d3ee6
+  docChecksum: 8bbeba654317e9a0be8ebdeab0c53a60
   docVersion: 1.1.0
   speakeasyVersion: 1.814.5
   generationVersion: 2.973.3
-  releaseVersion: 0.14.15
-  configChecksum: 24b0655c94c0d929b220c010765a0cc4
+  releaseVersion: 0.14.16
+  configChecksum: 4ce000493f5f1db2ffea2f0d594d10b1
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 67193336-2525-4ecf-9430-cfe0ea45f2ed
-  pristine_commit_hash: c4c82efa22266c7680effe968eb9aedbb5e5522b
-  pristine_tree_hash: ceac5d432ed30ddd26b96da5b8ebd779ae79f28e
+  generation_id: eb3bd9ab-b0b1-46aa-b882-e430701bec23
+  pristine_commit_hash: 7211bd0255c07d233c138687a584a95054ee49de
+  pristine_tree_hash: 3d3a2f27907b3f94d16c9a64c1ed55567a5b9592
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7355,8 +7355,8 @@ trackedFiles:
     pristine_git_object: b182433395458bf995f0fcb190ac5f4aa1c4ab8b
   docs/models/components/messagetooldefinition.md:
     id: 12c1775f2913
-    last_write_checksum: sha1:163c4a3a3bfbbaa7c5a4bf96ce289ec6b9a96f25
-    pristine_git_object: 70af8b02c008f0bf13294efe08b6c7cec6eb877d
+    last_write_checksum: sha1:7ddc50bf16b19a68294639eb14fab31f2efb2103
+    pristine_git_object: 975c8f314f72c7a72d0459a55fe1b4fdfc15af49
   docs/models/components/metadata.md:
     id: 06867fa888c8
     last_write_checksum: sha1:297ec01a4f65a641d3f0d6b51835466649650e6b
@@ -9135,8 +9135,8 @@ trackedFiles:
     pristine_git_object: a9f236d760ce637818c4e7bd8bc7309cf663f5ef
   docs/models/components/scheduletooldefinition.md:
     id: 908fb6f43ae4
-    last_write_checksum: sha1:5cb2a3ad55228b6d44aa70533f93a4b8092e8d17
-    pristine_git_object: 8f0e491790e7fa673bf3792238f7a9f108352815
+    last_write_checksum: sha1:e9c4eaa1ee56b3555b154b4dccc74bb35706c0b9
+    pristine_git_object: 5f3c9b4d127667024ded964ad9965284f631faab
   docs/models/components/scheduletruncation.md:
     id: db98ab2cd23c
     last_write_checksum: sha1:040d4dfdb930cd8f2e26b789e309df528dde0cb1
@@ -23931,8 +23931,8 @@ trackedFiles:
     pristine_git_object: aaec37266f449e09747343ebad626ea932341fab
   models/components/messagetooldefinition.go:
     id: 54c2cf26ddf2
-    last_write_checksum: sha1:deef37b40cf3cceac86aaa076f0b9f760af7dc56
-    pristine_git_object: 90c73efdf9464a0b3db1074bfe0c138c583e2039
+    last_write_checksum: sha1:db3d27b8dbfcc10d8d1a559cc4e0e665c001e150
+    pristine_git_object: f05d4dc03ce254b67f4001595e18940e603bdde9
   models/components/method.go:
     id: 8c7abdd7dd0c
     last_write_checksum: sha1:b7a75b39fd3f3d5a45d65fbb6061ffc784143432
@@ -24955,8 +24955,8 @@ trackedFiles:
     pristine_git_object: 0b15c021d9ccf8ee11150e2ab253235ed798b3be
   models/components/scheduletooldefinition.go:
     id: 93f07b11bab4
-    last_write_checksum: sha1:919b77ed7b77af332068b96076170f9e38ac3718
-    pristine_git_object: 0b1d213e136d7f0d66e163676c1d496c58a87f2c
+    last_write_checksum: sha1:0b1e55e21f78092e90eebec3b2df9c6aab0f8688
+    pristine_git_object: 81a20aa24b38fd5a343e6b33d0802fdba3ed9e16
   models/components/schema0.go:
     id: f0354e2feb24
     last_write_checksum: sha1:72726aedc1574fd7e41457bdff852eb0589b1ed1
@@ -28687,8 +28687,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:f45685b2d3d5d89b855544de3417fa60c889de5d
-    pristine_git_object: 87e585e789f4dc259cd6694978f0fa5998428349
+    last_write_checksum: sha1:21eb1cce9c4d19e69bb5d7a249d02e09b2bf166d
+    pristine_git_object: 96cb3c05b65acd21f3a6273f3f10965233888221
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36795,4 +36795,3 @@ examples:
         "400":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.AgentConnectors.MoveAgentConversation()`: **Added**\n* `Sdk.AgentSchedules.ListAgentSchedules()`:  `response.Data[].DeliverToChannel` **Added**\n* `Sdk.AgentSchedules.CreateAgentSchedule()`: \n  *  `request.Body.DeliverToChannel` **Added**\n  *  `response.DeliverToChannel` **Added**\n* `Sdk.AgentSchedules.GetAgentSchedule()`:  `response.DeliverToChannel` **Added**\n* `Sdk.AgentSchedules.UpdateAgentSchedule()`:  `response.DeliverToChannel` **Added**\n* `Sdk.AgentSchedules.PauseAgentSchedule()`:  `response.DeliverToChannel` **Added**\n* `Sdk.AgentSchedules.ResumeAgentSchedule()`:  `response.DeliverToChannel` **Added**\n"

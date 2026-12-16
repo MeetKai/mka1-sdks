@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.14.16 — 2026-12-16
+No SDK method changes.
+
 ## v0.14.15 — 2026-12-16
 ### Other changes
 * `Sdk.AgentConnectors.MoveAgentConversation()`: Added

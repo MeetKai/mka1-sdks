@@ -1,6 +1,6 @@
 # MessageToolDefinition
 
-Message tool definition: Lets the model post a new message to a Slack channel the saved agent's Slack bot is in, through MKA1 Agents' message API as the caller. The post starts a thread whose replies reach the agent. Each call is posted at most once.
+Message tool definition: Lets the model post to Slack channels (slack:<channel ID>), allowed Telegram chats (telegram:<chat ID>), linked personal channels (telegram, slack, channel:<label>), or interim replies in the chat being answered (reply), through MKA1 Agents' message API as the caller. Each call is posted at most once.
 
 
 ## Fields

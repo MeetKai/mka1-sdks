@@ -10,7 +10,7 @@ from typing_extensions import Annotated, TypedDict
 
 
 class MessageToolDefinitionTypedDict(TypedDict):
-    r"""Message tool definition: Lets the model post a new message to a Slack channel the saved agent's Slack bot is in, through MKA1 Agents' message API as the caller. The post starts a thread whose replies reach the agent. Each call is posted at most once."""
+    r"""Message tool definition: Lets the model post to Slack channels (slack:<channel ID>), allowed Telegram chats (telegram:<chat ID>), linked personal channels (telegram, slack, channel:<label>), or interim replies in the chat being answered (reply), through MKA1 Agents' message API as the caller. Each call is posted at most once."""
 
     agent_id: str
     r"""ID of the saved agent whose chat channels post the message. MKA1 Agents sets it to the running agent."""
@@ -18,7 +18,7 @@ class MessageToolDefinitionTypedDict(TypedDict):
 
 
 class MessageToolDefinition(BaseModel):
-    r"""Message tool definition: Lets the model post a new message to a Slack channel the saved agent's Slack bot is in, through MKA1 Agents' message API as the caller. The post starts a thread whose replies reach the agent. Each call is posted at most once."""
+    r"""Message tool definition: Lets the model post to Slack channels (slack:<channel ID>), allowed Telegram chats (telegram:<chat ID>), linked personal channels (telegram, slack, channel:<label>), or interim replies in the chat being answered (reply), through MKA1 Agents' message API as the caller. Each call is posted at most once."""
 
     agent_id: str
     r"""ID of the saved agent whose chat channels post the message. MKA1 Agents sets it to the running agent."""

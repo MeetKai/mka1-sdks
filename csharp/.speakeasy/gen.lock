@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: a61dd42ec373cc6cd2405197371d3ee6
+  docChecksum: 8bbeba654317e9a0be8ebdeab0c53a60
   docVersion: 1.1.0
   speakeasyVersion: 1.814.5
   generationVersion: 2.973.3
-  releaseVersion: 0.28.15
-  configChecksum: 905a61e23b8cb9c07e0901a3e9f9eee0
+  releaseVersion: 0.28.16
+  configChecksum: dd24a8a967ffb5f110322d73b2c00b4a
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 62472b00-b26f-4af3-828c-762df00a6ea7
-  pristine_commit_hash: c5a92e639c0d500d2b847db6a3595854e74927ad
-  pristine_tree_hash: 821762a81514af42d56a1f97907302c7ae6a7bdb
+  generation_id: 0a795655-06f3-48ab-99f2-02e087fa75cb
+  pristine_commit_hash: e4756d5702bfcb6b28f4d490d161621f5f091fb9
+  pristine_tree_hash: 0c80004bbb579aad6decb5c187e941dac9404aa3
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -290,8 +290,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:ada4c8ad7f7bc8a87d7ce272131a4742c3ba9b9c
-    pristine_git_object: 58bd3e95600d74ba1dbffef359439225b95c2272
+    last_write_checksum: sha1:4dede9179b187a14df05a6b81bd584971042812a
+    pristine_git_object: 4951ccaa739abdbebef713382f2b9217f577d245
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -358,8 +358,8 @@ trackedFiles:
     pristine_git_object: f08008c6e22ec6701d4b346f94d4fccc19fc5f75
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:4d32fdbfaf50658de4377e90ff9c911d34af275c
-    pristine_git_object: 201258d1646af9c153dbd895e9076dd49e8b14e0
+    last_write_checksum: sha1:1e782c96dce84433a5c36a8b405e8da16b9e993f
+    pristine_git_object: b0c563964d2529169b2d370c090c846ebf64d688
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -4698,8 +4698,8 @@ trackedFiles:
     pristine_git_object: 5d0d2e10059216e456b590b1d4c2c1d1ad81519d
   src/MeetKai/MKA1/Types/Components/MessageToolDefinition.cs:
     id: 59c96f968cda
-    last_write_checksum: sha1:2b906b5998c96b57e776e2d784946f9f71dd63d5
-    pristine_git_object: 6ec6ae17ff203da5b726cf0caf0780a20a5c053c
+    last_write_checksum: sha1:497cb2bd7ac9de8214293aafd40fa4c01d48e1c3
+    pristine_git_object: eba1e2fc02817eba54b50c6f1daa824db4ac4213
   src/MeetKai/MKA1/Types/Components/Metadata.cs:
     id: e6c3076a89c0
     last_write_checksum: sha1:bff07cef83e6e6b01611b0619d442c2b5ca9a5f4
@@ -6478,8 +6478,8 @@ trackedFiles:
     pristine_git_object: 6842fa28072ddaa169f2be20e22f90f1aa689347
   src/MeetKai/MKA1/Types/Components/ScheduleToolDefinition.cs:
     id: d1d05e8b5039
-    last_write_checksum: sha1:a2fd58b21eff18cd4ba96390b6b320288b8e3a8d
-    pristine_git_object: 95c040c19b498089e380f6e6555bacc6a9fcadaa
+    last_write_checksum: sha1:2ee0aab3ee3d36a1d9501bc505277b9ddb1719c9
+    pristine_git_object: 9a2ea3d5e38b8dc7385dc339e5a58bdfabfe6c97
   src/MeetKai/MKA1/Types/Components/ScheduleTruncation.cs:
     id: 7ca731108f0f
     last_write_checksum: sha1:9353e84ca6d05bc3cfcb3d3079ee3601222dde00
@@ -20694,8 +20694,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:c30044f61fb92d69cd9420d0feeee81cc69ffdc5
-    pristine_git_object: 727f6d7781e2f76c9ef9988f5d958e9c18a3d8f8
+    last_write_checksum: sha1:8c6a3952f00d16bab4aaa2ef583bb94bc75a34e2
+    pristine_git_object: f1d9afc9681e37550a9ddf85d5a9c520923e0434
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -30311,4 +30311,3 @@ examples:
         "400":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.AgentConnectors.MoveAgentConversation()`: **Added**\n* `Sdk.AgentSchedules.ListAgentSchedules()`:  `response.data[].DeliverToChannel` **Added**\n* `Sdk.AgentSchedules.CreateAgentSchedule()`: \n  *  `request.body.DeliverToChannel` **Added**\n  *  `response.deliverToChannel` **Added**\n* `Sdk.AgentSchedules.GetAgentSchedule()`:  `response.deliverToChannel` **Added**\n* `Sdk.AgentSchedules.UpdateAgentSchedule()`:  `response.deliverToChannel` **Added**\n* `Sdk.AgentSchedules.PauseAgentSchedule()`:  `response.deliverToChannel` **Added**\n* `Sdk.AgentSchedules.ResumeAgentSchedule()`:  `response.deliverToChannel` **Added**\n"
