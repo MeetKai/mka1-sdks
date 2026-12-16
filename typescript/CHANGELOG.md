@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.70.16 — 2026-12-16
+No SDK method changes.
+
 ## v0.70.15 — 2026-12-16
 ### Other changes
 * `sdk.agentConnectors.moveAgentConversation()`: Added
