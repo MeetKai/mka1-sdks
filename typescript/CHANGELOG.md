@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.70.10 — 2026-12-16
+No SDK method changes.
+
 ## v0.70.9 — 2026-12-15
 ### Other changes
 * `sdk.auth.apps.list()`: `response.apps[].description` Added

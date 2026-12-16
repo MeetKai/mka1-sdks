@@ -67,7 +67,7 @@ export type ComputeJob = {
   compute: ComputeRequest;
   createdAt: Date;
   /**
-   * A resource that has ended (succeeded, failed or terminated) lists none.
+   * A resource that is ending (finalizing or terminating), whatever ends it, or has ended (succeeded, failed or terminated) lists none. A service that is provisioning again after losing every serving replica keeps its URLs listed: its state, not its URLs, says whether it serves now.
    */
   endpoints: Array<ComputeEndpoint>;
   hardware?: ComputeHardware | undefined;
