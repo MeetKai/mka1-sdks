@@ -16,14 +16,14 @@ export const ComputeLogSource1 = {
 export type ComputeLogSource1 = ClosedEnum<typeof ComputeLogSource1>;
 
 /**
- * The stream the line was written to. Native services report one combined stream as stdout: Kubernetes merges a container's two streams.
+ * The stream the line was written to. Services on the cluster report one combined stream as stdout: Kubernetes merges a container's two streams.
  */
 export const Stream = {
   Stdout: "stdout",
   Stderr: "stderr",
 } as const;
 /**
- * The stream the line was written to. Native services report one combined stream as stdout: Kubernetes merges a container's two streams.
+ * The stream the line was written to. Services on the cluster report one combined stream as stdout: Kubernetes merges a container's two streams.
  */
 export type Stream = ClosedEnum<typeof Stream>;
 
@@ -33,17 +33,17 @@ export type Stream = ClosedEnum<typeof Stream>;
 export type ComputeLog = {
   id: string;
   /**
-   * The node of a multi-node workload that wrote the line, 0 when it has one node. Absent on lines no run wrote: lines of native services, which name their replica instead, and the log limit's note.
+   * The node of a multi-node workload that wrote the line, 0 when it has one node. Absent on lines no run wrote: lines of services on the cluster, which name their replica instead, and the log limit's note.
    */
   instanceRank?: number | undefined;
   message: string;
   /**
-   * The replica of a native service that wrote the line: an opaque id, stable for the replica's life. Absent on other lines.
+   * The replica of a service on the cluster that wrote the line: an opaque id, stable for the replica's life. Absent on other lines.
    */
   replica?: string | undefined;
   source: ComputeLogSource1;
   /**
-   * The stream the line was written to. Native services report one combined stream as stdout: Kubernetes merges a container's two streams.
+   * The stream the line was written to. Services on the cluster report one combined stream as stdout: Kubernetes merges a container's two streams.
    */
   stream: Stream;
   timestamp: Date;
