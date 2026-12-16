@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.14.13 — 2026-12-16
+No SDK method changes.
+
 ## v0.14.12 — 2026-12-16
 ### Other changes
 * `Sdk.Sandbox.ListBrowserFiles()`: Added

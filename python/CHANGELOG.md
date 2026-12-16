@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.25.21 — 2026-12-16
+No SDK method changes.
+
 ## v0.25.20 — 2026-12-16
 ### Other changes
 * `sdk.sandbox.list_browser_files()`: Added

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 253ceff101128168deb0b60039c97564
+  docChecksum: 6c08a4593ee505a9c592a607d5499d19
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.25.20
-  configChecksum: 9964073ddfe6becbe4892f69401d83ec
+  releaseVersion: 0.25.21
+  configChecksum: d8c29e5f69daede6cdb135d0ed13e6f7
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 358ea78e-ff7e-4349-91b4-b6dc3d24ece2
-  pristine_commit_hash: 77dd5e9f0b80e890ae845636d4056b0fe9c77f6c
-  pristine_tree_hash: 2fa998d1abc69db816b35b4f98b28e253fa2e872
+  generation_id: 171afa49-4d4a-4de7-9a49-f1b5e9941f15
+  pristine_commit_hash: 031fa6cd16fc87e6cc85e3734ebef4070106f682
+  pristine_tree_hash: 8d5b8d0820f5d00d878598be375495b6a4450d40
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:cd29fab204cee535a8f111b7a66d1b4df86290ac
-    pristine_git_object: fd02a3c9eb4db8fe1e53eeadf7183acc0abb65b7
+    last_write_checksum: sha1:a1fc015ecba37d0fee266945b017d50681c4c9fe
+    pristine_git_object: 2f776a5f5ea931ef2f6d75969fad1f5ff3a8d9c2
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:a9b28cffecdaa4b8cf73f450100b6ebb18a73733
-    pristine_git_object: ec5bc2acace220d28d95ce0437183d85e7aaa289
+    last_write_checksum: sha1:c3e14511315fa4c224c89b9db9e5313d35d5db10
+    pristine_git_object: d82c48e927993d621ff03ac947a67ff8efeea5d4
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:06f628fb22da9ce6069325c62f69a79e55034a6f
@@ -1262,8 +1262,8 @@ trackedFiles:
     pristine_git_object: 02fccb809007f49b8459a0b3129b3c80d98564f5
   src/meetkai_mka1/models/browsertooldefinition.py:
     id: 812aa197c415
-    last_write_checksum: sha1:a438396a48029bf206184c408dfd82cf8aa4e490
-    pristine_git_object: 53001a98896bbe5adf1428038d5cfdf5f99e29fc
+    last_write_checksum: sha1:7977e122eb34df727c344d46fc9de8d932ddaa71
+    pristine_git_object: f9c166af46e11edef03b72246c9bff016cde1922
   src/meetkai_mka1/models/browsevectorstoreconnectorop.py:
     id: 5e728ec8796c
     last_write_checksum: sha1:00636801128122243eac11fdd3d46091ea006296
@@ -17619,9 +17619,3 @@ examples:
         "422":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.sandbox.list_browser_files()`: **Added**
-  * `sdk.sandbox.download_browser_file()`: **Added**
-  * `sdk.sandbox.upload_browser_file()`: **Added**
-  * `sdk.sandbox.delete_browser_file()`: **Added**

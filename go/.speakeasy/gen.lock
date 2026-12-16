@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 253ceff101128168deb0b60039c97564
+  docChecksum: 6c08a4593ee505a9c592a607d5499d19
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.12
-  configChecksum: 77301fdf2f44d0cdbf08bcb539e80818
+  releaseVersion: 0.14.13
+  configChecksum: 4279ff5787e8acf594876d466c3d2b8e
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: d7ae6473-42cd-48bc-a030-3d52d6832719
-  pristine_commit_hash: cc40f8a71b58b89c4e993ca5310c66ceab2ee511
-  pristine_tree_hash: e580c3dc3b1d4fd6060f9585f489fc3dceb74970
+  generation_id: f04386f4-ec9a-472b-8648-82acc869c4af
+  pristine_commit_hash: 9a45b3b636d4842a425f0e6f02f371cb2cff8947
+  pristine_tree_hash: 8cc9d848a8d4d3d21cf83ea0a1108feeedf5509c
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3883,8 +3883,8 @@ trackedFiles:
     pristine_git_object: d02b71ea26e64fd116f76fb4964577ba93a956f7
   docs/models/components/browsertooldefinition.md:
     id: d7f3f1909be6
-    last_write_checksum: sha1:65b0adc88e25e74afdf871c8251a2e68d4cba4ea
-    pristine_git_object: 6e9098d36abcd82c85eb2e42bdc18d1d18e0a439
+    last_write_checksum: sha1:640c29ebde686c40b130e0b3fbcafc5f3c1cdb1b
+    pristine_git_object: b6a061753dc0541627496d592664c498a190ef31
   docs/models/components/bucket.md:
     id: 86ab4b5c99e8
     last_write_checksum: sha1:f4f76e824bc1aea26e245fd65f70841bd679b19d
@@ -21715,8 +21715,8 @@ trackedFiles:
     pristine_git_object: 1d7690b690cbb654e185092d94c26d32d4037305
   models/components/browsertooldefinition.go:
     id: 7743032d4e63
-    last_write_checksum: sha1:64eea8714a3a54958cd6127808006e895a0b7802
-    pristine_git_object: a686474cfb230f3facdea4f40ec64f371da2795a
+    last_write_checksum: sha1:a16dbf27f2ca5849b33d21eff588ad399cc4ab37
+    pristine_git_object: aa6b8ec9c3444ddd1b97d6082de75b22601371c9
   models/components/bucketwidth.go:
     id: 1adaca9db915
     last_write_checksum: sha1:122788297a5bd5dc5614e2a9f5591953bac10a7d
@@ -28663,8 +28663,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:9c391877d6997213f113a8927db89394d30d72d9
-    pristine_git_object: 1f8b32a757d09305a7553f6fc5fe234b775df6b4
+    last_write_checksum: sha1:28f23a2827555a9974798a58296ed6c223608cc1
+    pristine_git_object: e5686bc8aa69c2dbbfbb2b1d4571598624c561c1
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36759,9 +36759,3 @@ examples:
         "422":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Sandbox.ListBrowserFiles()`: **Added**
-  * `Sdk.Sandbox.DownloadBrowserFile()`: **Added**
-  * `Sdk.Sandbox.UploadBrowserFile()`: **Added**
-  * `Sdk.Sandbox.DeleteBrowserFile()`: **Added**
