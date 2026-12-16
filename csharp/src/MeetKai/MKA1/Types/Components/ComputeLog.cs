@@ -23,7 +23,7 @@ namespace MeetKai.MKA1.Types.Components
         public string Id { get; set; } = default!;
 
         /// <summary>
-        /// The node of a multi-node workload that wrote the line, 0 when it has one node. Absent on lines no run wrote: lines of native services, which name their replica instead, and the log limit's note.
+        /// The node of a multi-node workload that wrote the line, 0 when it has one node. Absent on lines no run wrote: lines of services on the cluster, which name their replica instead, and the log limit's note.
         /// </summary>
         [JsonProperty("instance_rank")]
         public long? InstanceRank { get; set; }
@@ -32,7 +32,7 @@ namespace MeetKai.MKA1.Types.Components
         public string Message { get; set; } = default!;
 
         /// <summary>
-        /// The replica of a native service that wrote the line: an opaque id, stable for the replica's life. Absent on other lines.
+        /// The replica of a service on the cluster that wrote the line: an opaque id, stable for the replica's life. Absent on other lines.
         /// </summary>
         [JsonProperty("replica")]
         public string? Replica { get; set; }
@@ -41,7 +41,7 @@ namespace MeetKai.MKA1.Types.Components
         public ComputeLogSource Source { get; set; } = default!;
 
         /// <summary>
-        /// The stream the line was written to. Native services report one combined stream as stdout: Kubernetes merges a container's two streams.
+        /// The stream the line was written to. Services on the cluster report one combined stream as stdout: Kubernetes merges a container's two streams.
         /// </summary>
         [JsonProperty("stream")]
         public Types.Components.Stream Stream { get; set; } = default!;

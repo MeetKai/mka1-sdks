@@ -14,7 +14,7 @@ namespace MeetKai.MKA1.Types.Components
     using System;
 
     /// <summary>
-    /// The stream the line was written to. Native services report one combined stream as stdout: Kubernetes merges a container's two streams.
+    /// The stream the line was written to. Services on the cluster report one combined stream as stdout: Kubernetes merges a container's two streams.
     /// </summary>
     public enum Stream
     {
