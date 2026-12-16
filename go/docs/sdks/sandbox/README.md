@@ -11,6 +11,10 @@
 * [SetPricing](#setpricing) - Set Sandbox Pricing
 * [GetBrowserURL](#getbrowserurl) - Get Browser Session URL
 * [~~GetURL~~](#geturl) - Get Browser Session URL (Deprecated) :warning: **Deprecated** Use [GetBrowserURL](docs/sdks/sandbox/README.md#getbrowserurl) instead.
+* [ListBrowserFiles](#listbrowserfiles) - List Browser Session Files
+* [DownloadBrowserFile](#downloadbrowserfile) - Download Browser Session File
+* [UploadBrowserFile](#uploadbrowserfile) - Upload Browser Session File
+* [DeleteBrowserFile](#deletebrowserfile) - Delete Browser Session File
 * [ProxyBrowserPortRequest](#proxybrowserportrequest) - Proxy Browser Port Request
 * [RunCommand](#runcommand) - Run Command
 * [RunCode](#runcode) - Run Code
@@ -410,6 +414,232 @@ func main() {
 ### Response
 
 **[*operations.GetSessionURLResponse](../../models/operations/getsessionurlresponse.md), error**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| apierrors.HTTPValidationError | 422                           | application/json              |
+| apierrors.APIError            | 4XX, 5XX                      | \*/\*                         |
+
+## ListBrowserFiles
+
+List regular files staged in a browser session's transfer directory (`downloads` or `uploads`).
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listBrowserSessionFiles" method="get" path="/api/v1/sandbox/sessions/{session_id}/browser/files" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Sandbox.ListBrowserFiles(ctx, "browser-demo-20260318", mka1.Pointer("downloads"), optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Any != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | browser-demo-20260318                                               |
+| `dir`                                                               | `*string`                                                           | :heavy_minus_sign:                                                  | N/A                                                                 | downloads                                                           |
+| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_browser_20260318                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.ListBrowserSessionFilesResponse](../../models/operations/listbrowsersessionfilesresponse.md), error**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| apierrors.HTTPValidationError | 422                           | application/json              |
+| apierrors.APIError            | 4XX, 5XX                      | \*/\*                         |
+
+## DownloadBrowserFile
+
+Download raw bytes of a regular file from a browser session's transfer directory (`downloads/...` or `uploads/...`), up to 50 MiB.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="downloadBrowserSessionFile" method="get" path="/api/v1/sandbox/sessions/{session_id}/browser/files/{file_path}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Sandbox.DownloadBrowserFile(ctx, "browser-demo-20260318", "downloads/report.pdf", optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.ResponseStream != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | browser-demo-20260318                                               |
+| `filePath`                                                          | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | downloads/report.pdf                                                |
+| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_browser_20260318                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.DownloadBrowserSessionFileResponse](../../models/operations/downloadbrowsersessionfileresponse.md), error**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| apierrors.HTTPValidationError | 422                           | application/json              |
+| apierrors.APIError            | 4XX, 5XX                      | \*/\*                         |
+
+## UploadBrowserFile
+
+Stage raw file bytes under a browser session's `uploads/` transfer directory (up to 50 MiB) so a page `<input type="file">` can attach it.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="uploadBrowserSessionFile" method="put" path="/api/v1/sandbox/sessions/{session_id}/browser/files/{file_path}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Sandbox.UploadBrowserFile(ctx, operations.UploadBrowserSessionFileRequest{
+        SessionID: "browser-demo-20260318",
+        FilePath: "uploads/req-1/report.pdf",
+        SessionToken: optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Any != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                    | :heavy_check_mark:                                                                                       | The context to use for the request.                                                                      |
+| `request`                                                                                                | [operations.UploadBrowserSessionFileRequest](../../models/operations/uploadbrowsersessionfilerequest.md) | :heavy_check_mark:                                                                                       | The request object to use for the request.                                                               |
+| `opts`                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                 | :heavy_minus_sign:                                                                                       | The options for this request.                                                                            |
+
+### Response
+
+**[*operations.UploadBrowserSessionFileResponse](../../models/operations/uploadbrowsersessionfileresponse.md), error**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| apierrors.HTTPValidationError | 422                           | application/json              |
+| apierrors.APIError            | 4XX, 5XX                      | \*/\*                         |
+
+## DeleteBrowserFile
+
+Delete a regular staged file from a browser session's `downloads/` or `uploads/` transfer directory.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteBrowserSessionFile" method="delete" path="/api/v1/sandbox/sessions/{session_id}/browser/files/{file_path}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Sandbox.DeleteBrowserFile(ctx, "browser-demo-20260318", "uploads/req-1/report.pdf", optionalnullable.From(mka1.Pointer("sandbox_test_browser_20260318")), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `sessionID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | browser-demo-20260318                                               |
+| `filePath`                                                          | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | uploads/req-1/report.pdf                                            |
+| `sessionToken`                                                      | optionalnullable.OptionalNullable[`string`]                         | :heavy_minus_sign:                                                  | N/A                                                                 | sandbox_test_browser_20260318                                       |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.DeleteBrowserSessionFileResponse](../../models/operations/deletebrowsersessionfileresponse.md), error**
 
 ### Errors
 

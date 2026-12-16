@@ -984,6 +984,10 @@ func main() {
 * [SetPricing](docs/sdks/sandbox/README.md#setpricing) - Set Sandbox Pricing
 * [GetBrowserURL](docs/sdks/sandbox/README.md#getbrowserurl) - Get Browser Session URL
 * [~~GetURL~~](docs/sdks/sandbox/README.md#geturl) - Get Browser Session URL (Deprecated) :warning: **Deprecated** Use [GetBrowserURL](docs/sdks/sandbox/README.md#getbrowserurl) instead.
+* [ListBrowserFiles](docs/sdks/sandbox/README.md#listbrowserfiles) - List Browser Session Files
+* [DownloadBrowserFile](docs/sdks/sandbox/README.md#downloadbrowserfile) - Download Browser Session File
+* [UploadBrowserFile](docs/sdks/sandbox/README.md#uploadbrowserfile) - Upload Browser Session File
+* [DeleteBrowserFile](docs/sdks/sandbox/README.md#deletebrowserfile) - Delete Browser Session File
 * [ProxyBrowserPortRequest](docs/sdks/sandbox/README.md#proxybrowserportrequest) - Proxy Browser Port Request
 * [RunCommand](docs/sdks/sandbox/README.md#runcommand) - Run Command
 * [RunCode](docs/sdks/sandbox/README.md#runcode) - Run Code

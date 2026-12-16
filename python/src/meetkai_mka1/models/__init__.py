@@ -2069,6 +2069,10 @@ if TYPE_CHECKING:
         DeleteAPIKeyBudgetResponseTypedDict,
         DeleteAPIKeyBudgetScope,
     )
+    from .deletebrowsersessionfileop import (
+        DeleteBrowserSessionFileRequest,
+        DeleteBrowserSessionFileRequestTypedDict,
+    )
     from .deletecatalogmodelresponse import (
         DeleteCatalogModelResponse,
         DeleteCatalogModelResponseTypedDict,
@@ -2431,6 +2435,10 @@ if TYPE_CHECKING:
         DownloadAuditExportResponseResult,
         DownloadAuditExportResponseResultTypedDict,
         DownloadAuditExportResponseTypedDict,
+    )
+    from .downloadbrowsersessionfileop import (
+        DownloadBrowserSessionFileRequest,
+        DownloadBrowserSessionFileRequestTypedDict,
     )
     from .downloadorgexportop import (
         DownloadOrgExportRequest,
@@ -4541,6 +4549,10 @@ if TYPE_CHECKING:
     )
     from .listbatchesop import ListBatchesRequest, ListBatchesRequestTypedDict
     from .listbatchesresponse import ListBatchesResponse, ListBatchesResponseTypedDict
+    from .listbrowsersessionfilesop import (
+        ListBrowserSessionFilesRequest,
+        ListBrowserSessionFilesRequestTypedDict,
+    )
     from .listbudgetsop import (
         ListBudgetsAction1,
         ListBudgetsAction2,
@@ -8538,6 +8550,10 @@ if TYPE_CHECKING:
         UpdateVectorStoreFileAttributesRequestAttributesTypedDict,
         UpdateVectorStoreFileAttributesRequestTypedDict,
     )
+    from .uploadbrowsersessionfileop import (
+        UploadBrowserSessionFileRequest,
+        UploadBrowserSessionFileRequestTypedDict,
+    )
     from .uploadevalsampletrajectoryop import (
         UploadEvalSampleTrajectoryRequestRequest,
         UploadEvalSampleTrajectoryRequestRequestTypedDict,
@@ -10349,6 +10365,8 @@ __all__ = [
     "DeleteAgentScheduleResponseTypedDict",
     "DeleteAgentSecretRequest",
     "DeleteAgentSecretRequestTypedDict",
+    "DeleteBrowserSessionFileRequest",
+    "DeleteBrowserSessionFileRequestTypedDict",
     "DeleteCatalogModelResponse",
     "DeleteCatalogModelResponseTypedDict",
     "DeleteClusterAppRequest",
@@ -10593,6 +10611,8 @@ __all__ = [
     "DownloadAuditExportResponseResult",
     "DownloadAuditExportResponseResultTypedDict",
     "DownloadAuditExportResponseTypedDict",
+    "DownloadBrowserSessionFileRequest",
+    "DownloadBrowserSessionFileRequestTypedDict",
     "DownloadOrgExportRequest",
     "DownloadOrgExportRequestTypedDict",
     "DownloadOrgExportResponse",
@@ -12225,6 +12245,8 @@ __all__ = [
     "ListBatchesRequestTypedDict",
     "ListBatchesResponse",
     "ListBatchesResponseTypedDict",
+    "ListBrowserSessionFilesRequest",
+    "ListBrowserSessionFilesRequestTypedDict",
     "ListBudgetsAction1",
     "ListBudgetsAction2",
     "ListBudgetsData1",
@@ -15263,6 +15285,8 @@ __all__ = [
     "UpdateVectorStoreFileAttributesRequestRequest",
     "UpdateVectorStoreFileAttributesRequestRequestTypedDict",
     "UpdateVectorStoreFileAttributesRequestTypedDict",
+    "UploadBrowserSessionFileRequest",
+    "UploadBrowserSessionFileRequestTypedDict",
     "UploadEvalSampleTrajectoryRequest",
     "UploadEvalSampleTrajectoryRequestRequest",
     "UploadEvalSampleTrajectoryRequestRequestTypedDict",
@@ -16996,6 +17020,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteAPIKeyBudgetResponse": ".deleteapikeybudgetop",
     "DeleteAPIKeyBudgetResponseTypedDict": ".deleteapikeybudgetop",
     "DeleteAPIKeyBudgetScope": ".deleteapikeybudgetop",
+    "DeleteBrowserSessionFileRequest": ".deletebrowsersessionfileop",
+    "DeleteBrowserSessionFileRequestTypedDict": ".deletebrowsersessionfileop",
     "DeleteCatalogModelResponse": ".deletecatalogmodelresponse",
     "DeleteCatalogModelResponseTypedDict": ".deletecatalogmodelresponse",
     "DeleteClusterAppRequest": ".deleteclusterappop",
@@ -17240,6 +17266,8 @@ _dynamic_imports: dict[str, str] = {
     "DownloadAuditExportResponseResult": ".downloadauditexportop",
     "DownloadAuditExportResponseResultTypedDict": ".downloadauditexportop",
     "DownloadAuditExportResponseTypedDict": ".downloadauditexportop",
+    "DownloadBrowserSessionFileRequest": ".downloadbrowsersessionfileop",
+    "DownloadBrowserSessionFileRequestTypedDict": ".downloadbrowsersessionfileop",
     "DownloadOrgExportRequest": ".downloadorgexportop",
     "DownloadOrgExportRequestTypedDict": ".downloadorgexportop",
     "DownloadOrgExportResponse": ".downloadorgexportop",
@@ -18873,6 +18901,8 @@ _dynamic_imports: dict[str, str] = {
     "ListBatchesRequestTypedDict": ".listbatchesop",
     "ListBatchesResponse": ".listbatchesresponse",
     "ListBatchesResponseTypedDict": ".listbatchesresponse",
+    "ListBrowserSessionFilesRequest": ".listbrowsersessionfilesop",
+    "ListBrowserSessionFilesRequestTypedDict": ".listbrowsersessionfilesop",
     "ListBudgetsAction1": ".listbudgetsop",
     "ListBudgetsAction2": ".listbudgetsop",
     "ListBudgetsData1": ".listbudgetsop",
@@ -21896,6 +21926,8 @@ _dynamic_imports: dict[str, str] = {
     "UpdateVectorStoreFileAttributesRequestAttributes": ".updatevectorstorefileattributesrequest",
     "UpdateVectorStoreFileAttributesRequestAttributesTypedDict": ".updatevectorstorefileattributesrequest",
     "UpdateVectorStoreFileAttributesRequestTypedDict": ".updatevectorstorefileattributesrequest",
+    "UploadBrowserSessionFileRequest": ".uploadbrowsersessionfileop",
+    "UploadBrowserSessionFileRequestTypedDict": ".uploadbrowsersessionfileop",
     "UploadEvalSampleTrajectoryRequestRequest": ".uploadevalsampletrajectoryop",
     "UploadEvalSampleTrajectoryRequestRequestTypedDict": ".uploadevalsampletrajectoryop",
     "UploadEvalSampleTrajectoryRequest": ".uploadevalsampletrajectoryrequest",

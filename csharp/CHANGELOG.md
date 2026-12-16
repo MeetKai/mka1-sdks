@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.28.12 — 2026-12-16
+### Other changes
+* `Sdk.Sandbox.ListBrowserFiles()`: Added
+* `Sdk.Sandbox.DownloadBrowserFile()`: Added
+* `Sdk.Sandbox.UploadBrowserFile()`: Added
+* `Sdk.Sandbox.DeleteBrowserFile()`: Added
+
 ## v0.28.11 — 2026-12-16
 No SDK method changes.
 

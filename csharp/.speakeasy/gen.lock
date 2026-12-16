@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 73c9ff488e8f65da72ab5af559f4b619
+  docChecksum: 253ceff101128168deb0b60039c97564
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.28.11
-  configChecksum: 809ea7d81cc5ab74a40063d2c29467a7
+  releaseVersion: 0.28.12
+  configChecksum: deb58b2c5da5db06396b7d866578a80c
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 0a31ecaa-7472-417f-9cd5-355feb48a91d
-  pristine_commit_hash: eb7a8948e7a476b7bda577038148fdcd6dee1f14
-  pristine_tree_hash: ec79fe10cffed3f851b5635840915bd2c18311d6
+  generation_id: 7d6e7536-6702-4be5-a844-8bd0dce45bfd
+  pristine_commit_hash: d57438963c6e15bb5baf21d061bd3617f2289d59
+  pristine_tree_hash: 27034e73209140ebb42e348775085f589505e26b
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -290,8 +290,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:556ccdf58e56bf3512a0db2cad8d4466e7b7caf2
-    pristine_git_object: 7eefb2b44244accd32483546d0c302a0de5f9efa
+    last_write_checksum: sha1:ae787c22f57d6eebcf00ee6044ad3cf53d09e24e
+    pristine_git_object: f07a5c340092ccf99cd2069e082271a02e264033
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -358,12 +358,12 @@ trackedFiles:
     pristine_git_object: f08008c6e22ec6701d4b346f94d4fccc19fc5f75
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:655536c7b486b2cfe901cddc8277bd0d1384615d
-    pristine_git_object: be7f02a6b2c39748220255523612554a41220f12
+    last_write_checksum: sha1:5204a4383154d43e7a90cc88cf4b3087815fbb7a
+    pristine_git_object: 19b3cec50096767eea6acaa12d5d0359437dac13
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
-    last_write_checksum: sha1:5e41b359526bfc2a6bef65bdf44e3d8205c2eb5d
-    pristine_git_object: 044be28dcd10cd92ca5cba2fc5906319d4f671d7
+    last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
+    pristine_git_object: 82888adc89bb66ac3587a31cba8986d920a9c8b9
   src/MeetKai/MKA1/SandboxConnectors.cs:
     id: ac739f6437e3
     last_write_checksum: sha1:8f5b0747c7026b34b015bf84f6a27d3f0ab11174
@@ -12772,6 +12772,14 @@ trackedFiles:
     id: ec0c3fc4264d
     last_write_checksum: sha1:e4fe2694cd3f2c9010f79918824b016ebbc6089d
     pristine_git_object: 91c2c98e87bd75a6a52d57d318fc6f1ac9048b71
+  src/MeetKai/MKA1/Types/Requests/DeleteBrowserSessionFileRequest.cs:
+    id: 1485e65cd476
+    last_write_checksum: sha1:4f79871519cc8ba2af3c587b2dd2410771a4f9f3
+    pristine_git_object: eb775c7cc9ab2466fc3efce3554a50a0357511d1
+  src/MeetKai/MKA1/Types/Requests/DeleteBrowserSessionFileResponse.cs:
+    id: ae7bca399bb8
+    last_write_checksum: sha1:7758bc7800d2ba4fa8e6cbf26bfbfaf615b39612
+    pristine_git_object: aa87716202297cabf88f11102043d72c281ea849
   src/MeetKai/MKA1/Types/Requests/DeleteClusterAppRequest.cs:
     id: bc35d9ec6a2a
     last_write_checksum: sha1:7cc43fd43d2d2d58f60885317b31c96341f29e82
@@ -13480,6 +13488,14 @@ trackedFiles:
     id: 4df8a79dc658
     last_write_checksum: sha1:18ce0cce7a794e389a81ae77f73bf8f3b0b8ff03
     pristine_git_object: 850563fab1c4e6709d56d8424007f1e72fe6519b
+  src/MeetKai/MKA1/Types/Requests/DownloadBrowserSessionFileRequest.cs:
+    id: 32ff8179f048
+    last_write_checksum: sha1:6af594bfa2696745db0115b138494a0d3e2ddcf4
+    pristine_git_object: fa0545babe55e0d99bd00d7f84fc67e98bc0a971
+  src/MeetKai/MKA1/Types/Requests/DownloadBrowserSessionFileResponse.cs:
+    id: 3c066f538cf3
+    last_write_checksum: sha1:6a2fe52f9f11347985a43a647c0875d0222ebf91
+    pristine_git_object: 6dc8a52acf0131efbff96d85fb4b983e67062c3a
   src/MeetKai/MKA1/Types/Requests/DownloadOrgExportRequest.cs:
     id: 7416ed974b72
     last_write_checksum: sha1:a997e1bbba41f74d98f7b24d5e4fd62491572a5e
@@ -16044,6 +16060,14 @@ trackedFiles:
     id: ac9ae4a2901f
     last_write_checksum: sha1:91abf85207525e6a4757eb9502d04a76eaa118e4
     pristine_git_object: e8fdb36ff62afe7f1bfb028c35e131663a8c84ba
+  src/MeetKai/MKA1/Types/Requests/ListBrowserSessionFilesRequest.cs:
+    id: 7dff9dae5e7e
+    last_write_checksum: sha1:22252bd68f9eda1076fc6f5b056d2eb6f9201145
+    pristine_git_object: 461bb70ee8a604cb97e84ff425d0aa04e8f04774
+  src/MeetKai/MKA1/Types/Requests/ListBrowserSessionFilesResponse.cs:
+    id: c2c3019bd405
+    last_write_checksum: sha1:70c76f9f9538cd5dbd03fe4e32dba8adedf5b3b4
+    pristine_git_object: a9c476d6caf7ba705443421e00e9f20e0c797002
   src/MeetKai/MKA1/Types/Requests/ListBudgetsAction1.cs:
     id: 41ac83e8e3e4
     last_write_checksum: sha1:5298872d750681df115a88dfc446fe60a6327376
@@ -20536,6 +20560,14 @@ trackedFiles:
     id: 3af6d33d8ea1
     last_write_checksum: sha1:3a5c4657bdebffa3dd9aac3d424f626a3bb469e7
     pristine_git_object: 57bdabc7c5b1c015f2ac7539e07354bd0702f381
+  src/MeetKai/MKA1/Types/Requests/UploadBrowserSessionFileRequest.cs:
+    id: 5ad7afc424f3
+    last_write_checksum: sha1:a368916445bb21382a5a3c44268532741b812ec9
+    pristine_git_object: 0d0cb643625235dd8dfe0035406603e798e035f6
+  src/MeetKai/MKA1/Types/Requests/UploadBrowserSessionFileResponse.cs:
+    id: 69350afbc2a0
+    last_write_checksum: sha1:6ede0b74b61262751c8b792e95653b18a9d8d716
+    pristine_git_object: 0192deb25f3045cd8af8ff49acded2b8b5a1431a
   src/MeetKai/MKA1/Types/Requests/UploadEvalSampleTrajectoryRequest.cs:
     id: 9f16c8033e84
     last_write_checksum: sha1:aa9811677570cdae72d8c6da48a6e5ac5726c0b1
@@ -20642,8 +20674,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:c4d3f5194818741d324328ba4392d9b1b859fe1c
-    pristine_git_object: 6a20a718ec1489c22b399a33b908a0211c64e77b
+    last_write_checksum: sha1:6e276b773fb87ff2fdca0d38d998e39f36545a03
+    pristine_git_object: 0956fde35372b8e8ad5195bcf13b41fe6dbc9eeb
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -30196,4 +30228,60 @@ examples:
           application/json: {"message": "<value>"}
         "429":
           application/json: {"message": "<value>"}
+  listBrowserSessionFiles:
+    speakeasy-default-list-browser-session-files:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+        query:
+          dir: "downloads"
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "200":
+          application/json: "<value>"
+        "422":
+          application/json: {}
+  downloadBrowserSessionFile:
+    speakeasy-default-download-browser-session-file:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+          file_path: "downloads/report.pdf"
+        query:
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "200":
+          application/octet-stream: "0xf3b3F5EF7a"
+        "422":
+          application/json: {}
+  uploadBrowserSessionFile:
+    speakeasy-default-upload-browser-session-file:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+          file_path: "uploads/req-1/report.pdf"
+        query:
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "200":
+          application/json: "<value>"
+        "422":
+          application/json: {}
+  deleteBrowserSessionFile:
+    speakeasy-default-delete-browser-session-file:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+          file_path: "uploads/req-1/report.pdf"
+        query:
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "422":
+          application/json: {}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Sandbox.ListBrowserFiles()`: **Added**
+  * `Sdk.Sandbox.DownloadBrowserFile()`: **Added**
+  * `Sdk.Sandbox.UploadBrowserFile()`: **Added**
+  * `Sdk.Sandbox.DeleteBrowserFile()`: **Added**

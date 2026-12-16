@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 73c9ff488e8f65da72ab5af559f4b619
+  docChecksum: 253ceff101128168deb0b60039c97564
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.11
-  configChecksum: 955bac83e3b9e471be42c801917c68e1
+  releaseVersion: 0.14.12
+  configChecksum: 77301fdf2f44d0cdbf08bcb539e80818
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 6990a1cf-2338-411d-91de-80aaac0a8a0b
-  pristine_commit_hash: dd41b80bd401e0067a8486e7e02fc6519bd44ecc
-  pristine_tree_hash: 7e28ed0be0dd8e4d33e67ed0fdca3062037f3295
+  generation_id: d7ae6473-42cd-48bc-a030-3d52d6832719
+  pristine_commit_hash: cc40f8a71b58b89c4e993ca5310c66ceab2ee511
+  pristine_tree_hash: e580c3dc3b1d4fd6060f9585f489fc3dceb74970
 features:
   go:
     acceptHeaders: 2.81.2
@@ -12521,6 +12521,14 @@ trackedFiles:
     id: 8137653961cd
     last_write_checksum: sha1:feb443032e82cc708a20e90fd562fd3eddce969d
     pristine_git_object: fc28b01645bd09ff6c713feb7c1c84bbb9b28cb9
+  docs/models/operations/deletebrowsersessionfilerequest.md:
+    id: 8329975c203b
+    last_write_checksum: sha1:991c1b1f3a1ffb0a6a34c6b0f2dbb8de9e8d32de
+    pristine_git_object: 51c6bd30f80240f42be8ef805fccdaa35d6e0763
+  docs/models/operations/deletebrowsersessionfileresponse.md:
+    id: cb29d23dccdb
+    last_write_checksum: sha1:0c61e87d36caae2bd5daaa1f6609aeac1b9be71e
+    pristine_git_object: 88f3ef62907932185838ad4253db00b469bd5dd3
   docs/models/operations/deleteclusterapprequest.md:
     id: 2016718dfbd7
     last_write_checksum: sha1:2a1760a24dc09afbb03dddcabc21f630acacdf52
@@ -13229,6 +13237,14 @@ trackedFiles:
     id: 423e86a96af7
     last_write_checksum: sha1:1b6e1c3a90dc524e571118708bce53da0ae76e68
     pristine_git_object: df17ebde3e373dcfe6a553d87247b3964b9e5b87
+  docs/models/operations/downloadbrowsersessionfilerequest.md:
+    id: 431df7aeec5d
+    last_write_checksum: sha1:d9c816e44843752d202639ea7a84a3c389ff50c9
+    pristine_git_object: e7867bfcc4840578dd3cb564edd5bc4e62e5a84f
+  docs/models/operations/downloadbrowsersessionfileresponse.md:
+    id: e948aee7f3b7
+    last_write_checksum: sha1:3017c1f4042a90225bb3033b6628bb4938341693
+    pristine_git_object: 3e143123ff7daa07dc9778c0b82820bafffd9ac3
   docs/models/operations/downloadorgexportrequest.md:
     id: 7834c0ccc096
     last_write_checksum: sha1:25ebe140234871d038d533e2b575870fca44c1be
@@ -15793,6 +15809,14 @@ trackedFiles:
     id: e08b8322af6a
     last_write_checksum: sha1:b6a95e4f7771e4d583a198552704df1c3fcf2219
     pristine_git_object: 534a65ec526ed91f6e2a5043310332fe7701a55c
+  docs/models/operations/listbrowsersessionfilesrequest.md:
+    id: 3aec87df2599
+    last_write_checksum: sha1:12f1677959e917aa52d6e55cc64463f524431cec
+    pristine_git_object: b9cb7c68d4fa601828895e7c1fde456611a2120a
+  docs/models/operations/listbrowsersessionfilesresponse.md:
+    id: 3d606647c9a2
+    last_write_checksum: sha1:665dc36102706d4ec38fe4412b18902a1ec87f9b
+    pristine_git_object: e8669f4124382976c46dc8090b075fa0644333d6
   docs/models/operations/listbudgetsaction1.md:
     id: 9f40377dca4a
     last_write_checksum: sha1:d164d9d3483c4ea0b2c51dd6df3d6d6996b3cf96
@@ -20289,6 +20313,14 @@ trackedFiles:
     id: e69246ccb298
     last_write_checksum: sha1:174f02667e47f97ef1d1138c1f3cc8d87766bc6e
     pristine_git_object: 0ddfd0a3447ef9b7cc29992447bc4a63386e7807
+  docs/models/operations/uploadbrowsersessionfilerequest.md:
+    id: 3267e1a4ae6d
+    last_write_checksum: sha1:fb779a42912eec6a9e4bad74dcf72413e324642d
+    pristine_git_object: c38adef8f61d7fe237c3155f51a0f3fb949f9efa
+  docs/models/operations/uploadbrowsersessionfileresponse.md:
+    id: 76266ffb5616
+    last_write_checksum: sha1:ac717af4b04031da86c3fb1e3229d245f7d8d323
+    pristine_git_object: 595d45eef7a441934e01d049634d7af7268c2d20
   docs/models/operations/uploadevalsampletrajectoryrequest.md:
     id: 38898916f311
     last_write_checksum: sha1:7831db1090a16c82cc09a2139a5f795c3ff8223c
@@ -20655,8 +20687,8 @@ trackedFiles:
     pristine_git_object: 5943e7806de411bcd2f1547ea2b132b7aee23f68
   docs/sdks/sandbox/README.md:
     id: 16b3b8b0e152
-    last_write_checksum: sha1:c09d53039cf76d78b11c81ace31d99edb019295b
-    pristine_git_object: f5f8fc0f633a696c445d2df6da4aec9ad3154632
+    last_write_checksum: sha1:3da51c0c60201c7edbe7f91643b503a7eae0d034
+    pristine_git_object: 6422969d85bc77317b128c8f7421f12ceff2dd61
   docs/sdks/sandboxconnectors/README.md:
     id: 910084aa7065
     last_write_checksum: sha1:807ab6643de7b7be80d50fb1bb1cdb7299e2393c
@@ -26317,6 +26349,10 @@ trackedFiles:
     id: 2bf1dbddf0fb
     last_write_checksum: sha1:ee8f957faead13bb2f1008772037d5f26ea2c979
     pristine_git_object: a7cd43d0dadbcc1f41232e455c8b4cb062e3275c
+  models/operations/deletebrowsersessionfile.go:
+    id: c5a86b16fc62
+    last_write_checksum: sha1:a51084b5631c975dd1cef2665862b21809812ed8
+    pristine_git_object: 2642a9e45210d2fab823188e20a971cbd5ec62e3
   models/operations/deleteclusterapp.go:
     id: 7344ca7572f5
     last_write_checksum: sha1:ad29258f72b57f6d3cd217951d988458205cd024
@@ -26573,6 +26609,10 @@ trackedFiles:
     id: d3ef3249a61c
     last_write_checksum: sha1:11e76e38cd0ccf0caeb056c8a711afd5f31b8d79
     pristine_git_object: 4506472f99cc08bc7d5be074f52474a63ed44eda
+  models/operations/downloadbrowsersessionfile.go:
+    id: 28f6317d28fb
+    last_write_checksum: sha1:8658edb656c8e3186886ddcd68a273a5ded211d4
+    pristine_git_object: f879376df68448a246bbbbf9e9befa469835cd44
   models/operations/downloadorgexport.go:
     id: 8e2b509d4cd2
     last_write_checksum: sha1:555931417588acc9b2b644962aa4821349829a75
@@ -27325,6 +27365,10 @@ trackedFiles:
     id: eb63754972df
     last_write_checksum: sha1:ae9a418cd54f3fdaa0a413e4ea76e4cc34caecc8
     pristine_git_object: aaa5ad61a8962e24b0d9607ebcb53303f8c8a07d
+  models/operations/listbrowsersessionfiles.go:
+    id: 441b2f36cf38
+    last_write_checksum: sha1:81d3588a5738289f0741fe1ebe0f14e4b9d1f51e
+    pristine_git_object: a8ed1c25d2746bd0d7d5740ff13b925ea3de101e
   models/operations/listbudgets.go:
     id: bbc7c1b72114
     last_write_checksum: sha1:eeccc93636097923d6f262aa0119b2a575d14636
@@ -28517,6 +28561,10 @@ trackedFiles:
     id: a969b86755e9
     last_write_checksum: sha1:73f9795d383808ac6e3843370a0ef9d6cd374121
     pristine_git_object: d1b9abfc406e3fcc9bcc15e35d95f4f5d4d38148
+  models/operations/uploadbrowsersessionfile.go:
+    id: e99734d020ee
+    last_write_checksum: sha1:68028009a5407a49e2907dd2153682ee87d10547
+    pristine_git_object: ff29b5f84854fb614801ecbb485d28c986e31074
   models/operations/uploadevalsampletrajectory.go:
     id: d03adf95af08
     last_write_checksum: sha1:bed2cd2d2df5f8b859ce16f4cdb47618e227f6e5
@@ -28603,8 +28651,8 @@ trackedFiles:
     pristine_git_object: f5cedfcd6927e332d512f294874fe2a3e0f7ade7
   sandbox.go:
     id: 6c412c91ca73
-    last_write_checksum: sha1:04450d8e86860a7fb9c853c2294a71e03c19e380
-    pristine_git_object: 74e40bbfe5b9f88a1ac8b977bc0c45e26c1ce772
+    last_write_checksum: sha1:fc5480fc6ba13a2efee712ecc67e5a2548ee095f
+    pristine_git_object: 430216fbca2d69502255483bdd706bf8589ba834
   sandboxconnectors.go:
     id: bd8ab50b458a
     last_write_checksum: sha1:634d02fb75d9d325a5cf9910d1ffa3e0bcb6d1f8
@@ -28615,8 +28663,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:5b434207770d1fe8ff2918dcdd87f9db6af5a583
-    pristine_git_object: 643853eccc9a8d9bc25bdf35ee8a5d55330d8423
+    last_write_checksum: sha1:9c391877d6997213f113a8927db89394d30d72d9
+    pristine_git_object: 1f8b32a757d09305a7553f6fc5fe234b775df6b4
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36660,4 +36708,60 @@ examples:
           application/json: {"message": "<value>"}
         "429":
           application/json: {"message": "<value>"}
+  listBrowserSessionFiles:
+    speakeasy-default-list-browser-session-files:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+        query:
+          dir: "downloads"
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "200":
+          application/json: "<value>"
+        "422":
+          application/json: {}
+  downloadBrowserSessionFile:
+    speakeasy-default-download-browser-session-file:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+          file_path: "downloads/report.pdf"
+        query:
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "200":
+          application/octet-stream: "x-file: example.file"
+        "422":
+          application/json: {}
+  uploadBrowserSessionFile:
+    speakeasy-default-upload-browser-session-file:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+          file_path: "uploads/req-1/report.pdf"
+        query:
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "200":
+          application/json: "<value>"
+        "422":
+          application/json: {}
+  deleteBrowserSessionFile:
+    speakeasy-default-delete-browser-session-file:
+      parameters:
+        path:
+          session_id: "browser-demo-20260318"
+          file_path: "uploads/req-1/report.pdf"
+        query:
+          session_token: "sandbox_test_browser_20260318"
+      responses:
+        "422":
+          application/json: {}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Sandbox.ListBrowserFiles()`: **Added**
+  * `Sdk.Sandbox.DownloadBrowserFile()`: **Added**
+  * `Sdk.Sandbox.UploadBrowserFile()`: **Added**
+  * `Sdk.Sandbox.DeleteBrowserFile()`: **Added**

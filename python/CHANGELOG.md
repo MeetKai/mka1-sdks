@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.25.20 — 2026-12-16
+### Other changes
+* `sdk.sandbox.list_browser_files()`: Added
+* `sdk.sandbox.download_browser_file()`: Added
+* `sdk.sandbox.upload_browser_file()`: Added
+* `sdk.sandbox.delete_browser_file()`: Added
+
 ## v0.25.19 — 2026-12-16
 No SDK method changes.
 
