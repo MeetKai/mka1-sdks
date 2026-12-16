@@ -36,7 +36,7 @@ namespace MeetKai.MKA1.Types.Components
         public DateTime CreatedAt { get; set; } = default!;
 
         /// <summary>
-        /// A resource that has ended (succeeded, failed or terminated) lists none.
+        /// A resource that is ending (finalizing or terminating), whatever ends it, or has ended (succeeded, failed or terminated) lists none. A service that is provisioning again after losing every serving replica keeps its URLs listed: its state, not its URLs, says whether it serves now.
         /// </summary>
         [JsonProperty("endpoints")]
         public List<ComputeEndpoint> Endpoints { get; set; } = default!;

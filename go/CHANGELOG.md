@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.14.10 — 2026-12-16
+No SDK method changes.
+
 ## v0.14.9 — 2026-12-15
 ### Other changes
 * `Sdk.Auth.Apps.List()`: `response.Apps[].Description` Added

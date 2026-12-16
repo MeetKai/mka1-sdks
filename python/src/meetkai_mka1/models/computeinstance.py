@@ -21,7 +21,7 @@ from typing_extensions import NotRequired, TypedDict
 
 class ComputeInstanceTypedDict(TypedDict):
     endpoints: List[ComputeEndpointTypedDict]
-    r"""An instance of a resource that has ended (succeeded, failed or terminated) lists none."""
+    r"""An instance of a resource that is ending (finalizing or terminating) or has ended (succeeded, failed or terminated) lists none."""
     hardware: ComputeHardwareTypedDict
     id: str
     provider_id: str
@@ -47,7 +47,7 @@ class ComputeInstanceTypedDict(TypedDict):
 
 class ComputeInstance(BaseModel):
     endpoints: List[ComputeEndpoint]
-    r"""An instance of a resource that has ended (succeeded, failed or terminated) lists none."""
+    r"""An instance of a resource that is ending (finalizing or terminating) or has ended (succeeded, failed or terminated) lists none."""
 
     hardware: ComputeHardware
 

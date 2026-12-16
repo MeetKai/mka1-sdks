@@ -14,7 +14,7 @@ type ComputeService struct {
 	AllocatedAt *time.Time     `json:"allocated_at,omitzero"`
 	Compute     ComputeRequest `json:"compute"`
 	CreatedAt   time.Time      `json:"created_at"`
-	// A resource that has ended (succeeded, failed or terminated) lists none.
+	// A resource that is ending (finalizing or terminating), whatever ends it, or has ended (succeeded, failed or terminated) lists none. A service that is provisioning again after losing every serving replica keeps its URLs listed: its state, not its URLs, says whether it serves now.
 	Endpoints []ComputeEndpoint `json:"endpoints"`
 	Hardware  *ComputeHardware  `json:"hardware,omitzero"`
 	ID        string            `json:"id"`

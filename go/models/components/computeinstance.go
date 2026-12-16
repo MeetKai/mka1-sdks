@@ -10,7 +10,7 @@ import (
 type ComputeInstance struct {
 	AllocatedAt *time.Time `json:"allocated_at,omitzero"`
 	CreatedAt   *time.Time `json:"created_at,omitzero"`
-	// An instance of a resource that has ended (succeeded, failed or terminated) lists none.
+	// An instance of a resource that is ending (finalizing or terminating) or has ended (succeeded, failed or terminated) lists none.
 	Endpoints   []ComputeEndpoint `json:"endpoints"`
 	ExitCode    *int64            `json:"exit_code,omitzero"`
 	Hardware    ComputeHardware   `json:"hardware"`

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 13fc9d07cd3992e05083c5151ada7c8e
+  docChecksum: da54a61aa2406537e55333ec01461a62
   docVersion: 1.1.0
   speakeasyVersion: 1.814.4
   generationVersion: 2.973.3
-  releaseVersion: 0.14.9
-  configChecksum: 08f2e6f9aaf155e14ca84597d0a047ba
+  releaseVersion: 0.14.10
+  configChecksum: 9aa23930c7d214e8f134a051bd179d0e
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 7a4a4075-fc40-430e-b007-d441d5b15c2c
-  pristine_commit_hash: c2d7c2a8ec46941dff8f39a13c652468acbd5690
-  pristine_tree_hash: 485f9807e3dcfb266abecd9293952266a8bedfc0
+  generation_id: 51fa1367-0d98-4b50-a380-536d116c315d
+  pristine_commit_hash: 0ae5f51891e42eda00c68f49174128367f059a36
+  pristine_tree_hash: 32571ad9d1acbaece8e6e260f86ef31b1a5588c5
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4291,8 +4291,8 @@ trackedFiles:
     pristine_git_object: e85683911556d7f31c452e883497b9ac5ee7d9aa
   docs/models/components/computeinstance.md:
     id: db2b3acbe25f
-    last_write_checksum: sha1:a145eb9bc62e3f43aa47930dd2ec3012a333158b
-    pristine_git_object: 2790ea0d88a5400257bc60266f14f72893cd6ec0
+    last_write_checksum: sha1:85b0a1771acf6ea7831f09ae3f4eb7597094615d
+    pristine_git_object: cc53a40dd6c28bddf7b3f9803b3a917b0daf9244
   docs/models/components/computeinstancelist.md:
     id: 5fcccb343a74
     last_write_checksum: sha1:27dee59f9ae95e92cd554fc399398bacdd32a353
@@ -4303,8 +4303,8 @@ trackedFiles:
     pristine_git_object: e751fc33d67d62db211d0bc056bc83028e985e18
   docs/models/components/computejob.md:
     id: e31eed50938d
-    last_write_checksum: sha1:faa43767404e23c129732271cefa2f6d98762481
-    pristine_git_object: f302d171fd0451b288d2a665c2ae31755cbadca8
+    last_write_checksum: sha1:08fd6f3eaa564817795b4666ec1d6fea81069541
+    pristine_git_object: 1ab1cdab415c2de59fda2a7bed4a4be7c7441a08
   docs/models/components/computejobcreate.md:
     id: b624f597fcef
     last_write_checksum: sha1:a80f3aa27983e847d82b9fa4c1927a4bcfd48366
@@ -4507,8 +4507,8 @@ trackedFiles:
     pristine_git_object: a0e18d25b90c3d273eca3f7edab531fa8085a265
   docs/models/components/computeservice.md:
     id: 5505de1f7728
-    last_write_checksum: sha1:1db528848afaec3a29d37f47f5e8285c15c9614d
-    pristine_git_object: b3edeaafad69a0325ee10d1804cd003eda74b5c5
+    last_write_checksum: sha1:d9b7eb0b21fa992f5cd027663f3378a6083e9e00
+    pristine_git_object: 58f11b2386f510ec23cec542ceffcae9aa8d401c
   docs/models/components/computeserviceinput.md:
     id: 84895de9436d
     last_write_checksum: sha1:96649621fcfda180d88eaaca0632383594147d25
@@ -21955,8 +21955,8 @@ trackedFiles:
     pristine_git_object: 369a164f80d48d22cdb94bb3cfca600e06605f37
   models/components/computeinstance.go:
     id: dc4eac4cf48a
-    last_write_checksum: sha1:d6156c9827d47615dbf4bd9ddb5744fb65d2b62e
-    pristine_git_object: e568dcb7c6c9a85f7afefeedb086a10e85bc4e35
+    last_write_checksum: sha1:b2df41b24c0c5b40596c12c021c32cf4a3a63df1
+    pristine_git_object: a31f451fb03af130cc86d293f157ef179df19a9e
   models/components/computeinstancelist.go:
     id: 44fa1fe36415
     last_write_checksum: sha1:b6b54b39785c9b99a2b40ee6b589cc040a839599
@@ -21967,8 +21967,8 @@ trackedFiles:
     pristine_git_object: 61e7c92260e5b04b2d84e5c64bfdbb2077d74ac2
   models/components/computejob.go:
     id: ee0e65312b6a
-    last_write_checksum: sha1:c130088bc6f93dd826b36afd5d9e8ce52b9362ec
-    pristine_git_object: 6c9c0ca094e9f1a57d4dca08cb04374affe927a4
+    last_write_checksum: sha1:faa6e4f001e6ab9357b83f901d9950bf191d929e
+    pristine_git_object: 670ae321e785fb112164577186e7093f0488db3e
   models/components/computejobcreate.go:
     id: b2a487c71bab
     last_write_checksum: sha1:906d479dc8fd0aebf3edf2632de0742f1362f330
@@ -22135,8 +22135,8 @@ trackedFiles:
     pristine_git_object: 9ea408da514fc61a53e9a51d9236c4f3bba16808
   models/components/computeservice.go:
     id: 63bd34157153
-    last_write_checksum: sha1:99aa07cc8e40b1c8dd5d388fbb2c08b677496239
-    pristine_git_object: 9811c1927f5531c3a1abd1583d654511674aa78e
+    last_write_checksum: sha1:4c250f840fc1b4735ced8b5361b2b071d346bf0c
+    pristine_git_object: af2081264ab37e6234b0769046ba6fd0c1fb4ab4
   models/components/computeserviceinput.go:
     id: 297060fbfc43
     last_write_checksum: sha1:9908073f45f9175b16a9967375d72fde6d33a3fb
@@ -28615,8 +28615,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:9998cb1f848e041844879c1605330f9b8f7d3d39
-    pristine_git_object: 0fd742ed181a20358943e5bccbbd7242c8ccf7f4
+    last_write_checksum: sha1:c2fb39588bf6896f40c1a5a2f371d328aed6c434
+    pristine_git_object: f12a39564148ddbe5713b88e50fbc8dfab1d8d72
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36661,4 +36661,3 @@ examples:
         "429":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Auth.Apps.List()`:  `response.Apps[].Description` **Added**\n* `Sdk.Auth.Apps.Create()`: \n  *  `request.Body.Description` **Added**\n  *  `response.App.Description` **Added**\n* `Sdk.Auth.Apps.Get()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Apps.Update()`: \n  *  `request.Body.Description` **Added**\n  *  `response.App.Description` **Added**\n* `Sdk.Auth.Apps.Submit()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Apps.Catalog()`:  `response.Apps[].Description` **Added**\n* `Sdk.Auth.Apps.ListSubscriptions()`:  `response.Apps[].Description` **Added**\n* `Sdk.Auth.Apps.Subscribe()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Cluster.ListApps()`:  `response.Apps[].Description` **Added**\n* `Sdk.Auth.Cluster.GetApp()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Cluster.ApproveApp()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Cluster.RejectApp()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Cluster.SuspendApp()`:  `response.App.Description` **Added**\n* `Sdk.Auth.Cluster.UnsuspendApp()`:  `response.App.Description` **Added**\n"

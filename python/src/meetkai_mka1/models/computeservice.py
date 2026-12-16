@@ -33,7 +33,7 @@ class ComputeServiceTypedDict(TypedDict):
     compute: ComputeRequestTypedDict
     created_at: datetime
     endpoints: List[ComputeEndpointTypedDict]
-    r"""A resource that has ended (succeeded, failed or terminated) lists none."""
+    r"""A resource that is ending (finalizing or terminating), whatever ends it, or has ended (succeeded, failed or terminated) lists none. A service that is provisioning again after losing every serving replica keeps its URLs listed: its state, not its URLs, says whether it serves now."""
     id: str
     limits: ComputeLimitsTypedDict
     reason: Nullable[ComputeReasonTypedDict]
@@ -64,7 +64,7 @@ class ComputeService(BaseModel):
     created_at: datetime
 
     endpoints: List[ComputeEndpoint]
-    r"""A resource that has ended (succeeded, failed or terminated) lists none."""
+    r"""A resource that is ending (finalizing or terminating), whatever ends it, or has ended (succeeded, failed or terminated) lists none. A service that is provisioning again after losing every serving replica keeps its URLs listed: its state, not its URLs, says whether it serves now."""
 
     id: str
 
