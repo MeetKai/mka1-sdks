@@ -731,7 +731,7 @@ func main() {
 
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
-| apierrors.ErrorEnvelope | 400, 401                | application/json        |
+| apierrors.ErrorEnvelope | 400, 401, 422           | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## GetAgent
@@ -841,7 +841,7 @@ func main() {
 
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
-| apierrors.ErrorEnvelope | 400, 401, 404           | application/json        |
+| apierrors.ErrorEnvelope | 400, 401, 404, 422      | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## DeleteAgent

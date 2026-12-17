@@ -2433,7 +2433,7 @@ class Agents(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "201", "application/json"):
             return unmarshal_json_response(models.Agent, http_res)
-        if utils.match_response(http_res, ["400", "401"], "application/json"):
+        if utils.match_response(http_res, ["400", "401", "422"], "application/json"):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -2596,7 +2596,7 @@ class Agents(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "201", "application/json"):
             return unmarshal_json_response(models.Agent, http_res)
-        if utils.match_response(http_res, ["400", "401"], "application/json"):
+        if utils.match_response(http_res, ["400", "401", "422"], "application/json"):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -2954,7 +2954,9 @@ class Agents(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.Agent, http_res)
-        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "404", "422"], "application/json"
+        ):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -3120,7 +3122,9 @@ class Agents(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.Agent, http_res)
-        if utils.match_response(http_res, ["400", "401", "404"], "application/json"):
+        if utils.match_response(
+            http_res, ["400", "401", "404", "422"], "application/json"
+        ):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

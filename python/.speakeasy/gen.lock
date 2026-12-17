@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 05c9e255dcca78b7c4f7d0bc2928f371
+  docChecksum: 660b9317991d51ed2d66e1c7cc9e4a20
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.26.3
-  configChecksum: 2bdfe68287d2587b8b445203f4acf056
+  releaseVersion: 0.26.4
+  configChecksum: 3a52d80c57c26dbf49ffc422123dbd49
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 244ea486-2672-493d-a5a3-2248c5881145
-  pristine_commit_hash: ecd4f0a293ce5ba75d21dc3974d6a874b504b51c
-  pristine_tree_hash: 5c2a260df9355aa990d5898f3a06355cdccb1ada
+  generation_id: 0f16f21b-fbd4-4d86-a2cc-a8ab779b373e
+  pristine_commit_hash: 63d1d783a424e2a51f5e168ab46a7423f3703c56
+  pristine_tree_hash: f61e808fdf67780b01c26613fc4b219fdc684267
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:b25d0c36dc5f42e9f5ae09040719a4424e9b9654
-    pristine_git_object: 355b6e8439d858a6b0962e0b9d3ff84a1531faa9
+    last_write_checksum: sha1:c2a6fb324bed4ccb374c52545636181d53e470c8
+    pristine_git_object: a7077be829e5489a534db0c918c1c3e79a585d3b
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:06a53c66d2362b32d40ef83f6eaf8be50f05a866
-    pristine_git_object: 6ca1fb29605d3bb3c4c9144d534b6ea4deb10225
+    last_write_checksum: sha1:25317bf2937a2f597fa2180424a9aa989cce39a3
+    pristine_git_object: 78c1a1a9676f4864fb55fba81b435f6377c3c33a
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:f32646163ce451c10aa63dc5c8bd58a5103c3708
@@ -114,8 +114,8 @@ trackedFiles:
     pristine_git_object: f7fbe9b81b8aba8dd50a6a0470bd3d7e9f521863
   src/meetkai_mka1/agents.py:
     id: e8a0b7197605
-    last_write_checksum: sha1:1d393c6028aa7bc8a5700ddc9a83f50ab5f8eb1c
-    pristine_git_object: cce79570bc35ae58dc7414c7dd7dee3d74fd29ae
+    last_write_checksum: sha1:b9a24923f72c5117cb24f6e6b398249c26a1044e
+    pristine_git_object: 480524974d6c6a52054953ada3fd2a1e8fee3630
   src/meetkai_mka1/analytics.py:
     id: 26dddedd9251
     last_write_checksum: sha1:bd29af8ce1e8d3bc50b22a908ea4f0fe62f493ec
@@ -17698,4 +17698,7 @@ examples:
         "503":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.agent_connectors.create_slack_setup_link()`: **Added**\n* `sdk.agent_connectors.create_agent_connector()`: \n  *  `request.body.union(slack)` **Changed**\n* `sdk.agent_connectors.update_agent_connector_access()`:  `request` **Changed**\n"
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.agents.create_agent()`:  `error.status[422]` **Added**
+  * `sdk.agents.update_agent()`:  `error.status[422]` **Added**

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.26.4 — 2026-12-17
+### Other changes
+* `sdk.agents.create_agent()`: `error.status[422]` Added
+* `sdk.agents.update_agent()`: `error.status[422]` Added
+
 ## v0.26.3 — 2026-12-17
 ### Other changes
 * `sdk.agent_connectors.create_slack_setup_link()`: Added
