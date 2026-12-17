@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 8bbeba654317e9a0be8ebdeab0c53a60
+  docChecksum: 19aa14c95408de4bd7eb74813cdae547
   docVersion: 1.1.0
-  speakeasyVersion: 1.814.5
-  generationVersion: 2.973.3
-  releaseVersion: 0.70.16
-  configChecksum: 98da8208abe7627908f6d60939e4b427
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 0.70.17
+  configChecksum: 597614e31054718af530a4a49cd2bffe
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 3714de0e-2ab4-40c8-be77-86f089dec828
-  pristine_commit_hash: 2b35b87937ed523d8da5ac458990d1829bb3da59
-  pristine_tree_hash: a3e1aafb0b80031cfccaa037548b23aee3ae9a97
+  generation_id: e126cb1a-5eba-46e2-859d-0e3b730d4a71
+  pristine_commit_hash: c521ae0cd413bb1fb3bf3d7e6850680c1d3da45f
+  pristine_tree_hash: 591d72ec86773c7932db5ceffe4b48187eae6350
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:15cfb271d01befa5d56eb08d4d5c44a9b39ce83d
-    pristine_git_object: 030584cf05cbde8eb8bc530283f7a23f69e089c0
+    last_write_checksum: sha1:3d86a6a14f67b0f7266807adfe8ac053f8abe086
+    pristine_git_object: 2e914985a98178b1f83d0e11cfdd3d8af2a70289
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:66427e5087dc407c16e7f09d658f00adf8403f4d
-    pristine_git_object: 89b0093525c9defe8f7086d319f3ea4e960d0dad
+    last_write_checksum: sha1:7c899016524cf90bb3414a22495b4f1e5d7ff36c
+    pristine_git_object: 88e1aad2da2f320eb7c8b83250267b38d112f187
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2936,8 +2936,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:c0b3c18663bd90d2461c5566aa9bf5e3028b7f53
-    pristine_git_object: 454a4274b1ca9b758d68e30f3af51aa99145f1f6
+    last_write_checksum: sha1:cc7f7e3bcb4826b0f1b172ce756b77ca38f06032
+    pristine_git_object: 253f686e39a1ad5f05dd43b5caf32d0cefc9eafb
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -3012,8 +3012,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:e29efaefdf293ccf8b929c6755846e57414fd3e9
-    pristine_git_object: dfc77cf4aa3c1abd2dcce8b0d95f47fd270b6137
+    last_write_checksum: sha1:d610dcdaa07f317b9cbcf72c06aedabe6ff62ea2
+    pristine_git_object: 6fec9bfa5ba9652354cea5e29ed3137f37e76623
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -3028,8 +3028,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:4336dcdbff3d06739ad0ae6d77ff0e16c8aa3c80
-    pristine_git_object: acc13132655f80691305c79f1fdd1a98d3012a80
+    last_write_checksum: sha1:26db3a118fef400e602cf72067978487a5836d06
+    pristine_git_object: 7d9fbd104f9395b1aa5c0b0f4fe2e7bee305c037
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -6740,8 +6740,8 @@ trackedFiles:
     pristine_git_object: 5dbc439e1ec28724c9e034c38b8055fa98617858
   src/models/components/createslackagentconnectorrequest.ts:
     id: dc60186f2bc5
-    last_write_checksum: sha1:7421a7cf254b228339151277fa8723e247d8e802
-    pristine_git_object: 9e037df70582482f1f379a35abe562b53680bd5b
+    last_write_checksum: sha1:e17c5bcdafc697356fad42a4aecd968b7573f917
+    pristine_git_object: d200813ff8f2cf6dacb47f297a6513596edec06b
   src/models/components/createsupportcaserequest.ts:
     id: d9140b801b96
     last_write_checksum: sha1:9df1ae3559a12a0fe70370b9148ef8b0bf344875

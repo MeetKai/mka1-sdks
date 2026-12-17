@@ -45,7 +45,7 @@ export type CreateSlackAgentConnectorRequestAccess = {
    */
   userIds?: Array<string> | undefined;
   /**
-   * Slack user IDs who may press Approve on a held risky action. With allowlist, the person who asked may also approve. With anyone, only these users may, so whoever asks for an action cannot also approve it; leave it empty and no one can approve from Slack.
+   * Additional Slack user IDs who may press Approve on any held risky action. Anyone allowed to message the bot may already approve their own held actions.
    */
   approverUserIds?: Array<string> | undefined;
 };
