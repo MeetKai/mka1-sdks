@@ -34,7 +34,7 @@ export enum CreateAcceptEnum {
  * Create an agent-powered response with tool support
  *
  * @remarks
- * Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+ * Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -177,8 +177,8 @@ async function $do(
   >(
     M.json(200, operations.CreateResponseResponse$inboundSchema),
     M.sse(200, operations.CreateResponseResponse$inboundSchema),
-    M.fail("4XX"),
-    M.fail("5XX"),
+    M.fail([402, 403, "4XX"]),
+    M.fail([503, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Get a batch
  *
  * @remarks
- * Retrieves a batch by its ID.
+ * Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

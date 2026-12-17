@@ -262,7 +262,7 @@ export class Responses extends ClientSDK {
    * Create an agent-powered response with tool support
    *
    * @remarks
-   * Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+   * Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
    */
   async create(
     request: operations.CreateResponseRequest,

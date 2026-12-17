@@ -5,22 +5,15 @@ from .bucketwidth import BucketWidth
 from .responsesgroupby import ResponsesGroupBy
 from meetkai_mka1.types import (
     BaseModel,
-    Nullable,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
-from meetkai_mka1.utils import (
-    FieldMetadata,
-    HeaderMetadata,
-    QueryParamMetadata,
-    validate_const,
-)
+from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, QueryParamMetadata
 import pydantic
 from pydantic import model_serializer
-from pydantic.functional_validators import AfterValidator
-from typing import Any, List, Literal, Optional
+from typing import List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -145,108 +138,3 @@ class GetResponsesUsageRequest(BaseModel):
                     m[k] = val
 
         return m
-
-
-class GetResponsesUsageDataTypedDict(TypedDict):
-    start_time: int
-    r"""Unix timestamp of bucket start (inclusive). A UTC minute, hour or midnight, except for a first bucket that starts at the query's start_time"""
-    end_time: int
-    r"""Unix timestamp of bucket end (exclusive). The next UTC boundary, or the query's end_time for a last bucket that ends there"""
-    results: List[Nullable[Any]]
-    r"""Array of usage results for this time bucket"""
-    object: Literal["bucket"]
-
-
-class GetResponsesUsageData(BaseModel):
-    start_time: int
-    r"""Unix timestamp of bucket start (inclusive). A UTC minute, hour or midnight, except for a first bucket that starts at the query's start_time"""
-
-    end_time: int
-    r"""Unix timestamp of bucket end (exclusive). The next UTC boundary, or the query's end_time for a last bucket that ends there"""
-
-    results: List[Nullable[Any]]
-    r"""Array of usage results for this time bucket"""
-
-    object: Annotated[
-        Annotated[Literal["bucket"], AfterValidator(validate_const("bucket"))],
-        pydantic.Field(alias="object"),
-    ] = "bucket"
-
-
-class GetResponsesUsageResponseTypedDict(TypedDict):
-    r"""OK"""
-
-    data: List[GetResponsesUsageDataTypedDict]
-    has_more: bool
-    r"""True when the requested window holds more buckets than this page returned; fetch them with next_page"""
-    next_page: Nullable[str]
-    r"""Cursor for the next page: pass it as `page` with the same query parameters to continue at the next bucket. Null on the last page"""
-    as_of: int
-    r"""Unix timestamp when these figures were computed. A cached report keeps the time it was computed, so this shows the report's age"""
-    settlement_window_seconds: int
-    r"""How long after it occurs usage stays provisional: 86400 (24 hours). Usage older than that is final and no longer changes"""
-    final_through: int
-    r"""Unix timestamp (as_of minus settlement_window_seconds) before which usage is final; usage at or after it is provisional"""
-    final: bool
-    r"""True when the whole requested window ends at or before final_through, so every figure in the report is final"""
-    object: Literal["page"]
-
-
-class GetResponsesUsageResponse(BaseModel):
-    r"""OK"""
-
-    data: List[GetResponsesUsageData]
-
-    has_more: bool
-    r"""True when the requested window holds more buckets than this page returned; fetch them with next_page"""
-
-    next_page: Nullable[str]
-    r"""Cursor for the next page: pass it as `page` with the same query parameters to continue at the next bucket. Null on the last page"""
-
-    as_of: int
-    r"""Unix timestamp when these figures were computed. A cached report keeps the time it was computed, so this shows the report's age"""
-
-    settlement_window_seconds: int
-    r"""How long after it occurs usage stays provisional: 86400 (24 hours). Usage older than that is final and no longer changes"""
-
-    final_through: int
-    r"""Unix timestamp (as_of minus settlement_window_seconds) before which usage is final; usage at or after it is provisional"""
-
-    final: bool
-    r"""True when the whole requested window ends at or before final_through, so every figure in the report is final"""
-
-    object: Annotated[
-        Annotated[Literal["page"], AfterValidator(validate_const("page"))],
-        pydantic.Field(alias="object"),
-    ] = "page"
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                m[k] = val
-
-        return m
-
-
-try:
-    GetResponsesUsageData.model_rebuild()
-except NameError:
-    pass
-try:
-    GetResponsesUsageResponse.model_rebuild()
-except NameError:
-    pass

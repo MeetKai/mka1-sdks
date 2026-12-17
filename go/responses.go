@@ -34,7 +34,7 @@ func newResponses(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.
 }
 
 // Create an agent-powered response with tool support
-// Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+// Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Responses) Create(ctx context.Context, body components.ResponsesCreateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateResponseResponse, error) {
@@ -268,12 +268,18 @@ func (s *Responses) Create(ctx context.Context, body components.ResponsesCreateR
 			}
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
+	case httpRes.StatusCode == 402:
+		fallthrough
+	case httpRes.StatusCode == 403:
+		fallthrough
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {
 			return nil, err
 		}
 		return nil, apierrors.NewAPIError("API error occurred", httpRes.StatusCode, string(rawBody), httpRes)
+	case httpRes.StatusCode == 503:
+		fallthrough
 	case httpRes.StatusCode >= 500 && httpRes.StatusCode < 600:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {

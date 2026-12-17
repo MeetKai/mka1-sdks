@@ -218,12 +218,12 @@ func (s *LlmUsage) Completions(ctx context.Context, request operations.GetComple
 				return nil, err
 			}
 
-			var out operations.GetCompletionsUsageResponseBody
+			var out components.CompletionsUsagePage
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.Object = &out
+			res.CompletionsUsagePage = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {
@@ -442,12 +442,12 @@ func (s *LlmUsage) Responses(ctx context.Context, request operations.GetResponse
 				return nil, err
 			}
 
-			var out operations.GetResponsesUsageResponseBody
+			var out components.ResponsesUsagePage
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.Object = &out
+			res.ResponsesUsagePage = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {

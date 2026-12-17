@@ -30,7 +30,7 @@ namespace MeetKai.MKA1
         /// Create an agent-powered response with tool support.
         /// </summary>
         /// <remarks>
-        /// Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.<br/>
+        /// Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="body">A <see cref="ResponsesCreateRequest"/> parameter.</param>
@@ -359,7 +359,7 @@ namespace MeetKai.MKA1
         /// Create an agent-powered response with tool support.
         /// </summary>
         /// <remarks>
-        /// Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.<br/>
+        /// Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="body">A <see cref="ResponsesCreateRequest"/> parameter.</param>

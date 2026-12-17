@@ -14,7 +14,7 @@ export const tool$llmSpeechSpeak: ToolDefinition<typeof args> = {
   name: "llm-speech-speak",
   description: `Text to speech
 
-Convert text to speech with automatic language detection.
+Convert text to speech with automatic language detection. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
 
 **Request Body:**
 - \`text\`: Input text to convert to speech - required

@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create a batch
  *
  * @remarks
- * Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.
+ * Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses. Set max_concurrency to process lines in parallel within model limits. Lines use the model’s applicable batch rates when configured, otherwise online rates. Group costs by task_type to distinguish batch work such as batch_responses.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -171,7 +171,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.BatchObject$inboundSchema),
-    M.fail("4XX"),
+    M.fail([400, "4XX"]),
     M.fail("5XX"),
   )(response, req);
   if (!result.ok) {

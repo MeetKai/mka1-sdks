@@ -399,14 +399,14 @@ namespace MeetKai.MKA1
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
                     var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    GetCompletionsUsageResponseBody obj;
+                    CompletionsUsagePage obj;
                     try
                     {
-                        obj = ResponseBodyDeserializer.DeserializeNotNull<GetCompletionsUsageResponseBody>(httpResponseBody, NullValueHandling.Ignore);
+                        obj = ResponseBodyDeserializer.DeserializeNotNull<CompletionsUsagePage>(httpResponseBody, NullValueHandling.Ignore);
                     }
                     catch (Exception ex)
                     {
-                        throw new ResponseValidationException("Failed to deserialize response body into GetCompletionsUsageResponseBody.", httpRequest, httpResponse, httpResponseBody, ex);
+                        throw new ResponseValidationException("Failed to deserialize response body into CompletionsUsagePage.", httpRequest, httpResponse, httpResponseBody, ex);
                     }
 
                     var response = new GetCompletionsUsageResponse() {
@@ -415,7 +415,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.Object = obj;
+                    response.CompletionsUsagePage = obj;
                     return response;
                 }
 
@@ -551,14 +551,14 @@ namespace MeetKai.MKA1
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
                     var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    GetResponsesUsageResponseBody obj;
+                    ResponsesUsagePage obj;
                     try
                     {
-                        obj = ResponseBodyDeserializer.DeserializeNotNull<GetResponsesUsageResponseBody>(httpResponseBody, NullValueHandling.Ignore);
+                        obj = ResponseBodyDeserializer.DeserializeNotNull<ResponsesUsagePage>(httpResponseBody, NullValueHandling.Ignore);
                     }
                     catch (Exception ex)
                     {
-                        throw new ResponseValidationException("Failed to deserialize response body into GetResponsesUsageResponseBody.", httpRequest, httpResponse, httpResponseBody, ex);
+                        throw new ResponseValidationException("Failed to deserialize response body into ResponsesUsagePage.", httpRequest, httpResponse, httpResponseBody, ex);
                     }
 
                     var response = new GetResponsesUsageResponse() {
@@ -567,7 +567,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.Object = obj;
+                    response.ResponsesUsagePage = obj;
                     return response;
                 }
 

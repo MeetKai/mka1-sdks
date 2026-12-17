@@ -120,7 +120,7 @@ func main() {
 
 ## Speak
 
-Convert text to speech with automatic language detection.
+Convert text to speech with automatic language detection. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
 
 **Request Body:**
 - `text`: Input text to convert to speech - required
@@ -186,7 +186,7 @@ func main() {
 
 ## SpeakStreaming
 
-Convert text to speech with real-time streaming audio delivery.
+Convert text to speech with real-time streaming audio delivery. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
 
 **Key Features:**
 - Low-latency audio streaming - playback can start immediately as chunks arrive

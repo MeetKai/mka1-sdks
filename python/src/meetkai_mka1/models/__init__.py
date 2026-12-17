@@ -941,6 +941,18 @@ if TYPE_CHECKING:
         CompleteMcpOAuthRequestTypedDict,
     )
     from .completionsgroupby import CompletionsGroupBy
+    from .completionsusagebucket import (
+        CompletionsUsageBucket,
+        CompletionsUsageBucketTypedDict,
+    )
+    from .completionsusagepage import (
+        CompletionsUsagePage,
+        CompletionsUsagePageTypedDict,
+    )
+    from .completionsusageresult import (
+        CompletionsUsageResult,
+        CompletionsUsageResultTypedDict,
+    )
     from .computeaccelerator import (
         ComputeAccelerator,
         ComputeAcceleratorTypedDict,
@@ -3314,12 +3326,8 @@ if TYPE_CHECKING:
         GetCompletionFeedbackStatsRequestTypedDict,
     )
     from .getcompletionsusageop import (
-        GetCompletionsUsageData,
-        GetCompletionsUsageDataTypedDict,
         GetCompletionsUsageRequest,
         GetCompletionsUsageRequestTypedDict,
-        GetCompletionsUsageResponse,
-        GetCompletionsUsageResponseTypedDict,
     )
     from .getcomputesecretop import (
         GetComputeSecretRequest,
@@ -3911,12 +3919,8 @@ if TYPE_CHECKING:
         GetResponsePermissionRequestTypedDict,
     )
     from .getresponsesusageop import (
-        GetResponsesUsageData,
-        GetResponsesUsageDataTypedDict,
         GetResponsesUsageRequest,
         GetResponsesUsageRequestTypedDict,
-        GetResponsesUsageResponse,
-        GetResponsesUsageResponseTypedDict,
     )
     from .getsandboxenvironmentop import (
         GetSandboxEnvironmentRequest,
@@ -6799,6 +6803,15 @@ if TYPE_CHECKING:
         ResponseStreamingEventTypedDict,
         UnknownResponseStreamingEvent,
     )
+    from .responsesusagebucket import (
+        ResponsesUsageBucket,
+        ResponsesUsageBucketTypedDict,
+    )
+    from .responsesusagepage import ResponsesUsagePage, ResponsesUsagePageTypedDict
+    from .responsesusageresult import (
+        ResponsesUsageResult,
+        ResponsesUsageResultTypedDict,
+    )
     from .responsetoolsearchcallcompletedevent import (
         ResponseToolSearchCallCompletedEvent,
         ResponseToolSearchCallCompletedEventTypedDict,
@@ -9570,6 +9583,12 @@ __all__ = [
     "CompleteMcpOAuthRequest",
     "CompleteMcpOAuthRequestTypedDict",
     "CompletionsGroupBy",
+    "CompletionsUsageBucket",
+    "CompletionsUsageBucketTypedDict",
+    "CompletionsUsagePage",
+    "CompletionsUsagePageTypedDict",
+    "CompletionsUsageResult",
+    "CompletionsUsageResultTypedDict",
     "CompoundFilter",
     "CompoundFilterFilter",
     "CompoundFilterFilterTypedDict",
@@ -11271,12 +11290,8 @@ __all__ = [
     "GetCompletionFeedbackStatsGroupBy",
     "GetCompletionFeedbackStatsRequest",
     "GetCompletionFeedbackStatsRequestTypedDict",
-    "GetCompletionsUsageData",
-    "GetCompletionsUsageDataTypedDict",
     "GetCompletionsUsageRequest",
     "GetCompletionsUsageRequestTypedDict",
-    "GetCompletionsUsageResponse",
-    "GetCompletionsUsageResponseTypedDict",
     "GetComputeSecretRequest",
     "GetComputeSecretRequestTypedDict",
     "GetComputeSecretResponse",
@@ -11714,12 +11729,8 @@ __all__ = [
     "GetResponseResponseBody",
     "GetResponseResponseBodyTypedDict",
     "GetResponseResponseTypedDict",
-    "GetResponsesUsageData",
-    "GetResponsesUsageDataTypedDict",
     "GetResponsesUsageRequest",
     "GetResponsesUsageRequestTypedDict",
-    "GetResponsesUsageResponse",
-    "GetResponsesUsageResponseTypedDict",
     "GetSandboxEnvironmentRequest",
     "GetSandboxEnvironmentRequestTypedDict",
     "GetSandboxUsageRequest",
@@ -13876,6 +13887,12 @@ __all__ = [
     "ResponsesCreateRequestTruncation",
     "ResponsesCreateRequestTypedDict",
     "ResponsesGroupBy",
+    "ResponsesUsageBucket",
+    "ResponsesUsageBucketTypedDict",
+    "ResponsesUsagePage",
+    "ResponsesUsagePageTypedDict",
+    "ResponsesUsageResult",
+    "ResponsesUsageResultTypedDict",
     "RestoreAgentRequest",
     "RestoreAgentRequestTypedDict",
     "RestoreLabellingItemRequest",
@@ -16212,6 +16229,12 @@ _dynamic_imports: dict[str, str] = {
     "CompleteMcpOAuthRequest": ".completemcpoauthop",
     "CompleteMcpOAuthRequestTypedDict": ".completemcpoauthop",
     "CompletionsGroupBy": ".completionsgroupby",
+    "CompletionsUsageBucket": ".completionsusagebucket",
+    "CompletionsUsageBucketTypedDict": ".completionsusagebucket",
+    "CompletionsUsagePage": ".completionsusagepage",
+    "CompletionsUsagePageTypedDict": ".completionsusagepage",
+    "CompletionsUsageResult": ".completionsusageresult",
+    "CompletionsUsageResultTypedDict": ".completionsusageresult",
     "ComputeAccelerator": ".computeaccelerator",
     "ComputeAcceleratorTypedDict": ".computeaccelerator",
     "HardwareClass": ".computeaccelerator",
@@ -17965,12 +17988,8 @@ _dynamic_imports: dict[str, str] = {
     "GetCompletionFeedbackStatsGroupBy": ".getcompletionfeedbackstatsop",
     "GetCompletionFeedbackStatsRequest": ".getcompletionfeedbackstatsop",
     "GetCompletionFeedbackStatsRequestTypedDict": ".getcompletionfeedbackstatsop",
-    "GetCompletionsUsageData": ".getcompletionsusageop",
-    "GetCompletionsUsageDataTypedDict": ".getcompletionsusageop",
     "GetCompletionsUsageRequest": ".getcompletionsusageop",
     "GetCompletionsUsageRequestTypedDict": ".getcompletionsusageop",
-    "GetCompletionsUsageResponse": ".getcompletionsusageop",
-    "GetCompletionsUsageResponseTypedDict": ".getcompletionsusageop",
     "GetComputeSecretRequest": ".getcomputesecretop",
     "GetComputeSecretRequestTypedDict": ".getcomputesecretop",
     "GetComputeSecretResponse": ".getcomputesecretop",
@@ -18421,12 +18440,8 @@ _dynamic_imports: dict[str, str] = {
     "GetResponseResponseTypedDict": ".getresponseop",
     "GetResponsePermissionRequest": ".getresponsepermissionop",
     "GetResponsePermissionRequestTypedDict": ".getresponsepermissionop",
-    "GetResponsesUsageData": ".getresponsesusageop",
-    "GetResponsesUsageDataTypedDict": ".getresponsesusageop",
     "GetResponsesUsageRequest": ".getresponsesusageop",
     "GetResponsesUsageRequestTypedDict": ".getresponsesusageop",
-    "GetResponsesUsageResponse": ".getresponsesusageop",
-    "GetResponsesUsageResponseTypedDict": ".getresponsesusageop",
     "GetSandboxEnvironmentRequest": ".getsandboxenvironmentop",
     "GetSandboxEnvironmentRequestTypedDict": ".getsandboxenvironmentop",
     "GetSandboxUsageRequest": ".getsandboxusageop",
@@ -20566,6 +20581,12 @@ _dynamic_imports: dict[str, str] = {
     "ResponseStreamingEvent": ".responsestreamingevent",
     "ResponseStreamingEventTypedDict": ".responsestreamingevent",
     "UnknownResponseStreamingEvent": ".responsestreamingevent",
+    "ResponsesUsageBucket": ".responsesusagebucket",
+    "ResponsesUsageBucketTypedDict": ".responsesusagebucket",
+    "ResponsesUsagePage": ".responsesusagepage",
+    "ResponsesUsagePageTypedDict": ".responsesusagepage",
+    "ResponsesUsageResult": ".responsesusageresult",
+    "ResponsesUsageResultTypedDict": ".responsesusageresult",
     "ResponseToolSearchCallCompletedEvent": ".responsetoolsearchcallcompletedevent",
     "ResponseToolSearchCallCompletedEventTypedDict": ".responsetoolsearchcallcompletedevent",
     "ResponseToolSearchCallInProgressEvent": ".responsetoolsearchcallinprogressevent",

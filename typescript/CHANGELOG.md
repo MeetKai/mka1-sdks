@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.71.0 — 2026-12-17
+### ⚠️ Breaking changes
+* `sdk.llm.usage.completions()`: `response.data[].results[]` Changed
+* `sdk.llm.usage.responses()`: `response.data[].results[]` Changed
+### Other changes
+* `sdk.llm.batches.create()`: `error.status[400]` Added
+* `sdk.llm.chat.createChat()`: `error` Changed
+* `sdk.llm.chat.stream()`: `error` Changed
+* `sdk.llm.files.delete()`: `error` Changed
+* `sdk.llm.responses.create()`: `error` Changed
+* `sdk.llm.speech.speak()`: `error.status[400]` Added
+* `sdk.llm.speech.speakStreaming()`: `error.status[400]` Added
+* `sdk.llm.vectorStores.update()`: `error.status[400]` Added
+
 ## v0.70.17 — 2026-12-17
 No SDK method changes.
 

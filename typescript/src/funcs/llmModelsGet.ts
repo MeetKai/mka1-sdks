@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * Retrieve a model
  *
  * @remarks
- * Retrieves a model instance, providing basic information about the model such as the owner and supported capabilities.
+ * Returns the model card, limits, capabilities and lifecycle for an active, visible ID. For a benchmark-backed alias, alias.served_model_id identifies the current target. A retired status is informational and does not itself prevent requests.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

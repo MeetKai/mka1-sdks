@@ -41,7 +41,13 @@ export type BatchObject = {
   inputFileId: string;
   completionWindow: string;
   status: BatchObjectStatus;
+  /**
+   * JSONL for all finalized lines, including errors and partial results on expiry. Match by custom_id.
+   */
   outputFileId?: string | null | undefined;
+  /**
+   * JSONL for failed lines only, including batch_expired for lines that missed the window.
+   */
   errorFileId?: string | null | undefined;
   createdAt: number;
   inProgressAt?: number | null | undefined;

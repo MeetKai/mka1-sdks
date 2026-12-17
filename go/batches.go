@@ -32,7 +32,7 @@ func newBatches(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Ho
 }
 
 // Create a batch
-// Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.
+// Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses. Set max_concurrency to process lines in parallel within model limits. Lines use the model’s applicable batch rates when configured, otherwise online rates. Group costs by task_type to distinguish batch work such as batch_responses.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Batches) Create(ctx context.Context, body components.CreateBatchRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.CreateBatchResponse, error) {
@@ -239,6 +239,8 @@ func (s *Batches) Create(ctx context.Context, body components.CreateBatchRequest
 			}
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
+	case httpRes.StatusCode == 400:
+		fallthrough
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {
@@ -494,7 +496,7 @@ func (s *Batches) List(ctx context.Context, after *string, limit *int64, xOnBeha
 }
 
 // Get a batch
-// Retrieves a batch by its ID.
+// Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Batches) Get(ctx context.Context, batchID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetBatchResponse, error) {

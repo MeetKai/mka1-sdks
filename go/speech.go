@@ -298,7 +298,7 @@ func (s *Speech) Transcribe(ctx context.Context, request operations.TranscribeRe
 }
 
 // Speak - Text to speech
-// Convert text to speech with automatic language detection.
+// Convert text to speech with automatic language detection. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
 //
 // **Request Body:**
 // - `text`: Input text to convert to speech - required
@@ -516,6 +516,8 @@ func (s *Speech) Speak(ctx context.Context, body components.TextToSpeechRequest,
 			}
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
+	case httpRes.StatusCode == 400:
+		fallthrough
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {
@@ -541,7 +543,7 @@ func (s *Speech) Speak(ctx context.Context, body components.TextToSpeechRequest,
 }
 
 // SpeakStreaming - Streaming text to speech
-// Convert text to speech with real-time streaming audio delivery.
+// Convert text to speech with real-time streaming audio delivery. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
 //
 // **Key Features:**
 // - Low-latency audio streaming - playback can start immediately as chunks arrive
@@ -787,6 +789,8 @@ func (s *Speech) SpeakStreaming(ctx context.Context, body components.TextToSpeec
 			}
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
+	case httpRes.StatusCode == 400:
+		fallthrough
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {

@@ -256,7 +256,7 @@ export class Files extends ClientSDK {
    * Delete file
    *
    * @remarks
-   * Delete a file from storage. The file is first removed from every vector store it is attached to, embeddings included, so it no longer appears in vector store search or `file_search` results. If that cannot finish, the file is kept and the request fails; retrying completes the deletion. Returns 400 `feature_unavailable` when the file is attached to a vector store while the search service is unavailable, and 409 when the file was added to a vector store during the deletion.
+   * Delete a file from storage as its owner or an organization admin. To detach from only one store, use DELETE /vector_stores/{vector_store_id}/files/{file_id} instead. The file is first removed from every vector store it is attached to, embeddings included, so it no longer appears in vector store search or `file_search` results. If that cannot finish, the file is kept and the request fails; retrying completes the deletion. Returns 400 `feature_unavailable` when the file is attached to a vector store while the search service is unavailable, and 409 when the file was added to a vector store during the deletion.
    */
   async delete(
     request: operations.DeleteFileRequest,

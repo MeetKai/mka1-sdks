@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Search a vector store
  *
  * @remarks
- * Performs semantic search within a vector store to find the most relevant document chunks for a query. Returns 410 once the vector store has expired.
+ * Searches a store the caller can read. Optional filters narrow this query only. Store readers can omit filters and search across the store, including mirrored content whose source permissions do not transfer. Returns 410 once the vector store has expired.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

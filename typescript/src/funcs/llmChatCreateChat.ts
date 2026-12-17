@@ -34,7 +34,7 @@ export enum CreateChatAcceptEnum {
  * [Deprecated] Chat completions for OpenAI SDK/client usage
  *
  * @remarks
- * **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+ * **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  *
@@ -182,8 +182,8 @@ async function $do(
     M.text(200, operations.CreateChatCompletionResponse$inboundSchema, {
       ctype: "text/event-stream",
     }),
-    M.fail("4XX"),
-    M.fail("5XX"),
+    M.fail([402, 403, "4XX"]),
+    M.fail([503, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

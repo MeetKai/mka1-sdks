@@ -118,140 +118,10 @@ func (g *GetCompletionsUsageRequest) GetXOnBehalfOf() *string {
 	return g.XOnBehalfOf
 }
 
-type GetCompletionsUsageData struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object string `const:"bucket" json:"object"`
-	// Unix timestamp of bucket start (inclusive). A UTC minute, hour or midnight, except for a first bucket that starts at the query's start_time
-	StartTime int64 `json:"start_time"`
-	// Unix timestamp of bucket end (exclusive). The next UTC boundary, or the query's end_time for a last bucket that ends there
-	EndTime int64 `json:"end_time"`
-	// Array of usage results for this time bucket
-	Results []any `json:"results"`
-}
-
-func (g GetCompletionsUsageData) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
-}
-
-func (g *GetCompletionsUsageData) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (g *GetCompletionsUsageData) GetObject() string {
-	return "bucket"
-}
-
-func (g *GetCompletionsUsageData) GetStartTime() int64 {
-	if g == nil {
-		return 0
-	}
-	return g.StartTime
-}
-
-func (g *GetCompletionsUsageData) GetEndTime() int64 {
-	if g == nil {
-		return 0
-	}
-	return g.EndTime
-}
-
-func (g *GetCompletionsUsageData) GetResults() []any {
-	if g == nil {
-		return []any{}
-	}
-	return g.Results
-}
-
-// GetCompletionsUsageResponseBody - OK
-type GetCompletionsUsageResponseBody struct {
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object string                    `const:"page" json:"object"`
-	Data   []GetCompletionsUsageData `json:"data"`
-	// True when the requested window holds more buckets than this page returned; fetch them with next_page
-	HasMore bool `json:"has_more"`
-	// Cursor for the next page: pass it as `page` with the same query parameters to continue at the next bucket. Null on the last page
-	NextPage *string `json:"next_page"`
-	// Unix timestamp when these figures were computed. A cached report keeps the time it was computed, so this shows the report's age
-	AsOf int64 `json:"as_of"`
-	// How long after it occurs usage stays provisional: 86400 (24 hours). Usage older than that is final and no longer changes
-	SettlementWindowSeconds int64 `json:"settlement_window_seconds"`
-	// Unix timestamp (as_of minus settlement_window_seconds) before which usage is final; usage at or after it is provisional
-	FinalThrough int64 `json:"final_through"`
-	// True when the whole requested window ends at or before final_through, so every figure in the report is final
-	Final bool `json:"final"`
-}
-
-func (g GetCompletionsUsageResponseBody) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(g, "", false)
-}
-
-func (g *GetCompletionsUsageResponseBody) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (g *GetCompletionsUsageResponseBody) GetObject() string {
-	return "page"
-}
-
-func (g *GetCompletionsUsageResponseBody) GetData() []GetCompletionsUsageData {
-	if g == nil {
-		return []GetCompletionsUsageData{}
-	}
-	return g.Data
-}
-
-func (g *GetCompletionsUsageResponseBody) GetHasMore() bool {
-	if g == nil {
-		return false
-	}
-	return g.HasMore
-}
-
-func (g *GetCompletionsUsageResponseBody) GetNextPage() *string {
-	if g == nil {
-		return nil
-	}
-	return g.NextPage
-}
-
-func (g *GetCompletionsUsageResponseBody) GetAsOf() int64 {
-	if g == nil {
-		return 0
-	}
-	return g.AsOf
-}
-
-func (g *GetCompletionsUsageResponseBody) GetSettlementWindowSeconds() int64 {
-	if g == nil {
-		return 0
-	}
-	return g.SettlementWindowSeconds
-}
-
-func (g *GetCompletionsUsageResponseBody) GetFinalThrough() int64 {
-	if g == nil {
-		return 0
-	}
-	return g.FinalThrough
-}
-
-func (g *GetCompletionsUsageResponseBody) GetFinal() bool {
-	if g == nil {
-		return false
-	}
-	return g.Final
-}
-
 type GetCompletionsUsageResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
-	Object *GetCompletionsUsageResponseBody
+	CompletionsUsagePage *components.CompletionsUsagePage
 }
 
 func (g GetCompletionsUsageResponse) MarshalJSON() ([]byte, error) {
@@ -272,9 +142,9 @@ func (g *GetCompletionsUsageResponse) GetHTTPMeta() components.HTTPMetadata {
 	return g.HTTPMeta
 }
 
-func (g *GetCompletionsUsageResponse) GetObject() *GetCompletionsUsageResponseBody {
+func (g *GetCompletionsUsageResponse) GetCompletionsUsagePage() *components.CompletionsUsagePage {
 	if g == nil {
 		return nil
 	}
-	return g.Object
+	return g.CompletionsUsagePage
 }

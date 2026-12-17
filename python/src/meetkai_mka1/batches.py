@@ -24,7 +24,7 @@ class Batches(BaseSDK):
     ) -> models.BatchObject:
         r"""Create a batch
 
-        Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.
+        Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses. Set max_concurrency to process lines in parallel within model limits. Lines use the model’s applicable batch rates when configured, otherwise online rates. Group costs by task_type to distinguish batch work such as batch_responses.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -32,7 +32,7 @@ class Batches(BaseSDK):
         :param endpoint:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param metadata:
-        :param max_concurrency: How many lines may be in flight at once, up to the gateway's ceiling (BATCH_MAX_LINE_CONCURRENCY). Defaults to the gateway's BATCH_DEFAULT_LINE_CONCURRENCY. A model's rate limits are respected before this: a line waits for its model's window rather than exceeding it.
+        :param max_concurrency: How many lines may be in flight at once, with a configurable default of 1 and ceiling of 32. A model's rate limits are respected before this: a line waits for its model's window rather than exceeding it.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -114,7 +114,7 @@ class Batches(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.BatchObject, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["400", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -138,7 +138,7 @@ class Batches(BaseSDK):
     ) -> models.BatchObject:
         r"""Create a batch
 
-        Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.
+        Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses. Set max_concurrency to process lines in parallel within model limits. Lines use the model’s applicable batch rates when configured, otherwise online rates. Group costs by task_type to distinguish batch work such as batch_responses.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -146,7 +146,7 @@ class Batches(BaseSDK):
         :param endpoint:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param metadata:
-        :param max_concurrency: How many lines may be in flight at once, up to the gateway's ceiling (BATCH_MAX_LINE_CONCURRENCY). Defaults to the gateway's BATCH_DEFAULT_LINE_CONCURRENCY. A model's rate limits are respected before this: a line waits for its model's window rather than exceeding it.
+        :param max_concurrency: How many lines may be in flight at once, with a configurable default of 1 and ceiling of 32. A model's rate limits are respected before this: a line waits for its model's window rather than exceeding it.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -228,7 +228,7 @@ class Batches(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.BatchObject, http_res)
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["400", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -455,7 +455,7 @@ class Batches(BaseSDK):
     ) -> models.BatchObject:
         r"""Get a batch
 
-        Retrieves a batch by its ID.
+        Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -555,7 +555,7 @@ class Batches(BaseSDK):
     ) -> models.BatchObject:
         r"""Get a batch
 
-        Retrieves a batch by its ID.
+        Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.
 
         If set, this operation will use `bearer_auth` from the global security.
 

@@ -82,7 +82,7 @@ namespace MeetKai.MKA1
         /// Text to speech.
         /// </summary>
         /// <remarks>
-        /// Convert text to speech with automatic language detection.<br/>
+        /// Convert text to speech with automatic language detection. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.<br/>
         /// <br/>
         /// **Request Body:**<br/>
         /// - `text`: Input text to convert to speech - required<br/>
@@ -114,7 +114,7 @@ namespace MeetKai.MKA1
         /// Streaming text to speech.
         /// </summary>
         /// <remarks>
-        /// Convert text to speech with real-time streaming audio delivery.<br/>
+        /// Convert text to speech with real-time streaming audio delivery. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.<br/>
         /// <br/>
         /// **Key Features:**<br/>
         /// - Low-latency audio streaming - playback can start immediately as chunks arrive<br/>
@@ -575,7 +575,7 @@ namespace MeetKai.MKA1
         /// Text to speech.
         /// </summary>
         /// <remarks>
-        /// Convert text to speech with automatic language detection.<br/>
+        /// Convert text to speech with automatic language detection. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.<br/>
         /// <br/>
         /// **Request Body:**<br/>
         /// - `text`: Input text to convert to speech - required<br/>
@@ -738,7 +738,7 @@ namespace MeetKai.MKA1
         /// Streaming text to speech.
         /// </summary>
         /// <remarks>
-        /// Convert text to speech with real-time streaming audio delivery.<br/>
+        /// Convert text to speech with real-time streaming audio delivery. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.<br/>
         /// <br/>
         /// **Key Features:**<br/>
         /// - Low-latency audio streaming - playback can start immediately as chunks arrive<br/>

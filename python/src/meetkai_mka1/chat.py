@@ -72,7 +72,7 @@ class Chat(BaseSDK):
     ) -> models.OpenAIChatCompletion:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -162,7 +162,7 @@ class Chat(BaseSDK):
     ) -> str:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -252,7 +252,7 @@ class Chat(BaseSDK):
     ) -> Union[models.OpenAIChatCompletion, str]:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -341,7 +341,7 @@ class Chat(BaseSDK):
     ) -> Union[models.OpenAIChatCompletion, str]:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -485,10 +485,10 @@ class Chat(BaseSDK):
             return unmarshal_json_response(models.OpenAIChatCompletion, http_res)
         if utils.match_response(http_res, "200", "text/event-stream"):
             return http_res.text
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
 
@@ -555,7 +555,7 @@ class Chat(BaseSDK):
     ) -> models.OpenAIChatCompletion:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -645,7 +645,7 @@ class Chat(BaseSDK):
     ) -> str:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -735,7 +735,7 @@ class Chat(BaseSDK):
     ) -> Union[models.OpenAIChatCompletion, str]:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -824,7 +824,7 @@ class Chat(BaseSDK):
     ) -> Union[models.OpenAIChatCompletion, str]:
         r"""[Deprecated] Chat completions for OpenAI SDK/client usage
 
-        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. This endpoint handles the request/response directly and returns standard OpenAI-formatted responses. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
+        **Deprecated: Use the Responses API (`/api/v1/llm/responses`) instead.** OpenAI-compatible chat completion endpoint designed for use with the official OpenAI client libraries (Python, Node.js, etc.). Supports both streaming and non-streaming requests by setting the `stream` parameter. The response and streamed chunks include resolved_model, resolved_provider and resolved_serving_location when known. Use Responses for explicit fallback chains. Use this when integrating with existing OpenAI client code. Note: The actual handler is registered at the Bun server level for optimal performance with the OpenAI SDK streaming format.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -968,10 +968,10 @@ class Chat(BaseSDK):
             return unmarshal_json_response(models.OpenAIChatCompletion, http_res)
         if utils.match_response(http_res, "200", "text/event-stream"):
             return http_res.text
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
 
@@ -1184,10 +1184,10 @@ class Chat(BaseSDK):
                 ),
                 client_ref=self,
             )
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
 
@@ -1403,10 +1403,10 @@ class Chat(BaseSDK):
                 ),
                 client_ref=self,
             )
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
 

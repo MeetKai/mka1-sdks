@@ -54,7 +54,7 @@ export type LlmModelsListEffectivePricesQueryError =
  * List effective prices for the caller's models
  *
  * @remarks
- * For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+ * For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
  */
 export function useLlmModelsListEffectivePrices(
   request: operations.ListEffectivePricesRequest,
@@ -81,7 +81,7 @@ export function useLlmModelsListEffectivePrices(
  * List effective prices for the caller's models
  *
  * @remarks
- * For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+ * For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
  */
 export function useLlmModelsListEffectivePricesSuspense(
   request: operations.ListEffectivePricesRequest,

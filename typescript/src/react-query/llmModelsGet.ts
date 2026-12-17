@@ -54,7 +54,7 @@ export type LlmModelsGetQueryError =
  * Retrieve a model
  *
  * @remarks
- * Retrieves a model instance, providing basic information about the model such as the owner and supported capabilities.
+ * Returns the model card, limits, capabilities and lifecycle for an active, visible ID. For a benchmark-backed alias, alias.served_model_id identifies the current target. A retired status is informational and does not itself prevent requests.
  */
 export function useLlmModelsGet(
   request: operations.GetModelRequest,
@@ -75,7 +75,7 @@ export function useLlmModelsGet(
  * Retrieve a model
  *
  * @remarks
- * Retrieves a model instance, providing basic information about the model such as the owner and supported capabilities.
+ * Returns the model card, limits, capabilities and lifecycle for an active, visible ID. For a benchmark-backed alias, alias.served_model_id identifies the current target. A retired status is informational and does not itself prevent requests.
  */
 export function useLlmModelsGetSuspense(
   request: operations.GetModelRequest,

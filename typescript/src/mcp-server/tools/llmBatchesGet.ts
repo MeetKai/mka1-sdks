@@ -14,7 +14,7 @@ export const tool$llmBatchesGet: ToolDefinition<typeof args> = {
   name: "llm-batches-get",
   description: `Get a batch
 
-Retrieves a batch by its ID.`,
+Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmBatchesGet(

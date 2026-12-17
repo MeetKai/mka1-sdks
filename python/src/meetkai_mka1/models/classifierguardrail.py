@@ -27,7 +27,7 @@ ClassifierGuardrailOutputTiming = Union[
     ],
     UnrecognizedStr,
 ]
-r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared"""
+r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text"""
 
 
 class ClassifierGuardrailTypedDict(TypedDict):
@@ -38,7 +38,7 @@ class ClassifierGuardrailTypedDict(TypedDict):
     check_output: NotRequired[bool]
     r"""Also apply this guardrail to model output, not just the request"""
     output_timing: NotRequired[ClassifierGuardrailOutputTiming]
-    r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared"""
+    r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text"""
     output_window: NotRequired[OutputWindowTypedDict]
     r"""When a streaming output check runs: whichever of max_chars and max_ms fills first"""
     input_sources: NotRequired[List[GuardrailInputSource]]
@@ -60,7 +60,7 @@ class ClassifierGuardrail(BaseModel):
     r"""Also apply this guardrail to model output, not just the request"""
 
     output_timing: Optional[ClassifierGuardrailOutputTiming] = None
-    r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared"""
+    r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text"""
 
     output_window: Optional[OutputWindow] = None
     r"""When a streaming output check runs: whichever of max_chars and max_ms fills first"""

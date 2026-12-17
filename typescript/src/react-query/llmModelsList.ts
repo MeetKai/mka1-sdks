@@ -54,7 +54,7 @@ export type LlmModelsListQueryError =
  * List available models
  *
  * @remarks
- * Lists the currently available models. Provides basic information about each model including its ID and owner.
+ * Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
  */
 export function useLlmModelsList(
   request: operations.ListModelsRequest,
@@ -75,7 +75,7 @@ export function useLlmModelsList(
  * List available models
  *
  * @remarks
- * Lists the currently available models. Provides basic information about each model including its ID and owner.
+ * Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
  */
 export function useLlmModelsListSuspense(
   request: operations.ListModelsRequest,

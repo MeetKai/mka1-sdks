@@ -7,23 +7,20 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 #nullable enable
-namespace MeetKai.MKA1.Types.Requests
+namespace MeetKai.MKA1.Types.Components
 {
-    using MeetKai.MKA1.Types.Requests;
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System.Collections.Generic;
 
-    /// <summary>
-    /// OK.
-    /// </summary>
-    public class GetCompletionsUsageResponseBody
+    public class ResponsesUsagePage
     {
         [JsonProperty("object")]
         public string Object { get; } = "page";
 
         [JsonProperty("data")]
-        public List<GetCompletionsUsageData> Data { get; set; } = default!;
+        public List<ResponsesUsageBucket> Data { get; set; } = default!;
 
         /// <summary>
         /// True when the requested window holds more buckets than this page returned; fetch them with next_page.

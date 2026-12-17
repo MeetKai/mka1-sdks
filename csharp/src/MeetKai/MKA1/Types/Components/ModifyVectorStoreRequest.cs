@@ -15,7 +15,7 @@ namespace MeetKai.MKA1.Types.Components
     using System.Collections.Generic;
 
     /// <summary>
-    /// Request body for modifying a vector store. Only name, description, expires_after and metadata can change; embedding_model, embedding_dimensions, retrieval_mode, extraction_model and max_hops are fixed at creation, chunking_strategy is set per attached file, and any such field (or an unknown one) is rejected with 400.
+    /// Request body for modifying a vector store. Only name, description, expires_after, metadata and pii_masking can change; embedding_model, embedding_dimensions, retrieval_mode, extraction_model and max_hops are fixed at creation, chunking_strategy is set per attached file, and any such field (or an unknown one) is rejected with 400.
     /// </summary>
     public class ModifyVectorStoreRequest
     {

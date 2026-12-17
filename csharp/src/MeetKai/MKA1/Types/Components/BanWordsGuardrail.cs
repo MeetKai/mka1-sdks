@@ -35,7 +35,7 @@ namespace MeetKai.MKA1.Types.Components
         public bool? CheckOutput { get; set; }
 
         /// <summary>
-        /// When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared.
+        /// When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text.
         /// </summary>
         [JsonProperty("output_timing")]
         public BanWordsGuardrailOutputTiming? OutputTiming { get; set; }

@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * List available models
  *
  * @remarks
- * Lists the currently available models. Provides basic information about each model including its ID and owner.
+ * Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

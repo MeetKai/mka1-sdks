@@ -27,7 +27,7 @@ class GroundednessGuardrailTypedDict(TypedDict):
     check_output: Literal[True]
     r"""Groundedness checks model output only, so this is always true"""
     output_timing: Literal["final"]
-    r"""Groundedness judges the finished answer against its sources, so it is always final"""
+    r"""Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window."""
     output_window: NotRequired[OutputWindowTypedDict]
     r"""When a streaming output check runs: whichever of max_chars and max_ms fills first"""
     input_sources: NotRequired[List[GuardrailInputSource]]
@@ -57,7 +57,7 @@ class GroundednessGuardrail(BaseModel):
         Annotated[Optional[Literal["final"]], AfterValidator(validate_const("final"))],
         pydantic.Field(alias="output_timing"),
     ] = "final"
-    r"""Groundedness judges the finished answer against its sources, so it is always final"""
+    r"""Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window."""
 
     output_window: Optional[OutputWindow] = None
     r"""When a streaming output check runs: whichever of max_chars and max_ms fills first"""

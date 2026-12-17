@@ -54,7 +54,7 @@ export type LlmBatchesGetQueryError =
  * Get a batch
  *
  * @remarks
- * Retrieves a batch by its ID.
+ * Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.
  */
 export function useLlmBatchesGet(
   request: operations.GetBatchRequest,
@@ -75,7 +75,7 @@ export function useLlmBatchesGet(
  * Get a batch
  *
  * @remarks
- * Retrieves a batch by its ID.
+ * Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.
  */
 export function useLlmBatchesGetSuspense(
   request: operations.GetBatchRequest,

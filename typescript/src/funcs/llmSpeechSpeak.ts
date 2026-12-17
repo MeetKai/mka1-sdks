@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Text to speech
  *
  * @remarks
- * Convert text to speech with automatic language detection.
+ * Convert text to speech with automatic language detection. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
  *
  * **Request Body:**
  * - `text`: Input text to convert to speech - required
@@ -186,7 +186,7 @@ async function $do(
       hdrs: true,
       key: "Result",
     }),
-    M.fail("4XX"),
+    M.fail([400, "4XX"]),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
   if (!result.ok) {

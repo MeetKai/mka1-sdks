@@ -189,8 +189,8 @@ async function $do(
           });
         }),
     ),
-    M.fail("4XX"),
-    M.fail("5XX"),
+    M.fail([402, 403, "4XX"]),
+    M.fail([503, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

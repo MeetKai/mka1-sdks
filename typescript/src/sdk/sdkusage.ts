@@ -28,7 +28,7 @@ export class SDKUsage extends ClientSDK {
   async completions(
     request: operations.GetCompletionsUsageRequest,
     options?: RequestOptions,
-  ): Promise<operations.GetCompletionsUsageResponseBody> {
+  ): Promise<components.CompletionsUsagePage> {
     return unwrapAsync(llmUsageCompletions(
       this,
       request,
@@ -45,7 +45,7 @@ export class SDKUsage extends ClientSDK {
   async responses(
     request: operations.GetResponsesUsageRequest,
     options?: RequestOptions,
-  ): Promise<operations.GetResponsesUsageResponseBody> {
+  ): Promise<components.ResponsesUsagePage> {
     return unwrapAsync(llmUsageResponses(
       this,
       request,

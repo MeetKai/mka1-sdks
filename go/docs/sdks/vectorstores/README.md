@@ -195,7 +195,7 @@ func main() {
 
 ## Update
 
-Updates the name, description, expiration policy or metadata of an existing vector store. The embedding model, embedding dimensions, retrieval mode, extraction model and max hops are fixed when a store is created, and chunking is set per attached file: sending any of them returns 400 with a message that says what to do instead (a new store from the same file IDs; re-attaching the file). Unknown fields are rejected the same way. Returns 410 once the vector store has expired.
+Updates the name, description, expiration policy, metadata or pii_masking of an existing vector store. Masking changes affect new or reprocessed files. When rebuilding, copy each file’s attributes and chunking settings and verify every intended file completed before switching stores. The embedding model, embedding dimensions, retrieval mode, extraction model and max hops are fixed when a store is created, and chunking is set per attached file: sending any of them returns 400 with a message that says what to do instead (a new store from the same file IDs; re-attaching the file). Unknown fields are rejected the same way. Returns 410 once the vector store has expired.
 
 ### Example Usage
 
@@ -308,7 +308,7 @@ func main() {
 
 ## Search
 
-Performs semantic search within a vector store to find the most relevant document chunks for a query. Returns 410 once the vector store has expired.
+Searches a store the caller can read. Optional filters narrow this query only. Store readers can omit filters and search across the store, including mirrored content whose source permissions do not transfer. Returns 410 once the vector store has expired.
 
 ### Example Usage
 
@@ -1081,7 +1081,7 @@ func main() {
 
 ## GetPermission
 
-Returns the highest role a principal holds on the vector store: `owner`, `manager`, `writer`, `reader`, or null when it holds none. Only the store's owner or an admin of its organization can retrieve another principal's permission (403 otherwise); that answer comes from ownership and stored permissions, so another principal who is an admin of the organization and holds no permission is reported with a null role. Any caller who can read the store can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. An admin of the store's organization asking about itself is `manager`, whether or not it also holds a permission: it can read, write, delete and share the store. A caller who is neither the owner nor an organization admin is `reader` or `writer`, which is how it learns whether it may write. `source` is deprecated: it is still returned, and is `none` for a `manager`. Returns 410 once the vector store has expired.
+Returns the highest role a principal holds on the vector store: `owner`, `manager`, `writer`, `reader`, or null when it holds none. Only the store's owner or an admin of its organization can retrieve another principal's permission (403 otherwise); that answer comes from ownership and stored permissions, so another principal who is an admin of the organization and holds no permission is reported with a null role. Any caller who can read the store can retrieve its own, by passing the id its requests are known by: the `X-On-Behalf-Of` end-user id when the request carries one, else its user id. An admin of the store's organization asking about itself is `manager`, whether or not it also holds a permission: it can read, write, delete and share the store. A caller who is neither the owner nor an organization admin is `reader` or `writer`, which is how it learns whether it may write. Use `role` for effective access and the permission list for stored grants. The deprecated `source` field is `none` for a `manager`. Returns 410 once the vector store has expired.
 
 ### Example Usage
 

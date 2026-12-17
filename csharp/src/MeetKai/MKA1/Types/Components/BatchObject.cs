@@ -37,9 +37,15 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("status")]
         public BatchObjectStatus Status { get; set; } = default!;
 
+        /// <summary>
+        /// JSONL for all finalized lines, including errors and partial results on expiry. Match by custom_id.
+        /// </summary>
         [JsonProperty("output_file_id")]
         public string? OutputFileId { get; set; } = null;
 
+        /// <summary>
+        /// JSONL for failed lines only, including batch_expired for lines that missed the window.
+        /// </summary>
         [JsonProperty("error_file_id")]
         public string? ErrorFileId { get; set; } = null;
 

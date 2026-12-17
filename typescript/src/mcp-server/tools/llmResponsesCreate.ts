@@ -14,7 +14,7 @@ export const tool$llmResponsesCreate: ToolDefinition<typeof args> = {
   name: "llm-responses-create",
   description: `Create an agent-powered response with tool support
 
-Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.`,
+Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmResponsesCreate(

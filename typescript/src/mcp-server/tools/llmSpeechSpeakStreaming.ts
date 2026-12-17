@@ -14,7 +14,7 @@ export const tool$llmSpeechSpeakStreaming: ToolDefinition<typeof args> = {
   name: "llm-speech-speak-streaming",
   description: `Streaming text to speech
 
-Convert text to speech with real-time streaming audio delivery.
+Convert text to speech with real-time streaming audio delivery. Set language explicitly for short phrases, for example uk (Ukrainian) or ur (Urdu). With auto, uncertain detection uses the organization’s fallback_language if configured. Confident detection of a language with no voice returns 400.
 
 **Key Features:**
 - Low-latency audio streaming - playback can start immediately as chunks arrive

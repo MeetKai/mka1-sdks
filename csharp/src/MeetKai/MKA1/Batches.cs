@@ -29,7 +29,7 @@ namespace MeetKai.MKA1
         /// Create a batch.
         /// </summary>
         /// <remarks>
-        /// Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.<br/>
+        /// Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses. Set max_concurrency to process lines in parallel within model limits. Lines use the model’s applicable batch rates when configured, otherwise online rates. Group costs by task_type to distinguish batch work such as batch_responses.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateBatchRequest"/> parameter.</param>
@@ -78,7 +78,7 @@ namespace MeetKai.MKA1
         /// Get a batch.
         /// </summary>
         /// <remarks>
-        /// Retrieves a batch by its ID.<br/>
+        /// Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="batchId">Description not available.</param>
@@ -140,7 +140,7 @@ namespace MeetKai.MKA1
         /// Create a batch.
         /// </summary>
         /// <remarks>
-        /// Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses.<br/>
+        /// Creates and executes a batch from an uploaded JSONL file of requests. Each line must have custom_id, method, url, and body fields. Text batches also require write:responses. Set max_concurrency to process lines in parallel within model limits. Lines use the model’s applicable batch rates when configured, otherwise online rates. Group costs by task_type to distinguish batch work such as batch_responses.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="body">A <see cref="MeetKai.MKA1.Types.Components.CreateBatchRequest"/> parameter.</param>
@@ -464,7 +464,7 @@ namespace MeetKai.MKA1
         /// Get a batch.
         /// </summary>
         /// <remarks>
-        /// Retrieves a batch by its ID.<br/>
+        /// Poll until completed, failed, cancelled or expired. At the 24-hour deadline, in-flight lines finish. Unstarted lines receive batch_expired errors. An expired batch retains its results. Use output_file_id for all results and error_file_id for failures when present.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="batchId">Description not available.</param>

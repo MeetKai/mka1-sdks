@@ -48,7 +48,7 @@ export type LlmVectorStoresUpdateMutationError =
  * Modify a vector store
  *
  * @remarks
- * Updates the name, description, expiration policy or metadata of an existing vector store. The embedding model, embedding dimensions, retrieval mode, extraction model and max hops are fixed when a store is created, and chunking is set per attached file: sending any of them returns 400 with a message that says what to do instead (a new store from the same file IDs; re-attaching the file). Unknown fields are rejected the same way. Returns 410 once the vector store has expired.
+ * Updates the name, description, expiration policy, metadata or pii_masking of an existing vector store. Masking changes affect new or reprocessed files. When rebuilding, copy each file’s attributes and chunking settings and verify every intended file completed before switching stores. The embedding model, embedding dimensions, retrieval mode, extraction model and max hops are fixed when a store is created, and chunking is set per attached file: sending any of them returns 400 with a message that says what to do instead (a new store from the same file IDs; re-attaching the file). Unknown fields are rejected the same way. Returns 410 once the vector store has expired.
  */
 export function useLlmVectorStoresUpdateMutation(
   options?: MutationHookOptions<

@@ -7,13 +7,14 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 #nullable enable
-namespace MeetKai.MKA1.Types.Requests
+namespace MeetKai.MKA1.Types.Components
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System.Collections.Generic;
 
-    public class GetCompletionsUsageData
+    public class ResponsesUsageBucket
     {
         [JsonProperty("object")]
         public string Object { get; } = "bucket";
@@ -31,9 +32,9 @@ namespace MeetKai.MKA1.Types.Requests
         public long EndTime { get; set; } = default!;
 
         /// <summary>
-        /// Array of usage results for this time bucket.
+        /// Usage results for this time bucket.
         /// </summary>
         [JsonProperty("results")]
-        public List<object?> Results { get; set; } = default!;
+        public List<ResponsesUsageResult> Results { get; set; } = default!;
     }
 }

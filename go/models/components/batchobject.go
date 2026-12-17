@@ -52,25 +52,27 @@ func (e *BatchObjectStatus) IsExact() bool {
 type BatchObject struct {
 	ID string `json:"id"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object           string                                               `const:"batch" json:"object"`
-	Endpoint         string                                               `json:"endpoint"`
-	Errors           optionalnullable.OptionalNullable[BatchErrors]       `json:"errors,omitzero"`
-	InputFileID      string                                               `json:"input_file_id"`
-	CompletionWindow string                                               `json:"completion_window"`
-	Status           BatchObjectStatus                                    `json:"status"`
-	OutputFileID     optionalnullable.OptionalNullable[string]            `json:"output_file_id,omitzero"`
-	ErrorFileID      optionalnullable.OptionalNullable[string]            `json:"error_file_id,omitzero"`
-	CreatedAt        int64                                                `json:"created_at"`
-	InProgressAt     optionalnullable.OptionalNullable[int64]             `json:"in_progress_at,omitzero"`
-	ExpiresAt        optionalnullable.OptionalNullable[int64]             `json:"expires_at,omitzero"`
-	FinalizingAt     optionalnullable.OptionalNullable[int64]             `json:"finalizing_at,omitzero"`
-	CompletedAt      optionalnullable.OptionalNullable[int64]             `json:"completed_at,omitzero"`
-	FailedAt         optionalnullable.OptionalNullable[int64]             `json:"failed_at,omitzero"`
-	ExpiredAt        optionalnullable.OptionalNullable[int64]             `json:"expired_at,omitzero"`
-	CancellingAt     optionalnullable.OptionalNullable[int64]             `json:"cancelling_at,omitzero"`
-	CancelledAt      optionalnullable.OptionalNullable[int64]             `json:"cancelled_at,omitzero"`
-	RequestCounts    RequestCounts                                        `json:"request_counts"`
-	Metadata         optionalnullable.OptionalNullable[map[string]string] `json:"metadata,omitzero"`
+	object           string                                         `const:"batch" json:"object"`
+	Endpoint         string                                         `json:"endpoint"`
+	Errors           optionalnullable.OptionalNullable[BatchErrors] `json:"errors,omitzero"`
+	InputFileID      string                                         `json:"input_file_id"`
+	CompletionWindow string                                         `json:"completion_window"`
+	Status           BatchObjectStatus                              `json:"status"`
+	// JSONL for all finalized lines, including errors and partial results on expiry. Match by custom_id.
+	OutputFileID optionalnullable.OptionalNullable[string] `json:"output_file_id,omitzero"`
+	// JSONL for failed lines only, including batch_expired for lines that missed the window.
+	ErrorFileID   optionalnullable.OptionalNullable[string]            `json:"error_file_id,omitzero"`
+	CreatedAt     int64                                                `json:"created_at"`
+	InProgressAt  optionalnullable.OptionalNullable[int64]             `json:"in_progress_at,omitzero"`
+	ExpiresAt     optionalnullable.OptionalNullable[int64]             `json:"expires_at,omitzero"`
+	FinalizingAt  optionalnullable.OptionalNullable[int64]             `json:"finalizing_at,omitzero"`
+	CompletedAt   optionalnullable.OptionalNullable[int64]             `json:"completed_at,omitzero"`
+	FailedAt      optionalnullable.OptionalNullable[int64]             `json:"failed_at,omitzero"`
+	ExpiredAt     optionalnullable.OptionalNullable[int64]             `json:"expired_at,omitzero"`
+	CancellingAt  optionalnullable.OptionalNullable[int64]             `json:"cancelling_at,omitzero"`
+	CancelledAt   optionalnullable.OptionalNullable[int64]             `json:"cancelled_at,omitzero"`
+	RequestCounts RequestCounts                                        `json:"request_counts"`
+	Metadata      optionalnullable.OptionalNullable[map[string]string] `json:"metadata,omitzero"`
 	// How many of this batch's lines may be in flight at once. Each line is admitted against its model's rate limits first.
 	MaxConcurrency int64 `json:"max_concurrency"`
 }

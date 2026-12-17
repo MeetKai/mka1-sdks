@@ -45,7 +45,7 @@ class ModifyVectorStoreRequestExpiresAfter(BaseModel):
 
 
 class ModifyVectorStoreRequestTypedDict(TypedDict):
-    r"""Request body for modifying a vector store. Only name, description, expires_after and metadata can change; embedding_model, embedding_dimensions, retrieval_mode, extraction_model and max_hops are fixed at creation, chunking_strategy is set per attached file, and any such field (or an unknown one) is rejected with 400."""
+    r"""Request body for modifying a vector store. Only name, description, expires_after, metadata and pii_masking can change; embedding_model, embedding_dimensions, retrieval_mode, extraction_model and max_hops are fixed at creation, chunking_strategy is set per attached file, and any such field (or an unknown one) is rejected with 400."""
 
     name: NotRequired[Nullable[str]]
     r"""The name of the vector store."""
@@ -60,7 +60,7 @@ class ModifyVectorStoreRequestTypedDict(TypedDict):
 
 
 class ModifyVectorStoreRequest(BaseModel):
-    r"""Request body for modifying a vector store. Only name, description, expires_after and metadata can change; embedding_model, embedding_dimensions, retrieval_mode, extraction_model and max_hops are fixed at creation, chunking_strategy is set per attached file, and any such field (or an unknown one) is rejected with 400."""
+    r"""Request body for modifying a vector store. Only name, description, expires_after, metadata and pii_masking can change; embedding_model, embedding_dimensions, retrieval_mode, extraction_model and max_hops are fixed at creation, chunking_strategy is set per attached file, and any such field (or an unknown one) is rejected with 400."""
 
     name: OptionalNullable[str] = UNSET
     r"""The name of the vector store."""

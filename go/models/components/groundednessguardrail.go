@@ -15,7 +15,7 @@ type GroundednessGuardrail struct {
 	// Groundedness checks model output only, so this is always true
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	checkOutput bool `const:"true" json:"check_output"`
-	// Groundedness judges the finished answer against its sources, so it is always final
+	// Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	outputTiming *string `const:"final" json:"output_timing,omitzero"`
 	// When a streaming output check runs: whichever of max_chars and max_ms fills first

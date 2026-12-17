@@ -14,7 +14,7 @@ export const tool$llmVectorStoresSearch: ToolDefinition<typeof args> = {
   name: "llm-vector-stores-search",
   description: `Search a vector store
 
-Performs semantic search within a vector store to find the most relevant document chunks for a query. Returns 410 once the vector store has expired.`,
+Searches a store the caller can read. Optional filters narrow this query only. Store readers can omit filters and search across the store, including mirrored content whose source permissions do not transfer. Returns 410 once the vector store has expired.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmVectorStoresSearch(

@@ -6,7 +6,7 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// PiiGuardrailOutputTiming - When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared
+// PiiGuardrailOutputTiming - When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
 type PiiGuardrailOutputTiming string
 
 const (
@@ -44,7 +44,7 @@ type PiiGuardrail struct {
 	Enabled *bool `default:"true" json:"enabled"`
 	// Also apply this guardrail to model output, not just the request
 	CheckOutput *bool `json:"check_output,omitzero"`
-	// When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared
+	// When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
 	OutputTiming *PiiGuardrailOutputTiming `json:"output_timing,omitzero"`
 	// When a streaming output check runs: whichever of max_chars and max_ms fills first
 	OutputWindow *OutputWindow `json:"output_window,omitzero"`

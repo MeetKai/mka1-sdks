@@ -14,8 +14,7 @@ import { RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
-export type LlmUsageResponsesQueryData =
-  operations.GetResponsesUsageResponseBody;
+export type LlmUsageResponsesQueryData = components.ResponsesUsagePage;
 
 export function prefetchLlmUsageResponses(
   queryClient: QueryClient,

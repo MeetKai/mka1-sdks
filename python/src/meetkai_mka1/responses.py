@@ -127,14 +127,14 @@ class Responses(BaseSDK):
     ) -> models.ResponseObject:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -285,14 +285,14 @@ class Responses(BaseSDK):
     ) -> eventstreaming.EventStream[models.CreateResponseResponseBody]:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -446,14 +446,14 @@ class Responses(BaseSDK):
     ]:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -606,14 +606,14 @@ class Responses(BaseSDK):
     ]:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -820,10 +820,10 @@ class Responses(BaseSDK):
                 ),
                 client_ref=self,
             )
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
 
@@ -933,14 +933,14 @@ class Responses(BaseSDK):
     ) -> models.ResponseObject:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1091,14 +1091,14 @@ class Responses(BaseSDK):
     ) -> eventstreaming.EventStreamAsync[models.CreateResponseResponseBody]:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1252,14 +1252,14 @@ class Responses(BaseSDK):
     ]:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1412,14 +1412,14 @@ class Responses(BaseSDK):
     ]:
         r"""Create an agent-powered response with tool support
 
-        Creates a new AI agent response using advanced language models with autonomous tool usage capabilities.
+        Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param model: The ID of the model to use for generating the response.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
-        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Each entry must be a model available to your organization, including your own registered models, and may not be `auto`. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1626,10 +1626,10 @@ class Responses(BaseSDK):
                 ),
                 client_ref=self,
             )
-        if utils.match_response(http_res, "4XX", "*"):
+        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "5XX", "*"):
+        if utils.match_response(http_res, ["503", "5XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
 

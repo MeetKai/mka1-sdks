@@ -27,14 +27,14 @@ import {
 } from "./promptinjectionconfig.js";
 
 /**
- * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared
+ * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
  */
 export const PromptInjectionGuardrailOutputTiming = {
   Final: "final",
   Streaming: "streaming",
 } as const;
 /**
- * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared
+ * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
  */
 export type PromptInjectionGuardrailOutputTiming = ClosedEnum<
   typeof PromptInjectionGuardrailOutputTiming
@@ -54,7 +54,7 @@ export type PromptInjectionGuardrail = {
    */
   checkOutput?: boolean | undefined;
   /**
-   * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds streamed text in a window and releases only text this rule has cleared
+   * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
    */
   outputTiming?: PromptInjectionGuardrailOutputTiming | undefined;
   /**

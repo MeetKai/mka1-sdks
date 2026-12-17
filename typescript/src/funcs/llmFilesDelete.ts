@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Delete file
  *
  * @remarks
- * Delete a file from storage. The file is first removed from every vector store it is attached to, embeddings included, so it no longer appears in vector store search or `file_search` results. If that cannot finish, the file is kept and the request fails; retrying completes the deletion. Returns 400 `feature_unavailable` when the file is attached to a vector store while the search service is unavailable, and 409 when the file was added to a vector store during the deletion.
+ * Delete a file from storage as its owner or an organization admin. To detach from only one store, use DELETE /vector_stores/{vector_store_id}/files/{file_id} instead. The file is first removed from every vector store it is attached to, embeddings included, so it no longer appears in vector store search or `file_search` results. If that cannot finish, the file is kept and the request fails; retrying completes the deletion. Returns 400 `feature_unavailable` when the file is attached to a vector store while the search service is unavailable, and 409 when the file was added to a vector store during the deletion.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -177,8 +177,8 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, components.FileDeletionStatus$inboundSchema),
-    M.fail("4XX"),
-    M.fail("5XX"),
+    M.fail([400, 409, "4XX"]),
+    M.fail([500, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

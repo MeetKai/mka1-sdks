@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.15.0 — 2026-12-17
+### ⚠️ Breaking changes
+* `Sdk.Llm.Usage.Completions()`: `response.Data[].Results[]` Changed
+* `Sdk.Llm.Usage.Responses()`: `response.Data[].Results[]` Changed
+### Other changes
+* `Sdk.Llm.Batches.Create()`: `error.status[400]` Added
+* `Sdk.Llm.Chat.CreateChat()`: `error` Changed
+* `Sdk.Llm.Chat.Stream()`: `error` Changed
+* `Sdk.Llm.Files.Delete()`: `error` Changed
+* `Sdk.Llm.Responses.Create()`: `error` Changed
+* `Sdk.Llm.Speech.Speak()`: `error.status[400]` Added
+* `Sdk.Llm.Speech.SpeakStreaming()`: `error.status[400]` Added
+* `Sdk.Llm.VectorStores.Update()`: `error.status[400]` Added
+
 ## v0.14.17 — 2026-12-17
 No SDK method changes.
 

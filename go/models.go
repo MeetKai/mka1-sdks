@@ -32,7 +32,7 @@ func newModels(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 }
 
 // List available models
-// Lists the currently available models. Provides basic information about each model including its ID and owner.
+// Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Models) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListModelsResponse, error) {
@@ -256,7 +256,7 @@ func (s *Models) List(ctx context.Context, xOnBehalfOf *string, opts ...operatio
 }
 
 // Get - Retrieve a model
-// Retrieves a model instance, providing basic information about the model such as the owner and supported capabilities.
+// Returns the model card, limits, capabilities and lifecycle for an active, visible ID. For a benchmark-backed alias, alias.served_model_id identifies the current target. A retired status is informational and does not itself prevent requests.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Models) Get(ctx context.Context, modelID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetModelResponse, error) {
@@ -8353,7 +8353,7 @@ func (s *Models) ClearOrgPrice(ctx context.Context, orgID string, model string, 
 }
 
 // ListEffectivePrices - List effective prices for the caller's models
-// For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+// For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Models) ListEffectivePrices(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListEffectivePricesResponse, error) {

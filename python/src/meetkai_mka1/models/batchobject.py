@@ -50,7 +50,9 @@ class BatchObjectTypedDict(TypedDict):
     object: Literal["batch"]
     errors: NotRequired[Nullable[BatchErrorsTypedDict]]
     output_file_id: NotRequired[Nullable[str]]
+    r"""JSONL for all finalized lines, including errors and partial results on expiry. Match by custom_id."""
     error_file_id: NotRequired[Nullable[str]]
+    r"""JSONL for failed lines only, including batch_expired for lines that missed the window."""
     in_progress_at: NotRequired[Nullable[int]]
     expires_at: NotRequired[Nullable[int]]
     finalizing_at: NotRequired[Nullable[int]]
@@ -88,8 +90,10 @@ class BatchObject(BaseModel):
     errors: OptionalNullable[BatchErrors] = UNSET
 
     output_file_id: OptionalNullable[str] = UNSET
+    r"""JSONL for all finalized lines, including errors and partial results on expiry. Match by custom_id."""
 
     error_file_id: OptionalNullable[str] = UNSET
+    r"""JSONL for failed lines only, including batch_expired for lines that missed the window."""
 
     in_progress_at: OptionalNullable[int] = UNSET
 

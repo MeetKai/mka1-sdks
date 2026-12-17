@@ -32,7 +32,7 @@ namespace MeetKai.MKA1.Types.Components
         public bool CheckOutput { get; } = true;
 
         /// <summary>
-        /// Groundedness judges the finished answer against its sources, so it is always final.
+        /// Groundedness checks the finished Responses answer against retrieved sources. It skips runs without sources. The default flag action returns the answer with a verdict. Use block for a refusal. Omit output_window.
         /// </summary>
         [JsonProperty("output_timing")]
         public string OutputTiming { get; } = "final";
