@@ -46,7 +46,7 @@ class CreateSlackAgentConnectorRequestAccessTypedDict(TypedDict):
     user_ids: NotRequired[List[str]]
     r"""Slack user IDs whose messages reach the agent when senders is allowlist. Required then."""
     approver_user_ids: NotRequired[List[str]]
-    r"""Slack user IDs who may press Approve on a held risky action. With allowlist, the person who asked may also approve. With anyone, only these users may, so whoever asks for an action cannot also approve it; leave it empty and no one can approve from Slack."""
+    r"""Additional Slack user IDs who may press Approve on any held risky action. Anyone allowed to message the bot may already approve their own held actions."""
 
 
 class CreateSlackAgentConnectorRequestAccess(BaseModel):
@@ -59,7 +59,7 @@ class CreateSlackAgentConnectorRequestAccess(BaseModel):
     r"""Slack user IDs whose messages reach the agent when senders is allowlist. Required then."""
 
     approver_user_ids: Optional[List[str]] = None
-    r"""Slack user IDs who may press Approve on a held risky action. With allowlist, the person who asked may also approve. With anyone, only these users may, so whoever asks for an action cannot also approve it; leave it empty and no one can approve from Slack."""
+    r"""Additional Slack user IDs who may press Approve on any held risky action. Anyone allowed to message the bot may already approve their own held actions."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
