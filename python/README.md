@@ -382,7 +382,7 @@ with SDK(
 * [`AuditAPIError`](./src/meetkai_mka1/errors/auditapierror.py): The request is invalid. Applicable to 9 of 703 methods.*
 * [`SupportAPIError`](./src/meetkai_mka1/errors/supportapierror.py): Applicable to 8 of 703 methods.*
 * [`GdprProblemError`](./src/meetkai_mka1/errors/gdprproblemerror.py): The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Applicable to 7 of 703 methods.*
-* [`RepoError`](./src/meetkai_mka1/errors/repoerror.py): The uniform error envelope. `error` is a stable machine-readable code (never an internal reason); `correlation_id` echoes the request's `X-Correlation-ID` for log correlation. Applicable to 7 of 703 methods.*
+* [`RepoError`](./src/meetkai_mka1/errors/repoerror.py): The uniform error envelope. `error` is a stable machine-readable code and `correlation_id` identifies the request in logs. A single valid `X-Correlation-ID` is preserved. The service generates an ID when the header is missing or invalid. Applicable to 7 of 703 methods.*
 * [`ExchangeSessionTokenBadRequestError`](./src/meetkai_mka1/errors/exchangesessiontokenbadrequesterror.py): Invalid request. Status code `400`. Applicable to 1 of 703 methods.*
 * [`GetFileContentBadRequestError`](./src/meetkai_mka1/errors/getfilecontentbadrequesterror.py): Invalid request - File ID is required. Status code `400`. Applicable to 1 of 703 methods.*
 * [`AddOrgMemberBadRequestError`](./src/meetkai_mka1/errors/addorgmemberbadrequesterror.py): Bad request. Status code `400`. Applicable to 1 of 703 methods.*

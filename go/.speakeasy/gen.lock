@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: a9295b5e95d96978cd78ba7eb5ed2dff
+  docChecksum: d0857d475f29aecab2825573b03307b7
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.15.0
-  configChecksum: 424f2349c71122c31d8301f7b2beb2b5
+  releaseVersion: 0.15.1
+  configChecksum: 80ac4d54652566efb902db9333a02c7e
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 021327b0-de38-4104-8f69-7caf4ac46a44
-  pristine_commit_hash: 7bd5b404593ad7898953ffb1f0c5ea673c998634
-  pristine_tree_hash: c98fe439088c8aa0226c3006580c881ef8095239
+  generation_id: 3332d80e-be92-45b1-8dcb-20def0c89cea
+  pristine_commit_hash: 72074e2f6a312657f29a7c7ce2ccf2be627a9f0b
+  pristine_tree_hash: 04ee1fc03dc6590c56ac8dea7a20a75d87cacdc7
 features:
   go:
     acceptHeaders: 2.81.2
@@ -2327,8 +2327,8 @@ trackedFiles:
     pristine_git_object: 70d43a81b33f91b6f2bdb873031e68484614e11b
   docs/models/apierrors/repoerror.md:
     id: c8cb14507f96
-    last_write_checksum: sha1:4d8b5cbea1b7e49d5ef7822f73ad6fb6a1015a6f
-    pristine_git_object: 69c0f8a4679520629336ff1b849c5df13857a693
+    last_write_checksum: sha1:ee64d6da930fc3c5bf796648acbec18f4cfdbec7
+    pristine_git_object: e355341ff11ab177c11de7932b794984075943f8
   docs/models/apierrors/requestownerkeyrecoverybadrequesterror.md:
     id: 628bb6156377
     last_write_checksum: sha1:785fa5c26a8c584f14038132ee8478610416f74d
@@ -21307,8 +21307,8 @@ trackedFiles:
     pristine_git_object: b24fe61939a15789abb686257dfe6f3e58136713
   models/apierrors/repoerror.go:
     id: e391445a8058
-    last_write_checksum: sha1:6b6fd49a489df5247ff5f53040b7be1eb9a8d49d
-    pristine_git_object: a2e474325cd88ee7f338bd4721db57d5ccb3960e
+    last_write_checksum: sha1:f74a1204810e6e90c799c91a14e6b9d4e496582c
+    pristine_git_object: e18ae81e11d4506da076812a9b6b5748d0d43cb0
   models/apierrors/requestownerkeyrecovery.go:
     id: 70444ee3a72d
     last_write_checksum: sha1:4c6147335c87e041bfddb165552fda0165fc24be
@@ -28719,8 +28719,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:55a18ebb449ffd591b694dbbc940bde890c898e1
-    pristine_git_object: bc38a4f19f93934b57bfff9c912ce83729585332
+    last_write_checksum: sha1:8a96394c894f75dc6694e7827b9292aae72f416e
+    pristine_git_object: 9bfb995da6d2d953a4081283e6cc87e7af121851
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36827,15 +36827,3 @@ examples:
         "400":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Llm.Usage.Completions()`:  `response.Data[].Results[]` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Usage.Responses()`:  `response.Data[].Results[]` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Batches.Create()`:  `error.status[400]` **Added**
-  * `Sdk.Llm.Chat.CreateChat()`:  `error` **Changed**
-  * `Sdk.Llm.Chat.Stream()`:  `error` **Changed**
-  * `Sdk.Llm.Files.Delete()`:  `error` **Changed**
-  * `Sdk.Llm.Responses.Create()`:  `error` **Changed**
-  * `Sdk.Llm.Speech.Speak()`:  `error.status[400]` **Added**
-  * `Sdk.Llm.Speech.SpeakStreaming()`:  `error.status[400]` **Added**
-  * `Sdk.Llm.VectorStores.Update()`:  `error.status[400]` **Added**

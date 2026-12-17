@@ -29,8 +29,9 @@ namespace MeetKai.MKA1.Types.Errors
 
     /// <summary>
     /// The uniform error envelope. `error` is a stable machine-readable code<br/>
-    /// (never an internal reason); `correlation_id` echoes the request's<br/>
-    /// `X-Correlation-ID` for log correlation.
+    /// and `correlation_id` identifies the request in logs. A single valid<br/>
+    /// `X-Correlation-ID` is preserved. The service generates an ID when<br/>
+    /// the header is missing or invalid.
     /// </summary>
     public class RepoError : SDKException
     {

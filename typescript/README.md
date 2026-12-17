@@ -643,7 +643,7 @@ run();
 * [`AuditApiError`](./src/models/errors/auditapierror.ts): The request is invalid. Applicable to 9 of 703 methods.*
 * [`SupportApiError`](./src/models/errors/supportapierror.ts): Applicable to 8 of 703 methods.*
 * [`GdprProblem`](./src/models/errors/gdprproblem.ts): The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Applicable to 7 of 703 methods.*
-* [`RepoError`](./src/models/errors/repoerror.ts): The uniform error envelope. `error` is a stable machine-readable code (never an internal reason); `correlation_id` echoes the request's `X-Correlation-ID` for log correlation. Applicable to 7 of 703 methods.*
+* [`RepoError`](./src/models/errors/repoerror.ts): The uniform error envelope. `error` is a stable machine-readable code and `correlation_id` identifies the request in logs. A single valid `X-Correlation-ID` is preserved. The service generates an ID when the header is missing or invalid. Applicable to 7 of 703 methods.*
 * [`ExchangeSessionTokenResponseBody`](./src/models/errors/exchangesessiontokenresponsebody.ts): Invalid request. Status code `400`. Applicable to 1 of 703 methods.*
 * [`GetFileContentResponseBody`](./src/models/errors/getfilecontentresponsebody.ts): Invalid request - File ID is required. Status code `400`. Applicable to 1 of 703 methods.*
 * [`AddOrgMemberResponseBody`](./src/models/errors/addorgmemberresponsebody.ts): Bad request. Status code `400`. Applicable to 1 of 703 methods.*

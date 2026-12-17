@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.71.1 — 2026-12-17
+No SDK method changes.
+
 ## v0.71.0 — 2026-12-17
 ### ⚠️ Breaking changes
 * `sdk.llm.usage.completions()`: `response.data[].results[]` Changed

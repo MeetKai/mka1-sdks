@@ -285,7 +285,7 @@ catch (System.Net.Http.HttpRequestException ex)
   * [`AuditApiError`](./src/MeetKai/MKA1/Types/Errors/AuditApiError.cs): The request is invalid. Applicable to 9 of 703 methods.*
   * [`SupportApiError`](./src/MeetKai/MKA1/Types/Errors/SupportApiError.cs): Applicable to 8 of 703 methods.*
   * [`GdprProblemException`](./src/MeetKai/MKA1/Types/Errors/GdprProblemException.cs): The organization's ID cannot be exported, or scope is not cluster or was passed with orgId. Applicable to 7 of 703 methods.*
-  * [`RepoError`](./src/MeetKai/MKA1/Types/Errors/RepoError.cs): The uniform error envelope. `error` is a stable machine-readable code (never an internal reason); `correlation_id` echoes the request's `X-Correlation-ID` for log correlation. Applicable to 7 of 703 methods.*
+  * [`RepoError`](./src/MeetKai/MKA1/Types/Errors/RepoError.cs): The uniform error envelope. `error` is a stable machine-readable code and `correlation_id` identifies the request in logs. A single valid `X-Correlation-ID` is preserved. The service generates an ID when the header is missing or invalid. Applicable to 7 of 703 methods.*
   * [`ExchangeSessionTokenBadRequestException`](./src/MeetKai/MKA1/Types/Errors/ExchangeSessionTokenBadRequestException.cs): Invalid request. Status code `400`. Applicable to 1 of 703 methods.*
   * [`GetFileContentBadRequestException`](./src/MeetKai/MKA1/Types/Errors/GetFileContentBadRequestException.cs): Invalid request - File ID is required. Status code `400`. Applicable to 1 of 703 methods.*
   * [`AddOrgMemberBadRequestException`](./src/MeetKai/MKA1/Types/Errors/AddOrgMemberBadRequestException.cs): Bad request. Status code `400`. Applicable to 1 of 703 methods.*

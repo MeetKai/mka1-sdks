@@ -8,8 +8,9 @@ import (
 )
 
 // RepoError - The uniform error envelope. `error` is a stable machine-readable code
-// (never an internal reason); `correlation_id` echoes the request's
-// `X-Correlation-ID` for log correlation.
+// and `correlation_id` identifies the request in logs. A single valid
+// `X-Correlation-ID` is preserved. The service generates an ID when
+// the header is missing or invalid.
 type RepoError struct {
 	CorrelationID string                  `json:"correlation_id"`
 	ErrorInfo     string                  `json:"error"`

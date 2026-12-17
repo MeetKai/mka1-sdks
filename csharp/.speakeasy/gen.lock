@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: a9295b5e95d96978cd78ba7eb5ed2dff
+  docChecksum: d0857d475f29aecab2825573b03307b7
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.29.0
-  configChecksum: a59e4362373702f7e9b91e9d296b7ad4
+  releaseVersion: 0.29.1
+  configChecksum: c9bbaa111f783db724cbec60a470ce9e
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 4b219066-0466-4ab6-8994-d2f0f7655a96
-  pristine_commit_hash: f5a66d9bf533b87170f3449f23a26b7dc2f24658
-  pristine_tree_hash: 2e2afb4243e6b778b2ea78139d7c67b7687a2525
+  generation_id: 4b4d0df8-1ed4-4cdf-b268-78c31a39febf
+  pristine_commit_hash: 8c2b5ab0e74295406ec01088de791ab817949cd6
+  pristine_tree_hash: 45aade6986b05eba03ba8c656a46201cc04e453e
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -290,8 +290,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:167538c530afe2b1462725d826a44eecd9dd50bb
-    pristine_git_object: d779e603d28b4c5a02cc735aeff21e0842ae3bc7
+    last_write_checksum: sha1:e5f252d4f36fcb017672c1f4442585f7c7c7ebc1
+    pristine_git_object: ef7fb61b5c4938ee3c8e5e03096ed3f8e567e710
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -358,8 +358,8 @@ trackedFiles:
     pristine_git_object: f08008c6e22ec6701d4b346f94d4fccc19fc5f75
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:601dce2c47bd527262181925041071f6764804d6
-    pristine_git_object: f97986c8ad1bb6224540cbe3b24c6dacc62c9596
+    last_write_checksum: sha1:5ff46c7880fb50009effa0a18ee77853dc03e59f
+    pristine_git_object: f15c59a2e741e82b62e7af44a4e337d0f6bb6378
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -10270,8 +10270,8 @@ trackedFiles:
     pristine_git_object: a79f3e892879e011cf920240ab605a72516bba47
   src/MeetKai/MKA1/Types/Errors/RepoError.cs:
     id: a2e7ba922c02
-    last_write_checksum: sha1:9d390f78c2738db5f3de9855643a3ba9f960e91d
-    pristine_git_object: 2ce3c38777a35ddde1426499bea50572298a5ee3
+    last_write_checksum: sha1:2e61daa39cfbbcc796ca149010fde36e2361e0fd
+    pristine_git_object: 28f0bae0c0ae631c8ca5aac45914cf0734c17efc
   src/MeetKai/MKA1/Types/Errors/RequestOwnerKeyRecoveryBadRequestException.cs:
     id: f4cb821e1959
     last_write_checksum: sha1:a78dc4a3e3969b7a2c138a23e6863df2fe3b5aee
@@ -20702,8 +20702,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:a706ff0e006514b132bc3bb132c38269cc69e689
-    pristine_git_object: 5522750840dca556c7503a6432f396f9f9a2f9b1
+    last_write_checksum: sha1:787d41969c38b8ab1efdb8983b088b6ccdc8bdcf
+    pristine_git_object: e34f7c140a0ef74c08e1683b1d0b2e8948509716
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -30319,15 +30319,3 @@ examples:
         "400":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.Llm.Usage.Completions()`:  `response.data[].Results[]` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Usage.Responses()`:  `response.data[].Results[]` **Changed** (Breaking ⚠️)
-  * `Sdk.Llm.Batches.Create()`:  `error.status[400]` **Added**
-  * `Sdk.Llm.Chat.CreateChat()`:  `error` **Changed**
-  * `Sdk.Llm.Chat.Stream()`:  `error` **Changed**
-  * `Sdk.Llm.Files.Delete()`:  `error` **Changed**
-  * `Sdk.Llm.Responses.Create()`:  `error` **Changed**
-  * `Sdk.Llm.Speech.Speak()`:  `error.status[400]` **Added**
-  * `Sdk.Llm.Speech.SpeakStreaming()`:  `error.status[400]` **Added**
-  * `Sdk.Llm.VectorStores.Update()`:  `error.status[400]` **Added**

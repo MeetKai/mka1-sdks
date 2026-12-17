@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.15.1 — 2026-12-17
+No SDK method changes.
+
 ## v0.15.0 — 2026-12-17
 ### ⚠️ Breaking changes
 * `Sdk.Llm.Usage.Completions()`: `response.Data[].Results[]` Changed

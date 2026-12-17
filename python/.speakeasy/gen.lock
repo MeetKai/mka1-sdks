@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: a9295b5e95d96978cd78ba7eb5ed2dff
+  docChecksum: d0857d475f29aecab2825573b03307b7
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.26.0
-  configChecksum: b13cf775da074fe213d0ece6cd61a370
+  releaseVersion: 0.26.1
+  configChecksum: b6209be64bdf9c5db0722d4b3eef5c75
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: c9862683-767c-4fae-8afd-96aebdcd4eb6
-  pristine_commit_hash: b6a8287ed6d61554331544cfdcdff11be5d2290e
-  pristine_tree_hash: e8460e9730c9a72a4e6b5499e2aaef4b4d671f75
+  generation_id: 4a15ec76-6249-4a80-a2f9-f917542ede58
+  pristine_commit_hash: 2d47a29d37487f898a3ba635f614f10ff03ede15
+  pristine_tree_hash: 2557bea85feae79c1817ce54fde4b53a58ebce1a
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:cce8b5d1106ae2af7cb0a7275184af7bf226ce51
-    pristine_git_object: 6c18158704716b40eafe095d56c37f7bbde0e349
+    last_write_checksum: sha1:b43bdc80383af12aafbe8c99b4aeaa3ee67ae43b
+    pristine_git_object: b47ba42e7c40cad68a212903bf48591e679f7e98
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:878bf65d91619880aa16ae06feae9af2b55a1f24
-    pristine_git_object: d14f84928e895ba29890c5bb63521ace5b025a10
+    last_write_checksum: sha1:dbdff2ce48f167e6c4d972e67140ed505b6c142d
+    pristine_git_object: 679abecdd05f78bbcc7ff97d62432ff5c9af079e
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:4dcb566cf812dd6e77967f1c6f57359049d5639f
@@ -570,8 +570,8 @@ trackedFiles:
     pristine_git_object: efc4192465e7f5b04b51c2230447a36b51727b91
   src/meetkai_mka1/errors/repoerror.py:
     id: 9d7f6f285bb9
-    last_write_checksum: sha1:331e810e7f8e668452efdc7117cefcde361c8f3c
-    pristine_git_object: cab75c679e12fe9ee7a0ff6c7a55e4fc3f9dd9f0
+    last_write_checksum: sha1:4faa6e7ae15178fa4bb615498367904fac8f0d48
+    pristine_git_object: 579069d64f9e254486cc97611f18e6d1f173452f
   src/meetkai_mka1/errors/requestownerkeyrecoveryop.py:
     id: 676caff260b4
     last_write_checksum: sha1:d034f1dd09d1b07bb0c79cd67ab9d907a3922c0e
@@ -17659,15 +17659,3 @@ examples:
         "400":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.llm.usage.completions()`:  `response.data[].results[]` **Changed** (Breaking ⚠️)
-  * `sdk.llm.usage.responses()`:  `response.data[].results[]` **Changed** (Breaking ⚠️)
-  * `sdk.llm.batches.create()`:  `error.status[400]` **Added**
-  * `sdk.llm.chat.create_chat()`:  `error` **Changed**
-  * `sdk.llm.chat.stream()`:  `error` **Changed**
-  * `sdk.llm.files.delete()`:  `error` **Changed**
-  * `sdk.llm.responses.create()`:  `error` **Changed**
-  * `sdk.llm.speech.speak()`:  `error.status[400]` **Added**
-  * `sdk.llm.speech.speak_streaming()`:  `error.status[400]` **Added**
-  * `sdk.llm.vector_stores.update()`:  `error.status[400]` **Added**
