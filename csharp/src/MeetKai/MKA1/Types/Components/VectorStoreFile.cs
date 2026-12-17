@@ -50,7 +50,7 @@ namespace MeetKai.MKA1.Types.Components
         public string VectorStoreId { get; set; } = default!;
 
         /// <summary>
-        /// The name of the underlying file. Extension field not present in the OpenAI API; omitted on create responses.
+        /// The underlying filename when available. If a concurrent detach removes the row before the create response, the processing snapshot omits the filename.
         /// </summary>
         [JsonProperty("filename")]
         public string? Filename { get; set; }

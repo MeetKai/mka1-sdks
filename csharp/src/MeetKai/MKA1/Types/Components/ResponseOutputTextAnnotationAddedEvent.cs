@@ -30,6 +30,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("content_index")]
         public long ContentIndex { get; set; } = default!;
 
+        /// <summary>
+        /// Position in this output_text part’s annotations array. Reconcile by item_id, content_index and annotation_index when the final message arrives.
+        /// </summary>
         [JsonProperty("annotation_index")]
         public long AnnotationIndex { get; set; } = default!;
 

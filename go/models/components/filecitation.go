@@ -6,7 +6,7 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// FileCitation - Annotation for citing a specific file in the model's output. Used when the model references information from a file.
+// FileCitation - Marks a position in one output_text part. A file ID and optional page can match several retrieved passages. The annotation does not identify a unique chunk.
 type FileCitation struct {
 	// The annotation type identifier for file citations.
 	//lint:ignore U1000 accessed via reflection for JSON marshaling

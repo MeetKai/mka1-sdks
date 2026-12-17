@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { EventStream } from "../../lib/event-streams.js";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import * as discriminatedUnionTypes from "../../types/discriminatedUnion.js";
@@ -52,6 +53,16 @@ export type CreateChatCompletionStreamResponseBody =
   | ResponseBody2
   | Three
   | discriminatedUnionTypes.Unknown<"event">;
+
+export type CreateChatCompletionStreamResponse = {
+  headers: { [k: string]: Array<string> };
+  result: EventStream<
+    | ResponseBody1
+    | ResponseBody2
+    | Three
+    | discriminatedUnionTypes.Unknown<"event">
+  >;
+};
 
 /** @internal */
 export const CreateChatCompletionStreamRequest$inboundSchema: z.ZodType<
@@ -312,5 +323,76 @@ export function createChatCompletionStreamResponseBodyFromJSON(
     (x) =>
       CreateChatCompletionStreamResponseBody$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'CreateChatCompletionStreamResponseBody' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateChatCompletionStreamResponse$inboundSchema: z.ZodType<
+  CreateChatCompletionStreamResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: z.instanceof(ReadableStream<Uint8Array>)
+      .transform(stream => {
+        return new EventStream(stream, rawEvent => {
+          return {
+            done: false,
+            value: discriminatedUnion("event", {
+              message: z.lazy(() => ResponseBody1$inboundSchema),
+              done: z.lazy(() => ResponseBody2$inboundSchema),
+              error: z.lazy(() => Three$inboundSchema),
+            }).parse(rawEvent),
+          };
+        });
+      }),
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type CreateChatCompletionStreamResponse$Outbound = {
+  Headers: { [k: string]: Array<string> };
+  Result: never;
+};
+
+/** @internal */
+export const CreateChatCompletionStreamResponse$outboundSchema: z.ZodType<
+  CreateChatCompletionStreamResponse$Outbound,
+  z.ZodTypeDef,
+  CreateChatCompletionStreamResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    headers: z.record(z.array(z.string())),
+    result: z.never(),
+  }).transform((v) => {
+    return remap$(v, {
+      headers: "Headers",
+      result: "Result",
+    });
+  })
+);
+
+export function createChatCompletionStreamResponseToJSON(
+  createChatCompletionStreamResponse: CreateChatCompletionStreamResponse,
+): string {
+  return JSON.stringify(
+    CreateChatCompletionStreamResponse$outboundSchema.parse(
+      createChatCompletionStreamResponse,
+    ),
+  );
+}
+export function createChatCompletionStreamResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateChatCompletionStreamResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      CreateChatCompletionStreamResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateChatCompletionStreamResponse' from JSON`,
   );
 }

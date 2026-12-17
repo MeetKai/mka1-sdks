@@ -31,6 +31,7 @@ type CompactResponseResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// The compacted response object containing user messages and compaction summary.
 	CompactedResponse *components.CompactedResponse
+	Headers           map[string][]string
 }
 
 func (c CompactResponseResponse) MarshalJSON() ([]byte, error) {
@@ -56,4 +57,11 @@ func (c *CompactResponseResponse) GetCompactedResponse() *components.CompactedRe
 		return nil
 	}
 	return c.CompactedResponse
+}
+
+func (c *CompactResponseResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

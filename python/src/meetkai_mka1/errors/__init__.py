@@ -268,6 +268,18 @@ if TYPE_CHECKING:
         CreateTeamUnauthorizedError,
         CreateTeamUnauthorizedErrorData,
     )
+    from .createvectorstorefilebatchop import (
+        CreateVectorStoreFileBatchConflictError,
+        CreateVectorStoreFileBatchConflictErrorData,
+    )
+    from .createvectorstorefileop import (
+        CreateVectorStoreFileConflictError,
+        CreateVectorStoreFileConflictErrorData,
+    )
+    from .createvectorstoreop import (
+        CreateVectorStoreConflictError,
+        CreateVectorStoreConflictErrorData,
+    )
     from .deleteclusterappop import (
         DeleteClusterAppBadRequestError,
         DeleteClusterAppBadRequestErrorData,
@@ -1893,6 +1905,12 @@ __all__ = [
     "CreateTeamTooManyRequestsErrorData",
     "CreateTeamUnauthorizedError",
     "CreateTeamUnauthorizedErrorData",
+    "CreateVectorStoreConflictError",
+    "CreateVectorStoreConflictErrorData",
+    "CreateVectorStoreFileBatchConflictError",
+    "CreateVectorStoreFileBatchConflictErrorData",
+    "CreateVectorStoreFileConflictError",
+    "CreateVectorStoreFileConflictErrorData",
     "DeleteClusterAppBadRequestError",
     "DeleteClusterAppBadRequestErrorData",
     "DeleteClusterAppConflictError",
@@ -3348,6 +3366,12 @@ _dynamic_imports: dict[str, str] = {
     "CreateTeamTooManyRequestsErrorData": ".createteamop",
     "CreateTeamUnauthorizedError": ".createteamop",
     "CreateTeamUnauthorizedErrorData": ".createteamop",
+    "CreateVectorStoreFileBatchConflictError": ".createvectorstorefilebatchop",
+    "CreateVectorStoreFileBatchConflictErrorData": ".createvectorstorefilebatchop",
+    "CreateVectorStoreFileConflictError": ".createvectorstorefileop",
+    "CreateVectorStoreFileConflictErrorData": ".createvectorstorefileop",
+    "CreateVectorStoreConflictError": ".createvectorstoreop",
+    "CreateVectorStoreConflictErrorData": ".createvectorstoreop",
     "DeleteClusterAppBadRequestError": ".deleteclusterappop",
     "DeleteClusterAppBadRequestErrorData": ".deleteclusterappop",
     "DeleteClusterAppConflictError": ".deleteclusterappop",

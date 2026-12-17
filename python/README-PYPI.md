@@ -364,7 +364,7 @@ with SDK(
 **Primary error:**
 * [`SDKError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/sdkerror.py): The base class for HTTP error responses.
 
-<details><summary>Less common errors (729)</summary>
+<details><summary>Less common errors (732)</summary>
 
 <br />
 
@@ -798,6 +798,9 @@ with SDK(
 * [`SetMemberModelAccessNotFoundError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/setmembermodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
 * [`GetTeamModelAccessNotFoundError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/getteammodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
 * [`SetTeamModelAccessNotFoundError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/setteammodelaccessnotfounderror.py): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateVectorStoreConflictError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/createvectorstoreconflicterror.py): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateVectorStoreFileConflictError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/createvectorstorefileconflicterror.py): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateVectorStoreFileBatchConflictError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/createvectorstorefilebatchconflicterror.py): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
 * [`AddOrgMemberConflictError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/addorgmemberconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
 * [`ListOrgMembersConflictError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/listorgmembersconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
 * [`ListOrganizationInvitationHistoryConflictError`](https://github.com/MeetKai/mka1-sdks/blob/main/python/./src/meetkai_mka1/errors/listorganizationinvitationhistoryconflicterror.py): Conflict. Status code `409`. Applicable to 1 of 703 methods.*

@@ -4,7 +4,6 @@
 
 import { llmImagesCreate } from "../funcs/llmImagesCreate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as components from "../models/components/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
@@ -18,7 +17,7 @@ export class Images extends ClientSDK {
   async create(
     request: operations.CreateImageRequest,
     options?: RequestOptions,
-  ): Promise<components.ImageGenerationResponse> {
+  ): Promise<operations.CreateImageResponse> {
     return unwrapAsync(llmImagesCreate(
       this,
       request,

@@ -2341,17 +2341,18 @@ func (u *UpdateCatalogModelRequestModelCard) GetServingLocations() []string {
 }
 
 type UpdateCatalogModelRequest struct {
-	Provider             *string                                                                          `json:"provider,omitzero"`
-	ModelID              *string                                                                          `json:"modelId,omitzero"`
-	DisplayName          optionalnullable.OptionalNullable[string]                                        `json:"displayName,omitzero"`
-	BaseURL              optionalnullable.OptionalNullable[string]                                        `json:"baseUrl,omitzero"`
-	APIFormat            *UpdateCatalogModelRequestAPIFormat                                              `json:"apiFormat,omitzero"`
-	APIProviderType      *UpdateCatalogModelRequestAPIProviderType                                        `json:"apiProviderType,omitzero"`
-	Created              *int64                                                                           `json:"created,omitzero"`
-	Auth                 *UpdateCatalogModelRequestAuthUnion                                              `json:"auth,omitzero"`
-	Capabilities         *UpdateCatalogModelRequestCapabilities                                           `json:"capabilities,omitzero"`
-	ContextWindow        optionalnullable.OptionalNullable[int64]                                         `json:"contextWindow,omitzero"`
-	Rpm                  optionalnullable.OptionalNullable[int64]                                         `json:"rpm,omitzero"`
+	Provider        *string                                   `json:"provider,omitzero"`
+	ModelID         *string                                   `json:"modelId,omitzero"`
+	DisplayName     optionalnullable.OptionalNullable[string] `json:"displayName,omitzero"`
+	BaseURL         optionalnullable.OptionalNullable[string] `json:"baseUrl,omitzero"`
+	APIFormat       *UpdateCatalogModelRequestAPIFormat       `json:"apiFormat,omitzero"`
+	APIProviderType *UpdateCatalogModelRequestAPIProviderType `json:"apiProviderType,omitzero"`
+	Created         *int64                                    `json:"created,omitzero"`
+	Auth            *UpdateCatalogModelRequestAuthUnion       `json:"auth,omitzero"`
+	Capabilities    *UpdateCatalogModelRequestCapabilities    `json:"capabilities,omitzero"`
+	ContextWindow   optionalnullable.OptionalNullable[int64]  `json:"contextWindow,omitzero"`
+	Rpm             optionalnullable.OptionalNullable[int64]  `json:"rpm,omitzero"`
+	// Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
 	RateLimits           optionalnullable.OptionalNullable[[]RateLimits]                                  `json:"rateLimits,omitzero"`
 	Concurrency          optionalnullable.OptionalNullable[UpdateCatalogModelRequestConcurrency]          `json:"concurrency,omitzero"`
 	RequestTimeoutMs     optionalnullable.OptionalNullable[int64]                                         `json:"requestTimeoutMs,omitzero"`

@@ -42,6 +42,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
+        /// <exception cref="CreateVectorStoreConflictException">Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Thrown when the API returns a 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<CreateVectorStoreResponse> CreateAsync(
             Types.Components.CreateVectorStoreRequest body,
@@ -188,6 +189,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
+        /// <exception cref="CreateVectorStoreFileConflictException">Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Thrown when the API returns a 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<CreateVectorStoreFileResponse> CreateFileAsync(
             string vectorStoreId,
@@ -223,7 +225,7 @@ namespace MeetKai.MKA1
         /// Retrieve a vector store file.
         /// </summary>
         /// <remarks>
-        /// Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.<br/>
+        /// Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
@@ -344,6 +346,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
+        /// <exception cref="CreateVectorStoreFileBatchConflictException">Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Thrown when the API returns a 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<CreateVectorStoreFileBatchResponse> CreateFileBatchAsync(
             string vectorStoreId,
@@ -566,6 +569,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
+        /// <exception cref="CreateVectorStoreConflictException">Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Thrown when the API returns a 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<CreateVectorStoreResponse> CreateAsync(
             Types.Components.CreateVectorStoreRequest body,
@@ -699,6 +703,31 @@ namespace MeetKai.MKA1
                     };
                     response.VectorStore = obj;
                     return response;
+                }
+
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
+            }
+            else if (responseStatusCode == 409)
+            {
+                if (Utilities.IsContentTypeMatch("application/json", contentType))
+                {
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
+                    CreateVectorStoreConflictExceptionPayload payload;
+                    try
+                    {
+                        payload = ResponseBodyDeserializer.DeserializeNotNull<CreateVectorStoreConflictExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new ResponseValidationException("Failed to deserialize response body into CreateVectorStoreConflictExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
+                    }
+
+                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
+                        Response = httpResponse,
+                        Request = httpRequest
+                    };
+
+                    throw new CreateVectorStoreConflictException(payload, httpRequest, httpResponse, httpResponseBody);
                 }
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
@@ -1537,6 +1566,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
+        /// <exception cref="CreateVectorStoreFileConflictException">Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Thrown when the API returns a 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<CreateVectorStoreFileResponse> CreateFileAsync(
             string vectorStoreId,
@@ -1673,6 +1703,31 @@ namespace MeetKai.MKA1
                     };
                     response.VectorStoreFile = obj;
                     return response;
+                }
+
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
+            }
+            else if (responseStatusCode == 409)
+            {
+                if (Utilities.IsContentTypeMatch("application/json", contentType))
+                {
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
+                    CreateVectorStoreFileConflictExceptionPayload payload;
+                    try
+                    {
+                        payload = ResponseBodyDeserializer.DeserializeNotNull<CreateVectorStoreFileConflictExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new ResponseValidationException("Failed to deserialize response body into CreateVectorStoreFileConflictExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
+                    }
+
+                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
+                        Response = httpResponse,
+                        Request = httpRequest
+                    };
+
+                    throw new CreateVectorStoreFileConflictException(payload, httpRequest, httpResponse, httpResponseBody);
                 }
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
@@ -1845,7 +1900,7 @@ namespace MeetKai.MKA1
         /// Retrieve a vector store file.
         /// </summary>
         /// <remarks>
-        /// Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.<br/>
+        /// Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="vectorStoreId">Description not available.</param>
@@ -2523,6 +2578,7 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
+        /// <exception cref="CreateVectorStoreFileBatchConflictException">Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Thrown when the API returns a 409 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<CreateVectorStoreFileBatchResponse> CreateFileBatchAsync(
             string vectorStoreId,
@@ -2659,6 +2715,31 @@ namespace MeetKai.MKA1
                     };
                     response.VectorStoreFileBatch = obj;
                     return response;
+                }
+
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
+            }
+            else if (responseStatusCode == 409)
+            {
+                if (Utilities.IsContentTypeMatch("application/json", contentType))
+                {
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
+                    CreateVectorStoreFileBatchConflictExceptionPayload payload;
+                    try
+                    {
+                        payload = ResponseBodyDeserializer.DeserializeNotNull<CreateVectorStoreFileBatchConflictExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new ResponseValidationException("Failed to deserialize response body into CreateVectorStoreFileBatchConflictExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
+                    }
+
+                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
+                        Response = httpResponse,
+                        Request = httpRequest
+                    };
+
+                    throw new CreateVectorStoreFileBatchConflictException(payload, httpRequest, httpResponse, httpResponseBody);
                 }
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));

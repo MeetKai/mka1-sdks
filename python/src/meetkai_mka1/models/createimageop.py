@@ -5,6 +5,10 @@ from .imagegenerationrequest import (
     ImageGenerationRequest,
     ImageGenerationRequestTypedDict,
 )
+from .imagegenerationresponse import (
+    ImageGenerationResponse,
+    ImageGenerationResponseTypedDict,
+)
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -15,7 +19,7 @@ from meetkai_mka1.types.basemodel import current_filtered_dump
 from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, RequestMetadata
 import pydantic
 from pydantic import model_serializer
-from typing import Optional
+from typing import Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -60,3 +64,14 @@ class CreateImageRequest(BaseModel):
                     m[k] = val
 
         return m
+
+
+class CreateImageResponseTypedDict(TypedDict):
+    headers: Dict[str, List[str]]
+    result: ImageGenerationResponseTypedDict
+
+
+class CreateImageResponse(BaseModel):
+    headers: Dict[str, List[str]]
+
+    result: ImageGenerationResponse

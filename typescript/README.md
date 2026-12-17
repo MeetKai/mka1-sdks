@@ -623,7 +623,7 @@ run();
 **Primary error:**
 * [`SDKError`](./src/models/errors/sdkerror.ts): The base class for HTTP error responses.
 
-<details><summary>Less common errors (730)</summary>
+<details><summary>Less common errors (733)</summary>
 
 <br />
 
@@ -1059,6 +1059,9 @@ run();
 * [`SetMemberModelAccessAuthModelAccessResponse404ResponseBody`](./src/models/errors/setmembermodelaccessauthmodelaccessresponse404responsebody.ts): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
 * [`GetTeamModelAccessAuthModelAccessResponse404ResponseBody`](./src/models/errors/getteammodelaccessauthmodelaccessresponse404responsebody.ts): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
 * [`SetTeamModelAccessAuthModelAccessResponse404ResponseBody`](./src/models/errors/setteammodelaccessauthmodelaccessresponse404responsebody.ts): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+* [`CreateVectorStoreResponseBody`](./src/models/errors/createvectorstoreresponsebody.ts): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateVectorStoreFileResponseBody`](./src/models/errors/createvectorstorefileresponsebody.ts): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
+* [`CreateVectorStoreFileBatchResponseBody`](./src/models/errors/createvectorstorefilebatchresponsebody.ts): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
 * [`AddOrgMemberAuthOrgsResponse409ResponseBody`](./src/models/errors/addorgmemberauthorgsresponse409responsebody.ts): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
 * [`ListOrgMembersAuthOrgsResponse409ResponseBody`](./src/models/errors/listorgmembersauthorgsresponse409responsebody.ts): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
 * [`ListOrganizationInvitationHistoryAuthOrgsResponse409ResponseBody`](./src/models/errors/listorganizationinvitationhistoryauthorgsresponse409responsebody.ts): Conflict. Status code `409`. Applicable to 1 of 703 methods.*

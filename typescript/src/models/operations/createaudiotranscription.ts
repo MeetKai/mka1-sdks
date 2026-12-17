@@ -8,6 +8,7 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { blobLikeSchema } from "../../types/blobs.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type FileT = {
@@ -60,6 +61,11 @@ export type CreateAudioTranscriptionRequest = {
    */
   xOnBehalfOf?: string | undefined;
   requestBody: CreateAudioTranscriptionRequestBody;
+};
+
+export type CreateAudioTranscriptionResponse = {
+  headers: { [k: string]: Array<string> };
+  result: components.TranscriptionResponse;
 };
 
 /** @internal */
@@ -251,5 +257,63 @@ export function createAudioTranscriptionRequestFromJSON(
     jsonString,
     (x) => CreateAudioTranscriptionRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'CreateAudioTranscriptionRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateAudioTranscriptionResponse$inboundSchema: z.ZodType<
+  CreateAudioTranscriptionResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.TranscriptionResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type CreateAudioTranscriptionResponse$Outbound = {
+  Headers: { [k: string]: Array<string> };
+  Result: components.TranscriptionResponse$Outbound;
+};
+
+/** @internal */
+export const CreateAudioTranscriptionResponse$outboundSchema: z.ZodType<
+  CreateAudioTranscriptionResponse$Outbound,
+  z.ZodTypeDef,
+  CreateAudioTranscriptionResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    headers: z.record(z.array(z.string())),
+    result: components.TranscriptionResponse$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      headers: "Headers",
+      result: "Result",
+    });
+  })
+);
+
+export function createAudioTranscriptionResponseToJSON(
+  createAudioTranscriptionResponse: CreateAudioTranscriptionResponse,
+): string {
+  return JSON.stringify(
+    CreateAudioTranscriptionResponse$outboundSchema.parse(
+      createAudioTranscriptionResponse,
+    ),
+  );
+}
+export function createAudioTranscriptionResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateAudioTranscriptionResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateAudioTranscriptionResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateAudioTranscriptionResponse' from JSON`,
   );
 }

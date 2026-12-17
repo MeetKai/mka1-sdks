@@ -71,6 +71,7 @@ class ResponseOutputTextAnnotationAddedEventTypedDict(TypedDict):
     output_index: int
     content_index: int
     annotation_index: int
+    r"""Position in this output_text part’s annotations array. Reconcile by item_id, content_index and annotation_index when the final message arrives."""
     annotation: ResponseOutputTextAnnotationAddedEventAnnotationTypedDict
     type: Literal["response.output_text.annotation.added"]
 
@@ -85,6 +86,7 @@ class ResponseOutputTextAnnotationAddedEvent(BaseModel):
     content_index: int
 
     annotation_index: int
+    r"""Position in this output_text part’s annotations array. Reconcile by item_id, content_index and annotation_index when the final message arrives."""
 
     annotation: ResponseOutputTextAnnotationAddedEventAnnotation
 

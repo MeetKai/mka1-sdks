@@ -11,7 +11,6 @@ import { safeParse } from "../lib/schemas.js";
 import { RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
 import { pathToFunc } from "../lib/url.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -40,7 +39,7 @@ export function llmEmbeddingsEmbed(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    components.EmbeddingsResponse,
+    operations.EmbedResponse,
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -65,7 +64,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      components.EmbeddingsResponse,
+      operations.EmbedResponse,
       | SDKError
       | ResponseValidationError
       | ConnectionError
@@ -157,8 +156,12 @@ async function $do(
   }
   const response = doResult.value;
 
+  const responseFields = {
+    HttpMeta: { Response: response, Request: req },
+  };
+
   const [result] = await M.match<
-    components.EmbeddingsResponse,
+    operations.EmbedResponse,
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -168,10 +171,11 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, components.EmbeddingsResponse$inboundSchema),
+    M.json(200, operations.EmbedResponse$inboundSchema, { key: "Result" }),
+    M.fail(429),
     M.fail("4XX"),
     M.fail("5XX"),
-  )(response, req);
+  )(response, req, { extraFields: responseFields });
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];
   }

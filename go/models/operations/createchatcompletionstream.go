@@ -334,7 +334,8 @@ func (o CreateChatCompletionStreamResponseBody) GetEventEncoding(event string) (
 type CreateChatCompletionStreamResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
-	OneOf *stream.EventStream[CreateChatCompletionStreamResponseBody]
+	OneOf   *stream.EventStream[CreateChatCompletionStreamResponseBody]
+	Headers map[string][]string
 }
 
 func (c *CreateChatCompletionStreamResponse) GetHTTPMeta() components.HTTPMetadata {
@@ -349,4 +350,11 @@ func (c *CreateChatCompletionStreamResponse) GetOneOf() *stream.EventStream[Crea
 		return nil
 	}
 	return c.OneOf
+}
+
+func (c *CreateChatCompletionStreamResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

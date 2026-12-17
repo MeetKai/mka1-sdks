@@ -206,7 +206,7 @@ type VectorStoreFile struct {
 	CreatedAt int64 `json:"created_at"`
 	// The ID of the vector store that the File is attached to.
 	VectorStoreID string `json:"vector_store_id"`
-	// The name of the underlying file. Extension field not present in the OpenAI API; omitted on create responses.
+	// The underlying filename when available. If a concurrent detach removes the row before the create response, the processing snapshot omits the filename.
 	Filename *string `json:"filename,omitzero"`
 	// The status of the vector store file. 'in_progress' means currently processing, 'completed' indicates the file is ready for use, 'cancelled' means processing was cancelled, 'failed' means an error occurred.
 	Status VectorStoreFileStatus `json:"status"`

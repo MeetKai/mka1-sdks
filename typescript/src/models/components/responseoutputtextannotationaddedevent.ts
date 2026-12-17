@@ -47,6 +47,9 @@ export type ResponseOutputTextAnnotationAddedEvent = {
   itemId: string;
   outputIndex: number;
   contentIndex: number;
+  /**
+   * Position in this output_text part’s annotations array. Reconcile by item_id, content_index and annotation_index when the final message arrives.
+   */
   annotationIndex: number;
   annotation:
     | FileCitation

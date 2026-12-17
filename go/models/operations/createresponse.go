@@ -424,7 +424,8 @@ type CreateResponseResponse struct {
 	// Successful response - returns either streaming events (SSE) or a complete response object (JSON) depending on the stream parameter
 	ResponseObject *components.ResponseObject
 	// Successful response - returns either streaming events (SSE) or a complete response object (JSON) depending on the stream parameter
-	Object *stream.EventStream[CreateResponseResponseBody]
+	Object  *stream.EventStream[CreateResponseResponseBody]
+	Headers map[string][]string
 }
 
 func (c CreateResponseResponse) MarshalJSON() ([]byte, error) {
@@ -457,4 +458,11 @@ func (c *CreateResponseResponse) GetObject() *stream.EventStream[CreateResponseR
 		return nil
 	}
 	return c.Object
+}
+
+func (c *CreateResponseResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

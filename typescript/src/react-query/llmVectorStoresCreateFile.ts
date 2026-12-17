@@ -19,6 +19,7 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
+import * as errors from "../models/errors/index.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKError } from "../models/errors/sdkerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
@@ -35,6 +36,7 @@ export type LlmVectorStoresCreateFileMutationVariables = {
 export type LlmVectorStoresCreateFileMutationData = components.VectorStoreFile;
 
 export type LlmVectorStoresCreateFileMutationError =
+  | errors.CreateVectorStoreFileResponseBody
   | SDKError
   | ResponseValidationError
   | ConnectionError

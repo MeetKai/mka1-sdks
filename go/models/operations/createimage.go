@@ -31,6 +31,7 @@ type CreateImageResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	ImageGenerationResponse *components.ImageGenerationResponse
+	Headers                 map[string][]string
 }
 
 func (c CreateImageResponse) MarshalJSON() ([]byte, error) {
@@ -56,4 +57,11 @@ func (c *CreateImageResponse) GetImageGenerationResponse() *components.ImageGene
 		return nil
 	}
 	return c.ImageGenerationResponse
+}
+
+func (c *CreateImageResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.26.2 — 2026-12-17
+### Other changes
+* `sdk.llm.audio.transcribe()`: `error.status[429]` Added
+* `sdk.llm.chat.create_chat()`: `error.status[429]` Added
+* `sdk.llm.chat.stream()`: `error.status[429]` Added
+* `sdk.llm.embeddings.embed()`: `error.status[429]` Added
+* `sdk.llm.images.create()`: `error.status[429]` Added
+* `sdk.llm.responses.create()`: `error.status[429]` Added
+* `sdk.llm.responses.compact()`: `error.status[429]` Added
+* `sdk.llm.speech.transcribe()`: `error.status[429]` Added
+* `sdk.llm.speech.speak()`: `error.status[429]` Added
+* `sdk.llm.speech.speak_streaming()`: `error.status[429]` Added
+* `sdk.llm.classify.classify()`: `error.status[429]` Added
+* `sdk.llm.extract.extract()`: `error.status[429]` Added
+* `sdk.llm.extract.extract_with_schema()`: `error.status[429]` Added
+* `sdk.llm.vector_stores.create()`: `error.status[409]` Added
+* `sdk.llm.vector_stores.create_file()`: `error.status[409]` Added
+* `sdk.llm.vector_stores.create_file_batch()`: `error.status[409]` Added
+
 ## v0.26.1 — 2026-12-17
 No SDK method changes.
 

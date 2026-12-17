@@ -89,6 +89,7 @@ type ExtractWithSchemaResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	ExtractionResponse *components.ExtractionResponse
+	Headers            map[string][]string
 }
 
 func (e ExtractWithSchemaResponse) MarshalJSON() ([]byte, error) {
@@ -114,4 +115,11 @@ func (e *ExtractWithSchemaResponse) GetExtractionResponse() *components.Extracti
 		return nil
 	}
 	return e.ExtractionResponse
+}
+
+func (e *ExtractWithSchemaResponse) GetHeaders() map[string][]string {
+	if e == nil {
+		return map[string][]string{}
+	}
+	return e.Headers
 }

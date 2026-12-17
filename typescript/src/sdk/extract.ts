@@ -23,7 +23,7 @@ export class ExtractT extends ClientSDK {
   async extract(
     request: operations.ExtractRequest,
     options?: RequestOptions,
-  ): Promise<components.ExtractionResponse> {
+  ): Promise<operations.ExtractResponse> {
     return unwrapAsync(llmExtractExtract(
       this,
       request,
@@ -108,7 +108,7 @@ export class ExtractT extends ClientSDK {
   async extractWithSchema(
     request: operations.ExtractWithSchemaRequest,
     options?: RequestOptions,
-  ): Promise<components.ExtractionResponse> {
+  ): Promise<operations.ExtractWithSchemaResponse> {
     return unwrapAsync(llmExtractExtractWithSchema(
       this,
       request,

@@ -1286,6 +1286,7 @@ class AddCatalogModelRequestTypedDict(TypedDict):
     context_window: NotRequired[int]
     rpm: NotRequired[int]
     rate_limits: NotRequired[List[RateLimitTypedDict]]
+    r"""Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm."""
     concurrency: NotRequired[AddCatalogModelRequestConcurrencyTypedDict]
     request_timeout_ms: NotRequired[int]
     max_retries: NotRequired[int]
@@ -1335,6 +1336,7 @@ class AddCatalogModelRequest(BaseModel):
     rate_limits: Annotated[
         Optional[List[RateLimit]], pydantic.Field(alias="rateLimits")
     ] = None
+    r"""Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm."""
 
     concurrency: Optional[AddCatalogModelRequestConcurrency] = None
 

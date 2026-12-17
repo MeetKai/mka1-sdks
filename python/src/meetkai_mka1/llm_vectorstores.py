@@ -7,7 +7,7 @@ from meetkai_mka1._hooks import HookContext
 from meetkai_mka1.types import OptionalNullable, UNSET
 from meetkai_mka1.utils.unmarshal_json_response import unmarshal_json_response
 from meetkai_mka1.vectorstores_connectors import VectorStoresConnectors
-from typing import Dict, Iterable, List, Mapping, Optional, Union
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Union
 
 
 class LlmVectorStores(BaseSDK):
@@ -171,8 +171,14 @@ class LlmVectorStores(BaseSDK):
             retry_config=retry_config,
         )
 
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.VectorStore, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateVectorStoreConflictErrorData, http_res
+            )
+            raise errors.CreateVectorStoreConflictError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -328,8 +334,14 @@ class LlmVectorStores(BaseSDK):
             retry_config=retry_config,
         )
 
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.VectorStore, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateVectorStoreConflictErrorData, http_res
+            )
+            raise errors.CreateVectorStoreConflictError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -1600,8 +1612,14 @@ class LlmVectorStores(BaseSDK):
             retry_config=retry_config,
         )
 
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.VectorStoreFile, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateVectorStoreFileConflictErrorData, http_res
+            )
+            raise errors.CreateVectorStoreFileConflictError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -1730,8 +1748,14 @@ class LlmVectorStores(BaseSDK):
             retry_config=retry_config,
         )
 
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.VectorStoreFile, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateVectorStoreFileConflictErrorData, http_res
+            )
+            raise errors.CreateVectorStoreFileConflictError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -1985,7 +2009,7 @@ class LlmVectorStores(BaseSDK):
     ) -> models.VectorStoreFile:
         r"""Retrieve a vector store file
 
-        Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
+        Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -2091,7 +2115,7 @@ class LlmVectorStores(BaseSDK):
     ) -> models.VectorStoreFile:
         r"""Retrieve a vector store file
 
-        Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
+        Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -2985,8 +3009,16 @@ class LlmVectorStores(BaseSDK):
             retry_config=retry_config,
         )
 
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.VectorStoreFileBatch, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateVectorStoreFileBatchConflictErrorData, http_res
+            )
+            raise errors.CreateVectorStoreFileBatchConflictError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -3136,8 +3168,16 @@ class LlmVectorStores(BaseSDK):
             retry_config=retry_config,
         )
 
+        response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.VectorStoreFileBatch, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.CreateVectorStoreFileBatchConflictErrorData, http_res
+            )
+            raise errors.CreateVectorStoreFileBatchConflictError(
+                response_data, http_res
+            )
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)

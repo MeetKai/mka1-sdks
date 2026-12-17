@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.15.2 — 2026-12-17
+### Other changes
+* `Sdk.Llm.Audio.Transcribe()`: `error.status[429]` Added
+* `Sdk.Llm.Chat.CreateChat()`: `error.status[429]` Added
+* `Sdk.Llm.Chat.Stream()`: `error.status[429]` Added
+* `Sdk.Llm.Embeddings.Embed()`: `error.status[429]` Added
+* `Sdk.Llm.Images.Create()`: `error.status[429]` Added
+* `Sdk.Llm.Responses.Create()`: `error.status[429]` Added
+* `Sdk.Llm.Responses.Compact()`: `error.status[429]` Added
+* `Sdk.Llm.Speech.Transcribe()`: `error.status[429]` Added
+* `Sdk.Llm.Speech.Speak()`: `error.status[429]` Added
+* `Sdk.Llm.Speech.SpeakStreaming()`: `error.status[429]` Added
+* `Sdk.Llm.Classify.Classify()`: `error.status[429]` Added
+* `Sdk.Llm.Extract.Extract()`: `error.status[429]` Added
+* `Sdk.Llm.Extract.ExtractWithSchema()`: `error.status[429]` Added
+* `Sdk.Llm.VectorStores.Create()`: `error.status[409]` Added
+* `Sdk.Llm.VectorStores.CreateFile()`: `error.status[409]` Added
+* `Sdk.Llm.VectorStores.CreateFileBatch()`: `error.status[409]` Added
+
 ## v0.15.1 — 2026-12-17
 No SDK method changes.
 

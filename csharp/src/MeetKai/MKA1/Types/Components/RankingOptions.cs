@@ -14,11 +14,14 @@ namespace MeetKai.MKA1.Types.Components
 
     public class RankingOptions
     {
+        /// <summary>
+        /// Use auto (default) to try the configured reranker, none to skip it, or an active ID with model_type rerank. Direct search rejects an unresolved explicit ID (404) or wrong model type (400). An unavailable default or a rerank service failure can leave results in retrieval order. On direct search, a non-null score_breakdown.rerank confirms reranking.
+        /// </summary>
         [JsonProperty("ranker")]
         public string? Ranker { get; set; }
 
         /// <summary>
-        /// Minimum relevance (0-1, higher is more relevant) a result must reach to be returned; 0 keeps every result.
+        /// Minimum final score, inclusive, from 0 to 1 (default 0). Applies after reranking when it runs. Retune when changing retrieval mode or ranker.
         /// </summary>
         [JsonProperty("score_threshold")]
         public double? ScoreThreshold { get; set; }

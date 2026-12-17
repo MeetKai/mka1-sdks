@@ -417,7 +417,7 @@ class Models(BaseSDK):
     ) -> models.GetModelQuotaResponse:
         r"""Read a model's token quota
 
-        Read applicable token limits without consuming tokens or starting a window. Organization limits may be shared across models. Use a concrete active model, not auto. Omit selectors for the authenticated caller's context, including its delegated external user. Human sessions may select an authorized api_key_id, plus service_account_id for a service-account key; selected keys use their ordinary, non-delegated context. Scopes with missing subject identities are omitted to avoid exposing shared fallback usage; their enforcement is unchanged. An empty limits array means no reportable token rules for this context. Untouched model windows have reset_at: null; organization calendar windows always report their next UTC reset. Unavailable policies or counters return 503.
+        Read applicable token limits without consuming tokens or starting a window. Limit, used and remaining count tokens. Request limits (rpm) are excluded. Organization limits may be shared across models. Use a concrete active model, not auto. Omit selectors for the authenticated caller's context, including its delegated external user. Human sessions may select an authorized api_key_id, plus service_account_id for a service-account key; selected keys use their ordinary, non-delegated context. Scopes with missing subject identities are omitted to avoid exposing shared fallback usage; their enforcement is unchanged. An empty limits array means no reportable token rules for this context. Untouched model windows have reset_at: null; organization calendar windows always report their next UTC reset. Unavailable policies or counters return 503.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -523,7 +523,7 @@ class Models(BaseSDK):
     ) -> models.GetModelQuotaResponse:
         r"""Read a model's token quota
 
-        Read applicable token limits without consuming tokens or starting a window. Organization limits may be shared across models. Use a concrete active model, not auto. Omit selectors for the authenticated caller's context, including its delegated external user. Human sessions may select an authorized api_key_id, plus service_account_id for a service-account key; selected keys use their ordinary, non-delegated context. Scopes with missing subject identities are omitted to avoid exposing shared fallback usage; their enforcement is unchanged. An empty limits array means no reportable token rules for this context. Untouched model windows have reset_at: null; organization calendar windows always report their next UTC reset. Unavailable policies or counters return 503.
+        Read applicable token limits without consuming tokens or starting a window. Limit, used and remaining count tokens. Request limits (rpm) are excluded. Organization limits may be shared across models. Use a concrete active model, not auto. Omit selectors for the authenticated caller's context, including its delegated external user. Human sessions may select an authorized api_key_id, plus service_account_id for a service-account key; selected keys use their ordinary, non-delegated context. Scopes with missing subject identities are omitted to avoid exposing shared fallback usage; their enforcement is unchanged. An empty limits array means no reportable token rules for this context. Untouched model windows have reset_at: null; organization calendar windows always report their next UTC reset. Unavailable policies or counters return 503.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1911,7 +1911,7 @@ class Models(BaseSDK):
         :param base_url:
         :param context_window:
         :param rpm:
-        :param rate_limits:
+        :param rate_limits: Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
         :param concurrency:
         :param request_timeout_ms:
         :param max_retries:
@@ -2145,7 +2145,7 @@ class Models(BaseSDK):
         :param base_url:
         :param context_window:
         :param rpm:
-        :param rate_limits:
+        :param rate_limits: Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
         :param concurrency:
         :param request_timeout_ms:
         :param max_retries:
@@ -2385,7 +2385,7 @@ class Models(BaseSDK):
         :param capabilities:
         :param context_window:
         :param rpm:
-        :param rate_limits:
+        :param rate_limits: Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
         :param concurrency:
         :param request_timeout_ms:
         :param max_retries:
@@ -2631,7 +2631,7 @@ class Models(BaseSDK):
         :param capabilities:
         :param context_window:
         :param rpm:
-        :param rate_limits:
+        :param rate_limits: Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
         :param concurrency:
         :param request_timeout_ms:
         :param max_retries:

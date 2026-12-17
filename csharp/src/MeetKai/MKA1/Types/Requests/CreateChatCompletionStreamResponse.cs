@@ -26,5 +26,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// OK.
         /// </summary>
         public EventStream<CreateChatCompletionStreamResponseBody>? OneOf { get; set; }
+
+        public Dictionary<string, List<string>> Headers { get; set; } = new Dictionary<string, List<string>>();
     }
 }

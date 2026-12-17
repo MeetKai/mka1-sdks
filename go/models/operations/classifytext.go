@@ -31,6 +31,7 @@ type ClassifyTextResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	ClassificationResponse *components.ClassificationResponse
+	Headers                map[string][]string
 }
 
 func (c ClassifyTextResponse) MarshalJSON() ([]byte, error) {
@@ -56,4 +57,11 @@ func (c *ClassifyTextResponse) GetClassificationResponse() *components.Classific
 		return nil
 	}
 	return c.ClassificationResponse
+}
+
+func (c *ClassifyTextResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

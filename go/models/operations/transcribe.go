@@ -133,6 +133,7 @@ type TranscribeResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	TranscriptionResponse *components.TranscriptionResponse
+	Headers               map[string][]string
 }
 
 func (t TranscribeResponse) MarshalJSON() ([]byte, error) {
@@ -158,4 +159,11 @@ func (t *TranscribeResponse) GetTranscriptionResponse() *components.Transcriptio
 		return nil
 	}
 	return t.TranscriptionResponse
+}
+
+func (t *TranscribeResponse) GetHeaders() map[string][]string {
+	if t == nil {
+		return map[string][]string{}
+	}
+	return t.Headers
 }

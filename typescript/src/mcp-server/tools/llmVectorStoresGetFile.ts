@@ -14,7 +14,7 @@ export const tool$llmVectorStoresGetFile: ToolDefinition<typeof args> = {
   name: "llm-vector-stores-get-file",
   description: `Retrieve a vector store file
 
-Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.`,
+Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmVectorStoresGetFile(

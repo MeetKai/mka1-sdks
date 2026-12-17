@@ -15,15 +15,17 @@ from typing_extensions import NotRequired, TypedDict
 
 class RankingOptionsTypedDict(TypedDict):
     ranker: NotRequired[str]
+    r"""Use auto (default) to try the configured reranker, none to skip it, or an active ID with model_type rerank. Direct search rejects an unresolved explicit ID (404) or wrong model type (400). An unavailable default or a rerank service failure can leave results in retrieval order. On direct search, a non-null score_breakdown.rerank confirms reranking."""
     score_threshold: NotRequired[float]
-    r"""Minimum relevance (0-1, higher is more relevant) a result must reach to be returned; 0 keeps every result."""
+    r"""Minimum final score, inclusive, from 0 to 1 (default 0). Applies after reranking when it runs. Retune when changing retrieval mode or ranker."""
 
 
 class RankingOptions(BaseModel):
     ranker: Optional[str] = None
+    r"""Use auto (default) to try the configured reranker, none to skip it, or an active ID with model_type rerank. Direct search rejects an unresolved explicit ID (404) or wrong model type (400). An unavailable default or a rerank service failure can leave results in retrieval order. On direct search, a non-null score_breakdown.rerank confirms reranking."""
 
     score_threshold: Optional[float] = None
-    r"""Minimum relevance (0-1, higher is more relevant) a result must reach to be returned; 0 keeps every result."""
+    r"""Minimum final score, inclusive, from 0 to 1 (default 0). Applies after reranking when it runs. Retune when changing retrieval mode or ranker."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

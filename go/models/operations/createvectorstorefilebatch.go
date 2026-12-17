@@ -35,6 +35,82 @@ func (c *CreateVectorStoreFileBatchRequest) GetBody() components.CreateVectorSto
 	return c.Body
 }
 
+type CreateVectorStoreFileBatchError struct {
+	// Human-readable error message.
+	Message string `json:"message"`
+	// OpenAI-shaped error type — `invalid_request_error`, `authentication_error`, `permission_error`, `rate_limit_error`, `api_error`, etc.
+	Type string `json:"type"`
+	// Provider-specific or gateway-specific error code (e.g. `model_not_found`, `content_filter`, `TOO_MANY_REQUESTS`).
+	Code string `json:"code"`
+	// Name of the request field this error is about, when applicable.
+	Param *string `json:"param,omitzero"`
+	// The rejected file ID.
+	FileID string `json:"file_id"`
+	// The ID that already represents these bytes.
+	DuplicateOf          string         `json:"duplicate_of"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
+}
+
+func (c CreateVectorStoreFileBatchError) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateVectorStoreFileBatchError) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateVectorStoreFileBatchError) GetMessage() string {
+	if c == nil {
+		return ""
+	}
+	return c.Message
+}
+
+func (c *CreateVectorStoreFileBatchError) GetType() string {
+	if c == nil {
+		return ""
+	}
+	return c.Type
+}
+
+func (c *CreateVectorStoreFileBatchError) GetCode() string {
+	if c == nil {
+		return ""
+	}
+	return c.Code
+}
+
+func (c *CreateVectorStoreFileBatchError) GetParam() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Param
+}
+
+func (c *CreateVectorStoreFileBatchError) GetFileID() string {
+	if c == nil {
+		return ""
+	}
+	return c.FileID
+}
+
+func (c *CreateVectorStoreFileBatchError) GetDuplicateOf() string {
+	if c == nil {
+		return ""
+	}
+	return c.DuplicateOf
+}
+
+func (c *CreateVectorStoreFileBatchError) GetAdditionalProperties() map[string]any {
+	if c == nil {
+		return nil
+	}
+	return c.AdditionalProperties
+}
+
 type CreateVectorStoreFileBatchResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK

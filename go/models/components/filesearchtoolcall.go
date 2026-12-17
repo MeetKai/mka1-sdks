@@ -42,7 +42,7 @@ func (e *FileSearchToolCallStatus) IsExact() bool {
 	return false
 }
 
-// FileSearchToolCall - File search call item: A tool-call record for semantic file search, including query terms, status, and optional results.
+// FileSearchToolCall - Inspect status before results. A completed call can have no matches. A failed call emits response.file_search_call.failed when streaming and the response can continue. Results expose score. Use direct search for score_breakdown.
 type FileSearchToolCall struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_   string                   `const:"file_search_call" json:"type"`

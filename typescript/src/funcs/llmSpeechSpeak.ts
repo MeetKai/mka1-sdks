@@ -186,6 +186,7 @@ async function $do(
       hdrs: true,
       key: "Result",
     }),
+    M.fail(429),
     M.fail([400, "4XX"]),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

@@ -159,6 +159,7 @@ type CreateAudioTranscriptionResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	TranscriptionResponse *components.TranscriptionResponse
+	Headers               map[string][]string
 }
 
 func (c CreateAudioTranscriptionResponse) MarshalJSON() ([]byte, error) {
@@ -184,4 +185,11 @@ func (c *CreateAudioTranscriptionResponse) GetTranscriptionResponse() *component
 		return nil
 	}
 	return c.TranscriptionResponse
+}
+
+func (c *CreateAudioTranscriptionResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

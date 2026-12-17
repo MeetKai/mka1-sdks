@@ -30,7 +30,7 @@ Classifies text content into one of the provided predefined labels.`,
       };
     }
 
-    const value = result.value;
+    const value = result.value.result;
 
     return formatResult(value, apiCall);
   },

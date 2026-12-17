@@ -7,6 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { blobLikeSchema } from "../../types/blobs.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type TranscribeFile = {
@@ -46,6 +47,11 @@ export type TranscribeRequest = {
    */
   xOnBehalfOf?: string | undefined;
   requestBody: TranscribeRequestBody;
+};
+
+export type TranscribeResponse = {
+  headers: { [k: string]: Array<string> };
+  result: components.TranscriptionResponse;
 };
 
 /** @internal */
@@ -216,5 +222,61 @@ export function transcribeRequestFromJSON(
     jsonString,
     (x) => TranscribeRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'TranscribeRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const TranscribeResponse$inboundSchema: z.ZodType<
+  TranscribeResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.TranscriptionResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type TranscribeResponse$Outbound = {
+  Headers: { [k: string]: Array<string> };
+  Result: components.TranscriptionResponse$Outbound;
+};
+
+/** @internal */
+export const TranscribeResponse$outboundSchema: z.ZodType<
+  TranscribeResponse$Outbound,
+  z.ZodTypeDef,
+  TranscribeResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    headers: z.record(z.array(z.string())),
+    result: components.TranscriptionResponse$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      headers: "Headers",
+      result: "Result",
+    });
+  })
+);
+
+export function transcribeResponseToJSON(
+  transcribeResponse: TranscribeResponse,
+): string {
+  return JSON.stringify(
+    TranscribeResponse$outboundSchema.parse(transcribeResponse),
+  );
+}
+export function transcribeResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<TranscribeResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TranscribeResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TranscribeResponse' from JSON`,
   );
 }

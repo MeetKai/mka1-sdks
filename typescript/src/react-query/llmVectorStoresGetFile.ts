@@ -54,7 +54,7 @@ export type LlmVectorStoresGetFileQueryError =
  * Retrieve a vector store file
  *
  * @remarks
- * Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
+ * Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.
  */
 export function useLlmVectorStoresGetFile(
   request: operations.GetVectorStoreFileRequest,
@@ -81,7 +81,7 @@ export function useLlmVectorStoresGetFile(
  * Retrieve a vector store file
  *
  * @remarks
- * Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
+ * Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.
  */
 export function useLlmVectorStoresGetFileSuspense(
   request: operations.GetVectorStoreFileRequest,

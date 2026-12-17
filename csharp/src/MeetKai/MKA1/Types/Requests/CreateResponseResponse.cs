@@ -31,5 +31,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// Successful response - returns either streaming events (SSE) or a complete response object (JSON) depending on the stream parameter.
         /// </summary>
         public EventStream<CreateResponseResponseBody>? Object { get; set; }
+
+        public Dictionary<string, List<string>> Headers { get; set; } = new Dictionary<string, List<string>>();
     }
 }

@@ -34,7 +34,7 @@ FileSearchToolCallWithIDStatus = Union[
 
 
 class FileSearchToolCallWithIDTypedDict(TypedDict):
-    r"""File search call item: A tool-call record for semantic file search, including query terms, status, and optional results."""
+    r"""Inspect status before results. A completed call can have no matches. A failed call emits response.file_search_call.failed when streaming and the response can continue. Results expose score. Use direct search for score_breakdown."""
 
     id: str
     r"""The unique ID of the message."""
@@ -49,7 +49,7 @@ class FileSearchToolCallWithIDTypedDict(TypedDict):
 
 
 class FileSearchToolCallWithID(BaseModel):
-    r"""File search call item: A tool-call record for semantic file search, including query terms, status, and optional results."""
+    r"""Inspect status before results. A completed call can have no matches. A failed call emits response.file_search_call.failed when streaming and the response can continue. Results expose score. Use direct search for score_breakdown."""
 
     id: str
     r"""The unique ID of the message."""

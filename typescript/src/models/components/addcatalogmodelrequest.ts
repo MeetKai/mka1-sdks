@@ -339,6 +339,9 @@ export type AddCatalogModelRequest = {
   capabilities: Capabilities;
   contextWindow?: number | undefined;
   rpm?: number | undefined;
+  /**
+   * Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
+   */
   rateLimits?: Array<RateLimits> | undefined;
   concurrency?: Concurrency | undefined;
   requestTimeoutMs?: number | undefined;

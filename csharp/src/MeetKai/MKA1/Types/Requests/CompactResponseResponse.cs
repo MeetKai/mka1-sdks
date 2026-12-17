@@ -12,6 +12,7 @@ namespace MeetKai.MKA1.Types.Requests
     using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System.Collections.Generic;
 
     public class CompactResponseResponse
     {
@@ -22,5 +23,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// The compacted response object containing user messages and compaction summary.
         /// </summary>
         public CompactedResponse? CompactedResponse { get; set; }
+
+        public Dictionary<string, List<string>> Headers { get; set; } = new Dictionary<string, List<string>>();
     }
 }

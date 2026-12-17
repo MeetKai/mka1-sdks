@@ -35,6 +35,82 @@ func (c *CreateVectorStoreFileRequest) GetBody() components.CreateVectorStoreFil
 	return c.Body
 }
 
+type CreateVectorStoreFileError struct {
+	// Human-readable error message.
+	Message string `json:"message"`
+	// OpenAI-shaped error type — `invalid_request_error`, `authentication_error`, `permission_error`, `rate_limit_error`, `api_error`, etc.
+	Type string `json:"type"`
+	// Provider-specific or gateway-specific error code (e.g. `model_not_found`, `content_filter`, `TOO_MANY_REQUESTS`).
+	Code string `json:"code"`
+	// Name of the request field this error is about, when applicable.
+	Param *string `json:"param,omitzero"`
+	// The rejected file ID.
+	FileID string `json:"file_id"`
+	// The ID that already represents these bytes.
+	DuplicateOf          string         `json:"duplicate_of"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
+}
+
+func (c CreateVectorStoreFileError) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreateVectorStoreFileError) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (c *CreateVectorStoreFileError) GetMessage() string {
+	if c == nil {
+		return ""
+	}
+	return c.Message
+}
+
+func (c *CreateVectorStoreFileError) GetType() string {
+	if c == nil {
+		return ""
+	}
+	return c.Type
+}
+
+func (c *CreateVectorStoreFileError) GetCode() string {
+	if c == nil {
+		return ""
+	}
+	return c.Code
+}
+
+func (c *CreateVectorStoreFileError) GetParam() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Param
+}
+
+func (c *CreateVectorStoreFileError) GetFileID() string {
+	if c == nil {
+		return ""
+	}
+	return c.FileID
+}
+
+func (c *CreateVectorStoreFileError) GetDuplicateOf() string {
+	if c == nil {
+		return ""
+	}
+	return c.DuplicateOf
+}
+
+func (c *CreateVectorStoreFileError) GetAdditionalProperties() map[string]any {
+	if c == nil {
+		return nil
+	}
+	return c.AdditionalProperties
+}
+
 type CreateVectorStoreFileResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK

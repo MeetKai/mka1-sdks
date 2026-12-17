@@ -173,7 +173,7 @@ export class Responses extends ClientSDK {
   async compact(
     request: operations.CompactResponseRequest,
     options?: RequestOptions,
-  ): Promise<components.CompactedResponse> {
+  ): Promise<operations.CompactResponseResponse> {
     return unwrapAsync(llmResponsesCompact(
       this,
       request,

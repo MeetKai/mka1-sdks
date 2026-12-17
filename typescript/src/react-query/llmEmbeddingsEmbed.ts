@@ -11,7 +11,6 @@ import { SDKCore } from "../core.js";
 import { llmEmbeddingsEmbed } from "../funcs/llmEmbeddingsEmbed.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -32,7 +31,7 @@ export type LlmEmbeddingsEmbedMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmEmbeddingsEmbedMutationData = components.EmbeddingsResponse;
+export type LlmEmbeddingsEmbedMutationData = operations.EmbedResponse;
 
 export type LlmEmbeddingsEmbedMutationError =
   | SDKError

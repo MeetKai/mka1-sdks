@@ -31,6 +31,7 @@ type EmbedResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// OK
 	EmbeddingsResponse *components.EmbeddingsResponse
+	Headers            map[string][]string
 }
 
 func (e EmbedResponse) MarshalJSON() ([]byte, error) {
@@ -56,4 +57,11 @@ func (e *EmbedResponse) GetEmbeddingsResponse() *components.EmbeddingsResponse {
 		return nil
 	}
 	return e.EmbeddingsResponse
+}
+
+func (e *EmbedResponse) GetHeaders() map[string][]string {
+	if e == nil {
+		return map[string][]string{}
+	}
+	return e.Headers
 }

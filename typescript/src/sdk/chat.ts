@@ -7,7 +7,6 @@ import {
   llmChatCreateChat,
 } from "../funcs/llmChatCreateChat.js";
 import { llmChatStream } from "../funcs/llmChatStream.js";
-import { EventStream } from "../lib/event-streams.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
@@ -45,7 +44,7 @@ export class Chat extends ClientSDK {
   async stream(
     request: operations.CreateChatCompletionStreamRequest,
     options?: RequestOptions,
-  ): Promise<EventStream<operations.CreateChatCompletionStreamResponseBody>> {
+  ): Promise<operations.CreateChatCompletionStreamResponse> {
     return unwrapAsync(llmChatStream(
       this,
       request,

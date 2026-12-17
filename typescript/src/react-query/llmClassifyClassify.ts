@@ -11,7 +11,6 @@ import { SDKCore } from "../core.js";
 import { llmClassifyClassify } from "../funcs/llmClassifyClassify.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -32,7 +31,7 @@ export type LlmClassifyClassifyMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmClassifyClassifyMutationData = components.ClassificationResponse;
+export type LlmClassifyClassifyMutationData = operations.ClassifyTextResponse;
 
 export type LlmClassifyClassifyMutationError =
   | SDKError

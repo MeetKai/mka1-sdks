@@ -17,7 +17,7 @@ from typing_extensions import Annotated, NotRequired, TypedDict
 
 
 class FileCitationTypedDict(TypedDict):
-    r"""Annotation for citing a specific file in the model's output. Used when the model references information from a file."""
+    r"""Marks a position in one output_text part. A file ID and optional page can match several retrieved passages. The annotation does not identify a unique chunk."""
 
     file_id: str
     r"""The ID of the file being cited."""
@@ -32,7 +32,7 @@ class FileCitationTypedDict(TypedDict):
 
 
 class FileCitation(BaseModel):
-    r"""Annotation for citing a specific file in the model's output. Used when the model references information from a file."""
+    r"""Marks a position in one output_text part. A file ID and optional page can match several retrieved passages. The annotation does not identify a unique chunk."""
 
     file_id: str
     r"""The ID of the file being cited."""

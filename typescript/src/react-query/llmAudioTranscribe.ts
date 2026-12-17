@@ -11,7 +11,6 @@ import { SDKCore } from "../core.js";
 import { llmAudioTranscribe } from "../funcs/llmAudioTranscribe.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -32,7 +31,8 @@ export type LlmAudioTranscribeMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmAudioTranscribeMutationData = components.TranscriptionResponse;
+export type LlmAudioTranscribeMutationData =
+  operations.CreateAudioTranscriptionResponse;
 
 export type LlmAudioTranscribeMutationError =
   | SDKError

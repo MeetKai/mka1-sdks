@@ -12,6 +12,7 @@ namespace MeetKai.MKA1.Types.Requests
     using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System.Collections.Generic;
 
     public class CreateChatCompletionResponse
     {
@@ -27,5 +28,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// Successful chat completion response. Returns JSON for non-streaming (stream=false) or Server-Sent Events for streaming (stream=true).
         /// </summary>
         public string? Res { get; set; }
+
+        public Dictionary<string, List<string>> Headers { get; set; } = new Dictionary<string, List<string>>();
     }
 }

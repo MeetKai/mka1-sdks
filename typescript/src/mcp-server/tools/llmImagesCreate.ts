@@ -30,7 +30,7 @@ Creates AI-generated images from text descriptions.`,
       };
     }
 
-    const value = result.value;
+    const value = result.value.result;
 
     return formatResult(value, apiCall);
   },

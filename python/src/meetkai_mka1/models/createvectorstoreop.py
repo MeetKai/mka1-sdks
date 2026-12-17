@@ -14,8 +14,8 @@ from meetkai_mka1.types import (
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, RequestMetadata
 import pydantic
-from pydantic import model_serializer
-from typing import Optional
+from pydantic import ConfigDict, model_serializer
+from typing import Any, Dict, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -58,5 +58,79 @@ class CreateVectorStoreRequestRequest(BaseModel):
             if val != UNSET_SENTINEL:
                 if val is not None or k not in optional_fields:
                     m[k] = val
+
+        return m
+
+
+class CreateVectorStoreErrorTypedDict(TypedDict):
+    message: str
+    r"""Human-readable error message."""
+    type: str
+    r"""OpenAI-shaped error type — `invalid_request_error`, `authentication_error`, `permission_error`, `rate_limit_error`, `api_error`, etc."""
+    code: str
+    r"""Provider-specific or gateway-specific error code (e.g. `model_not_found`, `content_filter`, `TOO_MANY_REQUESTS`)."""
+    file_id: str
+    r"""The rejected file ID."""
+    duplicate_of: str
+    r"""The ID that already represents these bytes."""
+    param: NotRequired[str]
+    r"""Name of the request field this error is about, when applicable."""
+
+
+class CreateVectorStoreError(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True, arbitrary_types_allowed=True, extra="allow"
+    )
+    __pydantic_extra__: Dict[str, Any] = pydantic.Field(init=False)
+
+    message: str
+    r"""Human-readable error message."""
+
+    type: str
+    r"""OpenAI-shaped error type — `invalid_request_error`, `authentication_error`, `permission_error`, `rate_limit_error`, `api_error`, etc."""
+
+    code: str
+    r"""Provider-specific or gateway-specific error code (e.g. `model_not_found`, `content_filter`, `TOO_MANY_REQUESTS`)."""
+
+    file_id: str
+    r"""The rejected file ID."""
+
+    duplicate_of: str
+    r"""The ID that already represents these bytes."""
+
+    param: Optional[str] = None
+    r"""Name of the request field this error is about, when applicable."""
+
+    @property
+    def additional_properties(self):
+        return self.__pydantic_extra__
+
+    @additional_properties.setter
+    def additional_properties(self, value):
+        self.__pydantic_extra__ = value  # pyright: ignore[reportIncompatibleVariableOverride]
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["param"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+            serialized.pop(k, serialized.pop(n, None))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+        for k, v in serialized.items():
+            m[k] = v
 
         return m

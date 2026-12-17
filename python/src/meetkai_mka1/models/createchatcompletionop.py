@@ -16,7 +16,7 @@ from meetkai_mka1.types.basemodel import current_filtered_dump
 from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, RequestMetadata
 import pydantic
 from pydantic import model_serializer
-from typing import Optional, Union
+from typing import Dict, List, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -63,11 +63,23 @@ class CreateChatCompletionRequest(BaseModel):
         return m
 
 
-CreateChatCompletionResponseTypedDict = TypeAliasType(
-    "CreateChatCompletionResponseTypedDict", Union[OpenAIChatCompletionTypedDict, str]
+CreateChatCompletionResponseResultTypedDict = TypeAliasType(
+    "CreateChatCompletionResponseResultTypedDict",
+    Union[OpenAIChatCompletionTypedDict, str],
 )
 
 
-CreateChatCompletionResponse = TypeAliasType(
-    "CreateChatCompletionResponse", Union[OpenAIChatCompletion, str]
+CreateChatCompletionResponseResult = TypeAliasType(
+    "CreateChatCompletionResponseResult", Union[OpenAIChatCompletion, str]
 )
+
+
+class CreateChatCompletionResponseTypedDict(TypedDict):
+    headers: Dict[str, List[str]]
+    result: CreateChatCompletionResponseResultTypedDict
+
+
+class CreateChatCompletionResponse(BaseModel):
+    headers: Dict[str, List[str]]
+
+    result: CreateChatCompletionResponseResult

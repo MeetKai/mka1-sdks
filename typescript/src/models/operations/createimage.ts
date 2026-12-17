@@ -17,6 +17,11 @@ export type CreateImageRequest = {
   imageGenerationRequest: components.ImageGenerationRequest;
 };
 
+export type CreateImageResponse = {
+  headers: { [k: string]: Array<string> };
+  result: components.ImageGenerationResponse;
+};
+
 /** @internal */
 export const CreateImageRequest$inboundSchema: z.ZodType<
   CreateImageRequest,
@@ -70,5 +75,61 @@ export function createImageRequestFromJSON(
     jsonString,
     (x) => CreateImageRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'CreateImageRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const CreateImageResponse$inboundSchema: z.ZodType<
+  CreateImageResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Headers: z.record(z.array(z.string())).default({}),
+    Result: components.ImageGenerationResponse$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Headers": "headers",
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type CreateImageResponse$Outbound = {
+  Headers: { [k: string]: Array<string> };
+  Result: components.ImageGenerationResponse$Outbound;
+};
+
+/** @internal */
+export const CreateImageResponse$outboundSchema: z.ZodType<
+  CreateImageResponse$Outbound,
+  z.ZodTypeDef,
+  CreateImageResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    headers: z.record(z.array(z.string())),
+    result: components.ImageGenerationResponse$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      headers: "Headers",
+      result: "Result",
+    });
+  })
+);
+
+export function createImageResponseToJSON(
+  createImageResponse: CreateImageResponse,
+): string {
+  return JSON.stringify(
+    CreateImageResponse$outboundSchema.parse(createImageResponse),
+  );
+}
+export function createImageResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateImageResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateImageResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateImageResponse' from JSON`,
   );
 }

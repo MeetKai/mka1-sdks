@@ -167,6 +167,10 @@ async function $do(
   }
   const response = doResult.value;
 
+  const responseFields = {
+    HttpMeta: { Response: response, Request: req },
+  };
+
   const [result] = await M.match<
     operations.CreateChatCompletionResponse,
     | SDKError
@@ -178,13 +182,17 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, operations.CreateChatCompletionResponse$inboundSchema),
+    M.json(200, operations.CreateChatCompletionResponse$inboundSchema, {
+      key: "Result",
+    }),
     M.text(200, operations.CreateChatCompletionResponse$inboundSchema, {
       ctype: "text/event-stream",
+      key: "Result",
     }),
+    M.fail(429),
     M.fail([402, 403, "4XX"]),
     M.fail([503, "5XX"]),
-  )(response, req);
+  )(response, req, { extraFields: responseFields });
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];
   }

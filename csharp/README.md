@@ -273,7 +273,7 @@ catch (System.Net.Http.HttpRequestException ex)
 **Primary exception:**
 * [`SDKException`](./src/MeetKai/MKA1/Types/Errors/SDKException.cs): The base class for HTTP error responses.
 
-<details><summary>Less common exceptions (726)</summary>
+<details><summary>Less common exceptions (729)</summary>
 
 * [`System.Net.Http.HttpRequestException`](https://learn.microsoft.com/en-us/dotnet/api/system.net.http.httprequestexception): Network connectivity error. For more details about the underlying cause, inspect the `ex.InnerException`.
 
@@ -701,6 +701,9 @@ catch (System.Net.Http.HttpRequestException ex)
   * [`SetMemberModelAccessNotFoundException`](./src/MeetKai/MKA1/Types/Errors/SetMemberModelAccessNotFoundException.cs): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
   * [`GetTeamModelAccessNotFoundException`](./src/MeetKai/MKA1/Types/Errors/GetTeamModelAccessNotFoundException.cs): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
   * [`SetTeamModelAccessNotFoundException`](./src/MeetKai/MKA1/Types/Errors/SetTeamModelAccessNotFoundException.cs): Target not found in organization. Status code `404`. Applicable to 1 of 703 methods.*
+  * [`CreateVectorStoreConflictException`](./src/MeetKai/MKA1/Types/Errors/CreateVectorStoreConflictException.cs): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
+  * [`CreateVectorStoreFileConflictException`](./src/MeetKai/MKA1/Types/Errors/CreateVectorStoreFileConflictException.cs): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
+  * [`CreateVectorStoreFileBatchConflictException`](./src/MeetKai/MKA1/Types/Errors/CreateVectorStoreFileBatchConflictException.cs): Another file ID has the same SHA-256 in this store or request. Use the original ID or set skip_duplicates on a file batch. Status code `409`. Applicable to 1 of 703 methods.*
   * [`AddOrgMemberConflictException`](./src/MeetKai/MKA1/Types/Errors/AddOrgMemberConflictException.cs): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
   * [`ListOrgMembersConflictException`](./src/MeetKai/MKA1/Types/Errors/ListOrgMembersConflictException.cs): Conflict. Status code `409`. Applicable to 1 of 703 methods.*
   * [`ListOrganizationInvitationHistoryConflictException`](./src/MeetKai/MKA1/Types/Errors/ListOrganizationInvitationHistoryConflictException.cs): Conflict. Status code `409`. Applicable to 1 of 703 methods.*

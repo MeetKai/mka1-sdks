@@ -11,7 +11,6 @@ import { SDKCore } from "../core.js";
 import { llmResponsesCompact } from "../funcs/llmResponsesCompact.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
-import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -32,7 +31,8 @@ export type LlmResponsesCompactMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmResponsesCompactMutationData = components.CompactedResponse;
+export type LlmResponsesCompactMutationData =
+  operations.CompactResponseResponse;
 
 export type LlmResponsesCompactMutationError =
   | SDKError

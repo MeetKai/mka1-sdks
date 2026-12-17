@@ -806,7 +806,7 @@ func (u ResponseObjectFiltersUnion) MarshalJSON() ([]byte, error) {
 type ResponseObjectFileSearchToolDefinition struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"file_search" json:"type"`
-	// The vector stores to search. If any of them has expired, the tool call fails with an error naming the expired stores; once an expired store has been deleted (within the hour), it is skipped like a missing one.
+	// If any store is expired, missing or unreadable, the entire file_search call fails. All readable stores contribute candidates to one combined ranking.
 	VectorStoreIds []string                    `json:"vector_store_ids"`
 	Filters        *ResponseObjectFiltersUnion `json:"filters,omitzero"`
 	MaxNumResults  *int64                      `json:"max_num_results,omitzero"`

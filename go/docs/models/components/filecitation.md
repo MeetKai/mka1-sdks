@@ -1,6 +1,6 @@
 # FileCitation
 
-Annotation for citing a specific file in the model's output. Used when the model references information from a file.
+Marks a position in one output_text part. A file ID and optional page can match several retrieved passages. The annotation does not identify a unique chunk.
 
 
 ## Fields

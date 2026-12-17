@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .embeddingsrequest import EmbeddingsRequest, EmbeddingsRequestTypedDict
+from .embeddingsresponse import EmbeddingsResponse, EmbeddingsResponseTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -12,7 +13,7 @@ from meetkai_mka1.types.basemodel import current_filtered_dump
 from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, RequestMetadata
 import pydantic
 from pydantic import model_serializer
-from typing import Optional
+from typing import Dict, List, Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -57,3 +58,14 @@ class EmbedRequest(BaseModel):
                     m[k] = val
 
         return m
+
+
+class EmbedResponseTypedDict(TypedDict):
+    headers: Dict[str, List[str]]
+    result: EmbeddingsResponseTypedDict
+
+
+class EmbedResponse(BaseModel):
+    headers: Dict[str, List[str]]
+
+    result: EmbeddingsResponse

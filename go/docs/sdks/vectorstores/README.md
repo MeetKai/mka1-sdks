@@ -83,9 +83,10 @@ func main() {
 
 ### Errors
 
-| Error Type         | Status Code        | Content Type       |
-| ------------------ | ------------------ | ------------------ |
-| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+| Error Type                               | Status Code                              | Content Type                             |
+| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| apierrors.CreateVectorStoreConflictError | 409                                      | application/json                         |
+| apierrors.APIError                       | 4XX, 5XX                                 | \*/\*                                    |
 
 ## List
 
@@ -399,6 +400,14 @@ func main() {
                 "2.0",
             ),
         },
+        ChunkingStrategy: mka1.Pointer(components.CreateCreateVectorStoreFileRequestChunkingStrategyStatic(
+            components.StaticChunkingStrategy{
+                Static: components.StaticChunkingStrategyStatic{
+                    ChunkOverlapTokens: 200,
+                    MaxChunkSizeTokens: 800,
+                },
+            },
+        )),
     }, nil)
     if err != nil {
         log.Fatal(err)
@@ -435,9 +444,10 @@ func main() {
 
 ### Errors
 
-| Error Type         | Status Code        | Content Type       |
-| ------------------ | ------------------ | ------------------ |
-| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+| Error Type                                   | Status Code                                  | Content Type                                 |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| apierrors.CreateVectorStoreFileConflictError | 409                                          | application/json                             |
+| apierrors.APIError                           | 4XX, 5XX                                     | \*/\*                                        |
 
 ## ListFiles
 
@@ -497,7 +507,7 @@ func main() {
 
 ## GetFile
 
-Retrieves detailed information about a specific file within a vector store. Returns 410 once the vector store has expired.
+Poll until status is completed, failed or cancelled. Only completed means searchable, even when processed_chunk_count equals chunk_count. Check failed_pages for partial extraction and chunking_strategy for the settings used. Returns 410 once the vector store has expired.
 
 ### Example Usage
 
@@ -801,9 +811,10 @@ func main() {
 
 ### Errors
 
-| Error Type         | Status Code        | Content Type       |
-| ------------------ | ------------------ | ------------------ |
-| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+| Error Type                                        | Status Code                                       | Content Type                                      |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| apierrors.CreateVectorStoreFileBatchConflictError | 409                                               | application/json                                  |
+| apierrors.APIError                                | 4XX, 5XX                                          | \*/\*                                             |
 
 ## GetFileBatch
 

@@ -32,7 +32,8 @@ type CreateChatCompletionResponse struct {
 	// Successful chat completion response. Returns JSON for non-streaming (stream=false) or Server-Sent Events for streaming (stream=true).
 	OpenAIChatCompletion *components.OpenAIChatCompletion
 	// Successful chat completion response. Returns JSON for non-streaming (stream=false) or Server-Sent Events for streaming (stream=true).
-	Res *string
+	Res     *string
+	Headers map[string][]string
 }
 
 func (c CreateChatCompletionResponse) MarshalJSON() ([]byte, error) {
@@ -65,4 +66,11 @@ func (c *CreateChatCompletionResponse) GetRes() *string {
 		return nil
 	}
 	return c.Res
+}
+
+func (c *CreateChatCompletionResponse) GetHeaders() map[string][]string {
+	if c == nil {
+		return map[string][]string{}
+	}
+	return c.Headers
 }

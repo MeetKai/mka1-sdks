@@ -2340,18 +2340,19 @@ func (a *AddCatalogModelRequestModelCard) GetServingLocations() []string {
 }
 
 type AddCatalogModelRequest struct {
-	ID                   string                                      `json:"id"`
-	Provider             string                                      `json:"provider"`
-	ModelID              string                                      `json:"modelId"`
-	DisplayName          *string                                     `json:"displayName,omitzero"`
-	BaseURL              *string                                     `json:"baseUrl,omitzero"`
-	APIFormat            AddCatalogModelRequestAPIFormat             `json:"apiFormat"`
-	APIProviderType      AddCatalogModelRequestAPIProviderType       `json:"apiProviderType"`
-	Created              int64                                       `json:"created"`
-	Auth                 AddCatalogModelRequestAuthUnion             `json:"auth"`
-	Capabilities         AddCatalogModelRequestCapabilities          `json:"capabilities"`
-	ContextWindow        *int64                                      `json:"contextWindow,omitzero"`
-	Rpm                  *int64                                      `json:"rpm,omitzero"`
+	ID              string                                `json:"id"`
+	Provider        string                                `json:"provider"`
+	ModelID         string                                `json:"modelId"`
+	DisplayName     *string                               `json:"displayName,omitzero"`
+	BaseURL         *string                               `json:"baseUrl,omitzero"`
+	APIFormat       AddCatalogModelRequestAPIFormat       `json:"apiFormat"`
+	APIProviderType AddCatalogModelRequestAPIProviderType `json:"apiProviderType"`
+	Created         int64                                 `json:"created"`
+	Auth            AddCatalogModelRequestAuthUnion       `json:"auth"`
+	Capabilities    AddCatalogModelRequestCapabilities    `json:"capabilities"`
+	ContextWindow   *int64                                `json:"contextWindow,omitzero"`
+	Rpm             *int64                                `json:"rpm,omitzero"`
+	// Per-model rules scoped to global, org, user, apiKey or externalUser. Specify exactly one of rpm (requests per duration in seconds, default 60) or tpm (reported tokens per 60 seconds, at most one rule per scope). Only rpm supports queue. Put immediate request rules before queued ones. maxDepth limits waiters and maxWaitMs limits the wait in milliseconds. maxWaitMs must cover ceil(maxDepth / rpm) × duration × 1000. A full queue or timeout returns 429. Explicit rateLimits override top-level rpm.
 	RateLimits           []RateLimit                                 `json:"rateLimits,omitzero"`
 	Concurrency          *AddCatalogModelRequestConcurrency          `json:"concurrency,omitzero"`
 	RequestTimeoutMs     *int64                                      `json:"requestTimeoutMs,omitzero"`

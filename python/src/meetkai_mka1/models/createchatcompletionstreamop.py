@@ -24,13 +24,14 @@ from meetkai_mka1.utils import (
     FieldMetadata,
     HeaderMetadata,
     RequestMetadata,
+    eventstreaming,
     validate_const,
 )
 from meetkai_mka1.utils.unions import parse_open_union
 import pydantic
-from pydantic import ConfigDict, model_serializer
+from pydantic import ConfigDict, SkipValidation, model_serializer
 from pydantic.functional_validators import AfterValidator, BeforeValidator
-from typing import Any, Literal, Optional, Union
+from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -272,6 +273,27 @@ CreateChatCompletionStreamResponseBody = Annotated[
     ),
 ]
 r"""OK"""
+
+
+class CreateChatCompletionStreamResponseTypedDict(TypedDict):
+    headers: Dict[str, List[str]]
+    result: Union[
+        eventstreaming.EventStream[CreateChatCompletionStreamResponseBodyTypedDict],
+        eventstreaming.EventStreamAsync[
+            CreateChatCompletionStreamResponseBodyTypedDict
+        ],
+    ]
+
+
+class CreateChatCompletionStreamResponse(BaseModel):
+    headers: Dict[str, List[str]]
+
+    result: SkipValidation[
+        Union[
+            eventstreaming.EventStream[CreateChatCompletionStreamResponseBody],
+            eventstreaming.EventStreamAsync[CreateChatCompletionStreamResponseBody],
+        ]
+    ]
 
 
 try:

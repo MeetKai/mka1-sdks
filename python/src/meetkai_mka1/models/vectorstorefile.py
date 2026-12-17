@@ -67,7 +67,7 @@ class VectorStoreFileTypedDict(TypedDict):
     object: Literal["vector_store.file"]
     r"""The object type, which is always 'vector_store.file'."""
     filename: NotRequired[str]
-    r"""The name of the underlying file. Extension field not present in the OpenAI API; omitted on create responses."""
+    r"""The underlying filename when available. If a concurrent detach removes the row before the create response, the processing snapshot omits the filename."""
     chunking_strategy: NotRequired[ChunkingStrategyTypedDict]
     chunk_count: NotRequired[Nullable[int]]
     r"""How many chunks the ingest produced for this file. Extension field not present in the OpenAI API. Set as soon as the file has been chunked (null before that, and for files indexed before it was recorded); with processed_chunk_count it reads as indexing progress while the file is in_progress."""
@@ -120,7 +120,7 @@ class VectorStoreFile(BaseModel):
     r"""The object type, which is always 'vector_store.file'."""
 
     filename: Optional[str] = None
-    r"""The name of the underlying file. Extension field not present in the OpenAI API; omitted on create responses."""
+    r"""The underlying filename when available. If a concurrent detach removes the row before the create response, the processing snapshot omits the filename."""
 
     chunking_strategy: Optional[ChunkingStrategy] = None
 

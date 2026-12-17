@@ -18,13 +18,13 @@ namespace MeetKai.MKA1.Types.Components
     public class SearchVectorStoreRequestRankingOptions
     {
         /// <summary>
-        /// Which reranker reorders the retrieved candidates. 'auto' (default): the cluster's default rerank model when one is configured, else none; 'none': return results in retrieval order, which reduces latency; or the id of a rerank model active in your organization (`model_type: rerank` on GET /models).
+        /// Use auto (default) to try the configured reranker, none to skip it, or an active ID with model_type rerank. Direct search rejects an unresolved explicit ID (404) or wrong model type (400). An unavailable default or a rerank service failure can leave results in retrieval order. On direct search, a non-null score_breakdown.rerank confirms reranking.
         /// </summary>
         [JsonProperty("ranker")]
         public string? Ranker { get; set; } = "auto";
 
         /// <summary>
-        /// Minimum relevance a result must reach to be returned, on the same 0–1 scale as `score` (higher is more relevant). 0, the default, returns every result the engine ranked.
+        /// Minimum final score, inclusive, from 0 to 1 (default 0). Applies after reranking when it runs. Retune when changing retrieval mode or ranker.
         /// </summary>
         [JsonProperty("score_threshold")]
         public double? ScoreThreshold { get; set; } = 0D;

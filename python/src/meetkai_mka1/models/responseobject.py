@@ -255,7 +255,7 @@ class ResponseObjectFileSearchToolDefinitionTypedDict(TypedDict):
     r"""File search tool definition: Configures semantic search over one or more vector stores, with optional filters, ranking options, and result limits."""
 
     vector_store_ids: List[str]
-    r"""The vector stores to search. If any of them has expired, the tool call fails with an error naming the expired stores; once an expired store has been deleted (within the hour), it is skipped like a missing one."""
+    r"""If any store is expired, missing or unreadable, the entire file_search call fails. All readable stores contribute candidates to one combined ranking."""
     type: Literal["file_search"]
     filters: NotRequired[ResponseObjectFiltersUnionTypedDict]
     max_num_results: NotRequired[int]
@@ -266,7 +266,7 @@ class ResponseObjectFileSearchToolDefinition(BaseModel):
     r"""File search tool definition: Configures semantic search over one or more vector stores, with optional filters, ranking options, and result limits."""
 
     vector_store_ids: List[str]
-    r"""The vector stores to search. If any of them has expired, the tool call fails with an error naming the expired stores; once an expired store has been deleted (within the hour), it is skipped like a missing one."""
+    r"""If any store is expired, missing or unreadable, the entire file_search call fails. All readable stores contribute candidates to one combined ranking."""
 
     type: Annotated[
         Annotated[

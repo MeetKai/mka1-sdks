@@ -179,11 +179,12 @@ func (u ResponseOutputTextAnnotationAddedEventAnnotation) MarshalJSON() ([]byte,
 
 type ResponseOutputTextAnnotationAddedEvent struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_           string                                           `const:"response.output_text.annotation.added" json:"type"`
-	SequenceNumber  int64                                            `json:"sequence_number"`
-	ItemID          string                                           `json:"item_id"`
-	OutputIndex     int64                                            `json:"output_index"`
-	ContentIndex    int64                                            `json:"content_index"`
+	type_          string `const:"response.output_text.annotation.added" json:"type"`
+	SequenceNumber int64  `json:"sequence_number"`
+	ItemID         string `json:"item_id"`
+	OutputIndex    int64  `json:"output_index"`
+	ContentIndex   int64  `json:"content_index"`
+	// Position in this output_text part’s annotations array. Reconcile by item_id, content_index and annotation_index when the final message arrives.
 	AnnotationIndex int64                                            `json:"annotation_index"`
 	Annotation      ResponseOutputTextAnnotationAddedEventAnnotation `json:"annotation"`
 }
