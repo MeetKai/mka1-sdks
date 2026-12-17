@@ -1,6 +1,6 @@
 # CreateSlackAgentConnectorRequestAccess
 
-Whose Slack messages reach the agent and who may approve its held risky actions.
+Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
 
 
 ## Fields

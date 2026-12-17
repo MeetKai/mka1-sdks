@@ -38,11 +38,45 @@ func (e *CreateSlackAgentConnectorRequestProvider) UnmarshalJSON(data []byte) er
 	}
 }
 
+type CreateSlackAgentConnectorRequestRole string
+
+const (
+	CreateSlackAgentConnectorRequestRoleBotSetup CreateSlackAgentConnectorRequestRole = "bot_setup"
+)
+
+func (e CreateSlackAgentConnectorRequestRole) ToPointer() *CreateSlackAgentConnectorRequestRole {
+	return &e
+}
+
+// CreateSlackAgentConnectorRequestRoleValues returns every known CreateSlackAgentConnectorRequestRole value in schema order.
+func CreateSlackAgentConnectorRequestRoleValues() []CreateSlackAgentConnectorRequestRole {
+	return []CreateSlackAgentConnectorRequestRole{
+		CreateSlackAgentConnectorRequestRoleBotSetup,
+	}
+}
+func (e *CreateSlackAgentConnectorRequestRole) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "bot_setup":
+		*e = CreateSlackAgentConnectorRequestRole(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for CreateSlackAgentConnectorRequestRole: %v", v)
+	}
+}
+
 type CreateSlackAgentConnectorRequestCredentials struct {
 	// The app's Bot User OAuth Token (xoxb-...). Encrypted at rest and never returned by the API.
-	BotToken string `json:"bot_token"`
+	BotToken *string `json:"bot_token,omitzero"`
 	// The app's Signing Secret, used to check that webhook requests come from Slack. Encrypted at rest and never returned by the API.
-	SigningSecret string `json:"signing_secret"`
+	SigningSecret *string `json:"signing_secret,omitzero"`
+	// Slack App Configuration refresh token (xoxe-...) for a Slack bot_setup connector.
+	ConfigRefreshToken *string `json:"config_refresh_token,omitzero"`
+	// Slack Manager App user OAuth token (xoxp-...) for a Slack bot_setup connector.
+	ManagerToken *string `json:"manager_token,omitzero"`
 }
 
 func (c CreateSlackAgentConnectorRequestCredentials) MarshalJSON() ([]byte, error) {
@@ -56,18 +90,32 @@ func (c *CreateSlackAgentConnectorRequestCredentials) UnmarshalJSON(data []byte)
 	return nil
 }
 
-func (c *CreateSlackAgentConnectorRequestCredentials) GetBotToken() string {
+func (c *CreateSlackAgentConnectorRequestCredentials) GetBotToken() *string {
 	if c == nil {
-		return ""
+		return nil
 	}
 	return c.BotToken
 }
 
-func (c *CreateSlackAgentConnectorRequestCredentials) GetSigningSecret() string {
+func (c *CreateSlackAgentConnectorRequestCredentials) GetSigningSecret() *string {
 	if c == nil {
-		return ""
+		return nil
 	}
 	return c.SigningSecret
+}
+
+func (c *CreateSlackAgentConnectorRequestCredentials) GetConfigRefreshToken() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ConfigRefreshToken
+}
+
+func (c *CreateSlackAgentConnectorRequestCredentials) GetManagerToken() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ManagerToken
 }
 
 // Senders - anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
@@ -105,7 +153,7 @@ func (e *Senders) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// CreateSlackAgentConnectorRequestAccess - Whose Slack messages reach the agent and who may approve its held risky actions.
+// CreateSlackAgentConnectorRequestAccess - Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
 type CreateSlackAgentConnectorRequestAccess struct {
 	// anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
 	Senders Senders `json:"senders"`
@@ -147,13 +195,19 @@ func (c *CreateSlackAgentConnectorRequestAccess) GetApproverUserIds() []string {
 	return c.ApproverUserIds
 }
 
-// CreateSlackAgentConnectorRequest - Slack connector configuration. The agent answers direct messages to the Slack app's bot, channel messages that mention it, and replies in threads it already takes part in, always in the same thread. Slack has no API to set an app's request URLs, so after creating the connector paste slack_setup.event_request_url into the app's Event Subscriptions (subscribe to the bot events message.im, message.channels, message.groups and app_mention) and slack_setup.interactivity_request_url into its Interactivity settings. The bot needs the scopes chat:write, im:history, channels:history, groups:history and app_mentions:read, and reactions:write for the agent's reactions. Files are not supported yet.
+// CreateSlackAgentConnectorRequest - Slack connector configuration. Regular connectors take bot_token, signing_secret and access (and optional personal_owner_user_id). Workspace setup connectors set role: "bot_setup" with config_refresh_token or manager_token so teammates can mint their own private Slack bots.
 type CreateSlackAgentConnectorRequest struct {
-	Provider    CreateSlackAgentConnectorRequestProvider    `json:"provider"`
-	Name        *string                                     `json:"name,omitzero"`
-	Credentials CreateSlackAgentConnectorRequestCredentials `json:"credentials"`
-	// Whose Slack messages reach the agent and who may approve its held risky actions.
-	Access CreateSlackAgentConnectorRequestAccess `json:"access"`
+	Provider CreateSlackAgentConnectorRequestProvider `json:"provider"`
+	Name     *string                                  `json:"name,omitzero"`
+	Role     *CreateSlackAgentConnectorRequestRole    `json:"role,omitzero"`
+	// Slack user ID owning a single-person bot; routes DMs and channel threads to one identity.
+	PersonalOwnerUserID *string `json:"personal_owner_user_id,omitzero"`
+	// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+	BotSetup      *BotSetupSettings                           `json:"bot_setup,omitzero"`
+	SlackBotSetup *SlackBotSetupDefaults                      `json:"slack_bot_setup,omitzero"`
+	Credentials   CreateSlackAgentConnectorRequestCredentials `json:"credentials"`
+	// Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
+	Access *CreateSlackAgentConnectorRequestAccess `json:"access,omitzero"`
 }
 
 func (c CreateSlackAgentConnectorRequest) MarshalJSON() ([]byte, error) {
@@ -181,6 +235,34 @@ func (c *CreateSlackAgentConnectorRequest) GetName() *string {
 	return c.Name
 }
 
+func (c *CreateSlackAgentConnectorRequest) GetRole() *CreateSlackAgentConnectorRequestRole {
+	if c == nil {
+		return nil
+	}
+	return c.Role
+}
+
+func (c *CreateSlackAgentConnectorRequest) GetPersonalOwnerUserID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.PersonalOwnerUserID
+}
+
+func (c *CreateSlackAgentConnectorRequest) GetBotSetup() *BotSetupSettings {
+	if c == nil {
+		return nil
+	}
+	return c.BotSetup
+}
+
+func (c *CreateSlackAgentConnectorRequest) GetSlackBotSetup() *SlackBotSetupDefaults {
+	if c == nil {
+		return nil
+	}
+	return c.SlackBotSetup
+}
+
 func (c *CreateSlackAgentConnectorRequest) GetCredentials() CreateSlackAgentConnectorRequestCredentials {
 	if c == nil {
 		return CreateSlackAgentConnectorRequestCredentials{}
@@ -188,9 +270,9 @@ func (c *CreateSlackAgentConnectorRequest) GetCredentials() CreateSlackAgentConn
 	return c.Credentials
 }
 
-func (c *CreateSlackAgentConnectorRequest) GetAccess() CreateSlackAgentConnectorRequestAccess {
+func (c *CreateSlackAgentConnectorRequest) GetAccess() *CreateSlackAgentConnectorRequestAccess {
 	if c == nil {
-		return CreateSlackAgentConnectorRequestAccess{}
+		return nil
 	}
 	return c.Access
 }

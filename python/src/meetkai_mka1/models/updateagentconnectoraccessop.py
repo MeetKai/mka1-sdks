@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from .botsetupsettings import BotSetupSettings, BotSetupSettingsTypedDict
+from .slackbotsetupdefaults import SlackBotSetupDefaults, SlackBotSetupDefaultsTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -29,11 +30,22 @@ class UpdateAgentConnectorAccessAccess(BaseModel):
     r"""The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none."""
 
 
+class UpdateAgentConnectorAccessCredentialsTypedDict(TypedDict):
+    r"""Updated config_refresh_token or manager_token for a Slack setup connector."""
+
+
+class UpdateAgentConnectorAccessCredentials(BaseModel):
+    r"""Updated config_refresh_token or manager_token for a Slack setup connector."""
+
+
 class UpdateAgentConnectorAccessRequestBodyTypedDict(TypedDict):
     access: NotRequired[UpdateAgentConnectorAccessAccessTypedDict]
     r"""The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none."""
     bot_setup: NotRequired[BotSetupSettingsTypedDict]
     r"""A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval)."""
+    slack_bot_setup: NotRequired[SlackBotSetupDefaultsTypedDict]
+    credentials: NotRequired[UpdateAgentConnectorAccessCredentialsTypedDict]
+    r"""Updated config_refresh_token or manager_token for a Slack setup connector."""
 
 
 class UpdateAgentConnectorAccessRequestBody(BaseModel):
@@ -43,12 +55,17 @@ class UpdateAgentConnectorAccessRequestBody(BaseModel):
     bot_setup: Optional[BotSetupSettings] = None
     r"""A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval)."""
 
+    slack_bot_setup: Optional[SlackBotSetupDefaults] = None
+
+    credentials: Optional[UpdateAgentConnectorAccessCredentials] = None
+    r"""Updated config_refresh_token or manager_token for a Slack setup connector."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["access", "bot_setup"])
+        optional_fields = set(["access", "bot_setup", "slack_bot_setup", "credentials"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

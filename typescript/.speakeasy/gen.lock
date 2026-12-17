@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 3313c0dc15b6cf53b29229293f9dd948
+  docChecksum: 05c9e255dcca78b7c4f7d0bc2928f371
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.71.2
-  configChecksum: d407393d1a1cdd2e3ed153bf47c6ad9a
+  releaseVersion: 0.71.3
+  configChecksum: c94d5b2f8c8ce7e10eebe10401a87e88
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 6312f3ab-cfb0-432c-8837-7d51f8b303a9
-  pristine_commit_hash: e1a537ed11909f9e85c856fe58d09f2ba5e335ef
-  pristine_tree_hash: df9a2606a1164743ac266450e8fb291e89791939
+  generation_id: 4a6091f1-38a6-460a-a385-432adcfa8e77
+  pristine_commit_hash: e8609b1cc6f5b520da7957de55ec65e8d58f73e9
+  pristine_tree_hash: 485e07d604596efc91e722e71f264001f61bb6df
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:4a2f19955b564eeb56d74322d0988ed09f327913
-    pristine_git_object: 20fcf8a7e2ce6107890f4a2f0858101c115afb72
+    last_write_checksum: sha1:4601ccd75910518e7f297660ea0fef07279510c2
+    pristine_git_object: c0b4ef0261865b05d682cbabb6f712a76893c076
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:e1afd6fea101921926981b677f91aab0e0f1f4fd
-    pristine_git_object: 7232853ea5e06b9e45749e68b88e237b217c20af
+    last_write_checksum: sha1:d4962a70c58a77b6121becec1abbe8e486ea6fa8
+    pristine_git_object: 36ef2f6b892f9817525ffcf018f9b231e8ba6c68
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -110,6 +110,10 @@ trackedFiles:
     id: 8eb41055e535
     last_write_checksum: sha1:56520d4c73510d8ae3f1f56395e8b9f82e81c84a
     pristine_git_object: 78b68cd994b5058ce87c5690b827273d948761ad
+  src/funcs/agentConnectorsCreateSlackSetupLink.ts:
+    id: 29161a65018d
+    last_write_checksum: sha1:2582a1fc18550b2f17ccce65e2eef9738db11b31
+    pristine_git_object: f2d1d13797397776d67f17b44f3e5b31ae0c53d7
   src/funcs/agentConnectorsDeleteAgentConnector.ts:
     id: 5c286760ca47
     last_write_checksum: sha1:b275b859766c45e9b8771b6597919a27f4d4a5d9
@@ -140,8 +144,8 @@ trackedFiles:
     pristine_git_object: d9cbbc28a5df4a87b1903ec4b947672a95e71ee7
   src/funcs/agentConnectorsUpdateAgentConnectorAccess.ts:
     id: b91511795cbf
-    last_write_checksum: sha1:d1a99e91f84bd79a1e459c44c25205e8180dbb41
-    pristine_git_object: d59d851b578dfabcab672d4c88f8ba1281b5bfac
+    last_write_checksum: sha1:5d2ec047b2db8c99f8ba2364879e0beade917a0f
+    pristine_git_object: a722cba01275f644bd454f3bd08f2028ec896886
   src/funcs/agentRunsCancelAgentRun.ts:
     id: a029ab417f50
     last_write_checksum: sha1:843611a20b17bd8113ad9739c28b99cc8896473a
@@ -2936,8 +2940,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:e90ac3a9866a0b156619adb63b290f94177e8ef7
-    pristine_git_object: 1b354a09a7522e620691ec28fc0700e79d2ff5fa
+    last_write_checksum: sha1:c85f0dbb8df081f2d180fc05ead67fe98fc89377
+    pristine_git_object: 0231676d541634fb72476805ff5680fc95095bd6
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -3012,8 +3016,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:d9ce2a05f38191dd42b4c606d708273ce58ab419
-    pristine_git_object: 3ae40528df6a49b490d8e1658d22c6550c662597
+    last_write_checksum: sha1:0854255e1f50ef07f0c6b2a2bd30804c25f1c282
+    pristine_git_object: d64893213bb27def71f4a27b49e8c4031e43206f
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -3028,8 +3032,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:13e373be1f03c06bac8206936d9e8a5392bfc9a2
-    pristine_git_object: 7042694597676ddb424b960e249fc93db67b59b8
+    last_write_checksum: sha1:dc42ebdf3fc1ac0c9d9a250c6f15efbeed480f6d
+    pristine_git_object: 0249de91a6507023aa051151bf16db311edd9ced
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -3046,6 +3050,10 @@ trackedFiles:
     id: a738901d588c
     last_write_checksum: sha1:874c3f1b5ae8adff08988b7890e2adcb9827c4e8
     pristine_git_object: c97496ceed71f342c679f5e199af8977f422483a
+  src/mcp-server/tools/agentConnectorsCreateSlackSetupLink.ts:
+    id: 0470a9b93b73
+    last_write_checksum: sha1:fad7e8adc49e6221c9e42a216515f1d01c0feb91
+    pristine_git_object: 7b1cbdc8621c940a1c59e7441b5d2dc15db1c8e4
   src/mcp-server/tools/agentConnectorsDeleteAgentConnector.ts:
     id: 8d7c5a7750f2
     last_write_checksum: sha1:7d9aba4bd71976186e0ad31da625c4a862680a4a
@@ -3076,8 +3084,8 @@ trackedFiles:
     pristine_git_object: 47fb7a3e8cfcd68c2368e4ac3406a05af44aa205
   src/mcp-server/tools/agentConnectorsUpdateAgentConnectorAccess.ts:
     id: e909fd3e88bc
-    last_write_checksum: sha1:01767909e80f62aa505e2bfc850c59fcd1739c25
-    pristine_git_object: 9c1b7bb7badb504f304f1d0fdec9bccfce6c6833
+    last_write_checksum: sha1:e7b9f937dd40a1ed515b3e946a571ac2db599207
+    pristine_git_object: 778344a38b4b92680760db44cdb848aa1be86cad
   src/mcp-server/tools/agentRunsCancelAgentRun.ts:
     id: 4b9a56d773f9
     last_write_checksum: sha1:8e108cd0f15b66688fb26789bde46aa695153c53
@@ -6752,8 +6760,8 @@ trackedFiles:
     pristine_git_object: 5dbc439e1ec28724c9e034c38b8055fa98617858
   src/models/components/createslackagentconnectorrequest.ts:
     id: dc60186f2bc5
-    last_write_checksum: sha1:e17c5bcdafc697356fad42a4aecd968b7573f917
-    pristine_git_object: d200813ff8f2cf6dacb47f297a6513596edec06b
+    last_write_checksum: sha1:84daff4ba4390d935690c43974729320f49f774a
+    pristine_git_object: 253fcb5d5413078d3beceff6d84f9c9001d81990
   src/models/components/createsupportcaserequest.ts:
     id: d9140b801b96
     last_write_checksum: sha1:9df1ae3559a12a0fe70370b9148ef8b0bf344875
@@ -7720,8 +7728,8 @@ trackedFiles:
     pristine_git_object: e65e585ecd91aaadf7c225cfe499f34924b4e56b
   src/models/components/index.ts:
     id: 0aa842dce54d
-    last_write_checksum: sha1:bf5c747434a7633979c60b82cd79f26d9ef8f3e3
-    pristine_git_object: 5a232c5893597bb75b30a2b61c833e2159052740
+    last_write_checksum: sha1:7093b93a30ed979a5db3b0bc64a81a29892cb5fe
+    pristine_git_object: 2d97753e51935f3dc71285960260f6adb4c54be1
   src/models/components/inferencemetricsreport.ts:
     id: 8beea85186cc
     last_write_checksum: sha1:00b794fc1832a8de5316af95152917c2d435d8e3
@@ -9422,6 +9430,10 @@ trackedFiles:
     id: 49078811c898
     last_write_checksum: sha1:58fd40aceaaff80be1555629adc640e55c0ae56c
     pristine_git_object: 31fe1603ddd181f231f567db8cf0bd3dc749cd26
+  src/models/components/slackbotsetupdefaults.ts:
+    id: b15c667f51bc
+    last_write_checksum: sha1:a0d6298a43a16f316c39c5258f67e5d6beb3173f
+    pristine_git_object: 72ab8f024f2afd4378797f5643c1a7ba6f4a04aa
   src/models/components/sleeptooldefinition.ts:
     id: 58ab498c1c4b
     last_write_checksum: sha1:d0fd2c4fb69203d3df8839cf1ad96994abc70827
@@ -11010,6 +11022,10 @@ trackedFiles:
     id: 25a90f550bbf
     last_write_checksum: sha1:bc38c7926e123684318f6ff7715f95da5028f8eb
     pristine_git_object: c98294c488f1e303762de32ea51a024a627f8e1f
+  src/models/operations/createslacksetuplink.ts:
+    id: 4457f38532c8
+    last_write_checksum: sha1:549e200a1fbe3f633fdea8ba03d71ca55e4f9d87
+    pristine_git_object: 87c2cd0797fe4f44bb8ba6064751cc753a18abba
   src/models/operations/createstandalonevolume.ts:
     id: 2806532e04e4
     last_write_checksum: sha1:0ac9bcc96b123e60c04c7b5a5f3c5d3f4dad7a92
@@ -12012,8 +12028,8 @@ trackedFiles:
     pristine_git_object: 16576cdd8d2843cf7e056edfa06c44fc38bb81e5
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:4cc2d490781363a8fec51d0caeb0ace8b4aa1a2e
-    pristine_git_object: 6ec6dd59174c0c51015e44eff241476abc0b367e
+    last_write_checksum: sha1:89967510cfddd81113fbcd81280370f6d25f8cd2
+    pristine_git_object: bb0b2136fcc07887801cfa79641b893e318b0187
   src/models/operations/inviteclusterorgmembers.ts:
     id: fa38bd0dbee8
     last_write_checksum: sha1:660d537940bef2424e579adff47a02051c647a4f
@@ -13020,8 +13036,8 @@ trackedFiles:
     pristine_git_object: 54dcb75be92f48e12a20e981cb59bd522975732d
   src/models/operations/updateagentconnectoraccess.ts:
     id: 625d942f0c18
-    last_write_checksum: sha1:af3014dc39da8395ffa5042107f01049f1e4a4d5
-    pristine_git_object: 2e2561b943d89082341ebcec808445081c4d4139
+    last_write_checksum: sha1:42a7f2e7e8fb9b5e1a40f2579378797440053523
+    pristine_git_object: 9dcace46de19af944a5bebe8cd58fc725fe9c7a2
   src/models/operations/updateagentschedule.ts:
     id: 75e989270920
     last_write_checksum: sha1:9ae8eda4fbc2c59ebe81c12a484dd84ba820b05a
@@ -13196,8 +13212,8 @@ trackedFiles:
     pristine_git_object: 4572be5b35e77bc6b41163dce8396b3f01bf7781
   src/models/operations/updatevectorstoreconnector.ts:
     id: ef3003226440
-    last_write_checksum: sha1:1b5c492132398dc662090d0c7f192e7ad2065f58
-    pristine_git_object: c282bb8d0c7b109794c15658c053353e47980d6c
+    last_write_checksum: sha1:5e174d15abfa25645a1d72e9307079f102f9516d
+    pristine_git_object: b9780b60babe2f625bb9622644add53e06a08aba
   src/models/operations/updatevectorstorefileattributes.ts:
     id: d72bf788491b
     last_write_checksum: sha1:6610974ffc0e068790c4f51f35d9e304ecb1b8d4
@@ -13254,6 +13270,10 @@ trackedFiles:
     id: f9d2cfb39e37
     last_write_checksum: sha1:b63121bc80bea67ae7f4476ae1b6eeae278dfe66
     pristine_git_object: a665233ef759a480e423434d469382d42782f705
+  src/react-query/agentConnectorsCreateSlackSetupLink.ts:
+    id: 5eb5f1c6fec7
+    last_write_checksum: sha1:6a9ad28192dfef4c03ba9d87c4b15c8f5af31c39
+    pristine_git_object: 0f2ac9027a691a83d6428d214719e7f4ce4e99cc
   src/react-query/agentConnectorsDeleteAgentConnector.ts:
     id: c4f0b879569d
     last_write_checksum: sha1:02652b3ba5fe156a8577129cf8cce56afd3f9f71
@@ -13292,8 +13312,8 @@ trackedFiles:
     pristine_git_object: eec15332875b3e0eb5db809472e787de1a836326
   src/react-query/agentConnectorsUpdateAgentConnectorAccess.ts:
     id: ad1916e32cdf
-    last_write_checksum: sha1:c96680e700f61ad8e36887c99cd9a620cbb3f802
-    pristine_git_object: b824665a27a9540b4826c89d0c2554efd3cedb16
+    last_write_checksum: sha1:342e0aefee5b0bff666ab46cca648c155d27e313
+    pristine_git_object: 860dc96a5d22248be2e539ff07e276024ef77ab4
   src/react-query/agentRunsCancelAgentRun.ts:
     id: 0cb4406582fa
     last_write_checksum: sha1:b45e81fbb22671240a0f6c96eb766963511eeed4
@@ -15032,8 +15052,8 @@ trackedFiles:
     pristine_git_object: 6e664d3fa1150796438e89c363280d143c903b28
   src/react-query/index.ts:
     id: 9e975471aa65
-    last_write_checksum: sha1:d1036ac5d6c9c3d83ba575bd4136fea95cbc79da
-    pristine_git_object: 75c44cdbb57488e5a45db9a05de05bfdbe7b39f9
+    last_write_checksum: sha1:85d995f0f22f82df540b560e4084bf3ac1e2e226
+    pristine_git_object: b952b6f5a1de9b0665304171001d1d11071aa7af
   src/react-query/llmAudioTranscribe.ts:
     id: a6abde21a9cf
     last_write_checksum: sha1:badd9a04065471ded9372eb1b4540458416755b7
@@ -17336,12 +17356,12 @@ trackedFiles:
     pristine_git_object: 145e52fceaf02420db4d68c9016387c8caa796da
   src/sdk/agentconnectors.lazy.ts:
     id: 7eb8f4ed86cd
-    last_write_checksum: sha1:ba8f91771b80b3efb6f53ebc7ce0f2ca2f1a0518
-    pristine_git_object: 62e619587bf8b326e9abc6c0051be97f9efb47c8
+    last_write_checksum: sha1:41b04572f46578034cc29f5872e4c09d8e2c207d
+    pristine_git_object: 00dc000d3c59de860e0c0df79acbf351e8ded288
   src/sdk/agentconnectors.ts:
     id: 67924fc7829d
-    last_write_checksum: sha1:1c385aa580c3dec90999aac1acca62be302176ed
-    pristine_git_object: a87d9e0ae2b433cdd80e3674456d7cf14df755f5
+    last_write_checksum: sha1:93be0d794b56d3a57964c7b459bef8b1b590f947
+    pristine_git_object: 5500bde9a4210c76c6d737882864e7c916f8ff36
   src/sdk/agentruns.lazy.ts:
     id: ad51be7b2e76
     last_write_checksum: sha1:90a9d3b775c1da53b1f6d726a55ee656461d98f2
@@ -29448,26 +29468,22 @@ examples:
           application/json: {"object": "agent.conversation.moved", "from_channel": "<value>", "from_kind": "<value>", "to_channel": "<value>", "to_kind": "<value>", "moved": true}
         "400":
           application/json: {"error": {"message": "<value>"}}
+  createSlackSetupLink:
+    speakeasy-default-create-slack-setup-link:
+      parameters:
+        path:
+          id: "<id>"
+          connectorId: "<id>"
+      responses:
+        "201":
+          application/json: {"object": "agent.connector.slack_setup_link", "id": "<id>", "setup_url": "https://scratchy-calculus.biz", "expires_at": "2025-11-15T02:39:41.290Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `sdk.llm.audio.transcribe()`:  `error.status[429]` **Added**
-  * `sdk.llm.chat.createChat()`:  `error.status[429]` **Added**
-  * `sdk.llm.chat.stream()`:  `error.status[429]` **Added**
-  * `sdk.llm.embeddings.embed()`:  `error.status[429]` **Added**
-  * `sdk.llm.images.create()`:  `error.status[429]` **Added**
-  * `sdk.llm.responses.create()`:  `error.status[429]` **Added**
-  * `sdk.llm.responses.compact()`:  `error.status[429]` **Added**
-  * `sdk.llm.speech.transcribe()`:  `error.status[429]` **Added**
-  * `sdk.llm.speech.speak()`:  `error.status[429]` **Added**
-  * `sdk.llm.speech.speakStreaming()`:  `error.status[429]` **Added**
-  * `sdk.llm.classify.classify()`:  `error.status[429]` **Added**
-  * `sdk.llm.extract.extract()`:  `error.status[429]` **Added**
-  * `sdk.llm.extract.extractWithSchema()`:  `error.status[429]` **Added**
-  * `sdk.llm.vectorStores.create()`:  `error.status[409]` **Added**
-  * `sdk.llm.vectorStores.createFile()`:  `error.status[409]` **Added**
-  * `sdk.llm.vectorStores.createFileBatch()`:  `error.status[409]` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.agentConnectors.createSlackSetupLink()`: **Added**\n* `sdk.agentConnectors.createAgentConnector()`: \n  *  `request.createAgentConnectorRequest.union(slack)` **Changed**\n* `sdk.agentConnectors.updateAgentConnectorAccess()`: \n  *  `request.requestBody` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

@@ -8,16 +8,43 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  BotSetupSettings,
+  BotSetupSettings$inboundSchema,
+  BotSetupSettings$Outbound,
+  BotSetupSettings$outboundSchema,
+} from "./botsetupsettings.js";
+import {
+  SlackBotSetupDefaults,
+  SlackBotSetupDefaults$inboundSchema,
+  SlackBotSetupDefaults$Outbound,
+  SlackBotSetupDefaults$outboundSchema,
+} from "./slackbotsetupdefaults.js";
+
+export const CreateSlackAgentConnectorRequestRole = {
+  BotSetup: "bot_setup",
+} as const;
+export type CreateSlackAgentConnectorRequestRole = ClosedEnum<
+  typeof CreateSlackAgentConnectorRequestRole
+>;
 
 export type CreateSlackAgentConnectorRequestCredentials = {
   /**
    * The app's Bot User OAuth Token (xoxb-...). Encrypted at rest and never returned by the API.
    */
-  botToken: string;
+  botToken?: string | undefined;
   /**
    * The app's Signing Secret, used to check that webhook requests come from Slack. Encrypted at rest and never returned by the API.
    */
-  signingSecret: string;
+  signingSecret?: string | undefined;
+  /**
+   * Slack App Configuration refresh token (xoxe-...) for a Slack bot_setup connector.
+   */
+  configRefreshToken?: string | undefined;
+  /**
+   * Slack Manager App user OAuth token (xoxp-...) for a Slack bot_setup connector.
+   */
+  managerToken?: string | undefined;
 };
 
 /**
@@ -33,7 +60,7 @@ export const Senders = {
 export type Senders = ClosedEnum<typeof Senders>;
 
 /**
- * Whose Slack messages reach the agent and who may approve its held risky actions.
+ * Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
  */
 export type CreateSlackAgentConnectorRequestAccess = {
   /**
@@ -51,17 +78,38 @@ export type CreateSlackAgentConnectorRequestAccess = {
 };
 
 /**
- * Slack connector configuration. The agent answers direct messages to the Slack app's bot, channel messages that mention it, and replies in threads it already takes part in, always in the same thread. Slack has no API to set an app's request URLs, so after creating the connector paste slack_setup.event_request_url into the app's Event Subscriptions (subscribe to the bot events message.im, message.channels, message.groups and app_mention) and slack_setup.interactivity_request_url into its Interactivity settings. The bot needs the scopes chat:write, im:history, channels:history, groups:history and app_mentions:read, and reactions:write for the agent's reactions. Files are not supported yet.
+ * Slack connector configuration. Regular connectors take bot_token, signing_secret and access (and optional personal_owner_user_id). Workspace setup connectors set role: "bot_setup" with config_refresh_token or manager_token so teammates can mint their own private Slack bots.
  */
 export type CreateSlackAgentConnectorRequest = {
   provider: "slack";
   name?: string | undefined;
+  role?: CreateSlackAgentConnectorRequestRole | undefined;
+  /**
+   * Slack user ID owning a single-person bot; routes DMs and channel threads to one identity.
+   */
+  personalOwnerUserId?: string | undefined;
+  /**
+   * A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+   */
+  botSetup?: BotSetupSettings | undefined;
+  slackBotSetup?: SlackBotSetupDefaults | undefined;
   credentials: CreateSlackAgentConnectorRequestCredentials;
   /**
-   * Whose Slack messages reach the agent and who may approve its held risky actions.
+   * Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
    */
-  access: CreateSlackAgentConnectorRequestAccess;
+  access?: CreateSlackAgentConnectorRequestAccess | undefined;
 };
+
+/** @internal */
+export const CreateSlackAgentConnectorRequestRole$inboundSchema:
+  z.ZodNativeEnum<typeof CreateSlackAgentConnectorRequestRole> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateSlackAgentConnectorRequestRole)
+    );
+/** @internal */
+export const CreateSlackAgentConnectorRequestRole$outboundSchema:
+  z.ZodNativeEnum<typeof CreateSlackAgentConnectorRequestRole> =
+    CreateSlackAgentConnectorRequestRole$inboundSchema;
 
 /** @internal */
 export const CreateSlackAgentConnectorRequestCredentials$inboundSchema:
@@ -71,19 +119,25 @@ export const CreateSlackAgentConnectorRequestCredentials$inboundSchema:
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      bot_token: z.string(),
-      signing_secret: z.string(),
+      bot_token: z.string().optional(),
+      signing_secret: z.string().optional(),
+      config_refresh_token: z.string().optional(),
+      manager_token: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         "bot_token": "botToken",
         "signing_secret": "signingSecret",
+        "config_refresh_token": "configRefreshToken",
+        "manager_token": "managerToken",
       });
     })
   );
 /** @internal */
 export type CreateSlackAgentConnectorRequestCredentials$Outbound = {
-  bot_token: string;
-  signing_secret: string;
+  bot_token?: string | undefined;
+  signing_secret?: string | undefined;
+  config_refresh_token?: string | undefined;
+  manager_token?: string | undefined;
 };
 
 /** @internal */
@@ -94,12 +148,16 @@ export const CreateSlackAgentConnectorRequestCredentials$outboundSchema:
     CreateSlackAgentConnectorRequestCredentials
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      botToken: z.string(),
-      signingSecret: z.string(),
+      botToken: z.string().optional(),
+      signingSecret: z.string().optional(),
+      configRefreshToken: z.string().optional(),
+      managerToken: z.string().optional(),
     }).transform((v) => {
       return remap$(v, {
         botToken: "bot_token",
         signingSecret: "signing_secret",
+        configRefreshToken: "config_refresh_token",
+        managerToken: "manager_token",
       });
     })
   );
@@ -209,18 +267,33 @@ export const CreateSlackAgentConnectorRequest$inboundSchema: z.ZodType<
   z.object({
     provider: z.literal("slack"),
     name: z.string().optional(),
+    role: CreateSlackAgentConnectorRequestRole$inboundSchema.optional(),
+    personal_owner_user_id: z.string().optional(),
+    bot_setup: BotSetupSettings$inboundSchema.optional(),
+    slack_bot_setup: SlackBotSetupDefaults$inboundSchema.optional(),
     credentials: z.lazy(() =>
       CreateSlackAgentConnectorRequestCredentials$inboundSchema
     ),
-    access: z.lazy(() => CreateSlackAgentConnectorRequestAccess$inboundSchema),
+    access: z.lazy(() => CreateSlackAgentConnectorRequestAccess$inboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "personal_owner_user_id": "personalOwnerUserId",
+      "bot_setup": "botSetup",
+      "slack_bot_setup": "slackBotSetup",
+    });
   })
 );
 /** @internal */
 export type CreateSlackAgentConnectorRequest$Outbound = {
   provider: "slack";
   name?: string | undefined;
+  role?: string | undefined;
+  personal_owner_user_id?: string | undefined;
+  bot_setup?: BotSetupSettings$Outbound | undefined;
+  slack_bot_setup?: SlackBotSetupDefaults$Outbound | undefined;
   credentials: CreateSlackAgentConnectorRequestCredentials$Outbound;
-  access: CreateSlackAgentConnectorRequestAccess$Outbound;
+  access?: CreateSlackAgentConnectorRequestAccess$Outbound | undefined;
 };
 
 /** @internal */
@@ -232,10 +305,21 @@ export const CreateSlackAgentConnectorRequest$outboundSchema: z.ZodType<
   z.object({
     provider: z.literal("slack"),
     name: z.string().optional(),
+    role: CreateSlackAgentConnectorRequestRole$outboundSchema.optional(),
+    personalOwnerUserId: z.string().optional(),
+    botSetup: BotSetupSettings$outboundSchema.optional(),
+    slackBotSetup: SlackBotSetupDefaults$outboundSchema.optional(),
     credentials: z.lazy(() =>
       CreateSlackAgentConnectorRequestCredentials$outboundSchema
     ),
-    access: z.lazy(() => CreateSlackAgentConnectorRequestAccess$outboundSchema),
+    access: z.lazy(() => CreateSlackAgentConnectorRequestAccess$outboundSchema)
+      .optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      personalOwnerUserId: "personal_owner_user_id",
+      botSetup: "bot_setup",
+      slackBotSetup: "slack_bot_setup",
+    });
   })
 );
 

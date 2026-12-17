@@ -1,0 +1,13 @@
+# CreateSlackSetupLinkResponseBody
+
+The signed setup link.
+
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `Object`                                                                                       | [operations.CreateSlackSetupLinkObject](../../models/operations/createslacksetuplinkobject.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `ID`                                                                                           | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `SetupURL`                                                                                     | `string`                                                                                       | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `ExpiresAt`                                                                                    | [time.Time](https://pkg.go.dev/time#Time)                                                      | :heavy_check_mark:                                                                             | N/A                                                                                            |

@@ -27,7 +27,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
         /// </summary>
         [JsonProperty("credentials", NullValueHandling = NullValueHandling.Include)]
-        public Credentials? Credentials { get; set; }
+        public UpdateVectorStoreConnectorCredentials? Credentials { get; set; }
 
         [JsonProperty("include_patterns")]
         public List<string>? IncludePatterns { get; set; }

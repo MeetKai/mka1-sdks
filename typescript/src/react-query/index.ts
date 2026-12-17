@@ -7,6 +7,7 @@ export * from "./_types.js";
 
 export * from "./agentConnectorsActivateAgentConnector.js";
 export * from "./agentConnectorsCreateAgentConnector.js";
+export * from "./agentConnectorsCreateSlackSetupLink.js";
 export * from "./agentConnectorsDeleteAgentConnector.js";
 export * from "./agentConnectorsGetAgentConnector.js";
 export * from "./agentConnectorsListAgentConnectors.js";

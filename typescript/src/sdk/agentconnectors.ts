@@ -4,6 +4,7 @@
 
 import { agentConnectorsActivateAgentConnector } from "../funcs/agentConnectorsActivateAgentConnector.js";
 import { agentConnectorsCreateAgentConnector } from "../funcs/agentConnectorsCreateAgentConnector.js";
+import { agentConnectorsCreateSlackSetupLink } from "../funcs/agentConnectorsCreateSlackSetupLink.js";
 import { agentConnectorsDeleteAgentConnector } from "../funcs/agentConnectorsDeleteAgentConnector.js";
 import { agentConnectorsGetAgentConnector } from "../funcs/agentConnectorsGetAgentConnector.js";
 import { agentConnectorsListAgentConnectors } from "../funcs/agentConnectorsListAgentConnectors.js";
@@ -138,10 +139,10 @@ export class AgentConnectors extends ClientSDK {
   }
 
   /**
-   * Change who a connector answers
+   * Update a connector's access, setup limits, or setup credentials
    *
    * @remarks
-   * Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
+   * Replaces a Telegram, WhatsApp or Slack connector's access settings, changes a setup bot's limits (bot_setup), updates Slack app defaults (slack_bot_setup), or rotates a Slack setup connector's credentials. Web connectors and setup bots have no access settings.
    */
   async updateAgentConnectorAccess(
     request: operations.UpdateAgentConnectorAccessRequest,
@@ -182,6 +183,23 @@ export class AgentConnectors extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentConnector> {
     return unwrapAsync(agentConnectorsActivateAgentConnector(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a personal Slack bot setup link
+   *
+   * @remarks
+   * Creates a single-use signed URL that lets a user create and install their own personal Slack bot app connected to this agent.
+   */
+  async createSlackSetupLink(
+    request: operations.CreateSlackSetupLinkRequest,
+    options?: RequestOptions,
+  ): Promise<operations.CreateSlackSetupLinkResponseBody> {
+    return unwrapAsync(agentConnectorsCreateSlackSetupLink(
       this,
       request,
       options,

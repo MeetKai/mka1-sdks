@@ -9,42 +9,42 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
-type CredentialsType string
+type UpdateVectorStoreConnectorCredentialsType string
 
 const (
-	CredentialsTypeVectorStoreConnectorS3Credentials         CredentialsType = "VectorStoreConnectorS3Credentials"
-	CredentialsTypeVectorStoreConnectorSharePointCredentials CredentialsType = "VectorStoreConnectorSharePointCredentials"
+	UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorS3Credentials         UpdateVectorStoreConnectorCredentialsType = "VectorStoreConnectorS3Credentials"
+	UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorSharePointCredentials UpdateVectorStoreConnectorCredentialsType = "VectorStoreConnectorSharePointCredentials"
 )
 
-// Credentials - Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
-type Credentials struct {
+// UpdateVectorStoreConnectorCredentials - Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
+type UpdateVectorStoreConnectorCredentials struct {
 	VectorStoreConnectorS3Credentials         *components.VectorStoreConnectorS3Credentials         `queryParam:"inline" union:"member"`
 	VectorStoreConnectorSharePointCredentials *components.VectorStoreConnectorSharePointCredentials `queryParam:"inline" union:"member"`
 
-	Type CredentialsType
+	Type UpdateVectorStoreConnectorCredentialsType
 }
 
-func CreateCredentialsVectorStoreConnectorS3Credentials(vectorStoreConnectorS3Credentials components.VectorStoreConnectorS3Credentials) Credentials {
-	typ := CredentialsTypeVectorStoreConnectorS3Credentials
+func CreateUpdateVectorStoreConnectorCredentialsVectorStoreConnectorS3Credentials(vectorStoreConnectorS3Credentials components.VectorStoreConnectorS3Credentials) UpdateVectorStoreConnectorCredentials {
+	typ := UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorS3Credentials
 
-	return Credentials{
+	return UpdateVectorStoreConnectorCredentials{
 		VectorStoreConnectorS3Credentials: &vectorStoreConnectorS3Credentials,
 		Type:                              typ,
 	}
 }
 
-func CreateCredentialsVectorStoreConnectorSharePointCredentials(vectorStoreConnectorSharePointCredentials components.VectorStoreConnectorSharePointCredentials) Credentials {
-	typ := CredentialsTypeVectorStoreConnectorSharePointCredentials
+func CreateUpdateVectorStoreConnectorCredentialsVectorStoreConnectorSharePointCredentials(vectorStoreConnectorSharePointCredentials components.VectorStoreConnectorSharePointCredentials) UpdateVectorStoreConnectorCredentials {
+	typ := UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorSharePointCredentials
 
-	return Credentials{
+	return UpdateVectorStoreConnectorCredentials{
 		VectorStoreConnectorSharePointCredentials: &vectorStoreConnectorSharePointCredentials,
 		Type: typ,
 	}
 }
 
-func (u *Credentials) UnmarshalJSON(data []byte) (err error) {
+func (u *UpdateVectorStoreConnectorCredentials) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = Credentials{}
+	*u = UpdateVectorStoreConnectorCredentials{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -57,7 +57,7 @@ func (u *Credentials) UnmarshalJSON(data []byte) (err error) {
 	var vectorStoreConnectorS3Credentials components.VectorStoreConnectorS3Credentials = components.VectorStoreConnectorS3Credentials{}
 	if err := utils.UnmarshalJSON(data, &vectorStoreConnectorS3Credentials, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CredentialsTypeVectorStoreConnectorS3Credentials,
+			Type:  UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorS3Credentials,
 			Value: &vectorStoreConnectorS3Credentials,
 		})
 	}
@@ -65,36 +65,36 @@ func (u *Credentials) UnmarshalJSON(data []byte) (err error) {
 	var vectorStoreConnectorSharePointCredentials components.VectorStoreConnectorSharePointCredentials = components.VectorStoreConnectorSharePointCredentials{}
 	if err := utils.UnmarshalJSON(data, &vectorStoreConnectorSharePointCredentials, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CredentialsTypeVectorStoreConnectorSharePointCredentials,
+			Type:  UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorSharePointCredentials,
 			Value: &vectorStoreConnectorSharePointCredentials,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Credentials", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdateVectorStoreConnectorCredentials", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Credentials", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdateVectorStoreConnectorCredentials", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(CredentialsType)
+	u.Type = best.Type.(UpdateVectorStoreConnectorCredentialsType)
 	switch best.Type {
-	case CredentialsTypeVectorStoreConnectorS3Credentials:
+	case UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorS3Credentials:
 		u.VectorStoreConnectorS3Credentials = best.Value.(*components.VectorStoreConnectorS3Credentials)
 		return nil
-	case CredentialsTypeVectorStoreConnectorSharePointCredentials:
+	case UpdateVectorStoreConnectorCredentialsTypeVectorStoreConnectorSharePointCredentials:
 		u.VectorStoreConnectorSharePointCredentials = best.Value.(*components.VectorStoreConnectorSharePointCredentials)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Credentials", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for UpdateVectorStoreConnectorCredentials", string(data))
 }
 
-func (u Credentials) MarshalJSON() ([]byte, error) {
+func (u UpdateVectorStoreConnectorCredentials) MarshalJSON() ([]byte, error) {
 	if u.VectorStoreConnectorS3Credentials != nil {
 		return utils.MarshalJSON(u.VectorStoreConnectorS3Credentials, "", true)
 	}
@@ -103,17 +103,17 @@ func (u Credentials) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.VectorStoreConnectorSharePointCredentials, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type Credentials: all fields are null")
+	return nil, errors.New("could not marshal union type UpdateVectorStoreConnectorCredentials: all fields are null")
 }
 
 // UpdateVectorStoreConnectorRequestBody - Every field is optional; absent fields are unchanged. The location and chunking are fixed at creation. A rule change starts a sync at once while auto_sync is on. The call also moves the connector to the calling API key when that key belongs to the connector's principal.
 type UpdateVectorStoreConnectorRequestBody struct {
 	Name *string `json:"name,omitzero"`
 	// Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
-	Credentials     *Credentials `json:"credentials,omitzero"`
-	IncludePatterns []string     `json:"include_patterns,omitzero"`
-	ExcludePatterns []string     `json:"exclude_patterns,omitzero"`
-	AutoSync        *bool        `json:"auto_sync,omitzero"`
+	Credentials     *UpdateVectorStoreConnectorCredentials `json:"credentials,omitzero"`
+	IncludePatterns []string                               `json:"include_patterns,omitzero"`
+	ExcludePatterns []string                               `json:"exclude_patterns,omitzero"`
+	AutoSync        *bool                                  `json:"auto_sync,omitzero"`
 	// Minutes between syncs while auto_sync is on, from 15 to 10080. The default is the operator's, 60 unless changed.
 	SyncIntervalMinutes *int64 `json:"sync_interval_minutes,omitzero"`
 }
@@ -136,7 +136,7 @@ func (u *UpdateVectorStoreConnectorRequestBody) GetName() *string {
 	return u.Name
 }
 
-func (u *UpdateVectorStoreConnectorRequestBody) GetCredentials() *Credentials {
+func (u *UpdateVectorStoreConnectorRequestBody) GetCredentials() *UpdateVectorStoreConnectorCredentials {
 	if u == nil {
 		return nil
 	}

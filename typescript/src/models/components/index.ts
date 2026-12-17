@@ -946,6 +946,7 @@ export * from "./skillreference.js";
 export * from "./skillupdaterequest.js";
 export * from "./skillversion.js";
 export * from "./skillversionlist.js";
+export * from "./slackbotsetupdefaults.js";
 export * from "./sleeptooldefinition.js";
 export * from "./speakersegment.js";
 export * from "./speechhistorydeletionstatus.js";

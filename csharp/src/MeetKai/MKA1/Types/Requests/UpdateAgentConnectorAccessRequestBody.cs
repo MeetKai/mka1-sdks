@@ -27,5 +27,14 @@ namespace MeetKai.MKA1.Types.Requests
         /// </summary>
         [JsonProperty("bot_setup")]
         public BotSetupSettings? BotSetup { get; set; }
+
+        [JsonProperty("slack_bot_setup")]
+        public SlackBotSetupDefaults? SlackBotSetup { get; set; }
+
+        /// <summary>
+        /// Updated config_refresh_token or manager_token for a Slack setup connector.
+        /// </summary>
+        [JsonProperty("credentials")]
+        public UpdateAgentConnectorAccessCredentials? Credentials { get; set; }
     }
 }

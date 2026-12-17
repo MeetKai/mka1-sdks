@@ -15,7 +15,7 @@ namespace MeetKai.MKA1.Types.Components
     using System.Collections.Generic;
 
     /// <summary>
-    /// Whose Slack messages reach the agent and who may approve its held risky actions.
+    /// Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
     /// </summary>
     public class CreateSlackAgentConnectorRequestAccess
     {

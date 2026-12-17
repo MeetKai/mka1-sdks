@@ -13,9 +13,10 @@ Connect saved agents to external messaging channels such as Telegram, including 
 * [MoveAgentConversation](#moveagentconversation) - Move active personal conversation channel
 * [ReactToAgentChatMessage](#reacttoagentchatmessage) - React to the chat message being answered
 * [GetAgentConnector](#getagentconnector) - Retrieve a connector
-* [UpdateAgentConnectorAccess](#updateagentconnectoraccess) - Change who a connector answers
+* [UpdateAgentConnectorAccess](#updateagentconnectoraccess) - Update a connector's access, setup limits, or setup credentials
 * [DeleteAgentConnector](#deleteagentconnector) - Delete a connector
 * [ActivateAgentConnector](#activateagentconnector) - Activate a connector
+* [CreateSlackSetupLink](#createslacksetuplink) - Create a personal Slack bot setup link
 
 ## ListAgentConnectors
 
@@ -432,7 +433,7 @@ func main() {
 
 ## UpdateAgentConnectorAccess
 
-Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
+Replaces a Telegram, WhatsApp or Slack connector's access settings, changes a setup bot's limits (bot_setup), updates Slack app defaults (slack_bot_setup), or rotates a Slack setup connector's credentials. Web connectors and setup bots have no access settings.
 
 ### Example Usage
 
@@ -595,4 +596,60 @@ func main() {
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.ErrorEnvelope | 401, 403, 404, 409      | application/json        |
 | apierrors.ErrorEnvelope | 502, 503                | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## CreateSlackSetupLink
+
+Creates a single-use signed URL that lets a user create and install their own personal Slack bot app connected to this agent.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createSlackSetupLink" method="post" path="/api/v1/agents/{id}/connectors/{connectorId}/slack-setup-links" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentConnectors.CreateSlackSetupLink(ctx, "<id>", "<id>", nil, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                 | Type                                                                                                      | Required                                                                                                  | Description                                                                                               |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                     | [context.Context](https://pkg.go.dev/context#Context)                                                     | :heavy_check_mark:                                                                                        | The context to use for the request.                                                                       |
+| `id`                                                                                                      | `string`                                                                                                  | :heavy_check_mark:                                                                                        | The agent ID.                                                                                             |
+| `connectorID`                                                                                             | `string`                                                                                                  | :heavy_check_mark:                                                                                        | The Slack setup connector ID.                                                                             |
+| `xOnBehalfOf`                                                                                             | `*string`                                                                                                 | :heavy_minus_sign:                                                                                        | Optional external end-user identifier forwarded by the API gateway.                                       |
+| `body`                                                                                                    | [*operations.CreateSlackSetupLinkRequestBody](../../models/operations/createslacksetuplinkrequestbody.md) | :heavy_minus_sign:                                                                                        | N/A                                                                                                       |
+| `opts`                                                                                                    | [][operations.Option](../../models/operations/option.md)                                                  | :heavy_minus_sign:                                                                                        | The options for this request.                                                                             |
+
+### Response
+
+**[*operations.CreateSlackSetupLinkResponse](../../models/operations/createslacksetuplinkresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 409 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |

@@ -122,6 +122,7 @@ export * from "./createsession.js";
 export * from "./createskill.js";
 export * from "./createskillpermission.js";
 export * from "./createskillversion.js";
+export * from "./createslacksetuplink.js";
 export * from "./createstandalonevolume.js";
 export * from "./createsupportcase.js";
 export * from "./createteam.js";

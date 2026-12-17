@@ -1658,14 +1658,23 @@ class AgentConnectors(BaseSDK):
         bot_setup: Optional[
             Union[models.BotSetupSettings, models.BotSetupSettingsTypedDict]
         ] = None,
+        slack_bot_setup: Optional[
+            Union[models.SlackBotSetupDefaults, models.SlackBotSetupDefaultsTypedDict]
+        ] = None,
+        credentials: Optional[
+            Union[
+                models.UpdateAgentConnectorAccessCredentials,
+                models.UpdateAgentConnectorAccessCredentialsTypedDict,
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.AgentConnector:
-        r"""Change who a connector answers
+        r"""Update a connector's access, setup limits, or setup credentials
 
-        Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
+        Replaces a Telegram, WhatsApp or Slack connector's access settings, changes a setup bot's limits (bot_setup), updates Slack app defaults (slack_bot_setup), or rotates a Slack setup connector's credentials. Web connectors and setup bots have no access settings.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1674,6 +1683,8 @@ class AgentConnectors(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
         :param bot_setup: A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+        :param slack_bot_setup:
+        :param credentials: Updated config_refresh_token or manager_token for a Slack setup connector.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1699,6 +1710,12 @@ class AgentConnectors(BaseSDK):
                 ),
                 bot_setup=utils.get_pydantic_model(
                     bot_setup, Optional[models.BotSetupSettings]
+                ),
+                slack_bot_setup=utils.get_pydantic_model(
+                    slack_bot_setup, Optional[models.SlackBotSetupDefaults]
+                ),
+                credentials=utils.get_pydantic_model(
+                    credentials, Optional[models.UpdateAgentConnectorAccessCredentials]
                 ),
             ),
         )
@@ -1787,14 +1804,23 @@ class AgentConnectors(BaseSDK):
         bot_setup: Optional[
             Union[models.BotSetupSettings, models.BotSetupSettingsTypedDict]
         ] = None,
+        slack_bot_setup: Optional[
+            Union[models.SlackBotSetupDefaults, models.SlackBotSetupDefaultsTypedDict]
+        ] = None,
+        credentials: Optional[
+            Union[
+                models.UpdateAgentConnectorAccessCredentials,
+                models.UpdateAgentConnectorAccessCredentialsTypedDict,
+            ]
+        ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.AgentConnector:
-        r"""Change who a connector answers
+        r"""Update a connector's access, setup limits, or setup credentials
 
-        Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.
+        Replaces a Telegram, WhatsApp or Slack connector's access settings, changes a setup bot's limits (bot_setup), updates Slack app defaults (slack_bot_setup), or rotates a Slack setup connector's credentials. Web connectors and setup bots have no access settings.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1803,6 +1829,8 @@ class AgentConnectors(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
         :param bot_setup: A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+        :param slack_bot_setup:
+        :param credentials: Updated config_refresh_token or manager_token for a Slack setup connector.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1828,6 +1856,12 @@ class AgentConnectors(BaseSDK):
                 ),
                 bot_setup=utils.get_pydantic_model(
                     bot_setup, Optional[models.BotSetupSettings]
+                ),
+                slack_bot_setup=utils.get_pydantic_model(
+                    slack_bot_setup, Optional[models.SlackBotSetupDefaults]
+                ),
+                credentials=utils.get_pydantic_model(
+                    credentials, Optional[models.UpdateAgentConnectorAccessCredentials]
                 ),
             ),
         )
@@ -2334,6 +2368,252 @@ class AgentConnectors(BaseSDK):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, ["502", "503"], "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_slack_setup_link(
+        self,
+        *,
+        id: str,
+        connector_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        suggested_name: Optional[str] = None,
+        expires_in_seconds: Optional[int] = 3600,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CreateSlackSetupLinkResponse:
+        r"""Create a personal Slack bot setup link
+
+        Creates a single-use signed URL that lets a user create and install their own personal Slack bot app connected to this agent.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param id: The agent ID.
+        :param connector_id: The Slack setup connector ID.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param suggested_name:
+        :param expires_in_seconds:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateSlackSetupLinkRequest(
+            id=id,
+            connector_id=connector_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.CreateSlackSetupLinkRequestBody(
+                suggested_name=suggested_name,
+                expires_in_seconds=expires_in_seconds,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/agents/{id}/connectors/{connectorId}/slack-setup-links",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body if request is not None else None,
+                False,
+                True,
+                "json",
+                Optional[models.CreateSlackSetupLinkRequestBody],
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createSlackSetupLink",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agent Connectors"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(
+                models.CreateSlackSetupLinkResponse, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_slack_setup_link_async(
+        self,
+        *,
+        id: str,
+        connector_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        suggested_name: Optional[str] = None,
+        expires_in_seconds: Optional[int] = 3600,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.CreateSlackSetupLinkResponse:
+        r"""Create a personal Slack bot setup link
+
+        Creates a single-use signed URL that lets a user create and install their own personal Slack bot app connected to this agent.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param id: The agent ID.
+        :param connector_id: The Slack setup connector ID.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param suggested_name:
+        :param expires_in_seconds:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateSlackSetupLinkRequest(
+            id=id,
+            connector_id=connector_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.CreateSlackSetupLinkRequestBody(
+                suggested_name=suggested_name,
+                expires_in_seconds=expires_in_seconds,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/agents/{id}/connectors/{connectorId}/slack-setup-links",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body if request is not None else None,
+                False,
+                True,
+                "json",
+                Optional[models.CreateSlackSetupLinkRequestBody],
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createSlackSetupLink",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agent Connectors"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(
+                models.CreateSlackSetupLinkResponse, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
             response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
             raise errors.ErrorEnvelope(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

@@ -14,9 +14,9 @@ export const tool$agentConnectorsUpdateAgentConnectorAccess: ToolDefinition<
   typeof args
 > = {
   name: "agent-connectors-update-agent-connector-access",
-  description: `Change who a connector answers
+  description: `Update a connector's access, setup limits, or setup credentials
 
-Replaces a Telegram, WhatsApp or Slack connector's access settings, in the same shape its create request takes, or changes some of a setup bot's limits (bot_setup), without touching its credentials. The new settings apply to the next incoming message. Web connectors and setup bots have no access settings.`,
+Replaces a Telegram, WhatsApp or Slack connector's access settings, changes a setup bot's limits (bot_setup), updates Slack app defaults (slack_bot_setup), or rotates a Slack setup connector's credentials. Web connectors and setup bots have no access settings.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await agentConnectorsUpdateAgentConnectorAccess(

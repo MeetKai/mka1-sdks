@@ -18,12 +18,24 @@ namespace MeetKai.MKA1.Types.Components
         /// The app's Bot User OAuth Token (xoxb-...). Encrypted at rest and never returned by the API.
         /// </summary>
         [JsonProperty("bot_token")]
-        public string BotToken { get; set; } = default!;
+        public string? BotToken { get; set; }
 
         /// <summary>
         /// The app's Signing Secret, used to check that webhook requests come from Slack. Encrypted at rest and never returned by the API.
         /// </summary>
         [JsonProperty("signing_secret")]
-        public string SigningSecret { get; set; } = default!;
+        public string? SigningSecret { get; set; }
+
+        /// <summary>
+        /// Slack App Configuration refresh token (xoxe-...) for a Slack bot_setup connector.
+        /// </summary>
+        [JsonProperty("config_refresh_token")]
+        public string? ConfigRefreshToken { get; set; }
+
+        /// <summary>
+        /// Slack Manager App user OAuth token (xoxp-...) for a Slack bot_setup connector.
+        /// </summary>
+        [JsonProperty("manager_token")]
+        public string? ManagerToken { get; set; }
     }
 }

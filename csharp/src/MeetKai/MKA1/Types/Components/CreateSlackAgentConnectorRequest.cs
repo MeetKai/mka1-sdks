@@ -14,7 +14,7 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
 
     /// <summary>
-    /// Slack connector configuration. The agent answers direct messages to the Slack app's bot, channel messages that mention it, and replies in threads it already takes part in, always in the same thread. Slack has no API to set an app's request URLs, so after creating the connector paste slack_setup.event_request_url into the app's Event Subscriptions (subscribe to the bot events message.im, message.channels, message.groups and app_mention) and slack_setup.interactivity_request_url into its Interactivity settings. The bot needs the scopes chat:write, im:history, channels:history, groups:history and app_mentions:read, and reactions:write for the agent's reactions. Files are not supported yet.
+    /// Slack connector configuration. Regular connectors take bot_token, signing_secret and access (and optional personal_owner_user_id). Workspace setup connectors set role: "bot_setup" with config_refresh_token or manager_token so teammates can mint their own private Slack bots.
     /// </summary>
     public class CreateSlackAgentConnectorRequest
     {
@@ -24,13 +24,31 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("name")]
         public string? Name { get; set; }
 
+        [JsonProperty("role")]
+        public CreateSlackAgentConnectorRequestRole? Role { get; set; }
+
+        /// <summary>
+        /// Slack user ID owning a single-person bot; routes DMs and channel threads to one identity.
+        /// </summary>
+        [JsonProperty("personal_owner_user_id")]
+        public string? PersonalOwnerUserId { get; set; }
+
+        /// <summary>
+        /// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+        /// </summary>
+        [JsonProperty("bot_setup")]
+        public BotSetupSettings? BotSetup { get; set; }
+
+        [JsonProperty("slack_bot_setup")]
+        public SlackBotSetupDefaults? SlackBotSetup { get; set; }
+
         [JsonProperty("credentials")]
         public CreateSlackAgentConnectorRequestCredentials Credentials { get; set; } = default!;
 
         /// <summary>
-        /// Whose Slack messages reach the agent and who may approve its held risky actions.
+        /// Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
         /// </summary>
         [JsonProperty("access")]
-        public CreateSlackAgentConnectorRequestAccess Access { get; set; } = default!;
+        public CreateSlackAgentConnectorRequestAccess? Access { get; set; }
     }
 }

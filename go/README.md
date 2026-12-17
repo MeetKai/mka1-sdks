@@ -161,9 +161,10 @@ func main() {
 * [MoveAgentConversation](docs/sdks/agentconnectors/README.md#moveagentconversation) - Move active personal conversation channel
 * [ReactToAgentChatMessage](docs/sdks/agentconnectors/README.md#reacttoagentchatmessage) - React to the chat message being answered
 * [GetAgentConnector](docs/sdks/agentconnectors/README.md#getagentconnector) - Retrieve a connector
-* [UpdateAgentConnectorAccess](docs/sdks/agentconnectors/README.md#updateagentconnectoraccess) - Change who a connector answers
+* [UpdateAgentConnectorAccess](docs/sdks/agentconnectors/README.md#updateagentconnectoraccess) - Update a connector's access, setup limits, or setup credentials
 * [DeleteAgentConnector](docs/sdks/agentconnectors/README.md#deleteagentconnector) - Delete a connector
 * [ActivateAgentConnector](docs/sdks/agentconnectors/README.md#activateagentconnector) - Activate a connector
+* [CreateSlackSetupLink](docs/sdks/agentconnectors/README.md#createslacksetuplink) - Create a personal Slack bot setup link
 
 ### [AgentRuns](docs/sdks/agentruns/README.md)
 

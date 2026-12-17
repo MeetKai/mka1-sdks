@@ -15,6 +15,7 @@ import { MCPScope } from "./scopes.js";
 import { createRegisterTool } from "./tools.js";
 import { tool$agentConnectorsActivateAgentConnector } from "./tools/agentConnectorsActivateAgentConnector.js";
 import { tool$agentConnectorsCreateAgentConnector } from "./tools/agentConnectorsCreateAgentConnector.js";
+import { tool$agentConnectorsCreateSlackSetupLink } from "./tools/agentConnectorsCreateSlackSetupLink.js";
 import { tool$agentConnectorsDeleteAgentConnector } from "./tools/agentConnectorsDeleteAgentConnector.js";
 import { tool$agentConnectorsGetAgentConnector } from "./tools/agentConnectorsGetAgentConnector.js";
 import { tool$agentConnectorsListAgentConnectors } from "./tools/agentConnectorsListAgentConnectors.js";
@@ -676,7 +677,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.71.2",
+    version: "0.71.3",
   });
 
   const client = new SDKCore({
@@ -786,6 +787,7 @@ export function createMCPServer(deps: {
   tool(tool$agentConnectorsUpdateAgentConnectorAccess);
   tool(tool$agentConnectorsDeleteAgentConnector);
   tool(tool$agentConnectorsActivateAgentConnector);
+  tool(tool$agentConnectorsCreateSlackSetupLink);
   tool(tool$agentVersionsListAgentVersions);
   tool(tool$agentVersionsGetAgentVersion);
   tool(tool$agentVersionsRollbackAgentVersion);

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.29.3 — 2026-12-17
+### Other changes
+* `Sdk.AgentConnectors.CreateSlackSetupLink()`: Added
+* `Sdk.AgentConnectors.CreateAgentConnector()`: `request.body.union(slack)` Changed
+* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: `request.body` Changed
+
 ## v0.29.2 — 2026-12-17
 ### Other changes
 * `Sdk.Llm.Audio.Transcribe()`: `error.status[429]` Added

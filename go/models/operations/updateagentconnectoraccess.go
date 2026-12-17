@@ -11,11 +11,18 @@ import (
 type Access struct {
 }
 
+// UpdateAgentConnectorAccessCredentials - Updated config_refresh_token or manager_token for a Slack setup connector.
+type UpdateAgentConnectorAccessCredentials struct {
+}
+
 type UpdateAgentConnectorAccessRequestBody struct {
 	// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
 	Access *Access `json:"access,omitzero"`
 	// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
-	BotSetup *components.BotSetupSettings `json:"bot_setup,omitzero"`
+	BotSetup      *components.BotSetupSettings      `json:"bot_setup,omitzero"`
+	SlackBotSetup *components.SlackBotSetupDefaults `json:"slack_bot_setup,omitzero"`
+	// Updated config_refresh_token or manager_token for a Slack setup connector.
+	Credentials *UpdateAgentConnectorAccessCredentials `json:"credentials,omitzero"`
 }
 
 func (u UpdateAgentConnectorAccessRequestBody) MarshalJSON() ([]byte, error) {
@@ -41,6 +48,20 @@ func (u *UpdateAgentConnectorAccessRequestBody) GetBotSetup() *components.BotSet
 		return nil
 	}
 	return u.BotSetup
+}
+
+func (u *UpdateAgentConnectorAccessRequestBody) GetSlackBotSetup() *components.SlackBotSetupDefaults {
+	if u == nil {
+		return nil
+	}
+	return u.SlackBotSetup
+}
+
+func (u *UpdateAgentConnectorAccessRequestBody) GetCredentials() *UpdateAgentConnectorAccessCredentials {
+	if u == nil {
+		return nil
+	}
+	return u.Credentials
 }
 
 type UpdateAgentConnectorAccessRequest struct {

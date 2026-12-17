@@ -18,26 +18,26 @@ namespace MeetKai.MKA1.Types.Requests
     using System.Numerics;
     using System.Reflection;
 
-    public class CredentialsType
+    public class UpdateVectorStoreConnectorCredentialsType
     {
-        private CredentialsType(string value)
+        private UpdateVectorStoreConnectorCredentialsType(string value)
         {
             Value = value;
         }
 
         public string Value { get; private set; }
 
-        public static CredentialsType VectorStoreConnectorS3Credentials
+        public static UpdateVectorStoreConnectorCredentialsType VectorStoreConnectorS3Credentials
         {
             get {
-                return new CredentialsType("VectorStoreConnectorS3Credentials");
+                return new UpdateVectorStoreConnectorCredentialsType("VectorStoreConnectorS3Credentials");
             }
         }
 
-        public static CredentialsType VectorStoreConnectorSharePointCredentials
+        public static UpdateVectorStoreConnectorCredentialsType VectorStoreConnectorSharePointCredentials
         {
             get {
-                return new CredentialsType("VectorStoreConnectorSharePointCredentials");
+                return new UpdateVectorStoreConnectorCredentialsType("VectorStoreConnectorSharePointCredentials");
             }
         }
 
@@ -45,11 +45,11 @@ namespace MeetKai.MKA1.Types.Requests
         {
             return Value;
         }
-        public static implicit operator String(CredentialsType v)
+        public static implicit operator String(UpdateVectorStoreConnectorCredentialsType v)
         {
             return v.Value;
         }
-        public static CredentialsType FromString(string v)
+        public static UpdateVectorStoreConnectorCredentialsType FromString(string v)
         {
             switch (v)
             {
@@ -58,7 +58,7 @@ namespace MeetKai.MKA1.Types.Requests
                 case "VectorStoreConnectorSharePointCredentials":
                     return VectorStoreConnectorSharePointCredentials;
                 default:
-                    throw new ArgumentException("Invalid value for CredentialsType");
+                    throw new ArgumentException("Invalid value for UpdateVectorStoreConnectorCredentialsType");
             }
         }
         public override bool Equals(object? obj)
@@ -67,7 +67,7 @@ namespace MeetKai.MKA1.Types.Requests
             {
                 return false;
             }
-            return Value.Equals(((CredentialsType)obj).Value);
+            return Value.Equals(((UpdateVectorStoreConnectorCredentialsType)obj).Value);
         }
 
         public override int GetHashCode()
@@ -79,10 +79,10 @@ namespace MeetKai.MKA1.Types.Requests
     /// <summary>
     /// Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
     /// </summary>
-    [JsonConverter(typeof(Credentials.CredentialsConverter))]
-    public class Credentials
+    [JsonConverter(typeof(UpdateVectorStoreConnectorCredentials.UpdateVectorStoreConnectorCredentialsConverter))]
+    public class UpdateVectorStoreConnectorCredentials
     {
-        public Credentials(CredentialsType type)
+        public UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType type)
         {
             Type = type;
         }
@@ -93,27 +93,27 @@ namespace MeetKai.MKA1.Types.Requests
         [SpeakeasyMetadata("form:explode=true")]
         public VectorStoreConnectorSharePointCredentials? VectorStoreConnectorSharePointCredentials { get; set; }
 
-        public CredentialsType Type { get; set; }
-        public static Credentials CreateVectorStoreConnectorS3Credentials(VectorStoreConnectorS3Credentials vectorStoreConnectorS3Credentials)
+        public UpdateVectorStoreConnectorCredentialsType Type { get; set; }
+        public static UpdateVectorStoreConnectorCredentials CreateVectorStoreConnectorS3Credentials(VectorStoreConnectorS3Credentials vectorStoreConnectorS3Credentials)
         {
-            CredentialsType typ = CredentialsType.VectorStoreConnectorS3Credentials;
+            UpdateVectorStoreConnectorCredentialsType typ = UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorS3Credentials;
 
-            Credentials res = new Credentials(typ);
+            UpdateVectorStoreConnectorCredentials res = new UpdateVectorStoreConnectorCredentials(typ);
             res.VectorStoreConnectorS3Credentials = vectorStoreConnectorS3Credentials;
             return res;
         }
-        public static Credentials CreateVectorStoreConnectorSharePointCredentials(VectorStoreConnectorSharePointCredentials vectorStoreConnectorSharePointCredentials)
+        public static UpdateVectorStoreConnectorCredentials CreateVectorStoreConnectorSharePointCredentials(VectorStoreConnectorSharePointCredentials vectorStoreConnectorSharePointCredentials)
         {
-            CredentialsType typ = CredentialsType.VectorStoreConnectorSharePointCredentials;
+            UpdateVectorStoreConnectorCredentialsType typ = UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorSharePointCredentials;
 
-            Credentials res = new Credentials(typ);
+            UpdateVectorStoreConnectorCredentials res = new UpdateVectorStoreConnectorCredentials(typ);
             res.VectorStoreConnectorSharePointCredentials = vectorStoreConnectorSharePointCredentials;
             return res;
         }
 
-        public class CredentialsConverter : JsonConverter
+        public class UpdateVectorStoreConnectorCredentialsConverter : JsonConverter
         {
-            public override bool CanConvert(System.Type objectType) => objectType == typeof(Credentials);
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(UpdateVectorStoreConnectorCredentials);
 
             public override bool CanRead => true;
 
@@ -129,13 +129,13 @@ namespace MeetKai.MKA1.Types.Requests
 
                 try
                 {
-                    return new Credentials(CredentialsType.VectorStoreConnectorS3Credentials) {
+                    return new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorS3Credentials) {
                         VectorStoreConnectorS3Credentials = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<VectorStoreConnectorS3Credentials>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(VectorStoreConnectorS3Credentials), new Credentials(CredentialsType.VectorStoreConnectorS3Credentials), "VectorStoreConnectorS3Credentials"));
+                    fallbackCandidates.Add((typeof(VectorStoreConnectorS3Credentials), new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorS3Credentials), "VectorStoreConnectorS3Credentials"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -148,13 +148,13 @@ namespace MeetKai.MKA1.Types.Requests
 
                 try
                 {
-                    return new Credentials(CredentialsType.VectorStoreConnectorSharePointCredentials) {
+                    return new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorSharePointCredentials) {
                         VectorStoreConnectorSharePointCredentials = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<VectorStoreConnectorSharePointCredentials>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(VectorStoreConnectorSharePointCredentials), new Credentials(CredentialsType.VectorStoreConnectorSharePointCredentials), "VectorStoreConnectorSharePointCredentials"));
+                    fallbackCandidates.Add((typeof(VectorStoreConnectorSharePointCredentials), new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorSharePointCredentials), "VectorStoreConnectorSharePointCredentials"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -195,7 +195,7 @@ namespace MeetKai.MKA1.Types.Requests
                     throw new InvalidOperationException("Unexpected null JSON value.");
                 }
 
-                Credentials res = (Credentials)value;
+                UpdateVectorStoreConnectorCredentials res = (UpdateVectorStoreConnectorCredentials)value;
 
                 if (res.VectorStoreConnectorS3Credentials != null)
                 {
