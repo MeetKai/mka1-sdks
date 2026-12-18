@@ -25,7 +25,7 @@ from meetkai_mka1.utils import (
 )
 import pydantic
 from pydantic import model_serializer
-from typing import Dict, List, Optional, Union
+from typing import Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -122,8 +122,8 @@ class CreateResponseResponseBody(BaseModel):
         return m
 
 
-CreateResponseResponseResultTypedDict = TypeAliasType(
-    "CreateResponseResponseResultTypedDict",
+CreateResponseResponseTypedDict = TypeAliasType(
+    "CreateResponseResponseTypedDict",
     Union[
         ResponseObjectTypedDict,
         Union[
@@ -134,8 +134,8 @@ CreateResponseResponseResultTypedDict = TypeAliasType(
 )
 
 
-CreateResponseResponseResult = TypeAliasType(
-    "CreateResponseResponseResult",
+CreateResponseResponse = TypeAliasType(
+    "CreateResponseResponse",
     Union[
         ResponseObject,
         Union[
@@ -144,14 +144,3 @@ CreateResponseResponseResult = TypeAliasType(
         ],
     ],
 )
-
-
-class CreateResponseResponseTypedDict(TypedDict):
-    headers: Dict[str, List[str]]
-    result: CreateResponseResponseResultTypedDict
-
-
-class CreateResponseResponse(BaseModel):
-    headers: Dict[str, List[str]]
-
-    result: CreateResponseResponseResult

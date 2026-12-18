@@ -837,12 +837,7 @@ if TYPE_CHECKING:
         ClassifierGuardrailTypedDict,
     )
     from .classifygroupby import ClassifyGroupBy
-    from .classifytextop import (
-        ClassifyTextRequest,
-        ClassifyTextRequestTypedDict,
-        ClassifyTextResponse,
-        ClassifyTextResponseTypedDict,
-    )
+    from .classifytextop import ClassifyTextRequest, ClassifyTextRequestTypedDict
     from .clearclusterpriceop import (
         ClearClusterPriceRequest,
         ClearClusterPriceRequestTypedDict,
@@ -958,8 +953,6 @@ if TYPE_CHECKING:
     from .compactresponseop import (
         CompactResponseRequestRequest,
         CompactResponseRequestRequestTypedDict,
-        CompactResponseResponse,
-        CompactResponseResponseTypedDict,
     )
     from .compactresponserequest import (
         CompactResponseRequest,
@@ -1444,9 +1437,7 @@ if TYPE_CHECKING:
         CreateAudioTranscriptionRequestBody,
         CreateAudioTranscriptionRequestBodyTypedDict,
         CreateAudioTranscriptionRequestTypedDict,
-        CreateAudioTranscriptionResponse,
         CreateAudioTranscriptionResponseFormat,
-        CreateAudioTranscriptionResponseTypedDict,
     )
     from .createbatchop import (
         CreateBatchRequestRequest,
@@ -1457,14 +1448,11 @@ if TYPE_CHECKING:
         CreateChatCompletionRequest,
         CreateChatCompletionRequestTypedDict,
         CreateChatCompletionResponse,
-        CreateChatCompletionResponseResult,
-        CreateChatCompletionResponseResultTypedDict,
         CreateChatCompletionResponseTypedDict,
     )
     from .createchatcompletionstreamop import (
         CreateChatCompletionStreamRequest,
         CreateChatCompletionStreamRequestTypedDict,
-        CreateChatCompletionStreamResponse,
         CreateChatCompletionStreamResponseBody,
         CreateChatCompletionStreamResponseBody1,
         CreateChatCompletionStreamResponseBody1TypedDict,
@@ -1473,7 +1461,6 @@ if TYPE_CHECKING:
         CreateChatCompletionStreamResponseBody3,
         CreateChatCompletionStreamResponseBody3TypedDict,
         CreateChatCompletionStreamResponseBodyTypedDict,
-        CreateChatCompletionStreamResponseTypedDict,
         UnknownCreateChatCompletionStreamResponseBody,
     )
     from .createclusterinviteop import (
@@ -1675,12 +1662,7 @@ if TYPE_CHECKING:
         CreateHelperRunRequest,
         CreateHelperRunRequestTypedDict,
     )
-    from .createimageop import (
-        CreateImageRequest,
-        CreateImageRequestTypedDict,
-        CreateImageResponse,
-        CreateImageResponseTypedDict,
-    )
+    from .createimageop import CreateImageRequest, CreateImageRequestTypedDict
     from .createitemsrequest import CreateItemsRequest, CreateItemsRequestTypedDict
     from .createjobop import (
         CreateJobRequest,
@@ -1891,8 +1873,6 @@ if TYPE_CHECKING:
         CreateResponseResponse,
         CreateResponseResponseBody,
         CreateResponseResponseBodyTypedDict,
-        CreateResponseResponseResult,
-        CreateResponseResponseResultTypedDict,
         CreateResponseResponseTypedDict,
     )
     from .createresponsepermissionop import (
@@ -2654,12 +2634,7 @@ if TYPE_CHECKING:
         EmbeddingsResponseUsage,
         EmbeddingsResponseUsageTypedDict,
     )
-    from .embedop import (
-        EmbedRequest,
-        EmbedRequestTypedDict,
-        EmbedResponse,
-        EmbedResponseTypedDict,
-    )
+    from .embedop import EmbedRequest, EmbedRequestTypedDict
     from .environmentlist import EnvironmentList, EnvironmentListTypedDict
     from .environmentmodel import EnvironmentModel, EnvironmentModelTypedDict
     from .environmentrepositorymodel import (
@@ -3064,8 +3039,6 @@ if TYPE_CHECKING:
         ExtractRequestBody,
         ExtractRequestBodyTypedDict,
         ExtractRequestTypedDict,
-        ExtractResponse,
-        ExtractResponseTypedDict,
     )
     from .extractwithschemaop import (
         ExtractWithSchemaFile,
@@ -3074,8 +3047,6 @@ if TYPE_CHECKING:
         ExtractWithSchemaRequestBody,
         ExtractWithSchemaRequestBodyTypedDict,
         ExtractWithSchemaRequestTypedDict,
-        ExtractWithSchemaResponse,
-        ExtractWithSchemaResponseTypedDict,
     )
     from .featureflagauditentry import (
         FeatureFlagAuditEntry,
@@ -8217,8 +8188,6 @@ if TYPE_CHECKING:
         TranscribeRequestBody,
         TranscribeRequestBodyTypedDict,
         TranscribeRequestTypedDict,
-        TranscribeResponse,
-        TranscribeResponseTypedDict,
     )
     from .transcriptionresponse import (
         LanguageSource,
@@ -9818,8 +9787,6 @@ __all__ = [
     "ClassifyGroupBy",
     "ClassifyTextRequest",
     "ClassifyTextRequestTypedDict",
-    "ClassifyTextResponse",
-    "ClassifyTextResponseTypedDict",
     "ClearClusterPriceRequest",
     "ClearClusterPriceRequestTypedDict",
     "ClearOrgPriceRequest",
@@ -9897,8 +9864,6 @@ __all__ = [
     "CompactResponseRequestRequest",
     "CompactResponseRequestRequestTypedDict",
     "CompactResponseRequestTypedDict",
-    "CompactResponseResponse",
-    "CompactResponseResponseTypedDict",
     "CompactedResponse",
     "CompactedResponseTypedDict",
     "CompactionContextManagement",
@@ -10281,9 +10246,7 @@ __all__ = [
     "CreateAudioTranscriptionRequestBody",
     "CreateAudioTranscriptionRequestBodyTypedDict",
     "CreateAudioTranscriptionRequestTypedDict",
-    "CreateAudioTranscriptionResponse",
     "CreateAudioTranscriptionResponseFormat",
-    "CreateAudioTranscriptionResponseTypedDict",
     "CreateBatchRequest",
     "CreateBatchRequestRequest",
     "CreateBatchRequestRequestTypedDict",
@@ -10291,12 +10254,9 @@ __all__ = [
     "CreateChatCompletionRequest",
     "CreateChatCompletionRequestTypedDict",
     "CreateChatCompletionResponse",
-    "CreateChatCompletionResponseResult",
-    "CreateChatCompletionResponseResultTypedDict",
     "CreateChatCompletionResponseTypedDict",
     "CreateChatCompletionStreamRequest",
     "CreateChatCompletionStreamRequestTypedDict",
-    "CreateChatCompletionStreamResponse",
     "CreateChatCompletionStreamResponseBody",
     "CreateChatCompletionStreamResponseBody1",
     "CreateChatCompletionStreamResponseBody1TypedDict",
@@ -10305,7 +10265,6 @@ __all__ = [
     "CreateChatCompletionStreamResponseBody3",
     "CreateChatCompletionStreamResponseBody3TypedDict",
     "CreateChatCompletionStreamResponseBodyTypedDict",
-    "CreateChatCompletionStreamResponseTypedDict",
     "CreateClusterInviteInvitation",
     "CreateClusterInviteInvitationTypedDict",
     "CreateClusterInviteRequest",
@@ -10443,8 +10402,6 @@ __all__ = [
     "CreateHelperRunRequestTypedDict",
     "CreateImageRequest",
     "CreateImageRequestTypedDict",
-    "CreateImageResponse",
-    "CreateImageResponseTypedDict",
     "CreateItemsRequest",
     "CreateItemsRequestTypedDict",
     "CreateJobRequest",
@@ -10581,8 +10538,6 @@ __all__ = [
     "CreateResponseResponse",
     "CreateResponseResponseBody",
     "CreateResponseResponseBodyTypedDict",
-    "CreateResponseResponseResult",
-    "CreateResponseResponseResultTypedDict",
     "CreateResponseResponseTypedDict",
     "CreateSandboxConnectorAuthorizationIntentRequest",
     "CreateSandboxConnectorAuthorizationIntentRequestTypedDict",
@@ -11084,8 +11039,6 @@ __all__ = [
     "EffectivePricesResponseTypedDict",
     "EmbedRequest",
     "EmbedRequestTypedDict",
-    "EmbedResponse",
-    "EmbedResponseTypedDict",
     "Embedding",
     "EmbeddingModel",
     "EmbeddingModelLimits",
@@ -11383,16 +11336,12 @@ __all__ = [
     "ExtractRequestBody",
     "ExtractRequestBodyTypedDict",
     "ExtractRequestTypedDict",
-    "ExtractResponse",
-    "ExtractResponseTypedDict",
     "ExtractWithSchemaFile",
     "ExtractWithSchemaFileTypedDict",
     "ExtractWithSchemaRequest",
     "ExtractWithSchemaRequestBody",
     "ExtractWithSchemaRequestBodyTypedDict",
     "ExtractWithSchemaRequestTypedDict",
-    "ExtractWithSchemaResponse",
-    "ExtractWithSchemaResponseTypedDict",
     "ExtractionResponse",
     "ExtractionResponseMetadata",
     "ExtractionResponseMetadataTypedDict",
@@ -15331,8 +15280,6 @@ __all__ = [
     "TranscribeRequestBody",
     "TranscribeRequestBodyTypedDict",
     "TranscribeRequestTypedDict",
-    "TranscribeResponse",
-    "TranscribeResponseTypedDict",
     "TranscriptionResponse",
     "TranscriptionResponseTypedDict",
     "Trials",
@@ -16746,8 +16693,6 @@ _dynamic_imports: dict[str, str] = {
     "ClassifyGroupBy": ".classifygroupby",
     "ClassifyTextRequest": ".classifytextop",
     "ClassifyTextRequestTypedDict": ".classifytextop",
-    "ClassifyTextResponse": ".classifytextop",
-    "ClassifyTextResponseTypedDict": ".classifytextop",
     "ClearClusterPriceRequest": ".clearclusterpriceop",
     "ClearClusterPriceRequestTypedDict": ".clearclusterpriceop",
     "ClearOrgPriceRequest": ".clearorgpriceop",
@@ -16826,8 +16771,6 @@ _dynamic_imports: dict[str, str] = {
     "CompactionContextManagementTypedDict": ".compactioncontextmanagement",
     "CompactResponseRequestRequest": ".compactresponseop",
     "CompactResponseRequestRequestTypedDict": ".compactresponseop",
-    "CompactResponseResponse": ".compactresponseop",
-    "CompactResponseResponseTypedDict": ".compactresponseop",
     "CompactResponseRequest": ".compactresponserequest",
     "CompactResponseRequestInput": ".compactresponserequest",
     "CompactResponseRequestInputTypedDict": ".compactresponserequest",
@@ -17212,9 +17155,7 @@ _dynamic_imports: dict[str, str] = {
     "CreateAudioTranscriptionRequestBody": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionRequestBodyTypedDict": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionRequestTypedDict": ".createaudiotranscriptionop",
-    "CreateAudioTranscriptionResponse": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionResponseFormat": ".createaudiotranscriptionop",
-    "CreateAudioTranscriptionResponseTypedDict": ".createaudiotranscriptionop",
     "CreateBatchRequestRequest": ".createbatchop",
     "CreateBatchRequestRequestTypedDict": ".createbatchop",
     "CreateBatchRequest": ".createbatchrequest",
@@ -17222,12 +17163,9 @@ _dynamic_imports: dict[str, str] = {
     "CreateChatCompletionRequest": ".createchatcompletionop",
     "CreateChatCompletionRequestTypedDict": ".createchatcompletionop",
     "CreateChatCompletionResponse": ".createchatcompletionop",
-    "CreateChatCompletionResponseResult": ".createchatcompletionop",
-    "CreateChatCompletionResponseResultTypedDict": ".createchatcompletionop",
     "CreateChatCompletionResponseTypedDict": ".createchatcompletionop",
     "CreateChatCompletionStreamRequest": ".createchatcompletionstreamop",
     "CreateChatCompletionStreamRequestTypedDict": ".createchatcompletionstreamop",
-    "CreateChatCompletionStreamResponse": ".createchatcompletionstreamop",
     "CreateChatCompletionStreamResponseBody": ".createchatcompletionstreamop",
     "CreateChatCompletionStreamResponseBody1": ".createchatcompletionstreamop",
     "CreateChatCompletionStreamResponseBody1TypedDict": ".createchatcompletionstreamop",
@@ -17236,7 +17174,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateChatCompletionStreamResponseBody3": ".createchatcompletionstreamop",
     "CreateChatCompletionStreamResponseBody3TypedDict": ".createchatcompletionstreamop",
     "CreateChatCompletionStreamResponseBodyTypedDict": ".createchatcompletionstreamop",
-    "CreateChatCompletionStreamResponseTypedDict": ".createchatcompletionstreamop",
     "UnknownCreateChatCompletionStreamResponseBody": ".createchatcompletionstreamop",
     "CreateClusterInviteInvitation": ".createclusterinviteop",
     "CreateClusterInviteInvitationTypedDict": ".createclusterinviteop",
@@ -17375,8 +17312,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateHelperRunRequestTypedDict": ".createhelperrunrequest",
     "CreateImageRequest": ".createimageop",
     "CreateImageRequestTypedDict": ".createimageop",
-    "CreateImageResponse": ".createimageop",
-    "CreateImageResponseTypedDict": ".createimageop",
     "CreateItemsRequest": ".createitemsrequest",
     "CreateItemsRequestTypedDict": ".createitemsrequest",
     "CreateJobRequest": ".createjobop",
@@ -17524,8 +17459,6 @@ _dynamic_imports: dict[str, str] = {
     "CreateResponseResponse": ".createresponseop",
     "CreateResponseResponseBody": ".createresponseop",
     "CreateResponseResponseBodyTypedDict": ".createresponseop",
-    "CreateResponseResponseResult": ".createresponseop",
-    "CreateResponseResponseResultTypedDict": ".createresponseop",
     "CreateResponseResponseTypedDict": ".createresponseop",
     "CreateResponsePermissionRequest": ".createresponsepermissionop",
     "CreateResponsePermissionRequestTypedDict": ".createresponsepermissionop",
@@ -18053,8 +17986,6 @@ _dynamic_imports: dict[str, str] = {
     "EmbeddingsResponseUsageTypedDict": ".embeddingsresponse",
     "EmbedRequest": ".embedop",
     "EmbedRequestTypedDict": ".embedop",
-    "EmbedResponse": ".embedop",
-    "EmbedResponseTypedDict": ".embedop",
     "EnvironmentList": ".environmentlist",
     "EnvironmentListTypedDict": ".environmentlist",
     "EnvironmentModel": ".environmentmodel",
@@ -18368,16 +18299,12 @@ _dynamic_imports: dict[str, str] = {
     "ExtractRequestBody": ".extractop",
     "ExtractRequestBodyTypedDict": ".extractop",
     "ExtractRequestTypedDict": ".extractop",
-    "ExtractResponse": ".extractop",
-    "ExtractResponseTypedDict": ".extractop",
     "ExtractWithSchemaFile": ".extractwithschemaop",
     "ExtractWithSchemaFileTypedDict": ".extractwithschemaop",
     "ExtractWithSchemaRequest": ".extractwithschemaop",
     "ExtractWithSchemaRequestBody": ".extractwithschemaop",
     "ExtractWithSchemaRequestBodyTypedDict": ".extractwithschemaop",
     "ExtractWithSchemaRequestTypedDict": ".extractwithschemaop",
-    "ExtractWithSchemaResponse": ".extractwithschemaop",
-    "ExtractWithSchemaResponseTypedDict": ".extractwithschemaop",
     "FeatureFlagAuditEntry": ".featureflagauditentry",
     "FeatureFlagAuditEntryTypedDict": ".featureflagauditentry",
     "FeatureFlagAuditPage": ".featureflagauditpage",
@@ -22304,8 +22231,6 @@ _dynamic_imports: dict[str, str] = {
     "TranscribeRequestBody": ".transcribeop",
     "TranscribeRequestBodyTypedDict": ".transcribeop",
     "TranscribeRequestTypedDict": ".transcribeop",
-    "TranscribeResponse": ".transcribeop",
-    "TranscribeResponseTypedDict": ".transcribeop",
     "LanguageSource": ".transcriptionresponse",
     "TranscriptionResponse": ".transcriptionresponse",
     "TranscriptionResponseTypedDict": ".transcriptionresponse",

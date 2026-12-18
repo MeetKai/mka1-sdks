@@ -28,7 +28,7 @@ class LlmAudio(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateAudioTranscriptionResponse:
+    ) -> models.TranscriptionResponse:
         r"""OpenAI-compatible audio transcription
 
         Transcribe a multipart file upload using the OpenAI SDK. Supply model, language, prompt and temperature as multipart fields. Only response_format=json and stream=false are supported; unsupported fields are rejected. The native /speech/transcriptions endpoint and its query parameters are unchanged.
@@ -130,14 +130,8 @@ class LlmAudio(BaseSDK):
         )
 
         if utils.match_response(http_res, "200", "application/json"):
-            return models.CreateAudioTranscriptionResponse(
-                result=unmarshal_json_response(models.TranscriptionResponse, http_res),
-                headers={},
-            )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "4XX", "*"):
+            return unmarshal_json_response(models.TranscriptionResponse, http_res)
+        if utils.match_response(http_res, ["429", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -165,7 +159,7 @@ class LlmAudio(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateAudioTranscriptionResponse:
+    ) -> models.TranscriptionResponse:
         r"""OpenAI-compatible audio transcription
 
         Transcribe a multipart file upload using the OpenAI SDK. Supply model, language, prompt and temperature as multipart fields. Only response_format=json and stream=false are supported; unsupported fields are rejected. The native /speech/transcriptions endpoint and its query parameters are unchanged.
@@ -267,14 +261,8 @@ class LlmAudio(BaseSDK):
         )
 
         if utils.match_response(http_res, "200", "application/json"):
-            return models.CreateAudioTranscriptionResponse(
-                result=unmarshal_json_response(models.TranscriptionResponse, http_res),
-                headers={},
-            )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "4XX", "*"):
+            return unmarshal_json_response(models.TranscriptionResponse, http_res)
+        if utils.match_response(http_res, ["429", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

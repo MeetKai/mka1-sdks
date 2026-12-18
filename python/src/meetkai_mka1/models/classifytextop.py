@@ -2,10 +2,6 @@
 
 from __future__ import annotations
 from .classificationrequest import ClassificationRequest, ClassificationRequestTypedDict
-from .classificationresponse import (
-    ClassificationResponse,
-    ClassificationResponseTypedDict,
-)
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
@@ -16,7 +12,7 @@ from meetkai_mka1.types.basemodel import current_filtered_dump
 from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, RequestMetadata
 import pydantic
 from pydantic import model_serializer
-from typing import Dict, List, Optional
+from typing import Optional
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -61,14 +57,3 @@ class ClassifyTextRequest(BaseModel):
                     m[k] = val
 
         return m
-
-
-class ClassifyTextResponseTypedDict(TypedDict):
-    headers: Dict[str, List[str]]
-    result: ClassificationResponseTypedDict
-
-
-class ClassifyTextResponse(BaseModel):
-    headers: Dict[str, List[str]]
-
-    result: ClassificationResponse

@@ -26,7 +26,7 @@ class Images(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateImageResponse:
+    ) -> models.ImageGenerationResponse:
         r"""Generate images from text descriptions
 
         Creates AI-generated images from text descriptions.
@@ -128,16 +128,8 @@ class Images(BaseSDK):
         )
 
         if utils.match_response(http_res, "200", "application/json"):
-            return models.CreateImageResponse(
-                result=unmarshal_json_response(
-                    models.ImageGenerationResponse, http_res
-                ),
-                headers={},
-            )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "4XX", "*"):
+            return unmarshal_json_response(models.ImageGenerationResponse, http_res)
+        if utils.match_response(http_res, ["429", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -163,7 +155,7 @@ class Images(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateImageResponse:
+    ) -> models.ImageGenerationResponse:
         r"""Generate images from text descriptions
 
         Creates AI-generated images from text descriptions.
@@ -265,16 +257,8 @@ class Images(BaseSDK):
         )
 
         if utils.match_response(http_res, "200", "application/json"):
-            return models.CreateImageResponse(
-                result=unmarshal_json_response(
-                    models.ImageGenerationResponse, http_res
-                ),
-                headers={},
-            )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "4XX", "*"):
+            return unmarshal_json_response(models.ImageGenerationResponse, http_res)
+        if utils.match_response(http_res, ["429", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):

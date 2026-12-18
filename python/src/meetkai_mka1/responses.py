@@ -124,7 +124,7 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateResponseResponse:
+    ) -> models.ResponseObject:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -282,7 +282,7 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateResponseResponse:
+    ) -> eventstreaming.EventStream[models.CreateResponseResponseBody]:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -440,7 +440,10 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> Union[models.CreateResponseResponse, models.CreateResponseResponse]:
+    ) -> Union[
+        models.ResponseObject,
+        eventstreaming.EventStream[models.CreateResponseResponseBody],
+    ]:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -597,7 +600,10 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> Union[models.CreateResponseResponse, models.CreateResponseResponse]:
+    ) -> Union[
+        models.ResponseObject,
+        eventstreaming.EventStream[models.CreateResponseResponseBody],
+    ]:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -803,27 +809,18 @@ class Responses(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             http_res_text = utils.stream_to_text(http_res)
-            return models.CreateResponseResponse(
-                result=unmarshal_json_response(
-                    models.ResponseObject, http_res, http_res_text
-                ),
-                headers={},
+            return unmarshal_json_response(
+                models.ResponseObject, http_res, http_res_text
             )
         if utils.match_response(http_res, "200", "text/event-stream"):
-            return models.CreateResponseResponse(
-                result=eventstreaming.EventStream(
-                    http_res,
-                    lambda raw: unmarshal_json_response(
-                        models.CreateResponseResponseBody, http_res, raw
-                    ),
-                    client_ref=self,
+            return eventstreaming.EventStream(
+                http_res,
+                lambda raw: unmarshal_json_response(
+                    models.CreateResponseResponseBody, http_res, raw
                 ),
-                headers={},
+                client_ref=self,
             )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
+        if utils.match_response(http_res, ["402", "403", "429", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, ["503", "5XX"], "*"):
@@ -933,7 +930,7 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateResponseResponse:
+    ) -> models.ResponseObject:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -1091,7 +1088,7 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CreateResponseResponse:
+    ) -> eventstreaming.EventStreamAsync[models.CreateResponseResponseBody]:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -1249,7 +1246,10 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> Union[models.CreateResponseResponse, models.CreateResponseResponse]:
+    ) -> Union[
+        models.ResponseObject,
+        eventstreaming.EventStreamAsync[models.CreateResponseResponseBody],
+    ]:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -1406,7 +1406,10 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> Union[models.CreateResponseResponse, models.CreateResponseResponse]:
+    ) -> Union[
+        models.ResponseObject,
+        eventstreaming.EventStreamAsync[models.CreateResponseResponseBody],
+    ]:
         r"""Create an agent-powered response with tool support
 
         Creates a response. Read resolved_model, resolved_provider and resolved_serving_location on the final response after routing or fallback. A file_search filter narrows this call only. Enforce store access independently.
@@ -1612,27 +1615,18 @@ class Responses(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             http_res_text = await utils.stream_to_text_async(http_res)
-            return models.CreateResponseResponse(
-                result=unmarshal_json_response(
-                    models.ResponseObject, http_res, http_res_text
-                ),
-                headers={},
+            return unmarshal_json_response(
+                models.ResponseObject, http_res, http_res_text
             )
         if utils.match_response(http_res, "200", "text/event-stream"):
-            return models.CreateResponseResponse(
-                result=eventstreaming.EventStreamAsync(
-                    http_res,
-                    lambda raw: unmarshal_json_response(
-                        models.CreateResponseResponseBody, http_res, raw
-                    ),
-                    client_ref=self,
+            return eventstreaming.EventStreamAsync(
+                http_res,
+                lambda raw: unmarshal_json_response(
+                    models.CreateResponseResponseBody, http_res, raw
                 ),
-                headers={},
+                client_ref=self,
             )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, ["402", "403", "4XX"], "*"):
+        if utils.match_response(http_res, ["402", "403", "429", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, ["503", "5XX"], "*"):
@@ -3202,7 +3196,7 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CompactResponseResponse:
+    ) -> models.CompactedResponse:
         r"""Compact a conversation
 
         Creates a compacted summary of the conversation history for a response, reducing context size while preserving key information. Returns a compacted response object.
@@ -3294,14 +3288,8 @@ class Responses(BaseSDK):
         )
 
         if utils.match_response(http_res, "200", "application/json"):
-            return models.CompactResponseResponse(
-                result=unmarshal_json_response(models.CompactedResponse, http_res),
-                headers={},
-            )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = utils.stream_to_text(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "4XX", "*"):
+            return unmarshal_json_response(models.CompactedResponse, http_res)
+        if utils.match_response(http_res, ["429", "4XX"], "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
@@ -3326,7 +3314,7 @@ class Responses(BaseSDK):
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
-    ) -> models.CompactResponseResponse:
+    ) -> models.CompactedResponse:
         r"""Compact a conversation
 
         Creates a compacted summary of the conversation history for a response, reducing context size while preserving key information. Returns a compacted response object.
@@ -3418,14 +3406,8 @@ class Responses(BaseSDK):
         )
 
         if utils.match_response(http_res, "200", "application/json"):
-            return models.CompactResponseResponse(
-                result=unmarshal_json_response(models.CompactedResponse, http_res),
-                headers={},
-            )
-        if utils.match_response(http_res, "429", "*"):
-            http_res_text = await utils.stream_to_text_async(http_res)
-            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
-        if utils.match_response(http_res, "4XX", "*"):
+            return unmarshal_json_response(models.CompactedResponse, http_res)
+        if utils.match_response(http_res, ["429", "4XX"], "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
         if utils.match_response(http_res, "5XX", "*"):
