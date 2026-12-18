@@ -14,7 +14,7 @@ export const tool$agentsRestoreAgent: ToolDefinition<typeof args> = {
   name: "agents-restore-agent",
   description: `Restore a soft-deleted agent
 
-Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.`,
+Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await agentsRestoreAgent(

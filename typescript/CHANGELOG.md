@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.73.3 — 2026-12-18
+### Other changes
+* `sdk.agentTriggers.listAgentTriggers()`: Added
+* `sdk.agentTriggers.createAgentTrigger()`: Added
+* `sdk.agentTriggers.getAgentTrigger()`: Added
+* `sdk.agentTriggers.updateAgentTrigger()`: Added
+* `sdk.agentTriggers.deleteAgentTrigger()`: Added
+* `sdk.agentTriggers.pauseAgentTrigger()`: Added
+* `sdk.agentTriggers.resumeAgentTrigger()`: Added
+* `sdk.agentTriggers.rotateAgentTriggerSecret()`: Added
+
 ## v0.73.2 — 2026-12-18
 ### Other changes
 * `sdk.auth.cluster.getOrgDefaults()`: Added

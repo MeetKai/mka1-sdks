@@ -7,6 +7,7 @@ import { AgentConnectors } from "./agentconnectors.js";
 import { AgentRuns } from "./agentruns.js";
 import { Agents } from "./agents.js";
 import { AgentSchedules } from "./agentschedules.js";
+import { AgentTriggers } from "./agenttriggers.js";
 import { AgentVersions } from "./agentversions.js";
 import { Analytics } from "./analytics.js";
 import { Audit } from "./audit.js";
@@ -86,6 +87,11 @@ export class SDK extends ClientSDK {
   private _agents?: Agents;
   get agents(): Agents {
     return (this._agents ??= new Agents(this._options));
+  }
+
+  private _agentTriggers?: AgentTriggers;
+  get agentTriggers(): AgentTriggers {
+    return (this._agentTriggers ??= new AgentTriggers(this._options));
   }
 
   private _agentConnectors?: AgentConnectors;

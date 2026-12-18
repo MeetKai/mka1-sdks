@@ -61,6 +61,14 @@ import { tool$agentsRestoreAgent } from "./tools/agentsRestoreAgent.js";
 import { tool$agentsUpdateAgent } from "./tools/agentsUpdateAgent.js";
 import { tool$agentsUpdateAgentSecret } from "./tools/agentsUpdateAgentSecret.js";
 import { tool$agentsUpdateFunctionTool } from "./tools/agentsUpdateFunctionTool.js";
+import { tool$agentTriggersCreateAgentTrigger } from "./tools/agentTriggersCreateAgentTrigger.js";
+import { tool$agentTriggersDeleteAgentTrigger } from "./tools/agentTriggersDeleteAgentTrigger.js";
+import { tool$agentTriggersGetAgentTrigger } from "./tools/agentTriggersGetAgentTrigger.js";
+import { tool$agentTriggersListAgentTriggers } from "./tools/agentTriggersListAgentTriggers.js";
+import { tool$agentTriggersPauseAgentTrigger } from "./tools/agentTriggersPauseAgentTrigger.js";
+import { tool$agentTriggersResumeAgentTrigger } from "./tools/agentTriggersResumeAgentTrigger.js";
+import { tool$agentTriggersRotateAgentTriggerSecret } from "./tools/agentTriggersRotateAgentTriggerSecret.js";
+import { tool$agentTriggersUpdateAgentTrigger } from "./tools/agentTriggersUpdateAgentTrigger.js";
 import { tool$agentVersionsGetAgentVersion } from "./tools/agentVersionsGetAgentVersion.js";
 import { tool$agentVersionsListAgentVersions } from "./tools/agentVersionsListAgentVersions.js";
 import { tool$agentVersionsRollbackAgentVersion } from "./tools/agentVersionsRollbackAgentVersion.js";
@@ -681,7 +689,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.73.2",
+    version: "0.73.3",
   });
 
   const client = new SDKCore({
@@ -781,6 +789,14 @@ export function createMCPServer(deps: {
   tool(tool$agentsGetAgentSecret);
   tool(tool$agentsUpdateAgentSecret);
   tool(tool$agentsDeleteAgentSecret);
+  tool(tool$agentTriggersListAgentTriggers);
+  tool(tool$agentTriggersCreateAgentTrigger);
+  tool(tool$agentTriggersGetAgentTrigger);
+  tool(tool$agentTriggersUpdateAgentTrigger);
+  tool(tool$agentTriggersDeleteAgentTrigger);
+  tool(tool$agentTriggersPauseAgentTrigger);
+  tool(tool$agentTriggersResumeAgentTrigger);
+  tool(tool$agentTriggersRotateAgentTriggerSecret);
   tool(tool$agentConnectorsListAgentConnectors);
   tool(tool$agentConnectorsCreateAgentConnector);
   tool(tool$agentConnectorsSetupWhatsAppAppWebhook);

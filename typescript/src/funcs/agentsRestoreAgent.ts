@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Restore a soft-deleted agent
  *
  * @remarks
- * Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.
+ * Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

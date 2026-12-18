@@ -7,6 +7,7 @@ import { AgentConnectors } from "./agentconnectors.lazy.js";
 import { AgentRuns } from "./agentruns.lazy.js";
 import { Agents } from "./agents.lazy.js";
 import { AgentSchedules } from "./agentschedules.lazy.js";
+import { AgentTriggers } from "./agenttriggers.lazy.js";
 import { AgentVersions } from "./agentversions.lazy.js";
 import { Analytics } from "./analytics.lazy.js";
 import { Audit } from "./audit.lazy.js";
@@ -86,6 +87,11 @@ export class SDK extends ClientSDK {
   private _agents?: Agents;
   get agents(): Agents {
     return (this._agents ??= new Agents(this._options));
+  }
+
+  private _agentTriggers?: AgentTriggers;
+  get agentTriggers(): AgentTriggers {
+    return (this._agentTriggers ??= new AgentTriggers(this._options));
   }
 
   private _agentConnectors?: AgentConnectors;
