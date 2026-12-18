@@ -14,7 +14,7 @@ export const tool$auditExportCase: ToolDefinition<typeof args> = {
   name: "audit-export-case",
   description: `Export one audit case
 
-One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.`,
+One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await auditExportCase(

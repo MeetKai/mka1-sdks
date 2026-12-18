@@ -7,6 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export const QueryParamFormat = {
@@ -33,13 +34,8 @@ export type ExportAuditCaseRequest = {
   xOnBehalfOf?: string | undefined;
 };
 
-/**
- * The case in the requested format.
- */
-export type ExportAuditCaseResponseBody = {};
-
 export type ExportAuditCaseResponse =
-  | ExportAuditCaseResponseBody
+  | components.AuditCaseDetail
   | string
   | string
   | string;
@@ -116,48 +112,13 @@ export function exportAuditCaseRequestFromJSON(
 }
 
 /** @internal */
-export const ExportAuditCaseResponseBody$inboundSchema: z.ZodType<
-  ExportAuditCaseResponseBody,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type ExportAuditCaseResponseBody$Outbound = {};
-
-/** @internal */
-export const ExportAuditCaseResponseBody$outboundSchema: z.ZodType<
-  ExportAuditCaseResponseBody$Outbound,
-  z.ZodTypeDef,
-  ExportAuditCaseResponseBody
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function exportAuditCaseResponseBodyToJSON(
-  exportAuditCaseResponseBody: ExportAuditCaseResponseBody,
-): string {
-  return JSON.stringify(
-    ExportAuditCaseResponseBody$outboundSchema.parse(
-      exportAuditCaseResponseBody,
-    ),
-  );
-}
-export function exportAuditCaseResponseBodyFromJSON(
-  jsonString: string,
-): SafeParseResult<ExportAuditCaseResponseBody, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => ExportAuditCaseResponseBody$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ExportAuditCaseResponseBody' from JSON`,
-  );
-}
-
-/** @internal */
 export const ExportAuditCaseResponse$inboundSchema: z.ZodType<
   ExportAuditCaseResponse,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    z.lazy(() => ExportAuditCaseResponseBody$inboundSchema),
+    components.AuditCaseDetail$inboundSchema,
     z.string(),
     z.string(),
     z.string(),
@@ -165,7 +126,7 @@ export const ExportAuditCaseResponse$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type ExportAuditCaseResponse$Outbound =
-  | ExportAuditCaseResponseBody$Outbound
+  | components.AuditCaseDetail$Outbound
   | string
   | string
   | string;
@@ -177,7 +138,7 @@ export const ExportAuditCaseResponse$outboundSchema: z.ZodType<
   ExportAuditCaseResponse
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
-    z.lazy(() => ExportAuditCaseResponseBody$outboundSchema),
+    components.AuditCaseDetail$outboundSchema,
     z.string(),
     z.string(),
     z.string(),

@@ -17,10 +17,22 @@ export type AuditCaseExportRow = {
   status?: any | undefined;
   outcome?: any | undefined;
   completeness?: any | undefined;
-  requestedModel?: any | undefined;
-  effectiveModel?: any | undefined;
-  providerId?: any | undefined;
-  servingLocation?: any | undefined;
+  /**
+   * Model name sent by the caller, which may be an alias such as auto.
+   */
+  requestedModel?: string | null | undefined;
+  /**
+   * Model that served the request after routing and fallback (resolved_model). Null when unknown.
+   */
+  effectiveModel?: string | null | undefined;
+  /**
+   * Provider key recorded for the serving model (resolved_provider). Null when unknown.
+   */
+  providerId?: string | null | undefined;
+  /**
+   * Recorded serving location (resolved_serving_location). Null when no location was reported or inferred.
+   */
+  servingLocation?: string | null | undefined;
   guardrailTriggered?: any | undefined;
   reviewRequired?: any | undefined;
   reviewReason?: any | undefined;
@@ -47,10 +59,10 @@ export const AuditCaseExportRow$inboundSchema: z.ZodType<
     status: z.any().optional(),
     outcome: z.any().optional(),
     completeness: z.any().optional(),
-    requestedModel: z.any().optional(),
-    effectiveModel: z.any().optional(),
-    providerId: z.any().optional(),
-    servingLocation: z.any().optional(),
+    requestedModel: z.nullable(z.string()).optional(),
+    effectiveModel: z.nullable(z.string()).optional(),
+    providerId: z.nullable(z.string()).optional(),
+    servingLocation: z.nullable(z.string()).optional(),
     guardrailTriggered: z.any().optional(),
     reviewRequired: z.any().optional(),
     reviewReason: z.any().optional(),
@@ -72,10 +84,10 @@ export type AuditCaseExportRow$Outbound = {
   status?: any | undefined;
   outcome?: any | undefined;
   completeness?: any | undefined;
-  requestedModel?: any | undefined;
-  effectiveModel?: any | undefined;
-  providerId?: any | undefined;
-  servingLocation?: any | undefined;
+  requestedModel?: string | null | undefined;
+  effectiveModel?: string | null | undefined;
+  providerId?: string | null | undefined;
+  servingLocation?: string | null | undefined;
   guardrailTriggered?: any | undefined;
   reviewRequired?: any | undefined;
   reviewReason?: any | undefined;
@@ -102,10 +114,10 @@ export const AuditCaseExportRow$outboundSchema: z.ZodType<
     status: z.any().optional(),
     outcome: z.any().optional(),
     completeness: z.any().optional(),
-    requestedModel: z.any().optional(),
-    effectiveModel: z.any().optional(),
-    providerId: z.any().optional(),
-    servingLocation: z.any().optional(),
+    requestedModel: z.nullable(z.string()).optional(),
+    effectiveModel: z.nullable(z.string()).optional(),
+    providerId: z.nullable(z.string()).optional(),
+    servingLocation: z.nullable(z.string()).optional(),
     guardrailTriggered: z.any().optional(),
     reviewRequired: z.any().optional(),
     reviewReason: z.any().optional(),

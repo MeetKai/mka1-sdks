@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.72.0 — 2026-12-18
+### ⚠️ Breaking changes
+* `sdk.audit.exportCases()`: `response.[]` Changed
+### Other changes
+* `sdk.audit.exportCase()`: `response` Changed
+
 ## v0.71.4 — 2026-12-17
 ### Other changes
 * `sdk.agents.createAgent()`: `error.status[422]` Added

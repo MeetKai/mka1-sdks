@@ -58,7 +58,7 @@ export { ExportCaseAcceptEnum } from "../funcs/auditExportCase.js";
  * Export one audit case
  *
  * @remarks
- * One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+ * One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
  */
 export function useAuditExportCase(
   request: operations.ExportAuditCaseRequest,
@@ -82,7 +82,7 @@ export function useAuditExportCase(
  * Export one audit case
  *
  * @remarks
- * One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+ * One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
  */
 export function useAuditExportCaseSuspense(
   request: operations.ExportAuditCaseRequest,

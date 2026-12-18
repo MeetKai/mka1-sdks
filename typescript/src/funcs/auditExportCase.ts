@@ -36,7 +36,7 @@ export enum ExportCaseAcceptEnum {
  * Export one audit case
  *
  * @remarks
- * One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+ * One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
