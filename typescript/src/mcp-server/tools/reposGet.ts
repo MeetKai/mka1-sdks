@@ -14,8 +14,8 @@ export const tool$reposGet: ToolDefinition<typeof args> = {
   name: "repos-get",
   description: `Get a repository
 
-Reads a single repository after the org+role access check (org
-owner/admin of the repository's org only).
+Reads a single repository. The caller must be allowed to read it: its
+creator or an admin of its org.
 `,
   args,
   tool: async (client, args, ctx) => {

@@ -14,8 +14,8 @@ export const tool$reposDelete: ToolDefinition<typeof args> = {
   name: "repos-delete",
   description: `Delete a repository
 
-Removes a repository; org owner/admin only. The deletion is
-authoritative; the contents are cleaned up best-effort.
+Removes a repository. The caller must be allowed to manage it. The
+deletion is authoritative; the contents are cleaned up best-effort.
 `,
   args,
   tool: async (client, args, ctx) => {

@@ -30,8 +30,8 @@ import { Result } from "../types/fp.js";
  * Get a repository
  *
  * @remarks
- * Reads a single repository after the org+role access check (org
- * owner/admin of the repository's org only).
+ * Reads a single repository. The caller must be allowed to read it: its
+ * creator or an admin of its org.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -191,6 +191,7 @@ async function $do(
   >(
     M.json(200, components.Repo$inboundSchema),
     M.jsonErr([401, 403, 404], errors.RepoError$inboundSchema),
+    M.jsonErr(503, errors.RepoError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

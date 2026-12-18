@@ -64,8 +64,8 @@ export class Repos extends ClientSDK {
    * Delete a repository
    *
    * @remarks
-   * Removes a repository; org owner/admin only. The deletion is
-   * authoritative; the contents are cleaned up best-effort.
+   * Removes a repository. The caller must be allowed to manage it. The
+   * deletion is authoritative; the contents are cleaned up best-effort.
    */
   async delete(
     request: operations.DeleteRepoRequest,
@@ -82,8 +82,8 @@ export class Repos extends ClientSDK {
    * Get a repository
    *
    * @remarks
-   * Reads a single repository after the org+role access check (org
-   * owner/admin of the repository's org only).
+   * Reads a single repository. The caller must be allowed to read it: its
+   * creator or an admin of its org.
    */
   async get(
     request: operations.GetRepoRequest,
@@ -100,9 +100,10 @@ export class Repos extends ClientSDK {
    * Update a repository's labels
    *
    * @remarks
-   * Applies a label-only update (name/description/kind); org owner/admin
-   * only. The repository id is stable, so a rename touches no contents.
-   * Omitted fields are left unchanged.
+   * Applies a label-only update (name/description/kind). The caller must
+   * be allowed to write to the repository, and to manage it when the
+   * update changes `name`. The repository id is stable, so a rename
+   * touches no contents. Omitted fields are left unchanged.
    *
    * `kind` is the ONE way a repository's kind changes after creation (the
    * protocol planes never change it): it types a legacy `kind: null`

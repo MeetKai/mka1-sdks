@@ -50,9 +50,10 @@ export type ReposUpdateMutationError =
  * Update a repository's labels
  *
  * @remarks
- * Applies a label-only update (name/description/kind); org owner/admin
- * only. The repository id is stable, so a rename touches no contents.
- * Omitted fields are left unchanged.
+ * Applies a label-only update (name/description/kind). The caller must
+ * be allowed to write to the repository, and to manage it when the
+ * update changes `name`. The repository id is stable, so a rename
+ * touches no contents. Omitted fields are left unchanged.
  *
  * `kind` is the ONE way a repository's kind changes after creation (the
  * protocol planes never change it): it types a legacy `kind: null`

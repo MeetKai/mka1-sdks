@@ -30,8 +30,8 @@ import { Result } from "../types/fp.js";
  * Delete a repository
  *
  * @remarks
- * Removes a repository; org owner/admin only. The deletion is
- * authoritative; the contents are cleaned up best-effort.
+ * Removes a repository. The caller must be allowed to manage it. The
+ * deletion is authoritative; the contents are cleaned up best-effort.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
@@ -191,7 +191,7 @@ async function $do(
   >(
     M.nil(204, z.void()),
     M.jsonErr([401, 403, 404], errors.RepoError$inboundSchema),
-    M.jsonErr(500, errors.RepoError$inboundSchema),
+    M.jsonErr([500, 503], errors.RepoError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

@@ -17,8 +17,7 @@ export const tool$reposTagsList: ToolDefinition<typeof args> = {
 Lists the container-image tags a repository holds, newest-moved first,
 each with the manifest it points at, the manifest's media type, the
 image's declared size and when the tag last moved. The same access
-check as reading the repository (org owner/admin; \`read:repos\` for a
-key).
+check as reading the repository (\`read:repos\` for a key).
 
 It is a fact about what the repository HOLDS, not about its \`kind\`:
 a \`model\` lists \`[]\`, and a legacy \`kind: null\` repository that still

@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.73.4 — 2026-12-18
+### Other changes
+* `sdk.repos.delete()`: `error.status[503]` Added
+* `sdk.repos.get()`: `error.status[503]` Added
+* `sdk.repos.update()`: `error.status[503]` Added
+* `sdk.repos.tags.list()`: `error.status[503]` Added
+* `sdk.repos.tags.delete()`: `error.status[503]` Added
+
 ## v0.73.3 — 2026-12-18
 ### Other changes
 * `sdk.agentTriggers.listAgentTriggers()`: Added

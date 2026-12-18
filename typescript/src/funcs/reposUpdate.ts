@@ -30,9 +30,10 @@ import { Result } from "../types/fp.js";
  * Update a repository's labels
  *
  * @remarks
- * Applies a label-only update (name/description/kind); org owner/admin
- * only. The repository id is stable, so a rename touches no contents.
- * Omitted fields are left unchanged.
+ * Applies a label-only update (name/description/kind). The caller must
+ * be allowed to write to the repository, and to manage it when the
+ * update changes `name`. The repository id is stable, so a rename
+ * touches no contents. Omitted fields are left unchanged.
  *
  * `kind` is the ONE way a repository's kind changes after creation (the
  * protocol planes never change it): it types a legacy `kind: null`
@@ -205,7 +206,7 @@ async function $do(
   >(
     M.json(200, components.Repo$inboundSchema),
     M.jsonErr([400, 401, 403, 404, 409], errors.RepoError$inboundSchema),
-    M.jsonErr(500, errors.RepoError$inboundSchema),
+    M.jsonErr([500, 503], errors.RepoError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

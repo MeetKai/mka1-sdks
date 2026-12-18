@@ -30,7 +30,8 @@ import { Result } from "../types/fp.js";
  * Delete an image tag
  *
  * @remarks
- * Removes one tag; org owner/admin only (`write:repos` for a key). The
+ * Removes one tag. The caller must be allowed to write to the
+ * repository (and hold `write:repos`, for a key). The
  * same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:
  * the name goes and the image stays, reachable by digest and by any
  * other tag that names it.
@@ -206,7 +207,7 @@ async function $do(
   >(
     M.nil(204, z.void()),
     M.jsonErr([401, 403, 404], errors.RepoError$inboundSchema),
-    M.jsonErr(500, errors.RepoError$inboundSchema),
+    M.jsonErr([500, 503], errors.RepoError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

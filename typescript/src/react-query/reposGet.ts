@@ -56,8 +56,8 @@ export type ReposGetQueryError =
  * Get a repository
  *
  * @remarks
- * Reads a single repository after the org+role access check (org
- * owner/admin of the repository's org only).
+ * Reads a single repository. The caller must be allowed to read it: its
+ * creator or an admin of its org.
  */
 export function useReposGet(
   request: operations.GetRepoRequest,
@@ -78,8 +78,8 @@ export function useReposGet(
  * Get a repository
  *
  * @remarks
- * Reads a single repository after the org+role access check (org
- * owner/admin of the repository's org only).
+ * Reads a single repository. The caller must be allowed to read it: its
+ * creator or an admin of its org.
  */
 export function useReposGetSuspense(
   request: operations.GetRepoRequest,

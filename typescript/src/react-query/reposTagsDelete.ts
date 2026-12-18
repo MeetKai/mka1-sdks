@@ -49,7 +49,8 @@ export type ReposTagsDeleteMutationError =
  * Delete an image tag
  *
  * @remarks
- * Removes one tag; org owner/admin only (`write:repos` for a key). The
+ * Removes one tag. The caller must be allowed to write to the
+ * repository (and hold `write:repos`, for a key). The
  * same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:
  * the name goes and the image stays, reachable by digest and by any
  * other tag that names it.

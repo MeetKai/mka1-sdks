@@ -49,8 +49,8 @@ export type ReposDeleteMutationError =
  * Delete a repository
  *
  * @remarks
- * Removes a repository; org owner/admin only. The deletion is
- * authoritative; the contents are cleaned up best-effort.
+ * Removes a repository. The caller must be allowed to manage it. The
+ * deletion is authoritative; the contents are cleaned up best-effort.
  */
 export function useReposDeleteMutation(
   options?: MutationHookOptions<
