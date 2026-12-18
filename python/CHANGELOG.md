@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.29.1 — 2026-12-18
+### Other changes
+* `sdk.auth.cluster.get_org_defaults()`: Added
+* `sdk.auth.cluster.update_org_defaults()`: Added
+
 ## v0.29.0 — 2026-12-18
 No SDK method changes.
 

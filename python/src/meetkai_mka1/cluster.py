@@ -27,7 +27,7 @@ class Cluster(BaseSDK):
     ) -> models.CreateClusterInviteResponse:
         r"""Create a cluster invitation
 
-        Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
+        Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -173,7 +173,7 @@ class Cluster(BaseSDK):
     ) -> models.CreateClusterInviteResponse:
         r"""Create a cluster invitation
 
-        Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
+        Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -603,7 +603,7 @@ class Cluster(BaseSDK):
         :param seed_quota: API request quota to apply when the invitation is accepted. All fields are required when seedQuota is supplied. Enabling requires non-null period and max; when disabled, period and max must either both be null or both be valid.
         :param seed_compute: Compute policy to apply when the invitation is accepted. All fields are required when seedCompute is supplied. A null limit is unlimited and zero blocks new resources.
         :param seed_budget: Cluster-owned organization spend limit applied before invitation acceptance commits. Uses the cluster pricing currency and blocks new requests at 100% of the limit. All fields are required when supplied. Enabling requires a positive finite limit and non-null period; when disabled, period and limit must both be null or both be valid. Existing budgeting outage and in-flight-request behavior still applies.
-        :param seed_token_quota: Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. Missing policies are disabled. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
+        :param seed_token_quota: Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. A policy left out when an invitation is created takes the cluster default for new organizations. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
         :param seed_guardrails: Whether the organization is enrolled in the gateway's cluster default guardrails when the invitation is accepted. Defaults to enabled. The enrollment is applied before acceptance commits; if it fails, no organization is created and the invitation stays claimable. The cluster default's rules and cluster-wide switch are managed in the gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -796,7 +796,7 @@ class Cluster(BaseSDK):
         :param seed_quota: API request quota to apply when the invitation is accepted. All fields are required when seedQuota is supplied. Enabling requires non-null period and max; when disabled, period and max must either both be null or both be valid.
         :param seed_compute: Compute policy to apply when the invitation is accepted. All fields are required when seedCompute is supplied. A null limit is unlimited and zero blocks new resources.
         :param seed_budget: Cluster-owned organization spend limit applied before invitation acceptance commits. Uses the cluster pricing currency and blocks new requests at 100% of the limit. All fields are required when supplied. Enabling requires a positive finite limit and non-null period; when disabled, period and limit must both be null or both be valid. Existing budgeting outage and in-flight-request behavior still applies.
-        :param seed_token_quota: Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. Missing policies are disabled. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
+        :param seed_token_quota: Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. A policy left out when an invitation is created takes the cluster default for new organizations. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
         :param seed_guardrails: Whether the organization is enrolled in the gateway's cluster default guardrails when the invitation is accepted. Defaults to enabled. The enrollment is applied before acceptance commits; if it fails, no organization is created and the invitation stays claimable. The cluster default's rules and cluster-wide switch are managed in the gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1198,6 +1198,608 @@ class Cluster(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def get_org_defaults(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetClusterOrgDefaultsResponse:
+        r"""Get the default limits for new organizations
+
+        Returns the request quota, token quota and spend limit a new organization starts with. Requires read:cluster. A cluster that never set a default returns that policy disabled, with updatedAt null.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetClusterOrgDefaultsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/authentication/admin/cluster/org-defaults",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getClusterOrgDefaults",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Cluster Admin"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.GetClusterOrgDefaultsResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsBadRequestErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsUnauthorizedErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsForbiddenErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsNotFoundErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsConflictErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsGoneErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsTooManyRequestsErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_org_defaults_async(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetClusterOrgDefaultsResponse:
+        r"""Get the default limits for new organizations
+
+        Returns the request quota, token quota and spend limit a new organization starts with. Requires read:cluster. A cluster that never set a default returns that policy disabled, with updatedAt null.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetClusterOrgDefaultsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/authentication/admin/cluster/org-defaults",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getClusterOrgDefaults",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Cluster Admin"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.GetClusterOrgDefaultsResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsBadRequestErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsUnauthorizedErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsForbiddenErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsNotFoundErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsConflictErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsGoneErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetClusterOrgDefaultsTooManyRequestsErrorData, http_res
+            )
+            raise errors.GetClusterOrgDefaultsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_org_defaults(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        seed_quota: Optional[
+            Union[models.ClusterInviteSeedQuota, models.ClusterInviteSeedQuotaTypedDict]
+        ] = None,
+        seed_token_quota: Optional[
+            Union[
+                models.ClusterInviteSeedTokenQuota,
+                models.ClusterInviteSeedTokenQuotaTypedDict,
+            ]
+        ] = None,
+        seed_budget: Optional[
+            Union[
+                models.ClusterInviteSeedBudget, models.ClusterInviteSeedBudgetTypedDict
+            ]
+        ] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateClusterOrgDefaultsResponse:
+        r"""Set the default limits for new organizations
+
+        Sets the request quota, token quota and spend limit a new organization starts with. Requires write:cluster. A cluster invitation created without seedQuota, seedTokenQuota or seedBudget takes the default for it, and an organization created with the create-organization endpoint takes all three. A policy set on the invitation wins, also when it is disabled. Existing organizations and invitations that already exist do not change.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param seed_quota: API request quota to apply when the invitation is accepted. All fields are required when seedQuota is supplied. Enabling requires non-null period and max; when disabled, period and max must either both be null or both be valid.
+        :param seed_token_quota: Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. A policy left out when an invitation is created takes the cluster default for new organizations. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
+        :param seed_budget: Cluster-owned organization spend limit applied before invitation acceptance commits. Uses the cluster pricing currency and blocks new requests at 100% of the limit. All fields are required when supplied. Enabling requires a positive finite limit and non-null period; when disabled, period and limit must both be null or both be valid. Existing budgeting outage and in-flight-request behavior still applies.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateClusterOrgDefaultsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.UpdateClusterOrgDefaultsRequestBody(
+                seed_quota=utils.get_pydantic_model(
+                    seed_quota, Optional[models.ClusterInviteSeedQuota]
+                ),
+                seed_token_quota=utils.get_pydantic_model(
+                    seed_token_quota, Optional[models.ClusterInviteSeedTokenQuota]
+                ),
+                seed_budget=utils.get_pydantic_model(
+                    seed_budget, Optional[models.ClusterInviteSeedBudget]
+                ),
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/api/v1/authentication/admin/cluster/org-defaults",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.UpdateClusterOrgDefaultsRequestBody,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateClusterOrgDefaults",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Cluster Admin"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.UpdateClusterOrgDefaultsResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsBadRequestErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsUnauthorizedErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsForbiddenErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsNotFoundErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsConflictErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsGoneErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsTooManyRequestsErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_org_defaults_async(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        seed_quota: Optional[
+            Union[models.ClusterInviteSeedQuota, models.ClusterInviteSeedQuotaTypedDict]
+        ] = None,
+        seed_token_quota: Optional[
+            Union[
+                models.ClusterInviteSeedTokenQuota,
+                models.ClusterInviteSeedTokenQuotaTypedDict,
+            ]
+        ] = None,
+        seed_budget: Optional[
+            Union[
+                models.ClusterInviteSeedBudget, models.ClusterInviteSeedBudgetTypedDict
+            ]
+        ] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateClusterOrgDefaultsResponse:
+        r"""Set the default limits for new organizations
+
+        Sets the request quota, token quota and spend limit a new organization starts with. Requires write:cluster. A cluster invitation created without seedQuota, seedTokenQuota or seedBudget takes the default for it, and an organization created with the create-organization endpoint takes all three. A policy set on the invitation wins, also when it is disabled. Existing organizations and invitations that already exist do not change.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param seed_quota: API request quota to apply when the invitation is accepted. All fields are required when seedQuota is supplied. Enabling requires non-null period and max; when disabled, period and max must either both be null or both be valid.
+        :param seed_token_quota: Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. A policy left out when an invitation is created takes the cluster default for new organizations. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
+        :param seed_budget: Cluster-owned organization spend limit applied before invitation acceptance commits. Uses the cluster pricing currency and blocks new requests at 100% of the limit. All fields are required when supplied. Enabling requires a positive finite limit and non-null period; when disabled, period and limit must both be null or both be valid. Existing budgeting outage and in-flight-request behavior still applies.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateClusterOrgDefaultsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.UpdateClusterOrgDefaultsRequestBody(
+                seed_quota=utils.get_pydantic_model(
+                    seed_quota, Optional[models.ClusterInviteSeedQuota]
+                ),
+                seed_token_quota=utils.get_pydantic_model(
+                    seed_token_quota, Optional[models.ClusterInviteSeedTokenQuota]
+                ),
+                seed_budget=utils.get_pydantic_model(
+                    seed_budget, Optional[models.ClusterInviteSeedBudget]
+                ),
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/api/v1/authentication/admin/cluster/org-defaults",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.UpdateClusterOrgDefaultsRequestBody,
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateClusterOrgDefaults",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Cluster Admin"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.UpdateClusterOrgDefaultsResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsBadRequestErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsUnauthorizedErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsForbiddenErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsNotFoundErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsConflictErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsGoneErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateClusterOrgDefaultsTooManyRequestsErrorData, http_res
+            )
+            raise errors.UpdateClusterOrgDefaultsTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def create_org(
         self,
         *,
@@ -1214,7 +1816,7 @@ class Cluster(BaseSDK):
     ) -> models.CreateClusterOrgResponse:
         r"""Create an empty organization
 
-        Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants and the cluster default guardrails; guardrails must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
+        Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants, the cluster default guardrails and the cluster default limits for new organizations (request quota, token quota and spend limit); guardrails and limits must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
 
         :param security:
         :param org_name: Required organization name. No owner or user is created.
@@ -1362,7 +1964,7 @@ class Cluster(BaseSDK):
     ) -> models.CreateClusterOrgResponse:
         r"""Create an empty organization
 
-        Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants and the cluster default guardrails; guardrails must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
+        Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants, the cluster default guardrails and the cluster default limits for new organizations (request quota, token quota and spend limit); guardrails and limits must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
 
         :param security:
         :param org_name: Required organization name. No owner or user is created.

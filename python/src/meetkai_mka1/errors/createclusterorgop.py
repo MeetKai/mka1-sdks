@@ -14,7 +14,7 @@ class CreateClusterOrgServiceUnavailableErrorData(BaseModel):
 
 @dataclass(unsafe_hash=True)
 class CreateClusterOrgServiceUnavailableError(SDKError):
-    r"""Default guardrails could not be confirmed; no organization was created"""
+    r"""Default guardrails or default limits could not be confirmed; no organization was created"""
 
     data: CreateClusterOrgServiceUnavailableErrorData = field(hash=False)
 

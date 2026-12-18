@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.31.2 — 2026-12-18
+### Other changes
+* `Sdk.Auth.Cluster.GetOrgDefaults()`: Added
+* `Sdk.Auth.Cluster.UpdateOrgDefaults()`: Added
+
 ## v0.31.1 — 2026-12-18
 No SDK method changes.
 

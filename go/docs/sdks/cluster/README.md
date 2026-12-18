@@ -8,6 +8,8 @@
 * [ListInvites](#listinvites) - List cluster invitations
 * [UpdateInvite](#updateinvite) - Update a pending cluster invitation
 * [RevokeInvite](#revokeinvite) - Revoke a cluster invitation
+* [GetOrgDefaults](#getorgdefaults) - Get the default limits for new organizations
+* [UpdateOrgDefaults](#updateorgdefaults) - Set the default limits for new organizations
 * [CreateOrg](#createorg) - Create an empty organization
 * [ListOrgs](#listorgs) - List all organizations
 * [GetOrg](#getorg) - Get an organization
@@ -33,7 +35,7 @@
 
 ## CreateInvite
 
-Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
+Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.
 
 ### Example Usage
 
@@ -268,9 +270,127 @@ func main() {
 | apierrors.RevokeClusterInviteTooManyRequestsError | 429                                               | application/json                                  |
 | apierrors.APIError                                | 4XX, 5XX                                          | \*/\*                                             |
 
+## GetOrgDefaults
+
+Returns the request quota, token quota and spend limit a new organization starts with. Requires read:cluster. A cluster that never set a default returns that policy disabled, with updatedAt null.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getClusterOrgDefaults" method="get" path="/api/v1/authentication/admin/cluster/org-defaults" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Auth.Cluster.GetOrgDefaults(ctx, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.GetClusterOrgDefaultsResponse](../../models/operations/getclusterorgdefaultsresponse.md), error**
+
+### Errors
+
+| Error Type                                          | Status Code                                         | Content Type                                        |
+| --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| apierrors.GetClusterOrgDefaultsBadRequestError      | 400                                                 | application/json                                    |
+| apierrors.GetClusterOrgDefaultsUnauthorizedError    | 401                                                 | application/json                                    |
+| apierrors.GetClusterOrgDefaultsForbiddenError       | 403                                                 | application/json                                    |
+| apierrors.GetClusterOrgDefaultsNotFoundError        | 404                                                 | application/json                                    |
+| apierrors.GetClusterOrgDefaultsConflictError        | 409                                                 | application/json                                    |
+| apierrors.GetClusterOrgDefaultsGoneError            | 410                                                 | application/json                                    |
+| apierrors.GetClusterOrgDefaultsTooManyRequestsError | 429                                                 | application/json                                    |
+| apierrors.APIError                                  | 4XX, 5XX                                            | \*/\*                                               |
+
+## UpdateOrgDefaults
+
+Sets the request quota, token quota and spend limit a new organization starts with. Requires write:cluster. A cluster invitation created without seedQuota, seedTokenQuota or seedBudget takes the default for it, and an organization created with the create-organization endpoint takes all three. A policy set on the invitation wins, also when it is disabled. Existing organizations and invitations that already exist do not change.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateClusterOrgDefaults" method="patch" path="/api/v1/authentication/admin/cluster/org-defaults" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Auth.Cluster.UpdateOrgDefaults(ctx, operations.UpdateClusterOrgDefaultsRequestBody{}, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                        | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                            | :heavy_check_mark:                                                                                               | The context to use for the request.                                                                              |
+| `body`                                                                                                           | [operations.UpdateClusterOrgDefaultsRequestBody](../../models/operations/updateclusterorgdefaultsrequestbody.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
+| `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
+| `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
+
+### Response
+
+**[*operations.UpdateClusterOrgDefaultsResponse](../../models/operations/updateclusterorgdefaultsresponse.md), error**
+
+### Errors
+
+| Error Type                                             | Status Code                                            | Content Type                                           |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| apierrors.UpdateClusterOrgDefaultsBadRequestError      | 400                                                    | application/json                                       |
+| apierrors.UpdateClusterOrgDefaultsUnauthorizedError    | 401                                                    | application/json                                       |
+| apierrors.UpdateClusterOrgDefaultsForbiddenError       | 403                                                    | application/json                                       |
+| apierrors.UpdateClusterOrgDefaultsNotFoundError        | 404                                                    | application/json                                       |
+| apierrors.UpdateClusterOrgDefaultsConflictError        | 409                                                    | application/json                                       |
+| apierrors.UpdateClusterOrgDefaultsGoneError            | 410                                                    | application/json                                       |
+| apierrors.UpdateClusterOrgDefaultsTooManyRequestsError | 429                                                    | application/json                                       |
+| apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
+
 ## CreateOrg
 
-Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants and the cluster default guardrails; guardrails must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
+Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants, the cluster default guardrails and the cluster default limits for new organizations (request quota, token quota and spend limit); guardrails and limits must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
 
 ### Example Usage
 

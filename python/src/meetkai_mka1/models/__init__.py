@@ -892,6 +892,7 @@ if TYPE_CHECKING:
         ClusterInviteSeedTokenQuotaPeriod,
         ClusterInviteSeedTokenQuotaTypedDict,
     )
+    from .clusterorgdefaults import ClusterOrgDefaults, ClusterOrgDefaultsTypedDict
     from .codeinterpretercontainerauto import (
         CodeInterpreterContainerAuto,
         CodeInterpreterContainerAutoMemoryLimit,
@@ -3429,6 +3430,12 @@ if TYPE_CHECKING:
         GetClusterInviteInfoRequestTypedDict,
         GetClusterInviteInfoResponse,
         GetClusterInviteInfoResponseTypedDict,
+    )
+    from .getclusterorgdefaultsop import (
+        GetClusterOrgDefaultsRequest,
+        GetClusterOrgDefaultsRequestTypedDict,
+        GetClusterOrgDefaultsResponse,
+        GetClusterOrgDefaultsResponseTypedDict,
     )
     from .getclusterorgop import (
         GetClusterOrgRequest,
@@ -8393,6 +8400,14 @@ if TYPE_CHECKING:
         UpdateClusterInviteResponse,
         UpdateClusterInviteResponseTypedDict,
     )
+    from .updateclusterorgdefaultsop import (
+        UpdateClusterOrgDefaultsRequest,
+        UpdateClusterOrgDefaultsRequestBody,
+        UpdateClusterOrgDefaultsRequestBodyTypedDict,
+        UpdateClusterOrgDefaultsRequestTypedDict,
+        UpdateClusterOrgDefaultsResponse,
+        UpdateClusterOrgDefaultsResponseTypedDict,
+    )
     from .updatecompletionfeedbackop import (
         UpdateCompletionFeedbackRating,
         UpdateCompletionFeedbackRequest,
@@ -9819,6 +9834,8 @@ __all__ = [
     "ClusterInviteSeedTokenQuota",
     "ClusterInviteSeedTokenQuotaPeriod",
     "ClusterInviteSeedTokenQuotaTypedDict",
+    "ClusterOrgDefaults",
+    "ClusterOrgDefaultsTypedDict",
     "Code",
     "CodeInterpreterContainerAuto",
     "CodeInterpreterContainerAutoMemoryLimit",
@@ -11660,6 +11677,10 @@ __all__ = [
     "GetClusterInviteInfoRequestTypedDict",
     "GetClusterInviteInfoResponse",
     "GetClusterInviteInfoResponseTypedDict",
+    "GetClusterOrgDefaultsRequest",
+    "GetClusterOrgDefaultsRequestTypedDict",
+    "GetClusterOrgDefaultsResponse",
+    "GetClusterOrgDefaultsResponseTypedDict",
     "GetClusterOrgRequest",
     "GetClusterOrgRequestTypedDict",
     "GetClusterOrgResponse",
@@ -15508,6 +15529,12 @@ __all__ = [
     "UpdateClusterInviteRequestTypedDict",
     "UpdateClusterInviteResponse",
     "UpdateClusterInviteResponseTypedDict",
+    "UpdateClusterOrgDefaultsRequest",
+    "UpdateClusterOrgDefaultsRequestBody",
+    "UpdateClusterOrgDefaultsRequestBodyTypedDict",
+    "UpdateClusterOrgDefaultsRequestTypedDict",
+    "UpdateClusterOrgDefaultsResponse",
+    "UpdateClusterOrgDefaultsResponseTypedDict",
     "UpdateCompletionFeedbackRating",
     "UpdateCompletionFeedbackRequest",
     "UpdateCompletionFeedbackRequestBody",
@@ -16726,6 +16753,8 @@ _dynamic_imports: dict[str, str] = {
     "ClusterInviteSeedTokenQuota": ".clusterinviteseedtokenquota",
     "ClusterInviteSeedTokenQuotaPeriod": ".clusterinviteseedtokenquota",
     "ClusterInviteSeedTokenQuotaTypedDict": ".clusterinviteseedtokenquota",
+    "ClusterOrgDefaults": ".clusterorgdefaults",
+    "ClusterOrgDefaultsTypedDict": ".clusterorgdefaults",
     "CodeInterpreterContainerAuto": ".codeinterpretercontainerauto",
     "CodeInterpreterContainerAutoMemoryLimit": ".codeinterpretercontainerauto",
     "CodeInterpreterContainerAutoTypedDict": ".codeinterpretercontainerauto",
@@ -18613,6 +18642,10 @@ _dynamic_imports: dict[str, str] = {
     "GetClusterInviteInfoRequestTypedDict": ".getclusterinviteinfoop",
     "GetClusterInviteInfoResponse": ".getclusterinviteinfoop",
     "GetClusterInviteInfoResponseTypedDict": ".getclusterinviteinfoop",
+    "GetClusterOrgDefaultsRequest": ".getclusterorgdefaultsop",
+    "GetClusterOrgDefaultsRequestTypedDict": ".getclusterorgdefaultsop",
+    "GetClusterOrgDefaultsResponse": ".getclusterorgdefaultsop",
+    "GetClusterOrgDefaultsResponseTypedDict": ".getclusterorgdefaultsop",
     "GetClusterOrgRequest": ".getclusterorgop",
     "GetClusterOrgRequestTypedDict": ".getclusterorgop",
     "GetClusterOrgResponse": ".getclusterorgop",
@@ -22401,6 +22434,12 @@ _dynamic_imports: dict[str, str] = {
     "UpdateClusterInviteRequestTypedDict": ".updateclusterinviteop",
     "UpdateClusterInviteResponse": ".updateclusterinviteop",
     "UpdateClusterInviteResponseTypedDict": ".updateclusterinviteop",
+    "UpdateClusterOrgDefaultsRequest": ".updateclusterorgdefaultsop",
+    "UpdateClusterOrgDefaultsRequestBody": ".updateclusterorgdefaultsop",
+    "UpdateClusterOrgDefaultsRequestBodyTypedDict": ".updateclusterorgdefaultsop",
+    "UpdateClusterOrgDefaultsRequestTypedDict": ".updateclusterorgdefaultsop",
+    "UpdateClusterOrgDefaultsResponse": ".updateclusterorgdefaultsop",
+    "UpdateClusterOrgDefaultsResponseTypedDict": ".updateclusterorgdefaultsop",
     "UpdateCompletionFeedbackRating": ".updatecompletionfeedbackop",
     "UpdateCompletionFeedbackRequest": ".updatecompletionfeedbackop",
     "UpdateCompletionFeedbackRequestBody": ".updatecompletionfeedbackop",

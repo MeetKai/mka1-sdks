@@ -293,6 +293,8 @@ func main() {
 * [ListInvites](docs/sdks/cluster/README.md#listinvites) - List cluster invitations
 * [UpdateInvite](docs/sdks/cluster/README.md#updateinvite) - Update a pending cluster invitation
 * [RevokeInvite](docs/sdks/cluster/README.md#revokeinvite) - Revoke a cluster invitation
+* [GetOrgDefaults](docs/sdks/cluster/README.md#getorgdefaults) - Get the default limits for new organizations
+* [UpdateOrgDefaults](docs/sdks/cluster/README.md#updateorgdefaults) - Set the default limits for new organizations
 * [CreateOrg](docs/sdks/cluster/README.md#createorg) - Create an empty organization
 * [ListOrgs](docs/sdks/cluster/README.md#listorgs) - List all organizations
 * [GetOrg](docs/sdks/cluster/README.md#getorg) - Get an organization

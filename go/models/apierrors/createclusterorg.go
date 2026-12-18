@@ -8,7 +8,7 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
-// CreateClusterOrgServiceUnavailableError - Default guardrails could not be confirmed; no organization was created
+// CreateClusterOrgServiceUnavailableError - Default guardrails or default limits could not be confirmed; no organization was created
 type CreateClusterOrgServiceUnavailableError struct {
 	Message  string                  `json:"message"`
 	HTTPMeta components.HTTPMetadata `json:"-"`

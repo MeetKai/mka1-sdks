@@ -25,7 +25,7 @@ namespace MeetKai.MKA1.Types.Errors
     }
 
     /// <summary>
-    /// Default guardrails could not be confirmed; no organization was created.
+    /// Default guardrails or default limits could not be confirmed; no organization was created.
     /// </summary>
     public class CreateClusterOrgServiceUnavailableException : SDKException
     {

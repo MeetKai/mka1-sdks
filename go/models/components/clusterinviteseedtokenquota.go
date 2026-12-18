@@ -34,7 +34,7 @@ func (e *ClusterInviteSeedTokenQuotaPeriod) IsExact() bool {
 	return false
 }
 
-// ClusterInviteSeedTokenQuota - Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. Missing policies are disabled. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
+// ClusterInviteSeedTokenQuota - Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. A policy left out when an invitation is created takes the cluster default for new organizations. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
 type ClusterInviteSeedTokenQuota struct {
 	Enabled bool                               `json:"enabled"`
 	Period  *ClusterInviteSeedTokenQuotaPeriod `json:"period"`

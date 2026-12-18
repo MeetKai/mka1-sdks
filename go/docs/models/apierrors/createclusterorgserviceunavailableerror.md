@@ -1,6 +1,6 @@
 # CreateClusterOrgServiceUnavailableError
 
-Default guardrails could not be confirmed; no organization was created
+Default guardrails or default limits could not be confirmed; no organization was created
 
 
 ## Fields

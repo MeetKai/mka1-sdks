@@ -1,0 +1,10 @@
+# UpdateClusterOrgDefaultsResponseBody
+
+Defaults updated
+
+
+## Fields
+
+| Field                                                                                                                                                           | Type                                                                                                                                                            | Required                                                                                                                                                        | Description                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Defaults`                                                                                                                                                      | [components.ClusterOrgDefaults](../../models/components/clusterorgdefaults.md)                                                                                  | :heavy_check_mark:                                                                                                                                              | The request quota, token quota and spend limit a new organization starts with when its invitation does not set them. A default nobody set is returned disabled. |
