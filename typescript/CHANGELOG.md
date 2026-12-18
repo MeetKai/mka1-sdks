@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.73.1 — 2026-12-18
+No SDK method changes.
+
 ## v0.73.0 — 2026-12-18
 ### ⚠️ Breaking changes
 * `sdk.auth.apiKeys.exchangeToken()`: `error` Changed
