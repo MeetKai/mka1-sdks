@@ -27,10 +27,10 @@ import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
 
 /**
- * Exchange API key for a JWT token
+ * Exchange API key for a JWT token (legacy)
  *
  * @remarks
- * Exchange an API key for a JWT token
+ * This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  *

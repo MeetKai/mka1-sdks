@@ -4,12 +4,18 @@
 
 import { ClientSDK } from "../lib/sdks.js";
 import { OrgExports } from "./orgexports.lazy.js";
+import { OrgPurges } from "./orgpurges.lazy.js";
 import { PrivacyRequests } from "./privacyrequests.lazy.js";
 
 export class Gdpr extends ClientSDK {
   private _orgExports?: OrgExports;
   get orgExports(): OrgExports {
     return (this._orgExports ??= new OrgExports(this._options));
+  }
+
+  private _orgPurges?: OrgPurges;
+  get orgPurges(): OrgPurges {
+    return (this._orgPurges ??= new OrgPurges(this._options));
   }
 
   private _privacyRequests?: PrivacyRequests;

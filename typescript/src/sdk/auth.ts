@@ -36,6 +36,11 @@ export class Auth extends ClientSDK {
     return (this._apiKeys ??= new ApiKeys(this._options));
   }
 
+  private _apiKey?: ApiKey;
+  get apiKey(): ApiKey {
+    return (this._apiKey ??= new ApiKey(this._options));
+  }
+
   private _groups?: Groups;
   get groups(): Groups {
     return (this._groups ??= new Groups(this._options));
@@ -64,10 +69,5 @@ export class Auth extends ClientSDK {
   private _oauth?: Oauth;
   get oauth(): Oauth {
     return (this._oauth ??= new Oauth(this._options));
-  }
-
-  private _apiKey?: ApiKey;
-  get apiKey(): ApiKey {
-    return (this._apiKey ??= new ApiKey(this._options));
   }
 }

@@ -12,9 +12,9 @@ const args = {
 
 export const tool$authApiKeyGetJwtFromKey: ToolDefinition<typeof args> = {
   name: "auth-api-key-get-jwt-from-key",
-  description: `Exchange API key for a JWT token
+  description: `Exchange API key for a JWT token (legacy)
 
-Exchange an API key for a JWT token`,
+This alias is deprecated. Use \`POST /api/v1/authentication/api-keys/exchange-token\` or \`auth.apiKeys.exchangeToken()\` instead.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await authApiKeyGetJwtFromKey(

@@ -312,6 +312,8 @@ export * from "./gdprOrgExportsCreate.js";
 export * from "./gdprOrgExportsDownload.js";
 export * from "./gdprOrgExportsGet.js";
 export * from "./gdprOrgExportsList.js";
+export * from "./gdprOrgPurgesGet.js";
+export * from "./gdprOrgPurgesList.js";
 export * from "./gdprPrivacyRequestsCreate.js";
 export * from "./gdprPrivacyRequestsGet.js";
 export * from "./gdprPrivacyRequestsList.js";

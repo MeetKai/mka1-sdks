@@ -39,10 +39,7 @@ export type AuthApiKeysExchangeTokenMutationError =
   | errors.ExchangeApiKeyTokenResponseBody
   | errors.ExchangeApiKeyTokenAuthApiKeysResponseBody
   | errors.ExchangeApiKeyTokenAuthApiKeysResponseResponseBody
-  | errors.ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody
-  | errors.ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody
-  | errors.ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody
-  | errors.ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody
+  | errors.ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody
   | SDKError
   | ResponseValidationError
   | ConnectionError

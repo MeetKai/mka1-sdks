@@ -36,7 +36,7 @@ export type ExchangeApiKeyTokenRequest = {
 };
 
 /**
- * Signed JWT
+ * Successfully exchanged API key for a JWT token
  */
 export type ExchangeApiKeyTokenResponseBody = {
   /**

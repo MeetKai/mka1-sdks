@@ -50,10 +50,10 @@ export type AuthApiKeyGetJwtFromKeyMutationError =
   | SDKValidationError;
 
 /**
- * Exchange API key for a JWT token
+ * Exchange API key for a JWT token (legacy)
  *
  * @remarks
- * Exchange an API key for a JWT token
+ * This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.
  *
  * @deprecated method: Use auth.apiKeys.exchangeToken() instead. This method will be removed in a future release.. Use exchangeToken instead.
  */

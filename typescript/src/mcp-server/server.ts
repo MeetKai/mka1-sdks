@@ -258,6 +258,8 @@ import { tool$gdprOrgExportsCreate } from "./tools/gdprOrgExportsCreate.js";
 import { tool$gdprOrgExportsDownload } from "./tools/gdprOrgExportsDownload.js";
 import { tool$gdprOrgExportsGet } from "./tools/gdprOrgExportsGet.js";
 import { tool$gdprOrgExportsList } from "./tools/gdprOrgExportsList.js";
+import { tool$gdprOrgPurgesGet } from "./tools/gdprOrgPurgesGet.js";
+import { tool$gdprOrgPurgesList } from "./tools/gdprOrgPurgesList.js";
 import { tool$gdprPrivacyRequestsCreate } from "./tools/gdprPrivacyRequestsCreate.js";
 import { tool$gdprPrivacyRequestsGet } from "./tools/gdprPrivacyRequestsGet.js";
 import { tool$gdprPrivacyRequestsList } from "./tools/gdprPrivacyRequestsList.js";
@@ -677,7 +679,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.72.2",
+    version: "0.73.0",
   });
 
   const client = new SDKCore({
@@ -1224,6 +1226,7 @@ export function createMCPServer(deps: {
   tool(tool$authApiKeysRegenerate);
   tool(tool$authApiKeysDelete);
   tool(tool$authApiKeysExchangeToken);
+  tool(tool$authApiKeyGetJwtFromKey);
   tool(tool$authGroupsCreate);
   tool(tool$authGroupsList);
   tool(tool$authGroupsGet);
@@ -1259,7 +1262,6 @@ export function createMCPServer(deps: {
   tool(tool$authClusterAcceptInvite);
   tool(tool$authOauthGetClientConfiguration);
   tool(tool$authOauthGetContext);
-  tool(tool$authApiKeyGetJwtFromKey);
   tool(tool$sandboxGithubCreateAuthorizationIntent);
   tool(tool$sandboxGithubConnect);
   tool(tool$sandboxGithubGetConnection);
@@ -1345,6 +1347,8 @@ export function createMCPServer(deps: {
   tool(tool$gdprOrgExportsCreate);
   tool(tool$gdprOrgExportsGet);
   tool(tool$gdprOrgExportsDownload);
+  tool(tool$gdprOrgPurgesList);
+  tool(tool$gdprOrgPurgesGet);
   tool(tool$gdprPrivacyRequestsList);
   tool(tool$gdprPrivacyRequestsCreate);
   tool(tool$gdprPrivacyRequestsGet);

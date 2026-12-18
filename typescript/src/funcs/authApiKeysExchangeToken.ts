@@ -44,10 +44,7 @@ export function authApiKeysExchangeToken(
     | errors.ExchangeApiKeyTokenResponseBody
     | errors.ExchangeApiKeyTokenAuthApiKeysResponseBody
     | errors.ExchangeApiKeyTokenAuthApiKeysResponseResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody
+    | errors.ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -76,10 +73,7 @@ async function $do(
       | errors.ExchangeApiKeyTokenResponseBody
       | errors.ExchangeApiKeyTokenAuthApiKeysResponseBody
       | errors.ExchangeApiKeyTokenAuthApiKeysResponseResponseBody
-      | errors.ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody
-      | errors.ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody
-      | errors.ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody
-      | errors.ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody
+      | errors.ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody
       | SDKError
       | ResponseValidationError
       | ConnectionError
@@ -181,10 +175,7 @@ async function $do(
     | errors.ExchangeApiKeyTokenResponseBody
     | errors.ExchangeApiKeyTokenAuthApiKeysResponseBody
     | errors.ExchangeApiKeyTokenAuthApiKeysResponseResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody
-    | errors.ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody
+    | errors.ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -205,24 +196,9 @@ async function $do(
       errors.ExchangeApiKeyTokenAuthApiKeysResponseResponseBody$inboundSchema,
     ),
     M.jsonErr(
-      404,
+      500,
       errors
-        .ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody$inboundSchema,
-    ),
-    M.jsonErr(
-      409,
-      errors
-        .ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody$inboundSchema,
-    ),
-    M.jsonErr(
-      410,
-      errors
-        .ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody$inboundSchema,
-    ),
-    M.jsonErr(
-      429,
-      errors
-        .ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$inboundSchema,
+        .ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody$inboundSchema,
     ),
     M.fail("4XX"),
     M.fail("5XX"),

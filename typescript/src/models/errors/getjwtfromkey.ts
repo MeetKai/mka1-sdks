@@ -68,7 +68,7 @@ export class GetJwtFromKeyAuthApiKeyResponseResponseBody extends SDKError {
 }
 
 /**
- * Unauthorized
+ * Missing or invalid API key, or requested permissions exceed the key scopes.
  */
 export type GetJwtFromKeyAuthApiKeyResponseBodyData = {
   /**
@@ -78,7 +78,7 @@ export type GetJwtFromKeyAuthApiKeyResponseBodyData = {
 };
 
 /**
- * Unauthorized
+ * Missing or invalid API key, or requested permissions exceed the key scopes.
  */
 export class GetJwtFromKeyAuthApiKeyResponseBody extends SDKError {
   /** The original data that was passed to this error instance. */
@@ -108,7 +108,7 @@ export type GetJwtFromKeyDetails = {
 };
 
 /**
- * Invalid request body
+ * Invalid JSON or request fields. Each detail identifies the invalid field.
  */
 export type GetJwtFromKeyResponseBodyData = {
   /**
@@ -122,7 +122,7 @@ export type GetJwtFromKeyResponseBodyData = {
 };
 
 /**
- * Invalid request body
+ * Invalid JSON or request fields. Each detail identifies the invalid field.
  */
 export class GetJwtFromKeyResponseBody extends SDKError {
   /**

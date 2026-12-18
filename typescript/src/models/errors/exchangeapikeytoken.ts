@@ -3,118 +3,39 @@
  */
 
 import * as z from "zod/v3";
-import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKError } from "./sdkerror.js";
+import { SDKValidationError } from "./sdkvalidationerror.js";
 
 /**
- * Rate limited
+ * Internal server error
  */
-export type ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBodyData = {
+export type ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBodyData = {
+  /**
+   * Error message describing why the request failed.
+   */
   message: string;
 };
 
 /**
- * Rate limited
+ * Internal server error
  */
-export class ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody
+export class ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody
   extends SDKError
 {
   /** The original data that was passed to this error instance. */
-  data$: ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBodyData;
+  data$: ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBodyData;
 
   constructor(
-    err: ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBodyData,
+    err: ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBodyData,
     httpMeta: { response: Response; request: Request; body: string },
   ) {
     const message = err.message || `API error occurred: ${JSON.stringify(err)}`;
     super(message, httpMeta);
     this.data$ = err;
 
-    this.name = "ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody";
-  }
-}
-
-/**
- * Gone
- */
-export type ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBodyData = {
-  message: string;
-};
-
-/**
- * Gone
- */
-export class ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody
-  extends SDKError
-{
-  /** The original data that was passed to this error instance. */
-  data$: ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBodyData;
-
-  constructor(
-    err: ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBodyData,
-    httpMeta: { response: Response; request: Request; body: string },
-  ) {
-    const message = err.message || `API error occurred: ${JSON.stringify(err)}`;
-    super(message, httpMeta);
-    this.data$ = err;
-
-    this.name = "ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody";
-  }
-}
-
-/**
- * Conflict
- */
-export type ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBodyData = {
-  message: string;
-};
-
-/**
- * Conflict
- */
-export class ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody
-  extends SDKError
-{
-  /** The original data that was passed to this error instance. */
-  data$: ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBodyData;
-
-  constructor(
-    err: ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBodyData,
-    httpMeta: { response: Response; request: Request; body: string },
-  ) {
-    const message = err.message || `API error occurred: ${JSON.stringify(err)}`;
-    super(message, httpMeta);
-    this.data$ = err;
-
-    this.name = "ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody";
-  }
-}
-
-/**
- * Not found
- */
-export type ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBodyData = {
-  message: string;
-};
-
-/**
- * Not found
- */
-export class ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody
-  extends SDKError
-{
-  /** The original data that was passed to this error instance. */
-  data$: ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBodyData;
-
-  constructor(
-    err: ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBodyData,
-    httpMeta: { response: Response; request: Request; body: string },
-  ) {
-    const message = err.message || `API error occurred: ${JSON.stringify(err)}`;
-    super(message, httpMeta);
-    this.data$ = err;
-
-    this.name = "ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody";
+    this.name = "ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody";
   }
 }
 
@@ -151,14 +72,17 @@ export class ExchangeApiKeyTokenAuthApiKeysResponseResponseBody
 }
 
 /**
- * Unauthorized
+ * Missing or invalid API key, or requested permissions exceed the key scopes.
  */
 export type ExchangeApiKeyTokenAuthApiKeysResponseBodyData = {
+  /**
+   * Error message describing why the request failed.
+   */
   message: string;
 };
 
 /**
- * Unauthorized
+ * Missing or invalid API key, or requested permissions exceed the key scopes.
  */
 export class ExchangeApiKeyTokenAuthApiKeysResponseBody extends SDKError {
   /** The original data that was passed to this error instance. */
@@ -176,17 +100,40 @@ export class ExchangeApiKeyTokenAuthApiKeysResponseBody extends SDKError {
   }
 }
 
-/**
- * Bad request
- */
-export type ExchangeApiKeyTokenResponseBodyData = {
+export type ExchangeApiKeyTokenDetails = {
+  /**
+   * Dot-path of the invalid field in the request body.
+   */
+  path: string;
+  /**
+   * Validation error message for the field.
+   */
   message: string;
 };
 
 /**
- * Bad request
+ * Invalid JSON or request fields. Each detail identifies the invalid field.
+ */
+export type ExchangeApiKeyTokenResponseBodyData = {
+  /**
+   * Top-level validation error summary for the request body.
+   */
+  message: string;
+  /**
+   * List of field-level validation errors.
+   */
+  details: Array<ExchangeApiKeyTokenDetails>;
+};
+
+/**
+ * Invalid JSON or request fields. Each detail identifies the invalid field.
  */
 export class ExchangeApiKeyTokenResponseBody extends SDKError {
+  /**
+   * List of field-level validation errors.
+   */
+  details: Array<ExchangeApiKeyTokenDetails>;
+
   /** The original data that was passed to this error instance. */
   data$: ExchangeApiKeyTokenResponseBodyData;
 
@@ -197,15 +144,16 @@ export class ExchangeApiKeyTokenResponseBody extends SDKError {
     const message = err.message || `API error occurred: ${JSON.stringify(err)}`;
     super(message, httpMeta);
     this.data$ = err;
+    this.details = err.details;
 
     this.name = "ExchangeApiKeyTokenResponseBody";
   }
 }
 
 /** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$inboundSchema:
+export const ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody$inboundSchema:
   z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody,
+    ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody,
     z.ZodTypeDef,
     unknown
   > = /* @__PURE__ */ lazySchema$(() =>
@@ -218,7 +166,7 @@ export const ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$inboundSchema
       .transform((v) => {
         const { request$, response$, body$, ...data } = v;
 
-        return new ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody(data, {
+        return new ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody(data, {
           request: request$,
           response: response$,
           body: body$,
@@ -227,147 +175,18 @@ export const ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$inboundSchema
   );
 
 /** @internal */
-export type ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$Outbound = {
+export type ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody$Outbound = {
   message: string;
 };
 
 /** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$outboundSchema:
+export const ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody$outboundSchema:
   z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody$Outbound,
+    ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody$Outbound,
     z.ZodTypeDef,
-    ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody
+    ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody
   > = /* @__PURE__ */ lazySchema$(() =>
-    z.instanceof(ExchangeApiKeyTokenAuthApiKeysResponse429ResponseBody)
-      .transform(v => v.data$)
-      .pipe(z.object({
-        message: z.string(),
-      }))
-  );
-
-/** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody$inboundSchema:
-  z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody,
-    z.ZodTypeDef,
-    unknown
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      message: z.string(),
-      request$: z.instanceof(Request),
-      response$: z.instanceof(Response),
-      body$: z.string(),
-    })
-      .transform((v) => {
-        const { request$, response$, body$, ...data } = v;
-
-        return new ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody(data, {
-          request: request$,
-          response: response$,
-          body: body$,
-        });
-      })
-  );
-
-/** @internal */
-export type ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody$Outbound = {
-  message: string;
-};
-
-/** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody$outboundSchema:
-  z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody$Outbound,
-    z.ZodTypeDef,
-    ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.instanceof(ExchangeApiKeyTokenAuthApiKeysResponse410ResponseBody)
-      .transform(v => v.data$)
-      .pipe(z.object({
-        message: z.string(),
-      }))
-  );
-
-/** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody$inboundSchema:
-  z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody,
-    z.ZodTypeDef,
-    unknown
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      message: z.string(),
-      request$: z.instanceof(Request),
-      response$: z.instanceof(Response),
-      body$: z.string(),
-    })
-      .transform((v) => {
-        const { request$, response$, body$, ...data } = v;
-
-        return new ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody(data, {
-          request: request$,
-          response: response$,
-          body: body$,
-        });
-      })
-  );
-
-/** @internal */
-export type ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody$Outbound = {
-  message: string;
-};
-
-/** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody$outboundSchema:
-  z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody$Outbound,
-    z.ZodTypeDef,
-    ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.instanceof(ExchangeApiKeyTokenAuthApiKeysResponse409ResponseBody)
-      .transform(v => v.data$)
-      .pipe(z.object({
-        message: z.string(),
-      }))
-  );
-
-/** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody$inboundSchema:
-  z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody,
-    z.ZodTypeDef,
-    unknown
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      message: z.string(),
-      request$: z.instanceof(Request),
-      response$: z.instanceof(Response),
-      body$: z.string(),
-    })
-      .transform((v) => {
-        const { request$, response$, body$, ...data } = v;
-
-        return new ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody(data, {
-          request: request$,
-          response: response$,
-          body: body$,
-        });
-      })
-  );
-
-/** @internal */
-export type ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody$Outbound = {
-  message: string;
-};
-
-/** @internal */
-export const ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody$outboundSchema:
-  z.ZodType<
-    ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody$Outbound,
-    z.ZodTypeDef,
-    ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.instanceof(ExchangeApiKeyTokenAuthApiKeysResponse404ResponseBody)
+    z.instanceof(ExchangeApiKeyTokenAuthApiKeysResponse500ResponseBody)
       .transform(v => v.data$)
       .pipe(z.object({
         message: z.string(),
@@ -461,6 +280,52 @@ export const ExchangeApiKeyTokenAuthApiKeysResponseBody$outboundSchema:
   );
 
 /** @internal */
+export const ExchangeApiKeyTokenDetails$inboundSchema: z.ZodType<
+  ExchangeApiKeyTokenDetails,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    path: z.string(),
+    message: z.string(),
+  })
+);
+/** @internal */
+export type ExchangeApiKeyTokenDetails$Outbound = {
+  path: string;
+  message: string;
+};
+
+/** @internal */
+export const ExchangeApiKeyTokenDetails$outboundSchema: z.ZodType<
+  ExchangeApiKeyTokenDetails$Outbound,
+  z.ZodTypeDef,
+  ExchangeApiKeyTokenDetails
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    path: z.string(),
+    message: z.string(),
+  })
+);
+
+export function exchangeApiKeyTokenDetailsToJSON(
+  exchangeApiKeyTokenDetails: ExchangeApiKeyTokenDetails,
+): string {
+  return JSON.stringify(
+    ExchangeApiKeyTokenDetails$outboundSchema.parse(exchangeApiKeyTokenDetails),
+  );
+}
+export function exchangeApiKeyTokenDetailsFromJSON(
+  jsonString: string,
+): SafeParseResult<ExchangeApiKeyTokenDetails, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ExchangeApiKeyTokenDetails$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ExchangeApiKeyTokenDetails' from JSON`,
+  );
+}
+
+/** @internal */
 export const ExchangeApiKeyTokenResponseBody$inboundSchema: z.ZodType<
   ExchangeApiKeyTokenResponseBody,
   z.ZodTypeDef,
@@ -468,6 +333,7 @@ export const ExchangeApiKeyTokenResponseBody$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     message: z.string(),
+    details: z.array(z.lazy(() => ExchangeApiKeyTokenDetails$inboundSchema)),
     request$: z.instanceof(Request),
     response$: z.instanceof(Response),
     body$: z.string(),
@@ -486,6 +352,7 @@ export const ExchangeApiKeyTokenResponseBody$inboundSchema: z.ZodType<
 /** @internal */
 export type ExchangeApiKeyTokenResponseBody$Outbound = {
   message: string;
+  details: Array<ExchangeApiKeyTokenDetails$Outbound>;
 };
 
 /** @internal */
@@ -498,5 +365,6 @@ export const ExchangeApiKeyTokenResponseBody$outboundSchema: z.ZodType<
     .transform(v => v.data$)
     .pipe(z.object({
       message: z.string(),
+      details: z.array(z.lazy(() => ExchangeApiKeyTokenDetails$outboundSchema)),
     }))
 );
