@@ -18,6 +18,8 @@ namespace MeetKai.MKA1
     {
         public IOrgs Orgs { get; }
 
+        public IScim Scim { get; }
+
         public ITeams Teams { get; }
 
         public IApiKeys ApiKeys { get; }
@@ -50,6 +52,12 @@ namespace MeetKai.MKA1
         /// <see cref="IOrgs"/>
         /// </summary>
         public IOrgs Orgs { get; private set; }
+
+        /// <summary>
+        /// Scim SubSDK.
+        /// <see cref="IScim"/>
+        /// </summary>
+        public IScim Scim { get; private set; }
 
         /// <summary>
         /// Teams SubSDK.
@@ -109,6 +117,7 @@ namespace MeetKai.MKA1
         {
             SDKConfiguration = config;
             Orgs = new Orgs(SDKConfiguration);
+            Scim = new Scim(SDKConfiguration);
             Teams = new Teams(SDKConfiguration);
             ApiKeys = new ApiKeys(SDKConfiguration);
             Groups = new Groups(SDKConfiguration);

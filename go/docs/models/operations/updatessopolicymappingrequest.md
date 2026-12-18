@@ -1,4 +1,4 @@
-# MappingRequest
+# UpdateSsoPolicyMappingRequest
 
 
 ## Fields

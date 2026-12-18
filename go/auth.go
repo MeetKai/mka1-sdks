@@ -9,6 +9,7 @@ import (
 
 type Auth struct {
 	Orgs            *Orgs
+	Scim            *Scim
 	Teams           *Teams
 	APIKeys         *APIKeys
 	Groups          *Groups
@@ -30,6 +31,7 @@ func newAuth(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
 		Orgs:             newOrgs(rootSDK, sdkConfig, hooks),
+		Scim:             newScim(rootSDK, sdkConfig, hooks),
 		Teams:            newTeams(rootSDK, sdkConfig, hooks),
 		APIKeys:          newAPIKeys(rootSDK, sdkConfig, hooks),
 		Groups:           newGroups(rootSDK, sdkConfig, hooks),

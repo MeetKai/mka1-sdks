@@ -1,0 +1,10 @@
+# ConnectOrgScimResponse
+
+
+## Fields
+
+| Field                                                                                             | Type                                                                                              | Required                                                                                          | Description                                                                                       |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                        | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                | :heavy_check_mark:                                                                                | N/A                                                                                               |
+| `TwoHundredApplicationJSONObject`                                                                 | [*operations.ConnectOrgScimResponseBody1](../../models/operations/connectorgscimresponsebody1.md) | :heavy_minus_sign:                                                                                | An interrupted connect finished, with a new token                                                 |
+| `TwoHundredAndOneApplicationJSONObject`                                                           | [*operations.ConnectOrgScimResponseBody2](../../models/operations/connectorgscimresponsebody2.md) | :heavy_minus_sign:                                                                                | Directory connected                                                                               |

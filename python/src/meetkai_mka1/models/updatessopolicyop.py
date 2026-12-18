@@ -45,12 +45,12 @@ UpdateSsoPolicyRoleRequest = Literal[
 ]
 
 
-class MappingRequestTypedDict(TypedDict):
+class UpdateSsoPolicyMappingRequestTypedDict(TypedDict):
     group_value: str
     role: UpdateSsoPolicyRoleRequest
 
 
-class MappingRequest(BaseModel):
+class UpdateSsoPolicyMappingRequest(BaseModel):
     group_value: Annotated[str, pydantic.Field(alias="groupValue")]
 
     role: UpdateSsoPolicyRoleRequest
@@ -60,7 +60,7 @@ class UpdateSsoPolicyRequestBodyTypedDict(TypedDict):
     provider_id: str
     enabled: bool
     groups_claim: str
-    mappings: List[MappingRequestTypedDict]
+    mappings: List[UpdateSsoPolicyMappingRequestTypedDict]
 
 
 class UpdateSsoPolicyRequestBody(BaseModel):
@@ -70,7 +70,7 @@ class UpdateSsoPolicyRequestBody(BaseModel):
 
     groups_claim: Annotated[str, pydantic.Field(alias="groupsClaim")]
 
-    mappings: List[MappingRequest]
+    mappings: List[UpdateSsoPolicyMappingRequest]
 
 
 class UpdateSsoPolicyRequestTypedDict(TypedDict):
@@ -158,7 +158,7 @@ class UpdateSsoPolicyResponse(BaseModel):
 
 
 try:
-    MappingRequest.model_rebuild()
+    UpdateSsoPolicyMappingRequest.model_rebuild()
 except NameError:
     pass
 try:

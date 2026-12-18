@@ -54,30 +54,30 @@ func (e *UpdateSsoPolicyRoleRequest) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type MappingRequest struct {
+type UpdateSsoPolicyMappingRequest struct {
 	GroupValue string                     `json:"groupValue"`
 	Role       UpdateSsoPolicyRoleRequest `json:"role"`
 }
 
-func (m *MappingRequest) GetGroupValue() string {
-	if m == nil {
+func (u *UpdateSsoPolicyMappingRequest) GetGroupValue() string {
+	if u == nil {
 		return ""
 	}
-	return m.GroupValue
+	return u.GroupValue
 }
 
-func (m *MappingRequest) GetRole() UpdateSsoPolicyRoleRequest {
-	if m == nil {
+func (u *UpdateSsoPolicyMappingRequest) GetRole() UpdateSsoPolicyRoleRequest {
+	if u == nil {
 		return UpdateSsoPolicyRoleRequest("")
 	}
-	return m.Role
+	return u.Role
 }
 
 type UpdateSsoPolicyRequestBody struct {
-	ProviderID  string           `json:"providerId"`
-	Enabled     bool             `json:"enabled"`
-	GroupsClaim string           `json:"groupsClaim"`
-	Mappings    []MappingRequest `json:"mappings"`
+	ProviderID  string                          `json:"providerId"`
+	Enabled     bool                            `json:"enabled"`
+	GroupsClaim string                          `json:"groupsClaim"`
+	Mappings    []UpdateSsoPolicyMappingRequest `json:"mappings"`
 }
 
 func (u *UpdateSsoPolicyRequestBody) GetProviderID() string {
@@ -101,9 +101,9 @@ func (u *UpdateSsoPolicyRequestBody) GetGroupsClaim() string {
 	return u.GroupsClaim
 }
 
-func (u *UpdateSsoPolicyRequestBody) GetMappings() []MappingRequest {
+func (u *UpdateSsoPolicyRequestBody) GetMappings() []UpdateSsoPolicyMappingRequest {
 	if u == nil {
-		return []MappingRequest{}
+		return []UpdateSsoPolicyMappingRequest{}
 	}
 	return u.Mappings
 }

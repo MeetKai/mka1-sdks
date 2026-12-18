@@ -16,6 +16,13 @@
 * [DeleteRole](#deleterole) - Delete a custom role
 * [SetMemberRoles](#setmemberroles) - Set a member's custom roles
 * [GetMe](#getme) - Read the caller's role and scopes in an organization
+* [ListSsoProviders](#listssoproviders) - List SSO connections
+* [GetSsoProvider](#getssoprovider) - Read an SSO connection
+* [RegisterSsoProvider](#registerssoprovider) - Create an SSO connection
+* [UpdateSsoProviderCredentials](#updatessoprovidercredentials) - Replace an SSO connection's credentials
+* [DeleteSsoProvider](#deletessoprovider) - Delete an SSO connection
+* [RequestSsoDomainVerification](#requestssodomainverification) - Get an SSO connection's domain verification token
+* [VerifySsoDomain](#verifyssodomain) - Verify an SSO connection's domains
 * [GetSsoPolicy](#getssopolicy) - Read enterprise SSO role mapping policy
 * [UpdateSsoPolicy](#updatessopolicy) - Update enterprise SSO role mapping policy
 * [GetByID](#getbyid) - Get basic organization details
@@ -794,6 +801,447 @@ func main() {
 | apierrors.GetOrgMeTooManyRequestsError | 429                                    | application/json                       |
 | apierrors.APIError                     | 4XX, 5XX                               | \*/\*                                  |
 
+## ListSsoProviders
+
+Requires a live human browser session. API keys are not accepted. Returns the connections of every active organization the caller currently owns or administers, without their secrets. `redirectURI` is the callback URL (OIDC) or assertion consumer URL (SAML) to register at the identity provider.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listSsoProviders" method="get" path="/api/v1/authentication/sso/providers" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.ListSsoProviders(ctx, operations.ListSsoProvidersSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                  | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                      | :heavy_check_mark:                                                                         | The context to use for the request.                                                        |
+| `security`                                                                                 | [operations.ListSsoProvidersSecurity](../../models/operations/listssoproviderssecurity.md) | :heavy_check_mark:                                                                         | The security requirements to use for the request.                                          |
+| `xOnBehalfOf`                                                                              | `*string`                                                                                  | :heavy_minus_sign:                                                                         | Optional external end-user identifier forwarded by the API gateway.                        |
+| `opts`                                                                                     | [][operations.Option](../../models/operations/option.md)                                   | :heavy_minus_sign:                                                                         | The options for this request.                                                              |
+
+### Response
+
+**[*operations.ListSsoProvidersResponse](../../models/operations/listssoprovidersresponse.md), error**
+
+### Errors
+
+| Error Type                                     | Status Code                                    | Content Type                                   |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| apierrors.ListSsoProvidersBadRequestError      | 400                                            | application/json                               |
+| apierrors.ListSsoProvidersUnauthorizedError    | 401                                            | application/json                               |
+| apierrors.ListSsoProvidersForbiddenError       | 403                                            | application/json                               |
+| apierrors.ListSsoProvidersNotFoundError        | 404                                            | application/json                               |
+| apierrors.ListSsoProvidersConflictError        | 409                                            | application/json                               |
+| apierrors.ListSsoProvidersGoneError            | 410                                            | application/json                               |
+| apierrors.ListSsoProvidersTooManyRequestsError | 429                                            | application/json                               |
+| apierrors.APIError                             | 4XX, 5XX                                       | \*/\*                                          |
+
+## GetSsoProvider
+
+Requires a live human browser session and current owner/admin membership in the connection's active organization. API keys are not accepted. Secrets are never returned: an OIDC connection shows the last four characters of its client ID, a SAML connection the fingerprint and validity of each signing certificate.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getSsoProvider" method="get" path="/api/v1/authentication/sso/get-provider" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.GetSsoProvider(ctx, operations.GetSsoProviderSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | :heavy_check_mark:                                                                     | The context to use for the request.                                                    |
+| `security`                                                                             | [operations.GetSsoProviderSecurity](../../models/operations/getssoprovidersecurity.md) | :heavy_check_mark:                                                                     | The security requirements to use for the request.                                      |
+| `providerID`                                                                           | `string`                                                                               | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `xOnBehalfOf`                                                                          | `*string`                                                                              | :heavy_minus_sign:                                                                     | Optional external end-user identifier forwarded by the API gateway.                    |
+| `opts`                                                                                 | [][operations.Option](../../models/operations/option.md)                               | :heavy_minus_sign:                                                                     | The options for this request.                                                          |
+
+### Response
+
+**[*operations.GetSsoProviderResponse](../../models/operations/getssoproviderresponse.md), error**
+
+### Errors
+
+| Error Type                                   | Status Code                                  | Content Type                                 |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| apierrors.GetSsoProviderBadRequestError      | 400                                          | application/json                             |
+| apierrors.GetSsoProviderUnauthorizedError    | 401                                          | application/json                             |
+| apierrors.GetSsoProviderForbiddenError       | 403                                          | application/json                             |
+| apierrors.GetSsoProviderNotFoundError        | 404                                          | application/json                             |
+| apierrors.GetSsoProviderConflictError        | 409                                          | application/json                             |
+| apierrors.GetSsoProviderGoneError            | 410                                          | application/json                             |
+| apierrors.GetSsoProviderTooManyRequestsError | 429                                          | application/json                             |
+| apierrors.APIError                           | 4XX, 5XX                                     | \*/\*                                        |
+
+## RegisterSsoProvider
+
+Requires a live human browser session and current owner/admin membership in `organizationId`. Give exactly one of `oidcConfig` and `samlConfig`. `domain` is one corporate domain or several separated by commas. `issuer` and every identity provider endpoint must be public HTTPS URLs. An OIDC connection reads its endpoints from discovery, at `discoveryEndpoint` or the issuer's `/.well-known/openid-configuration`, and always uses PKCE. A SAML connection is SP-initiated with signed assertions, `idpMetadata.entityID` must equal `issuer`, and `cert` is the identity provider's signing certificate. The connection starts unverified and disabled: publish `domainVerificationToken` in DNS, verify the domain, then enable the connection through the SSO policy. A request outside these rules answers 400 `INVALID_SSO_CONFIGURATION`; a `providerId` that is taken or reserved answers 422. One person can create at most ten connections.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="registerSsoProvider" method="post" path="/api/v1/authentication/sso/register" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.RegisterSsoProvider(ctx, operations.RegisterSsoProviderSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, operations.RegisterSsoProviderRequestBody{
+        ProviderID: "<id>",
+        OrganizationID: "<id>",
+        Domain: "content-skeleton.org",
+        Issuer: "https://mean-alligator.org",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                              | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                  | :heavy_check_mark:                                                                                     | The context to use for the request.                                                                    |
+| `security`                                                                                             | [operations.RegisterSsoProviderSecurity](../../models/operations/registerssoprovidersecurity.md)       | :heavy_check_mark:                                                                                     | The security requirements to use for the request.                                                      |
+| `body`                                                                                                 | [operations.RegisterSsoProviderRequestBody](../../models/operations/registerssoproviderrequestbody.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `xOnBehalfOf`                                                                                          | `*string`                                                                                              | :heavy_minus_sign:                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                    |
+| `opts`                                                                                                 | [][operations.Option](../../models/operations/option.md)                                               | :heavy_minus_sign:                                                                                     | The options for this request.                                                                          |
+
+### Response
+
+**[*operations.RegisterSsoProviderResponse](../../models/operations/registerssoproviderresponse.md), error**
+
+### Errors
+
+| Error Type                                        | Status Code                                       | Content Type                                      |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| apierrors.RegisterSsoProviderBadRequestError      | 400                                               | application/json                                  |
+| apierrors.RegisterSsoProviderUnauthorizedError    | 401                                               | application/json                                  |
+| apierrors.RegisterSsoProviderForbiddenError       | 403                                               | application/json                                  |
+| apierrors.RegisterSsoProviderNotFoundError        | 404                                               | application/json                                  |
+| apierrors.RegisterSsoProviderConflictError        | 409                                               | application/json                                  |
+| apierrors.RegisterSsoProviderGoneError            | 410                                               | application/json                                  |
+| apierrors.UnprocessableEntityError                | 422                                               | application/json                                  |
+| apierrors.RegisterSsoProviderTooManyRequestsError | 429                                               | application/json                                  |
+| apierrors.APIError                                | 4XX, 5XX                                          | \*/\*                                             |
+
+## UpdateSsoProviderCredentials
+
+Same session rules as reading the connection. Only the OIDC client secret or the SAML signing certificate can change, and only while the connection is disabled in its SSO policy: send exactly one of `oidcConfig.clientSecret` and `samlConfig.cert`. Anything else answers 400 `INVALID_SSO_CONFIGURATION`; create a new connection to change the rest.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateSsoProviderCredentials" method="post" path="/api/v1/authentication/sso/update-provider" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.UpdateSsoProviderCredentials(ctx, operations.UpdateSsoProviderCredentialsSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, operations.UpdateSsoProviderCredentialsRequestBody{
+        ProviderID: "<id>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                    | :heavy_check_mark:                                                                                                       | The context to use for the request.                                                                                      |
+| `security`                                                                                                               | [operations.UpdateSsoProviderCredentialsSecurity](../../models/operations/updatessoprovidercredentialssecurity.md)       | :heavy_check_mark:                                                                                                       | The security requirements to use for the request.                                                                        |
+| `body`                                                                                                                   | [operations.UpdateSsoProviderCredentialsRequestBody](../../models/operations/updatessoprovidercredentialsrequestbody.md) | :heavy_check_mark:                                                                                                       | N/A                                                                                                                      |
+| `xOnBehalfOf`                                                                                                            | `*string`                                                                                                                | :heavy_minus_sign:                                                                                                       | Optional external end-user identifier forwarded by the API gateway.                                                      |
+| `opts`                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                 | :heavy_minus_sign:                                                                                                       | The options for this request.                                                                                            |
+
+### Response
+
+**[*operations.UpdateSsoProviderCredentialsResponse](../../models/operations/updatessoprovidercredentialsresponse.md), error**
+
+### Errors
+
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| apierrors.UpdateSsoProviderCredentialsBadRequestError      | 400                                                        | application/json                                           |
+| apierrors.UpdateSsoProviderCredentialsUnauthorizedError    | 401                                                        | application/json                                           |
+| apierrors.UpdateSsoProviderCredentialsForbiddenError       | 403                                                        | application/json                                           |
+| apierrors.UpdateSsoProviderCredentialsNotFoundError        | 404                                                        | application/json                                           |
+| apierrors.UpdateSsoProviderCredentialsConflictError        | 409                                                        | application/json                                           |
+| apierrors.UpdateSsoProviderCredentialsGoneError            | 410                                                        | application/json                                           |
+| apierrors.UpdateSsoProviderCredentialsTooManyRequestsError | 429                                                        | application/json                                           |
+| apierrors.APIError                                         | 4XX, 5XX                                                   | \*/\*                                                      |
+
+## DeleteSsoProvider
+
+Same session rules as reading the connection. Sign-in through the connection stops, and its SSO policy and the sign-in links of its users are removed. It cannot be undone.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteSsoProvider" method="post" path="/api/v1/authentication/sso/delete-provider" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.DeleteSsoProvider(ctx, operations.DeleteSsoProviderSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, operations.DeleteSsoProviderRequestBody{
+        ProviderID: "<id>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |
+| `security`                                                                                         | [operations.DeleteSsoProviderSecurity](../../models/operations/deletessoprovidersecurity.md)       | :heavy_check_mark:                                                                                 | The security requirements to use for the request.                                                  |
+| `body`                                                                                             | [operations.DeleteSsoProviderRequestBody](../../models/operations/deletessoproviderrequestbody.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*operations.DeleteSsoProviderResponse](../../models/operations/deletessoproviderresponse.md), error**
+
+### Errors
+
+| Error Type                                      | Status Code                                     | Content Type                                    |
+| ----------------------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
+| apierrors.DeleteSsoProviderBadRequestError      | 400                                             | application/json                                |
+| apierrors.DeleteSsoProviderUnauthorizedError    | 401                                             | application/json                                |
+| apierrors.DeleteSsoProviderForbiddenError       | 403                                             | application/json                                |
+| apierrors.DeleteSsoProviderNotFoundError        | 404                                             | application/json                                |
+| apierrors.DeleteSsoProviderConflictError        | 409                                             | application/json                                |
+| apierrors.DeleteSsoProviderGoneError            | 410                                             | application/json                                |
+| apierrors.DeleteSsoProviderTooManyRequestsError | 429                                             | application/json                                |
+| apierrors.APIError                              | 4XX, 5XX                                        | \*/\*                                           |
+
+## RequestSsoDomainVerification
+
+Same session rules as reading the connection. Returns the token to publish as a TXT record named `_better-auth-token-{providerId}` under every domain of the connection. The same token is returned until it expires, seven days after it was issued. Answers 409 `DOMAIN_VERIFIED` once the connection is verified.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="requestSsoDomainVerification" method="post" path="/api/v1/authentication/sso/request-domain-verification" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.RequestSsoDomainVerification(ctx, operations.RequestSsoDomainVerificationSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, operations.RequestSsoDomainVerificationRequestBody{
+        ProviderID: "<id>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                | Type                                                                                                                     | Required                                                                                                                 | Description                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `ctx`                                                                                                                    | [context.Context](https://pkg.go.dev/context#Context)                                                                    | :heavy_check_mark:                                                                                                       | The context to use for the request.                                                                                      |
+| `security`                                                                                                               | [operations.RequestSsoDomainVerificationSecurity](../../models/operations/requestssodomainverificationsecurity.md)       | :heavy_check_mark:                                                                                                       | The security requirements to use for the request.                                                                        |
+| `body`                                                                                                                   | [operations.RequestSsoDomainVerificationRequestBody](../../models/operations/requestssodomainverificationrequestbody.md) | :heavy_check_mark:                                                                                                       | N/A                                                                                                                      |
+| `xOnBehalfOf`                                                                                                            | `*string`                                                                                                                | :heavy_minus_sign:                                                                                                       | Optional external end-user identifier forwarded by the API gateway.                                                      |
+| `opts`                                                                                                                   | [][operations.Option](../../models/operations/option.md)                                                                 | :heavy_minus_sign:                                                                                                       | The options for this request.                                                                                            |
+
+### Response
+
+**[*operations.RequestSsoDomainVerificationResponse](../../models/operations/requestssodomainverificationresponse.md), error**
+
+### Errors
+
+| Error Type                                                 | Status Code                                                | Content Type                                               |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| apierrors.RequestSsoDomainVerificationBadRequestError      | 400                                                        | application/json                                           |
+| apierrors.RequestSsoDomainVerificationUnauthorizedError    | 401                                                        | application/json                                           |
+| apierrors.RequestSsoDomainVerificationForbiddenError       | 403                                                        | application/json                                           |
+| apierrors.RequestSsoDomainVerificationNotFoundError        | 404                                                        | application/json                                           |
+| apierrors.RequestSsoDomainVerificationConflictError        | 409                                                        | application/json                                           |
+| apierrors.RequestSsoDomainVerificationGoneError            | 410                                                        | application/json                                           |
+| apierrors.RequestSsoDomainVerificationTooManyRequestsError | 429                                                        | application/json                                           |
+| apierrors.APIError                                         | 4XX, 5XX                                                   | \*/\*                                                      |
+
+## VerifySsoDomain
+
+Same session rules as reading the connection. Looks up the TXT record under every domain of the connection and marks the connection verified when each carries the token. Answers 404 `NO_PENDING_VERIFICATION` when there is no unexpired token, 409 `DOMAIN_VERIFIED` when the connection is already verified, and 502 `DOMAIN_VERIFICATION_FAILED` when a domain does not carry the record.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="verifySsoDomain" method="post" path="/api/v1/authentication/sso/verify-domain" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.VerifySsoDomain(ctx, operations.VerifySsoDomainSecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, operations.VerifySsoDomainRequestBody{
+        ProviderID: "<id>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                      | Type                                                                                           | Required                                                                                       | Description                                                                                    |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                          | [context.Context](https://pkg.go.dev/context#Context)                                          | :heavy_check_mark:                                                                             | The context to use for the request.                                                            |
+| `security`                                                                                     | [operations.VerifySsoDomainSecurity](../../models/operations/verifyssodomainsecurity.md)       | :heavy_check_mark:                                                                             | The security requirements to use for the request.                                              |
+| `body`                                                                                         | [operations.VerifySsoDomainRequestBody](../../models/operations/verifyssodomainrequestbody.md) | :heavy_check_mark:                                                                             | N/A                                                                                            |
+| `xOnBehalfOf`                                                                                  | `*string`                                                                                      | :heavy_minus_sign:                                                                             | Optional external end-user identifier forwarded by the API gateway.                            |
+| `opts`                                                                                         | [][operations.Option](../../models/operations/option.md)                                       | :heavy_minus_sign:                                                                             | The options for this request.                                                                  |
+
+### Response
+
+**[*operations.VerifySsoDomainResponse](../../models/operations/verifyssodomainresponse.md), error**
+
+### Errors
+
+| Error Type                                    | Status Code                                   | Content Type                                  |
+| --------------------------------------------- | --------------------------------------------- | --------------------------------------------- |
+| apierrors.VerifySsoDomainBadRequestError      | 400                                           | application/json                              |
+| apierrors.VerifySsoDomainUnauthorizedError    | 401                                           | application/json                              |
+| apierrors.VerifySsoDomainForbiddenError       | 403                                           | application/json                              |
+| apierrors.VerifySsoDomainNotFoundError        | 404                                           | application/json                              |
+| apierrors.VerifySsoDomainConflictError        | 409                                           | application/json                              |
+| apierrors.VerifySsoDomainGoneError            | 410                                           | application/json                              |
+| apierrors.VerifySsoDomainTooManyRequestsError | 429                                           | application/json                              |
+| apierrors.BadGatewayError                     | 502                                           | application/json                              |
+| apierrors.APIError                            | 4XX, 5XX                                      | \*/\*                                         |
+
 ## GetSsoPolicy
 
 Requires a live human browser session and current owner/admin membership in the connection's active customer organization. API keys are not accepted.
@@ -883,8 +1331,8 @@ func main() {
         ProviderID: "<id>",
         Enabled: false,
         GroupsClaim: "<value>",
-        Mappings: []operations.MappingRequest{
-            operations.MappingRequest{
+        Mappings: []operations.UpdateSsoPolicyMappingRequest{
+            operations.UpdateSsoPolicyMappingRequest{
                 GroupValue: "<value>",
                 Role: operations.UpdateSsoPolicyRoleRequestMember,
             },

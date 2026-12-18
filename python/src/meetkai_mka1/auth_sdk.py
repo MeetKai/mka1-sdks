@@ -10,6 +10,7 @@ from meetkai_mka1.groups import Groups
 from meetkai_mka1.modelaccess import ModelAccess
 from meetkai_mka1.oauth import Oauth
 from meetkai_mka1.orgs import Orgs
+from meetkai_mka1.scim import Scim
 from meetkai_mka1.serviceaccounts import ServiceAccounts
 from meetkai_mka1.teams import Teams
 from typing import Optional
@@ -17,6 +18,7 @@ from typing import Optional
 
 class AuthSDK(BaseSDK):
     orgs: Orgs
+    scim: Scim
     teams: Teams
     api_keys: APIKeys
     groups: Groups
@@ -36,6 +38,7 @@ class AuthSDK(BaseSDK):
 
     def _init_sdks(self):
         self.orgs = Orgs(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.scim = Scim(self.sdk_configuration, parent_ref=self.parent_ref)
         self.teams = Teams(self.sdk_configuration, parent_ref=self.parent_ref)
         self.api_keys = APIKeys(self.sdk_configuration, parent_ref=self.parent_ref)
         self.groups = Groups(self.sdk_configuration, parent_ref=self.parent_ref)

@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.27.1 — 2026-12-18
+### Other changes
+* `sdk.auth.orgs.list_sso_providers()`: Added
+* `sdk.auth.orgs.get_sso_provider()`: Added
+* `sdk.auth.orgs.register_sso_provider()`: Added
+* `sdk.auth.orgs.update_sso_provider_credentials()`: Added
+* `sdk.auth.orgs.delete_sso_provider()`: Added
+* `sdk.auth.orgs.request_sso_domain_verification()`: Added
+* `sdk.auth.orgs.verify_sso_domain()`: Added
+* `sdk.auth.scim.get()`: Added
+* `sdk.auth.scim.connect()`: Added
+* `sdk.auth.scim.update_mappings()`: Added
+* `sdk.auth.scim.disconnect()`: Added
+* `sdk.auth.scim.create_token()`: Added
+* `sdk.auth.scim.revoke_token()`: Added
+
 ## v0.27.0 — 2026-12-18
 ### ⚠️ Breaking changes
 * `sdk.audit.export_cases()`: `response.[]` Changed

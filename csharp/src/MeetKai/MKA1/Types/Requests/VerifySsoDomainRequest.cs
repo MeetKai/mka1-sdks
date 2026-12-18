@@ -11,14 +11,16 @@ namespace MeetKai.MKA1.Types.Requests
 {
     using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
-    using Newtonsoft.Json;
 
-    public class MappingRequest
+    public class VerifySsoDomainRequest
     {
-        [JsonProperty("groupValue")]
-        public string GroupValue { get; set; } = default!;
+        /// <summary>
+        /// Optional external end-user identifier forwarded by the API gateway.
+        /// </summary>
+        [SpeakeasyMetadata("header:style=simple,explode=false,name=X-On-Behalf-Of")]
+        public string? XOnBehalfOf { get; set; }
 
-        [JsonProperty("role")]
-        public UpdateSsoPolicyRoleRequest Role { get; set; } = default!;
+        [SpeakeasyMetadata("request:mediaType=application/json")]
+        public VerifySsoDomainRequestBody Body { get; set; } = default!;
     }
 }

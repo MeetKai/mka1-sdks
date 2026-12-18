@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.30.1 — 2026-12-18
+### Other changes
+* `Sdk.Auth.Orgs.ListSsoProviders()`: Added
+* `Sdk.Auth.Orgs.GetSsoProvider()`: Added
+* `Sdk.Auth.Orgs.RegisterSsoProvider()`: Added
+* `Sdk.Auth.Orgs.UpdateSsoProviderCredentials()`: Added
+* `Sdk.Auth.Orgs.DeleteSsoProvider()`: Added
+* `Sdk.Auth.Orgs.RequestSsoDomainVerification()`: Added
+* `Sdk.Auth.Orgs.VerifySsoDomain()`: Added
+* `Sdk.Auth.Scim.Get()`: Added
+* `Sdk.Auth.Scim.Connect()`: Added
+* `Sdk.Auth.Scim.UpdateMappings()`: Added
+* `Sdk.Auth.Scim.Disconnect()`: Added
+* `Sdk.Auth.Scim.CreateToken()`: Added
+* `Sdk.Auth.Scim.RevokeToken()`: Added
+
 ## v0.30.0 — 2026-12-18
 ### ⚠️ Breaking changes
 * `Sdk.Audit.ExportCases()`: `response.[]` Changed

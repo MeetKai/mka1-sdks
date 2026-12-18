@@ -26,6 +26,6 @@ namespace MeetKai.MKA1.Types.Requests
         public string GroupsClaim { get; set; } = default!;
 
         [JsonProperty("mappings")]
-        public List<MappingRequest> Mappings { get; set; } = default!;
+        public List<UpdateSsoPolicyMappingRequest> Mappings { get; set; } = default!;
     }
 }

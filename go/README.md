@@ -353,6 +353,13 @@ func main() {
 * [DeleteRole](docs/sdks/orgs/README.md#deleterole) - Delete a custom role
 * [SetMemberRoles](docs/sdks/orgs/README.md#setmemberroles) - Set a member's custom roles
 * [GetMe](docs/sdks/orgs/README.md#getme) - Read the caller's role and scopes in an organization
+* [ListSsoProviders](docs/sdks/orgs/README.md#listssoproviders) - List SSO connections
+* [GetSsoProvider](docs/sdks/orgs/README.md#getssoprovider) - Read an SSO connection
+* [RegisterSsoProvider](docs/sdks/orgs/README.md#registerssoprovider) - Create an SSO connection
+* [UpdateSsoProviderCredentials](docs/sdks/orgs/README.md#updatessoprovidercredentials) - Replace an SSO connection's credentials
+* [DeleteSsoProvider](docs/sdks/orgs/README.md#deletessoprovider) - Delete an SSO connection
+* [RequestSsoDomainVerification](docs/sdks/orgs/README.md#requestssodomainverification) - Get an SSO connection's domain verification token
+* [VerifySsoDomain](docs/sdks/orgs/README.md#verifyssodomain) - Verify an SSO connection's domains
 * [GetSsoPolicy](docs/sdks/orgs/README.md#getssopolicy) - Read enterprise SSO role mapping policy
 * [UpdateSsoPolicy](docs/sdks/orgs/README.md#updatessopolicy) - Update enterprise SSO role mapping policy
 * [GetByID](docs/sdks/orgs/README.md#getbyid) - Get basic organization details
@@ -365,6 +372,15 @@ func main() {
 * [UpdateInboundRules](docs/sdks/orgs/README.md#updateinboundrules) - Replace an org's inbound IP rules (org owner/admin, browser session)
 * [GetServicedBy](docs/sdks/orgs/README.md#getservicedby) - Get an org's servicing organization and the orgs it services
 * [UpdateServicedBy](docs/sdks/orgs/README.md#updateservicedby) - Set or clear the organization that services an org (cluster-admin)
+
+### [Auth.Scim](docs/sdks/scim/README.md)
+
+* [Get](docs/sdks/scim/README.md#get) - Read an organization's directory provisioning settings
+* [Connect](docs/sdks/scim/README.md#connect) - Connect a directory to an organization
+* [UpdateMappings](docs/sdks/scim/README.md#updatemappings) - Replace a directory's group mappings
+* [Disconnect](docs/sdks/scim/README.md#disconnect) - Disconnect an organization's directory
+* [CreateToken](docs/sdks/scim/README.md#createtoken) - Create a provisioning token
+* [RevokeToken](docs/sdks/scim/README.md#revoketoken) - Revoke a provisioning token
 
 ### [Auth.ServiceAccounts](docs/sdks/serviceaccounts/README.md)
 
