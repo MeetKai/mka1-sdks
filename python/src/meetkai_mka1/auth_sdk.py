@@ -21,13 +21,13 @@ class AuthSDK(BaseSDK):
     scim: Scim
     teams: Teams
     api_keys: APIKeys
+    api_key: AuthAPIKey
     groups: Groups
     service_accounts: ServiceAccounts
     apps: Apps
     cluster: Cluster
     model_access: ModelAccess
     oauth: Oauth
-    api_key: AuthAPIKey
 
     def __init__(
         self, sdk_config: SDKConfiguration, parent_ref: Optional[object] = None
@@ -41,6 +41,7 @@ class AuthSDK(BaseSDK):
         self.scim = Scim(self.sdk_configuration, parent_ref=self.parent_ref)
         self.teams = Teams(self.sdk_configuration, parent_ref=self.parent_ref)
         self.api_keys = APIKeys(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.api_key = AuthAPIKey(self.sdk_configuration, parent_ref=self.parent_ref)
         self.groups = Groups(self.sdk_configuration, parent_ref=self.parent_ref)
         self.service_accounts = ServiceAccounts(
             self.sdk_configuration, parent_ref=self.parent_ref
@@ -51,4 +52,3 @@ class AuthSDK(BaseSDK):
             self.sdk_configuration, parent_ref=self.parent_ref
         )
         self.oauth = Oauth(self.sdk_configuration, parent_ref=self.parent_ref)
-        self.api_key = AuthAPIKey(self.sdk_configuration, parent_ref=self.parent_ref)

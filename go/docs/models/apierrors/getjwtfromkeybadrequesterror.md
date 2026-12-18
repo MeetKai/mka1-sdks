@@ -1,6 +1,6 @@
 # GetJwtFromKeyBadRequestError
 
-Invalid request body
+Invalid JSON or request fields. Each detail identifies the invalid field.
 
 
 ## Fields

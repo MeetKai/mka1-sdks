@@ -7,11 +7,11 @@
 
 ### Available Operations
 
-* [~~GetJwtFromKey~~](#getjwtfromkey) - Exchange API key for a JWT token :warning: **Deprecated** Use [ExchangeToken](docs/sdks/apikeys/README.md#exchangetoken) instead.
+* [~~GetJwtFromKey~~](#getjwtfromkey) - Exchange API key for a JWT token (legacy) :warning: **Deprecated** Use [ExchangeToken](docs/sdks/apikeys/README.md#exchangetoken) instead.
 
 ## ~~GetJwtFromKey~~
 
-Exchange an API key for a JWT token
+This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.
 
 > :warning: **DEPRECATED**: Use auth.apiKeys.exchangeToken() instead. This method will be removed in a future release.. Use `ExchangeToken` instead.
 
@@ -39,8 +39,7 @@ func main() {
         Audience: "https://my-awesome-website.com",
         ExternalUserID: "the-user-id-in-your-system",
         Permissions: []string{
-            "agent:create",
-            "agent:read",
+            "read:responses",
         },
     }, nil)
     if err != nil {

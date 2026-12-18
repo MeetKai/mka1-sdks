@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.17.0 — 2026-12-18
+### ⚠️ Breaking changes
+* `Sdk.Auth.ApiKeys.ExchangeToken()`: `error` Changed
+### Other changes
+* `Sdk.Gdpr.OrgPurges.List()`: Added
+* `Sdk.Gdpr.OrgPurges.Get()`: Added
+
 ## v0.16.2 — 2026-12-18
 No SDK method changes.
 

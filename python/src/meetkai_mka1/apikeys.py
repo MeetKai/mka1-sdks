@@ -1562,28 +1562,11 @@ class APIKeys(BaseSDK):
                 errors.ExchangeAPIKeyTokenForbiddenErrorData, http_res
             )
             raise errors.ExchangeAPIKeyTokenForbiddenError(response_data, http_res)
-        if utils.match_response(http_res, "404", "application/json"):
+        if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenNotFoundErrorData, http_res
+                errors.ExchangeAPIKeyTokenInternalServerErrorData, http_res
             )
-            raise errors.ExchangeAPIKeyTokenNotFoundError(response_data, http_res)
-        if utils.match_response(http_res, "409", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenConflictErrorData, http_res
-            )
-            raise errors.ExchangeAPIKeyTokenConflictError(response_data, http_res)
-        if utils.match_response(http_res, "410", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenGoneErrorData, http_res
-            )
-            raise errors.ExchangeAPIKeyTokenGoneError(response_data, http_res)
-        if utils.match_response(http_res, "429", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenTooManyRequestsErrorData, http_res
-            )
-            raise errors.ExchangeAPIKeyTokenTooManyRequestsError(
-                response_data, http_res
-            )
+            raise errors.ExchangeAPIKeyTokenInternalServerError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -1712,28 +1695,11 @@ class APIKeys(BaseSDK):
                 errors.ExchangeAPIKeyTokenForbiddenErrorData, http_res
             )
             raise errors.ExchangeAPIKeyTokenForbiddenError(response_data, http_res)
-        if utils.match_response(http_res, "404", "application/json"):
+        if utils.match_response(http_res, "500", "application/json"):
             response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenNotFoundErrorData, http_res
+                errors.ExchangeAPIKeyTokenInternalServerErrorData, http_res
             )
-            raise errors.ExchangeAPIKeyTokenNotFoundError(response_data, http_res)
-        if utils.match_response(http_res, "409", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenConflictErrorData, http_res
-            )
-            raise errors.ExchangeAPIKeyTokenConflictError(response_data, http_res)
-        if utils.match_response(http_res, "410", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenGoneErrorData, http_res
-            )
-            raise errors.ExchangeAPIKeyTokenGoneError(response_data, http_res)
-        if utils.match_response(http_res, "429", "application/json"):
-            response_data = unmarshal_json_response(
-                errors.ExchangeAPIKeyTokenTooManyRequestsErrorData, http_res
-            )
-            raise errors.ExchangeAPIKeyTokenTooManyRequestsError(
-                response_data, http_res
-            )
+            raise errors.ExchangeAPIKeyTokenInternalServerError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)

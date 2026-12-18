@@ -77,7 +77,28 @@ func (e *ExchangeAPIKeyTokenRequest) GetBody() ExchangeAPIKeyTokenRequestBody {
 	return e.Body
 }
 
-// ExchangeAPIKeyTokenResponseBody - Signed JWT
+type ExchangeAPIKeyTokenDetail struct {
+	// Dot-path of the invalid field in the request body.
+	Path string `json:"path"`
+	// Validation error message for the field.
+	Message string `json:"message"`
+}
+
+func (e *ExchangeAPIKeyTokenDetail) GetPath() string {
+	if e == nil {
+		return ""
+	}
+	return e.Path
+}
+
+func (e *ExchangeAPIKeyTokenDetail) GetMessage() string {
+	if e == nil {
+		return ""
+	}
+	return e.Message
+}
+
+// ExchangeAPIKeyTokenResponseBody - Successfully exchanged API key for a JWT token
 type ExchangeAPIKeyTokenResponseBody struct {
 	// Signed JWT exchange token to use when calling downstream services.
 	Token string `json:"token"`
@@ -92,7 +113,7 @@ func (e *ExchangeAPIKeyTokenResponseBody) GetToken() string {
 
 type ExchangeAPIKeyTokenResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
-	// Signed JWT
+	// Successfully exchanged API key for a JWT token
 	Object *ExchangeAPIKeyTokenResponseBody
 }
 

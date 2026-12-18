@@ -1,6 +1,6 @@
 # ExchangeAPIKeyTokenResponseBody
 
-Signed JWT
+Successfully exchanged API key for a JWT token
 
 
 ## Fields

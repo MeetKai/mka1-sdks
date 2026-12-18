@@ -36,7 +36,7 @@ namespace MeetKai.MKA1.Types.Errors
     }
 
     /// <summary>
-    /// Invalid request body.
+    /// Invalid JSON or request fields. Each detail identifies the invalid field.
     /// </summary>
     public class GetJwtFromKeyBadRequestException : SDKException
     {

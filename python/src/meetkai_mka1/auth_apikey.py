@@ -26,9 +26,9 @@ class AuthAPIKey(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.GetJwtFromKeyResponse:
-        r"""Exchange API key for a JWT token
+        r"""Exchange API key for a JWT token (legacy)
 
-        Exchange an API key for a JWT token
+        This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -158,9 +158,9 @@ class AuthAPIKey(BaseSDK):
         timeout_ms: Optional[int] = None,
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.GetJwtFromKeyResponse:
-        r"""Exchange API key for a JWT token
+        r"""Exchange API key for a JWT token (legacy)
 
-        Exchange an API key for a JWT token
+        This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.
 
         If set, this operation will use `bearer_auth` from the global security.
 

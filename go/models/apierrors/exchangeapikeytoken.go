@@ -6,74 +6,19 @@ import (
 	"encoding/json"
 	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
 )
 
-// ExchangeAPIKeyTokenTooManyRequestsError - Rate limited
-type ExchangeAPIKeyTokenTooManyRequestsError struct {
+// ExchangeAPIKeyTokenInternalServerError - Internal server error
+type ExchangeAPIKeyTokenInternalServerError struct {
+	// Error message describing why the request failed.
 	Message  string                  `json:"message"`
 	HTTPMeta components.HTTPMetadata `json:"-"`
 }
 
-var _ error = &ExchangeAPIKeyTokenTooManyRequestsError{}
+var _ error = &ExchangeAPIKeyTokenInternalServerError{}
 
-func (e *ExchangeAPIKeyTokenTooManyRequestsError) Error() string {
-	if e != nil {
-		if e.Message != "" {
-			return e.Message
-		}
-	}
-
-	data, _ := json.Marshal(e)
-	return string(data)
-}
-
-// ExchangeAPIKeyTokenGoneError - Gone
-type ExchangeAPIKeyTokenGoneError struct {
-	Message  string                  `json:"message"`
-	HTTPMeta components.HTTPMetadata `json:"-"`
-}
-
-var _ error = &ExchangeAPIKeyTokenGoneError{}
-
-func (e *ExchangeAPIKeyTokenGoneError) Error() string {
-	if e != nil {
-		if e.Message != "" {
-			return e.Message
-		}
-	}
-
-	data, _ := json.Marshal(e)
-	return string(data)
-}
-
-// ExchangeAPIKeyTokenConflictError - Conflict
-type ExchangeAPIKeyTokenConflictError struct {
-	Message  string                  `json:"message"`
-	HTTPMeta components.HTTPMetadata `json:"-"`
-}
-
-var _ error = &ExchangeAPIKeyTokenConflictError{}
-
-func (e *ExchangeAPIKeyTokenConflictError) Error() string {
-	if e != nil {
-		if e.Message != "" {
-			return e.Message
-		}
-	}
-
-	data, _ := json.Marshal(e)
-	return string(data)
-}
-
-// ExchangeAPIKeyTokenNotFoundError - Not found
-type ExchangeAPIKeyTokenNotFoundError struct {
-	Message  string                  `json:"message"`
-	HTTPMeta components.HTTPMetadata `json:"-"`
-}
-
-var _ error = &ExchangeAPIKeyTokenNotFoundError{}
-
-func (e *ExchangeAPIKeyTokenNotFoundError) Error() string {
+func (e *ExchangeAPIKeyTokenInternalServerError) Error() string {
 	if e != nil {
 		if e.Message != "" {
 			return e.Message
@@ -107,8 +52,9 @@ func (e *ExchangeAPIKeyTokenForbiddenError) Error() string {
 	return string(data)
 }
 
-// ExchangeAPIKeyTokenUnauthorizedError - Unauthorized
+// ExchangeAPIKeyTokenUnauthorizedError - Missing or invalid API key, or requested permissions exceed the key scopes.
 type ExchangeAPIKeyTokenUnauthorizedError struct {
+	// Error message describing why the request failed.
 	Message  string                  `json:"message"`
 	HTTPMeta components.HTTPMetadata `json:"-"`
 }
@@ -126,10 +72,13 @@ func (e *ExchangeAPIKeyTokenUnauthorizedError) Error() string {
 	return string(data)
 }
 
-// ExchangeAPIKeyTokenBadRequestError - Bad request
+// ExchangeAPIKeyTokenBadRequestError - Invalid JSON or request fields. Each detail identifies the invalid field.
 type ExchangeAPIKeyTokenBadRequestError struct {
-	Message  string                  `json:"message"`
-	HTTPMeta components.HTTPMetadata `json:"-"`
+	// Top-level validation error summary for the request body.
+	Message string `json:"message"`
+	// List of field-level validation errors.
+	Details  []operations.ExchangeAPIKeyTokenDetail `json:"details"`
+	HTTPMeta components.HTTPMetadata                `json:"-"`
 }
 
 var _ error = &ExchangeAPIKeyTokenBadRequestError{}

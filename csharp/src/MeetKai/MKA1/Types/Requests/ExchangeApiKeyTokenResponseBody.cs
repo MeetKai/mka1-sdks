@@ -13,7 +13,7 @@ namespace MeetKai.MKA1.Types.Requests
     using Newtonsoft.Json;
 
     /// <summary>
-    /// Signed JWT.
+    /// Successfully exchanged API key for a JWT token.
     /// </summary>
     public class ExchangeApiKeyTokenResponseBody
     {

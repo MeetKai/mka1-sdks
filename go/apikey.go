@@ -31,8 +31,8 @@ func newAPIKey(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 	}
 }
 
-// GetJwtFromKey - Exchange API key for a JWT token
-// Exchange an API key for a JWT token
+// GetJwtFromKey - Exchange API key for a JWT token (legacy)
+// This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 //

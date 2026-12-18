@@ -17,6 +17,9 @@ namespace MeetKai.MKA1.Types.Errors
 
     public class ExchangeApiKeyTokenUnauthorizedExceptionPayload
     {
+        /// <summary>
+        /// Error message describing why the request failed.
+        /// </summary>
         [JsonProperty("message")]
         public string Message { get; set; } = default!;
 
@@ -25,7 +28,7 @@ namespace MeetKai.MKA1.Types.Errors
     }
 
     /// <summary>
-    /// Unauthorized.
+    /// Missing or invalid API key, or requested permissions exceed the key scopes.
     /// </summary>
     public class ExchangeApiKeyTokenUnauthorizedException : SDKException
     {

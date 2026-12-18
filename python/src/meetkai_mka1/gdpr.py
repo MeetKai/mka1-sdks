@@ -3,12 +3,14 @@
 from .basesdk import BaseSDK
 from .sdkconfiguration import SDKConfiguration
 from meetkai_mka1.orgexports import OrgExports
+from meetkai_mka1.orgpurges import OrgPurges
 from meetkai_mka1.privacyrequests import PrivacyRequests
 from typing import Optional
 
 
 class Gdpr(BaseSDK):
     org_exports: OrgExports
+    org_purges: OrgPurges
     privacy_requests: PrivacyRequests
 
     def __init__(
@@ -22,6 +24,7 @@ class Gdpr(BaseSDK):
         self.org_exports = OrgExports(
             self.sdk_configuration, parent_ref=self.parent_ref
         )
+        self.org_purges = OrgPurges(self.sdk_configuration, parent_ref=self.parent_ref)
         self.privacy_requests = PrivacyRequests(
             self.sdk_configuration, parent_ref=self.parent_ref
         )

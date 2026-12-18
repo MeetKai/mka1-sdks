@@ -26,10 +26,10 @@ namespace MeetKai.MKA1
     public interface IApiKey
     {
         /// <summary>
-        /// Exchange API key for a JWT token.
+        /// Exchange API key for a JWT token (legacy).
         /// </summary>
         /// <remarks>
-        /// Exchange an API key for a JWT token<br/>
+        /// This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="body">A <see cref="GetJwtFromKeyRequestBody"/> parameter.</param>
@@ -41,8 +41,8 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
-        /// <exception cref="GetJwtFromKeyBadRequestException">Invalid request body. Thrown when the API returns a 400 response.</exception>
-        /// <exception cref="GetJwtFromKeyUnauthorizedException">Unauthorized. Thrown when the API returns a 401 response.</exception>
+        /// <exception cref="GetJwtFromKeyBadRequestException">Invalid JSON or request fields. Each detail identifies the invalid field. Thrown when the API returns a 400 response.</exception>
+        /// <exception cref="GetJwtFromKeyUnauthorizedException">Missing or invalid API key, or requested permissions exceed the key scopes. Thrown when the API returns a 401 response.</exception>
         /// <exception cref="GetJwtFromKeyForbiddenException">`inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Thrown when the API returns a 403 response.</exception>
         /// <exception cref="GetJwtFromKeyInternalServerError">Internal server error. Thrown when the API returns a 500 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
@@ -69,10 +69,10 @@ namespace MeetKai.MKA1
         }
 
         /// <summary>
-        /// Exchange API key for a JWT token.
+        /// Exchange API key for a JWT token (legacy).
         /// </summary>
         /// <remarks>
-        /// Exchange an API key for a JWT token<br/>
+        /// This alias is deprecated. Use `POST /api/v1/authentication/api-keys/exchange-token` or `auth.apiKeys.exchangeToken()` instead.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="body">A <see cref="GetJwtFromKeyRequestBody"/> parameter.</param>
@@ -84,8 +84,8 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
-        /// <exception cref="GetJwtFromKeyBadRequestException">Invalid request body. Thrown when the API returns a 400 response.</exception>
-        /// <exception cref="GetJwtFromKeyUnauthorizedException">Unauthorized. Thrown when the API returns a 401 response.</exception>
+        /// <exception cref="GetJwtFromKeyBadRequestException">Invalid JSON or request fields. Each detail identifies the invalid field. Thrown when the API returns a 400 response.</exception>
+        /// <exception cref="GetJwtFromKeyUnauthorizedException">Missing or invalid API key, or requested permissions exceed the key scopes. Thrown when the API returns a 401 response.</exception>
         /// <exception cref="GetJwtFromKeyForbiddenException">`inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Thrown when the API returns a 403 response.</exception>
         /// <exception cref="GetJwtFromKeyInternalServerError">Internal server error. Thrown when the API returns a 500 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>

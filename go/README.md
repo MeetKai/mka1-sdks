@@ -262,7 +262,7 @@ func main() {
 
 ### [~~Auth.ApiKey~~](docs/sdks/apikey/README.md)
 
-* [~~GetJwtFromKey~~](docs/sdks/apikey/README.md#getjwtfromkey) - Exchange API key for a JWT token :warning: **Deprecated** Use [ExchangeToken](docs/sdks/apikeys/README.md#exchangetoken) instead.
+* [~~GetJwtFromKey~~](docs/sdks/apikey/README.md#getjwtfromkey) - Exchange API key for a JWT token (legacy) :warning: **Deprecated** Use [ExchangeToken](docs/sdks/apikeys/README.md#exchangetoken) instead.
 
 ### [Auth.ApiKeys](docs/sdks/apikeys/README.md)
 
@@ -578,6 +578,11 @@ func main() {
 * [Create](docs/sdks/orgexports/README.md#create) - Request an export of the caller's organization
 * [Get](docs/sdks/orgexports/README.md#get) - Read one export
 * [Download](docs/sdks/orgexports/README.md#download) - Download a completed export's archive
+
+### [Gdpr.OrgPurges](docs/sdks/orgpurges/README.md)
+
+* [List](docs/sdks/orgpurges/README.md#list) - List organization purges, newest first
+* [Get](docs/sdks/orgpurges/README.md#get) - Read one organization purge
 
 ### [Gdpr.PrivacyRequests](docs/sdks/privacyrequests/README.md)
 

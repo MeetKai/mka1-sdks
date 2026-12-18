@@ -62,7 +62,7 @@ class GetJwtFromKeyUnauthorizedErrorData(BaseModel):
 
 @dataclass(unsafe_hash=True)
 class GetJwtFromKeyUnauthorizedError(SDKError):
-    r"""Unauthorized"""
+    r"""Missing or invalid API key, or requested permissions exceed the key scopes."""
 
     data: GetJwtFromKeyUnauthorizedErrorData = field(hash=False)
 
@@ -87,7 +87,7 @@ class GetJwtFromKeyBadRequestErrorData(BaseModel):
 
 @dataclass(unsafe_hash=True)
 class GetJwtFromKeyBadRequestError(SDKError):
-    r"""Invalid request body"""
+    r"""Invalid JSON or request fields. Each detail identifies the invalid field."""
 
     data: GetJwtFromKeyBadRequestErrorData = field(hash=False)
 

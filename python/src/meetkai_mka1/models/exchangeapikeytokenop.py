@@ -106,15 +106,30 @@ class ExchangeAPIKeyTokenRequest(BaseModel):
         return m
 
 
+class ExchangeAPIKeyTokenDetailTypedDict(TypedDict):
+    path: str
+    r"""Dot-path of the invalid field in the request body."""
+    message: str
+    r"""Validation error message for the field."""
+
+
+class ExchangeAPIKeyTokenDetail(BaseModel):
+    path: str
+    r"""Dot-path of the invalid field in the request body."""
+
+    message: str
+    r"""Validation error message for the field."""
+
+
 class ExchangeAPIKeyTokenResponseTypedDict(TypedDict):
-    r"""Signed JWT"""
+    r"""Successfully exchanged API key for a JWT token"""
 
     token: str
     r"""Signed JWT exchange token to use when calling downstream services."""
 
 
 class ExchangeAPIKeyTokenResponse(BaseModel):
-    r"""Signed JWT"""
+    r"""Successfully exchanged API key for a JWT token"""
 
     token: str
     r"""Signed JWT exchange token to use when calling downstream services."""

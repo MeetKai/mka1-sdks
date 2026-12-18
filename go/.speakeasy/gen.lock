@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: a9be344d7ecb361b13147ad0f579c673
+  docChecksum: 6fbb6bc71eafa71637a8c943b260bc0f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.16.2
-  configChecksum: a32a22a087a235677a6a782dbf89506f
+  releaseVersion: 0.17.0
+  configChecksum: 4de86554c6c50266b926fb6248dba59d
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 7b016bd1-510b-4a38-b387-24359bf028a4
-  pristine_commit_hash: 0e836b4579bbe3a3fcaea337cbbbab88700d4576
-  pristine_tree_hash: 6cd77097d0de784ad2cbfc90cb1d3897436f1d12
+  generation_id: 91bc589d-8a72-4058-8b68-cc2bb6d672ac
+  pristine_commit_hash: 93413891fd139be30aeda18aded0550bc7796318
+  pristine_tree_hash: f33e8d5e4f3d19b27e53b8ef39915dce89b6a72b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -83,12 +83,12 @@ trackedFiles:
     pristine_git_object: 47d91a55c4d3824ab7654c83f8d9664f821d09cd
   apikey.go:
     id: e5092d46c19c
-    last_write_checksum: sha1:352c1a3fe20179aea708a84d9804d7954c14aca4
-    pristine_git_object: 585ed1eb04b4ebb7bbed33c883dc8a9a45841e37
+    last_write_checksum: sha1:015032878bf82fffdd6356c726116a932ed3a464
+    pristine_git_object: d6e48866ae3bb954795137bafb28d295d13725d9
   apikeys.go:
     id: 8baafe5dc76e
-    last_write_checksum: sha1:3556521bd32aa0a4ce73cd18e9dfafa636cf27cb
-    pristine_git_object: 961f62811ce1421eba440663724cdc2a61e0c136
+    last_write_checksum: sha1:a34f916cdc82a9be1b8c0b0eace6f48c39824e04
+    pristine_git_object: 400015eb35d4bcd3366e2556f75f9ad62858c550
   apps.go:
     id: 278ed0b2f47c
     last_write_checksum: sha1:c89a43712e2c47120acd43a907a5d95c47978d84
@@ -103,8 +103,8 @@ trackedFiles:
     pristine_git_object: e1ec473d233dd6310de8c47c8bec74a78482d78a
   auth.go:
     id: 082b9e5329e5
-    last_write_checksum: sha1:4b420423d6cdebe0a719885b6b10109b00aaed18
-    pristine_git_object: 173debe90c99ba4e3cb867936fac5873985d1d4b
+    last_write_checksum: sha1:705d9cdc4fb6c658e7d839dc19f8d83bb575a5d8
+    pristine_git_object: f72596fbc7ff96013635e3976bb9d9ff109d006b
   batches.go:
     id: 6a49e5c51c30
     last_write_checksum: sha1:7cf88180dbbbde2b8b9a299708769532982d1805
@@ -1067,32 +1067,20 @@ trackedFiles:
     pristine_git_object: 1ddf8cba033830e4df34bfcfd0e902f653b971a2
   docs/models/apierrors/exchangeapikeytokenbadrequesterror.md:
     id: 358a3e2748cf
-    last_write_checksum: sha1:5c86ea75bc2e8f266b13e05a6a25511428654cb4
-    pristine_git_object: 96542b75d45edcd7dda374ec72fdf6def11a5b08
-  docs/models/apierrors/exchangeapikeytokenconflicterror.md:
-    id: b038e45dbe71
-    last_write_checksum: sha1:cb2c1010956712e208c2b10e03239dd7f580bd29
-    pristine_git_object: 2de91ba8b3418008b15668bfba7d537a5305214e
+    last_write_checksum: sha1:aede7be0c94d7fcf909a98d2df6af670bada432c
+    pristine_git_object: 358c72ca9c3ad8d4469e8f7e7d671be0653a57ee
   docs/models/apierrors/exchangeapikeytokenforbiddenerror.md:
     id: aee1a26856fa
     last_write_checksum: sha1:df7bfa8023a08d1d6f8fc7664f7245012761ed80
     pristine_git_object: 0e2426b37648d8f8c9658b32274663fcb45374fc
-  docs/models/apierrors/exchangeapikeytokengoneerror.md:
-    id: 6b0ee201bdba
-    last_write_checksum: sha1:c153cee06f5f0ae6879d39f72c006b7450ad9ff1
-    pristine_git_object: a7ecb9d245a2046866d0e7f06557dd32aa41b9f3
-  docs/models/apierrors/exchangeapikeytokennotfounderror.md:
-    id: 3f812d20e138
-    last_write_checksum: sha1:43ed9bd808fce0142552a977f13fc3a44dc7998b
-    pristine_git_object: 13754a17dc02d225ded4e60fd9ee44ecee2c81d6
-  docs/models/apierrors/exchangeapikeytokentoomanyrequestserror.md:
-    id: 438ff67ed50a
-    last_write_checksum: sha1:968090ff72dc28e3655b839e3a98ac7578081d4f
-    pristine_git_object: 56c20fa8c6c16e646953492ce7b980a4d606dc62
+  docs/models/apierrors/exchangeapikeytokeninternalservererror.md:
+    id: d413a04a7db8
+    last_write_checksum: sha1:dd919130d7b76c0e109f7ea9f42e7d0ed2efc2a5
+    pristine_git_object: 6d27c4195f9e1e948bfaaa62dbe434c7515b80f0
   docs/models/apierrors/exchangeapikeytokenunauthorizederror.md:
     id: a5dfeada8ee6
-    last_write_checksum: sha1:b734e28062a81b055fdfda5f89b9e2915b930133
-    pristine_git_object: e1dece4a9f0b1a6b412002f0a38d097ef7fb3abc
+    last_write_checksum: sha1:a96834c1dbdd91febf87bb338b8e9e51f1d875f1
+    pristine_git_object: 71b3072c7b397d7c410286350269a5035e8a313c
   docs/models/apierrors/exchangesessiontokenbadrequesterror.md:
     id: d21cb5e4c337
     last_write_checksum: sha1:f6e001f916e1373ad39e05301b5d11fe08782455
@@ -1255,8 +1243,8 @@ trackedFiles:
     pristine_git_object: c2a8f941cf5d31677eeb6e2755e81d7b38fb01e5
   docs/models/apierrors/getjwtfromkeybadrequesterror.md:
     id: 03b5d0ca27a3
-    last_write_checksum: sha1:1e17fc5c34dc3461bedfeeedc5e4c4ed9038e7de
-    pristine_git_object: 044d4562ee793ce3579f1164fce71b871b7860c8
+    last_write_checksum: sha1:253915758cc190e0be88e53bca3cd3038136e3b4
+    pristine_git_object: cc49796d5fbf647f799b00a4fc41d8f8c640946b
   docs/models/apierrors/getjwtfromkeyforbiddenerror.md:
     id: 688d68be9c32
     last_write_checksum: sha1:49c6aadd3616eb0f6e6b0fc5b6e3f83047af5e2a
@@ -1267,8 +1255,8 @@ trackedFiles:
     pristine_git_object: d1336ae776c29a16ae192f7bceb1765cfdc24d77
   docs/models/apierrors/getjwtfromkeyunauthorizederror.md:
     id: c0c4a923706f
-    last_write_checksum: sha1:ec31eb89e52672ee024494077f99546abb74738d
-    pristine_git_object: b8571bc7538d163b15e5cefc7afb0d44fc7a8e0f
+    last_write_checksum: sha1:26c2279d367f4b871417a768217dbbb566be4f40
+    pristine_git_object: 0396b71f41492f3922c7ce053d0f05a6e0da4f0d
   docs/models/apierrors/getmembermodelaccessbadrequesterror.md:
     id: 8b969a96f1bc
     last_write_checksum: sha1:42658613b8b98cccbfcd6c683cf120a0ab7cdc48
@@ -6737,6 +6725,26 @@ trackedFiles:
     id: db0ad8748f70
     last_write_checksum: sha1:e02bed01fc6f35a360950248f9f0e2721312cf80
     pristine_git_object: 38967515190799a7170b2c7c2501c5498de8b942
+  docs/models/components/gdprorgpurge.md:
+    id: 1d7121ce97d7
+    last_write_checksum: sha1:52a519b1ab14869ce46c50a3cb4074025ad402bf
+    pristine_git_object: d4442741b4dcdfbe7e516995a59e32b3dbfd2a68
+  docs/models/components/gdprorgpurgeactivity.md:
+    id: c2a2eff29416
+    last_write_checksum: sha1:7a4647137374c612b7faa2c91a976f3d47e12832
+    pristine_git_object: 2b2fdb98fad422398dfa9869847364b5f513c21c
+  docs/models/components/gdprorgpurgeactivitystatus.md:
+    id: 067aee2a2a19
+    last_write_checksum: sha1:4322eec542dca79613fa66a61faa58d636594bcc
+    pristine_git_object: 1cf1feadfe805c896d9bdcdda12645343987df11
+  docs/models/components/gdprorgpurgedetail.md:
+    id: 8c985c848d87
+    last_write_checksum: sha1:285b1f3bc34547ada93127b8ca03ad9501f85a43
+    pristine_git_object: 9fac3686eba752f6cf15e44cf5387e8ab5d9cc47
+  docs/models/components/gdprorgpurgelist.md:
+    id: 2dfe437b28a6
+    last_write_checksum: sha1:65c42e0e2af69020c9cb98479e85fd3abd0e22d1
+    pristine_git_object: 6ea7b06ce5296890f16fe82eb8f724b890f96fa8
   docs/models/components/gdprprivacyrequest.md:
     id: 8b92e01b005e
     last_write_checksum: sha1:6cdb9eaab2a03ef70b24030fc9cdeb0aabfab525
@@ -13969,6 +13977,10 @@ trackedFiles:
     id: 0aeb3c8fd85f
     last_write_checksum: sha1:7e6a3f2a8ec3050694faf11310f932ff0278fa55
     pristine_git_object: 4fa2fc9a9b5f6ff652592b5b5e4c621466f5154a
+  docs/models/operations/exchangeapikeytokendetail.md:
+    id: 898ff050217f
+    last_write_checksum: sha1:91c21e1f0924876ee0fd05aabc6c7330a311ccab
+    pristine_git_object: 1b7238dd4b067c5ec2c3c9a23a22af22b3933636
   docs/models/operations/exchangeapikeytokenrequest.md:
     id: cef04c803757
     last_write_checksum: sha1:cb9531205a54a88343b06062dff82d64a80e5f08
@@ -13979,12 +13991,12 @@ trackedFiles:
     pristine_git_object: 702daec1adeb6a75cc085320dd6a062708197a33
   docs/models/operations/exchangeapikeytokenresponse.md:
     id: 539a150fd6e8
-    last_write_checksum: sha1:8fde68f457357527b11f844ae0575b3db5187940
-    pristine_git_object: 5456eacf4e05c18e8a85a206b5553225fef306d8
+    last_write_checksum: sha1:699cacaa1f098129bcbf7260c7694d100593f4fb
+    pristine_git_object: 55f817037c174f786de057e524e484ca56952e0e
   docs/models/operations/exchangeapikeytokenresponsebody.md:
     id: 4adc4c955eff
-    last_write_checksum: sha1:9e5b5fcc9e83243987ec69bce5c9d84ee4b3c37b
-    pristine_git_object: 4f3135f092db4bedb383de80dc735f9b27ca22f6
+    last_write_checksum: sha1:0a37ef853c92486db9e76282478e7884b694629a
+    pristine_git_object: a8bbbd12fca9cd5972963bf5754ad344d7310874
   docs/models/operations/exchangesessiontokenbadrequestdetail.md:
     id: 495fafc19eb0
     last_write_checksum: sha1:38d2e4c848f427b69547ab3f1a0c714a832cc0c6
@@ -15397,6 +15409,14 @@ trackedFiles:
     id: 019226ed76e8
     last_write_checksum: sha1:56af94ef6775d28eec539a1fe40a50862bbf966f
     pristine_git_object: 6bd0e515c25ecd13926792969ba09bf227f72082
+  docs/models/operations/getorgpurgerequest.md:
+    id: 118f3dc62e72
+    last_write_checksum: sha1:8d3cee78bc56c3de51962fef0f5dcac235fae96e
+    pristine_git_object: 7627cb8f3e02af607940da55472eb5466d22644a
+  docs/models/operations/getorgpurgeresponse.md:
+    id: add104d906aa
+    last_write_checksum: sha1:8995b5bac9084486732d7403f33686d194102dc6
+    pristine_git_object: 9f993fcf8b6fe7818319b310b50f665f26d4d491
   docs/models/operations/getorgquotaquotaperiod.md:
     id: 8cb676298e84
     last_write_checksum: sha1:579cd505e740d438e409bbbf1ceabc9c45efd1b5
@@ -17661,6 +17681,14 @@ trackedFiles:
     id: a69414a4ea2b
     last_write_checksum: sha1:a928b56ab349d4cf05f8a11f4a816aad6ff50ca3
     pristine_git_object: 5bf47c1e906c756cb61f2b3d323102299567b603
+  docs/models/operations/listorgpurgesrequest.md:
+    id: a943f0ba9c2a
+    last_write_checksum: sha1:fe8cdcdea981fac5a9a3c65a505692a3c62ad4ff
+    pristine_git_object: eb6051a91c776d9d1839ff1fff83f56d6b14535b
+  docs/models/operations/listorgpurgesresponse.md:
+    id: 6c8284f10d18
+    last_write_checksum: sha1:908e8ff69dfd06ef941802d422350db22d4d055a
+    pristine_git_object: 1c32c789cbe036cc5cf0ba5ec2f9b7dee111d866
   docs/models/operations/listorgrolesrequest.md:
     id: 7f8bfe24f9be
     last_write_checksum: sha1:323bf39e91a6be79144614a464420b528fb43539
@@ -21419,12 +21447,12 @@ trackedFiles:
     pristine_git_object: c46b1f1b485fedebe6f61063505842d124016d4f
   docs/sdks/apikey/README.md:
     id: 51af9b0b33e3
-    last_write_checksum: sha1:b3bc5928ae7d886326c279c6d60a0c31f4fcf432
-    pristine_git_object: 49802578a3703f5a350b31a7c70c7f2a23b15c86
+    last_write_checksum: sha1:e7833eecd30cd5b763160a2ffdc442baf514eaa5
+    pristine_git_object: 30b9d5d16ac3dfb616e43afdb1a4f68652cd3c4a
   docs/sdks/apikeys/README.md:
     id: e2bd25998427
-    last_write_checksum: sha1:827d94ed98801aa449fbbe559f84168c38f99c70
-    pristine_git_object: 8ea560b6d5f3c0709107fd854fb4e3e0dce43eb2
+    last_write_checksum: sha1:582b4d18f2c7d8b1c08fc7e7c4ff3857d1509698
+    pristine_git_object: 462e756ed267e49b5d8d91d098f18435d9181e20
   docs/sdks/apps/README.md:
     id: 9c9c1a6527a3
     last_write_checksum: sha1:dd6149836e2eff093d8a2bb8a25b697ad6091417
@@ -21629,6 +21657,10 @@ trackedFiles:
     id: 6fb8bbd636c5
     last_write_checksum: sha1:20f010b27972dc7b8a347920cd18ef4e4bd67aaf
     pristine_git_object: b24931e1927c1d0a60015a7b4836c6db791bebd7
+  docs/sdks/orgpurges/README.md:
+    id: 065011bdff22
+    last_write_checksum: sha1:41ebd6a80c8d65219ef6ae9e8aa5313d9f173e87
+    pristine_git_object: 0504d99121226e776d250636703a26f37532cf7f
   docs/sdks/orgs/README.md:
     id: 6cc5f56cec01
     last_write_checksum: sha1:20f272fbd6be50a3707dafbf6a6b0c46fd984c63
@@ -21783,8 +21815,8 @@ trackedFiles:
     pristine_git_object: d2cae8ca00beea61a1492acebe911a629501679e
   gdpr.go:
     id: "984784691512"
-    last_write_checksum: sha1:3f015f18fbde51cd3db79db0b62c7813eeabe10f
-    pristine_git_object: 2400e3353a7efa17aa3f6883c94c3cc4d8705987
+    last_write_checksum: sha1:c8c54f89dcbe38428d474b6b0a0c45ac33bd881c
+    pristine_git_object: 2a0391c38fb987cba0f7cbfaa4bdfefc1acb4dd5
   github.go:
     id: 2e757737cb76
     last_write_checksum: sha1:727f825e266ca8ca219dadd2639aea2270b84c41
@@ -22067,8 +22099,8 @@ trackedFiles:
     pristine_git_object: 7f3cdec18aba41458501cb3b585cce7f57274b6f
   models/apierrors/exchangeapikeytoken.go:
     id: 6a3f87e9c773
-    last_write_checksum: sha1:f90e2c900217a6af7abb4d2f83e64864f6babc5e
-    pristine_git_object: 95f11685ade7eb8d944aa179c63fff69763775f1
+    last_write_checksum: sha1:7264ddd3b926f14881ad12bbcdea6e58bae7aa55
+    pristine_git_object: 6dc5cc17cc35e9a59f895b67385c2543295a8bda
   models/apierrors/exchangesessiontoken.go:
     id: 39bcf7eb78bc
     last_write_checksum: sha1:2b4cbb438ccc503579221a2c0d844a7e693314b5
@@ -22103,8 +22135,8 @@ trackedFiles:
     pristine_git_object: c6bff5e2efc63dca62a9b6bf90871cc1645dab6c
   models/apierrors/getjwtfromkey.go:
     id: 4d0090062ec4
-    last_write_checksum: sha1:843b14c0228d49a9252a178d7f7e232f97400d5a
-    pristine_git_object: 4f4a0cfd87d96ca308c7e8a47c1210262a975e37
+    last_write_checksum: sha1:e8c119068081cdbdaced8cb147e1627c15974f55
+    pristine_git_object: eb4fd5fc2ac4d672be25e6925fa1c508f95cf9bd
   models/apierrors/getmembermodelaccess.go:
     id: f9af7d66ed67
     last_write_checksum: sha1:19b3090c95ebb1b34610b75ef7f377136328a39e
@@ -24333,6 +24365,22 @@ trackedFiles:
     id: cd7895c6e7dc
     last_write_checksum: sha1:40e867c4462e789fb7095c70bfa856b2b91d2b69
     pristine_git_object: 4ab91c588a24dfc2b033eab9e24825b43e020f7b
+  models/components/gdprorgpurge.go:
+    id: c81e8043d38f
+    last_write_checksum: sha1:f2818923b76e7abc7b79d3ce5fc45eb7a0651abe
+    pristine_git_object: ad65ee2ffe6e0e2fd75749c64adfef8478d47d53
+  models/components/gdprorgpurgeactivity.go:
+    id: 159bc6d22817
+    last_write_checksum: sha1:224718795d6847fecb47732a5020fd024936f550
+    pristine_git_object: 28f70db7fcbeb753df6b95318a05cfbdaf64b435
+  models/components/gdprorgpurgedetail.go:
+    id: 6b27a2b686cc
+    last_write_checksum: sha1:755e109f1f1fa2e1e1e7d12a611c9996919f8c16
+    pristine_git_object: f4a941a83bf3550d8a01edc4d41b5a3e47a093f6
+  models/components/gdprorgpurgelist.go:
+    id: 27fddadd1b57
+    last_write_checksum: sha1:ff8dc7a2f41febbcd8bb6cd565fcd71789d0169b
+    pristine_git_object: c6e53ddb720644b57ce58268c138d0804af82fb3
   models/components/gdprprivacyrequest.go:
     id: de4a44ac8dd0
     last_write_checksum: sha1:f42e706d4e3bc99f1e4b5dde891d8cb627d84e84
@@ -27751,8 +27799,8 @@ trackedFiles:
     pristine_git_object: 3da8f0ac406c5945c2b8eef15f303fb94cebf9fd
   models/operations/exchangeapikeytoken.go:
     id: a277ff241481
-    last_write_checksum: sha1:35809500c6f55a22f9ac37f4d5bacbcca333d642
-    pristine_git_object: a7e1f6344ee9470f06ff80f3aea67493745cfdfc
+    last_write_checksum: sha1:d0a3330c3eb934aa1d5a69c4b21260f3080ef17e
+    pristine_git_object: db42b5f3f32110a91475a7d893183db5a828427e
   models/operations/exchangesessiontoken.go:
     id: 3ed79255e2ae
     last_write_checksum: sha1:4654b5f2ad917589c96082789f16cca31e10b773
@@ -28165,6 +28213,10 @@ trackedFiles:
     id: 46b233a2f11f
     last_write_checksum: sha1:deac3b5afa40430c51f2731894c5e1cfd73a579b
     pristine_git_object: bfb2629337dd8c3154ff80ce7c42f097fdbf121d
+  models/operations/getorgpurge.go:
+    id: f1b527034b3d
+    last_write_checksum: sha1:f0185868ba07dcc829aa5fe36b6db1e975d5f5d3
+    pristine_git_object: db695c82607dcf6ac6c76bb09178880ef87f5c8b
   models/operations/getorgquota.go:
     id: 03c834e450c1
     last_write_checksum: sha1:ae41a4429e673f481eb97d64876582c6502faf30
@@ -28781,6 +28833,10 @@ trackedFiles:
     id: 08922f11f2d0
     last_write_checksum: sha1:a1492db92a9f553dcb2fbf1fec5fb6c6e0046706
     pristine_git_object: 083a09abfeef020fecef193b4ea7b3832be3cec0
+  models/operations/listorgpurges.go:
+    id: b2dc07c2d9e2
+    last_write_checksum: sha1:01ebe7ea954a7dec29cf01529d2568d4c88b9e2b
+    pristine_git_object: c2d6aa8ef55635fc1fdb83c76ab58aca9e3390ac
   models/operations/listorgroles.go:
     id: 6dc19a10418c
     last_write_checksum: sha1:1b5c27ecf34ea80d321105ff9d4f44faa5370483
@@ -29761,6 +29817,10 @@ trackedFiles:
     id: 358704c5af74
     last_write_checksum: sha1:4c953148830cd4d251945fa5d86eba44697744cb
     pristine_git_object: c84e01b252c16d5e1fc608c59a88d4843908b0fa
+  orgpurges.go:
+    id: 2bc2b22cc27a
+    last_write_checksum: sha1:72a7661342e9881052ff1b37db059f942b61ac18
+    pristine_git_object: f87390c4afc9ecc24091189e2116cad3128464b8
   orgs.go:
     id: 33ee8fec71cf
     last_write_checksum: sha1:d5bb7bb48636d7088ed61a1eada20549cb2a03a8
@@ -29815,8 +29875,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:a2f7ca72ee251e316c7b841d0fb197f97b5029a6
-    pristine_git_object: ad0335ed56647b9dd52964b2af83a8eba9083ac6
+    last_write_checksum: sha1:83620593f4c99ee1ff894f049039ef387e906f48
+    pristine_git_object: db43b5cc48fe02d7dd883a2e60b56487bdbb1eb1
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -32459,7 +32519,7 @@ examples:
         "200":
           application/json: {"token": "<value>"}
         "400":
-          application/json: {"message": "<value>"}
+          application/json: {"message": "<value>", "details": []}
         "401":
           application/json: {"message": "<value>"}
         "403":
@@ -32471,6 +32531,8 @@ examples:
         "410":
           application/json: {"message": "<value>"}
         "429":
+          application/json: {"message": "<value>"}
+        "500":
           application/json: {"message": "<value>"}
   createServiceAccount:
     speakeasy-default-create-service-account:
@@ -38238,4 +38300,30 @@ examples:
           application/json: {"message": "<value>"}
         "503":
           application/json: {"message": "<value>"}
+  listOrgPurges:
+    speakeasy-default-list-org-purges:
+      responses:
+        "200":
+          application/json: {"data": []}
+        "401":
+          application/json: {"code": "<value>", "message": "<value>", "request_id": "4634f0be-1385-483b-af45-2eec5d740587"}
+        "503":
+          application/json: {"code": "<value>", "message": "<value>", "request_id": "4634f0be-1385-483b-af45-2eec5d740587"}
+  getOrgPurge:
+    speakeasy-default-get-org-purge:
+      parameters:
+        path:
+          id: "61d2e226-4519-4f12-8460-1e0ebed3e55d"
+      responses:
+        "200":
+          application/json: {"activities": [], "created_at": "2026-07-10T20:47:16.197Z", "finished_at": "2026-05-04T13:15:15.441Z", "id": "f0759e92-9cfe-4d97-96ca-4844c9776489", "org_id": "<id>", "purge_after": "2025-06-10T19:02:07.647Z", "status": "completed"}
+        "401":
+          application/json: {"code": "<value>", "message": "<value>", "request_id": "bf8c179c-17ca-40be-8366-f7215bce108f"}
+        "503":
+          application/json: {"code": "<value>", "message": "<value>", "request_id": "bf8c179c-17ca-40be-8366-f7215bce108f"}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Auth.ApiKeys.ExchangeToken()`:  `error` **Changed** (Breaking ⚠️)
+  * `Sdk.Gdpr.OrgPurges.List()`: **Added**
+  * `Sdk.Gdpr.OrgPurges.Get()`: **Added**

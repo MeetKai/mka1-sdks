@@ -1,6 +1,6 @@
 # GetJwtFromKeyUnauthorizedError
 
-Unauthorized
+Missing or invalid API key, or requested permissions exceed the key scopes.
 
 
 ## Fields

@@ -28,7 +28,7 @@ namespace MeetKai.MKA1.Types.Errors
     }
 
     /// <summary>
-    /// Unauthorized.
+    /// Missing or invalid API key, or requested permissions exceed the key scopes.
     /// </summary>
     public class GetJwtFromKeyUnauthorizedException : SDKException
     {

@@ -332,8 +332,11 @@ func main() {
     )
 
     res, err := s.Auth.APIKeys.ExchangeToken(ctx, operations.ExchangeAPIKeyTokenRequestBody{
-        Audience: "https://medium-haversack.info/",
-        ExternalUserID: "<id>",
+        Audience: "https://my-awesome-website.com",
+        ExternalUserID: "the-user-id-in-your-system",
+        Permissions: []string{
+            "read:responses",
+        },
     }, nil)
     if err != nil {
         log.Fatal(err)
@@ -359,13 +362,10 @@ func main() {
 
 ### Errors
 
-| Error Type                                        | Status Code                                       | Content Type                                      |
-| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
-| apierrors.ExchangeAPIKeyTokenBadRequestError      | 400                                               | application/json                                  |
-| apierrors.ExchangeAPIKeyTokenUnauthorizedError    | 401                                               | application/json                                  |
-| apierrors.ExchangeAPIKeyTokenForbiddenError       | 403                                               | application/json                                  |
-| apierrors.ExchangeAPIKeyTokenNotFoundError        | 404                                               | application/json                                  |
-| apierrors.ExchangeAPIKeyTokenConflictError        | 409                                               | application/json                                  |
-| apierrors.ExchangeAPIKeyTokenGoneError            | 410                                               | application/json                                  |
-| apierrors.ExchangeAPIKeyTokenTooManyRequestsError | 429                                               | application/json                                  |
-| apierrors.APIError                                | 4XX, 5XX                                          | \*/\*                                             |
+| Error Type                                       | Status Code                                      | Content Type                                     |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| apierrors.ExchangeAPIKeyTokenBadRequestError     | 400                                              | application/json                                 |
+| apierrors.ExchangeAPIKeyTokenUnauthorizedError   | 401                                              | application/json                                 |
+| apierrors.ExchangeAPIKeyTokenForbiddenError      | 403                                              | application/json                                 |
+| apierrors.ExchangeAPIKeyTokenInternalServerError | 500                                              | application/json                                 |
+| apierrors.APIError                               | 4XX, 5XX                                         | \*/\*                                            |

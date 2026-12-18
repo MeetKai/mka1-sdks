@@ -20,7 +20,7 @@ namespace MeetKai.MKA1.Types.Requests
         public HTTPMetadata HttpMeta { get; set; } = default!;
 
         /// <summary>
-        /// Signed JWT.
+        /// Successfully exchanged API key for a JWT token.
         /// </summary>
         public ExchangeApiKeyTokenResponseBody? Object { get; set; }
     }

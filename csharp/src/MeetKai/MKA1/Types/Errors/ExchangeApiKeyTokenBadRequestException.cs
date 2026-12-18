@@ -10,22 +10,33 @@
 namespace MeetKai.MKA1.Types.Errors
 {
     using MeetKai.MKA1.Types.Components;
+    using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System;
+    using System.Collections.Generic;
     using System.Net.Http;
 
     public class ExchangeApiKeyTokenBadRequestExceptionPayload
     {
+        /// <summary>
+        /// Top-level validation error summary for the request body.
+        /// </summary>
         [JsonProperty("message")]
         public string Message { get; set; } = default!;
+
+        /// <summary>
+        /// List of field-level validation errors.
+        /// </summary>
+        [JsonProperty("details")]
+        public List<ExchangeApiKeyTokenDetail> Details { get; set; } = default!;
 
         [JsonProperty("-")]
         public HTTPMetadata HttpMeta { get; set; } = default!;
     }
 
     /// <summary>
-    /// Bad request.
+    /// Invalid JSON or request fields. Each detail identifies the invalid field.
     /// </summary>
     public class ExchangeApiKeyTokenBadRequestException : SDKException
     {
@@ -36,6 +47,9 @@ namespace MeetKai.MKA1.Types.Errors
 
         [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenBadRequestException.Payload.Message instead.")]
         private string? _message { get; set; }
+
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenBadRequestException.Payload.Details instead.")]
+        public List<ExchangeApiKeyTokenDetail> Details { get; set; } = default!;
 
         [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenBadRequestException.Payload.HttpMeta instead.")]
         public HTTPMetadata HttpMeta { get; set; } = default!;
@@ -62,6 +76,7 @@ namespace MeetKai.MKA1.Types.Errors
 
 #pragma warning disable CS0618
             _message = payload.Message;
+            Details = payload.Details;
             HttpMeta = payload.HttpMeta;
 #pragma warning restore CS0618
         }

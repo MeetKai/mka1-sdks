@@ -15,8 +15,11 @@ namespace MeetKai.MKA1.Types.Errors
     using System;
     using System.Net.Http;
 
-    public class ExchangeApiKeyTokenConflictExceptionPayload
+    public class ExchangeApiKeyTokenInternalServerErrorPayload
     {
+        /// <summary>
+        /// Error message describing why the request failed.
+        /// </summary>
         [JsonProperty("message")]
         public string Message { get; set; } = default!;
 
@@ -25,22 +28,22 @@ namespace MeetKai.MKA1.Types.Errors
     }
 
     /// <summary>
-    /// Conflict.
+    /// Internal server error.
     /// </summary>
-    public class ExchangeApiKeyTokenConflictException : SDKException
+    public class ExchangeApiKeyTokenInternalServerError : SDKException
     {
         /// <summary>
         ///  The original data that was passed to this exception.
         /// </summary>
-        public ExchangeApiKeyTokenConflictExceptionPayload Payload { get; }
+        public ExchangeApiKeyTokenInternalServerErrorPayload Payload { get; }
 
-        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenConflictException.Payload.Message instead.")]
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenInternalServerError.Payload.Message instead.")]
         private string? _message { get; set; }
 
-        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenConflictException.Payload.HttpMeta instead.")]
+        [Obsolete("This field will be removed in a future release, please migrate away from it as soon as possible. Use ExchangeApiKeyTokenInternalServerError.Payload.HttpMeta instead.")]
         public HTTPMetadata HttpMeta { get; set; } = default!;
 
-        private static string ErrorMessage(ExchangeApiKeyTokenConflictExceptionPayload payload, string body)
+        private static string ErrorMessage(ExchangeApiKeyTokenInternalServerErrorPayload payload, string body)
         {
             string? message = payload.Message;
             if (!string.IsNullOrEmpty(message))
@@ -51,8 +54,8 @@ namespace MeetKai.MKA1.Types.Errors
             return "API error occurred";
         }
 
-        public ExchangeApiKeyTokenConflictException(
-            ExchangeApiKeyTokenConflictExceptionPayload payload,
+        public ExchangeApiKeyTokenInternalServerError(
+            ExchangeApiKeyTokenInternalServerErrorPayload payload,
             HttpRequestMessage request,
             HttpResponseMessage response,
             string body

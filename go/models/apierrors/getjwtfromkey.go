@@ -52,7 +52,7 @@ func (e *GetJwtFromKeyForbiddenError) Error() string {
 	return string(data)
 }
 
-// GetJwtFromKeyUnauthorizedError - Unauthorized
+// GetJwtFromKeyUnauthorizedError - Missing or invalid API key, or requested permissions exceed the key scopes.
 type GetJwtFromKeyUnauthorizedError struct {
 	// Error message describing why the request failed.
 	Message  string                  `json:"message"`
@@ -72,7 +72,7 @@ func (e *GetJwtFromKeyUnauthorizedError) Error() string {
 	return string(data)
 }
 
-// GetJwtFromKeyBadRequestError - Invalid request body
+// GetJwtFromKeyBadRequestError - Invalid JSON or request fields. Each detail identifies the invalid field.
 type GetJwtFromKeyBadRequestError struct {
 	// Top-level validation error summary for the request body.
 	Message string `json:"message"`

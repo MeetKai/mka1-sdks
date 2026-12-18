@@ -9,6 +9,7 @@ import (
 
 type Gdpr struct {
 	OrgExports      *OrgExports
+	OrgPurges       *OrgPurges
 	PrivacyRequests *PrivacyRequests
 
 	rootSDK          *SDK
@@ -22,6 +23,7 @@ func newGdpr(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
 		OrgExports:       newOrgExports(rootSDK, sdkConfig, hooks),
+		OrgPurges:        newOrgPurges(rootSDK, sdkConfig, hooks),
 		PrivacyRequests:  newPrivacyRequests(rootSDK, sdkConfig, hooks),
 	}
 }

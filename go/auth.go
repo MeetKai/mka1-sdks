@@ -12,13 +12,13 @@ type Auth struct {
 	Scim            *Scim
 	Teams           *Teams
 	APIKeys         *APIKeys
+	APIKey          *APIKey
 	Groups          *Groups
 	ServiceAccounts *ServiceAccounts
 	Apps            *Apps
 	Cluster         *Cluster
 	ModelAccess     *ModelAccess
 	Oauth           *Oauth
-	APIKey          *APIKey
 
 	rootSDK          *SDK
 	sdkConfiguration config.SDKConfiguration
@@ -34,12 +34,12 @@ func newAuth(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 		Scim:             newScim(rootSDK, sdkConfig, hooks),
 		Teams:            newTeams(rootSDK, sdkConfig, hooks),
 		APIKeys:          newAPIKeys(rootSDK, sdkConfig, hooks),
+		APIKey:           newAPIKey(rootSDK, sdkConfig, hooks),
 		Groups:           newGroups(rootSDK, sdkConfig, hooks),
 		ServiceAccounts:  newServiceAccounts(rootSDK, sdkConfig, hooks),
 		Apps:             newApps(rootSDK, sdkConfig, hooks),
 		Cluster:          newCluster(rootSDK, sdkConfig, hooks),
 		ModelAccess:      newModelAccess(rootSDK, sdkConfig, hooks),
 		Oauth:            newOauth(rootSDK, sdkConfig, hooks),
-		APIKey:           newAPIKey(rootSDK, sdkConfig, hooks),
 	}
 }

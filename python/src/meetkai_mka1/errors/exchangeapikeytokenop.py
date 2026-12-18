@@ -4,89 +4,25 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import httpx
 from meetkai_mka1.errors import SDKError
+from meetkai_mka1.models import exchangeapikeytokenop as models_exchangeapikeytokenop
 from meetkai_mka1.types import BaseModel
-from typing import Optional
+from typing import List, Optional
 
 
-class ExchangeAPIKeyTokenTooManyRequestsErrorData(BaseModel):
+class ExchangeAPIKeyTokenInternalServerErrorData(BaseModel):
     message: str
+    r"""Error message describing why the request failed."""
 
 
 @dataclass(unsafe_hash=True)
-class ExchangeAPIKeyTokenTooManyRequestsError(SDKError):
-    r"""Rate limited"""
+class ExchangeAPIKeyTokenInternalServerError(SDKError):
+    r"""Internal server error"""
 
-    data: ExchangeAPIKeyTokenTooManyRequestsErrorData = field(hash=False)
-
-    def __init__(
-        self,
-        data: ExchangeAPIKeyTokenTooManyRequestsErrorData,
-        raw_response: httpx.Response,
-        body: Optional[str] = None,
-    ):
-        fallback = body or raw_response.text
-        message = str(data.message) or fallback
-        super().__init__(message, raw_response, body)
-        object.__setattr__(self, "data", data)
-
-
-class ExchangeAPIKeyTokenGoneErrorData(BaseModel):
-    message: str
-
-
-@dataclass(unsafe_hash=True)
-class ExchangeAPIKeyTokenGoneError(SDKError):
-    r"""Gone"""
-
-    data: ExchangeAPIKeyTokenGoneErrorData = field(hash=False)
+    data: ExchangeAPIKeyTokenInternalServerErrorData = field(hash=False)
 
     def __init__(
         self,
-        data: ExchangeAPIKeyTokenGoneErrorData,
-        raw_response: httpx.Response,
-        body: Optional[str] = None,
-    ):
-        fallback = body or raw_response.text
-        message = str(data.message) or fallback
-        super().__init__(message, raw_response, body)
-        object.__setattr__(self, "data", data)
-
-
-class ExchangeAPIKeyTokenConflictErrorData(BaseModel):
-    message: str
-
-
-@dataclass(unsafe_hash=True)
-class ExchangeAPIKeyTokenConflictError(SDKError):
-    r"""Conflict"""
-
-    data: ExchangeAPIKeyTokenConflictErrorData = field(hash=False)
-
-    def __init__(
-        self,
-        data: ExchangeAPIKeyTokenConflictErrorData,
-        raw_response: httpx.Response,
-        body: Optional[str] = None,
-    ):
-        fallback = body or raw_response.text
-        message = str(data.message) or fallback
-        super().__init__(message, raw_response, body)
-        object.__setattr__(self, "data", data)
-
-
-class ExchangeAPIKeyTokenNotFoundErrorData(BaseModel):
-    message: str
-
-
-@dataclass(unsafe_hash=True)
-class ExchangeAPIKeyTokenNotFoundError(SDKError):
-    r"""Not found"""
-
-    data: ExchangeAPIKeyTokenNotFoundErrorData = field(hash=False)
-
-    def __init__(
-        self,
-        data: ExchangeAPIKeyTokenNotFoundErrorData,
+        data: ExchangeAPIKeyTokenInternalServerErrorData,
         raw_response: httpx.Response,
         body: Optional[str] = None,
     ):
@@ -121,11 +57,12 @@ class ExchangeAPIKeyTokenForbiddenError(SDKError):
 
 class ExchangeAPIKeyTokenUnauthorizedErrorData(BaseModel):
     message: str
+    r"""Error message describing why the request failed."""
 
 
 @dataclass(unsafe_hash=True)
 class ExchangeAPIKeyTokenUnauthorizedError(SDKError):
-    r"""Unauthorized"""
+    r"""Missing or invalid API key, or requested permissions exceed the key scopes."""
 
     data: ExchangeAPIKeyTokenUnauthorizedErrorData = field(hash=False)
 
@@ -143,11 +80,14 @@ class ExchangeAPIKeyTokenUnauthorizedError(SDKError):
 
 class ExchangeAPIKeyTokenBadRequestErrorData(BaseModel):
     message: str
+    r"""Top-level validation error summary for the request body."""
+    details: List[models_exchangeapikeytokenop.ExchangeAPIKeyTokenDetail]
+    r"""List of field-level validation errors."""
 
 
 @dataclass(unsafe_hash=True)
 class ExchangeAPIKeyTokenBadRequestError(SDKError):
-    r"""Bad request"""
+    r"""Invalid JSON or request fields. Each detail identifies the invalid field."""
 
     data: ExchangeAPIKeyTokenBadRequestErrorData = field(hash=False)
 

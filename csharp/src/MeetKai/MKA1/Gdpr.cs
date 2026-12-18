@@ -18,6 +18,8 @@ namespace MeetKai.MKA1
     {
         public IOrgExports OrgExports { get; }
 
+        public IOrgPurges OrgPurges { get; }
+
         public IPrivacyRequests PrivacyRequests { get; }
     }
 
@@ -36,6 +38,12 @@ namespace MeetKai.MKA1
         public IOrgExports OrgExports { get; private set; }
 
         /// <summary>
+        /// OrgPurges SubSDK.
+        /// <see cref="IOrgPurges"/>
+        /// </summary>
+        public IOrgPurges OrgPurges { get; private set; }
+
+        /// <summary>
         /// PrivacyRequests SubSDK.
         /// <see cref="IPrivacyRequests"/>
         /// </summary>
@@ -45,6 +53,7 @@ namespace MeetKai.MKA1
         {
             SDKConfiguration = config;
             OrgExports = new OrgExports(SDKConfiguration);
+            OrgPurges = new OrgPurges(SDKConfiguration);
             PrivacyRequests = new PrivacyRequests(SDKConfiguration);
         }
     }

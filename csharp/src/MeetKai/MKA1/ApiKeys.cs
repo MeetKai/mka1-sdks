@@ -193,13 +193,10 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
-        /// <exception cref="ExchangeApiKeyTokenBadRequestException">Bad request. Thrown when the API returns a 400 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenUnauthorizedException">Unauthorized. Thrown when the API returns a 401 response.</exception>
+        /// <exception cref="ExchangeApiKeyTokenBadRequestException">Invalid JSON or request fields. Each detail identifies the invalid field. Thrown when the API returns a 400 response.</exception>
+        /// <exception cref="ExchangeApiKeyTokenUnauthorizedException">Missing or invalid API key, or requested permissions exceed the key scopes. Thrown when the API returns a 401 response.</exception>
         /// <exception cref="ExchangeApiKeyTokenForbiddenException">`inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Thrown when the API returns a 403 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenNotFoundException">Not found. Thrown when the API returns a 404 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenConflictException">Conflict. Thrown when the API returns a 409 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenGoneException">Gone. Thrown when the API returns a 410 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
+        /// <exception cref="ExchangeApiKeyTokenInternalServerError">Internal server error. Thrown when the API returns a 500 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ExchangeApiKeyTokenResponse> ExchangeTokenAsync(
             ExchangeApiKeyTokenRequestBody body,
@@ -1955,13 +1952,10 @@ namespace MeetKai.MKA1
         /// <exception cref="OperationCanceledException">The operation was aborted via the provided cancellation token.</exception>
         /// <exception cref="HttpRequestException">The HTTP request failed due to network issues.</exception>
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
-        /// <exception cref="ExchangeApiKeyTokenBadRequestException">Bad request. Thrown when the API returns a 400 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenUnauthorizedException">Unauthorized. Thrown when the API returns a 401 response.</exception>
+        /// <exception cref="ExchangeApiKeyTokenBadRequestException">Invalid JSON or request fields. Each detail identifies the invalid field. Thrown when the API returns a 400 response.</exception>
+        /// <exception cref="ExchangeApiKeyTokenUnauthorizedException">Missing or invalid API key, or requested permissions exceed the key scopes. Thrown when the API returns a 401 response.</exception>
         /// <exception cref="ExchangeApiKeyTokenForbiddenException">`inbound_ip_denied`: the organization's inbound IP rules reject the caller's source address. Thrown when the API returns a 403 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenNotFoundException">Not found. Thrown when the API returns a 404 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenConflictException">Conflict. Thrown when the API returns a 409 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenGoneException">Gone. Thrown when the API returns a 410 response.</exception>
-        /// <exception cref="ExchangeApiKeyTokenTooManyRequestsException">Rate limited. Thrown when the API returns a 429 response.</exception>
+        /// <exception cref="ExchangeApiKeyTokenInternalServerError">Internal server error. Thrown when the API returns a 500 response.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ExchangeApiKeyTokenResponse> ExchangeTokenAsync(
             ExchangeApiKeyTokenRequestBody body,
@@ -2174,19 +2168,19 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
-            else if (responseStatusCode == 404)
+            else if (responseStatusCode == 500)
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
                     var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    ExchangeApiKeyTokenNotFoundExceptionPayload payload;
+                    ExchangeApiKeyTokenInternalServerErrorPayload payload;
                     try
                     {
-                        payload = ResponseBodyDeserializer.DeserializeNotNull<ExchangeApiKeyTokenNotFoundExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
+                        payload = ResponseBodyDeserializer.DeserializeNotNull<ExchangeApiKeyTokenInternalServerErrorPayload>(httpResponseBody, NullValueHandling.Ignore);
                     }
                     catch (Exception ex)
                     {
-                        throw new ResponseValidationException("Failed to deserialize response body into ExchangeApiKeyTokenNotFoundExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
+                        throw new ResponseValidationException("Failed to deserialize response body into ExchangeApiKeyTokenInternalServerErrorPayload.", httpRequest, httpResponse, httpResponseBody, ex);
                     }
 
                     payload.HttpMeta = new Types.Components.HTTPMetadata() {
@@ -2194,82 +2188,7 @@ namespace MeetKai.MKA1
                         Request = httpRequest
                     };
 
-                    throw new ExchangeApiKeyTokenNotFoundException(payload, httpRequest, httpResponse, httpResponseBody);
-                }
-
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
-            }
-            else if (responseStatusCode == 409)
-            {
-                if (Utilities.IsContentTypeMatch("application/json", contentType))
-                {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    ExchangeApiKeyTokenConflictExceptionPayload payload;
-                    try
-                    {
-                        payload = ResponseBodyDeserializer.DeserializeNotNull<ExchangeApiKeyTokenConflictExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new ResponseValidationException("Failed to deserialize response body into ExchangeApiKeyTokenConflictExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
-                    }
-
-                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
-                        Response = httpResponse,
-                        Request = httpRequest
-                    };
-
-                    throw new ExchangeApiKeyTokenConflictException(payload, httpRequest, httpResponse, httpResponseBody);
-                }
-
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
-            }
-            else if (responseStatusCode == 410)
-            {
-                if (Utilities.IsContentTypeMatch("application/json", contentType))
-                {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    ExchangeApiKeyTokenGoneExceptionPayload payload;
-                    try
-                    {
-                        payload = ResponseBodyDeserializer.DeserializeNotNull<ExchangeApiKeyTokenGoneExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new ResponseValidationException("Failed to deserialize response body into ExchangeApiKeyTokenGoneExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
-                    }
-
-                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
-                        Response = httpResponse,
-                        Request = httpRequest
-                    };
-
-                    throw new ExchangeApiKeyTokenGoneException(payload, httpRequest, httpResponse, httpResponseBody);
-                }
-
-                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
-            }
-            else if (responseStatusCode == 429)
-            {
-                if (Utilities.IsContentTypeMatch("application/json", contentType))
-                {
-                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    ExchangeApiKeyTokenTooManyRequestsExceptionPayload payload;
-                    try
-                    {
-                        payload = ResponseBodyDeserializer.DeserializeNotNull<ExchangeApiKeyTokenTooManyRequestsExceptionPayload>(httpResponseBody, NullValueHandling.Ignore);
-                    }
-                    catch (Exception ex)
-                    {
-                        throw new ResponseValidationException("Failed to deserialize response body into ExchangeApiKeyTokenTooManyRequestsExceptionPayload.", httpRequest, httpResponse, httpResponseBody, ex);
-                    }
-
-                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
-                        Response = httpResponse,
-                        Request = httpRequest
-                    };
-
-                    throw new ExchangeApiKeyTokenTooManyRequestsException(payload, httpRequest, httpResponse, httpResponseBody);
+                    throw new ExchangeApiKeyTokenInternalServerError(payload, httpRequest, httpResponse, httpResponseBody);
                 }
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));

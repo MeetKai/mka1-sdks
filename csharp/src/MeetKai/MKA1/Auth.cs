@@ -24,6 +24,8 @@ namespace MeetKai.MKA1
 
         public IApiKeys ApiKeys { get; }
 
+        public IApiKey ApiKey { get; }
+
         public IGroups Groups { get; }
 
         public IServiceAccounts ServiceAccounts { get; }
@@ -35,8 +37,6 @@ namespace MeetKai.MKA1
         public IModelAccess ModelAccess { get; }
 
         public IOauth Oauth { get; }
-
-        public IApiKey ApiKey { get; }
     }
 
     public class Auth : IAuth
@@ -70,6 +70,12 @@ namespace MeetKai.MKA1
         /// <see cref="IApiKeys"/>
         /// </summary>
         public IApiKeys ApiKeys { get; private set; }
+
+        /// <summary>
+        /// ApiKey SubSDK.
+        /// <see cref="IApiKey"/>
+        /// </summary>
+        public IApiKey ApiKey { get; private set; }
 
         /// <summary>
         /// Groups SubSDK.
@@ -107,12 +113,6 @@ namespace MeetKai.MKA1
         /// </summary>
         public IOauth Oauth { get; private set; }
 
-        /// <summary>
-        /// ApiKey SubSDK.
-        /// <see cref="IApiKey"/>
-        /// </summary>
-        public IApiKey ApiKey { get; private set; }
-
         public Auth(SDKConfig config)
         {
             SDKConfiguration = config;
@@ -120,13 +120,13 @@ namespace MeetKai.MKA1
             Scim = new Scim(SDKConfiguration);
             Teams = new Teams(SDKConfiguration);
             ApiKeys = new ApiKeys(SDKConfiguration);
+            ApiKey = new ApiKey(SDKConfiguration);
             Groups = new Groups(SDKConfiguration);
             ServiceAccounts = new ServiceAccounts(SDKConfiguration);
             Apps = new Apps(SDKConfiguration);
             Cluster = new Cluster(SDKConfiguration);
             ModelAccess = new ModelAccess(SDKConfiguration);
             Oauth = new Oauth(SDKConfiguration);
-            ApiKey = new ApiKey(SDKConfiguration);
         }
     }
 }
