@@ -97,8 +97,8 @@ namespace MeetKai.MKA1
         /// Delete a repository.
         /// </summary>
         /// <remarks>
-        /// Removes a repository; org owner/admin only. The deletion is<br/>
-        /// authoritative; the contents are cleaned up best-effort.<br/>
+        /// Removes a repository. The caller must be allowed to manage it. The<br/>
+        /// deletion is authoritative; the contents are cleaned up best-effort.<br/>
         /// <br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
@@ -114,7 +114,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 500 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteRepoResponse> DeleteAsync(
@@ -129,8 +129,8 @@ namespace MeetKai.MKA1
         /// Get a repository.
         /// </summary>
         /// <remarks>
-        /// Reads a single repository after the org+role access check (org<br/>
-        /// owner/admin of the repository's org only).<br/>
+        /// Reads a single repository. The caller must be allowed to read it: its<br/>
+        /// creator or an admin of its org.<br/>
         /// <br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
@@ -146,7 +146,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403 or 404 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<GetRepoResponse> GetAsync(
@@ -161,9 +161,10 @@ namespace MeetKai.MKA1
         /// Update a repository's labels.
         /// </summary>
         /// <remarks>
-        /// Applies a label-only update (name/description/kind); org owner/admin<br/>
-        /// only. The repository id is stable, so a rename touches no contents.<br/>
-        /// Omitted fields are left unchanged.<br/>
+        /// Applies a label-only update (name/description/kind). The caller must<br/>
+        /// be allowed to write to the repository, and to manage it when the<br/>
+        /// update changes `name`. The repository id is stable, so a rename<br/>
+        /// touches no contents. Omitted fields are left unchanged.<br/>
         /// <br/>
         /// `kind` is the ONE way a repository's kind changes after creation (the<br/>
         /// protocol planes never change it): it types a legacy `kind: null`<br/>
@@ -192,7 +193,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Malformed request. `error` is one of `invalid_body`, `invalid_name` or&lt;br/&gt;<br/>
-        /// `invalid_kind`. Thrown when the API returns a 400, 401, 403, 404, 409 or 500 response.
+        /// `invalid_kind`. Thrown when the API returns a 400, 401, 403, 404, 409, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<PatchRepoResponse> UpdateAsync(
@@ -670,8 +671,8 @@ namespace MeetKai.MKA1
         /// Delete a repository.
         /// </summary>
         /// <remarks>
-        /// Removes a repository; org owner/admin only. The deletion is<br/>
-        /// authoritative; the contents are cleaned up best-effort.<br/>
+        /// Removes a repository. The caller must be allowed to manage it. The<br/>
+        /// deletion is authoritative; the contents are cleaned up best-effort.<br/>
         /// <br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
@@ -687,7 +688,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 500 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteRepoResponse> DeleteAsync(
@@ -830,7 +831,7 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
-            else if (responseStatusCode == 500)
+            else if (new List<int> { 500, 503 }.Contains(responseStatusCode))
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
@@ -871,8 +872,8 @@ namespace MeetKai.MKA1
         /// Get a repository.
         /// </summary>
         /// <remarks>
-        /// Reads a single repository after the org+role access check (org<br/>
-        /// owner/admin of the repository's org only).<br/>
+        /// Reads a single repository. The caller must be allowed to read it: its<br/>
+        /// creator or an admin of its org.<br/>
         /// <br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
@@ -888,7 +889,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403 or 404 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<GetRepoResponse> GetAsync(
@@ -1049,6 +1050,31 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
+            else if (responseStatusCode == 503)
+            {
+                if (Utilities.IsContentTypeMatch("application/json", contentType))
+                {
+                    var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
+                    RepoErrorPayload payload;
+                    try
+                    {
+                        payload = ResponseBodyDeserializer.DeserializeNotNull<RepoErrorPayload>(httpResponseBody, NullValueHandling.Ignore);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new ResponseValidationException("Failed to deserialize response body into RepoErrorPayload.", httpRequest, httpResponse, httpResponseBody, ex);
+                    }
+
+                    payload.HttpMeta = new Types.Components.HTTPMetadata() {
+                        Response = httpResponse,
+                        Request = httpRequest
+                    };
+
+                    throw new RepoError(payload, httpRequest, httpResponse, httpResponseBody);
+                }
+
+                throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
+            }
             else if (responseStatusCode >= 400 && responseStatusCode < 500)
             {
                 throw new Types.Errors.APIException("API error occurred", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
@@ -1065,9 +1091,10 @@ namespace MeetKai.MKA1
         /// Update a repository's labels.
         /// </summary>
         /// <remarks>
-        /// Applies a label-only update (name/description/kind); org owner/admin<br/>
-        /// only. The repository id is stable, so a rename touches no contents.<br/>
-        /// Omitted fields are left unchanged.<br/>
+        /// Applies a label-only update (name/description/kind). The caller must<br/>
+        /// be allowed to write to the repository, and to manage it when the<br/>
+        /// update changes `name`. The repository id is stable, so a rename<br/>
+        /// touches no contents. Omitted fields are left unchanged.<br/>
         /// <br/>
         /// `kind` is the ONE way a repository's kind changes after creation (the<br/>
         /// protocol planes never change it): it types a legacy `kind: null`<br/>
@@ -1096,7 +1123,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Malformed request. `error` is one of `invalid_body`, `invalid_name` or&lt;br/&gt;<br/>
-        /// `invalid_kind`. Thrown when the API returns a 400, 401, 403, 404, 409 or 500 response.
+        /// `invalid_kind`. Thrown when the API returns a 400, 401, 403, 404, 409, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<PatchRepoResponse> UpdateAsync(
@@ -1266,7 +1293,7 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
-            else if (responseStatusCode == 500)
+            else if (new List<int> { 500, 503 }.Contains(responseStatusCode))
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {

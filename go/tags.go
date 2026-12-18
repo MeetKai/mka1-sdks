@@ -34,8 +34,7 @@ func newTags(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks
 // Lists the container-image tags a repository holds, newest-moved first,
 // each with the manifest it points at, the manifest's media type, the
 // image's declared size and when the tag last moved. The same access
-// check as reading the repository (org owner/admin; `read:repos` for a
-// key).
+// check as reading the repository (`read:repos` for a key).
 //
 // It is a fact about what the repository HOLDS, not about its `kind`:
 // a `model` lists `[]`, and a legacy `kind: null` repository that still
@@ -276,6 +275,8 @@ func (s *Tags) List(ctx context.Context, org string, name string, xOnBehalfOf *s
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
 	case httpRes.StatusCode == 500:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
@@ -325,7 +326,8 @@ func (s *Tags) List(ctx context.Context, org string, name string, xOnBehalfOf *s
 }
 
 // Delete an image tag
-// Removes one tag; org owner/admin only (`write:repos` for a key). The
+// Removes one tag. The caller must be allowed to write to the
+// repository (and hold `write:repos`, for a key). The
 // same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:
 // the name goes and the image stays, reachable by digest and by any
 // other tag that names it.
@@ -547,6 +549,8 @@ func (s *Tags) Delete(ctx context.Context, org string, name string, tag string, 
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
 	case httpRes.StatusCode == 500:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)

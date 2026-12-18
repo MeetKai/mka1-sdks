@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 737d2b1ecc019347cdd8d1ed95a7de16
+  docChecksum: 327f20211d01fb0f350474c0b0358495
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.31.3
-  configChecksum: 52f39201dabe006c597872bde59b001b
+  releaseVersion: 0.31.4
+  configChecksum: b88726dfe35ea6a1fdcf7ac6293858f8
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 72434aa0-834d-449e-8a90-c08e7ffb0c27
-  pristine_commit_hash: e3b83ae3b1d941ddf70b514b93c6a79ed3d027d2
-  pristine_tree_hash: 44f4c6fe8b3317bf98a3807aa113d918916c2ae6
+  generation_id: ae87e6e1-60f0-4fff-bf6c-ab498367de7c
+  pristine_commit_hash: 97fbccae9034cd83b3b997dbb80bfc9fdefbdfd9
+  pristine_tree_hash: 491ff9c2385e5aed3b12b61d2f44b0e263396d43
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -294,8 +294,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:773fb17a79b86c7a33bbe95121a8c180409c2bf0
-    pristine_git_object: 301eafafddbba577632d674a790d0ad339e0e9cf
+    last_write_checksum: sha1:59b20cb2aa5c08593c7b1c159637be8f97345e6a
+    pristine_git_object: f7e048d3b6c76b235bcd7517c895582f15fdbc0d
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -342,8 +342,8 @@ trackedFiles:
     pristine_git_object: b6f8300d90d3afbbde51abc18825a2909092a18e
   src/MeetKai/MKA1/Repos.cs:
     id: 07a7f390d1c4
-    last_write_checksum: sha1:4abed5f884254242576bc32d100716b3ba8be400
-    pristine_git_object: 0dbbe93671393355a07480a5f580b1f9f0adae3b
+    last_write_checksum: sha1:23176934ceb7e375f7004ba3f2b17f5303a3f474
+    pristine_git_object: 782ec4a1d5cc4ba25cdaabb5040ae172715639bf
   src/MeetKai/MKA1/ResourcePolicies.cs:
     id: 7a07abce7010
     last_write_checksum: sha1:84cd1043026e46a33b4acfc7759841e7fa64b5fd
@@ -366,8 +366,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:ce02a1c3d43c474dc6347dcae650b370c5aaf463
-    pristine_git_object: 9a5e91f7dc8412755cbd127fcf13e9ecaf56abb4
+    last_write_checksum: sha1:dd6c41ef2df25ee6abbe6f21699d2220b082d81c
+    pristine_git_object: 87a70be55e99e000157f06a384cd8b2f04028e3a
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -414,8 +414,8 @@ trackedFiles:
     pristine_git_object: 2fd249abfacff48f94bf067a9ae571d148432e88
   src/MeetKai/MKA1/Tags.cs:
     id: dbc41d7c16b2
-    last_write_checksum: sha1:7f20f747364cb669d7e171474cab73d73e8f36d0
-    pristine_git_object: b2b4583e6e942d0f906852b17f1c5a7c86801cea
+    last_write_checksum: sha1:e5d155419c1aca6e3e62058caa26b00c9ec757c5
+    pristine_git_object: f14e4b0c050b60eee4ca8b9eac519dcecb27de38
   src/MeetKai/MKA1/Teams.cs:
     id: 02eb658746aa
     last_write_checksum: sha1:88dcbcf503185cb235409f838d31c5256254761b
@@ -21894,8 +21894,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:cf06938f680d0b9503feceffc88bb4fe3c0735bc
-    pristine_git_object: 783fcfcef9cf5bf2ab8fc6fd39fbe69a4a0e4cf8
+    last_write_checksum: sha1:df4d093131da80bd0b7668cbdeec074209e98472
+    pristine_git_object: 6d83207d7a41456bbd39f1ff14fb98745e5178e6
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -26578,6 +26578,8 @@ examples:
         "200":
           application/json: {"created_at": "2026-06-14T02:27:53.297Z", "creator": "usr_01j9z8w3k6m2q4r7t9v1x3y5z7", "description": "Fine-tuned weights for the acme assistant.", "id": "rqz4h6k2m5n7p9r3t5v7w9x2", "kind": "repo", "name": "my-model", "org": "acme"}
         "401":
+          application/json: {"correlation_id": "<id>", "error": "not_found"}
+        "503":
           application/json: {"correlation_id": "<id>", "error": "not_found"}
   patchRepo:
     speakeasy-default-patch-repo:
@@ -31990,11 +31992,8 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Csharp SDK Changes:
-  * `Sdk.AgentTriggers.ListAgentTriggers()`: **Added**
-  * `Sdk.AgentTriggers.CreateAgentTrigger()`: **Added**
-  * `Sdk.AgentTriggers.GetAgentTrigger()`: **Added**
-  * `Sdk.AgentTriggers.UpdateAgentTrigger()`: **Added**
-  * `Sdk.AgentTriggers.DeleteAgentTrigger()`: **Added**
-  * `Sdk.AgentTriggers.PauseAgentTrigger()`: **Added**
-  * `Sdk.AgentTriggers.ResumeAgentTrigger()`: **Added**
-  * `Sdk.AgentTriggers.RotateAgentTriggerSecret()`: **Added**
+  * `Sdk.Repos.Delete()`:  `error.status[503]` **Added**
+  * `Sdk.Repos.Get()`:  `error.status[503]` **Added**
+  * `Sdk.Repos.Update()`:  `error.status[503]` **Added**
+  * `Sdk.Repos.Tags.List()`:  `error.status[503]` **Added**
+  * `Sdk.Repos.Tags.Delete()`:  `error.status[503]` **Added**

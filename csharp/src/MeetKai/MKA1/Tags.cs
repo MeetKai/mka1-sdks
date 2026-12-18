@@ -32,8 +32,7 @@ namespace MeetKai.MKA1
         /// Lists the container-image tags a repository holds, newest-moved first,<br/>
         /// each with the manifest it points at, the manifest's media type, the<br/>
         /// image's declared size and when the tag last moved. The same access<br/>
-        /// check as reading the repository (org owner/admin; `read:repos` for a<br/>
-        /// key).<br/>
+        /// check as reading the repository (`read:repos` for a key).<br/>
         /// <br/>
         /// It is a fact about what the repository HOLDS, not about its `kind`:<br/>
         /// a `model` lists `[]`, and a legacy `kind: null` repository that still<br/>
@@ -59,7 +58,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 500 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListRepoTagsResponse> ListAsync(
@@ -74,7 +73,8 @@ namespace MeetKai.MKA1
         /// Delete an image tag.
         /// </summary>
         /// <remarks>
-        /// Removes one tag; org owner/admin only (`write:repos` for a key). The<br/>
+        /// Removes one tag. The caller must be allowed to write to the<br/>
+        /// repository (and hold `write:repos`, for a key). The<br/>
         /// same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:<br/>
         /// the name goes and the image stays, reachable by digest and by any<br/>
         /// other tag that names it.<br/>
@@ -100,7 +100,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 500 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<DeleteRepoTagResponse> DeleteAsync(
@@ -133,8 +133,7 @@ namespace MeetKai.MKA1
         /// Lists the container-image tags a repository holds, newest-moved first,<br/>
         /// each with the manifest it points at, the manifest's media type, the<br/>
         /// image's declared size and when the tag last moved. The same access<br/>
-        /// check as reading the repository (org owner/admin; `read:repos` for a<br/>
-        /// key).<br/>
+        /// check as reading the repository (`read:repos` for a key).<br/>
         /// <br/>
         /// It is a fact about what the repository HOLDS, not about its `kind`:<br/>
         /// a `model` lists `[]`, and a legacy `kind: null` repository that still<br/>
@@ -160,7 +159,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 500 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListRepoTagsResponse> ListAsync(
@@ -321,7 +320,7 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
-            else if (responseStatusCode == 500)
+            else if (new List<int> { 500, 503 }.Contains(responseStatusCode))
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
@@ -362,7 +361,8 @@ namespace MeetKai.MKA1
         /// Delete an image tag.
         /// </summary>
         /// <remarks>
-        /// Removes one tag; org owner/admin only (`write:repos` for a key). The<br/>
+        /// Removes one tag. The caller must be allowed to write to the<br/>
+        /// repository (and hold `write:repos`, for a key). The<br/>
         /// same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:<br/>
         /// the name goes and the image stays, reachable by digest and by any<br/>
         /// other tag that names it.<br/>
@@ -388,7 +388,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="RepoError">
         /// Missing or incomplete tenancy identity (`unauthorized`). The control&lt;br/&gt;<br/>
-        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404 or 500 response.
+        /// plane requires an org-scoped identity (user + org). Thrown when the API returns a 401, 403, 404, 500 or 503 response.
         /// </exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<DeleteRepoTagResponse> DeleteAsync(
@@ -534,7 +534,7 @@ namespace MeetKai.MKA1
 
                 throw new Types.Errors.APIException("Unknown content type received", httpRequest, httpResponse, await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None));
             }
-            else if (responseStatusCode == 500)
+            else if (new List<int> { 500, 503 }.Contains(responseStatusCode))
             {
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {

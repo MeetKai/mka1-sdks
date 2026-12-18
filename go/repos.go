@@ -619,8 +619,8 @@ func (s *Repos) Create(ctx context.Context, body components.CreateRepoRequest, x
 }
 
 // Delete a repository
-// Removes a repository; org owner/admin only. The deletion is
-// authoritative; the contents are cleaned up best-effort.
+// Removes a repository. The caller must be allowed to manage it. The
+// deletion is authoritative; the contents are cleaned up best-effort.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Repos) Delete(ctx context.Context, org string, name string, xOnBehalfOf *string, opts ...operations.Option) (*operations.DeleteRepoResponse, error) {
@@ -832,6 +832,8 @@ func (s *Repos) Delete(ctx context.Context, org string, name string, xOnBehalfOf
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
 	case httpRes.StatusCode == 500:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
@@ -881,8 +883,8 @@ func (s *Repos) Delete(ctx context.Context, org string, name string, xOnBehalfOf
 }
 
 // Get a repository
-// Reads a single repository after the org+role access check (org
-// owner/admin of the repository's org only).
+// Reads a single repository. The caller must be allowed to read it: its
+// creator or an admin of its org.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Repos) Get(ctx context.Context, org string, name string, xOnBehalfOf *string, opts ...operations.Option) (*operations.GetRepoResponse, error) {
@@ -1112,6 +1114,31 @@ func (s *Repos) Get(ctx context.Context, org string, name string, xOnBehalfOf *s
 			}
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
+	case httpRes.StatusCode == 503:
+		switch {
+		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+
+			var out apierrors.RepoError
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, apierrors.NewResponseValidationError("response did not match the declared error schema", httpRes.StatusCode, string(rawBody), httpRes, err)
+			}
+
+			out.HTTPMeta = components.HTTPMetadata{
+				Request:  req,
+				Response: httpRes,
+			}
+			return nil, &out
+		default:
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
+		}
 	case httpRes.StatusCode >= 400 && httpRes.StatusCode < 500:
 		rawBody, err := utils.ConsumeRawBody(httpRes)
 		if err != nil {
@@ -1137,9 +1164,10 @@ func (s *Repos) Get(ctx context.Context, org string, name string, xOnBehalfOf *s
 }
 
 // Update a repository's labels
-// Applies a label-only update (name/description/kind); org owner/admin
-// only. The repository id is stable, so a rename touches no contents.
-// Omitted fields are left unchanged.
+// Applies a label-only update (name/description/kind). The caller must
+// be allowed to write to the repository, and to manage it when the
+// update changes `name`. The repository id is stable, so a rename
+// touches no contents. Omitted fields are left unchanged.
 //
 // `kind` is the ONE way a repository's kind changes after creation (the
 // protocol planes never change it): it types a legacy `kind: null`
@@ -1394,6 +1422,8 @@ func (s *Repos) Update(ctx context.Context, org string, name string, body compon
 			return nil, apierrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
 	case httpRes.StatusCode == 500:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)

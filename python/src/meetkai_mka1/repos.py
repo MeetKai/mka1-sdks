@@ -516,8 +516,8 @@ class Repos(BaseSDK):
     ):
         r"""Delete a repository
 
-        Removes a repository; org owner/admin only. The deletion is
-        authoritative; the contents are cleaned up best-effort.
+        Removes a repository. The caller must be allowed to manage it. The
+        deletion is authoritative; the contents are cleaned up best-effort.
 
 
         If set, this operation will use `bearer_auth` from the global security.
@@ -603,7 +603,7 @@ class Repos(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -628,8 +628,8 @@ class Repos(BaseSDK):
     ):
         r"""Delete a repository
 
-        Removes a repository; org owner/admin only. The deletion is
-        authoritative; the contents are cleaned up best-effort.
+        Removes a repository. The caller must be allowed to manage it. The
+        deletion is authoritative; the contents are cleaned up best-effort.
 
 
         If set, this operation will use `bearer_auth` from the global security.
@@ -715,7 +715,7 @@ class Repos(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -740,8 +740,8 @@ class Repos(BaseSDK):
     ) -> models.Repo:
         r"""Get a repository
 
-        Reads a single repository after the org+role access check (org
-        owner/admin of the repository's org only).
+        Reads a single repository. The caller must be allowed to read it: its
+        creator or an admin of its org.
 
 
         If set, this operation will use `bearer_auth` from the global security.
@@ -827,6 +827,9 @@ class Repos(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
+            raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = utils.stream_to_text(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -849,8 +852,8 @@ class Repos(BaseSDK):
     ) -> models.Repo:
         r"""Get a repository
 
-        Reads a single repository after the org+role access check (org
-        owner/admin of the repository's org only).
+        Reads a single repository. The caller must be allowed to read it: its
+        creator or an admin of its org.
 
 
         If set, this operation will use `bearer_auth` from the global security.
@@ -934,6 +937,9 @@ class Repos(BaseSDK):
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.Repo, http_res)
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
+            raise errors.RepoError(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -961,9 +967,10 @@ class Repos(BaseSDK):
     ) -> models.Repo:
         r"""Update a repository's labels
 
-        Applies a label-only update (name/description/kind); org owner/admin
-        only. The repository id is stable, so a rename touches no contents.
-        Omitted fields are left unchanged.
+        Applies a label-only update (name/description/kind). The caller must
+        be allowed to write to the repository, and to manage it when the
+        update changes `name`. The repository id is stable, so a rename
+        touches no contents. Omitted fields are left unchanged.
 
         `kind` is the ONE way a repository's kind changes after creation (the
         protocol planes never change it): it types a legacy `kind: null`
@@ -1076,7 +1083,7 @@ class Repos(BaseSDK):
         ):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -1104,9 +1111,10 @@ class Repos(BaseSDK):
     ) -> models.Repo:
         r"""Update a repository's labels
 
-        Applies a label-only update (name/description/kind); org owner/admin
-        only. The repository id is stable, so a rename touches no contents.
-        Omitted fields are left unchanged.
+        Applies a label-only update (name/description/kind). The caller must
+        be allowed to write to the repository, and to manage it when the
+        update changes `name`. The repository id is stable, so a rename
+        touches no contents. Omitted fields are left unchanged.
 
         `kind` is the ONE way a repository's kind changes after creation (the
         protocol planes never change it): it types a legacy `kind: null`
@@ -1219,7 +1227,7 @@ class Repos(BaseSDK):
         ):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

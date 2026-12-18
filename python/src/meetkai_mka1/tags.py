@@ -25,8 +25,7 @@ class Tags(BaseSDK):
         Lists the container-image tags a repository holds, newest-moved first,
         each with the manifest it points at, the manifest's media type, the
         image's declared size and when the tag last moved. The same access
-        check as reading the repository (org owner/admin; `read:repos` for a
-        key).
+        check as reading the repository (`read:repos` for a key).
 
         It is a fact about what the repository HOLDS, not about its `kind`:
         a `model` lists `[]`, and a legacy `kind: null` repository that still
@@ -122,7 +121,7 @@ class Tags(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -150,8 +149,7 @@ class Tags(BaseSDK):
         Lists the container-image tags a repository holds, newest-moved first,
         each with the manifest it points at, the manifest's media type, the
         image's declared size and when the tag last moved. The same access
-        check as reading the repository (org owner/admin; `read:repos` for a
-        key).
+        check as reading the repository (`read:repos` for a key).
 
         It is a fact about what the repository HOLDS, not about its `kind`:
         a `model` lists `[]`, and a legacy `kind: null` repository that still
@@ -247,7 +245,7 @@ class Tags(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -273,7 +271,8 @@ class Tags(BaseSDK):
     ):
         r"""Delete an image tag
 
-        Removes one tag; org owner/admin only (`write:repos` for a key). The
+        Removes one tag. The caller must be allowed to write to the
+        repository (and hold `write:repos`, for a key). The
         same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:
         the name goes and the image stays, reachable by digest and by any
         other tag that names it.
@@ -370,7 +369,7 @@ class Tags(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):
@@ -396,7 +395,8 @@ class Tags(BaseSDK):
     ):
         r"""Delete an image tag
 
-        Removes one tag; org owner/admin only (`write:repos` for a key). The
+        Removes one tag. The caller must be allowed to write to the
+        repository (and hold `write:repos`, for a key). The
         same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:
         the name goes and the image stays, reachable by digest and by any
         other tag that names it.
@@ -493,7 +493,7 @@ class Tags(BaseSDK):
         if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
-        if utils.match_response(http_res, "500", "application/json"):
+        if utils.match_response(http_res, ["500", "503"], "application/json"):
             response_data = unmarshal_json_response(errors.RepoErrorData, http_res)
             raise errors.RepoError(response_data, http_res)
         if utils.match_response(http_res, "4XX", "*"):

@@ -12,8 +12,7 @@
 Lists the container-image tags a repository holds, newest-moved first,
 each with the manifest it points at, the manifest's media type, the
 image's declared size and when the tag last moved. The same access
-check as reading the repository (org owner/admin; `read:repos` for a
-key).
+check as reading the repository (`read:repos` for a key).
 
 It is a fact about what the repository HOLDS, not about its `kind`:
 a `model` lists `[]`, and a legacy `kind: null` repository that still
@@ -74,12 +73,13 @@ func main() {
 | Error Type          | Status Code         | Content Type        |
 | ------------------- | ------------------- | ------------------- |
 | apierrors.RepoError | 401, 403, 404       | application/json    |
-| apierrors.RepoError | 500                 | application/json    |
+| apierrors.RepoError | 500, 503            | application/json    |
 | apierrors.APIError  | 4XX, 5XX            | \*/\*               |
 
 ## Delete
 
-Removes one tag; org owner/admin only (`write:repos` for a key). The
+Removes one tag. The caller must be allowed to write to the
+repository (and hold `write:repos`, for a key). The
 same untag as the registry's `DELETE /v2/{org}/{name}/manifests/{tag}`:
 the name goes and the image stays, reachable by digest and by any
 other tag that names it.
@@ -140,5 +140,5 @@ func main() {
 | Error Type          | Status Code         | Content Type        |
 | ------------------- | ------------------- | ------------------- |
 | apierrors.RepoError | 401, 403, 404       | application/json    |
-| apierrors.RepoError | 500                 | application/json    |
+| apierrors.RepoError | 500, 503            | application/json    |
 | apierrors.APIError  | 4XX, 5XX            | \*/\*               |

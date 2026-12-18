@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 1a0aec4797568d3d91b32da25019d499
+  docChecksum: 3ad3c18eb1781568f1cf736200cd3e51
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.29.2
-  configChecksum: 42a42f36f9f562bb4032e608be620ffd
+  releaseVersion: 0.29.3
+  configChecksum: 15f2bd8ccdb206af339a8a41b58b0a6b
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 5a1a6c6f-1e5b-4f06-a8e7-f205b25ad2a3
-  pristine_commit_hash: 73ffb686986f6238bfdfca0250a1a13b2b9c559e
-  pristine_tree_hash: 97ab8babd1c52f83ba2bb55579034f7ed9a7f89a
+  generation_id: 2ad8bb9f-4ea8-434e-b6c5-ebe3e4b3a852
+  pristine_commit_hash: e2e6135b80da699f67fd2918e42f53a562ebb08a
+  pristine_tree_hash: f80c4f813ec2438fa372abff4f706a1bea1b8ba0
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:cc2d1787b50f8bc1c4d01b3477d532c19e99a0e1
-    pristine_git_object: f5e75bbbc7c5d1db8143f92a8466c72041d1633c
+    last_write_checksum: sha1:4b63361061497c27c22cba9e67be0a624ee2cb9f
+    pristine_git_object: 69fd1cd12cad56fdd4d711c5a56f95114de4d8f7
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:7780d12a8cbba22dd25c49d7bec6eb8499905dcb
-    pristine_git_object: c685c9b96ae44aa60bf651602d332731f97ed064
+    last_write_checksum: sha1:28eb2741876e7fafa528d83440f2425fdbd66409
+    pristine_git_object: 7d9e9054c2b9bde533ea9a6a76765640e344ac1f
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:f32646163ce451c10aa63dc5c8bd58a5103c3708
@@ -8210,8 +8210,8 @@ trackedFiles:
     pristine_git_object: 3e38f1a929f7d6b1d6de74604aa87e3d8f010544
   src/meetkai_mka1/repos.py:
     id: e8718a3ccc93
-    last_write_checksum: sha1:facf2959fedf2ac5f283dce9e0c1d41d914332b8
-    pristine_git_object: 894381fa70f2aa7bbacf2be3f71d3234296b4093
+    last_write_checksum: sha1:699383f8a1db5e73fa632e4f374717baa81f2027
+    pristine_git_object: 9d1d7ea168353b28ced154ad0e97eb16120b71cf
   src/meetkai_mka1/resourcepolicies.py:
     id: 73bc5e62fd3f
     last_write_checksum: sha1:b630f8c48d9f6234f275be4d73ff81ad6acfd771
@@ -8282,8 +8282,8 @@ trackedFiles:
     pristine_git_object: 9124ba292fec4278e6f6abf545bd68f8f9cac042
   src/meetkai_mka1/tags.py:
     id: 85254edc64f9
-    last_write_checksum: sha1:0548c91fc393c8744f6cc0417b32d47dca4f6b08
-    pristine_git_object: 058f25ea734a9c13bba44386cf71c9c1ed20ae8c
+    last_write_checksum: sha1:224a61a495c6633034f39eb89d03921f9b84038d
+    pristine_git_object: e35d7430750081f86cf6b346d9c2fec139cc8df2
   src/meetkai_mka1/teams.py:
     id: 3d9db876c249
     last_write_checksum: sha1:8a5d4647e87602fda8a5e05ce8548b0f3b8a1f2a
@@ -12974,6 +12974,8 @@ examples:
         "200":
           application/json: {"created_at": "2026-06-14T02:27:53.297Z", "creator": "usr_01j9z8w3k6m2q4r7t9v1x3y5z7", "description": "Fine-tuned weights for the acme assistant.", "id": "rqz4h6k2m5n7p9r3t5v7w9x2", "kind": "repo", "name": "my-model", "org": "acme"}
         "401":
+          application/json: {"correlation_id": "<id>", "error": "not_found"}
+        "503":
           application/json: {"correlation_id": "<id>", "error": "not_found"}
   patchRepo:
     speakeasy-default-patch-repo:
@@ -18386,11 +18388,8 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `sdk.agent_triggers.list_agent_triggers()`: **Added**
-  * `sdk.agent_triggers.create_agent_trigger()`: **Added**
-  * `sdk.agent_triggers.get_agent_trigger()`: **Added**
-  * `sdk.agent_triggers.update_agent_trigger()`: **Added**
-  * `sdk.agent_triggers.delete_agent_trigger()`: **Added**
-  * `sdk.agent_triggers.pause_agent_trigger()`: **Added**
-  * `sdk.agent_triggers.resume_agent_trigger()`: **Added**
-  * `sdk.agent_triggers.rotate_agent_trigger_secret()`: **Added**
+  * `sdk.repos.delete()`:  `error.status[503]` **Added**
+  * `sdk.repos.get()`:  `error.status[503]` **Added**
+  * `sdk.repos.update()`:  `error.status[503]` **Added**
+  * `sdk.repos.tags.list()`:  `error.status[503]` **Added**
+  * `sdk.repos.tags.delete()`:  `error.status[503]` **Added**

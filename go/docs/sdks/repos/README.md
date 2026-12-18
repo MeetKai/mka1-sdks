@@ -132,8 +132,8 @@ func main() {
 
 ## Delete
 
-Removes a repository; org owner/admin only. The deletion is
-authoritative; the contents are cleaned up best-effort.
+Removes a repository. The caller must be allowed to manage it. The
+deletion is authoritative; the contents are cleaned up best-effort.
 
 
 ### Example Usage
@@ -184,13 +184,13 @@ func main() {
 | Error Type          | Status Code         | Content Type        |
 | ------------------- | ------------------- | ------------------- |
 | apierrors.RepoError | 401, 403, 404       | application/json    |
-| apierrors.RepoError | 500                 | application/json    |
+| apierrors.RepoError | 500, 503            | application/json    |
 | apierrors.APIError  | 4XX, 5XX            | \*/\*               |
 
 ## Get
 
-Reads a single repository after the org+role access check (org
-owner/admin of the repository's org only).
+Reads a single repository. The caller must be allowed to read it: its
+creator or an admin of its org.
 
 
 ### Example Usage
@@ -241,13 +241,15 @@ func main() {
 | Error Type          | Status Code         | Content Type        |
 | ------------------- | ------------------- | ------------------- |
 | apierrors.RepoError | 401, 403, 404       | application/json    |
+| apierrors.RepoError | 503                 | application/json    |
 | apierrors.APIError  | 4XX, 5XX            | \*/\*               |
 
 ## Update
 
-Applies a label-only update (name/description/kind); org owner/admin
-only. The repository id is stable, so a rename touches no contents.
-Omitted fields are left unchanged.
+Applies a label-only update (name/description/kind). The caller must
+be allowed to write to the repository, and to manage it when the
+update changes `name`. The repository id is stable, so a rename
+touches no contents. Omitted fields are left unchanged.
 
 `kind` is the ONE way a repository's kind changes after creation (the
 protocol planes never change it): it types a legacy `kind: null`
@@ -312,5 +314,5 @@ func main() {
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.RepoError     | 400, 401, 403, 404, 409 | application/json        |
-| apierrors.RepoError     | 500                     | application/json        |
+| apierrors.RepoError     | 500, 503                | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
