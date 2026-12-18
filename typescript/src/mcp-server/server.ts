@@ -96,6 +96,7 @@ import { tool$authClusterApproveOwnerKeyRecovery } from "./tools/authClusterAppr
 import { tool$authClusterCreateInvite } from "./tools/authClusterCreateInvite.js";
 import { tool$authClusterDeleteOrg } from "./tools/authClusterDeleteOrg.js";
 import { tool$authClusterGetOrg } from "./tools/authClusterGetOrg.js";
+import { tool$authClusterGetOrgDefaults } from "./tools/authClusterGetOrgDefaults.js";
 import { tool$authClusterGetOwnerKeyRecovery } from "./tools/authClusterGetOwnerKeyRecovery.js";
 import { tool$authClusterInviteInfo } from "./tools/authClusterInviteInfo.js";
 import { tool$authClusterListInvites } from "./tools/authClusterListInvites.js";
@@ -107,6 +108,7 @@ import { tool$authClusterRevokeInvite } from "./tools/authClusterRevokeInvite.js
 import { tool$authClusterSuspendOrg } from "./tools/authClusterSuspendOrg.js";
 import { tool$authClusterUnsuspendOrg } from "./tools/authClusterUnsuspendOrg.js";
 import { tool$authClusterUpdateInvite } from "./tools/authClusterUpdateInvite.js";
+import { tool$authClusterUpdateOrgDefaults } from "./tools/authClusterUpdateOrgDefaults.js";
 import { tool$authGroupsAddUser } from "./tools/authGroupsAddUser.js";
 import { tool$authGroupsCreate } from "./tools/authGroupsCreate.js";
 import { tool$authGroupsDelete } from "./tools/authGroupsDelete.js";
@@ -679,7 +681,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.73.1",
+    version: "0.73.2",
   });
 
   const client = new SDKCore({
@@ -1248,6 +1250,8 @@ export function createMCPServer(deps: {
   tool(tool$authClusterListInvites);
   tool(tool$authClusterUpdateInvite);
   tool(tool$authClusterRevokeInvite);
+  tool(tool$authClusterGetOrgDefaults);
+  tool(tool$authClusterUpdateOrgDefaults);
   tool(tool$authClusterListOrgs);
   tool(tool$authClusterGetOrg);
   tool(tool$authClusterDeleteOrg);

@@ -79,6 +79,46 @@ const authClusterRevokeInvite =
       })).then((module) => module.authClusterRevokeInvite(...args).$inspect()),
     )) as typeof import("../funcs/authClusterRevokeInvite.js").authClusterRevokeInvite;
 
+let authClusterGetOrgDefaults$module:
+  | Promise<typeof import("../funcs/authClusterGetOrgDefaults.js")>
+  | undefined;
+const authClusterGetOrgDefaults =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterGetOrgDefaults.js").authClusterGetOrgDefaults
+    >
+  ) =>
+    new APIPromise(
+      (authClusterGetOrgDefaults$module ??= import(
+        "../funcs/authClusterGetOrgDefaults.js"
+      ).catch((error: unknown) => {
+        authClusterGetOrgDefaults$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authClusterGetOrgDefaults(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authClusterGetOrgDefaults.js").authClusterGetOrgDefaults;
+
+let authClusterUpdateOrgDefaults$module:
+  | Promise<typeof import("../funcs/authClusterUpdateOrgDefaults.js")>
+  | undefined;
+const authClusterUpdateOrgDefaults =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authClusterUpdateOrgDefaults.js").authClusterUpdateOrgDefaults
+    >
+  ) =>
+    new APIPromise(
+      (authClusterUpdateOrgDefaults$module ??= import(
+        "../funcs/authClusterUpdateOrgDefaults.js"
+      ).catch((error: unknown) => {
+        authClusterUpdateOrgDefaults$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authClusterUpdateOrgDefaults(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authClusterUpdateOrgDefaults.js").authClusterUpdateOrgDefaults;
+
 let authClusterCreateOrg$module:
   | Promise<typeof import("../funcs/authClusterCreateOrg.js")>
   | undefined;
@@ -488,7 +528,7 @@ export class Cluster extends ClientSDK {
    * Create a cluster invitation
    *
    * @remarks
-   * Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
+   * Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.
    */
   async createInvite(
     request: operations.CreateClusterInviteRequest,
@@ -547,10 +587,44 @@ export class Cluster extends ClientSDK {
   }
 
   /**
+   * Get the default limits for new organizations
+   *
+   * @remarks
+   * Returns the request quota, token quota and spend limit a new organization starts with. Requires read:cluster. A cluster that never set a default returns that policy disabled, with updatedAt null.
+   */
+  async getOrgDefaults(
+    request: operations.GetClusterOrgDefaultsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetClusterOrgDefaultsResponseBody> {
+    return unwrapAsync(authClusterGetOrgDefaults(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set the default limits for new organizations
+   *
+   * @remarks
+   * Sets the request quota, token quota and spend limit a new organization starts with. Requires write:cluster. A cluster invitation created without seedQuota, seedTokenQuota or seedBudget takes the default for it, and an organization created with the create-organization endpoint takes all three. A policy set on the invitation wins, also when it is disabled. Existing organizations and invitations that already exist do not change.
+   */
+  async updateOrgDefaults(
+    request: operations.UpdateClusterOrgDefaultsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateClusterOrgDefaultsResponseBody> {
+    return unwrapAsync(authClusterUpdateOrgDefaults(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
    * Create an empty organization
    *
    * @remarks
-   * Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants and the cluster default guardrails; guardrails must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
+   * Requires a current human Cluster owner/admin or an administrative service account bound to Cluster, plus write:cluster for delegated credentials. Browser writes require a live uncached session and trusted Origin. orgName and orgSlug are both required. Creates an active organization with zero users and an empty Default team. No logo input, owner, invitation, email, API key or browser session is required or created. The logo remains null and can be configured later. The organization starts with no model grants, the cluster default guardrails and the cluster default limits for new organizations (request quota, token quota and spend limit); guardrails and limits must be confirmed before creation commits. Duplicate slugs return 409 and reserved slugs return 400. Use the separate add-member endpoint to enroll members or the first administrator later. Invitation-based onboarding remains available at the cluster invitation endpoint.
    */
   async createOrg(
     security: operations.CreateClusterOrgSecurity,

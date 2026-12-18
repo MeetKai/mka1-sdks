@@ -56,7 +56,7 @@ export type AuthClusterCreateInviteMutationError =
  * Create a cluster invitation
  *
  * @remarks
- * Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
+ * Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.
  */
 export function useAuthClusterCreateInviteMutation(
   options?: MutationHookOptions<

@@ -7,14 +7,14 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import { SDKError } from "./sdkerror.js";
 
 /**
- * Default guardrails could not be confirmed; no organization was created
+ * Default guardrails or default limits could not be confirmed; no organization was created
  */
 export type CreateClusterOrgAuthClusterResponse503ResponseBodyData = {
   message: string;
 };
 
 /**
- * Default guardrails could not be confirmed; no organization was created
+ * Default guardrails or default limits could not be confirmed; no organization was created
  */
 export class CreateClusterOrgAuthClusterResponse503ResponseBody
   extends SDKError

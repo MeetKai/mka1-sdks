@@ -14,7 +14,7 @@ export const tool$authClusterCreateInvite: ToolDefinition<typeof args> = {
   name: "auth-cluster-create-invite",
   description: `Create a cluster invitation
 
-Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).`,
+Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await authClusterCreateInvite(

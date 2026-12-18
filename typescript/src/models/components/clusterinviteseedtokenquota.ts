@@ -18,7 +18,7 @@ export type ClusterInviteSeedTokenQuotaPeriod = ClosedEnum<
 >;
 
 /**
- * Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. Missing policies are disabled. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
+ * Organization-wide provider-token allowance across models, applied before invitation acceptance commits. Minute, day, and month periods reset at UTC calendar boundaries. Enabled policies require a positive safe-integer limit and a period; disabled policies may retain a complete preset or set both to null. A policy left out when an invitation is created takes the cluster default for new organizations. Existing in-flight requests can finish and exceed the limit; later requests are blocked.
  */
 export type ClusterInviteSeedTokenQuota = {
   enabled: boolean;

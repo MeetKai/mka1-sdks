@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Create a cluster invitation
  *
  * @remarks
- * Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey).
+ * Issue a one-shot invite that provisions a new org on acceptance. Email-bound invites can be accepted headless (passwordless + issueApiKey). A seedQuota, seedTokenQuota or seedBudget that is left out takes the cluster default for new organizations; the response shows the policy the invitation stored.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
