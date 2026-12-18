@@ -3,6 +3,9 @@
 from __future__ import annotations
 from meetkai_mka1.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
@@ -24,10 +27,14 @@ class AuditCaseExportRowTypedDict(TypedDict):
     status: NotRequired[Any]
     outcome: NotRequired[Any]
     completeness: NotRequired[Any]
-    requested_model: NotRequired[Any]
-    effective_model: NotRequired[Any]
-    provider_id: NotRequired[Any]
-    serving_location: NotRequired[Any]
+    requested_model: NotRequired[Nullable[str]]
+    r"""Model name sent by the caller, which may be an alias such as auto."""
+    effective_model: NotRequired[Nullable[str]]
+    r"""Model that served the request after routing and fallback (resolved_model). Null when unknown."""
+    provider_id: NotRequired[Nullable[str]]
+    r"""Provider key recorded for the serving model (resolved_provider). Null when unknown."""
+    serving_location: NotRequired[Nullable[str]]
+    r"""Recorded serving location (resolved_serving_location). Null when no location was reported or inferred."""
     guardrail_triggered: NotRequired[Any]
     review_required: NotRequired[Any]
     review_reason: NotRequired[Any]
@@ -62,18 +69,24 @@ class AuditCaseExportRow(BaseModel):
     completeness: Optional[Any] = None
 
     requested_model: Annotated[
-        Optional[Any], pydantic.Field(alias="requestedModel")
-    ] = None
+        OptionalNullable[str], pydantic.Field(alias="requestedModel")
+    ] = UNSET
+    r"""Model name sent by the caller, which may be an alias such as auto."""
 
     effective_model: Annotated[
-        Optional[Any], pydantic.Field(alias="effectiveModel")
-    ] = None
+        OptionalNullable[str], pydantic.Field(alias="effectiveModel")
+    ] = UNSET
+    r"""Model that served the request after routing and fallback (resolved_model). Null when unknown."""
 
-    provider_id: Annotated[Optional[Any], pydantic.Field(alias="providerId")] = None
+    provider_id: Annotated[
+        OptionalNullable[str], pydantic.Field(alias="providerId")
+    ] = UNSET
+    r"""Provider key recorded for the serving model (resolved_provider). Null when unknown."""
 
     serving_location: Annotated[
-        Optional[Any], pydantic.Field(alias="servingLocation")
-    ] = None
+        OptionalNullable[str], pydantic.Field(alias="servingLocation")
+    ] = UNSET
+    r"""Recorded serving location (resolved_serving_location). Null when no location was reported or inferred."""
 
     guardrail_triggered: Annotated[
         Optional[Any], pydantic.Field(alias="guardrailTriggered")
@@ -131,6 +144,9 @@ class AuditCaseExportRow(BaseModel):
                 "updatedAt",
             ]
         )
+        nullable_fields = set(
+            ["requestedModel", "effectiveModel", "providerId", "servingLocation"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -141,9 +157,17 @@ class AuditCaseExportRow(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

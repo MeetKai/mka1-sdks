@@ -41,17 +41,29 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("completeness")]
         public object? Completeness { get; set; }
 
+        /// <summary>
+        /// Model name sent by the caller, which may be an alias such as auto.
+        /// </summary>
         [JsonProperty("requestedModel")]
-        public object? RequestedModel { get; set; }
+        public string? RequestedModel { get; set; } = null;
 
+        /// <summary>
+        /// Model that served the request after routing and fallback (resolved_model). Null when unknown.
+        /// </summary>
         [JsonProperty("effectiveModel")]
-        public object? EffectiveModel { get; set; }
+        public string? EffectiveModel { get; set; } = null;
 
+        /// <summary>
+        /// Provider key recorded for the serving model (resolved_provider). Null when unknown.
+        /// </summary>
         [JsonProperty("providerId")]
-        public object? ProviderId { get; set; }
+        public string? ProviderId { get; set; } = null;
 
+        /// <summary>
+        /// Recorded serving location (resolved_serving_location). Null when no location was reported or inferred.
+        /// </summary>
         [JsonProperty("servingLocation")]
-        public object? ServingLocation { get; set; }
+        public string? ServingLocation { get; set; } = null;
 
         [JsonProperty("guardrailTriggered")]
         public object? GuardrailTriggered { get; set; }

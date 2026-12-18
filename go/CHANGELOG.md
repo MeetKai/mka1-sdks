@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.16.0 — 2026-12-18
+### ⚠️ Breaking changes
+* `Sdk.Audit.ExportCases()`: `response.[]` Changed
+
 ## v0.15.5 — 2026-12-18
 ### Other changes
 * `Sdk.Audit.ExportCase()`: `response` Changed

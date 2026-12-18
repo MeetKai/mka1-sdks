@@ -2,28 +2,36 @@
 
 package components
 
+import (
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+)
+
 type AuditCaseExportRow struct {
-	ResponseID         any `json:"responseId,omitzero"`
-	ConversationID     any `json:"conversationId,omitzero"`
-	UserID             any `json:"userId,omitzero"`
-	OrgID              any `json:"orgId,omitzero"`
-	TeamID             any `json:"teamId,omitzero"`
-	ExternalUserID     any `json:"externalUserId,omitzero"`
-	Status             any `json:"status,omitzero"`
-	Outcome            any `json:"outcome,omitzero"`
-	Completeness       any `json:"completeness,omitzero"`
-	RequestedModel     any `json:"requestedModel,omitzero"`
-	EffectiveModel     any `json:"effectiveModel,omitzero"`
-	ProviderID         any `json:"providerId,omitzero"`
-	ServingLocation    any `json:"servingLocation,omitzero"`
-	GuardrailTriggered any `json:"guardrailTriggered,omitzero"`
-	ReviewRequired     any `json:"reviewRequired,omitzero"`
-	ReviewReason       any `json:"reviewReason,omitzero"`
-	FeedbackRating     any `json:"feedbackRating,omitzero"`
-	RequestPreview     any `json:"requestPreview,omitzero"`
-	OutputPreview      any `json:"outputPreview,omitzero"`
-	CreatedAt          any `json:"createdAt,omitzero"`
-	UpdatedAt          any `json:"updatedAt,omitzero"`
+	ResponseID     any `json:"responseId,omitzero"`
+	ConversationID any `json:"conversationId,omitzero"`
+	UserID         any `json:"userId,omitzero"`
+	OrgID          any `json:"orgId,omitzero"`
+	TeamID         any `json:"teamId,omitzero"`
+	ExternalUserID any `json:"externalUserId,omitzero"`
+	Status         any `json:"status,omitzero"`
+	Outcome        any `json:"outcome,omitzero"`
+	Completeness   any `json:"completeness,omitzero"`
+	// Model name sent by the caller, which may be an alias such as auto.
+	RequestedModel optionalnullable.OptionalNullable[string] `json:"requestedModel,omitzero"`
+	// Model that served the request after routing and fallback (resolved_model). Null when unknown.
+	EffectiveModel optionalnullable.OptionalNullable[string] `json:"effectiveModel,omitzero"`
+	// Provider key recorded for the serving model (resolved_provider). Null when unknown.
+	ProviderID optionalnullable.OptionalNullable[string] `json:"providerId,omitzero"`
+	// Recorded serving location (resolved_serving_location). Null when no location was reported or inferred.
+	ServingLocation    optionalnullable.OptionalNullable[string] `json:"servingLocation,omitzero"`
+	GuardrailTriggered any                                       `json:"guardrailTriggered,omitzero"`
+	ReviewRequired     any                                       `json:"reviewRequired,omitzero"`
+	ReviewReason       any                                       `json:"reviewReason,omitzero"`
+	FeedbackRating     any                                       `json:"feedbackRating,omitzero"`
+	RequestPreview     any                                       `json:"requestPreview,omitzero"`
+	OutputPreview      any                                       `json:"outputPreview,omitzero"`
+	CreatedAt          any                                       `json:"createdAt,omitzero"`
+	UpdatedAt          any                                       `json:"updatedAt,omitzero"`
 }
 
 func (a *AuditCaseExportRow) GetResponseID() any {
@@ -89,28 +97,28 @@ func (a *AuditCaseExportRow) GetCompleteness() any {
 	return a.Completeness
 }
 
-func (a *AuditCaseExportRow) GetRequestedModel() any {
+func (a *AuditCaseExportRow) GetRequestedModel() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.RequestedModel
 }
 
-func (a *AuditCaseExportRow) GetEffectiveModel() any {
+func (a *AuditCaseExportRow) GetEffectiveModel() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.EffectiveModel
 }
 
-func (a *AuditCaseExportRow) GetProviderID() any {
+func (a *AuditCaseExportRow) GetProviderID() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}
 	return a.ProviderID
 }
 
-func (a *AuditCaseExportRow) GetServingLocation() any {
+func (a *AuditCaseExportRow) GetServingLocation() optionalnullable.OptionalNullable[string] {
 	if a == nil {
 		return nil
 	}

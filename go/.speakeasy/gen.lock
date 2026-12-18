@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 40b2a370850920d951f5bb47c90cc3c2
+  docChecksum: 1c2fe331634c02a0dae5510be3d424d8
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.15.5
-  configChecksum: 946ca1a9f6f9d59d579e3496279545b5
+  releaseVersion: 0.16.0
+  configChecksum: 20a8094ab47530b5fa6fa9d08c42be6c
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: ac3afbaa-1b94-4f20-8b66-15365f72bd98
-  pristine_commit_hash: 76071d922c4049d14638d2f4679f4afb8fcc1fd2
-  pristine_tree_hash: 3fafb3a240a950babb16eb54e40543ccd2c70d0a
+  generation_id: bc896a8d-6f1b-4582-8f7c-7c0e27b49f59
+  pristine_commit_hash: 1cbc1398f7272db1d1991ad20aae0c67d9d4e022
+  pristine_tree_hash: 4b940e505c5c20729910999d1657d369af61793a
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3771,8 +3771,8 @@ trackedFiles:
     pristine_git_object: 9d33b724df8d0aa4a55297c6a19846f1295b14f8
   docs/models/components/auditcaseexportrow.md:
     id: cfa9caf1787b
-    last_write_checksum: sha1:49b47e07746606d387994c8c177884e0ec9130bb
-    pristine_git_object: 72d8bb9ea360c63a9d9d73af43df293543011427
+    last_write_checksum: sha1:e6d93fbf6f52caad9e3c4f4051210ead7f003d5e
+    pristine_git_object: b7503a0fc35cb9ca7a8d71a6814a9d53dae136cc
   docs/models/components/auditcasetimelineevent.md:
     id: 38a631532ef5
     last_write_checksum: sha1:6d767876e1968db9aa6caae740dcf1720e8ee2db
@@ -21799,8 +21799,8 @@ trackedFiles:
     pristine_git_object: 0519cb728cb37ee64c0b05da4415e1cd2c89d147
   models/components/auditcaseexportrow.go:
     id: 117bf2c183f3
-    last_write_checksum: sha1:6c483393c6d392b64878e4648b4df2ad3ddb1aec
-    pristine_git_object: fd3d2f076bad6f7c5c7ef13ca0b4d575b2f5ce1f
+    last_write_checksum: sha1:52eb583f2d856f9d78c6eb0a5a3c00b40715533f
+    pristine_git_object: f5171cacf207f5472a60095265278bc1d44201cf
   models/components/auditcasetimelineevent.go:
     id: 05f82b02d8e7
     last_write_checksum: sha1:352a7b08737e8ec86d5204b4068d4d9e1b31e930
@@ -28859,8 +28859,8 @@ trackedFiles:
     pristine_git_object: 5e871c90b06760099eb968330f63f11a48903ac2
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:2f311a6c05774381751ca2dd0fabd83113675e65
-    pristine_git_object: f31d1b0f3b8493b85aad032554f4b4351dbf87fe
+    last_write_checksum: sha1:1ddb0db06aa1230033f4b8cb47d13937569dac2e
+    pristine_git_object: 90eaf3fad11fa6d035c87f256d5de7c6e112048a
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -36988,4 +36988,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `Sdk.Audit.ExportCase()`:  `response` **Changed**
+  * `Sdk.Audit.ExportCases()`:  `response.[]` **Changed** (Breaking ⚠️)
