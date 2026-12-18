@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 8969edcd911b88eb38f5bb0b897990f8
+  docChecksum: a9be344d7ecb361b13147ad0f579c673
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.16.1
-  configChecksum: bd38eab1578ba8bb8ccc3d3f423fedf4
+  releaseVersion: 0.16.2
+  configChecksum: a32a22a087a235677a6a782dbf89506f
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 96dc4578-acd0-4c41-8d6b-08115ff753b2
-  pristine_commit_hash: 600233e331dfa3859a03698fad1316413a6869a8
-  pristine_tree_hash: 6bf5c2bac560db5c38747566c93a3a0918f2dad3
+  generation_id: 7b016bd1-510b-4a38-b387-24359bf028a4
+  pristine_commit_hash: 0e836b4579bbe3a3fcaea337cbbbab88700d4576
+  pristine_tree_hash: 6cd77097d0de784ad2cbfc90cb1d3897436f1d12
 features:
   go:
     acceptHeaders: 2.81.2
@@ -29815,8 +29815,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:3771ba37ffff4690ff5a7a8655341ed6d7836752
-    pristine_git_object: 5d7f8d7afccb61810936fbd337dde3ef1db3caff
+    last_write_checksum: sha1:a2f7ca72ee251e316c7b841d0fb197f97b5029a6
+    pristine_git_object: ad0335ed56647b9dd52964b2af83a8eba9083ac6
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -38239,18 +38239,3 @@ examples:
         "503":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Auth.Orgs.ListSsoProviders()`: **Added**
-  * `Sdk.Auth.Orgs.GetSsoProvider()`: **Added**
-  * `Sdk.Auth.Orgs.RegisterSsoProvider()`: **Added**
-  * `Sdk.Auth.Orgs.UpdateSsoProviderCredentials()`: **Added**
-  * `Sdk.Auth.Orgs.DeleteSsoProvider()`: **Added**
-  * `Sdk.Auth.Orgs.RequestSsoDomainVerification()`: **Added**
-  * `Sdk.Auth.Orgs.VerifySsoDomain()`: **Added**
-  * `Sdk.Auth.Scim.Get()`: **Added**
-  * `Sdk.Auth.Scim.Connect()`: **Added**
-  * `Sdk.Auth.Scim.UpdateMappings()`: **Added**
-  * `Sdk.Auth.Scim.Disconnect()`: **Added**
-  * `Sdk.Auth.Scim.CreateToken()`: **Added**
-  * `Sdk.Auth.Scim.RevokeToken()`: **Added**

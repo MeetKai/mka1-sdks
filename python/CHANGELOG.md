@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.27.2 — 2026-12-18
+No SDK method changes.
+
 ## v0.27.1 — 2026-12-18
 ### Other changes
 * `sdk.auth.orgs.list_sso_providers()`: Added

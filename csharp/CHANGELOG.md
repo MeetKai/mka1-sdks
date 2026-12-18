@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.30.2 — 2026-12-18
+No SDK method changes.
+
 ## v0.30.1 — 2026-12-18
 ### Other changes
 * `Sdk.Auth.Orgs.ListSsoProviders()`: Added

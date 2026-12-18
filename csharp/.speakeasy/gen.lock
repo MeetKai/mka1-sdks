@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 8969edcd911b88eb38f5bb0b897990f8
+  docChecksum: a9be344d7ecb361b13147ad0f579c673
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.30.1
-  configChecksum: eb1bd8044db69e3b6fbe064006632db0
+  releaseVersion: 0.30.2
+  configChecksum: f2c82a932833bf9b6cf360d1907513d2
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 1435d46e-8442-4f91-85ec-d6c45ba86a8a
-  pristine_commit_hash: 322aee9927cfb307fc3b2f73f70bd6fe120bad0b
-  pristine_tree_hash: ec408da22dd0066d2b1fb1756854344cbcbb8deb
+  generation_id: 091a0047-3948-4ae5-9a71-529a59fd4ee6
+  pristine_commit_hash: c5454277f7ac94b807077a903f1a74b44e32eac3
+  pristine_tree_hash: e0c7a3e5f7b23f2c6e150fbea9fb88ec0128eec3
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -290,8 +290,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:695cf8094bae8ed9574071c2d84b53234e82e1b6
-    pristine_git_object: 19633c0e835f44ffb19d5f2540383d960203183a
+    last_write_checksum: sha1:d7efc7a8af30c2b7693870d7ec2d9e398de63baa
+    pristine_git_object: b24482c8cc2596ad386fba1891bd369959f6f19b
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -358,8 +358,8 @@ trackedFiles:
     pristine_git_object: f08008c6e22ec6701d4b346f94d4fccc19fc5f75
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:5705f52a48e8bad259576b5f0583f07cfdc78dbd
-    pristine_git_object: 9e22a0b862ef7c2fecab4f00455ed54c0a56d049
+    last_write_checksum: sha1:011d555a693c02ace96fe7b351125a3dcf0ae361
+    pristine_git_object: 5493d7db96fb2b03b196eb7f51808dc331615bbc
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -21654,8 +21654,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:f54f02621ad45cbe2cd430ef17921c8b8dd19516
-    pristine_git_object: 038ac5ac7160df89280db7df84f1d57aeb30434b
+    last_write_checksum: sha1:2ea1ccfe9ca34996533cc60e6be5669d521db19e
+    pristine_git_object: e24084ea2eb619914db0ebc78103200911a04b59
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -31587,18 +31587,3 @@ examples:
         "503":
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.Auth.Orgs.ListSsoProviders()`: **Added**
-  * `Sdk.Auth.Orgs.GetSsoProvider()`: **Added**
-  * `Sdk.Auth.Orgs.RegisterSsoProvider()`: **Added**
-  * `Sdk.Auth.Orgs.UpdateSsoProviderCredentials()`: **Added**
-  * `Sdk.Auth.Orgs.DeleteSsoProvider()`: **Added**
-  * `Sdk.Auth.Orgs.RequestSsoDomainVerification()`: **Added**
-  * `Sdk.Auth.Orgs.VerifySsoDomain()`: **Added**
-  * `Sdk.Auth.Scim.Get()`: **Added**
-  * `Sdk.Auth.Scim.Connect()`: **Added**
-  * `Sdk.Auth.Scim.UpdateMappings()`: **Added**
-  * `Sdk.Auth.Scim.Disconnect()`: **Added**
-  * `Sdk.Auth.Scim.CreateToken()`: **Added**
-  * `Sdk.Auth.Scim.RevokeToken()`: **Added**
