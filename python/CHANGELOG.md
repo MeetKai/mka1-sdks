@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.28.1 — 2026-12-18
+No SDK method changes.
+
 ## v0.28.0 — 2026-12-18
 ### ⚠️ Breaking changes
 * `sdk.auth.api_keys.exchange_token()`: `error` Changed
