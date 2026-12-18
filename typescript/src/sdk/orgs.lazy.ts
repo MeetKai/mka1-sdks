@@ -220,6 +220,140 @@ const authOrgsGetMe =
       )).then((module) => module.authOrgsGetMe(...args).$inspect()),
     )) as typeof import("../funcs/authOrgsGetMe.js").authOrgsGetMe;
 
+let authOrgsListSsoProviders$module:
+  | Promise<typeof import("../funcs/authOrgsListSsoProviders.js")>
+  | undefined;
+const authOrgsListSsoProviders =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsListSsoProviders.js").authOrgsListSsoProviders
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsListSsoProviders$module ??= import(
+        "../funcs/authOrgsListSsoProviders.js"
+      ).catch((error: unknown) => {
+        authOrgsListSsoProviders$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsListSsoProviders(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsListSsoProviders.js").authOrgsListSsoProviders;
+
+let authOrgsGetSsoProvider$module:
+  | Promise<typeof import("../funcs/authOrgsGetSsoProvider.js")>
+  | undefined;
+const authOrgsGetSsoProvider =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsGetSsoProvider.js").authOrgsGetSsoProvider
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsGetSsoProvider$module ??= import(
+        "../funcs/authOrgsGetSsoProvider.js"
+      ).catch((error: unknown) => {
+        authOrgsGetSsoProvider$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsGetSsoProvider(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsGetSsoProvider.js").authOrgsGetSsoProvider;
+
+let authOrgsRegisterSsoProvider$module:
+  | Promise<typeof import("../funcs/authOrgsRegisterSsoProvider.js")>
+  | undefined;
+const authOrgsRegisterSsoProvider =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsRegisterSsoProvider.js").authOrgsRegisterSsoProvider
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsRegisterSsoProvider$module ??= import(
+        "../funcs/authOrgsRegisterSsoProvider.js"
+      ).catch((error: unknown) => {
+        authOrgsRegisterSsoProvider$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsRegisterSsoProvider(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsRegisterSsoProvider.js").authOrgsRegisterSsoProvider;
+
+let authOrgsUpdateSsoProviderCredentials$module:
+  | Promise<typeof import("../funcs/authOrgsUpdateSsoProviderCredentials.js")>
+  | undefined;
+const authOrgsUpdateSsoProviderCredentials =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsUpdateSsoProviderCredentials.js").authOrgsUpdateSsoProviderCredentials
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsUpdateSsoProviderCredentials$module ??= import(
+        "../funcs/authOrgsUpdateSsoProviderCredentials.js"
+      ).catch((error: unknown) => {
+        authOrgsUpdateSsoProviderCredentials$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsUpdateSsoProviderCredentials(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsUpdateSsoProviderCredentials.js").authOrgsUpdateSsoProviderCredentials;
+
+let authOrgsDeleteSsoProvider$module:
+  | Promise<typeof import("../funcs/authOrgsDeleteSsoProvider.js")>
+  | undefined;
+const authOrgsDeleteSsoProvider =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsDeleteSsoProvider.js").authOrgsDeleteSsoProvider
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsDeleteSsoProvider$module ??= import(
+        "../funcs/authOrgsDeleteSsoProvider.js"
+      ).catch((error: unknown) => {
+        authOrgsDeleteSsoProvider$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsDeleteSsoProvider(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsDeleteSsoProvider.js").authOrgsDeleteSsoProvider;
+
+let authOrgsRequestSsoDomainVerification$module:
+  | Promise<typeof import("../funcs/authOrgsRequestSsoDomainVerification.js")>
+  | undefined;
+const authOrgsRequestSsoDomainVerification =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsRequestSsoDomainVerification.js").authOrgsRequestSsoDomainVerification
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsRequestSsoDomainVerification$module ??= import(
+        "../funcs/authOrgsRequestSsoDomainVerification.js"
+      ).catch((error: unknown) => {
+        authOrgsRequestSsoDomainVerification$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsRequestSsoDomainVerification(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsRequestSsoDomainVerification.js").authOrgsRequestSsoDomainVerification;
+
+let authOrgsVerifySsoDomain$module:
+  | Promise<typeof import("../funcs/authOrgsVerifySsoDomain.js")>
+  | undefined;
+const authOrgsVerifySsoDomain =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsVerifySsoDomain.js").authOrgsVerifySsoDomain
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsVerifySsoDomain$module ??= import(
+        "../funcs/authOrgsVerifySsoDomain.js"
+      ).catch((error: unknown) => {
+        authOrgsVerifySsoDomain$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsVerifySsoDomain(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsVerifySsoDomain.js").authOrgsVerifySsoDomain;
+
 let authOrgsGetSsoPolicy$module:
   | Promise<typeof import("../funcs/authOrgsGetSsoPolicy.js")>
   | undefined;
@@ -659,6 +793,139 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetOrgMeResponseBody> {
     return unwrapAsync(authOrgsGetMe(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List SSO connections
+   *
+   * @remarks
+   * Requires a live human browser session. API keys are not accepted. Returns the connections of every active organization the caller currently owns or administers, without their secrets. `redirectURI` is the callback URL (OIDC) or assertion consumer URL (SAML) to register at the identity provider.
+   */
+  async listSsoProviders(
+    security: operations.ListSsoProvidersSecurity,
+    request: operations.ListSsoProvidersRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListSsoProvidersResponseBody> {
+    return unwrapAsync(authOrgsListSsoProviders(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read an SSO connection
+   *
+   * @remarks
+   * Requires a live human browser session and current owner/admin membership in the connection's active organization. API keys are not accepted. Secrets are never returned: an OIDC connection shows the last four characters of its client ID, a SAML connection the fingerprint and validity of each signing certificate.
+   */
+  async getSsoProvider(
+    security: operations.GetSsoProviderSecurity,
+    request: operations.GetSsoProviderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetSsoProviderResponseBody> {
+    return unwrapAsync(authOrgsGetSsoProvider(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an SSO connection
+   *
+   * @remarks
+   * Requires a live human browser session and current owner/admin membership in `organizationId`. Give exactly one of `oidcConfig` and `samlConfig`. `domain` is one corporate domain or several separated by commas. `issuer` and every identity provider endpoint must be public HTTPS URLs. An OIDC connection reads its endpoints from discovery, at `discoveryEndpoint` or the issuer's `/.well-known/openid-configuration`, and always uses PKCE. A SAML connection is SP-initiated with signed assertions, `idpMetadata.entityID` must equal `issuer`, and `cert` is the identity provider's signing certificate. The connection starts unverified and disabled: publish `domainVerificationToken` in DNS, verify the domain, then enable the connection through the SSO policy. A request outside these rules answers 400 `INVALID_SSO_CONFIGURATION`; a `providerId` that is taken or reserved answers 422. One person can create at most ten connections.
+   */
+  async registerSsoProvider(
+    security: operations.RegisterSsoProviderSecurity,
+    request: operations.RegisterSsoProviderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RegisterSsoProviderResponseBody> {
+    return unwrapAsync(authOrgsRegisterSsoProvider(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Replace an SSO connection's credentials
+   *
+   * @remarks
+   * Same session rules as reading the connection. Only the OIDC client secret or the SAML signing certificate can change, and only while the connection is disabled in its SSO policy: send exactly one of `oidcConfig.clientSecret` and `samlConfig.cert`. Anything else answers 400 `INVALID_SSO_CONFIGURATION`; create a new connection to change the rest.
+   */
+  async updateSsoProviderCredentials(
+    security: operations.UpdateSsoProviderCredentialsSecurity,
+    request: operations.UpdateSsoProviderCredentialsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateSsoProviderCredentialsResponseBody> {
+    return unwrapAsync(authOrgsUpdateSsoProviderCredentials(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete an SSO connection
+   *
+   * @remarks
+   * Same session rules as reading the connection. Sign-in through the connection stops, and its SSO policy and the sign-in links of its users are removed. It cannot be undone.
+   */
+  async deleteSsoProvider(
+    security: operations.DeleteSsoProviderSecurity,
+    request: operations.DeleteSsoProviderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteSsoProviderResponseBody> {
+    return unwrapAsync(authOrgsDeleteSsoProvider(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an SSO connection's domain verification token
+   *
+   * @remarks
+   * Same session rules as reading the connection. Returns the token to publish as a TXT record named `_better-auth-token-{providerId}` under every domain of the connection. The same token is returned until it expires, seven days after it was issued. Answers 409 `DOMAIN_VERIFIED` once the connection is verified.
+   */
+  async requestSsoDomainVerification(
+    security: operations.RequestSsoDomainVerificationSecurity,
+    request: operations.RequestSsoDomainVerificationRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RequestSsoDomainVerificationResponseBody> {
+    return unwrapAsync(authOrgsRequestSsoDomainVerification(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Verify an SSO connection's domains
+   *
+   * @remarks
+   * Same session rules as reading the connection. Looks up the TXT record under every domain of the connection and marks the connection verified when each carries the token. Answers 404 `NO_PENDING_VERIFICATION` when there is no unexpired token, 409 `DOMAIN_VERIFIED` when the connection is already verified, and 502 `DOMAIN_VERIFICATION_FAILED` when a domain does not carry the record.
+   */
+  async verifySsoDomain(
+    security: operations.VerifySsoDomainSecurity,
+    request: operations.VerifySsoDomainRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(authOrgsVerifySsoDomain(
       this,
       security,
       request,

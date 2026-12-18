@@ -5,6 +5,7 @@
 import { authOrgsAddMember } from "../funcs/authOrgsAddMember.js";
 import { authOrgsCreateRole } from "../funcs/authOrgsCreateRole.js";
 import { authOrgsDeleteRole } from "../funcs/authOrgsDeleteRole.js";
+import { authOrgsDeleteSsoProvider } from "../funcs/authOrgsDeleteSsoProvider.js";
 import { authOrgsGetById } from "../funcs/authOrgsGetById.js";
 import { authOrgsGetInboundRules } from "../funcs/authOrgsGetInboundRules.js";
 import { authOrgsGetMe } from "../funcs/authOrgsGetMe.js";
@@ -12,11 +13,15 @@ import { authOrgsGetQuota } from "../funcs/authOrgsGetQuota.js";
 import { authOrgsGetRateLimit } from "../funcs/authOrgsGetRateLimit.js";
 import { authOrgsGetServicedBy } from "../funcs/authOrgsGetServicedBy.js";
 import { authOrgsGetSsoPolicy } from "../funcs/authOrgsGetSsoPolicy.js";
+import { authOrgsGetSsoProvider } from "../funcs/authOrgsGetSsoProvider.js";
 import { authOrgsInviteMember } from "../funcs/authOrgsInviteMember.js";
 import { authOrgsListInvitationHistory } from "../funcs/authOrgsListInvitationHistory.js";
 import { authOrgsListMembers } from "../funcs/authOrgsListMembers.js";
 import { authOrgsListRoles } from "../funcs/authOrgsListRoles.js";
+import { authOrgsListSsoProviders } from "../funcs/authOrgsListSsoProviders.js";
+import { authOrgsRegisterSsoProvider } from "../funcs/authOrgsRegisterSsoProvider.js";
 import { authOrgsRemoveMember } from "../funcs/authOrgsRemoveMember.js";
+import { authOrgsRequestSsoDomainVerification } from "../funcs/authOrgsRequestSsoDomainVerification.js";
 import { authOrgsSetMemberRoles } from "../funcs/authOrgsSetMemberRoles.js";
 import { authOrgsUpdate } from "../funcs/authOrgsUpdate.js";
 import { authOrgsUpdateInboundRules } from "../funcs/authOrgsUpdateInboundRules.js";
@@ -26,6 +31,8 @@ import { authOrgsUpdateRateLimit } from "../funcs/authOrgsUpdateRateLimit.js";
 import { authOrgsUpdateRole } from "../funcs/authOrgsUpdateRole.js";
 import { authOrgsUpdateServicedBy } from "../funcs/authOrgsUpdateServicedBy.js";
 import { authOrgsUpdateSsoPolicy } from "../funcs/authOrgsUpdateSsoPolicy.js";
+import { authOrgsUpdateSsoProviderCredentials } from "../funcs/authOrgsUpdateSsoProviderCredentials.js";
+import { authOrgsVerifySsoDomain } from "../funcs/authOrgsVerifySsoDomain.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
 import * as operations from "../models/operations/index.js";
@@ -253,6 +260,139 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetOrgMeResponseBody> {
     return unwrapAsync(authOrgsGetMe(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List SSO connections
+   *
+   * @remarks
+   * Requires a live human browser session. API keys are not accepted. Returns the connections of every active organization the caller currently owns or administers, without their secrets. `redirectURI` is the callback URL (OIDC) or assertion consumer URL (SAML) to register at the identity provider.
+   */
+  async listSsoProviders(
+    security: operations.ListSsoProvidersSecurity,
+    request: operations.ListSsoProvidersRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListSsoProvidersResponseBody> {
+    return unwrapAsync(authOrgsListSsoProviders(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Read an SSO connection
+   *
+   * @remarks
+   * Requires a live human browser session and current owner/admin membership in the connection's active organization. API keys are not accepted. Secrets are never returned: an OIDC connection shows the last four characters of its client ID, a SAML connection the fingerprint and validity of each signing certificate.
+   */
+  async getSsoProvider(
+    security: operations.GetSsoProviderSecurity,
+    request: operations.GetSsoProviderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetSsoProviderResponseBody> {
+    return unwrapAsync(authOrgsGetSsoProvider(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an SSO connection
+   *
+   * @remarks
+   * Requires a live human browser session and current owner/admin membership in `organizationId`. Give exactly one of `oidcConfig` and `samlConfig`. `domain` is one corporate domain or several separated by commas. `issuer` and every identity provider endpoint must be public HTTPS URLs. An OIDC connection reads its endpoints from discovery, at `discoveryEndpoint` or the issuer's `/.well-known/openid-configuration`, and always uses PKCE. A SAML connection is SP-initiated with signed assertions, `idpMetadata.entityID` must equal `issuer`, and `cert` is the identity provider's signing certificate. The connection starts unverified and disabled: publish `domainVerificationToken` in DNS, verify the domain, then enable the connection through the SSO policy. A request outside these rules answers 400 `INVALID_SSO_CONFIGURATION`; a `providerId` that is taken or reserved answers 422. One person can create at most ten connections.
+   */
+  async registerSsoProvider(
+    security: operations.RegisterSsoProviderSecurity,
+    request: operations.RegisterSsoProviderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RegisterSsoProviderResponseBody> {
+    return unwrapAsync(authOrgsRegisterSsoProvider(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Replace an SSO connection's credentials
+   *
+   * @remarks
+   * Same session rules as reading the connection. Only the OIDC client secret or the SAML signing certificate can change, and only while the connection is disabled in its SSO policy: send exactly one of `oidcConfig.clientSecret` and `samlConfig.cert`. Anything else answers 400 `INVALID_SSO_CONFIGURATION`; create a new connection to change the rest.
+   */
+  async updateSsoProviderCredentials(
+    security: operations.UpdateSsoProviderCredentialsSecurity,
+    request: operations.UpdateSsoProviderCredentialsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateSsoProviderCredentialsResponseBody> {
+    return unwrapAsync(authOrgsUpdateSsoProviderCredentials(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete an SSO connection
+   *
+   * @remarks
+   * Same session rules as reading the connection. Sign-in through the connection stops, and its SSO policy and the sign-in links of its users are removed. It cannot be undone.
+   */
+  async deleteSsoProvider(
+    security: operations.DeleteSsoProviderSecurity,
+    request: operations.DeleteSsoProviderRequest,
+    options?: RequestOptions,
+  ): Promise<operations.DeleteSsoProviderResponseBody> {
+    return unwrapAsync(authOrgsDeleteSsoProvider(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an SSO connection's domain verification token
+   *
+   * @remarks
+   * Same session rules as reading the connection. Returns the token to publish as a TXT record named `_better-auth-token-{providerId}` under every domain of the connection. The same token is returned until it expires, seven days after it was issued. Answers 409 `DOMAIN_VERIFIED` once the connection is verified.
+   */
+  async requestSsoDomainVerification(
+    security: operations.RequestSsoDomainVerificationSecurity,
+    request: operations.RequestSsoDomainVerificationRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RequestSsoDomainVerificationResponseBody> {
+    return unwrapAsync(authOrgsRequestSsoDomainVerification(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Verify an SSO connection's domains
+   *
+   * @remarks
+   * Same session rules as reading the connection. Looks up the TXT record under every domain of the connection and marks the connection verified when each carries the token. Answers 404 `NO_PENDING_VERIFICATION` when there is no unexpired token, 409 `DOMAIN_VERIFIED` when the connection is already verified, and 502 `DOMAIN_VERIFICATION_FAILED` when a domain does not carry the record.
+   */
+  async verifySsoDomain(
+    security: operations.VerifySsoDomainSecurity,
+    request: operations.VerifySsoDomainRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(authOrgsVerifySsoDomain(
       this,
       security,
       request,

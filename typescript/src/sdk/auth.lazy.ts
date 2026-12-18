@@ -11,6 +11,7 @@ import { Groups } from "./groups.lazy.js";
 import { ModelAccess } from "./modelaccess.lazy.js";
 import { Oauth } from "./oauth.lazy.js";
 import { Orgs } from "./orgs.lazy.js";
+import { Scim } from "./scim.lazy.js";
 import { ServiceAccounts } from "./serviceaccounts.lazy.js";
 import { Teams } from "./teams.lazy.js";
 
@@ -18,6 +19,11 @@ export class Auth extends ClientSDK {
   private _orgs?: Orgs;
   get orgs(): Orgs {
     return (this._orgs ??= new Orgs(this._options));
+  }
+
+  private _scim?: Scim;
+  get scim(): Scim {
+    return (this._scim ??= new Scim(this._options));
   }
 
   private _teams?: Teams;

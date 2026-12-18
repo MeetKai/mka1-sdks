@@ -11,6 +11,7 @@ import { Groups } from "./groups.js";
 import { ModelAccess } from "./modelaccess.js";
 import { Oauth } from "./oauth.js";
 import { Orgs } from "./orgs.js";
+import { Scim } from "./scim.js";
 import { ServiceAccounts } from "./serviceaccounts.js";
 import { Teams } from "./teams.js";
 
@@ -18,6 +19,11 @@ export class Auth extends ClientSDK {
   private _orgs?: Orgs;
   get orgs(): Orgs {
     return (this._orgs ??= new Orgs(this._options));
+  }
+
+  private _scim?: Scim;
+  get scim(): Scim {
+    return (this._scim ??= new Scim(this._options));
   }
 
   private _teams?: Teams;
