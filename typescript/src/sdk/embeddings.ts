@@ -36,7 +36,7 @@ export class Embeddings extends ClientSDK {
   async embed(
     request: operations.EmbedRequest,
     options?: RequestOptions,
-  ): Promise<operations.EmbedResponse> {
+  ): Promise<components.EmbeddingsResponse> {
     return unwrapAsync(llmEmbeddingsEmbed(
       this,
       request,

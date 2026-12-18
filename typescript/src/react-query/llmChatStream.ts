@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-query";
 import { SDKCore } from "../core.js";
 import { llmChatStream } from "../funcs/llmChatStream.js";
+import { EventStream } from "../lib/event-streams.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
 import {
@@ -31,8 +32,9 @@ export type LlmChatStreamMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmChatStreamMutationData =
-  operations.CreateChatCompletionStreamResponse;
+export type LlmChatStreamMutationData = EventStream<
+  operations.CreateChatCompletionStreamResponseBody
+>;
 
 export type LlmChatStreamMutationError =
   | SDKError

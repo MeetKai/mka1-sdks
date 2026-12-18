@@ -164,10 +164,6 @@ async function $do(
   }
   const response = doResult.value;
 
-  const responseFields = {
-    HttpMeta: { Response: response, Request: req },
-  };
-
   const [result] = await M.match<
     operations.CreateResponseResponse,
     | SDKError
@@ -179,16 +175,11 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, operations.CreateResponseResponse$inboundSchema, {
-      key: "Result",
-    }),
-    M.sse(200, operations.CreateResponseResponse$inboundSchema, {
-      key: "Result",
-    }),
-    M.fail(429),
-    M.fail([402, 403, "4XX"]),
+    M.json(200, operations.CreateResponseResponse$inboundSchema),
+    M.sse(200, operations.CreateResponseResponse$inboundSchema),
+    M.fail([402, 403, 429, "4XX"]),
     M.fail([503, "5XX"]),
-  )(response, req, { extraFields: responseFields });
+  )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];
   }

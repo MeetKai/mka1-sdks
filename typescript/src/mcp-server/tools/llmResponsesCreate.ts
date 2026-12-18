@@ -30,7 +30,7 @@ Creates a response. Read resolved_model, resolved_provider and resolved_serving_
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

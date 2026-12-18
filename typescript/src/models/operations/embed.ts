@@ -17,11 +17,6 @@ export type EmbedRequest = {
   embeddingsRequest: components.EmbeddingsRequest;
 };
 
-export type EmbedResponse = {
-  headers: { [k: string]: Array<string> };
-  result: components.EmbeddingsResponse;
-};
-
 /** @internal */
 export const EmbedRequest$inboundSchema: z.ZodType<
   EmbedRequest,
@@ -71,57 +66,5 @@ export function embedRequestFromJSON(
     jsonString,
     (x) => EmbedRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'EmbedRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const EmbedResponse$inboundSchema: z.ZodType<
-  EmbedResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.EmbeddingsResponse$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  })
-);
-/** @internal */
-export type EmbedResponse$Outbound = {
-  Headers: { [k: string]: Array<string> };
-  Result: components.EmbeddingsResponse$Outbound;
-};
-
-/** @internal */
-export const EmbedResponse$outboundSchema: z.ZodType<
-  EmbedResponse$Outbound,
-  z.ZodTypeDef,
-  EmbedResponse
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headers: z.record(z.array(z.string())),
-    result: components.EmbeddingsResponse$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      headers: "Headers",
-      result: "Result",
-    });
-  })
-);
-
-export function embedResponseToJSON(embedResponse: EmbedResponse): string {
-  return JSON.stringify(EmbedResponse$outboundSchema.parse(embedResponse));
-}
-export function embedResponseFromJSON(
-  jsonString: string,
-): SafeParseResult<EmbedResponse, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => EmbedResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'EmbedResponse' from JSON`,
   );
 }

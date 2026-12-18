@@ -37,14 +37,9 @@ export type CreateResponseResponseBody = {
   retry?: number | undefined;
 };
 
-export type CreateResponseResponseResult =
+export type CreateResponseResponse =
   | components.ResponseObject
   | EventStream<CreateResponseResponseBody>;
-
-export type CreateResponseResponse = {
-  headers: { [k: string]: Array<string> };
-  result: components.ResponseObject | EventStream<CreateResponseResponseBody>;
-};
 
 /** @internal */
 export const CreateResponseRequest$inboundSchema: z.ZodType<
@@ -163,8 +158,8 @@ export function createResponseResponseBodyFromJSON(
 }
 
 /** @internal */
-export const CreateResponseResponseResult$inboundSchema: z.ZodType<
-  CreateResponseResponseResult,
+export const CreateResponseResponse$inboundSchema: z.ZodType<
+  CreateResponseResponse,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -184,71 +179,9 @@ export const CreateResponseResponseResult$inboundSchema: z.ZodType<
   ])
 );
 /** @internal */
-export type CreateResponseResponseResult$Outbound =
+export type CreateResponseResponse$Outbound =
   | components.ResponseObject$Outbound
   | never;
-
-/** @internal */
-export const CreateResponseResponseResult$outboundSchema: z.ZodType<
-  CreateResponseResponseResult$Outbound,
-  z.ZodTypeDef,
-  CreateResponseResponseResult
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.union([components.ResponseObject$outboundSchema, z.never()])
-);
-
-export function createResponseResponseResultToJSON(
-  createResponseResponseResult: CreateResponseResponseResult,
-): string {
-  return JSON.stringify(
-    CreateResponseResponseResult$outboundSchema.parse(
-      createResponseResponseResult,
-    ),
-  );
-}
-export function createResponseResponseResultFromJSON(
-  jsonString: string,
-): SafeParseResult<CreateResponseResponseResult, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => CreateResponseResponseResult$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CreateResponseResponseResult' from JSON`,
-  );
-}
-
-/** @internal */
-export const CreateResponseResponse$inboundSchema: z.ZodType<
-  CreateResponseResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: z.union([
-      components.ResponseObject$inboundSchema,
-      z.instanceof(ReadableStream<Uint8Array>)
-        .transform(stream => {
-          return new EventStream(stream, rawEvent => {
-            return {
-              done: false,
-              value: z.lazy(() => CreateResponseResponseBody$inboundSchema)
-                .parse(rawEvent),
-            };
-          });
-        }),
-    ]),
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  })
-);
-/** @internal */
-export type CreateResponseResponse$Outbound = {
-  Headers: { [k: string]: Array<string> };
-  Result: components.ResponseObject$Outbound | never;
-};
 
 /** @internal */
 export const CreateResponseResponse$outboundSchema: z.ZodType<
@@ -256,15 +189,7 @@ export const CreateResponseResponse$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   CreateResponseResponse
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headers: z.record(z.array(z.string())),
-    result: z.union([components.ResponseObject$outboundSchema, z.never()]),
-  }).transform((v) => {
-    return remap$(v, {
-      headers: "Headers",
-      result: "Result",
-    });
-  })
+  z.union([components.ResponseObject$outboundSchema, z.never()])
 );
 
 export function createResponseResponseToJSON(

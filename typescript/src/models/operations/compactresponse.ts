@@ -17,11 +17,6 @@ export type CompactResponseRequest = {
   compactResponseRequest: components.CompactResponseRequest;
 };
 
-export type CompactResponseResponse = {
-  headers: { [k: string]: Array<string> };
-  result: components.CompactedResponse;
-};
-
 /** @internal */
 export const CompactResponseRequest$inboundSchema: z.ZodType<
   CompactResponseRequest,
@@ -75,61 +70,5 @@ export function compactResponseRequestFromJSON(
     jsonString,
     (x) => CompactResponseRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'CompactResponseRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const CompactResponseResponse$inboundSchema: z.ZodType<
-  CompactResponseResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.CompactedResponse$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  })
-);
-/** @internal */
-export type CompactResponseResponse$Outbound = {
-  Headers: { [k: string]: Array<string> };
-  Result: components.CompactedResponse$Outbound;
-};
-
-/** @internal */
-export const CompactResponseResponse$outboundSchema: z.ZodType<
-  CompactResponseResponse$Outbound,
-  z.ZodTypeDef,
-  CompactResponseResponse
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headers: z.record(z.array(z.string())),
-    result: components.CompactedResponse$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      headers: "Headers",
-      result: "Result",
-    });
-  })
-);
-
-export function compactResponseResponseToJSON(
-  compactResponseResponse: CompactResponseResponse,
-): string {
-  return JSON.stringify(
-    CompactResponseResponse$outboundSchema.parse(compactResponseResponse),
-  );
-}
-export function compactResponseResponseFromJSON(
-  jsonString: string,
-): SafeParseResult<CompactResponseResponse, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => CompactResponseResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CompactResponseResponse' from JSON`,
   );
 }

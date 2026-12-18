@@ -30,7 +30,7 @@ Transcribe a multipart file upload using the OpenAI SDK. Supply model, language,
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

@@ -30,7 +30,7 @@ Extracts structured data from files using a previously saved extraction schema t
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

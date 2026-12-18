@@ -30,7 +30,7 @@ Generates vector embeddings for single or multiple text inputs. Returns floating
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

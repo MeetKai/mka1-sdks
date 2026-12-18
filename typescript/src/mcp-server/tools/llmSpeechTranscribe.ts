@@ -61,7 +61,7 @@ curl -X POST "http://localhost:3000/api/v1/llm/speech/transcriptions?language=en
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

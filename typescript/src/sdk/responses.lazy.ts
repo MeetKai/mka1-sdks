@@ -403,7 +403,7 @@ export class Responses extends ClientSDK {
   async compact(
     request: operations.CompactResponseRequest,
     options?: RequestOptions,
-  ): Promise<operations.CompactResponseResponse> {
+  ): Promise<components.CompactedResponse> {
     return unwrapAsync(llmResponsesCompact(
       this,
       request,

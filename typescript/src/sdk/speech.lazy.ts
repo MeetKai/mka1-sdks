@@ -306,7 +306,7 @@ export class Speech extends ClientSDK {
   async transcribe(
     request: operations.TranscribeRequest,
     options?: RequestOptions,
-  ): Promise<operations.TranscribeResponse> {
+  ): Promise<components.TranscriptionResponse> {
     return unwrapAsync(llmSpeechTranscribe(
       this,
       request,

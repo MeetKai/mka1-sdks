@@ -17,11 +17,6 @@ export type ClassifyTextRequest = {
   classificationRequest: components.ClassificationRequest;
 };
 
-export type ClassifyTextResponse = {
-  headers: { [k: string]: Array<string> };
-  result: components.ClassificationResponse;
-};
-
 /** @internal */
 export const ClassifyTextRequest$inboundSchema: z.ZodType<
   ClassifyTextRequest,
@@ -75,61 +70,5 @@ export function classifyTextRequestFromJSON(
     jsonString,
     (x) => ClassifyTextRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'ClassifyTextRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const ClassifyTextResponse$inboundSchema: z.ZodType<
-  ClassifyTextResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.ClassificationResponse$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  })
-);
-/** @internal */
-export type ClassifyTextResponse$Outbound = {
-  Headers: { [k: string]: Array<string> };
-  Result: components.ClassificationResponse$Outbound;
-};
-
-/** @internal */
-export const ClassifyTextResponse$outboundSchema: z.ZodType<
-  ClassifyTextResponse$Outbound,
-  z.ZodTypeDef,
-  ClassifyTextResponse
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headers: z.record(z.array(z.string())),
-    result: components.ClassificationResponse$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      headers: "Headers",
-      result: "Result",
-    });
-  })
-);
-
-export function classifyTextResponseToJSON(
-  classifyTextResponse: ClassifyTextResponse,
-): string {
-  return JSON.stringify(
-    ClassifyTextResponse$outboundSchema.parse(classifyTextResponse),
-  );
-}
-export function classifyTextResponseFromJSON(
-  jsonString: string,
-): SafeParseResult<ClassifyTextResponse, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => ClassifyTextResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ClassifyTextResponse' from JSON`,
   );
 }

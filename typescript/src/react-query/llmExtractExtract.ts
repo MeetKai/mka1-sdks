@@ -11,6 +11,7 @@ import { SDKCore } from "../core.js";
 import { llmExtractExtract } from "../funcs/llmExtractExtract.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
+import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -31,7 +32,7 @@ export type LlmExtractExtractMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmExtractExtractMutationData = operations.ExtractResponse;
+export type LlmExtractExtractMutationData = components.ExtractionResponse;
 
 export type LlmExtractExtractMutationError =
   | SDKError

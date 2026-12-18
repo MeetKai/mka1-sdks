@@ -30,7 +30,7 @@ Creates a compacted summary of the conversation history for a response, reducing
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

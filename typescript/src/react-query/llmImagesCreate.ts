@@ -11,6 +11,7 @@ import { SDKCore } from "../core.js";
 import { llmImagesCreate } from "../funcs/llmImagesCreate.js";
 import { combineSignals } from "../lib/primitives.js";
 import { RequestOptions } from "../lib/sdks.js";
+import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -31,7 +32,7 @@ export type LlmImagesCreateMutationVariables = {
   options?: RequestOptions;
 };
 
-export type LlmImagesCreateMutationData = operations.CreateImageResponse;
+export type LlmImagesCreateMutationData = components.ImageGenerationResponse;
 
 export type LlmImagesCreateMutationError =
   | SDKError

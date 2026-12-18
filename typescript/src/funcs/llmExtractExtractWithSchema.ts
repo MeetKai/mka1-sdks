@@ -15,6 +15,7 @@ import { compactMap } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { encodePath, RequestOptions } from "../lib/sdks.js";
 import { extractSecurity, resolveGlobalSecurity } from "../lib/security.js";
+import * as components from "../models/components/index.js";
 import {
   ConnectionError,
   InvalidRequestError,
@@ -45,7 +46,7 @@ export function llmExtractExtractWithSchema(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    operations.ExtractWithSchemaResponse,
+    components.ExtractionResponse,
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -70,7 +71,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      operations.ExtractWithSchemaResponse,
+      components.ExtractionResponse,
       | SDKError
       | ResponseValidationError
       | ConnectionError
@@ -208,12 +209,8 @@ async function $do(
   }
   const response = doResult.value;
 
-  const responseFields = {
-    HttpMeta: { Response: response, Request: req },
-  };
-
   const [result] = await M.match<
-    operations.ExtractWithSchemaResponse,
+    components.ExtractionResponse,
     | SDKError
     | ResponseValidationError
     | ConnectionError
@@ -223,13 +220,10 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, operations.ExtractWithSchemaResponse$inboundSchema, {
-      key: "Result",
-    }),
-    M.fail(429),
-    M.fail("4XX"),
+    M.json(200, components.ExtractionResponse$inboundSchema),
+    M.fail([429, "4XX"]),
     M.fail("5XX"),
-  )(response, req, { extraFields: responseFields });
+  )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];
   }

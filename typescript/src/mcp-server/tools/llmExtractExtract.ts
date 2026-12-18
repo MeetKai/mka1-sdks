@@ -30,7 +30,7 @@ Extracts structured data from files using a custom inline JSON schema.`,
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },

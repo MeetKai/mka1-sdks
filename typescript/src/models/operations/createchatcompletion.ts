@@ -18,14 +18,9 @@ export type CreateChatCompletionRequest = {
     components.OpenAIChatCompletionRequestParams;
 };
 
-export type CreateChatCompletionResponseResult =
+export type CreateChatCompletionResponse =
   | components.OpenAIChatCompletion
   | string;
-
-export type CreateChatCompletionResponse = {
-  headers: { [k: string]: Array<string> };
-  result: components.OpenAIChatCompletion | string;
-};
 
 /** @internal */
 export const CreateChatCompletionRequest$inboundSchema: z.ZodType<
@@ -89,71 +84,17 @@ export function createChatCompletionRequestFromJSON(
 }
 
 /** @internal */
-export const CreateChatCompletionResponseResult$inboundSchema: z.ZodType<
-  CreateChatCompletionResponseResult,
+export const CreateChatCompletionResponse$inboundSchema: z.ZodType<
+  CreateChatCompletionResponse,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([components.OpenAIChatCompletion$inboundSchema, z.string()])
 );
 /** @internal */
-export type CreateChatCompletionResponseResult$Outbound =
+export type CreateChatCompletionResponse$Outbound =
   | components.OpenAIChatCompletion$Outbound
   | string;
-
-/** @internal */
-export const CreateChatCompletionResponseResult$outboundSchema: z.ZodType<
-  CreateChatCompletionResponseResult$Outbound,
-  z.ZodTypeDef,
-  CreateChatCompletionResponseResult
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.union([components.OpenAIChatCompletion$outboundSchema, z.string()])
-);
-
-export function createChatCompletionResponseResultToJSON(
-  createChatCompletionResponseResult: CreateChatCompletionResponseResult,
-): string {
-  return JSON.stringify(
-    CreateChatCompletionResponseResult$outboundSchema.parse(
-      createChatCompletionResponseResult,
-    ),
-  );
-}
-export function createChatCompletionResponseResultFromJSON(
-  jsonString: string,
-): SafeParseResult<CreateChatCompletionResponseResult, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      CreateChatCompletionResponseResult$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CreateChatCompletionResponseResult' from JSON`,
-  );
-}
-
-/** @internal */
-export const CreateChatCompletionResponse$inboundSchema: z.ZodType<
-  CreateChatCompletionResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: z.union([
-      components.OpenAIChatCompletion$inboundSchema,
-      z.string(),
-    ]),
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  })
-);
-/** @internal */
-export type CreateChatCompletionResponse$Outbound = {
-  Headers: { [k: string]: Array<string> };
-  Result: components.OpenAIChatCompletion$Outbound | string;
-};
 
 /** @internal */
 export const CreateChatCompletionResponse$outboundSchema: z.ZodType<
@@ -161,18 +102,7 @@ export const CreateChatCompletionResponse$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   CreateChatCompletionResponse
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headers: z.record(z.array(z.string())),
-    result: z.union([
-      components.OpenAIChatCompletion$outboundSchema,
-      z.string(),
-    ]),
-  }).transform((v) => {
-    return remap$(v, {
-      headers: "Headers",
-      result: "Result",
-    });
-  })
+  z.union([components.OpenAIChatCompletion$outboundSchema, z.string()])
 );
 
 export function createChatCompletionResponseToJSON(

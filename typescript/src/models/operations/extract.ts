@@ -7,7 +7,6 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { blobLikeSchema } from "../../types/blobs.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
-import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type ExtractFile = {
@@ -44,11 +43,6 @@ export type ExtractRequest = {
    */
   xOnBehalfOf?: string | undefined;
   requestBody: ExtractRequestBody;
-};
-
-export type ExtractResponse = {
-  headers: { [k: string]: Array<string> };
-  result: components.ExtractionResponse;
 };
 
 /** @internal */
@@ -207,59 +201,5 @@ export function extractRequestFromJSON(
     jsonString,
     (x) => ExtractRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'ExtractRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const ExtractResponse$inboundSchema: z.ZodType<
-  ExtractResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    Headers: z.record(z.array(z.string())).default({}),
-    Result: components.ExtractionResponse$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "Headers": "headers",
-      "Result": "result",
-    });
-  })
-);
-/** @internal */
-export type ExtractResponse$Outbound = {
-  Headers: { [k: string]: Array<string> };
-  Result: components.ExtractionResponse$Outbound;
-};
-
-/** @internal */
-export const ExtractResponse$outboundSchema: z.ZodType<
-  ExtractResponse$Outbound,
-  z.ZodTypeDef,
-  ExtractResponse
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    headers: z.record(z.array(z.string())),
-    result: components.ExtractionResponse$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      headers: "Headers",
-      result: "Result",
-    });
-  })
-);
-
-export function extractResponseToJSON(
-  extractResponse: ExtractResponse,
-): string {
-  return JSON.stringify(ExtractResponse$outboundSchema.parse(extractResponse));
-}
-export function extractResponseFromJSON(
-  jsonString: string,
-): SafeParseResult<ExtractResponse, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => ExtractResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ExtractResponse' from JSON`,
   );
 }

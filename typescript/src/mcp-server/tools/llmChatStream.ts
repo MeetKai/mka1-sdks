@@ -30,7 +30,7 @@ export const tool$llmChatStream: ToolDefinition<typeof args> = {
       };
     }
 
-    const value = result.value.result;
+    const value = result.value;
 
     return formatResult(value, apiCall);
   },
