@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.15.5 — 2026-12-18
+### Other changes
+* `Sdk.Audit.ExportCase()`: `response` Changed
+
 ## v0.15.4 — 2026-12-17
 ### Other changes
 * `Sdk.Agents.CreateAgent()`: `error.status[422]` Added

@@ -325,7 +325,7 @@ func (s *Audit) ExportCases(ctx context.Context, request operations.ExportAuditC
 }
 
 // ExportCase - Export one audit case
-// One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+// One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Audit) ExportCase(ctx context.Context, responseID string, format *operations.ExportAuditCaseFormat, orgID *string, xOnBehalfOf *string, opts ...operations.Option) (*operations.ExportAuditCaseResponse, error) {
@@ -524,12 +524,12 @@ func (s *Audit) ExportCase(ctx context.Context, responseID string, format *opera
 				return nil, err
 			}
 
-			var out operations.ExportAuditCaseResponseBody
+			var out components.AuditCaseDetail
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.TwoHundredApplicationJSONObject = &out
+			res.AuditCaseDetail = &out
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `text/csv`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {

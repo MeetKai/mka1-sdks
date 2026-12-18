@@ -389,7 +389,7 @@ class Audit(BaseSDK):
     ) -> models.ExportAuditCaseResponse:
         r"""Export one audit case
 
-        One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+        One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -471,7 +471,7 @@ class Audit(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ExportAuditCaseResponseBody, http_res)
+            return unmarshal_json_response(models.AuditCaseDetail, http_res)
         if utils.match_response(http_res, "200", "text/csv"):
             return http_res.text
         if utils.match_response(http_res, "200", "application/x-ndjson"):
@@ -507,7 +507,7 @@ class Audit(BaseSDK):
     ) -> models.ExportAuditCaseResponse:
         r"""Export one audit case
 
-        One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+        One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -589,7 +589,7 @@ class Audit(BaseSDK):
 
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
-            return unmarshal_json_response(models.ExportAuditCaseResponseBody, http_res)
+            return unmarshal_json_response(models.AuditCaseDetail, http_res)
         if utils.match_response(http_res, "200", "text/csv"):
             return http_res.text
         if utils.match_response(http_res, "200", "application/x-ndjson"):

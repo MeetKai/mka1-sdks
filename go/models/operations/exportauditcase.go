@@ -100,14 +100,10 @@ func (e *ExportAuditCaseRequest) GetXOnBehalfOf() *string {
 	return e.XOnBehalfOf
 }
 
-// ExportAuditCaseResponseBody - The case in the requested format.
-type ExportAuditCaseResponseBody struct {
-}
-
 type ExportAuditCaseResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// The case in the requested format.
-	TwoHundredApplicationJSONObject *ExportAuditCaseResponseBody
+	AuditCaseDetail *components.AuditCaseDetail
 	// The case in the requested format.
 	TwoHundredTextCsvRes *string
 	// The case in the requested format.
@@ -134,11 +130,11 @@ func (e *ExportAuditCaseResponse) GetHTTPMeta() components.HTTPMetadata {
 	return e.HTTPMeta
 }
 
-func (e *ExportAuditCaseResponse) GetTwoHundredApplicationJSONObject() *ExportAuditCaseResponseBody {
+func (e *ExportAuditCaseResponse) GetAuditCaseDetail() *components.AuditCaseDetail {
 	if e == nil {
 		return nil
 	}
-	return e.TwoHundredApplicationJSONObject
+	return e.AuditCaseDetail
 }
 
 func (e *ExportAuditCaseResponse) GetTwoHundredTextCsvRes() *string {

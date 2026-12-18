@@ -68,7 +68,7 @@ func main() {
 
 ## ExportCase
 
-One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.
+One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.
 
 ### Example Usage
 
@@ -94,7 +94,7 @@ func main() {
     if err != nil {
         log.Fatal(err)
     }
-    if res.TwoHundredApplicationJSONObject != nil {
+    if res.AuditCaseDetail != nil {
         // handle response
     }
 }

@@ -7,14 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 #nullable enable
-namespace MeetKai.MKA1.Types.Requests
+namespace MeetKai.MKA1.Types.Components
 {
     using MeetKai.MKA1.Utils;
+    using Newtonsoft.Json;
 
-    /// <summary>
-    /// The case in the requested format.
-    /// </summary>
-    public class ExportAuditCaseResponseBody
+    public class Feedback
     {
+        [JsonProperty("rating")]
+        public string? Rating { get; set; } = null;
+
+        [JsonProperty("description")]
+        public string? Description { get; set; } = null;
     }
 }

@@ -9,13 +9,13 @@ from meetkai_mka1.conversations import Conversations
 from meetkai_mka1.embeddings import Embeddings
 from meetkai_mka1.evals import Evals
 from meetkai_mka1.extract import Extract
-from meetkai_mka1.feedback import Feedback
 from meetkai_mka1.finetuning import FineTuning
 from meetkai_mka1.httprequests import HTTPRequests
 from meetkai_mka1.images import Images
 from meetkai_mka1.labelling import Labelling
 from meetkai_mka1.llm_audio import LlmAudio
 from meetkai_mka1.llm_audit import LlmAudit
+from meetkai_mka1.llm_feedback import LlmFeedback
 from meetkai_mka1.llm_files import LlmFiles
 from meetkai_mka1.llm_usage import LlmUsage
 from meetkai_mka1.llm_vectorstores import LlmVectorStores
@@ -38,7 +38,7 @@ class LlmSDK(BaseSDK):
     conversations: Conversations
     embeddings: Embeddings
     evals: Evals
-    feedback: Feedback
+    feedback: LlmFeedback
     files: LlmFiles
     fine_tuning: FineTuning
     http_requests: HTTPRequests
@@ -74,7 +74,7 @@ class LlmSDK(BaseSDK):
         )
         self.embeddings = Embeddings(self.sdk_configuration, parent_ref=self.parent_ref)
         self.evals = Evals(self.sdk_configuration, parent_ref=self.parent_ref)
-        self.feedback = Feedback(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.feedback = LlmFeedback(self.sdk_configuration, parent_ref=self.parent_ref)
         self.files = LlmFiles(self.sdk_configuration, parent_ref=self.parent_ref)
         self.fine_tuning = FineTuning(
             self.sdk_configuration, parent_ref=self.parent_ref

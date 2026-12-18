@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.26.5 — 2026-12-18
+### Other changes
+* `sdk.audit.export_case()`: `response` Changed
+
 ## v0.26.4 — 2026-12-17
 ### Other changes
 * `sdk.agents.create_agent()`: `error.status[422]` Added

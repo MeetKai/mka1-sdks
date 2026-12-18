@@ -52,7 +52,7 @@ namespace MeetKai.MKA1
         /// Export one audit case.
         /// </summary>
         /// <remarks>
-        /// One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.<br/>
+        /// One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="responseId">The response id of the case.</param>
@@ -469,7 +469,7 @@ namespace MeetKai.MKA1
         /// Export one audit case.
         /// </summary>
         /// <remarks>
-        /// One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries.<br/>
+        /// One case. json and html return the case with its timeline and artifacts; csv and ndjson return its ledger entries. In json, whatModelSaw holds the complete input each model call received.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="responseId">The response id of the case.</param>
@@ -597,14 +597,14 @@ namespace MeetKai.MKA1
                 if (Utilities.IsContentTypeMatch("application/json", contentType))
                 {
                     var httpResponseBody = await httpResponse.Content.ReadAsStringAsync(cancellationToken ?? CancellationToken.None);
-                    ExportAuditCaseResponseBody obj;
+                    AuditCaseDetail obj;
                     try
                     {
-                        obj = ResponseBodyDeserializer.DeserializeNotNull<ExportAuditCaseResponseBody>(httpResponseBody, NullValueHandling.Ignore);
+                        obj = ResponseBodyDeserializer.DeserializeNotNull<AuditCaseDetail>(httpResponseBody, NullValueHandling.Ignore);
                     }
                     catch (Exception ex)
                     {
-                        throw new ResponseValidationException("Failed to deserialize response body into ExportAuditCaseResponseBody.", httpRequest, httpResponse, httpResponseBody, ex);
+                        throw new ResponseValidationException("Failed to deserialize response body into AuditCaseDetail.", httpRequest, httpResponse, httpResponseBody, ex);
                     }
 
                     var response = new ExportAuditCaseResponse() {
@@ -613,7 +613,7 @@ namespace MeetKai.MKA1
                             Request = httpRequest
                         }
                     };
-                    response.TwoHundredApplicationJsonObject = obj;
+                    response.AuditCaseDetail = obj;
                     return response;
                 }
                 else if (Utilities.IsContentTypeMatch("text/csv", contentType))

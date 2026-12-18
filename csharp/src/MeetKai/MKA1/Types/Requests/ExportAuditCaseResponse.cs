@@ -10,7 +10,6 @@
 namespace MeetKai.MKA1.Types.Requests
 {
     using MeetKai.MKA1.Types.Components;
-    using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
 
@@ -22,7 +21,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// <summary>
         /// The case in the requested format.
         /// </summary>
-        public ExportAuditCaseResponseBody? TwoHundredApplicationJsonObject { get; set; }
+        public AuditCaseDetail? AuditCaseDetail { get; set; }
 
         /// <summary>
         /// The case in the requested format.

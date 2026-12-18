@@ -9,7 +9,7 @@ from meetkai_mka1.utils.unmarshal_json_response import unmarshal_json_response
 from typing import Iterable, List, Mapping, Optional
 
 
-class Feedback(BaseSDK):
+class LlmFeedback(BaseSDK):
     def create_completion_feedback(
         self,
         *,
