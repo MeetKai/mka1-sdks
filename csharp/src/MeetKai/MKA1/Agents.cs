@@ -397,7 +397,7 @@ namespace MeetKai.MKA1
         /// Restore a soft-deleted agent.
         /// </summary>
         /// <remarks>
-        /// Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.<br/>
+        /// Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="agentId">Description not available.</param>
@@ -3122,7 +3122,7 @@ namespace MeetKai.MKA1
         /// Restore a soft-deleted agent.
         /// </summary>
         /// <remarks>
-        /// Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.<br/>
+        /// Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="agentId">Description not available.</param>

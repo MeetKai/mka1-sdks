@@ -368,6 +368,23 @@ if TYPE_CHECKING:
         AgentTextConfigurationVerbosity,
     )
     from .agenttooldefinition import AgentToolDefinition, AgentToolDefinitionTypedDict
+    from .agenttrigger import (
+        AgentTrigger,
+        AgentTriggerObject,
+        AgentTriggerStatus,
+        AgentTriggerTypedDict,
+    )
+    from .agenttriggerlist import (
+        AgentTriggerList,
+        AgentTriggerListObject,
+        AgentTriggerListTypedDict,
+    )
+    from .agenttriggerwithsecret import (
+        AgentTriggerWithSecret,
+        AgentTriggerWithSecretObject,
+        AgentTriggerWithSecretStatus,
+        AgentTriggerWithSecretTypedDict,
+    )
     from .agentversion import AgentVersion, AgentVersionObject, AgentVersionTypedDict
     from .agentversionlist import (
         AgentVersionList,
@@ -1431,6 +1448,14 @@ if TYPE_CHECKING:
         CreateAgentSecretResponse,
         CreateAgentSecretResponseTypedDict,
     )
+    from .createagenttriggerop import (
+        CreateAgentTriggerRequestRequest,
+        CreateAgentTriggerRequestRequestTypedDict,
+    )
+    from .createagenttriggerrequest import (
+        CreateAgentTriggerRequest,
+        CreateAgentTriggerRequestTypedDict,
+    )
     from .createaudiotranscriptionop import (
         CreateAudioTranscriptionFile,
         CreateAudioTranscriptionFileTypedDict,
@@ -2166,6 +2191,13 @@ if TYPE_CHECKING:
     from .deleteagentsecretop import (
         DeleteAgentSecretRequest,
         DeleteAgentSecretRequestTypedDict,
+    )
+    from .deleteagenttriggerop import (
+        DeleteAgentTriggerObject,
+        DeleteAgentTriggerRequest,
+        DeleteAgentTriggerRequestTypedDict,
+        DeleteAgentTriggerResponse,
+        DeleteAgentTriggerResponseTypedDict,
     )
     from .deleteapikeybudgetop import (
         DeleteAPIKeyBudgetOwnerResponse,
@@ -3369,6 +3401,10 @@ if TYPE_CHECKING:
         GetAgentScheduleRequestTypedDict,
     )
     from .getagentsecretop import GetAgentSecretRequest, GetAgentSecretRequestTypedDict
+    from .getagenttriggerop import (
+        GetAgentTriggerRequest,
+        GetAgentTriggerRequestTypedDict,
+    )
     from .getagentversionop import (
         GetAgentVersionRequest,
         GetAgentVersionRequestTypedDict,
@@ -4700,6 +4736,11 @@ if TYPE_CHECKING:
         ListAgentsOrder,
         ListAgentsRequest,
         ListAgentsRequestTypedDict,
+    )
+    from .listagenttriggersop import (
+        ListAgentTriggersOrder,
+        ListAgentTriggersRequest,
+        ListAgentTriggersRequestTypedDict,
     )
     from .listagentversionsop import (
         ListAgentVersionsOrder,
@@ -6138,6 +6179,10 @@ if TYPE_CHECKING:
         PauseAgentScheduleRequest,
         PauseAgentScheduleRequestTypedDict,
     )
+    from .pauseagenttriggerop import (
+        PauseAgentTriggerRequest,
+        PauseAgentTriggerRequestTypedDict,
+    )
     from .pausefinetuningjobop import (
         PauseFineTuningJobRequest,
         PauseFineTuningJobRequestTypedDict,
@@ -7074,6 +7119,10 @@ if TYPE_CHECKING:
         ResumeAgentScheduleRequest,
         ResumeAgentScheduleRequestTypedDict,
     )
+    from .resumeagenttriggerop import (
+        ResumeAgentTriggerRequest,
+        ResumeAgentTriggerRequestTypedDict,
+    )
     from .resumefinetuningjobop import (
         ResumeFineTuningJobRequest,
         ResumeFineTuningJobRequestTypedDict,
@@ -7165,6 +7214,10 @@ if TYPE_CHECKING:
         RollbackPromptRequestBody,
         RollbackPromptRequestBodyTypedDict,
         RollbackPromptRequestTypedDict,
+    )
+    from .rotateagenttriggersecretop import (
+        RotateAgentTriggerSecretRequest,
+        RotateAgentTriggerSecretRequestTypedDict,
     )
     from .rotatecomputesecretop import (
         RotateComputeSecretRequest,
@@ -8281,6 +8334,14 @@ if TYPE_CHECKING:
     from .updateagentsecretop import (
         UpdateAgentSecretRequest,
         UpdateAgentSecretRequestTypedDict,
+    )
+    from .updateagenttriggerop import (
+        UpdateAgentTriggerRequestRequest,
+        UpdateAgentTriggerRequestRequestTypedDict,
+    )
+    from .updateagenttriggerrequest import (
+        UpdateAgentTriggerRequest,
+        UpdateAgentTriggerRequestTypedDict,
     )
     from .updatecatalogmodelrequest import (
         RateLimits,
@@ -9429,6 +9490,17 @@ __all__ = [
     "AgentTextConfigurationVerbosity",
     "AgentToolDefinition",
     "AgentToolDefinitionTypedDict",
+    "AgentTrigger",
+    "AgentTriggerList",
+    "AgentTriggerListObject",
+    "AgentTriggerListTypedDict",
+    "AgentTriggerObject",
+    "AgentTriggerStatus",
+    "AgentTriggerTypedDict",
+    "AgentTriggerWithSecret",
+    "AgentTriggerWithSecretObject",
+    "AgentTriggerWithSecretStatus",
+    "AgentTriggerWithSecretTypedDict",
     "AgentTypedDict",
     "AgentVersion",
     "AgentVersionList",
@@ -10257,6 +10329,10 @@ __all__ = [
     "CreateAgentSecretRequestTypedDict",
     "CreateAgentSecretResponse",
     "CreateAgentSecretResponseTypedDict",
+    "CreateAgentTriggerRequest",
+    "CreateAgentTriggerRequestRequest",
+    "CreateAgentTriggerRequestRequestTypedDict",
+    "CreateAgentTriggerRequestTypedDict",
     "CreateAudioTranscriptionFile",
     "CreateAudioTranscriptionFileTypedDict",
     "CreateAudioTranscriptionRequest",
@@ -10762,6 +10838,11 @@ __all__ = [
     "DeleteAgentScheduleResponseTypedDict",
     "DeleteAgentSecretRequest",
     "DeleteAgentSecretRequestTypedDict",
+    "DeleteAgentTriggerObject",
+    "DeleteAgentTriggerRequest",
+    "DeleteAgentTriggerRequestTypedDict",
+    "DeleteAgentTriggerResponse",
+    "DeleteAgentTriggerResponseTypedDict",
     "DeleteBrowserSessionFileRequest",
     "DeleteBrowserSessionFileRequestTypedDict",
     "DeleteCatalogModelResponse",
@@ -11644,6 +11725,8 @@ __all__ = [
     "GetAgentScheduleRequestTypedDict",
     "GetAgentSecretRequest",
     "GetAgentSecretRequestTypedDict",
+    "GetAgentTriggerRequest",
+    "GetAgentTriggerRequestTypedDict",
     "GetAgentVersionRequest",
     "GetAgentVersionRequestTypedDict",
     "GetAuditExportRequest",
@@ -12694,6 +12777,9 @@ __all__ = [
     "ListAgentSchedulesRequestTypedDict",
     "ListAgentSecretsRequest",
     "ListAgentSecretsRequestTypedDict",
+    "ListAgentTriggersOrder",
+    "ListAgentTriggersRequest",
+    "ListAgentTriggersRequestTypedDict",
     "ListAgentVersionsOrder",
     "ListAgentVersionsRequest",
     "ListAgentVersionsRequestTypedDict",
@@ -13745,6 +13831,8 @@ __all__ = [
     "PathTypedDict",
     "PauseAgentScheduleRequest",
     "PauseAgentScheduleRequestTypedDict",
+    "PauseAgentTriggerRequest",
+    "PauseAgentTriggerRequestTypedDict",
     "PauseFineTuningJobRequest",
     "PauseFineTuningJobRequestTypedDict",
     "PendingSafetyCheck",
@@ -14389,6 +14477,8 @@ __all__ = [
     "ResumeAgentRunToolApprovalRequestTypedDict",
     "ResumeAgentScheduleRequest",
     "ResumeAgentScheduleRequestTypedDict",
+    "ResumeAgentTriggerRequest",
+    "ResumeAgentTriggerRequestTypedDict",
     "ResumeFineTuningJobRequest",
     "ResumeFineTuningJobRequestTypedDict",
     "RetentionPolicyResponse",
@@ -14454,6 +14544,8 @@ __all__ = [
     "RollbackPromptRequestBody",
     "RollbackPromptRequestBodyTypedDict",
     "RollbackPromptRequestTypedDict",
+    "RotateAgentTriggerSecretRequest",
+    "RotateAgentTriggerSecretRequestTypedDict",
     "RotateComputeSecretRequest",
     "RotateComputeSecretRequestTypedDict",
     "RotateComputeSecretResponse",
@@ -15427,6 +15519,10 @@ __all__ = [
     "UpdateAgentScheduleRequestTypedDict",
     "UpdateAgentSecretRequest",
     "UpdateAgentSecretRequestTypedDict",
+    "UpdateAgentTriggerRequest",
+    "UpdateAgentTriggerRequestRequest",
+    "UpdateAgentTriggerRequestRequestTypedDict",
+    "UpdateAgentTriggerRequestTypedDict",
     "UpdateCatalogModelRequest",
     "UpdateCatalogModelRequestAPIFormat",
     "UpdateCatalogModelRequestAPIProviderType",
@@ -16370,6 +16466,17 @@ _dynamic_imports: dict[str, str] = {
     "AgentTextConfigurationVerbosity": ".agenttextconfiguration",
     "AgentToolDefinition": ".agenttooldefinition",
     "AgentToolDefinitionTypedDict": ".agenttooldefinition",
+    "AgentTrigger": ".agenttrigger",
+    "AgentTriggerObject": ".agenttrigger",
+    "AgentTriggerStatus": ".agenttrigger",
+    "AgentTriggerTypedDict": ".agenttrigger",
+    "AgentTriggerList": ".agenttriggerlist",
+    "AgentTriggerListObject": ".agenttriggerlist",
+    "AgentTriggerListTypedDict": ".agenttriggerlist",
+    "AgentTriggerWithSecret": ".agenttriggerwithsecret",
+    "AgentTriggerWithSecretObject": ".agenttriggerwithsecret",
+    "AgentTriggerWithSecretStatus": ".agenttriggerwithsecret",
+    "AgentTriggerWithSecretTypedDict": ".agenttriggerwithsecret",
     "AgentVersion": ".agentversion",
     "AgentVersionObject": ".agentversion",
     "AgentVersionTypedDict": ".agentversion",
@@ -17178,6 +17285,10 @@ _dynamic_imports: dict[str, str] = {
     "CreateAgentSecretRequestTypedDict": ".createagentsecretop",
     "CreateAgentSecretResponse": ".createagentsecretop",
     "CreateAgentSecretResponseTypedDict": ".createagentsecretop",
+    "CreateAgentTriggerRequestRequest": ".createagenttriggerop",
+    "CreateAgentTriggerRequestRequestTypedDict": ".createagenttriggerop",
+    "CreateAgentTriggerRequest": ".createagenttriggerrequest",
+    "CreateAgentTriggerRequestTypedDict": ".createagenttriggerrequest",
     "CreateAudioTranscriptionFile": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionFileTypedDict": ".createaudiotranscriptionop",
     "CreateAudioTranscriptionRequest": ".createaudiotranscriptionop",
@@ -17692,6 +17803,11 @@ _dynamic_imports: dict[str, str] = {
     "DeleteAgentScheduleResponseTypedDict": ".deleteagentscheduleop",
     "DeleteAgentSecretRequest": ".deleteagentsecretop",
     "DeleteAgentSecretRequestTypedDict": ".deleteagentsecretop",
+    "DeleteAgentTriggerObject": ".deleteagenttriggerop",
+    "DeleteAgentTriggerRequest": ".deleteagenttriggerop",
+    "DeleteAgentTriggerRequestTypedDict": ".deleteagenttriggerop",
+    "DeleteAgentTriggerResponse": ".deleteagenttriggerop",
+    "DeleteAgentTriggerResponseTypedDict": ".deleteagenttriggerop",
     "DeleteAPIKeyBudgetOwnerResponse": ".deleteapikeybudgetop",
     "DeleteAPIKeyBudgetQueryParamOwner": ".deleteapikeybudgetop",
     "DeleteAPIKeyBudgetRequest": ".deleteapikeybudgetop",
@@ -18594,6 +18710,8 @@ _dynamic_imports: dict[str, str] = {
     "GetAgentScheduleRequestTypedDict": ".getagentscheduleop",
     "GetAgentSecretRequest": ".getagentsecretop",
     "GetAgentSecretRequestTypedDict": ".getagentsecretop",
+    "GetAgentTriggerRequest": ".getagenttriggerop",
+    "GetAgentTriggerRequestTypedDict": ".getagenttriggerop",
     "GetAgentVersionRequest": ".getagentversionop",
     "GetAgentVersionRequestTypedDict": ".getagentversionop",
     "GetAPIKeyBudgetsAction": ".getapikeybudgetsop",
@@ -19618,6 +19736,9 @@ _dynamic_imports: dict[str, str] = {
     "ListAgentsOrder": ".listagentsop",
     "ListAgentsRequest": ".listagentsop",
     "ListAgentsRequestTypedDict": ".listagentsop",
+    "ListAgentTriggersOrder": ".listagenttriggersop",
+    "ListAgentTriggersRequest": ".listagenttriggersop",
+    "ListAgentTriggersRequestTypedDict": ".listagenttriggersop",
     "ListAgentVersionsOrder": ".listagentversionsop",
     "ListAgentVersionsRequest": ".listagentversionsop",
     "ListAgentVersionsRequestTypedDict": ".listagentversionsop",
@@ -20722,6 +20843,8 @@ _dynamic_imports: dict[str, str] = {
     "PatchRepoRequestTypedDict": ".patchreporequest",
     "PauseAgentScheduleRequest": ".pauseagentscheduleop",
     "PauseAgentScheduleRequestTypedDict": ".pauseagentscheduleop",
+    "PauseAgentTriggerRequest": ".pauseagenttriggerop",
+    "PauseAgentTriggerRequestTypedDict": ".pauseagenttriggerop",
     "PauseFineTuningJobRequest": ".pausefinetuningjobop",
     "PauseFineTuningJobRequestTypedDict": ".pausefinetuningjobop",
     "PendingSafetyCheck": ".pendingsafetycheck",
@@ -21358,6 +21481,8 @@ _dynamic_imports: dict[str, str] = {
     "ResumeAgentRunToolApprovalRequestTypedDict": ".resumeagentruntoolapprovalop",
     "ResumeAgentScheduleRequest": ".resumeagentscheduleop",
     "ResumeAgentScheduleRequestTypedDict": ".resumeagentscheduleop",
+    "ResumeAgentTriggerRequest": ".resumeagenttriggerop",
+    "ResumeAgentTriggerRequestTypedDict": ".resumeagenttriggerop",
     "ResumeFineTuningJobRequest": ".resumefinetuningjobop",
     "ResumeFineTuningJobRequestTypedDict": ".resumefinetuningjobop",
     "RetentionPolicyResponse": ".retentionpolicyresponse",
@@ -21419,6 +21544,8 @@ _dynamic_imports: dict[str, str] = {
     "RollbackPromptRequestBody": ".rollbackpromptop",
     "RollbackPromptRequestBodyTypedDict": ".rollbackpromptop",
     "RollbackPromptRequestTypedDict": ".rollbackpromptop",
+    "RotateAgentTriggerSecretRequest": ".rotateagenttriggersecretop",
+    "RotateAgentTriggerSecretRequestTypedDict": ".rotateagenttriggersecretop",
     "RotateComputeSecretRequest": ".rotatecomputesecretop",
     "RotateComputeSecretRequestTypedDict": ".rotatecomputesecretop",
     "RotateComputeSecretResponse": ".rotatecomputesecretop",
@@ -22328,6 +22455,10 @@ _dynamic_imports: dict[str, str] = {
     "UpdateAgentScheduleRequestTypedDict": ".updateagentschedulerequest",
     "UpdateAgentSecretRequest": ".updateagentsecretop",
     "UpdateAgentSecretRequestTypedDict": ".updateagentsecretop",
+    "UpdateAgentTriggerRequestRequest": ".updateagenttriggerop",
+    "UpdateAgentTriggerRequestRequestTypedDict": ".updateagenttriggerop",
+    "UpdateAgentTriggerRequest": ".updateagenttriggerrequest",
+    "UpdateAgentTriggerRequestTypedDict": ".updateagenttriggerrequest",
     "RateLimits": ".updatecatalogmodelrequest",
     "RateLimitsTypedDict": ".updatecatalogmodelrequest",
     "RerouteRules": ".updatecatalogmodelrequest",

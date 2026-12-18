@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.17.3 — 2026-12-18
+### Other changes
+* `Sdk.AgentTriggers.ListAgentTriggers()`: Added
+* `Sdk.AgentTriggers.CreateAgentTrigger()`: Added
+* `Sdk.AgentTriggers.GetAgentTrigger()`: Added
+* `Sdk.AgentTriggers.UpdateAgentTrigger()`: Added
+* `Sdk.AgentTriggers.DeleteAgentTrigger()`: Added
+* `Sdk.AgentTriggers.PauseAgentTrigger()`: Added
+* `Sdk.AgentTriggers.ResumeAgentTrigger()`: Added
+* `Sdk.AgentTriggers.RotateAgentTriggerSecret()`: Added
+
 ## v0.17.2 — 2026-12-18
 ### Other changes
 * `Sdk.Auth.Cluster.GetOrgDefaults()`: Added

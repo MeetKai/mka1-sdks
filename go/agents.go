@@ -3612,7 +3612,7 @@ func (s *Agents) DeleteAgent(ctx context.Context, agentID string, xOnBehalfOf *s
 }
 
 // RestoreAgent - Restore a soft-deleted agent
-// Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.
+// Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Agents) RestoreAgent(ctx context.Context, agentID string, xOnBehalfOf *string, opts ...operations.Option) (*operations.RestoreAgentResponse, error) {

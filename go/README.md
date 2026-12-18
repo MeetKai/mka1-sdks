@@ -188,6 +188,17 @@ func main() {
 * [PauseAgentSchedule](docs/sdks/agentschedules/README.md#pauseagentschedule) - Pause an agent schedule
 * [ResumeAgentSchedule](docs/sdks/agentschedules/README.md#resumeagentschedule) - Resume an agent schedule
 
+### [AgentTriggers](docs/sdks/agenttriggers/README.md)
+
+* [ListAgentTriggers](docs/sdks/agenttriggers/README.md#listagenttriggers) - List webhook triggers for an agent
+* [CreateAgentTrigger](docs/sdks/agenttriggers/README.md#createagenttrigger) - Create a webhook trigger
+* [GetAgentTrigger](docs/sdks/agenttriggers/README.md#getagenttrigger) - Retrieve a webhook trigger
+* [UpdateAgentTrigger](docs/sdks/agenttriggers/README.md#updateagenttrigger) - Update a webhook trigger
+* [DeleteAgentTrigger](docs/sdks/agenttriggers/README.md#deleteagenttrigger) - Delete a webhook trigger
+* [PauseAgentTrigger](docs/sdks/agenttriggers/README.md#pauseagenttrigger) - Pause a webhook trigger
+* [ResumeAgentTrigger](docs/sdks/agenttriggers/README.md#resumeagenttrigger) - Resume a webhook trigger
+* [RotateAgentTriggerSecret](docs/sdks/agenttriggers/README.md#rotateagenttriggersecret) - Replace a webhook trigger's secret
+
 ### [AgentVersions](docs/sdks/agentversions/README.md)
 
 * [ListAgentVersions](docs/sdks/agentversions/README.md#listagentversions) - List agent versions

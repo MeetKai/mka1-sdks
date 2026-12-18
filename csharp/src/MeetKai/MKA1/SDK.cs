@@ -61,6 +61,11 @@ namespace MeetKai.MKA1
         public IAgents Agents { get; }
 
         /// <summary>
+        /// Start a saved agent's run from an external system by calling a URL. Each trigger has its own URL and secret. Sending a delivery: POST a JSON object or array, with Content-Type application/json and at most 256 KiB, to the trigger's url. The request carries no API key. It must prove it holds the trigger's secret in one of two ways. Signed: the header X-Hub-Signature-256: sha256=&lt;hex&gt;, where &lt;hex&gt; is the HMAC-SHA256 of the exact request body bytes keyed with the secret. This is the signature GitHub webhooks send, so a GitHub webhook set to content type application/json with the secret as its secret can deliver to the url directly. Unsigned, for senders that cannot sign: the secret itself in Authorization: Bearer &lt;secret&gt; or X-Trigger-Secret: &lt;secret&gt;. A request with a signature header is judged by the signature alone. An accepted delivery answers 202 with a JSON object holding object (agent.trigger.delivery), id (the delivery's id), status (accepted) and duplicate (false). The run starts afterwards; the response does not wait for it and never contains its output. Send X-GitHub-Delivery or Idempotency-Key to make a delivery safe to retry: a repeat of the same value within 24 hours answers 202 with duplicate true and starts nothing. The event name is read from X-GitHub-Event or X-Event-Type. A GitHub ping, and an event that allowed_events does not list, answers 200 with status ignored and starts nothing. Other answers: 401 for a missing or wrong signature or secret, and for a url that names no trigger (the two are deliberately indistinguishable); 409 when the trigger is paused; 400 for a body that is not a JSON object or array; 413 for a body over the limit; 415 for another content type; 429 above 60 deliveries a minute; 503 when the delivery could not be started and should be sent again. The run acts as the identity that created the trigger, with the permissions that identity has when the delivery arrives. Nothing in a delivery changes who the run acts as. The delivery's body and event name are untrusted input: they reach the agent as a clearly marked block of data after the trigger's own input, and the agent is told not to follow instructions inside it. Anyone who can influence what the sending system posts (for example the text of an issue or a commit message) can put text in front of the agent, so give the agent only the tools and permissions that are safe with that in mind. A delivery that arrives while the agent is at max_concurrent_runs follows concurrency_overflow: it waits when that is queue and is dropped when that is reject.
+        /// </summary>
+        public IAgentTriggers AgentTriggers { get; }
+
+        /// <summary>
         /// Connect saved agents to external messaging channels such as Telegram, including text, photo, and supported document exchange.
         /// </summary>
         public IAgentConnectors AgentConnectors { get; }
@@ -171,6 +176,10 @@ namespace MeetKai.MKA1
         /// The Agents sub-SDK.
         /// </summary>
         public IAgents Agents { get; private set; }
+        /// <summary>
+        /// The AgentTriggers sub-SDK.
+        /// </summary>
+        public IAgentTriggers AgentTriggers { get; private set; }
         /// <summary>
         /// The AgentConnectors sub-SDK.
         /// </summary>
@@ -292,6 +301,8 @@ namespace MeetKai.MKA1
             Usage = new Usage(SDKConfiguration);
 
             Agents = new Agents(SDKConfiguration);
+
+            AgentTriggers = new AgentTriggers(SDKConfiguration);
 
             AgentConnectors = new AgentConnectors(SDKConfiguration);
 
@@ -418,6 +429,8 @@ namespace MeetKai.MKA1
             Usage = new Usage(SDKConfiguration);
 
             Agents = new Agents(SDKConfiguration);
+
+            AgentTriggers = new AgentTriggers(SDKConfiguration);
 
             AgentConnectors = new AgentConnectors(SDKConfiguration);
 

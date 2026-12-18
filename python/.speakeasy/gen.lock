@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: ad4445595381c694eff1704fb6bad933
+  docChecksum: 1a0aec4797568d3d91b32da25019d499
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.29.1
-  configChecksum: bcaa7cd8fbc2a54b76bf7c27f3cf3d93
+  releaseVersion: 0.29.2
+  configChecksum: 42a42f36f9f562bb4032e608be620ffd
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: e60a3fb7-42cf-4d2d-9149-f8ee96a155e0
-  pristine_commit_hash: b741368bfcb400b47b69aea3ec9ae83d73b04423
-  pristine_tree_hash: 237f69f8da53de090c0fe91c4322532587ad066d
+  generation_id: 5a1a6c6f-1e5b-4f06-a8e7-f205b25ad2a3
+  pristine_commit_hash: 73ffb686986f6238bfdfca0250a1a13b2b9c559e
+  pristine_tree_hash: 97ab8babd1c52f83ba2bb55579034f7ed9a7f89a
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:73eb5fdf9f9d9068a66f71ad0448802df85f6951
-    pristine_git_object: 994014c5523d18ed6783430d03fd3f391170c2fe
+    last_write_checksum: sha1:cc2d1787b50f8bc1c4d01b3477d532c19e99a0e1
+    pristine_git_object: f5e75bbbc7c5d1db8143f92a8466c72041d1633c
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:8c53bba584db6aaefe0b4fab744513e4154d6c43
-    pristine_git_object: fa7149982af28d6ebf9026134de653d9e58f856c
+    last_write_checksum: sha1:7780d12a8cbba22dd25c49d7bec6eb8499905dcb
+    pristine_git_object: c685c9b96ae44aa60bf651602d332731f97ed064
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:f32646163ce451c10aa63dc5c8bd58a5103c3708
@@ -108,14 +108,18 @@ trackedFiles:
     id: 010c6d15e441
     last_write_checksum: sha1:76bb15541707947d2e42c79b77a40654ac3794a7
     pristine_git_object: f6790a81d587f87207b53c40c7e6356e24ab3ea8
+  src/meetkai_mka1/agent_triggers.py:
+    id: faea9b8312e9
+    last_write_checksum: sha1:40beb3148ad954e1e09e61d9a7a2753403a57819
+    pristine_git_object: d1d0a88d79ade43b19ebfa9e2a9f6f3c56fcd304
   src/meetkai_mka1/agent_versions.py:
     id: da3a575e2752
     last_write_checksum: sha1:7cf1414e9df255ac7202f8e80d5cd02be739cac3
     pristine_git_object: f7fbe9b81b8aba8dd50a6a0470bd3d7e9f521863
   src/meetkai_mka1/agents.py:
     id: e8a0b7197605
-    last_write_checksum: sha1:b9a24923f72c5117cb24f6e6b398249c26a1044e
-    pristine_git_object: 480524974d6c6a52054953ada3fd2a1e8fee3630
+    last_write_checksum: sha1:caaac2a47d813111cef97e8fb92e9fba80aa7a90
+    pristine_git_object: c352d8309a56110dc0811d2f01f1366e536b26f7
   src/meetkai_mka1/analytics.py:
     id: 26dddedd9251
     last_write_checksum: sha1:bd29af8ce1e8d3bc50b22a908ea4f0fe62f493ec
@@ -890,8 +894,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:b4029b74c5eed5e99e073cabd20f1e3deb6fe325
-    pristine_git_object: 5e4e5680546dc07c08c6fa7e4567101f8627156e
+    last_write_checksum: sha1:df28bb4725b5e7f9e141d6bb003121f00494c722
+    pristine_git_object: f104cfec0e4035ef74be01a2a681410f7474b05a
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1072,6 +1076,18 @@ trackedFiles:
     id: ab5dc4fda1c1
     last_write_checksum: sha1:b4588b82e11aca0afbcbd39b4cdd604579424510
     pristine_git_object: 8a5ba1d49c0e5ebe832db699916e2dca16cf9d3f
+  src/meetkai_mka1/models/agenttrigger.py:
+    id: bfe715bdfe7f
+    last_write_checksum: sha1:05a063d9e696a8b38c85a8d298b559b679efea4d
+    pristine_git_object: beb67da456202017ace163dab3a257305cd47576
+  src/meetkai_mka1/models/agenttriggerlist.py:
+    id: e3bf561fb5ce
+    last_write_checksum: sha1:184d017be08ca0081b684c1382023d3809fe0f61
+    pristine_git_object: c9d9056aa3152a135af2e476faaf2c5da81b68c0
+  src/meetkai_mka1/models/agenttriggerwithsecret.py:
+    id: 3ef1f148346b
+    last_write_checksum: sha1:fde9c000b7bd602755ca36f9e8c62cece9010148
+    pristine_git_object: 9be934faa214b4c7582223319d38558fae390ab1
   src/meetkai_mka1/models/agentversion.py:
     id: 680e63c35038
     last_write_checksum: sha1:c7f3f90a402c86e662910256043a4537810e80b4
@@ -2156,6 +2172,14 @@ trackedFiles:
     id: 1e1a48f51f42
     last_write_checksum: sha1:b146e55a3e27d4cc02d3d93ea32afe1beaca6d3a
     pristine_git_object: 05394a3618de87c8c4c216e04507f18b9bb466b5
+  src/meetkai_mka1/models/createagenttriggerop.py:
+    id: 7b8302c8c4fb
+    last_write_checksum: sha1:03ea7e454deff1d50df8e86a34c3b4175a4ac7da
+    pristine_git_object: 4b20379cdbe096aab5d0a40a13497f30298a57d8
+  src/meetkai_mka1/models/createagenttriggerrequest.py:
+    id: 7ccbde920e05
+    last_write_checksum: sha1:2ad7dd9634889ee89af363a7a0a0cb296ecaf657
+    pristine_git_object: c1d3a10b2038fe9e6920cc4e6af2cfcd6a105e3a
   src/meetkai_mka1/models/createaudiotranscriptionop.py:
     id: 828a57e4da16
     last_write_checksum: sha1:f4e433fc070e5a5f538276121490fdb8b3628667
@@ -2676,6 +2700,10 @@ trackedFiles:
     id: 3ecf3bf100a5
     last_write_checksum: sha1:cdcb8dde5f0e8035a365b29c584febf1d6333b76
     pristine_git_object: 25bfb00f2eb4c6aeb11d062437fb45b99375df0f
+  src/meetkai_mka1/models/deleteagenttriggerop.py:
+    id: b4d0253cc8e3
+    last_write_checksum: sha1:452635518fd8074d69a23dabc3e668dedc0ea92f
+    pristine_git_object: 46b4bcbfdf35d1b6b78777f2ce8fbc862476ead2
   src/meetkai_mka1/models/deleteapikeybudgetop.py:
     id: 62f911fcb53c
     last_write_checksum: sha1:ba5a33f5d36705132dd57ae6e79150f28114195f
@@ -3804,6 +3832,10 @@ trackedFiles:
     id: bce2aba0e575
     last_write_checksum: sha1:5f01922f1520ab096b8b842e662b102f50b73a64
     pristine_git_object: 86ea72bef0247be318795465b372fe7cd2722d95
+  src/meetkai_mka1/models/getagenttriggerop.py:
+    id: e599cfa56153
+    last_write_checksum: sha1:f2c8888ee83e3a81f368e631f14061269abb9752
+    pristine_git_object: 896c88f41e2c0be809db57a0f5582f78eb5bfeae
   src/meetkai_mka1/models/getagentversionop.py:
     id: a1809ca6e04c
     last_write_checksum: sha1:d41d0d71c6df16a9ab9cf09c7a74bef4cb475c9e
@@ -4744,6 +4776,10 @@ trackedFiles:
     id: e05e9bd98683
     last_write_checksum: sha1:7a383b50652619a76989882b6aefe1cdc4460e75
     pristine_git_object: 0b556f039d6e901e116951940e16b22c8fcdcc68
+  src/meetkai_mka1/models/listagenttriggersop.py:
+    id: 963a15c94e97
+    last_write_checksum: sha1:f93cc8176f3b0c5b9057ea506b7de5474c85be85
+    pristine_git_object: 6bc34e69c533c1f8699a355a1605a2334f2abaa8
   src/meetkai_mka1/models/listagentversionsop.py:
     id: 6d4a9a93a2ae
     last_write_checksum: sha1:497831036b9726098b032101b54f5bcb303cf279
@@ -5752,6 +5788,10 @@ trackedFiles:
     id: ecc5e840693a
     last_write_checksum: sha1:f101c1183ae3920643d1c575ae8994baed852c26
     pristine_git_object: cd66a88ecc5b6026825c4541f2dc3ff840d3c691
+  src/meetkai_mka1/models/pauseagenttriggerop.py:
+    id: 78ba47fa3015
+    last_write_checksum: sha1:7b49b7dbab6274d8cba935d37aa3adda3b2dcc9b
+    pristine_git_object: 893265cc47d6b1b586d5379eb620cb62f8daaf85
   src/meetkai_mka1/models/pausefinetuningjobop.py:
     id: f78a5a71ceca
     last_write_checksum: sha1:34dee0f1df035d06f8369f3cd25c8ca12457772d
@@ -6604,6 +6644,10 @@ trackedFiles:
     id: fa1cf43d7588
     last_write_checksum: sha1:030f28681051cf74e4b6fcb7784f5fb05754e000
     pristine_git_object: b756c14d3f0c6b75bd3dff0ddd20fdad6b915c0d
+  src/meetkai_mka1/models/resumeagenttriggerop.py:
+    id: eb2b16ce7cc0
+    last_write_checksum: sha1:49d8814210f85a71ffb3b396340d95c5761ba418
+    pristine_git_object: d96cf5aeadb0b6ec1eaeb4d8a42a1feac483b23f
   src/meetkai_mka1/models/resumefinetuningjobop.py:
     id: 8ef20cf5e8dd
     last_write_checksum: sha1:f0292984c174ea5a770d53e52e4b2c747fe4418a
@@ -6672,6 +6716,10 @@ trackedFiles:
     id: 297dbec6c980
     last_write_checksum: sha1:a46fbb7e00619d91f1305e0c5aa5800e10e8b4db
     pristine_git_object: 37858baf3521bea38fbc29a59bc3be0257a21183
+  src/meetkai_mka1/models/rotateagenttriggersecretop.py:
+    id: 40c12477f0b8
+    last_write_checksum: sha1:5ff8295fac6421be8023b7dc86435ba20cdd064a
+    pristine_git_object: 1c01e467523e4b4d642372be8099854041611aa0
   src/meetkai_mka1/models/rotatecomputesecretop.py:
     id: 2822f17f3f97
     last_write_checksum: sha1:4916ae449ec60623aa96d4ed34f189366ed1f1b1
@@ -7536,6 +7584,14 @@ trackedFiles:
     id: df3bad0d1712
     last_write_checksum: sha1:0a5dead3b79f9e1e60e1f5eae79c351632b9fdfc
     pristine_git_object: 37399bcc4757d01344942c712e1e05ca8818f350
+  src/meetkai_mka1/models/updateagenttriggerop.py:
+    id: 42bb71cd5397
+    last_write_checksum: sha1:7f780187339b5b66fd70c578c19eac8bfc752ab2
+    pristine_git_object: 0a9eebf94a5f1df535d5d9233c14db31b6f6b7f5
+  src/meetkai_mka1/models/updateagenttriggerrequest.py:
+    id: 136f4c0fe0ae
+    last_write_checksum: sha1:50e1778ee064042ead2af077c96dae6d0f21a809
+    pristine_git_object: 07fa43154851924ecf2ffccfc2a492f051468234
   src/meetkai_mka1/models/updatecatalogmodelrequest.py:
     id: 998b0fc2b1d7
     last_write_checksum: sha1:48ca0be44939b22e0ddeed0345098f92288a433f
@@ -8190,8 +8246,8 @@ trackedFiles:
     pristine_git_object: 3fa06d6dfafa371b0385a921ef36e7cac8c40a5d
   src/meetkai_mka1/sdk.py:
     id: 751c880b7888
-    last_write_checksum: sha1:0a7a640ee486f2357693e66542efe4b309e8ff75
-    pristine_git_object: 585d1e2766cbd3b76bdf76988d3339914e577e03
+    last_write_checksum: sha1:4e4051881136a7382b80f046c94509e6b8c49b21
+    pristine_git_object: 4da1d0cfaf01fe83b427c47e5096c6067a4cbe7c
   src/meetkai_mka1/sdkconfiguration.py:
     id: e179a32d5956
     last_write_checksum: sha1:2a3d6e67de25eab5940bc591e39983d36dec1518
@@ -18229,8 +18285,112 @@ examples:
           application/json: {"message": "<value>"}
         "429":
           application/json: {"message": "<value>"}
+  listAgentTriggers:
+    speakeasy-default-list-agent-triggers:
+      parameters:
+        path:
+          agent_id: "<id>"
+        query:
+          limit: 20
+          order: "desc"
+          status: "active,paused"
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [{"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "deleted", "url": "https://moral-cycle.net/", "input": "<value>", "allowed_events": ["<value 1>", "<value 2>", "<value 3>"], "metadata": {}, "secret_rotated_at": "2024-01-14T10:31:29.444Z", "last_delivery_at": "2025-01-21T07:10:09.390Z", "delivery_count": 511896, "last_run_at": "2024-09-02T22:23:05.771Z", "last_run_id": "<id>", "last_run_status": "<value>", "last_error": "<value>", "run_count": 650999, "created_at": "2025-08-27T02:20:38.485Z", "updated_at": "2026-09-26T05:25:29.198Z", "deleted_at": "2025-07-06T01:13:05.052Z"}], "first_id": "<id>", "last_id": "<id>", "has_more": false}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+  createAgentTrigger:
+    speakeasy-default-create-agent-trigger:
+      parameters:
+        path:
+          agent_id: "<id>"
+      requestBody:
+        application/json: {"input": "<value>"}
+      responses:
+        "201":
+          application/json: {"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "paused", "url": "https://wrong-pants.org", "input": "<value>", "allowed_events": [], "metadata": {"key": "<value>"}, "secret_rotated_at": "2024-08-15T03:31:40.075Z", "last_delivery_at": null, "delivery_count": 756958, "last_run_at": "2026-03-20T07:46:22.152Z", "last_run_id": "<id>", "last_run_status": "<value>", "last_error": "<value>", "run_count": 159890, "created_at": "2025-08-01T18:30:18.703Z", "updated_at": "2025-04-06T17:59:41.208Z", "deleted_at": "2025-11-09T13:04:20.489Z", "secret": "<value>"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  getAgentTrigger:
+    speakeasy-default-get-agent-trigger:
+      parameters:
+        path:
+          agent_id: "<id>"
+          trigger_id: "trig_8f3k2m9x1q7w5e4r6t"
+      responses:
+        "200":
+          application/json: {"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "deleted", "url": "https://trained-bungalow.biz/", "input": "<value>", "allowed_events": ["<value 1>"], "metadata": {"key": "<value>"}, "secret_rotated_at": "2026-05-11T06:33:43.855Z", "last_delivery_at": "2024-11-18T17:39:07.304Z", "delivery_count": 470808, "last_run_at": "2024-03-21T19:36:10.164Z", "last_run_id": "<id>", "last_run_status": "<value>", "last_error": "<value>", "run_count": 100357, "created_at": "2025-07-16T15:29:25.162Z", "updated_at": "2025-02-25T22:24:49.744Z", "deleted_at": "2024-03-01T18:24:44.614Z"}
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+  updateAgentTrigger:
+    speakeasy-default-update-agent-trigger:
+      parameters:
+        path:
+          agent_id: "<id>"
+          trigger_id: "trig_8f3k2m9x1q7w5e4r6t"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "deleted", "url": "https://reckless-vibration.biz", "input": "<value>", "allowed_events": ["<value 1>", "<value 2>", "<value 3>"], "metadata": null, "secret_rotated_at": "2026-08-11T20:15:53.070Z", "last_delivery_at": "2025-05-12T16:52:56.407Z", "delivery_count": 318246, "last_run_at": "2024-12-23T21:57:41.001Z", "last_run_id": "<id>", "last_run_status": null, "last_error": "<value>", "run_count": 68208, "created_at": "2026-09-02T22:27:44.787Z", "updated_at": "2025-10-30T00:52:52.108Z", "deleted_at": "2025-10-06T20:20:33.654Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+  deleteAgentTrigger:
+    speakeasy-default-delete-agent-trigger:
+      parameters:
+        path:
+          agent_id: "<id>"
+          trigger_id: "trig_8f3k2m9x1q7w5e4r6t"
+      responses:
+        "200":
+          application/json: {"object": "agent.trigger.deleted", "id": "<id>", "deleted": true}
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+  pauseAgentTrigger:
+    speakeasy-default-pause-agent-trigger:
+      parameters:
+        path:
+          agent_id: "<id>"
+          trigger_id: "trig_8f3k2m9x1q7w5e4r6t"
+      responses:
+        "200":
+          application/json: {"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "paused", "url": "https://grizzled-honesty.biz/", "input": "<value>", "allowed_events": ["<value 1>", "<value 2>", "<value 3>"], "metadata": {}, "secret_rotated_at": "2025-06-24T20:08:19.779Z", "last_delivery_at": "2024-04-19T02:53:41.532Z", "delivery_count": 53102, "last_run_at": null, "last_run_id": "<id>", "last_run_status": "<value>", "last_error": "<value>", "run_count": 937759, "created_at": "2024-12-25T10:27:16.794Z", "updated_at": "2024-09-11T03:25:16.916Z", "deleted_at": "2025-12-31T16:43:44.154Z"}
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+  resumeAgentTrigger:
+    speakeasy-default-resume-agent-trigger:
+      parameters:
+        path:
+          agent_id: "<id>"
+          trigger_id: "trig_8f3k2m9x1q7w5e4r6t"
+      responses:
+        "200":
+          application/json: {"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "active", "url": "https://impressionable-priesthood.name", "input": "<value>", "allowed_events": ["<value 1>", "<value 2>", "<value 3>"], "metadata": {"key": "<value>", "key1": "<value>"}, "secret_rotated_at": "2026-09-11T14:23:09.393Z", "last_delivery_at": null, "delivery_count": 139479, "last_run_at": null, "last_run_id": "<id>", "last_run_status": "<value>", "last_error": null, "run_count": 129378, "created_at": "2026-03-02T01:35:36.181Z", "updated_at": "2024-02-18T05:51:56.900Z", "deleted_at": null}
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+  rotateAgentTriggerSecret:
+    speakeasy-default-rotate-agent-trigger-secret:
+      parameters:
+        path:
+          agent_id: "<id>"
+          trigger_id: "trig_8f3k2m9x1q7w5e4r6t"
+      responses:
+        "200":
+          application/json: {"object": "agent.trigger", "id": "<id>", "agent_id": "<id>", "name": "<value>", "status": "deleted", "url": null, "input": "<value>", "allowed_events": [], "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "secret_rotated_at": "2024-05-01T20:39:10.888Z", "last_delivery_at": "2026-02-04T18:17:33.259Z", "delivery_count": 33922, "last_run_at": "2024-03-18T22:01:05.455Z", "last_run_id": "<id>", "last_run_status": "<value>", "last_error": "<value>", "run_count": 139639, "created_at": "2025-02-23T22:26:55.715Z", "updated_at": "2025-01-01T07:33:15.841Z", "deleted_at": "2025-08-06T22:30:38.844Z", "secret": "<value>"}
+        "401":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `sdk.auth.cluster.get_org_defaults()`: **Added**
-  * `sdk.auth.cluster.update_org_defaults()`: **Added**
+  * `sdk.agent_triggers.list_agent_triggers()`: **Added**
+  * `sdk.agent_triggers.create_agent_trigger()`: **Added**
+  * `sdk.agent_triggers.get_agent_trigger()`: **Added**
+  * `sdk.agent_triggers.update_agent_trigger()`: **Added**
+  * `sdk.agent_triggers.delete_agent_trigger()`: **Added**
+  * `sdk.agent_triggers.pause_agent_trigger()`: **Added**
+  * `sdk.agent_triggers.resume_agent_trigger()`: **Added**
+  * `sdk.agent_triggers.rotate_agent_trigger_secret()`: **Added**

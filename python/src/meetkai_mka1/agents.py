@@ -3344,7 +3344,7 @@ class Agents(BaseSDK):
     ) -> models.Agent:
         r"""Restore a soft-deleted agent
 
-        Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.
+        Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -3444,7 +3444,7 @@ class Agents(BaseSDK):
     ) -> models.Agent:
         r"""Restore a soft-deleted agent
 
-        Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.
+        Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.
 
         If set, this operation will use `bearer_auth` from the global security.
 

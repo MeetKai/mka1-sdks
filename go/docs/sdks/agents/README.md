@@ -899,7 +899,7 @@ func main() {
 
 ## RestoreAgent
 
-Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules remain paused.
+Restores the original configuration and history before retention_expires_at. Requires write:agents in the original mutation tenancy. Schedules and webhook triggers remain paused.
 
 ### Example Usage
 
