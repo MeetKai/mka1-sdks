@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: fff84e9e613c3c6fb4fe327cfa4173f8
+  docChecksum: dbb995328c4edfcacb4328bc11a65cfc
   docVersion: 1.1.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.72.1
-  configChecksum: 27f7f06624d871bb98ce63b98df061c4
+  releaseVersion: 0.72.2
+  configChecksum: 46b8f50dbe4c56a1d098e1bfc0c3059a
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 6b37065c-1810-45de-bd19-0747912e7dee
-  pristine_commit_hash: 73b7c11c35f70f26e7f97c0f11200218d6d477ca
-  pristine_tree_hash: 0ff42dc08ad3067c7227f89c1454494c14df0d00
+  generation_id: f8cc3a1f-21f4-4a8b-a0d2-acd3cffbfb52
+  pristine_commit_hash: fe3b7241dd089d9b7e8e0c535c8a5ce9d086a724
+  pristine_tree_hash: 6ea266ab2faddf35b6d07723a8a74bcfa8a0b132
 features:
   typescript:
     acceptHeaders: 2.81.2
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:b1013b8e2c11c0204b671068dedbcc16736a2878
-    pristine_git_object: baf4feccf8132e22496df45f38cca14e942fe5ad
+    last_write_checksum: sha1:92bf3f83fb16a4f88faff54e54592e2c673cc7c3
+    pristine_git_object: c845460c3cea4c620e956b3f54b0b770219c6316
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:ca6e3a29755e059065caef9e0196e800e98376d3
-    pristine_git_object: ff055ec3c08b454f422771fef80b2c86fcdc7fcc
+    last_write_checksum: sha1:9d94cf2e2c010583ec13794143671645d13e2408
+    pristine_git_object: 0264fbc696806ef01ec1ace5edecd54154b50a58
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -2992,8 +2992,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:791714d5668ad20d1a3c3f4a2e7b57b8442eb101
-    pristine_git_object: 98bf71fc63234caab8896d2d3dfea729cee5730f
+    last_write_checksum: sha1:c4739267d798b41681bed3dfb863423fc8aca636
+    pristine_git_object: 4102f23453140c970d8b14cb1931e2cc43a1464e
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -3068,8 +3068,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:e4d0e7a3b3644d0d8068316eb64fc26d4d8d9640
-    pristine_git_object: 970d0f7deffdef60ad1c184f8183c7278631a930
+    last_write_checksum: sha1:13f43699ace66cf84e77a5e419c6440a2fdd147b
+    pristine_git_object: 009522cdff395c9cdad0ef818cf9529f3270f07f
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -3084,8 +3084,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:0c246454046910f3789f9448fb0ecf0b71c82025
-    pristine_git_object: 7da1249a13c213793deba27fd28d67c9f798b3da
+    last_write_checksum: sha1:5b5a722eb9fbd3ba60e9f62dc0e1ebd4ea8201a1
+    pristine_git_object: 6964939e953e280572c2940232b2896d76a83a50
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -30024,21 +30024,6 @@ examples:
           application/json: {"message": "<value>"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `sdk.auth.orgs.listSsoProviders()`: **Added**
-  * `sdk.auth.orgs.getSsoProvider()`: **Added**
-  * `sdk.auth.orgs.registerSsoProvider()`: **Added**
-  * `sdk.auth.orgs.updateSsoProviderCredentials()`: **Added**
-  * `sdk.auth.orgs.deleteSsoProvider()`: **Added**
-  * `sdk.auth.orgs.requestSsoDomainVerification()`: **Added**
-  * `sdk.auth.orgs.verifySsoDomain()`: **Added**
-  * `sdk.auth.scim.get()`: **Added**
-  * `sdk.auth.scim.connect()`: **Added**
-  * `sdk.auth.scim.updateMappings()`: **Added**
-  * `sdk.auth.scim.disconnect()`: **Added**
-  * `sdk.auth.scim.createToken()`: **Added**
-  * `sdk.auth.scim.revokeToken()`: **Added**
 generatedFiles:
   - .gitattributes
   - .npmignore
