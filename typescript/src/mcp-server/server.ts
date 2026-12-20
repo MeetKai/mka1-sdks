@@ -660,6 +660,7 @@ import { tool$trackingExperimentsCreate } from "./tools/trackingExperimentsCreat
 import { tool$trackingExperimentsDelete } from "./tools/trackingExperimentsDelete.js";
 import { tool$trackingExperimentsGet } from "./tools/trackingExperimentsGet.js";
 import { tool$trackingExperimentsGetByName } from "./tools/trackingExperimentsGetByName.js";
+import { tool$trackingExperimentsRestore } from "./tools/trackingExperimentsRestore.js";
 import { tool$trackingExperimentsSearch } from "./tools/trackingExperimentsSearch.js";
 import { tool$trackingRunsCreate } from "./tools/trackingRunsCreate.js";
 import { tool$trackingRunsDelete } from "./tools/trackingRunsDelete.js";
@@ -689,7 +690,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.73.4",
+    version: "0.73.5",
   });
 
   const client = new SDKCore({
@@ -1320,6 +1321,7 @@ export function createMCPServer(deps: {
   tool(tool$trackingExperimentsGet);
   tool(tool$trackingExperimentsGetByName);
   tool(tool$trackingExperimentsDelete);
+  tool(tool$trackingExperimentsRestore);
   tool(tool$trackingRunsCreate);
   tool(tool$trackingRunsGet);
   tool(tool$trackingRunsSearch);

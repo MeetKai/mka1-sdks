@@ -623,6 +623,7 @@ export * from "./trackingexperimentscreate.js";
 export * from "./trackingexperimentsdelete.js";
 export * from "./trackingexperimentsget.js";
 export * from "./trackingexperimentsgetbyname.js";
+export * from "./trackingexperimentsrestore.js";
 export * from "./trackingexperimentssearch.js";
 export * from "./trackingrunscreate.js";
 export * from "./trackingrunsdelete.js";

@@ -105,6 +105,26 @@ const trackingExperimentsDelete =
       ),
     )) as typeof import("../funcs/trackingExperimentsDelete.js").trackingExperimentsDelete;
 
+let trackingExperimentsRestore$module:
+  | Promise<typeof import("../funcs/trackingExperimentsRestore.js")>
+  | undefined;
+const trackingExperimentsRestore =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/trackingExperimentsRestore.js").trackingExperimentsRestore
+    >
+  ) =>
+    new APIPromise(
+      (trackingExperimentsRestore$module ??= import(
+        "../funcs/trackingExperimentsRestore.js"
+      ).catch((error: unknown) => {
+        trackingExperimentsRestore$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.trackingExperimentsRestore(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/trackingExperimentsRestore.js").trackingExperimentsRestore;
+
 export class Experiments extends ClientSDK {
   /**
    * Create
@@ -185,6 +205,23 @@ export class Experiments extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.TrackingExperimentsDeleteResponseBody> {
     return unwrapAsync(trackingExperimentsDelete(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore
+   *
+   * @remarks
+   *  Requires `write:tracking`. Results are restricted to the API key organization and team.
+   */
+  async restore(
+    request: operations.TrackingExperimentsRestoreRequest,
+    options?: RequestOptions,
+  ): Promise<operations.TrackingExperimentsRestoreResponseBody> {
+    return unwrapAsync(trackingExperimentsRestore(
       this,
       request,
       options,

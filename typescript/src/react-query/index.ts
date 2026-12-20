@@ -717,6 +717,7 @@ export * from "./trackingExperimentsCreate.js";
 export * from "./trackingExperimentsDelete.js";
 export * from "./trackingExperimentsGet.js";
 export * from "./trackingExperimentsGetByName.js";
+export * from "./trackingExperimentsRestore.js";
 export * from "./trackingExperimentsSearch.js";
 export * from "./trackingRunsCreate.js";
 export * from "./trackingRunsDelete.js";

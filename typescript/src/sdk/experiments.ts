@@ -6,6 +6,7 @@ import { trackingExperimentsCreate } from "../funcs/trackingExperimentsCreate.js
 import { trackingExperimentsDelete } from "../funcs/trackingExperimentsDelete.js";
 import { trackingExperimentsGet } from "../funcs/trackingExperimentsGet.js";
 import { trackingExperimentsGetByName } from "../funcs/trackingExperimentsGetByName.js";
+import { trackingExperimentsRestore } from "../funcs/trackingExperimentsRestore.js";
 import { trackingExperimentsSearch } from "../funcs/trackingExperimentsSearch.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
@@ -91,6 +92,23 @@ export class Experiments extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.TrackingExperimentsDeleteResponseBody> {
     return unwrapAsync(trackingExperimentsDelete(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore
+   *
+   * @remarks
+   *  Requires `write:tracking`. Results are restricted to the API key organization and team.
+   */
+  async restore(
+    request: operations.TrackingExperimentsRestoreRequest,
+    options?: RequestOptions,
+  ): Promise<operations.TrackingExperimentsRestoreResponseBody> {
+    return unwrapAsync(trackingExperimentsRestore(
       this,
       request,
       options,
