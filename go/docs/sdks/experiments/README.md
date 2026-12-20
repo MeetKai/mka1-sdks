@@ -9,6 +9,7 @@
 * [Get](#get) - Get
 * [GetByName](#getbyname) - GetByName
 * [Delete](#delete) - Delete
+* [Restore](#restore) - Restore
 
 ## Create
 
@@ -270,6 +271,61 @@ func main() {
 ### Response
 
 **[*operations.TrackingExperimentsDeleteResponse](../../models/operations/trackingexperimentsdeleteresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## Restore
+
+ Requires `write:tracking`. Results are restricted to the API key organization and team.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="trackingExperimentsRestore" method="post" path="/api/2.0/mlflow/experiments/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Tracking.Experiments.Restore(ctx, operations.TrackingExperimentsRestoreRequestBody{
+        ExperimentID: "<id>",
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                            | Type                                                                                                                 | Required                                                                                                             | Description                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                                | :heavy_check_mark:                                                                                                   | The context to use for the request.                                                                                  |
+| `body`                                                                                                               | [operations.TrackingExperimentsRestoreRequestBody](../../models/operations/trackingexperimentsrestorerequestbody.md) | :heavy_check_mark:                                                                                                   | N/A                                                                                                                  |
+| `xOnBehalfOf`                                                                                                        | `*string`                                                                                                            | :heavy_minus_sign:                                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                                  |
+| `opts`                                                                                                               | [][operations.Option](../../models/operations/option.md)                                                             | :heavy_minus_sign:                                                                                                   | The options for this request.                                                                                        |
+
+### Response
+
+**[*operations.TrackingExperimentsRestoreResponse](../../models/operations/trackingexperimentsrestoreresponse.md), error**
 
 ### Errors
 

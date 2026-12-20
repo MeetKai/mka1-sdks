@@ -1119,6 +1119,7 @@ func main() {
 * [Get](docs/sdks/experiments/README.md#get) - Get
 * [GetByName](docs/sdks/experiments/README.md#getbyname) - GetByName
 * [Delete](docs/sdks/experiments/README.md#delete) - Delete
+* [Restore](docs/sdks/experiments/README.md#restore) - Restore
 
 ### [Tracking.Runs](docs/sdks/runs/README.md)
 

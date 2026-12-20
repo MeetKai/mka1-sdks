@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.17.5 — 2026-12-20
+### Other changes
+* `Sdk.Tracking.Experiments.Restore()`: Added
+
 ## v0.17.4 — 2026-12-18
 ### Other changes
 * `Sdk.Repos.Delete()`: `error.status[503]` Added

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.29.4 — 2026-12-20
+### Other changes
+* `sdk.tracking.experiments.restore()`: Added
+
 ## v0.29.3 — 2026-12-18
 ### Other changes
 * `sdk.repos.delete()`: `error.status[503]` Added
