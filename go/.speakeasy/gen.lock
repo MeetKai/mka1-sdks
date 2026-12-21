@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: b39ad74c26b543f470fdd2d5b50fe4ae
+  docChecksum: 990f43fa4e328d8a2256d21b19c75b57
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.17.6
-  configChecksum: f4c04ed1eea977ae455282e74f04049b
+  releaseVersion: 0.17.7
+  configChecksum: 9113dd6f4bc53a1a0a94b06c2a267ac9
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 0ed3ef23-4b26-4384-b312-58a2eef634bd
-  pristine_commit_hash: 7cd90d178013c30379d8d6b84f847dafd341cf14
-  pristine_tree_hash: aee6411ea9644dd9f02db309598660377b6fbae5
+  generation_id: fc3df35c-6562-4ed4-b3fa-03963c89fff0
+  pristine_commit_hash: 54d4e973beedbac616bb10db9333f7962f09df4f
+  pristine_tree_hash: a9d7c580862a14ee93208374e59cb2a7410895f7
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3679,8 +3679,8 @@ trackedFiles:
     pristine_git_object: c71f2560431e29328d55007d49a4b0b81f65e46d
   docs/models/components/addcatalogmodelrequestmodelcard.md:
     id: f74741e1172d
-    last_write_checksum: sha1:db390cc29a18a6111985fee4e8fcc86a337b5a33
-    pristine_git_object: b2632831d8d32224f234263fea4fd176f85068d4
+    last_write_checksum: sha1:af125a3ca41b4bb00f62a1b35fe02a66b14d147c
+    pristine_git_object: dd77a84c25dfcbf7be967350dc551567a9e20a82
   docs/models/components/addcatalogmodelrequestoutput.md:
     id: 6c96d28a7185
     last_write_checksum: sha1:c5058adbdace3713477ed283d7237f4ac1b336f2
@@ -10755,8 +10755,8 @@ trackedFiles:
     pristine_git_object: 98932646b8ee8e186fe664f34903eba6f453acfd
   docs/models/components/updatecatalogmodelrequestmodelcard.md:
     id: 5ffad27be86f
-    last_write_checksum: sha1:fa05abc021514b7cbe003cc63104de89d800f20b
-    pristine_git_object: 6b128544e7616fb6fa916ed6701a1a69e7e065e8
+    last_write_checksum: sha1:c4b808136af1e5bb6c7770d398fb82d10ce7a17a
+    pristine_git_object: f4323e0ae516b33e1947605b4e037d14a7578b4e
   docs/models/components/updatecatalogmodelrequestoutput.md:
     id: f58623ff556f
     last_write_checksum: sha1:22185da398feb6bdbd4d051fe4882809c8472688
@@ -15295,8 +15295,8 @@ trackedFiles:
     pristine_git_object: 82b499172bba2e8befb6c65d8f06f1930f738956
   docs/models/operations/getmodelresponsebody.md:
     id: 0ed426a02539
-    last_write_checksum: sha1:9096104297ba6caaf7dd9e206dbb05326fda6193
-    pristine_git_object: d8acfc9950f9bcb3fecf3151371b525000429fd3
+    last_write_checksum: sha1:822b3c990afeefd622381c81f555338679b586d7
+    pristine_git_object: 9afc07c6cce967447ecd1ba4ad8ddeb130727a97
   docs/models/operations/getmodelstatus.md:
     id: 11c704511bea
     last_write_checksum: sha1:7d6f164eb08c4bd7b155f3fadb39afe06c9812db
@@ -17567,8 +17567,8 @@ trackedFiles:
     pristine_git_object: d290e686d09049ea0285b07f3032c2e02097cd7d
   docs/models/operations/listmodelsdata.md:
     id: 2e87a811a9cb
-    last_write_checksum: sha1:2685b92a5b63c4e0c59ec7d8bf76eb0b1f2070e5
-    pristine_git_object: bbb3974d67b8481146a2c2d277419d4ae259e87e
+    last_write_checksum: sha1:8c82f6834c44163a53084dbeab2cdfa8f31b5434
+    pristine_git_object: 240e2f94b40bf43996e2b608dcdc166cd1ff4bb1
   docs/models/operations/listmodelsembeddingdimensionrange.md:
     id: 519f2088efd6
     last_write_checksum: sha1:3c07595481195a3341ea87dc83550aaaed657553
@@ -22739,8 +22739,8 @@ trackedFiles:
     pristine_git_object: 396e4d6a6c0f8a36757460d3e003b640f7176d97
   models/components/addcatalogmodelrequest.go:
     id: 30e662072cf4
-    last_write_checksum: sha1:b122768df8ec52eda350de1e347b0525cd69e695
-    pristine_git_object: 3ce60db09bf2cc60f9c7a502ef5e2037d1dbee1d
+    last_write_checksum: sha1:6db7b687a10294a95df85fa0d9a4f9ee33ea2505
+    pristine_git_object: 66d642ac9afad8e636aa8d9a14458e559a8d158c
   models/components/agent.go:
     id: 0c6730e28980
     last_write_checksum: sha1:2621662f8864b2852c20c81ae5a062be0982f10c
@@ -26819,8 +26819,8 @@ trackedFiles:
     pristine_git_object: a4b3acb1360e47374341d6978cf599eede5f0fae
   models/components/updatecatalogmodelrequest.go:
     id: 81062e899a70
-    last_write_checksum: sha1:088c88477a2221750085ae30c26092d58a6fba71
-    pristine_git_object: 00f24dda14423d0ffabcbeb0fbad4ec14b440443
+    last_write_checksum: sha1:a99f2d350bffe2323a750cce8260c679e5b4f641
+    pristine_git_object: 163d12379e5736ecaa5c129bd2ff626894adbaea
   models/components/updateclusterdefaultguardrailsorgrequest.go:
     id: 7f5046c66cce
     last_write_checksum: sha1:3adf24ae0ee62fadf8d4099238a56defc1d717d8
@@ -28435,8 +28435,8 @@ trackedFiles:
     pristine_git_object: b95ce8bf889898e144b969cde28e1b117cdf903d
   models/operations/getmodel.go:
     id: 5328e62e520f
-    last_write_checksum: sha1:e08cc0b89bb8832ed2b5a39cd11092ff0727ab1a
-    pristine_git_object: a12d8b66c18875c960bdf5077fcb50efce58c381
+    last_write_checksum: sha1:eac6bbb4379aa8d736c0352a193f38d14fb2a341
+    pristine_git_object: 6e7eb9a0c477f099c5074407c9fe36ee69be908b
   models/operations/getmodelquota.go:
     id: ae2d79361b68
     last_write_checksum: sha1:4ea0f127823967e6dff07b0f7e462f9cdc6e5f92
@@ -29063,8 +29063,8 @@ trackedFiles:
     pristine_git_object: ffc79e1ee9824a37fc8310c078ff8f3540a4f80c
   models/operations/listmodels.go:
     id: 0519f05530dc
-    last_write_checksum: sha1:7ef9206e960f361ed91baa511c7aaa7dc142b7a1
-    pristine_git_object: c426479de8937374527b7dca8e8e297201249b13
+    last_write_checksum: sha1:87548a4e3810d7b99bfd46b9eff0e94e43aa807d
+    pristine_git_object: 337afd912a3fdc9bce1e64e04a6e64f54b20459e
   models/operations/listopenapitoolsets.go:
     id: 1cae8d7d8915
     last_write_checksum: sha1:bc1cd6eedfcd0450b2848e591a291d7348fd6a53
@@ -30179,8 +30179,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:8a8ddb70a5b2d730a6c07d37f399066cde4f89e8
-    pristine_git_object: 73808ca75b89a4463cdcdf56708896788ea9d4f5
+    last_write_checksum: sha1:fa646d498f2ad301440874a136c7cedc6400df37
+    pristine_git_object: 5563e677cf5ff9e8f7ab3fe0279187f5f9ee285b
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -38773,3 +38773,4 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
+releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.Models.List()`:  `response.Data[].Metadata` **Added**\n* `Sdk.Llm.Models.Get()`:  `response.Metadata` **Added**\n* `Sdk.Llm.Models.AddCatalogEntry()`: \n  *  `request.Request.ModelCard.Metadata` **Added**\n* `Sdk.Llm.Models.UpdateCatalogEntry()`: \n  *  `request.Request.ModelCard.Metadata` **Added**\n"

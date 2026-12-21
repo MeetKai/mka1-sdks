@@ -1196,6 +1196,8 @@ AddCatalogModelRequestWeights = Literal[
 
 
 class AddCatalogModelRequestModelCardTypedDict(TypedDict):
+    metadata: NotRequired[Dict[str, Any]]
+    r"""Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data."""
     developer: NotRequired[str]
     base_model: NotRequired[str]
     weights: NotRequired[AddCatalogModelRequestWeights]
@@ -1209,6 +1211,9 @@ class AddCatalogModelRequestModelCardTypedDict(TypedDict):
 
 
 class AddCatalogModelRequestModelCard(BaseModel):
+    metadata: Optional[Dict[str, Any]] = None
+    r"""Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data."""
+
     developer: Optional[str] = None
 
     base_model: Annotated[Optional[str], pydantic.Field(alias="baseModel")] = None
@@ -1242,6 +1247,7 @@ class AddCatalogModelRequestModelCard(BaseModel):
     def serialize_model(self, handler):
         optional_fields = set(
             [
+                "metadata",
                 "developer",
                 "baseModel",
                 "weights",

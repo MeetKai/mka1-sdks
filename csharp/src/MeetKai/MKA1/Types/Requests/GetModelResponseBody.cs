@@ -138,6 +138,12 @@ namespace MeetKai.MKA1.Types.Requests
         public string? Limitations { get; set; }
 
         /// <summary>
+        /// Public JSON from modelCard.metadata. Keys and nested values are preserved. Null when unrecorded.
+        /// </summary>
+        [JsonProperty("metadata")]
+        public Dictionary<string, object>? Metadata { get; set; } = null;
+
+        /// <summary>
         /// Where the model is in its life. `status` is `active` unless the registry says otherwise; a deprecated or retired model carries the dates and, when one is named, the registry id of its `successor`. MKA1 announces a retirement at least 90 days before `retires_at`. Informational: a retired model is not yet refused by the gateway.
         /// </summary>
         [JsonProperty("lifecycle")]

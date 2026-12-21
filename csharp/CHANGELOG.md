@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.31.7 — 2026-12-21
+### Other changes
+* `Sdk.Llm.Models.List()`: `response.data[].Metadata` Added
+* `Sdk.Llm.Models.Get()`: `response.metadata` Added
+* `Sdk.Llm.Models.AddCatalogEntry()`: `request.ModelCard.Metadata` Added
+* `Sdk.Llm.Models.UpdateCatalogEntry()`: `request.ModelCard.Metadata` Added
+
 ## v0.31.6 — 2026-12-21
 No SDK method changes.
 

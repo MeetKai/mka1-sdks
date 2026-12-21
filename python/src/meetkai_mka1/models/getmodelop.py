@@ -5,6 +5,8 @@ from datetime import date
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -20,7 +22,7 @@ from meetkai_mka1.utils import (
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import Dict, List, Literal, Optional, Union
+from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
@@ -338,6 +340,8 @@ class GetModelResponseTypedDict(TypedDict):
     alias: Nullable[GetModelAliasTypedDict]
     r"""Set when this name is a benchmark-backed model alias rather than a model: it serves whichever of its candidate models scores best on an eval suite, so `served_model_id` can change over time. Every other field then describes the served model. Null for a model."""
     object: Literal["model"]
+    metadata: NotRequired[Nullable[Dict[str, Any]]]
+    r"""Public JSON from modelCard.metadata. Keys and nested values are preserved. Null when unrecorded."""
 
 
 class GetModelResponse(BaseModel):
@@ -416,11 +420,36 @@ class GetModelResponse(BaseModel):
         pydantic.Field(alias="object"),
     ] = "model"
 
+    metadata: OptionalNullable[Dict[str, Any]] = UNSET
+    r"""Public JSON from modelCard.metadata. Keys and nested values are preserved. Null when unrecorded."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["metadata"])
+        nullable_fields = set(
+            [
+                "context_window",
+                "max_image_resolution",
+                "min_image_resolution",
+                "embedding_dimension_range",
+                "parameter_count",
+                "active_parameter_count",
+                "release_date",
+                "serving_locations",
+                "developer",
+                "base_model",
+                "weights",
+                "license",
+                "languages",
+                "tts",
+                "limitations",
+                "metadata",
+                "alias",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -431,9 +460,18 @@ class GetModelResponse(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m
 

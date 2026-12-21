@@ -5,6 +5,7 @@ package operations
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"github.com/MeetKai/mka1-sdks/go/types"
 )
 
@@ -403,6 +404,8 @@ type GetModelResponseBody struct {
 	Tts *GetModelTts `json:"tts"`
 	// Known limitations in one short paragraph, mirroring `modelCard.limitations`. Null when unrecorded.
 	Limitations *string `json:"limitations"`
+	// Public JSON from modelCard.metadata. Keys and nested values are preserved. Null when unrecorded.
+	Metadata optionalnullable.OptionalNullable[map[string]any] `json:"metadata,omitzero"`
 	// Where the model is in its life. `status` is `active` unless the registry says otherwise; a deprecated or retired model carries the dates and, when one is named, the registry id of its `successor`. MKA1 announces a retirement at least 90 days before `retires_at`. Informational: a retired model is not yet refused by the gateway.
 	Lifecycle GetModelLifecycle `json:"lifecycle"`
 	// Curated public generation capabilities for this model.
@@ -571,6 +574,13 @@ func (g *GetModelResponseBody) GetLimitations() *string {
 		return nil
 	}
 	return g.Limitations
+}
+
+func (g *GetModelResponseBody) GetMetadata() optionalnullable.OptionalNullable[map[string]any] {
+	if g == nil {
+		return nil
+	}
+	return g.Metadata
 }
 
 func (g *GetModelResponseBody) GetLifecycle() GetModelLifecycle {

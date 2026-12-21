@@ -17,6 +17,12 @@ namespace MeetKai.MKA1.Types.Components
 
     public class UpdateCatalogModelRequestModelCard
     {
+        /// <summary>
+        /// Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
+        /// </summary>
+        [JsonProperty("metadata")]
+        public Dictionary<string, object>? Metadata { get; set; }
+
         [JsonProperty("developer")]
         public string? Developer { get; set; }
 

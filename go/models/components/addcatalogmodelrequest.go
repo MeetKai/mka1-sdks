@@ -2246,6 +2246,8 @@ func (e *AddCatalogModelRequestWeights) UnmarshalJSON(data []byte) error {
 }
 
 type AddCatalogModelRequestModelCard struct {
+	// Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
+	Metadata             map[string]any                 `json:"metadata,omitzero"`
 	Developer            *string                        `json:"developer,omitzero"`
 	BaseModel            *string                        `json:"baseModel,omitzero"`
 	Weights              *AddCatalogModelRequestWeights `json:"weights,omitzero"`
@@ -2267,6 +2269,13 @@ func (a *AddCatalogModelRequestModelCard) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (a *AddCatalogModelRequestModelCard) GetMetadata() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Metadata
 }
 
 func (a *AddCatalogModelRequestModelCard) GetDeveloper() *string {
