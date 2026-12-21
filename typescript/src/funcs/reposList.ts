@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * List the caller's org's repositories
  *
  * @remarks
- * Returns every repository in the caller's org (org owner/admin only).
+ * Returns every repository in the caller's org (needs `read:repos`).
  * Read-only. With `kind`, only repositories of that kind; an untyped
  * (legacy, `kind: null`) repository appears in the unfiltered listing
  * only.

@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Create a repository
  *
  * @remarks
- * Provisions a repository (org owner/admin only); a failed provision is
+ * Provisions a repository (needs `write:repos`); a failed provision is
  * rolled back best-effort (see the `502`). The repository belongs to the
  * caller's org. `kind` says what it will hold and defaults to `repo` (a
  * plain git repository); it decides which protocol planes answer for the
