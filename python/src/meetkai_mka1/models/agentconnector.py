@@ -2,6 +2,14 @@
 
 from __future__ import annotations
 from .agentconnectorembed import AgentConnectorEmbed, AgentConnectorEmbedTypedDict
+from .agentconnectorslackbotsetup import (
+    AgentConnectorSlackBotSetup,
+    AgentConnectorSlackBotSetupTypedDict,
+)
+from .agentconnectorslackrequesturls import (
+    AgentConnectorSlackRequestUrls,
+    AgentConnectorSlackRequestUrlsTypedDict,
+)
 from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
@@ -16,7 +24,7 @@ from meetkai_mka1.types import (
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
 from typing import Any, Literal, Optional, Union
-from typing_extensions import NotRequired, TypedDict
+from typing_extensions import NotRequired, TypeAliasType, TypedDict
 
 
 AgentConnectorObject = Literal["agent.connector",]
@@ -76,42 +84,19 @@ ProviderEnum = Union[
 ]
 
 
-class SlackSetupTypedDict(TypedDict):
-    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
+SlackSetupTypedDict = TypeAliasType(
+    "SlackSetupTypedDict",
+    Union[
+        AgentConnectorSlackRequestUrlsTypedDict, AgentConnectorSlackBotSetupTypedDict
+    ],
+)
+r"""Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL."""
 
-    event_request_url: NotRequired[str]
-    interactivity_request_url: NotRequired[str]
 
-
-class SlackSetup(BaseModel):
-    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
-
-    event_request_url: Optional[str] = None
-
-    interactivity_request_url: Optional[str] = None
-
-    @model_serializer(mode="wrap")
-    def _serialize_model_with_info(self, handler, info):
-        return serialize_with_info(self.serialize_model, handler, info)
-
-    def serialize_model(self, handler):
-        optional_fields = set(["event_request_url", "interactivity_request_url"])
-        exclude_none = current_exclude_none()
-        skip_filtered = exclude_none is False or current_filtered_dump()
-        serialized = handler(self)
-        m = {}
-
-        for n, f in type(self).model_fields.items():
-            k = f.alias if f.alias is not None else n
-            if k not in serialized and n not in serialized and skip_filtered:
-                continue
-            val = serialized.get(k, serialized.get(n))
-
-            if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
-                    m[k] = val
-
-        return m
+SlackSetup = TypeAliasType(
+    "SlackSetup", Union[AgentConnectorSlackRequestUrls, AgentConnectorSlackBotSetup]
+)
+r"""Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL."""
 
 
 class AgentConnectorTypedDict(TypedDict):
@@ -123,7 +108,7 @@ class AgentConnectorTypedDict(TypedDict):
     status: str
     r"""Connector lifecycle status, such as provisioning, activating, active, deleting, or error."""
     provider_account_id: str
-    r"""The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, or web chat embed ID."""
+    r"""The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, Slack bot user ID, or web chat embed ID. A Slack setup connector has bot_setup:<agent ID>:<Slack team ID> instead."""
     provider_account_name: Nullable[str]
     r"""Provider account display name when one is available."""
     config: Any
@@ -139,7 +124,7 @@ class AgentConnectorTypedDict(TypedDict):
     usage: NotRequired[AgentConnectorUsageTypedDict]
     r"""List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot."""
     slack_setup: NotRequired[Nullable[SlackSetupTypedDict]]
-    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
+    r"""Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL."""
 
 
 class AgentConnector(BaseModel):
@@ -157,7 +142,7 @@ class AgentConnector(BaseModel):
     r"""Connector lifecycle status, such as provisioning, activating, active, deleting, or error."""
 
     provider_account_id: str
-    r"""The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, or web chat embed ID."""
+    r"""The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, Slack bot user ID, or web chat embed ID. A Slack setup connector has bot_setup:<agent ID>:<Slack team ID> instead."""
 
     provider_account_name: Nullable[str]
     r"""Provider account display name when one is available."""
@@ -183,7 +168,7 @@ class AgentConnector(BaseModel):
     r"""List responses include daily charges across a signup bot or a private bot owner's bots. Total bots and distinct owners appear only on the signup bot."""
 
     slack_setup: OptionalNullable[SlackSetup] = UNSET
-    r"""For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL."""
+    r"""Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

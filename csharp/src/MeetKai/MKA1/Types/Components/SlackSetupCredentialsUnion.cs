@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 #nullable enable
-namespace MeetKai.MKA1.Types.Requests
+namespace MeetKai.MKA1.Types.Components
 {
     using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
@@ -18,26 +18,26 @@ namespace MeetKai.MKA1.Types.Requests
     using System.Numerics;
     using System.Reflection;
 
-    public class UpdateVectorStoreConnectorCredentialsType
+    public class SlackSetupCredentialsUnionType
     {
-        private UpdateVectorStoreConnectorCredentialsType(string value)
+        private SlackSetupCredentialsUnionType(string value)
         {
             Value = value;
         }
 
         public string Value { get; private set; }
 
-        public static UpdateVectorStoreConnectorCredentialsType VectorStoreConnectorS3Credentials
+        public static SlackSetupCredentialsUnionType SlackSetupCredentials1
         {
             get {
-                return new UpdateVectorStoreConnectorCredentialsType("VectorStoreConnectorS3Credentials");
+                return new SlackSetupCredentialsUnionType("SlackSetupCredentials_1");
             }
         }
 
-        public static UpdateVectorStoreConnectorCredentialsType VectorStoreConnectorSharePointCredentials
+        public static SlackSetupCredentialsUnionType SlackSetupCredentials2
         {
             get {
-                return new UpdateVectorStoreConnectorCredentialsType("VectorStoreConnectorSharePointCredentials");
+                return new SlackSetupCredentialsUnionType("SlackSetupCredentials_2");
             }
         }
 
@@ -45,20 +45,20 @@ namespace MeetKai.MKA1.Types.Requests
         {
             return Value;
         }
-        public static implicit operator String(UpdateVectorStoreConnectorCredentialsType v)
+        public static implicit operator String(SlackSetupCredentialsUnionType v)
         {
             return v.Value;
         }
-        public static UpdateVectorStoreConnectorCredentialsType FromString(string v)
+        public static SlackSetupCredentialsUnionType FromString(string v)
         {
             switch (v)
             {
-                case "VectorStoreConnectorS3Credentials":
-                    return VectorStoreConnectorS3Credentials;
-                case "VectorStoreConnectorSharePointCredentials":
-                    return VectorStoreConnectorSharePointCredentials;
+                case "SlackSetupCredentials_1":
+                    return SlackSetupCredentials1;
+                case "SlackSetupCredentials_2":
+                    return SlackSetupCredentials2;
                 default:
-                    throw new ArgumentException("Invalid value for UpdateVectorStoreConnectorCredentialsType");
+                    throw new ArgumentException("Invalid value for SlackSetupCredentialsUnionType");
             }
         }
         public override bool Equals(object? obj)
@@ -67,7 +67,7 @@ namespace MeetKai.MKA1.Types.Requests
             {
                 return false;
             }
-            return Value.Equals(((UpdateVectorStoreConnectorCredentialsType)obj).Value);
+            return Value.Equals(((SlackSetupCredentialsUnionType)obj).Value);
         }
 
         public override int GetHashCode()
@@ -77,43 +77,43 @@ namespace MeetKai.MKA1.Types.Requests
     }
 
     /// <summary>
-    /// Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
+    /// A Slack setup connector's credentials: an App Configuration refresh token or a Manager App user token.
     /// </summary>
-    [JsonConverter(typeof(UpdateVectorStoreConnectorCredentials.UpdateVectorStoreConnectorCredentialsConverter))]
-    public class UpdateVectorStoreConnectorCredentials
+    [JsonConverter(typeof(SlackSetupCredentialsUnion.SlackSetupCredentialsUnionConverter))]
+    public class SlackSetupCredentialsUnion
     {
-        public UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType type)
+        public SlackSetupCredentialsUnion(SlackSetupCredentialsUnionType type)
         {
             Type = type;
         }
 
         [SpeakeasyMetadata("form:explode=true")]
-        public VectorStoreConnectorS3Credentials? VectorStoreConnectorS3Credentials { get; set; }
+        public SlackSetupCredentials1? SlackSetupCredentials1 { get; set; }
 
         [SpeakeasyMetadata("form:explode=true")]
-        public VectorStoreConnectorSharePointCredentials? VectorStoreConnectorSharePointCredentials { get; set; }
+        public SlackSetupCredentials2? SlackSetupCredentials2 { get; set; }
 
-        public UpdateVectorStoreConnectorCredentialsType Type { get; set; }
-        public static UpdateVectorStoreConnectorCredentials CreateVectorStoreConnectorS3Credentials(VectorStoreConnectorS3Credentials vectorStoreConnectorS3Credentials)
+        public SlackSetupCredentialsUnionType Type { get; set; }
+        public static SlackSetupCredentialsUnion CreateSlackSetupCredentials1(SlackSetupCredentials1 slackSetupCredentials1)
         {
-            UpdateVectorStoreConnectorCredentialsType typ = UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorS3Credentials;
+            SlackSetupCredentialsUnionType typ = SlackSetupCredentialsUnionType.SlackSetupCredentials1;
 
-            UpdateVectorStoreConnectorCredentials res = new UpdateVectorStoreConnectorCredentials(typ);
-            res.VectorStoreConnectorS3Credentials = vectorStoreConnectorS3Credentials;
+            SlackSetupCredentialsUnion res = new SlackSetupCredentialsUnion(typ);
+            res.SlackSetupCredentials1 = slackSetupCredentials1;
             return res;
         }
-        public static UpdateVectorStoreConnectorCredentials CreateVectorStoreConnectorSharePointCredentials(VectorStoreConnectorSharePointCredentials vectorStoreConnectorSharePointCredentials)
+        public static SlackSetupCredentialsUnion CreateSlackSetupCredentials2(SlackSetupCredentials2 slackSetupCredentials2)
         {
-            UpdateVectorStoreConnectorCredentialsType typ = UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorSharePointCredentials;
+            SlackSetupCredentialsUnionType typ = SlackSetupCredentialsUnionType.SlackSetupCredentials2;
 
-            UpdateVectorStoreConnectorCredentials res = new UpdateVectorStoreConnectorCredentials(typ);
-            res.VectorStoreConnectorSharePointCredentials = vectorStoreConnectorSharePointCredentials;
+            SlackSetupCredentialsUnion res = new SlackSetupCredentialsUnion(typ);
+            res.SlackSetupCredentials2 = slackSetupCredentials2;
             return res;
         }
 
-        public class UpdateVectorStoreConnectorCredentialsConverter : JsonConverter
+        public class SlackSetupCredentialsUnionConverter : JsonConverter
         {
-            public override bool CanConvert(System.Type objectType) => objectType == typeof(UpdateVectorStoreConnectorCredentials);
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(SlackSetupCredentialsUnion);
 
             public override bool CanRead => true;
 
@@ -129,13 +129,13 @@ namespace MeetKai.MKA1.Types.Requests
 
                 try
                 {
-                    return new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorS3Credentials) {
-                        VectorStoreConnectorS3Credentials = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<VectorStoreConnectorS3Credentials>(json)
+                    return new SlackSetupCredentialsUnion(SlackSetupCredentialsUnionType.SlackSetupCredentials1) {
+                        SlackSetupCredentials1 = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<SlackSetupCredentials1>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(VectorStoreConnectorS3Credentials), new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorS3Credentials), "VectorStoreConnectorS3Credentials"));
+                    fallbackCandidates.Add((typeof(SlackSetupCredentials1), new SlackSetupCredentialsUnion(SlackSetupCredentialsUnionType.SlackSetupCredentials1), "SlackSetupCredentials1"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -148,13 +148,13 @@ namespace MeetKai.MKA1.Types.Requests
 
                 try
                 {
-                    return new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorSharePointCredentials) {
-                        VectorStoreConnectorSharePointCredentials = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<VectorStoreConnectorSharePointCredentials>(json)
+                    return new SlackSetupCredentialsUnion(SlackSetupCredentialsUnionType.SlackSetupCredentials2) {
+                        SlackSetupCredentials2 = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<SlackSetupCredentials2>(json)
                     };
                 }
                 catch (ResponseBodyDeserializer.MissingMemberException)
                 {
-                    fallbackCandidates.Add((typeof(VectorStoreConnectorSharePointCredentials), new UpdateVectorStoreConnectorCredentials(UpdateVectorStoreConnectorCredentialsType.VectorStoreConnectorSharePointCredentials), "VectorStoreConnectorSharePointCredentials"));
+                    fallbackCandidates.Add((typeof(SlackSetupCredentials2), new SlackSetupCredentialsUnion(SlackSetupCredentialsUnionType.SlackSetupCredentials2), "SlackSetupCredentials2"));
                 }
                 catch (ResponseBodyDeserializer.DeserializationException)
                 {
@@ -195,17 +195,17 @@ namespace MeetKai.MKA1.Types.Requests
                     throw new InvalidOperationException("Unexpected null JSON value.");
                 }
 
-                UpdateVectorStoreConnectorCredentials res = (UpdateVectorStoreConnectorCredentials)value;
+                SlackSetupCredentialsUnion res = (SlackSetupCredentialsUnion)value;
 
-                if (res.VectorStoreConnectorS3Credentials != null)
+                if (res.SlackSetupCredentials1 != null)
                 {
-                    writer.WriteRawValue(Utilities.SerializeJSON(res.VectorStoreConnectorS3Credentials));
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.SlackSetupCredentials1));
                     return;
                 }
 
-                if (res.VectorStoreConnectorSharePointCredentials != null)
+                if (res.SlackSetupCredentials2 != null)
                 {
-                    writer.WriteRawValue(Utilities.SerializeJSON(res.VectorStoreConnectorSharePointCredentials));
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.SlackSetupCredentials2));
                     return;
                 }
 

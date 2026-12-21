@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.30.0 — 2026-12-21
+### ⚠️ Breaking changes
+* `sdk.agent_connectors.list_agent_connectors()`: `response.data[].slack_setup` Changed
+* `sdk.agent_connectors.create_agent_connector()`: `response.slack_setup` Changed
+* `sdk.agent_connectors.get_agent_connector()`: `response.slack_setup` Changed
+* `sdk.agent_connectors.update_agent_connector_access()`:
+  * `request` Changed
+  * `response.slack_setup` Changed
+* `sdk.agent_connectors.activate_agent_connector()`: `response.slack_setup` Changed
+
 ## v0.29.6 — 2026-12-21
 ### Other changes
 * `sdk.llm.models.list()`: `response.data[].metadata` Added

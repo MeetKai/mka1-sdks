@@ -9,18 +9,232 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Components
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using Newtonsoft.Json.Linq;
+    using System;
+    using System.Collections.Generic;
+    using System.Numerics;
+    using System.Reflection;
+
+    public class SlackSetupType
+    {
+        private SlackSetupType(string value)
+        {
+            Value = value;
+        }
+
+        public string Value { get; private set; }
+
+        public static SlackSetupType AgentConnectorSlackRequestUrls
+        {
+            get {
+                return new SlackSetupType("AgentConnectorSlackRequestUrls");
+            }
+        }
+
+        public static SlackSetupType AgentConnectorSlackBotSetup
+        {
+            get {
+                return new SlackSetupType("AgentConnectorSlackBotSetup");
+            }
+        }
+
+        public static SlackSetupType Null
+        {
+            get {
+                return new SlackSetupType("null");
+            }
+        }
+
+        public override string ToString()
+        {
+            return Value;
+        }
+        public static implicit operator String(SlackSetupType v)
+        {
+            return v.Value;
+        }
+        public static SlackSetupType FromString(string v)
+        {
+            switch (v)
+            {
+                case "AgentConnectorSlackRequestUrls":
+                    return AgentConnectorSlackRequestUrls;
+                case "AgentConnectorSlackBotSetup":
+                    return AgentConnectorSlackBotSetup;
+                case "null":
+                    return Null;
+                default:
+                    throw new ArgumentException("Invalid value for SlackSetupType");
+            }
+        }
+        public override bool Equals(object? obj)
+        {
+            if (obj == null || GetType() != obj.GetType())
+            {
+                return false;
+            }
+            return Value.Equals(((SlackSetupType)obj).Value);
+        }
+
+        public override int GetHashCode()
+        {
+            return Value.GetHashCode();
+        }
+    }
 
     /// <summary>
-    /// For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+    /// Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL.
     /// </summary>
+    [JsonConverter(typeof(SlackSetup.SlackSetupConverter))]
     public class SlackSetup
     {
-        [JsonProperty("event_request_url")]
-        public string? EventRequestUrl { get; set; }
+        public SlackSetup(SlackSetupType type)
+        {
+            Type = type;
+        }
 
-        [JsonProperty("interactivity_request_url")]
-        public string? InteractivityRequestUrl { get; set; }
+        [SpeakeasyMetadata("form:explode=true")]
+        public AgentConnectorSlackRequestUrls? AgentConnectorSlackRequestUrls { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public AgentConnectorSlackBotSetup? AgentConnectorSlackBotSetup { get; set; }
+
+        public SlackSetupType Type { get; set; }
+        public static SlackSetup CreateAgentConnectorSlackRequestUrls(AgentConnectorSlackRequestUrls agentConnectorSlackRequestUrls)
+        {
+            SlackSetupType typ = SlackSetupType.AgentConnectorSlackRequestUrls;
+
+            SlackSetup res = new SlackSetup(typ);
+            res.AgentConnectorSlackRequestUrls = agentConnectorSlackRequestUrls;
+            return res;
+        }
+        public static SlackSetup CreateAgentConnectorSlackBotSetup(AgentConnectorSlackBotSetup agentConnectorSlackBotSetup)
+        {
+            SlackSetupType typ = SlackSetupType.AgentConnectorSlackBotSetup;
+
+            SlackSetup res = new SlackSetup(typ);
+            res.AgentConnectorSlackBotSetup = agentConnectorSlackBotSetup;
+            return res;
+        }
+
+        public static SlackSetup CreateNull()
+        {
+            SlackSetupType typ = SlackSetupType.Null;
+            return new SlackSetup(typ);
+        }
+
+        public class SlackSetupConverter : JsonConverter
+        {
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(SlackSetup);
+
+            public override bool CanRead => true;
+
+            public override object? ReadJson(JsonReader reader, System.Type objectType, object? existingValue, JsonSerializer serializer)
+            {
+                if (reader.TokenType == JsonToken.Null)
+                {
+                    return null;
+                }
+
+                var json = JRaw.Create(reader).ToString();
+                var fallbackCandidates = new List<(System.Type, object, string)>();
+
+                try
+                {
+                    return new SlackSetup(SlackSetupType.AgentConnectorSlackRequestUrls) {
+                        AgentConnectorSlackRequestUrls = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<AgentConnectorSlackRequestUrls>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(AgentConnectorSlackRequestUrls), new SlackSetup(SlackSetupType.AgentConnectorSlackRequestUrls), "AgentConnectorSlackRequestUrls"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new SlackSetup(SlackSetupType.AgentConnectorSlackBotSetup) {
+                        AgentConnectorSlackBotSetup = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<AgentConnectorSlackBotSetup>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(AgentConnectorSlackBotSetup), new SlackSetup(SlackSetupType.AgentConnectorSlackBotSetup), "AgentConnectorSlackBotSetup"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                if (fallbackCandidates.Count > 0)
+                {
+                    fallbackCandidates.Sort((a, b) => ResponseBodyDeserializer.CompareFallbackCandidates(a.Item1, b.Item1, json));
+                    foreach (var (deserializationType, returnObject, propertyName) in fallbackCandidates)
+                    {
+                        try
+                        {
+                            return ResponseBodyDeserializer.DeserializeUndiscriminatedUnionFallback(deserializationType, returnObject, propertyName, json);
+                        }
+                        catch (ResponseBodyDeserializer.DeserializationException)
+                        {
+                            // try next fallback option
+                        }
+                        catch (Exception)
+                        {
+                            throw;
+                        }
+                    }
+                }
+
+                throw new InvalidOperationException("Could not deserialize into any supported types.");
+            }
+
+            public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
+            {
+                if (value == null)
+                {
+                    writer.WriteRawValue("null");
+                    return;
+                }
+
+                SlackSetup res = (SlackSetup)value;
+                if (SlackSetupType.FromString(res.Type).Equals(SlackSetupType.Null))
+                {
+                    writer.WriteRawValue("null");
+                    return;
+                }
+
+                if (res.AgentConnectorSlackRequestUrls != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.AgentConnectorSlackRequestUrls));
+                    return;
+                }
+
+                if (res.AgentConnectorSlackBotSetup != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.AgentConnectorSlackBotSetup));
+                    return;
+                }
+
+                throw new InvalidOperationException(
+                    "Could not serialize union to JSON: no variant value was set. " +
+                    "Construct this union using one of the Create* factory methods."
+                );
+            }
+        }
     }
 }

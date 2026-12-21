@@ -9,12 +9,256 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Requests
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
+    using Newtonsoft.Json;
+    using Newtonsoft.Json.Linq;
+    using System;
+    using System.Collections.Generic;
+    using System.Numerics;
+    using System.Reflection;
+
+    public class AccessType
+    {
+        private AccessType(string value)
+        {
+            Value = value;
+        }
+
+        public string Value { get; private set; }
+
+        public static AccessType TelegramConnectorAccess
+        {
+            get {
+                return new AccessType("TelegramConnectorAccess");
+            }
+        }
+
+        public static AccessType WhatsAppConnectorAccess
+        {
+            get {
+                return new AccessType("WhatsAppConnectorAccess");
+            }
+        }
+
+        public static AccessType SlackConnectorAccess
+        {
+            get {
+                return new AccessType("SlackConnectorAccess");
+            }
+        }
+
+        public override string ToString()
+        {
+            return Value;
+        }
+        public static implicit operator String(AccessType v)
+        {
+            return v.Value;
+        }
+        public static AccessType FromString(string v)
+        {
+            switch (v)
+            {
+                case "TelegramConnectorAccess":
+                    return TelegramConnectorAccess;
+                case "WhatsAppConnectorAccess":
+                    return WhatsAppConnectorAccess;
+                case "SlackConnectorAccess":
+                    return SlackConnectorAccess;
+                default:
+                    throw new ArgumentException("Invalid value for AccessType");
+            }
+        }
+        public override bool Equals(object? obj)
+        {
+            if (obj == null || GetType() != obj.GetType())
+            {
+                return false;
+            }
+            return Value.Equals(((AccessType)obj).Value);
+        }
+
+        public override int GetHashCode()
+        {
+            return Value.GetHashCode();
+        }
+    }
 
     /// <summary>
-    /// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+    /// The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
     /// </summary>
+    [JsonConverter(typeof(Access.AccessConverter))]
     public class Access
     {
+        public Access(AccessType type)
+        {
+            Type = type;
+        }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public TelegramConnectorAccess? TelegramConnectorAccess { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public WhatsAppConnectorAccess? WhatsAppConnectorAccess { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public SlackConnectorAccess? SlackConnectorAccess { get; set; }
+
+        public AccessType Type { get; set; }
+        public static Access CreateTelegramConnectorAccess(TelegramConnectorAccess telegramConnectorAccess)
+        {
+            AccessType typ = AccessType.TelegramConnectorAccess;
+
+            Access res = new Access(typ);
+            res.TelegramConnectorAccess = telegramConnectorAccess;
+            return res;
+        }
+        public static Access CreateWhatsAppConnectorAccess(WhatsAppConnectorAccess whatsAppConnectorAccess)
+        {
+            AccessType typ = AccessType.WhatsAppConnectorAccess;
+
+            Access res = new Access(typ);
+            res.WhatsAppConnectorAccess = whatsAppConnectorAccess;
+            return res;
+        }
+        public static Access CreateSlackConnectorAccess(SlackConnectorAccess slackConnectorAccess)
+        {
+            AccessType typ = AccessType.SlackConnectorAccess;
+
+            Access res = new Access(typ);
+            res.SlackConnectorAccess = slackConnectorAccess;
+            return res;
+        }
+
+        public class AccessConverter : JsonConverter
+        {
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(Access);
+
+            public override bool CanRead => true;
+
+            public override object? ReadJson(JsonReader reader, System.Type objectType, object? existingValue, JsonSerializer serializer)
+            {
+                if (reader.TokenType == JsonToken.Null)
+                {
+                    throw new InvalidOperationException("Received unexpected null JSON value");
+                }
+
+                var json = JRaw.Create(reader).ToString();
+                var fallbackCandidates = new List<(System.Type, object, string)>();
+
+                try
+                {
+                    return new Access(AccessType.TelegramConnectorAccess) {
+                        TelegramConnectorAccess = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<TelegramConnectorAccess>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(TelegramConnectorAccess), new Access(AccessType.TelegramConnectorAccess), "TelegramConnectorAccess"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new Access(AccessType.WhatsAppConnectorAccess) {
+                        WhatsAppConnectorAccess = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<WhatsAppConnectorAccess>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(WhatsAppConnectorAccess), new Access(AccessType.WhatsAppConnectorAccess), "WhatsAppConnectorAccess"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                try
+                {
+                    return new Access(AccessType.SlackConnectorAccess) {
+                        SlackConnectorAccess = ResponseBodyDeserializer.DeserializeUndiscriminatedUnionMember<SlackConnectorAccess>(json)
+                    };
+                }
+                catch (ResponseBodyDeserializer.MissingMemberException)
+                {
+                    fallbackCandidates.Add((typeof(SlackConnectorAccess), new Access(AccessType.SlackConnectorAccess), "SlackConnectorAccess"));
+                }
+                catch (ResponseBodyDeserializer.DeserializationException)
+                {
+                    // try next option
+                }
+                catch (Exception)
+                {
+                    throw;
+                }
+
+                if (fallbackCandidates.Count > 0)
+                {
+                    fallbackCandidates.Sort((a, b) => ResponseBodyDeserializer.CompareFallbackCandidates(a.Item1, b.Item1, json));
+                    foreach (var (deserializationType, returnObject, propertyName) in fallbackCandidates)
+                    {
+                        try
+                        {
+                            return ResponseBodyDeserializer.DeserializeUndiscriminatedUnionFallback(deserializationType, returnObject, propertyName, json);
+                        }
+                        catch (ResponseBodyDeserializer.DeserializationException)
+                        {
+                            // try next fallback option
+                        }
+                        catch (Exception)
+                        {
+                            throw;
+                        }
+                    }
+                }
+
+                throw new InvalidOperationException("Could not deserialize into any supported types.");
+            }
+
+            public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
+            {
+                if (value == null)
+                {
+                    throw new InvalidOperationException("Unexpected null JSON value.");
+                }
+
+                Access res = (Access)value;
+
+                if (res.TelegramConnectorAccess != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.TelegramConnectorAccess));
+                    return;
+                }
+
+                if (res.WhatsAppConnectorAccess != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.WhatsAppConnectorAccess));
+                    return;
+                }
+
+                if (res.SlackConnectorAccess != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.SlackConnectorAccess));
+                    return;
+                }
+
+                throw new InvalidOperationException(
+                    "Could not serialize union to JSON: no variant value was set. " +
+                    "Construct this union using one of the Create* factory methods."
+                );
+            }
+        }
     }
 }

@@ -3,6 +3,9 @@
 package components
 
 import (
+	"encoding/json"
+	"errors"
+	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
@@ -99,24 +102,127 @@ func (e *AgentConnectorProvider) IsExact() bool {
 	return false
 }
 
-// SlackSetup - For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+type SlackSetupType string
+
+const (
+	SlackSetupTypeAgentConnectorSlackRequestUrls SlackSetupType = "AgentConnectorSlackRequestUrls"
+	SlackSetupTypeAgentConnectorSlackBotSetup    SlackSetupType = "AgentConnectorSlackBotSetup"
+	SlackSetupTypeUnknown                        SlackSetupType = "Unknown"
+)
+
+// SlackSetup - Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL.
 type SlackSetup struct {
-	EventRequestURL         *string `json:"event_request_url,omitzero"`
-	InteractivityRequestURL *string `json:"interactivity_request_url,omitzero"`
+	AgentConnectorSlackRequestUrls *AgentConnectorSlackRequestUrls `queryParam:"inline" union:"member"`
+	AgentConnectorSlackBotSetup    *AgentConnectorSlackBotSetup    `queryParam:"inline" union:"member"`
+	UnknownRaw                     json.RawMessage                 `json:"-" union:"unknown"`
+
+	Type SlackSetupType
 }
 
-func (s *SlackSetup) GetEventRequestURL() *string {
-	if s == nil {
-		return nil
+func CreateSlackSetupAgentConnectorSlackRequestUrls(agentConnectorSlackRequestUrls AgentConnectorSlackRequestUrls) SlackSetup {
+	typ := SlackSetupTypeAgentConnectorSlackRequestUrls
+
+	return SlackSetup{
+		AgentConnectorSlackRequestUrls: &agentConnectorSlackRequestUrls,
+		Type:                           typ,
 	}
-	return s.EventRequestURL
 }
 
-func (s *SlackSetup) GetInteractivityRequestURL() *string {
-	if s == nil {
+func CreateSlackSetupAgentConnectorSlackBotSetup(agentConnectorSlackBotSetup AgentConnectorSlackBotSetup) SlackSetup {
+	typ := SlackSetupTypeAgentConnectorSlackBotSetup
+
+	return SlackSetup{
+		AgentConnectorSlackBotSetup: &agentConnectorSlackBotSetup,
+		Type:                        typ,
+	}
+}
+
+func CreateSlackSetupUnknown(raw json.RawMessage) SlackSetup {
+	return SlackSetup{
+		UnknownRaw: raw,
+		Type:       SlackSetupTypeUnknown,
+	}
+}
+
+func (u SlackSetup) GetUnknownRaw() json.RawMessage {
+	return u.UnknownRaw
+}
+
+func (u SlackSetup) IsUnknown() bool {
+	return u.Type == SlackSetupTypeUnknown
+}
+
+func (u *SlackSetup) UnmarshalJSON(data []byte) error {
+	*u = SlackSetup{}
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var agentConnectorSlackRequestUrls AgentConnectorSlackRequestUrls = AgentConnectorSlackRequestUrls{}
+	if err := utils.UnmarshalJSON(data, &agentConnectorSlackRequestUrls, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  SlackSetupTypeAgentConnectorSlackRequestUrls,
+			Value: &agentConnectorSlackRequestUrls,
+		})
+	}
+
+	var agentConnectorSlackBotSetup AgentConnectorSlackBotSetup = AgentConnectorSlackBotSetup{}
+	if err := utils.UnmarshalJSON(data, &agentConnectorSlackBotSetup, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  SlackSetupTypeAgentConnectorSlackBotSetup,
+			Value: &agentConnectorSlackBotSetup,
+		})
+	}
+
+	if len(candidates) == 0 {
+		if !json.Valid(data) {
+			return fmt.Errorf("could not unmarshal `%s` into any supported union types for SlackSetup", string(data))
+		}
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = SlackSetupTypeUnknown
 		return nil
 	}
-	return s.InteractivityRequestURL
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = SlackSetupTypeUnknown
+		return nil
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(SlackSetupType)
+	switch best.Type {
+	case SlackSetupTypeAgentConnectorSlackRequestUrls:
+		u.AgentConnectorSlackRequestUrls = best.Value.(*AgentConnectorSlackRequestUrls)
+		return nil
+	case SlackSetupTypeAgentConnectorSlackBotSetup:
+		u.AgentConnectorSlackBotSetup = best.Value.(*AgentConnectorSlackBotSetup)
+		return nil
+	}
+
+	if !json.Valid(data) {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for SlackSetup", string(data))
+	}
+	u.UnknownRaw = json.RawMessage(data)
+	u.Type = SlackSetupTypeUnknown
+	return nil
+}
+
+func (u SlackSetup) MarshalJSON() ([]byte, error) {
+	if u.AgentConnectorSlackRequestUrls != nil {
+		return utils.MarshalJSON(u.AgentConnectorSlackRequestUrls, "", true)
+	}
+
+	if u.AgentConnectorSlackBotSetup != nil {
+		return utils.MarshalJSON(u.AgentConnectorSlackBotSetup, "", true)
+	}
+
+	if u.UnknownRaw != nil {
+		return json.RawMessage(u.UnknownRaw), nil
+	}
+	return nil, errors.New("could not marshal union type SlackSetup: all fields are null")
 }
 
 type AgentConnector struct {
@@ -129,7 +235,7 @@ type AgentConnector struct {
 	Name     *string                `json:"name"`
 	// Connector lifecycle status, such as provisioning, activating, active, deleting, or error.
 	Status string `json:"status"`
-	// The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, or web chat embed ID.
+	// The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, Slack bot user ID, or web chat embed ID. A Slack setup connector has bot_setup:<agent ID>:<Slack team ID> instead.
 	ProviderAccountID string `json:"provider_account_id"`
 	// Provider account display name when one is available.
 	ProviderAccountName *string `json:"provider_account_name"`
@@ -143,7 +249,7 @@ type AgentConnector struct {
 	DeletedAt             *time.Time `json:"deleted_at"`
 	// Embed details for web connectors; null for other providers, and for web connectors when the deployment has no public connector base URL.
 	Embed *AgentConnectorEmbed `json:"embed"`
-	// For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+	// Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL.
 	SlackSetup optionalnullable.OptionalNullable[SlackSetup] `json:"slack_setup,omitzero"`
 }
 

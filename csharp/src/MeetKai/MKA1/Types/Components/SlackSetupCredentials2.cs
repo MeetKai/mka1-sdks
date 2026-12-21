@@ -7,14 +7,17 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 #nullable enable
-namespace MeetKai.MKA1.Types.Requests
+namespace MeetKai.MKA1.Types.Components
 {
     using MeetKai.MKA1.Utils;
+    using Newtonsoft.Json;
 
-    /// <summary>
-    /// Updated config_refresh_token or manager_token for a Slack setup connector.
-    /// </summary>
-    public class UpdateAgentConnectorAccessCredentials
+    public class SlackSetupCredentials2
     {
+        /// <summary>
+        /// Slack Manager App user OAuth token (xoxp-...). Encrypted at rest and never returned by the API.
+        /// </summary>
+        [JsonProperty("manager_token")]
+        public string ManagerToken { get; set; } = default!;
     }
 }

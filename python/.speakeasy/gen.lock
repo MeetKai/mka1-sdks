@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 4118afa7c064275a0a7d91b08ad6d154
+  docChecksum: 4117e144d2530285f16152b1f97f15d6
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.29.6
-  configChecksum: 0388a610add8e7c823731a5364f8377f
+  releaseVersion: 0.30.0
+  configChecksum: a5709b6581aef32fb8d5a62b5be8acff
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 35ceceaa-cfe8-44b3-a3c0-00787fbe19a8
-  pristine_commit_hash: 1c7f59ca14d987ece89b7e36cbae639e16a6db38
-  pristine_tree_hash: b84b492330e96ca57a21d0152817f114fd6a94e1
+  generation_id: ac2dcd1a-710e-4e99-9637-15903e52bf1e
+  pristine_commit_hash: 9d5af9cf64e4bcf0d213494b4817e636a255f9a7
+  pristine_tree_hash: f56a1d243f9815c2aae4282e5d3bbaca84a5d09c
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:292bf150c54f25b174bc92d364c4a309e5720058
-    pristine_git_object: 0284d66847c6607d09c8d63cde59e4a05d7ac87a
+    last_write_checksum: sha1:6f5b5b8d48bfdba3bf90d7098659cea4a25efb1d
+    pristine_git_object: a2bbb321aa7d7b86d02a8e0acf4984f396953434
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,12 +94,12 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:2ce7dd4c5a517114be0f2c0143fbc99019c99915
-    pristine_git_object: aebff5b222390f5dec424cfb2678809733b10115
+    last_write_checksum: sha1:8846999d95de73e5c61596168d75762e15c0d4dd
+    pristine_git_object: 471dcb2de8f8366040022a92f749a95a35eadf3f
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
-    last_write_checksum: sha1:f32646163ce451c10aa63dc5c8bd58a5103c3708
-    pristine_git_object: 40d295ea653264c042bd006c02acca8f786a3687
+    last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
+    pristine_git_object: 089fa5f1b4e221c9df5ec515661643f5bf8473a8
   src/meetkai_mka1/agent_runs.py:
     id: bb3928fe39ea
     last_write_checksum: sha1:0f2f9666b15753eff9b648ce2884b6806b0a2cb5
@@ -894,8 +894,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:1eedf7619d61247beb2e561ea0981bab2550d5c0
-    pristine_git_object: 0023a40c055689ea7a09e5ad738e4fd96440985f
+    last_write_checksum: sha1:f84fb44afccd7a7f69062f1f6861865c0f3bb641
+    pristine_git_object: 5cd7c933c5363662f1ccff034e6dfd8b4037b56b
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -982,8 +982,8 @@ trackedFiles:
     pristine_git_object: dc34b1adf03eafe49cace7eed7c740910043c609
   src/meetkai_mka1/models/agentconnector.py:
     id: efb852dca287
-    last_write_checksum: sha1:1757c50e2ce49ac0c447f6f9687b0258f3957149
-    pristine_git_object: 78cf076008adb2ea63c77e9ddb9477329325f4a3
+    last_write_checksum: sha1:7ba3445b4643acd985f55ca31892fc2c209f5cc4
+    pristine_git_object: b8bc1de785db7b4cfff7b86363c7be4ca432d245
   src/meetkai_mka1/models/agentconnectordeleted.py:
     id: 5786de7c7cd7
     last_write_checksum: sha1:423a0ab50079b97e97580d7ec265ede685ce24dd
@@ -996,6 +996,14 @@ trackedFiles:
     id: eec354dfc70c
     last_write_checksum: sha1:bf5606e95a62558a0ea987fae836d0bcc40968b4
     pristine_git_object: 55463277599494a3d2df7cc534a303aca7353c03
+  src/meetkai_mka1/models/agentconnectorslackbotsetup.py:
+    id: de0392f8b481
+    last_write_checksum: sha1:83daa2594562d2ce0ccdf97320db466d1d7eac55
+    pristine_git_object: 3a57465a293c0a299f41040e2f3ce79db1ff1f88
+  src/meetkai_mka1/models/agentconnectorslackrequesturls.py:
+    id: dc982e837471
+    last_write_checksum: sha1:87ae1f62ac89a3cd8e0a37eaba934f54b2f1678d
+    pristine_git_object: fec9675b2343d25af01c7cbdf659ac1d45be4975
   src/meetkai_mka1/models/agentlist.py:
     id: f9b4a3e41750
     last_write_checksum: sha1:6fb3f7f5afd89d6672343318435e722677a3027d
@@ -1364,6 +1372,10 @@ trackedFiles:
     id: 30eb41115c3e
     last_write_checksum: sha1:cefc73214fd6df90800da8f62a7c59c65608216b
     pristine_git_object: 02fccb809007f49b8459a0b3129b3c80d98564f5
+  src/meetkai_mka1/models/botsetupsettingsupdate.py:
+    id: 1cc5d1d879b0
+    last_write_checksum: sha1:b1966c8f946c5dab94d994abac5c424d9b3cab1c
+    pristine_git_object: 0d2591b3838c451cccf80d1d851fffdf1ee4f83a
   src/meetkai_mka1/models/browsertooldefinition.py:
     id: 812aa197c415
     last_write_checksum: sha1:7977e122eb34df727c344d46fc9de8d932ddaa71
@@ -2542,8 +2554,8 @@ trackedFiles:
     pristine_git_object: a18015903af8c400614903c3306d08f3847b32e1
   src/meetkai_mka1/models/createslackagentconnectorrequest.py:
     id: 5cf3d7ad7f31
-    last_write_checksum: sha1:359c03363f747dc04de947f2e52664eb96e71043
-    pristine_git_object: cf86c7a2aed2354e610b7076a4e56a058bfb77d9
+    last_write_checksum: sha1:88f64343a2531cb876026149457723b77677a8fc
+    pristine_git_object: a5f6fd6fafa04ccf8e1427ef657123284f4b0c2c
   src/meetkai_mka1/models/createslacksetuplinkop.py:
     id: fb22c05f5356
     last_write_checksum: sha1:e98abce304d959dc706091b77aeca5df69d90ebf
@@ -7164,6 +7176,18 @@ trackedFiles:
     id: 64d1125289ec
     last_write_checksum: sha1:934a3b98e2c91f278bc1d3a889cc5495df45d23d
     pristine_git_object: e32283681c9e3292c454928594a8b68983fff25b
+  src/meetkai_mka1/models/slackbotsetupdefaultsupdate.py:
+    id: ee33408bb5f4
+    last_write_checksum: sha1:513b8a45bd0453d0d8145745b1bba10cea98d46d
+    pristine_git_object: 9b94e4ce11b7752b99be214e9a3280576e083fac
+  src/meetkai_mka1/models/slackconnectoraccess.py:
+    id: 6a3cbd05253a
+    last_write_checksum: sha1:d123cadcd3d1855d237a7302b66916f03ae8e3ac
+    pristine_git_object: b6ca0796897f085399ebcb1d2e840d68d5f60e98
+  src/meetkai_mka1/models/slacksetupcredentials_union.py:
+    id: ad2be3baf6f9
+    last_write_checksum: sha1:db97ce5aff2ec41ae9153d2e97976523e97fc089
+    pristine_git_object: 984cddf760ad3858f0b29668d08f1f156f650927
   src/meetkai_mka1/models/sleeptooldefinition.py:
     id: 1a451baba849
     last_write_checksum: sha1:388cbb97e89d169945d4a2d623a594eee1882261
@@ -7304,6 +7328,10 @@ trackedFiles:
     id: 5eee5b77784b
     last_write_checksum: sha1:038962950b8fdb1dabe25225dc5b4e4d7cae61db
     pristine_git_object: 3198c299b3046c90ebc43675c5358d3ce1cfe0d7
+  src/meetkai_mka1/models/telegramconnectoraccess.py:
+    id: 3e86c44371ac
+    last_write_checksum: sha1:85fc1a702763f88f1233173439e8b92e262edcf3
+    pristine_git_object: acb647fcad416feb3a09a2ed6e80b27fe43c2de1
   src/meetkai_mka1/models/tenantnetworkpolicy.py:
     id: b3dd05ddb487
     last_write_checksum: sha1:8df81ef68a673d008d92af13052910c1a20a59ac
@@ -7566,8 +7594,8 @@ trackedFiles:
     pristine_git_object: fa839d93eed9819215aa654dfa5f055aabf63bf1
   src/meetkai_mka1/models/updateagentconnectoraccessop.py:
     id: d8ab385fe859
-    last_write_checksum: sha1:c43592dce9378bc16ae89ba45839e8b6d74f124c
-    pristine_git_object: 0db438082b1a9d62678cc92b712603e293b46c5b
+    last_write_checksum: sha1:b2e63b21d0389ce0e6d804534aa4006d7129a061
+    pristine_git_object: 58044f7e1d07bb36af7bf2f2e4bcada53ba16b0b
   src/meetkai_mka1/models/updateagentop.py:
     id: cf6de5297077
     last_write_checksum: sha1:3c6b3749f0970957d357e0a3179fb1ac30d034b9
@@ -8152,6 +8180,10 @@ trackedFiles:
     id: 93b64acca713
     last_write_checksum: sha1:145dffd9c5de571b4b9b7e5bab919965e7655b8f
     pristine_git_object: 123acdac4fe97507753e0c4785cb7f45fea9360b
+  src/meetkai_mka1/models/whatsappconnectoraccess.py:
+    id: 8c61a170a0b3
+    last_write_checksum: sha1:abcff386f88fb243ddec92328de74a92a585caaa
+    pristine_git_object: 0ff7b6d46a0058e5b829b41c48fa98e34b960335
   src/meetkai_mka1/models/whatsappwebhooksetup.py:
     id: 895bd4cb7383
     last_write_checksum: sha1:109aaa13340dd931bed1d682c90440a42ed19d2e
@@ -18397,4 +18429,4 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.llm.models.list()`:  `response.data[].metadata` **Added**\n* `sdk.llm.models.get()`:  `response.metadata` **Added**\n* `sdk.llm.models.add_catalog_entry()`: \n  *  `request.model_card.metadata` **Added**\n* `sdk.llm.models.update_catalog_entry()`: \n  *  `request.model_card.metadata` **Added**\n"
+releaseNotes: "## Python SDK Changes:\n* `sdk.agent_connectors.list_agent_connectors()`:  `response.data[].slack_setup` **Changed** (Breaking ⚠️)\n* `sdk.agent_connectors.create_agent_connector()`:  `response.slack_setup` **Changed** (Breaking ⚠️)\n* `sdk.agent_connectors.get_agent_connector()`:  `response.slack_setup` **Changed** (Breaking ⚠️)\n* `sdk.agent_connectors.update_agent_connector_access()`: \n  *  `request` **Changed** (Breaking ⚠️)\n  *  `response.slack_setup` **Changed** (Breaking ⚠️)\n* `sdk.agent_connectors.activate_agent_connector()`:  `response.slack_setup` **Changed** (Breaking ⚠️)\n"

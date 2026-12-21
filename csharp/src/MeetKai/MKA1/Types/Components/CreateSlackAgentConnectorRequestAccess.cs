@@ -23,7 +23,7 @@ namespace MeetKai.MKA1.Types.Components
         /// anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
         /// </summary>
         [JsonProperty("senders")]
-        public Senders Senders { get; set; } = default!;
+        public CreateSlackAgentConnectorRequestSenders Senders { get; set; } = default!;
 
         /// <summary>
         /// Slack user IDs whose messages reach the agent when senders is allowlist. Required then.

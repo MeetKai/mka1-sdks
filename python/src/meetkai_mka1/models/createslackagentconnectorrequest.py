@@ -71,7 +71,7 @@ class CreateSlackAgentConnectorRequestCredentials(BaseModel):
         return m
 
 
-Senders = Literal[
+CreateSlackAgentConnectorRequestSenders = Literal[
     "anyone",
     "allowlist",
 ]
@@ -81,7 +81,7 @@ r"""anyone: everyone who can reach the bot, meaning people in the channels it wa
 class CreateSlackAgentConnectorRequestAccessTypedDict(TypedDict):
     r"""Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup."""
 
-    senders: Senders
+    senders: CreateSlackAgentConnectorRequestSenders
     r"""anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids."""
     user_ids: NotRequired[List[str]]
     r"""Slack user IDs whose messages reach the agent when senders is allowlist. Required then."""
@@ -92,7 +92,7 @@ class CreateSlackAgentConnectorRequestAccessTypedDict(TypedDict):
 class CreateSlackAgentConnectorRequestAccess(BaseModel):
     r"""Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup."""
 
-    senders: Senders
+    senders: CreateSlackAgentConnectorRequestSenders
     r"""anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids."""
 
     user_ids: Optional[List[str]] = None

@@ -248,7 +248,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnector:
         r"""Create a connector
 
-        Connects the agent to a Telegram bot or WhatsApp Business phone number, validates the provider credentials, and registers the agent's webhook. WhatsApp connector support is beta. Text, photos, gateway-supported documents, and Telegram voice notes can invoke the agent; inbound media additionally requires write:files. A Telegram voice note is transcribed for the agent instead, which requires write:speech; without it the agent is told the voice note could not be transcribed. Managed outbound files require read:files, and generated images require both file scopes so their transient provider URLs can be materialized before delivery. The optional write:feedback scope enables native thumbs reaction synchronization to gateway response feedback. These conditional scopes are deliberately not part of x-required-scopes because text-only connectors do not need them. An API key with every listed scope is required; its identity tuple and current scopes are stored as a non-widening ceiling, then revalidated with mk-authentication before every connector run; session and delegated end-user contexts are rejected. The required access policy controls which provider users or chats may invoke the agent. A web connector (provider web) needs no provider credentials or access policy: it is active immediately and returns an embed object with an iframe URL and snippet for an anonymous web chat widget whose visitors are limited by signed sessions, rate limits and the optional allowed_origins list. Creating a web connector returns 409 when the deployment has not enabled web chat.
+        Connects the agent to a Telegram bot, a WhatsApp Business phone number, a Slack app, or a web chat widget, and validates the provider credentials. What is registered with the provider depends on the provider: Telegram gets the agent's webhook (setWebhook), and WhatsApp gets the phone number's callback URL. Nothing is registered with Slack: the response's slack_setup holds the request URLs to paste into the Slack app's settings. A regular Slack connector checks bot_token with Slack (auth.test); the signing_secret is stored but not checked until Slack first calls the request URLs. A Slack setup connector (role bot_setup) checks its config_refresh_token, which Slack rotates, or its manager_token. WhatsApp connector support is beta. Text, photos, gateway-supported documents, and Telegram voice notes can invoke the agent; inbound media additionally requires write:files. A Telegram voice note is transcribed for the agent instead, which requires write:speech; without it the agent is told the voice note could not be transcribed. Managed outbound files require read:files, and generated images require both file scopes so their transient provider URLs can be materialized before delivery. The optional write:feedback scope enables native thumbs reaction synchronization to gateway response feedback. These conditional scopes are deliberately not part of x-required-scopes because text-only connectors do not need them. An API key with every listed scope is required; its identity tuple and current scopes are stored as a non-widening ceiling, then revalidated with mk-authentication before every connector run; session and delegated end-user contexts are rejected. The required access policy controls which provider users or chats may invoke the agent. A web connector (provider web) needs no provider credentials or access policy: it is active immediately and returns an embed object with an iframe URL and snippet for an anonymous web chat widget whose visitors are limited by signed sessions, rate limits and the optional allowed_origins list. Creating a web connector returns 409 when the deployment has not enabled web chat.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -370,7 +370,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnector:
         r"""Create a connector
 
-        Connects the agent to a Telegram bot or WhatsApp Business phone number, validates the provider credentials, and registers the agent's webhook. WhatsApp connector support is beta. Text, photos, gateway-supported documents, and Telegram voice notes can invoke the agent; inbound media additionally requires write:files. A Telegram voice note is transcribed for the agent instead, which requires write:speech; without it the agent is told the voice note could not be transcribed. Managed outbound files require read:files, and generated images require both file scopes so their transient provider URLs can be materialized before delivery. The optional write:feedback scope enables native thumbs reaction synchronization to gateway response feedback. These conditional scopes are deliberately not part of x-required-scopes because text-only connectors do not need them. An API key with every listed scope is required; its identity tuple and current scopes are stored as a non-widening ceiling, then revalidated with mk-authentication before every connector run; session and delegated end-user contexts are rejected. The required access policy controls which provider users or chats may invoke the agent. A web connector (provider web) needs no provider credentials or access policy: it is active immediately and returns an embed object with an iframe URL and snippet for an anonymous web chat widget whose visitors are limited by signed sessions, rate limits and the optional allowed_origins list. Creating a web connector returns 409 when the deployment has not enabled web chat.
+        Connects the agent to a Telegram bot, a WhatsApp Business phone number, a Slack app, or a web chat widget, and validates the provider credentials. What is registered with the provider depends on the provider: Telegram gets the agent's webhook (setWebhook), and WhatsApp gets the phone number's callback URL. Nothing is registered with Slack: the response's slack_setup holds the request URLs to paste into the Slack app's settings. A regular Slack connector checks bot_token with Slack (auth.test); the signing_secret is stored but not checked until Slack first calls the request URLs. A Slack setup connector (role bot_setup) checks its config_refresh_token, which Slack rotates, or its manager_token. WhatsApp connector support is beta. Text, photos, gateway-supported documents, and Telegram voice notes can invoke the agent; inbound media additionally requires write:files. A Telegram voice note is transcribed for the agent instead, which requires write:speech; without it the agent is told the voice note could not be transcribed. Managed outbound files require read:files, and generated images require both file scopes so their transient provider URLs can be materialized before delivery. The optional write:feedback scope enables native thumbs reaction synchronization to gateway response feedback. These conditional scopes are deliberately not part of x-required-scopes because text-only connectors do not need them. An API key with every listed scope is required; its identity tuple and current scopes are stored as a non-widening ceiling, then revalidated with mk-authentication before every connector run; session and delegated end-user contexts are rejected. The required access policy controls which provider users or chats may invoke the agent. A web connector (provider web) needs no provider credentials or access policy: it is active immediately and returns an embed object with an iframe URL and snippet for an anonymous web chat widget whose visitors are limited by signed sessions, rate limits and the optional allowed_origins list. Creating a web connector returns 409 when the deployment has not enabled web chat.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1656,15 +1656,18 @@ class AgentConnectors(BaseSDK):
             ]
         ] = None,
         bot_setup: Optional[
-            Union[models.BotSetupSettings, models.BotSetupSettingsTypedDict]
+            Union[models.BotSetupSettingsUpdate, models.BotSetupSettingsUpdateTypedDict]
         ] = None,
         slack_bot_setup: Optional[
-            Union[models.SlackBotSetupDefaults, models.SlackBotSetupDefaultsTypedDict]
+            Union[
+                models.SlackBotSetupDefaultsUpdate,
+                models.SlackBotSetupDefaultsUpdateTypedDict,
+            ]
         ] = None,
         credentials: Optional[
             Union[
-                models.UpdateAgentConnectorAccessCredentials,
-                models.UpdateAgentConnectorAccessCredentialsTypedDict,
+                models.SlackSetupCredentialsUnion,
+                models.SlackSetupCredentialsUnionTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1681,10 +1684,10 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
-        :param bot_setup: A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
-        :param slack_bot_setup:
-        :param credentials: Updated config_refresh_token or manager_token for a Slack setup connector.
+        :param access: The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
+        :param bot_setup: A setup bot's limits to change. Fields left out keep their values. It has no default values, so a client never sends one the caller left out.
+        :param slack_bot_setup: Slack setup connector defaults to change. It has no default values, so a client never sends one the caller left out.
+        :param credentials: A Slack setup connector's credentials: an App Configuration refresh token or a Manager App user token.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1709,13 +1712,13 @@ class AgentConnectors(BaseSDK):
                     access, Optional[models.UpdateAgentConnectorAccessAccess]
                 ),
                 bot_setup=utils.get_pydantic_model(
-                    bot_setup, Optional[models.BotSetupSettings]
+                    bot_setup, Optional[models.BotSetupSettingsUpdate]
                 ),
                 slack_bot_setup=utils.get_pydantic_model(
-                    slack_bot_setup, Optional[models.SlackBotSetupDefaults]
+                    slack_bot_setup, Optional[models.SlackBotSetupDefaultsUpdate]
                 ),
                 credentials=utils.get_pydantic_model(
-                    credentials, Optional[models.UpdateAgentConnectorAccessCredentials]
+                    credentials, Optional[models.SlackSetupCredentialsUnion]
                 ),
             ),
         )
@@ -1802,15 +1805,18 @@ class AgentConnectors(BaseSDK):
             ]
         ] = None,
         bot_setup: Optional[
-            Union[models.BotSetupSettings, models.BotSetupSettingsTypedDict]
+            Union[models.BotSetupSettingsUpdate, models.BotSetupSettingsUpdateTypedDict]
         ] = None,
         slack_bot_setup: Optional[
-            Union[models.SlackBotSetupDefaults, models.SlackBotSetupDefaultsTypedDict]
+            Union[
+                models.SlackBotSetupDefaultsUpdate,
+                models.SlackBotSetupDefaultsUpdateTypedDict,
+            ]
         ] = None,
         credentials: Optional[
             Union[
-                models.UpdateAgentConnectorAccessCredentials,
-                models.UpdateAgentConnectorAccessCredentialsTypedDict,
+                models.SlackSetupCredentialsUnion,
+                models.SlackSetupCredentialsUnionTypedDict,
             ]
         ] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1827,10 +1833,10 @@ class AgentConnectors(BaseSDK):
         :param id: The agent ID.
         :param connector_id: The connector ID.
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param access: The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
-        :param bot_setup: A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
-        :param slack_bot_setup:
-        :param credentials: Updated config_refresh_token or manager_token for a Slack setup connector.
+        :param access: The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
+        :param bot_setup: A setup bot's limits to change. Fields left out keep their values. It has no default values, so a client never sends one the caller left out.
+        :param slack_bot_setup: Slack setup connector defaults to change. It has no default values, so a client never sends one the caller left out.
+        :param credentials: A Slack setup connector's credentials: an App Configuration refresh token or a Manager App user token.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -1855,13 +1861,13 @@ class AgentConnectors(BaseSDK):
                     access, Optional[models.UpdateAgentConnectorAccessAccess]
                 ),
                 bot_setup=utils.get_pydantic_model(
-                    bot_setup, Optional[models.BotSetupSettings]
+                    bot_setup, Optional[models.BotSetupSettingsUpdate]
                 ),
                 slack_bot_setup=utils.get_pydantic_model(
-                    slack_bot_setup, Optional[models.SlackBotSetupDefaults]
+                    slack_bot_setup, Optional[models.SlackBotSetupDefaultsUpdate]
                 ),
                 credentials=utils.get_pydantic_model(
-                    credentials, Optional[models.UpdateAgentConnectorAccessCredentials]
+                    credentials, Optional[models.SlackSetupCredentialsUnion]
                 ),
             ),
         )
@@ -1948,7 +1954,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnectorDeleted:
         r"""Delete a connector
 
-        Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
+        Deletes the stored connector credentials and stops the connector. For Telegram it also removes the bot's webhook and drops pending updates; for WhatsApp it clears only the phone-number callback and does not unsubscribe other numbers in the business account. Slack and web connectors have no provider webhook to remove: Slack requests to a deleted connector are refused, and a deleted web connector's embed stops working immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -2054,7 +2060,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnectorDeleted:
         r"""Delete a connector
 
-        Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
+        Deletes the stored connector credentials and stops the connector. For Telegram it also removes the bot's webhook and drops pending updates; for WhatsApp it clears only the phone-number callback and does not unsubscribe other numbers in the business account. Slack and web connectors have no provider webhook to remove: Slack requests to a deleted connector are refused, and a deleted web connector's embed stops working immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -2161,7 +2167,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnector:
         r"""Activate a connector
 
-        Revalidates the stored provider credentials and registers the provider webhook. Use this to retry a connector left in an error state. API-key authentication with every listed scope is required; session authentication is rejected, and the key must belong to the connector's original user or service-account principal so existing conversations keep the same owner. Web connectors have no provider webhook; activation only re-authorizes the stored API-key identity.
+        Revalidates the stored provider credentials and, for Telegram and WhatsApp, registers the provider webhook again. A regular Slack connector checks its bot token with Slack and registers nothing. A Slack setup connector rotates its stored config refresh token with Slack, or checks its manager token. Use this to retry a connector left in an error state. API-key authentication with every listed scope is required; session authentication is rejected, and the key must belong to the connector's original user or service-account principal so existing conversations keep the same owner. Web connectors have no provider webhook; activation only re-authorizes the stored API-key identity.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -2277,7 +2283,7 @@ class AgentConnectors(BaseSDK):
     ) -> models.AgentConnector:
         r"""Activate a connector
 
-        Revalidates the stored provider credentials and registers the provider webhook. Use this to retry a connector left in an error state. API-key authentication with every listed scope is required; session authentication is rejected, and the key must belong to the connector's original user or service-account principal so existing conversations keep the same owner. Web connectors have no provider webhook; activation only re-authorizes the stored API-key identity.
+        Revalidates the stored provider credentials and, for Telegram and WhatsApp, registers the provider webhook again. A regular Slack connector checks its bot token with Slack and registers nothing. A Slack setup connector rotates its stored config refresh token with Slack, or checks its manager token. Use this to retry a connector left in an error state. API-key authentication with every listed scope is required; session authentication is rejected, and the key must belong to the connector's original user or service-account principal so existing conversations keep the same owner. Web connectors have no provider webhook; activation only re-authorizes the stored API-key identity.
 
         If set, this operation will use `bearer_auth` from the global security.
 

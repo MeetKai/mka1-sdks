@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.18.0 — 2026-12-21
+### ⚠️ Breaking changes
+* `Sdk.AgentConnectors.ListAgentConnectors()`: `response.Data[].SlackSetup` Changed
+* `Sdk.AgentConnectors.CreateAgentConnector()`: `response.SlackSetup` Changed
+* `Sdk.AgentConnectors.GetAgentConnector()`: `response.SlackSetup` Changed
+* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`:
+  * `request.Body` Changed
+  * `response.SlackSetup` Changed
+* `Sdk.AgentConnectors.ActivateAgentConnector()`: `response.SlackSetup` Changed
+
 ## v0.17.7 — 2026-12-21
 ### Other changes
 * `Sdk.Llm.Models.List()`: `response.Data[].Metadata` Added

@@ -13,25 +13,21 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
     using System;
 
-    /// <summary>
-    /// anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
-    /// </summary>
-    public enum Senders
+    public enum TelegramConnectorAccessMode
     {
-        [JsonProperty("anyone")] Anyone,
         [JsonProperty("allowlist")] Allowlist,
     }
 
-    public static class SendersExtension
+    public static class TelegramConnectorAccessModeExtension
     {
-        public static string Value(this Senders value)
+        public static string Value(this TelegramConnectorAccessMode value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static Senders ToEnum(this string value)
+        public static TelegramConnectorAccessMode ToEnum(this string value)
         {
-            foreach (var field in typeof(Senders).GetFields())
+            foreach (var field in typeof(TelegramConnectorAccessMode).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -44,14 +40,14 @@ namespace MeetKai.MKA1.Types.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is Senders)
+                    if (enumVal is TelegramConnectorAccessMode)
                     {
-                        return (Senders)enumVal;
+                        return (TelegramConnectorAccessMode)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum Senders");
+            throw new Exception($"Unknown value {value} for enum TelegramConnectorAccessMode");
         }
     }
 }

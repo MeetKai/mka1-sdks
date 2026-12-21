@@ -3,26 +3,144 @@
 package operations
 
 import (
+	"errors"
+	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
-// Access - The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+type AccessType string
+
+const (
+	AccessTypeTelegramConnectorAccess AccessType = "TelegramConnectorAccess"
+	AccessTypeWhatsAppConnectorAccess AccessType = "WhatsAppConnectorAccess"
+	AccessTypeSlackConnectorAccess    AccessType = "SlackConnectorAccess"
+)
+
+// Access - The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
 type Access struct {
+	TelegramConnectorAccess *components.TelegramConnectorAccess `queryParam:"inline" union:"member"`
+	WhatsAppConnectorAccess *components.WhatsAppConnectorAccess `queryParam:"inline" union:"member"`
+	SlackConnectorAccess    *components.SlackConnectorAccess    `queryParam:"inline" union:"member"`
+
+	Type AccessType
 }
 
-// UpdateAgentConnectorAccessCredentials - Updated config_refresh_token or manager_token for a Slack setup connector.
-type UpdateAgentConnectorAccessCredentials struct {
+func CreateAccessTelegramConnectorAccess(telegramConnectorAccess components.TelegramConnectorAccess) Access {
+	typ := AccessTypeTelegramConnectorAccess
+
+	return Access{
+		TelegramConnectorAccess: &telegramConnectorAccess,
+		Type:                    typ,
+	}
+}
+
+func CreateAccessWhatsAppConnectorAccess(whatsAppConnectorAccess components.WhatsAppConnectorAccess) Access {
+	typ := AccessTypeWhatsAppConnectorAccess
+
+	return Access{
+		WhatsAppConnectorAccess: &whatsAppConnectorAccess,
+		Type:                    typ,
+	}
+}
+
+func CreateAccessSlackConnectorAccess(slackConnectorAccess components.SlackConnectorAccess) Access {
+	typ := AccessTypeSlackConnectorAccess
+
+	return Access{
+		SlackConnectorAccess: &slackConnectorAccess,
+		Type:                 typ,
+	}
+}
+
+func (u *Access) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = Access{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var telegramConnectorAccess components.TelegramConnectorAccess = components.TelegramConnectorAccess{}
+	if err := utils.UnmarshalJSON(data, &telegramConnectorAccess, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AccessTypeTelegramConnectorAccess,
+			Value: &telegramConnectorAccess,
+		})
+	}
+
+	var whatsAppConnectorAccess components.WhatsAppConnectorAccess = components.WhatsAppConnectorAccess{}
+	if err := utils.UnmarshalJSON(data, &whatsAppConnectorAccess, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AccessTypeWhatsAppConnectorAccess,
+			Value: &whatsAppConnectorAccess,
+		})
+	}
+
+	var slackConnectorAccess components.SlackConnectorAccess = components.SlackConnectorAccess{}
+	if err := utils.UnmarshalJSON(data, &slackConnectorAccess, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AccessTypeSlackConnectorAccess,
+			Value: &slackConnectorAccess,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Access", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Access", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(AccessType)
+	switch best.Type {
+	case AccessTypeTelegramConnectorAccess:
+		u.TelegramConnectorAccess = best.Value.(*components.TelegramConnectorAccess)
+		return nil
+	case AccessTypeWhatsAppConnectorAccess:
+		u.WhatsAppConnectorAccess = best.Value.(*components.WhatsAppConnectorAccess)
+		return nil
+	case AccessTypeSlackConnectorAccess:
+		u.SlackConnectorAccess = best.Value.(*components.SlackConnectorAccess)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Access", string(data))
+}
+
+func (u Access) MarshalJSON() ([]byte, error) {
+	if u.TelegramConnectorAccess != nil {
+		return utils.MarshalJSON(u.TelegramConnectorAccess, "", true)
+	}
+
+	if u.WhatsAppConnectorAccess != nil {
+		return utils.MarshalJSON(u.WhatsAppConnectorAccess, "", true)
+	}
+
+	if u.SlackConnectorAccess != nil {
+		return utils.MarshalJSON(u.SlackConnectorAccess, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type Access: all fields are null")
 }
 
 type UpdateAgentConnectorAccessRequestBody struct {
-	// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+	// The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
 	Access *Access `json:"access,omitzero"`
-	// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
-	BotSetup      *components.BotSetupSettings      `json:"bot_setup,omitzero"`
-	SlackBotSetup *components.SlackBotSetupDefaults `json:"slack_bot_setup,omitzero"`
-	// Updated config_refresh_token or manager_token for a Slack setup connector.
-	Credentials *UpdateAgentConnectorAccessCredentials `json:"credentials,omitzero"`
+	// A setup bot's limits to change. Fields left out keep their values. It has no default values, so a client never sends one the caller left out.
+	BotSetup *components.BotSetupSettingsUpdate `json:"bot_setup,omitzero"`
+	// Slack setup connector defaults to change. It has no default values, so a client never sends one the caller left out.
+	SlackBotSetup *components.SlackBotSetupDefaultsUpdate `json:"slack_bot_setup,omitzero"`
+	// A Slack setup connector's credentials: an App Configuration refresh token or a Manager App user token.
+	Credentials *components.SlackSetupCredentialsUnion `json:"credentials,omitzero"`
 }
 
 func (u UpdateAgentConnectorAccessRequestBody) MarshalJSON() ([]byte, error) {
@@ -43,21 +161,21 @@ func (u *UpdateAgentConnectorAccessRequestBody) GetAccess() *Access {
 	return u.Access
 }
 
-func (u *UpdateAgentConnectorAccessRequestBody) GetBotSetup() *components.BotSetupSettings {
+func (u *UpdateAgentConnectorAccessRequestBody) GetBotSetup() *components.BotSetupSettingsUpdate {
 	if u == nil {
 		return nil
 	}
 	return u.BotSetup
 }
 
-func (u *UpdateAgentConnectorAccessRequestBody) GetSlackBotSetup() *components.SlackBotSetupDefaults {
+func (u *UpdateAgentConnectorAccessRequestBody) GetSlackBotSetup() *components.SlackBotSetupDefaultsUpdate {
 	if u == nil {
 		return nil
 	}
 	return u.SlackBotSetup
 }
 
-func (u *UpdateAgentConnectorAccessRequestBody) GetCredentials() *UpdateAgentConnectorAccessCredentials {
+func (u *UpdateAgentConnectorAccessRequestBody) GetCredentials() *components.SlackSetupCredentialsUnion {
 	if u == nil {
 		return nil
 	}

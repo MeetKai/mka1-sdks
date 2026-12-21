@@ -17,24 +17,27 @@ namespace MeetKai.MKA1.Types.Requests
     public class UpdateAgentConnectorAccessRequestBody
     {
         /// <summary>
-        /// The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+        /// The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
         /// </summary>
-        [JsonProperty("access")]
+        [JsonProperty("access", NullValueHandling = NullValueHandling.Include)]
         public Access? Access { get; set; }
 
         /// <summary>
-        /// A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+        /// A setup bot's limits to change. Fields left out keep their values. It has no default values, so a client never sends one the caller left out.
         /// </summary>
         [JsonProperty("bot_setup")]
-        public BotSetupSettings? BotSetup { get; set; }
-
-        [JsonProperty("slack_bot_setup")]
-        public SlackBotSetupDefaults? SlackBotSetup { get; set; }
+        public BotSetupSettingsUpdate? BotSetup { get; set; }
 
         /// <summary>
-        /// Updated config_refresh_token or manager_token for a Slack setup connector.
+        /// Slack setup connector defaults to change. It has no default values, so a client never sends one the caller left out.
         /// </summary>
-        [JsonProperty("credentials")]
-        public UpdateAgentConnectorAccessCredentials? Credentials { get; set; }
+        [JsonProperty("slack_bot_setup")]
+        public SlackBotSetupDefaultsUpdate? SlackBotSetup { get; set; }
+
+        /// <summary>
+        /// A Slack setup connector's credentials: an App Configuration refresh token or a Manager App user token.
+        /// </summary>
+        [JsonProperty("credentials", NullValueHandling = NullValueHandling.Include)]
+        public SlackSetupCredentialsUnion? Credentials { get; set; }
     }
 }

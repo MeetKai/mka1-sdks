@@ -272,6 +272,15 @@ if TYPE_CHECKING:
         Impact,
         ImpactTypedDict,
     )
+    from .agentconnectorslackbotsetup import (
+        AgentConnectorSlackBotSetup,
+        AgentConnectorSlackBotSetupMode,
+        AgentConnectorSlackBotSetupTypedDict,
+    )
+    from .agentconnectorslackrequesturls import (
+        AgentConnectorSlackRequestUrls,
+        AgentConnectorSlackRequestUrlsTypedDict,
+    )
     from .agentlist import AgentList, AgentListObject, AgentListTypedDict
     from .agentmessage import (
         AgentMessage,
@@ -734,6 +743,10 @@ if TYPE_CHECKING:
     )
     from .batchobject import BatchObject, BatchObjectStatus, BatchObjectTypedDict
     from .botsetupsettings import BotSetupSettings, BotSetupSettingsTypedDict
+    from .botsetupsettingsupdate import (
+        BotSetupSettingsUpdate,
+        BotSetupSettingsUpdateTypedDict,
+    )
     from .browsertooldefinition import (
         BrowserToolDefinition,
         BrowserToolDefinitionTypedDict,
@@ -1987,8 +2000,8 @@ if TYPE_CHECKING:
         CreateSlackAgentConnectorRequestCredentials,
         CreateSlackAgentConnectorRequestCredentialsTypedDict,
         CreateSlackAgentConnectorRequestRole,
+        CreateSlackAgentConnectorRequestSenders,
         CreateSlackAgentConnectorRequestTypedDict,
-        Senders,
     )
     from .createslacksetuplinkop import (
         CreateSlackSetupLinkObject,
@@ -7763,6 +7776,23 @@ if TYPE_CHECKING:
         SlackBotSetupDefaults,
         SlackBotSetupDefaultsTypedDict,
     )
+    from .slackbotsetupdefaultsupdate import (
+        SlackBotSetupDefaultsUpdate,
+        SlackBotSetupDefaultsUpdateTypedDict,
+    )
+    from .slackconnectoraccess import (
+        SlackConnectorAccess,
+        SlackConnectorAccessSenders,
+        SlackConnectorAccessTypedDict,
+    )
+    from .slacksetupcredentials_union import (
+        SlackSetupCredentials1,
+        SlackSetupCredentials1TypedDict,
+        SlackSetupCredentials2,
+        SlackSetupCredentials2TypedDict,
+        SlackSetupCredentialsUnion,
+        SlackSetupCredentialsUnionTypedDict,
+    )
     from .sleeptooldefinition import SleepToolDefinition, SleepToolDefinitionTypedDict
     from .speakersegment import SpeakerSegment, SpeakerSegmentTypedDict
     from .speechhistorydeletionstatus import (
@@ -7891,6 +7921,11 @@ if TYPE_CHECKING:
         SyncVectorStoreConnectorRequestTypedDict,
     )
     from .tag import Tag, TagTypedDict
+    from .telegramconnectoraccess import (
+        TelegramConnectorAccess,
+        TelegramConnectorAccessMode,
+        TelegramConnectorAccessTypedDict,
+    )
     from .tenantnetworkpolicy import TenantNetworkPolicy, TenantNetworkPolicyTypedDict
     from .tenantresourcepolicy import (
         TenantResourcePolicy,
@@ -8310,8 +8345,6 @@ if TYPE_CHECKING:
     from .updateagentconnectoraccessop import (
         UpdateAgentConnectorAccessAccess,
         UpdateAgentConnectorAccessAccessTypedDict,
-        UpdateAgentConnectorAccessCredentials,
-        UpdateAgentConnectorAccessCredentialsTypedDict,
         UpdateAgentConnectorAccessRequest,
         UpdateAgentConnectorAccessRequestBody,
         UpdateAgentConnectorAccessRequestBodyTypedDict,
@@ -9212,6 +9245,11 @@ if TYPE_CHECKING:
         WebSearchToolDefinitionType,
         WebSearchToolDefinitionTypedDict,
     )
+    from .whatsappconnectoraccess import (
+        WhatsAppConnectorAccess,
+        WhatsAppConnectorAccessMode,
+        WhatsAppConnectorAccessTypedDict,
+    )
     from .whatsappwebhooksetup import (
         WhatsAppWebhookSetup,
         WhatsAppWebhookSetupObject,
@@ -9438,6 +9476,11 @@ __all__ = [
     "AgentConnectorListObject",
     "AgentConnectorListTypedDict",
     "AgentConnectorObject",
+    "AgentConnectorSlackBotSetup",
+    "AgentConnectorSlackBotSetupMode",
+    "AgentConnectorSlackBotSetupTypedDict",
+    "AgentConnectorSlackRequestUrls",
+    "AgentConnectorSlackRequestUrlsTypedDict",
     "AgentConnectorTypedDict",
     "AgentConnectorUsage",
     "AgentConnectorUsageTypedDict",
@@ -9784,6 +9827,8 @@ __all__ = [
     "BlockTypedDict",
     "BotSetupSettings",
     "BotSetupSettingsTypedDict",
+    "BotSetupSettingsUpdate",
+    "BotSetupSettingsUpdateTypedDict",
     "BrowseVectorStoreConnectorRequest",
     "BrowseVectorStoreConnectorRequestTypedDict",
     "BrowserToolDefinition",
@@ -10695,6 +10740,7 @@ __all__ = [
     "CreateSlackAgentConnectorRequestCredentials",
     "CreateSlackAgentConnectorRequestCredentialsTypedDict",
     "CreateSlackAgentConnectorRequestRole",
+    "CreateSlackAgentConnectorRequestSenders",
     "CreateSlackAgentConnectorRequestTypedDict",
     "CreateSlackSetupLinkObject",
     "CreateSlackSetupLinkRequest",
@@ -14693,7 +14739,6 @@ __all__ = [
     "SendHTTPRequestRequestRequest",
     "SendHTTPRequestRequestRequestTypedDict",
     "SendHTTPRequestRequestTypedDict",
-    "Senders",
     "Service",
     "ServiceTypedDict",
     "SessionKind",
@@ -15030,7 +15075,18 @@ __all__ = [
     "SkippedOperationTypedDict",
     "SlackBotSetupDefaults",
     "SlackBotSetupDefaultsTypedDict",
+    "SlackBotSetupDefaultsUpdate",
+    "SlackBotSetupDefaultsUpdateTypedDict",
+    "SlackConnectorAccess",
+    "SlackConnectorAccessSenders",
+    "SlackConnectorAccessTypedDict",
     "SlackSetup",
+    "SlackSetupCredentials1",
+    "SlackSetupCredentials1TypedDict",
+    "SlackSetupCredentials2",
+    "SlackSetupCredentials2TypedDict",
+    "SlackSetupCredentialsUnion",
+    "SlackSetupCredentialsUnionTypedDict",
     "SlackSetupTypedDict",
     "SleepToolDefinition",
     "SleepToolDefinitionTypedDict",
@@ -15145,6 +15201,9 @@ __all__ = [
     "Syntax",
     "Tag",
     "TagTypedDict",
+    "TelegramConnectorAccess",
+    "TelegramConnectorAccessMode",
+    "TelegramConnectorAccessTypedDict",
     "TenantNetworkPolicy",
     "TenantNetworkPolicyTypedDict",
     "TenantResourcePolicy",
@@ -15511,8 +15570,6 @@ __all__ = [
     "Update",
     "UpdateAgentConnectorAccessAccess",
     "UpdateAgentConnectorAccessAccessTypedDict",
-    "UpdateAgentConnectorAccessCredentials",
-    "UpdateAgentConnectorAccessCredentialsTypedDict",
     "UpdateAgentConnectorAccessRequest",
     "UpdateAgentConnectorAccessRequestBody",
     "UpdateAgentConnectorAccessRequestBodyTypedDict",
@@ -16169,6 +16226,9 @@ __all__ = [
     "WebSearchToolDefinitionType",
     "WebSearchToolDefinitionTypedDict",
     "WebTypedDict",
+    "WhatsAppConnectorAccess",
+    "WhatsAppConnectorAccessMode",
+    "WhatsAppConnectorAccessTypedDict",
     "WhatsAppWebhookSetup",
     "WhatsAppWebhookSetupObject",
     "WhatsAppWebhookSetupRequest",
@@ -16405,6 +16465,11 @@ _dynamic_imports: dict[str, str] = {
     "AgentConnectorListTypedDict": ".agentconnectorlist",
     "Impact": ".agentconnectorlist",
     "ImpactTypedDict": ".agentconnectorlist",
+    "AgentConnectorSlackBotSetup": ".agentconnectorslackbotsetup",
+    "AgentConnectorSlackBotSetupMode": ".agentconnectorslackbotsetup",
+    "AgentConnectorSlackBotSetupTypedDict": ".agentconnectorslackbotsetup",
+    "AgentConnectorSlackRequestUrls": ".agentconnectorslackrequesturls",
+    "AgentConnectorSlackRequestUrlsTypedDict": ".agentconnectorslackrequesturls",
     "AgentList": ".agentlist",
     "AgentListObject": ".agentlist",
     "AgentListTypedDict": ".agentlist",
@@ -16750,6 +16815,8 @@ _dynamic_imports: dict[str, str] = {
     "BatchObjectTypedDict": ".batchobject",
     "BotSetupSettings": ".botsetupsettings",
     "BotSetupSettingsTypedDict": ".botsetupsettings",
+    "BotSetupSettingsUpdate": ".botsetupsettingsupdate",
+    "BotSetupSettingsUpdateTypedDict": ".botsetupsettingsupdate",
     "BrowserToolDefinition": ".browsertooldefinition",
     "BrowserToolDefinitionTypedDict": ".browsertooldefinition",
     "BrowseVectorStoreConnectorRequest": ".browsevectorstoreconnectorop",
@@ -17674,8 +17741,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateSlackAgentConnectorRequestCredentials": ".createslackagentconnectorrequest",
     "CreateSlackAgentConnectorRequestCredentialsTypedDict": ".createslackagentconnectorrequest",
     "CreateSlackAgentConnectorRequestRole": ".createslackagentconnectorrequest",
+    "CreateSlackAgentConnectorRequestSenders": ".createslackagentconnectorrequest",
     "CreateSlackAgentConnectorRequestTypedDict": ".createslackagentconnectorrequest",
-    "Senders": ".createslackagentconnectorrequest",
     "CreateSlackSetupLinkObject": ".createslacksetuplinkop",
     "CreateSlackSetupLinkRequest": ".createslacksetuplinkop",
     "CreateSlackSetupLinkRequestBody": ".createslacksetuplinkop",
@@ -22012,6 +22079,17 @@ _dynamic_imports: dict[str, str] = {
     "SkipLabellingSlotRequestTypedDict": ".skiplabellingslotop",
     "SlackBotSetupDefaults": ".slackbotsetupdefaults",
     "SlackBotSetupDefaultsTypedDict": ".slackbotsetupdefaults",
+    "SlackBotSetupDefaultsUpdate": ".slackbotsetupdefaultsupdate",
+    "SlackBotSetupDefaultsUpdateTypedDict": ".slackbotsetupdefaultsupdate",
+    "SlackConnectorAccess": ".slackconnectoraccess",
+    "SlackConnectorAccessSenders": ".slackconnectoraccess",
+    "SlackConnectorAccessTypedDict": ".slackconnectoraccess",
+    "SlackSetupCredentials1": ".slacksetupcredentials_union",
+    "SlackSetupCredentials1TypedDict": ".slacksetupcredentials_union",
+    "SlackSetupCredentials2": ".slacksetupcredentials_union",
+    "SlackSetupCredentials2TypedDict": ".slacksetupcredentials_union",
+    "SlackSetupCredentialsUnion": ".slacksetupcredentials_union",
+    "SlackSetupCredentialsUnionTypedDict": ".slacksetupcredentials_union",
     "SleepToolDefinition": ".sleeptooldefinition",
     "SleepToolDefinitionTypedDict": ".sleeptooldefinition",
     "SpeakerSegment": ".speakersegment",
@@ -22116,6 +22194,9 @@ _dynamic_imports: dict[str, str] = {
     "SyncVectorStoreConnectorRequestTypedDict": ".syncvectorstoreconnectorop",
     "Tag": ".tag",
     "TagTypedDict": ".tag",
+    "TelegramConnectorAccess": ".telegramconnectoraccess",
+    "TelegramConnectorAccessMode": ".telegramconnectoraccess",
+    "TelegramConnectorAccessTypedDict": ".telegramconnectoraccess",
     "TenantNetworkPolicy": ".tenantnetworkpolicy",
     "TenantNetworkPolicyTypedDict": ".tenantnetworkpolicy",
     "TenantResourcePolicy": ".tenantresourcepolicy",
@@ -22453,8 +22534,6 @@ _dynamic_imports: dict[str, str] = {
     "UpdateTypedDict": ".update",
     "UpdateAgentConnectorAccessAccess": ".updateagentconnectoraccessop",
     "UpdateAgentConnectorAccessAccessTypedDict": ".updateagentconnectoraccessop",
-    "UpdateAgentConnectorAccessCredentials": ".updateagentconnectoraccessop",
-    "UpdateAgentConnectorAccessCredentialsTypedDict": ".updateagentconnectoraccessop",
     "UpdateAgentConnectorAccessRequest": ".updateagentconnectoraccessop",
     "UpdateAgentConnectorAccessRequestBody": ".updateagentconnectoraccessop",
     "UpdateAgentConnectorAccessRequestBodyTypedDict": ".updateagentconnectoraccessop",
@@ -23115,6 +23194,9 @@ _dynamic_imports: dict[str, str] = {
     "WebSearchToolDefinitionSearchContextSize": ".websearchtooldefinition",
     "WebSearchToolDefinitionType": ".websearchtooldefinition",
     "WebSearchToolDefinitionTypedDict": ".websearchtooldefinition",
+    "WhatsAppConnectorAccess": ".whatsappconnectoraccess",
+    "WhatsAppConnectorAccessMode": ".whatsappconnectoraccess",
+    "WhatsAppConnectorAccessTypedDict": ".whatsappconnectoraccess",
     "WhatsAppWebhookSetup": ".whatsappwebhooksetup",
     "WhatsAppWebhookSetupObject": ".whatsappwebhooksetup",
     "WhatsAppWebhookSetupTypedDict": ".whatsappwebhooksetup",

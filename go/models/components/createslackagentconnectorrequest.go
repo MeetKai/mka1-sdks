@@ -118,26 +118,26 @@ func (c *CreateSlackAgentConnectorRequestCredentials) GetManagerToken() *string 
 	return c.ManagerToken
 }
 
-// Senders - anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
-type Senders string
+// CreateSlackAgentConnectorRequestSenders - anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
+type CreateSlackAgentConnectorRequestSenders string
 
 const (
-	SendersAnyone    Senders = "anyone"
-	SendersAllowlist Senders = "allowlist"
+	CreateSlackAgentConnectorRequestSendersAnyone    CreateSlackAgentConnectorRequestSenders = "anyone"
+	CreateSlackAgentConnectorRequestSendersAllowlist CreateSlackAgentConnectorRequestSenders = "allowlist"
 )
 
-func (e Senders) ToPointer() *Senders {
+func (e CreateSlackAgentConnectorRequestSenders) ToPointer() *CreateSlackAgentConnectorRequestSenders {
 	return &e
 }
 
-// SendersValues returns every known Senders value in schema order.
-func SendersValues() []Senders {
-	return []Senders{
-		SendersAnyone,
-		SendersAllowlist,
+// CreateSlackAgentConnectorRequestSendersValues returns every known CreateSlackAgentConnectorRequestSenders value in schema order.
+func CreateSlackAgentConnectorRequestSendersValues() []CreateSlackAgentConnectorRequestSenders {
+	return []CreateSlackAgentConnectorRequestSenders{
+		CreateSlackAgentConnectorRequestSendersAnyone,
+		CreateSlackAgentConnectorRequestSendersAllowlist,
 	}
 }
-func (e *Senders) UnmarshalJSON(data []byte) error {
+func (e *CreateSlackAgentConnectorRequestSenders) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -146,17 +146,17 @@ func (e *Senders) UnmarshalJSON(data []byte) error {
 	case "anyone":
 		fallthrough
 	case "allowlist":
-		*e = Senders(v)
+		*e = CreateSlackAgentConnectorRequestSenders(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for Senders: %v", v)
+		return fmt.Errorf("invalid value for CreateSlackAgentConnectorRequestSenders: %v", v)
 	}
 }
 
 // CreateSlackAgentConnectorRequestAccess - Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
 type CreateSlackAgentConnectorRequestAccess struct {
 	// anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
-	Senders Senders `json:"senders"`
+	Senders CreateSlackAgentConnectorRequestSenders `json:"senders"`
 	// Slack user IDs whose messages reach the agent when senders is allowlist. Required then.
 	UserIds []string `json:"user_ids,omitzero"`
 	// Additional Slack user IDs who may press Approve on any held risky action. Anyone allowed to message the bot may already approve their own held actions.
@@ -174,9 +174,9 @@ func (c *CreateSlackAgentConnectorRequestAccess) UnmarshalJSON(data []byte) erro
 	return nil
 }
 
-func (c *CreateSlackAgentConnectorRequestAccess) GetSenders() Senders {
+func (c *CreateSlackAgentConnectorRequestAccess) GetSenders() CreateSlackAgentConnectorRequestSenders {
 	if c == nil {
-		return Senders("")
+		return CreateSlackAgentConnectorRequestSenders("")
 	}
 	return c.Senders
 }

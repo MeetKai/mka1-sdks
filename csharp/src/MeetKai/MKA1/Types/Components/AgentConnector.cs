@@ -44,7 +44,7 @@ namespace MeetKai.MKA1.Types.Components
         public string Status { get; set; } = default!;
 
         /// <summary>
-        /// The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, or web chat embed ID.
+        /// The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, Slack bot user ID, or web chat embed ID. A Slack setup connector has bot_setup:&lt;agent ID&gt;:&lt;Slack team ID&gt; instead.
         /// </summary>
         [JsonProperty("provider_account_id")]
         public string ProviderAccountId { get; set; } = default!;
@@ -86,9 +86,9 @@ namespace MeetKai.MKA1.Types.Components
         public AgentConnectorEmbed? Embed { get; set; }
 
         /// <summary>
-        /// For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+        /// Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL.
         /// </summary>
-        [JsonProperty("slack_setup")]
+        [JsonProperty("slack_setup", NullValueHandling = NullValueHandling.Include)]
         public SlackSetup? SlackSetup { get; set; } = null;
     }
 }
