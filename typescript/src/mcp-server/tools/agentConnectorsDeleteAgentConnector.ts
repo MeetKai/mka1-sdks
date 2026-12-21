@@ -16,7 +16,7 @@ export const tool$agentConnectorsDeleteAgentConnector: ToolDefinition<
   name: "agent-connectors-delete-agent-connector",
   description: `Delete a connector
 
-Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.`,
+Deletes the stored connector credentials and stops the connector. For Telegram it also removes the bot's webhook and drops pending updates; for WhatsApp it clears only the phone-number callback and does not unsubscribe other numbers in the business account. Slack and web connectors have no provider webhook to remove: Slack requests to a deleted connector are refused, and a deleted web connector's embed stops working immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await agentConnectorsDeleteAgentConnector(

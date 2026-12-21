@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Delete a connector
  *
  * @remarks
- * Unregisters the connector-specific provider webhook and deletes the stored connector credentials. Telegram pending updates are dropped; WhatsApp deletion clears only the phone-number callback and does not unsubscribe other numbers in the business account. Deleting a web connector disables its embed immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
+ * Deletes the stored connector credentials and stops the connector. For Telegram it also removes the bot's webhook and drops pending updates; for WhatsApp it clears only the phone-number callback and does not unsubscribe other numbers in the business account. Slack and web connectors have no provider webhook to remove: Slack requests to a deleted connector are refused, and a deleted web connector's embed stops working immediately. Signup bots with private bots must be retained to manage limits. Close signups instead.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

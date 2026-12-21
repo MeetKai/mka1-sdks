@@ -50,14 +50,16 @@ export type CreateSlackAgentConnectorRequestCredentials = {
 /**
  * anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
  */
-export const Senders = {
+export const CreateSlackAgentConnectorRequestSenders = {
   Anyone: "anyone",
   Allowlist: "allowlist",
 } as const;
 /**
  * anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
  */
-export type Senders = ClosedEnum<typeof Senders>;
+export type CreateSlackAgentConnectorRequestSenders = ClosedEnum<
+  typeof CreateSlackAgentConnectorRequestSenders
+>;
 
 /**
  * Whose Slack messages reach the agent and who may approve its held risky actions. Required unless role is bot_setup.
@@ -66,7 +68,7 @@ export type CreateSlackAgentConnectorRequestAccess = {
   /**
    * anyone: everyone who can reach the bot, meaning people in the channels it was invited to and anyone in the workspace who messages it directly. allowlist: only user_ids.
    */
-  senders: Senders;
+  senders: CreateSlackAgentConnectorRequestSenders;
   /**
    * Slack user IDs whose messages reach the agent when senders is allowlist. Required then.
    */
@@ -189,11 +191,15 @@ export function createSlackAgentConnectorRequestCredentialsFromJSON(
 }
 
 /** @internal */
-export const Senders$inboundSchema: z.ZodNativeEnum<typeof Senders> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Senders));
+export const CreateSlackAgentConnectorRequestSenders$inboundSchema:
+  z.ZodNativeEnum<typeof CreateSlackAgentConnectorRequestSenders> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(CreateSlackAgentConnectorRequestSenders)
+    );
 /** @internal */
-export const Senders$outboundSchema: z.ZodNativeEnum<typeof Senders> =
-  Senders$inboundSchema;
+export const CreateSlackAgentConnectorRequestSenders$outboundSchema:
+  z.ZodNativeEnum<typeof CreateSlackAgentConnectorRequestSenders> =
+    CreateSlackAgentConnectorRequestSenders$inboundSchema;
 
 /** @internal */
 export const CreateSlackAgentConnectorRequestAccess$inboundSchema: z.ZodType<
@@ -202,7 +208,7 @@ export const CreateSlackAgentConnectorRequestAccess$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    senders: Senders$inboundSchema,
+    senders: CreateSlackAgentConnectorRequestSenders$inboundSchema,
     user_ids: z.array(z.string()).optional(),
     approver_user_ids: z.array(z.string()).optional(),
   }).transform((v) => {
@@ -226,7 +232,7 @@ export const CreateSlackAgentConnectorRequestAccess$outboundSchema: z.ZodType<
   CreateSlackAgentConnectorRequestAccess
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    senders: Senders$outboundSchema,
+    senders: CreateSlackAgentConnectorRequestSenders$outboundSchema,
     userIds: z.array(z.string()).optional(),
     approverUserIds: z.array(z.string()).optional(),
   }).transform((v) => {

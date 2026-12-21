@@ -12,7 +12,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * Replaces the stored credential, in the shape of the connector's `type`; takes effect at the next sync.
  */
-export type UpdateVectorStoreConnectorCredentials =
+export type Credentials =
   | components.VectorStoreConnectorSharePointCredentials
   | components.VectorStoreConnectorS3Credentials;
 
@@ -47,8 +47,8 @@ export type UpdateVectorStoreConnectorRequest = {
 };
 
 /** @internal */
-export const UpdateVectorStoreConnectorCredentials$inboundSchema: z.ZodType<
-  UpdateVectorStoreConnectorCredentials,
+export const Credentials$inboundSchema: z.ZodType<
+  Credentials,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -58,15 +58,15 @@ export const UpdateVectorStoreConnectorCredentials$inboundSchema: z.ZodType<
   ])
 );
 /** @internal */
-export type UpdateVectorStoreConnectorCredentials$Outbound =
+export type Credentials$Outbound =
   | components.VectorStoreConnectorSharePointCredentials$Outbound
   | components.VectorStoreConnectorS3Credentials$Outbound;
 
 /** @internal */
-export const UpdateVectorStoreConnectorCredentials$outboundSchema: z.ZodType<
-  UpdateVectorStoreConnectorCredentials$Outbound,
+export const Credentials$outboundSchema: z.ZodType<
+  Credentials$Outbound,
   z.ZodTypeDef,
-  UpdateVectorStoreConnectorCredentials
+  Credentials
 > = /* @__PURE__ */ lazySchema$(() =>
   z.union([
     components.VectorStoreConnectorSharePointCredentials$outboundSchema,
@@ -74,23 +74,16 @@ export const UpdateVectorStoreConnectorCredentials$outboundSchema: z.ZodType<
   ])
 );
 
-export function updateVectorStoreConnectorCredentialsToJSON(
-  updateVectorStoreConnectorCredentials: UpdateVectorStoreConnectorCredentials,
-): string {
-  return JSON.stringify(
-    UpdateVectorStoreConnectorCredentials$outboundSchema.parse(
-      updateVectorStoreConnectorCredentials,
-    ),
-  );
+export function credentialsToJSON(credentials: Credentials): string {
+  return JSON.stringify(Credentials$outboundSchema.parse(credentials));
 }
-export function updateVectorStoreConnectorCredentialsFromJSON(
+export function credentialsFromJSON(
   jsonString: string,
-): SafeParseResult<UpdateVectorStoreConnectorCredentials, SDKValidationError> {
+): SafeParseResult<Credentials, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      UpdateVectorStoreConnectorCredentials$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'UpdateVectorStoreConnectorCredentials' from JSON`,
+    (x) => Credentials$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Credentials' from JSON`,
   );
 }
 

@@ -14,6 +14,18 @@ import {
   AgentConnectorEmbed$Outbound,
   AgentConnectorEmbed$outboundSchema,
 } from "./agentconnectorembed.js";
+import {
+  AgentConnectorSlackBotSetup,
+  AgentConnectorSlackBotSetup$inboundSchema,
+  AgentConnectorSlackBotSetup$Outbound,
+  AgentConnectorSlackBotSetup$outboundSchema,
+} from "./agentconnectorslackbotsetup.js";
+import {
+  AgentConnectorSlackRequestUrls,
+  AgentConnectorSlackRequestUrls$inboundSchema,
+  AgentConnectorSlackRequestUrls$Outbound,
+  AgentConnectorSlackRequestUrls$outboundSchema,
+} from "./agentconnectorslackrequesturls.js";
 
 export const AgentConnectorObject = {
   AgentConnector: "agent.connector",
@@ -41,12 +53,11 @@ export const Provider = {
 export type Provider = ClosedEnum<typeof Provider>;
 
 /**
- * For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+ * Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL.
  */
-export type SlackSetup = {
-  eventRequestUrl?: string | undefined;
-  interactivityRequestUrl?: string | undefined;
-};
+export type SlackSetup =
+  | AgentConnectorSlackBotSetup
+  | AgentConnectorSlackRequestUrls;
 
 export type AgentConnector = {
   object: AgentConnectorObject;
@@ -63,7 +74,7 @@ export type AgentConnector = {
    */
   status: string;
   /**
-   * The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, or web chat embed ID.
+   * The provider account ID: Telegram bot user ID, WhatsApp phone-number ID, Slack bot user ID, or web chat embed ID. A Slack setup connector has bot_setup:<agent ID>:<Slack team ID> instead.
    */
   providerAccountId: string;
   /**
@@ -87,9 +98,13 @@ export type AgentConnector = {
    */
   embed: AgentConnectorEmbed | null;
   /**
-   * For Slack connectors, the two request URLs to paste into the Slack app's settings; null for other providers, and when the deployment has no public connector base URL.
+   * Slack setup details. A regular Slack connector has the two request URLs to paste into the Slack app's settings. A Slack setup connector (role bot_setup) has mode bot_setup, its Slack team ID and the setup callback URL instead. Null for other providers, and when the deployment has no public connector base URL.
    */
-  slackSetup?: SlackSetup | null | undefined;
+  slackSetup?:
+    | AgentConnectorSlackBotSetup
+    | AgentConnectorSlackRequestUrls
+    | null
+    | undefined;
 };
 
 /** @internal */
@@ -175,21 +190,15 @@ export const SlackSetup$inboundSchema: z.ZodType<
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    event_request_url: z.string().optional(),
-    interactivity_request_url: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "event_request_url": "eventRequestUrl",
-      "interactivity_request_url": "interactivityRequestUrl",
-    });
-  })
+  z.union([
+    AgentConnectorSlackBotSetup$inboundSchema,
+    AgentConnectorSlackRequestUrls$inboundSchema,
+  ])
 );
 /** @internal */
-export type SlackSetup$Outbound = {
-  event_request_url?: string | undefined;
-  interactivity_request_url?: string | undefined;
-};
+export type SlackSetup$Outbound =
+  | AgentConnectorSlackBotSetup$Outbound
+  | AgentConnectorSlackRequestUrls$Outbound;
 
 /** @internal */
 export const SlackSetup$outboundSchema: z.ZodType<
@@ -197,15 +206,10 @@ export const SlackSetup$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   SlackSetup
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    eventRequestUrl: z.string().optional(),
-    interactivityRequestUrl: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      eventRequestUrl: "event_request_url",
-      interactivityRequestUrl: "interactivity_request_url",
-    });
-  })
+  z.union([
+    AgentConnectorSlackBotSetup$outboundSchema,
+    AgentConnectorSlackRequestUrls$outboundSchema,
+  ])
 );
 
 export function slackSetupToJSON(slackSetup: SlackSetup): string {
@@ -250,7 +254,12 @@ export const AgentConnector$inboundSchema: z.ZodType<
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
     embed: z.nullable(AgentConnectorEmbed$inboundSchema),
-    slack_setup: z.nullable(z.lazy(() => SlackSetup$inboundSchema)).optional(),
+    slack_setup: z.nullable(
+      z.union([
+        AgentConnectorSlackBotSetup$inboundSchema,
+        AgentConnectorSlackRequestUrls$inboundSchema,
+      ]),
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "agent_id": "agentId",
@@ -283,7 +292,11 @@ export type AgentConnector$Outbound = {
   updated_at: string;
   deleted_at: string | null;
   embed: AgentConnectorEmbed$Outbound | null;
-  slack_setup?: SlackSetup$Outbound | null | undefined;
+  slack_setup?:
+    | AgentConnectorSlackBotSetup$Outbound
+    | AgentConnectorSlackRequestUrls$Outbound
+    | null
+    | undefined;
 };
 
 /** @internal */
@@ -309,7 +322,12 @@ export const AgentConnector$outboundSchema: z.ZodType<
     updatedAt: z.date().transform(v => v.toISOString()),
     deletedAt: z.nullable(z.date().transform(v => v.toISOString())),
     embed: z.nullable(AgentConnectorEmbed$outboundSchema),
-    slackSetup: z.nullable(z.lazy(() => SlackSetup$outboundSchema)).optional(),
+    slackSetup: z.nullable(
+      z.union([
+        AgentConnectorSlackBotSetup$outboundSchema,
+        AgentConnectorSlackRequestUrls$outboundSchema,
+      ]),
+    ).optional(),
   }).transform((v) => {
     return remap$(v, {
       agentId: "agent_id",

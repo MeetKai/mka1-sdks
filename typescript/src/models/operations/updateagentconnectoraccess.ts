@@ -10,29 +10,34 @@ import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 /**
- * The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+ * The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
  */
-export type Access = {};
-
-/**
- * Updated config_refresh_token or manager_token for a Slack setup connector.
- */
-export type Credentials = {};
+export type Access =
+  | components.TelegramConnectorAccess
+  | components.WhatsAppConnectorAccess
+  | components.SlackConnectorAccess;
 
 export type UpdateAgentConnectorAccessRequestBody = {
   /**
-   * The provider's access object, as in CreateTelegramAgentConnectorRequest, CreateWhatsAppAgentConnectorRequest or CreateSlackAgentConnectorRequest. A setup bot has none.
+   * The connector's new access settings, replacing the old ones. Use the connector's own provider's shape; another provider's shape returns 400. A setup bot or a web connector has none (409).
    */
-  access?: Access | undefined;
+  access?:
+    | components.TelegramConnectorAccess
+    | components.WhatsAppConnectorAccess
+    | components.SlackConnectorAccess
+    | undefined;
   /**
-   * A setup bot's limits. Every field is optional and has a default. Runs of every bot it made count against them, whatever starts the run (a message, a schedule, a helper, an approval).
+   * A setup bot's limits to change. Fields left out keep their values. It has no default values, so a client never sends one the caller left out.
    */
-  botSetup?: components.BotSetupSettings | undefined;
-  slackBotSetup?: components.SlackBotSetupDefaults | undefined;
+  botSetup?: components.BotSetupSettingsUpdate | undefined;
   /**
-   * Updated config_refresh_token or manager_token for a Slack setup connector.
+   * Slack setup connector defaults to change. It has no default values, so a client never sends one the caller left out.
    */
-  credentials?: Credentials | undefined;
+  slackBotSetup?: components.SlackBotSetupDefaultsUpdate | undefined;
+  /**
+   * A Slack setup connector's credentials: an App Configuration refresh token or a Manager App user token.
+   */
+  credentials?: components.SlackSetupCredentials | undefined;
 };
 
 export type UpdateAgentConnectorAccessRequest = {
@@ -53,16 +58,31 @@ export type UpdateAgentConnectorAccessRequest = {
 
 /** @internal */
 export const Access$inboundSchema: z.ZodType<Access, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => z.object({}));
+  /* @__PURE__ */ lazySchema$(() =>
+    z.union([
+      components.TelegramConnectorAccess$inboundSchema,
+      components.WhatsAppConnectorAccess$inboundSchema,
+      components.SlackConnectorAccess$inboundSchema,
+    ])
+  );
 /** @internal */
-export type Access$Outbound = {};
+export type Access$Outbound =
+  | components.TelegramConnectorAccess$Outbound
+  | components.WhatsAppConnectorAccess$Outbound
+  | components.SlackConnectorAccess$Outbound;
 
 /** @internal */
 export const Access$outboundSchema: z.ZodType<
   Access$Outbound,
   z.ZodTypeDef,
   Access
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    components.TelegramConnectorAccess$outboundSchema,
+    components.WhatsAppConnectorAccess$outboundSchema,
+    components.SlackConnectorAccess$outboundSchema,
+  ])
+);
 
 export function accessToJSON(access: Access): string {
   return JSON.stringify(Access$outboundSchema.parse(access));
@@ -78,45 +98,21 @@ export function accessFromJSON(
 }
 
 /** @internal */
-export const Credentials$inboundSchema: z.ZodType<
-  Credentials,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type Credentials$Outbound = {};
-
-/** @internal */
-export const Credentials$outboundSchema: z.ZodType<
-  Credentials$Outbound,
-  z.ZodTypeDef,
-  Credentials
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function credentialsToJSON(credentials: Credentials): string {
-  return JSON.stringify(Credentials$outboundSchema.parse(credentials));
-}
-export function credentialsFromJSON(
-  jsonString: string,
-): SafeParseResult<Credentials, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Credentials$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Credentials' from JSON`,
-  );
-}
-
-/** @internal */
 export const UpdateAgentConnectorAccessRequestBody$inboundSchema: z.ZodType<
   UpdateAgentConnectorAccessRequestBody,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    access: z.lazy(() => Access$inboundSchema).optional(),
-    bot_setup: components.BotSetupSettings$inboundSchema.optional(),
-    slack_bot_setup: components.SlackBotSetupDefaults$inboundSchema.optional(),
-    credentials: z.lazy(() => Credentials$inboundSchema).optional(),
+    access: z.union([
+      components.TelegramConnectorAccess$inboundSchema,
+      components.WhatsAppConnectorAccess$inboundSchema,
+      components.SlackConnectorAccess$inboundSchema,
+    ]).optional(),
+    bot_setup: components.BotSetupSettingsUpdate$inboundSchema.optional(),
+    slack_bot_setup: components.SlackBotSetupDefaultsUpdate$inboundSchema
+      .optional(),
+    credentials: components.SlackSetupCredentials$inboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       "bot_setup": "botSetup",
@@ -126,10 +122,14 @@ export const UpdateAgentConnectorAccessRequestBody$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type UpdateAgentConnectorAccessRequestBody$Outbound = {
-  access?: Access$Outbound | undefined;
-  bot_setup?: components.BotSetupSettings$Outbound | undefined;
-  slack_bot_setup?: components.SlackBotSetupDefaults$Outbound | undefined;
-  credentials?: Credentials$Outbound | undefined;
+  access?:
+    | components.TelegramConnectorAccess$Outbound
+    | components.WhatsAppConnectorAccess$Outbound
+    | components.SlackConnectorAccess$Outbound
+    | undefined;
+  bot_setup?: components.BotSetupSettingsUpdate$Outbound | undefined;
+  slack_bot_setup?: components.SlackBotSetupDefaultsUpdate$Outbound | undefined;
+  credentials?: components.SlackSetupCredentials$Outbound | undefined;
 };
 
 /** @internal */
@@ -139,10 +139,15 @@ export const UpdateAgentConnectorAccessRequestBody$outboundSchema: z.ZodType<
   UpdateAgentConnectorAccessRequestBody
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    access: z.lazy(() => Access$outboundSchema).optional(),
-    botSetup: components.BotSetupSettings$outboundSchema.optional(),
-    slackBotSetup: components.SlackBotSetupDefaults$outboundSchema.optional(),
-    credentials: z.lazy(() => Credentials$outboundSchema).optional(),
+    access: z.union([
+      components.TelegramConnectorAccess$outboundSchema,
+      components.WhatsAppConnectorAccess$outboundSchema,
+      components.SlackConnectorAccess$outboundSchema,
+    ]).optional(),
+    botSetup: components.BotSetupSettingsUpdate$outboundSchema.optional(),
+    slackBotSetup: components.SlackBotSetupDefaultsUpdate$outboundSchema
+      .optional(),
+    credentials: components.SlackSetupCredentials$outboundSchema.optional(),
   }).transform((v) => {
     return remap$(v, {
       botSetup: "bot_setup",
