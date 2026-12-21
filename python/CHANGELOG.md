@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.29.5 — 2026-12-21
+No SDK method changes.
+
 ## v0.29.4 — 2026-12-20
 ### Other changes
 * `sdk.tracking.experiments.restore()`: Added

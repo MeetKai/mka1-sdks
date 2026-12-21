@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: cef3d4f773bc767b91c1a810ded97061
+  docChecksum: b39ad74c26b543f470fdd2d5b50fe4ae
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.17.5
-  configChecksum: 1617855c3a5eae8fa90809cc320731d6
+  releaseVersion: 0.17.6
+  configChecksum: f4c04ed1eea977ae455282e74f04049b
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 8ed5eb3f-5996-485d-b930-b0e6fb56a1c1
-  pristine_commit_hash: 06e3564475c1138bd2529a2aed1d84680c8f6033
-  pristine_tree_hash: 5ad38b9a48dd12631d06dc536b8f0b5a6ceef9c3
+  generation_id: 0ed3ef23-4b26-4384-b312-58a2eef634bd
+  pristine_commit_hash: 7cd90d178013c30379d8d6b84f847dafd341cf14
+  pristine_tree_hash: aee6411ea9644dd9f02db309598660377b6fbae5
 features:
   go:
     acceptHeaders: 2.81.2
@@ -21903,8 +21903,8 @@ trackedFiles:
     pristine_git_object: 3fcbb0cea0e6e2da2f15df8d67aa93024db7f2e6
   docs/sdks/repos/README.md:
     id: 4760ed35cee5
-    last_write_checksum: sha1:968c805b3d1220594bf40e5500a3a78c5f8b60f6
-    pristine_git_object: 080d5741cc34d72a9af9fd701a817665c439d6f1
+    last_write_checksum: sha1:4400bc8fddf22d2879c3ad3506c75e43c87a64d0
+    pristine_git_object: adf87ff4402612747371385412bf066dadacfe06
   docs/sdks/resourcepolicies/README.md:
     id: 62d0ac1a82d0
     last_write_checksum: sha1:6024f412ef49bbd264f298966041a61574a55c6b
@@ -30139,8 +30139,8 @@ trackedFiles:
     pristine_git_object: d4f8d2668b7405e0c7f046d1e96b76bd2f5162ea
   repos.go:
     id: d782b624a275
-    last_write_checksum: sha1:02e0d8ced54de186578ec5de26e0a85e07033860
-    pristine_git_object: c96992a41415b63376ac9f3ab0756dc46b8faa41
+    last_write_checksum: sha1:95b4440ca0929d198a8f0e6458d8e195cbb33b71
+    pristine_git_object: 523c248e203cbf126fcb1e3a1a23a42d62d82669
   resourcepolicies.go:
     id: 7652e06991a0
     last_write_checksum: sha1:c84a72b9c23b401d21e11d37e1df885d7a83906f
@@ -30179,8 +30179,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:dd11e92478749af647b2604e10f2213635cad2e6
-    pristine_git_object: 958c51d79b786e8658cde6ca04ee5797939c5339
+    last_write_checksum: sha1:8a8ddb70a5b2d730a6c07d37f399066cde4f89e8
+    pristine_git_object: 73808ca75b89a4463cdcdf56708896788ea9d4f5
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -38773,6 +38773,3 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Tracking.Experiments.Restore()`: **Added**

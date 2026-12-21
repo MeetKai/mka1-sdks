@@ -30,7 +30,7 @@ namespace MeetKai.MKA1
         /// List the caller's org's repositories.
         /// </summary>
         /// <remarks>
-        /// Returns every repository in the caller's org (org owner/admin only).<br/>
+        /// Returns every repository in the caller's org (needs `read:repos`).<br/>
         /// Read-only. With `kind`, only repositories of that kind; an untyped<br/>
         /// (legacy, `kind: null`) repository appears in the unfiltered listing<br/>
         /// only.<br/>
@@ -64,7 +64,7 @@ namespace MeetKai.MKA1
         /// Create a repository.
         /// </summary>
         /// <remarks>
-        /// Provisions a repository (org owner/admin only); a failed provision is<br/>
+        /// Provisions a repository (needs `write:repos`); a failed provision is<br/>
         /// rolled back best-effort (see the `502`). The repository belongs to the<br/>
         /// caller's org. `kind` says what it will hold and defaults to `repo` (a<br/>
         /// plain git repository); it decides which protocol planes answer for the<br/>
@@ -230,7 +230,7 @@ namespace MeetKai.MKA1
         /// List the caller's org's repositories.
         /// </summary>
         /// <remarks>
-        /// Returns every repository in the caller's org (org owner/admin only).<br/>
+        /// Returns every repository in the caller's org (needs `read:repos`).<br/>
         /// Read-only. With `kind`, only repositories of that kind; an untyped<br/>
         /// (legacy, `kind: null`) repository appears in the unfiltered listing<br/>
         /// only.<br/>
@@ -447,7 +447,7 @@ namespace MeetKai.MKA1
         /// Create a repository.
         /// </summary>
         /// <remarks>
-        /// Provisions a repository (org owner/admin only); a failed provision is<br/>
+        /// Provisions a repository (needs `write:repos`); a failed provision is<br/>
         /// rolled back best-effort (see the `502`). The repository belongs to the<br/>
         /// caller's org. `kind` says what it will hold and defaults to `repo` (a<br/>
         /// plain git repository); it decides which protocol planes answer for the<br/>
