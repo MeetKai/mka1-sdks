@@ -314,6 +314,10 @@ export const Weights = {
 export type Weights = ClosedEnum<typeof Weights>;
 
 export type ModelCard = {
+  /**
+   * Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
+   */
+  metadata?: { [k: string]: any } | undefined;
   developer?: string | undefined;
   baseModel?: string | undefined;
   weights?: Weights | undefined;
@@ -2179,6 +2183,7 @@ export const ModelCard$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    metadata: z.record(z.any()).optional(),
     developer: z.string().optional(),
     baseModel: z.string().optional(),
     weights: Weights$inboundSchema.optional(),
@@ -2193,6 +2198,7 @@ export const ModelCard$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type ModelCard$Outbound = {
+  metadata?: { [k: string]: any } | undefined;
   developer?: string | undefined;
   baseModel?: string | undefined;
   weights?: string | undefined;
@@ -2212,6 +2218,7 @@ export const ModelCard$outboundSchema: z.ZodType<
   ModelCard
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    metadata: z.record(z.any()).optional(),
     developer: z.string().optional(),
     baseModel: z.string().optional(),
     weights: Weights$outboundSchema.optional(),

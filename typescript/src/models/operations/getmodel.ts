@@ -229,6 +229,10 @@ export type GetModelResponseBody = {
    */
   limitations: string | null;
   /**
+   * Public JSON from modelCard.metadata. Keys and nested values are preserved. Null when unrecorded.
+   */
+  metadata?: { [k: string]: any } | null | undefined;
+  /**
    * Where the model is in its life. `status` is `active` unless the registry says otherwise; a deprecated or retired model carries the dates and, when one is named, the registry id of its `successor`. MKA1 announces a retirement at least 90 days before `retires_at`. Informational: a retired model is not yet refused by the gateway.
    */
   lifecycle: Lifecycle;
@@ -752,6 +756,7 @@ export const GetModelResponseBody$inboundSchema: z.ZodType<
     languages: z.nullable(z.array(z.string())),
     tts: z.nullable(z.lazy(() => Tts$inboundSchema)),
     limitations: z.nullable(z.string()),
+    metadata: z.nullable(z.record(z.any())).optional(),
     lifecycle: z.lazy(() => Lifecycle$inboundSchema),
     capabilities: z.lazy(() => Capabilities$inboundSchema),
     alias: z.nullable(z.lazy(() => Alias$inboundSchema)),
@@ -797,6 +802,7 @@ export type GetModelResponseBody$Outbound = {
   languages: Array<string> | null;
   tts: Tts$Outbound | null;
   limitations: string | null;
+  metadata?: { [k: string]: any } | null | undefined;
   lifecycle: Lifecycle$Outbound;
   capabilities: Capabilities$Outbound;
   alias: Alias$Outbound | null;
@@ -837,6 +843,7 @@ export const GetModelResponseBody$outboundSchema: z.ZodType<
     languages: z.nullable(z.array(z.string())),
     tts: z.nullable(z.lazy(() => Tts$outboundSchema)),
     limitations: z.nullable(z.string()),
+    metadata: z.nullable(z.record(z.any())).optional(),
     lifecycle: z.lazy(() => Lifecycle$outboundSchema),
     capabilities: z.lazy(() => Capabilities$outboundSchema),
     alias: z.nullable(z.lazy(() => Alias$outboundSchema)),
