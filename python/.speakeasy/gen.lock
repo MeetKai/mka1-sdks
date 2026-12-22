@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 3e2ce349a231fbdb430c721e9c8ad9a7
+  docChecksum: e78ba9f49a7492d0df9478b403576864
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.30.6
-  configChecksum: 7cf6878015c6b17d67e2d596940e8c41
+  releaseVersion: 0.30.7
+  configChecksum: fd90f5b33a379b75eae9b39ff2ca5d86
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 6ab313eb-993a-488b-ad0c-260d4435e1da
-  pristine_commit_hash: 6389469e12b7656a63a270ff46593beba9d194e9
-  pristine_tree_hash: efa740d8f0879cd2ad3f74145d3e45c710965c85
+  generation_id: 7437db62-5601-4022-9ce6-10bd0c7d7785
+  pristine_commit_hash: 6eec20514efa44913d34c0291a6a9f9a62e8f398
+  pristine_tree_hash: c4ef8bf6fb8170fbaab9fc044f037789f1c78864
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:656ad1694150157bc7fe9fefef90737b286c8e97
-    pristine_git_object: 4f76ecd0b03f9096c029f9a3049ee431254727bb
+    last_write_checksum: sha1:b006856c9a1ab7b330aefbeba55fc345a56c98bc
+    pristine_git_object: 82a4d16109f2f107550b5c2b9c23a492127f15fc
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:e30adc95b8b49d148981d1336fbb96e6565a9bb9
-    pristine_git_object: b0dc556ed6971599c2e38aafa209240bb90cd5ed
+    last_write_checksum: sha1:eb5d5eaf0e8a003859857c2df05e63a2866fa3e8
+    pristine_git_object: c0486e96ee11b311e784accd10644a3f0991e8cb
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -894,8 +894,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:2d90fdfb1440ddf7d15d20cfc137e83c0e7dd153
-    pristine_git_object: d97af11f0b2b9e87133927baeee4572e41002280
+    last_write_checksum: sha1:3e7df9a6ac2f1cdfae34cd16c3c861e2e9a4ba74
+    pristine_git_object: 1475939424f8cb8cf9c154ccb09f27e188b92e1f
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -5702,8 +5702,8 @@ trackedFiles:
     pristine_git_object: 4b9e820c77af3d3e16bc6881d43182833132b37e
   src/meetkai_mka1/models/openapitooldefinition.py:
     id: 1ee9a82ec62f
-    last_write_checksum: sha1:1b95d9ef645b2f473010f9cba532ff86e9fe287d
-    pristine_git_object: 715e40e5f12d49d288d53bf91b9da4d72f0d2a4e
+    last_write_checksum: sha1:2fe4660760eee0d610592b4172df03fb201e873f
+    pristine_git_object: eecd48aa00ae4b6c9e52e3876a23da2c55379708
   src/meetkai_mka1/models/openapitoolset.py:
     id: 8933348f630c
     last_write_checksum: sha1:940871b55d594d671c6c057b3bf2b3965ba87f80
@@ -18449,6 +18449,4 @@ examples:
         "401":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.agent_runs.get_agent_run_response_id()`: **Added**
+releaseNotes: "## Python SDK Changes:\n* `sdk.llm.responses.create()`: \n  *  `request.tools[].union(OpenApiToolDefinition)` **Changed**\n  *  `response` **Changed**\n* `sdk.llm.responses.list()`:  `response.data[].tools[].union(OpenApiToolDefinition)` **Changed**\n* `sdk.llm.responses.get()`:  `response` **Changed**\n* `sdk.llm.responses.update()`:  `response.tools[].union(OpenApiToolDefinition)` **Changed**\n* `sdk.llm.responses.cancel()`:  `response.tools[].union(OpenApiToolDefinition)` **Changed**\n* `sdk.llm.speech.livekit_token()`: \n  *  `request.llm.tools[].union(OpenApiToolDefinition)` **Changed**\n"

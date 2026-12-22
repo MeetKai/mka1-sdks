@@ -6,7 +6,38 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// OpenAPIToolDefinition - OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the vault credential, and returns the status and body.
+// SecretHeader - Authorization sends a Bearer token (default). X-API-Key sends the raw key.
+type SecretHeader string
+
+const (
+	SecretHeaderAuthorization SecretHeader = "Authorization"
+	SecretHeaderXAPIKey       SecretHeader = "X-API-Key"
+)
+
+func (e SecretHeader) ToPointer() *SecretHeader {
+	return &e
+}
+
+// SecretHeaderValues returns every known SecretHeader value in schema order.
+func SecretHeaderValues() []SecretHeader {
+	return []SecretHeader{
+		SecretHeaderAuthorization,
+		SecretHeaderXAPIKey,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SecretHeader) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "Authorization", "X-API-Key":
+			return true
+		}
+	}
+	return false
+}
+
+// OpenAPIToolDefinition - OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the selected credential, and returns the status and body.
 type OpenAPIToolDefinition struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"openapi" json:"type"`
@@ -14,6 +45,10 @@ type OpenAPIToolDefinition struct {
 	Name string `json:"name"`
 	// Base URL the operation paths are appended to. It must resolve to a public address.
 	ServerURL string `json:"server_url"`
+	// Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials.
+	SecretID *string `json:"secret_id,omitzero"`
+	// Authorization sends a Bearer token (default). X-API-Key sends the raw key.
+	SecretHeader *SecretHeader `json:"secret_header,omitzero"`
 	// Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url.
 	McpServerID *string `json:"mcp_server_id,omitzero"`
 	// Credential of mcp_server_id to use, owned by the run caller. Defaults to the server's newest active credential.
@@ -48,6 +83,20 @@ func (o *OpenAPIToolDefinition) GetServerURL() string {
 		return ""
 	}
 	return o.ServerURL
+}
+
+func (o *OpenAPIToolDefinition) GetSecretID() *string {
+	if o == nil {
+		return nil
+	}
+	return o.SecretID
+}
+
+func (o *OpenAPIToolDefinition) GetSecretHeader() *SecretHeader {
+	if o == nil {
+		return nil
+	}
+	return o.SecretHeader
 }
 
 func (o *OpenAPIToolDefinition) GetMcpServerID() *string {

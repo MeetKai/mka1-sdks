@@ -5,6 +5,7 @@ from .openapioperation import OpenAPIOperation, OpenAPIOperationTypedDict
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
+    UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
 )
@@ -13,12 +14,22 @@ from meetkai_mka1.utils import validate_const
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
-from typing import List, Literal, Optional
+from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+SecretHeader = Union[
+    Literal[
+        "Authorization",
+        "X-API-Key",
+    ],
+    UnrecognizedStr,
+]
+r"""Authorization sends a Bearer token (default). X-API-Key sends the raw key."""
+
+
 class OpenAPIToolDefinitionTypedDict(TypedDict):
-    r"""OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the vault credential, and returns the status and body."""
+    r"""OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the selected credential, and returns the status and body."""
 
     name: str
     r"""Label for the tool set, used in logs and audit events. Letters, digits, '_' and '-', at most 64."""
@@ -26,6 +37,10 @@ class OpenAPIToolDefinitionTypedDict(TypedDict):
     r"""Base URL the operation paths are appended to. It must resolve to a public address."""
     operations: List[OpenAPIOperationTypedDict]
     type: Literal["openapi"]
+    secret_id: NotRequired[str]
+    r"""Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials."""
+    secret_header: NotRequired[SecretHeader]
+    r"""Authorization sends a Bearer token (default). X-API-Key sends the raw key."""
     mcp_server_id: NotRequired[str]
     r"""Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url."""
     mcp_credential_id: NotRequired[str]
@@ -33,7 +48,7 @@ class OpenAPIToolDefinitionTypedDict(TypedDict):
 
 
 class OpenAPIToolDefinition(BaseModel):
-    r"""OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the vault credential, and returns the status and body."""
+    r"""OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the selected credential, and returns the status and body."""
 
     name: str
     r"""Label for the tool set, used in logs and audit events. Letters, digits, '_' and '-', at most 64."""
@@ -48,6 +63,12 @@ class OpenAPIToolDefinition(BaseModel):
         pydantic.Field(alias="type"),
     ] = "openapi"
 
+    secret_id: Optional[str] = None
+    r"""Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials."""
+
+    secret_header: Optional[SecretHeader] = None
+    r"""Authorization sends a Bearer token (default). X-API-Key sends the raw key."""
+
     mcp_server_id: Optional[str] = None
     r"""Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url."""
 
@@ -59,7 +80,9 @@ class OpenAPIToolDefinition(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["mcp_server_id", "mcp_credential_id"])
+        optional_fields = set(
+            ["secret_id", "secret_header", "mcp_server_id", "mcp_credential_id"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

@@ -6111,6 +6111,7 @@ if TYPE_CHECKING:
     from .openapitooldefinition import (
         OpenAPIToolDefinition,
         OpenAPIToolDefinitionTypedDict,
+        SecretHeader,
     )
     from .openapitoolset import (
         Authentication,
@@ -14763,6 +14764,7 @@ __all__ = [
     "Secret",
     "SecretDeleted",
     "SecretDeletedTypedDict",
+    "SecretHeader",
     "SecretList",
     "SecretListTypedDict",
     "SecretTypedDict",
@@ -20902,6 +20904,7 @@ _dynamic_imports: dict[str, str] = {
     "OpenAPIParameterTypedDict": ".openapiparameter",
     "OpenAPIToolDefinition": ".openapitooldefinition",
     "OpenAPIToolDefinitionTypedDict": ".openapitooldefinition",
+    "SecretHeader": ".openapitooldefinition",
     "Authentication": ".openapitoolset",
     "AuthenticationTypedDict": ".openapitoolset",
     "OpenAPIToolSet": ".openapitoolset",

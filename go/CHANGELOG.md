@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.18.7 — 2026-12-22
+### Other changes
+* `Sdk.Llm.Responses.Create()`:
+  * `request.Body.Tools[].union(OpenApiToolDefinition)` Changed
+  * `response` Changed
+* `Sdk.Llm.Responses.List()`: `response.Data[].Tools[].union(OpenApiToolDefinition)` Changed
+* `Sdk.Llm.Responses.Get()`: `response` Changed
+* `Sdk.Llm.Responses.Update()`: `response.Tools[].union(OpenApiToolDefinition)` Changed
+* `Sdk.Llm.Responses.Cancel()`: `response.Tools[].union(OpenApiToolDefinition)` Changed
+* `Sdk.Llm.Speech.LivekitToken()`: `request.Body.Llm.Tools[].union(OpenApiToolDefinition)` Changed
+
 ## v0.18.6 — 2026-12-22
 ### Other changes
 * `Sdk.AgentRuns.GetAgentRunResponseId()`: Added

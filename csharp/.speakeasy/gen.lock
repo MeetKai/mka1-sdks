@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: ec9bc1250a9e2102905cf197c54e6934
+  docChecksum: 78492d275662c201519561d404e6176a
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.32.6
-  configChecksum: f81cbe491f03bb411017095c3d22aebb
+  releaseVersion: 0.32.7
+  configChecksum: a061195771bc6a22b90c7c1ac0270a80
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: c8cc3a74-9482-41c2-aaca-bc5973df304e
-  pristine_commit_hash: 1989deab87436e8cebad51835c2c47480cfee252
-  pristine_tree_hash: 0ae2fad69d73ac4794778fc9c96cc4d3a736dc44
+  generation_id: 4943ed0d-4056-46d8-ad20-cbff905af161
+  pristine_commit_hash: e435b738d07fc71f44a5daeb778f36908c487d38
+  pristine_tree_hash: 140ca7254a19e75b289d00178448c70972adbd8f
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -294,8 +294,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:002b91b510a322951924cf2b8f9f54c0fe1d2fa6
-    pristine_git_object: a43309f23db8e19f9626c670724ca63c9c077d0e
+    last_write_checksum: sha1:c1fa74325cbe149fa233b3dbd0327d88c41f5a10
+    pristine_git_object: 870f7e868c476924e8b61d09822e07afb0309dbf
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -366,8 +366,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:74aba8c54f2a417640c06d5009da08764be497d8
-    pristine_git_object: 01ff61745a328c7b72a253ee8abf244f1f292180
+    last_write_checksum: sha1:484b034cc84a33c49861513d06a4282e56bd88e2
+    pristine_git_object: 41ba70ea381866d6060a44e5b1554288b6c8ec1e
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -5266,8 +5266,8 @@ trackedFiles:
     pristine_git_object: 20079213bda8e85c4c9f897c8963b225afe2e8c9
   src/MeetKai/MKA1/Types/Components/OpenApiToolDefinition.cs:
     id: 50cddea51481
-    last_write_checksum: sha1:00eaf914c20e2d710a08a2de81dda5caa719535b
-    pristine_git_object: 167cf11b89b8e8e7cbc47fe94da5d5b76aaecf18
+    last_write_checksum: sha1:96375fd08c2d00400624a3159e1c4d5eb165276f
+    pristine_git_object: 83ab53eb41464a64c77128c14ac38f1dfd1a3bbe
   src/MeetKai/MKA1/Types/Components/OpenApiToolSet.cs:
     id: 3e693688a9f2
     last_write_checksum: sha1:bf07712a4a67868bea7d1c538d7eaa3888677282
@@ -6748,6 +6748,10 @@ trackedFiles:
     id: 63337134225c
     last_write_checksum: sha1:b67e9c5b54fb8beffe44a0937279893868b6e3c7
     pristine_git_object: ab764d64889822a33753aedb8daa8b89048a9f09
+  src/MeetKai/MKA1/Types/Components/SecretHeader.cs:
+    id: 31d92626d109
+    last_write_checksum: sha1:76127db29b2d576f5504ff974a15625fba0b6d75
+    pristine_git_object: 15e64af0481f9f4a70ca90c1310f57f83e90067c
   src/MeetKai/MKA1/Types/Components/SecretList.cs:
     id: c5198befcc1b
     last_write_checksum: sha1:4d6ee4e898ec51a277194690b1531e6792bf2092
@@ -22018,8 +22022,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:fd03a1aa57ce28ffca71cae001407ee58ffa26aa
-    pristine_git_object: 84846933e49334e3f1c4d87f2f0e2a0fd7aa6114
+    last_write_checksum: sha1:2a089676efd234aa6f4361d6a8dd9a9a5e1461cc
+    pristine_git_object: ce235482b5fe70713c6a0399b9ddc2f60b6433ba
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -32133,6 +32137,4 @@ examples:
         "401":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.AgentRuns.GetAgentRunResponseId()`: **Added**
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Llm.Responses.Create()`: \n  *  `request.body.Tools[].union(OpenApiToolDefinition)` **Changed**\n  *  `response` **Changed**\n* `Sdk.Llm.Responses.List()`:  `response.data[].Tools[].union(OpenApiToolDefinition)` **Changed**\n* `Sdk.Llm.Responses.Get()`:  `response` **Changed**\n* `Sdk.Llm.Responses.Update()`:  `response.tools[].union(OpenApiToolDefinition)` **Changed**\n* `Sdk.Llm.Responses.Cancel()`:  `response.tools[].union(OpenApiToolDefinition)` **Changed**\n* `Sdk.Llm.Speech.LivekitToken()`: \n  *  `request.body.Llm.Tools[].union(OpenApiToolDefinition)` **Changed**\n"

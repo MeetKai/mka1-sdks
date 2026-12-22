@@ -15,7 +15,7 @@ namespace MeetKai.MKA1.Types.Components
     using System.Collections.Generic;
 
     /// <summary>
-    /// OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the vault credential, and returns the status and body.
+    /// OpenAPI tool definition: HTTP operations, usually imported from an OpenAPI 3 document, that the gateway calls itself. Each operation becomes a function the model can call; the gateway sends the request to server_url (public addresses only, no redirects followed) with the selected credential, and returns the status and body.
     /// </summary>
     public class OpenApiToolDefinition
     {
@@ -33,6 +33,18 @@ namespace MeetKai.MKA1.Types.Components
         /// </summary>
         [JsonProperty("server_url")]
         public string ServerUrl { get; set; } = default!;
+
+        /// <summary>
+        /// Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials.
+        /// </summary>
+        [JsonProperty("secret_id")]
+        public string? SecretId { get; set; }
+
+        /// <summary>
+        /// Authorization sends a Bearer token (default). X-API-Key sends the raw key.
+        /// </summary>
+        [JsonProperty("secret_header")]
+        public SecretHeader? SecretHeader { get; set; }
 
         /// <summary>
         /// Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url.
