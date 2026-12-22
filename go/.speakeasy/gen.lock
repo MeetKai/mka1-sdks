@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 24472c56e91be0d31c3da4ab71cd16b6
+  docChecksum: af50465b780c7d12e672944c0d899f2e
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.18.10
-  configChecksum: 15eca2bb7a9ca4142c6d61deb791f215
+  releaseVersion: 0.18.11
+  configChecksum: 436d20ee3a69db16808264314c98d424
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: f4dd243c-1076-4811-bbb3-49e5145242af
-  pristine_commit_hash: eb86993f392c1af4784d77cbfaa23064b75b97a6
-  pristine_tree_hash: d1ffbb7341ca0c98dd1eb27ab2e42ad71fb8dff1
+  generation_id: 4420b978-1073-48d5-92e8-6eb9221e73a1
+  pristine_commit_hash: 61ff82448e4e92a4a1bd424f2427e7fe1afeacf1
+  pristine_tree_hash: 9da76b4d2d05a587df6fcebd738b9e46a344ae84
 features:
   go:
     acceptHeaders: 2.81.2
@@ -63,8 +63,8 @@ trackedFiles:
     pristine_git_object: b4ffb31489c2e2c7d1487542c626e7bb6182916a
   agents.go:
     id: 148cd435d94c
-    last_write_checksum: sha1:5a574071fc57fe78184a532eaae50684eefae10a
-    pristine_git_object: a581ffe0e1b18566138f55018e3f19d8f1068503
+    last_write_checksum: sha1:a81d056b5a1ad82fe783ee9ad9bc990025bc0819
+    pristine_git_object: 1668dd197750b30d56239c457806902cb2c97370
   agentschedules.go:
     id: 20e05a12b6fa
     last_write_checksum: sha1:faee5c09aabd6232a267ee76a61cea2b63365960
@@ -4001,6 +4001,38 @@ trackedFiles:
     id: f71dccfb3431
     last_write_checksum: sha1:cca2ae024fc2d1ebb37c73dba39759f6269d3323
     pristine_git_object: 5e6834b451f25210e1a56b875ff37d55520dc229
+  docs/models/components/agentsinventoryasset.md:
+    id: a184622fb31b
+    last_write_checksum: sha1:8df69a2cb3b07eea7d197288b4436e8b10e17d3b
+    pristine_git_object: a1f987d2f79e8657e08eadec0ab90a3c3f4a89cb
+  docs/models/components/agentsinventoryassetkind.md:
+    id: b9a3a5498ccd
+    last_write_checksum: sha1:3c213aa8f2ae29b0155290a188e70c92173bf9be
+    pristine_git_object: 36d69bc5d55bfd176da3869dbaa7ab96f06aba98
+  docs/models/components/agentsinventoryassetobject.md:
+    id: d0771ce91d8c
+    last_write_checksum: sha1:fa426a7652f6124d5cb5adbaeb02f96bf5693e60
+    pristine_git_object: 3530ef2fd3d653c50ddb72bf799ae88bdac03e5a
+  docs/models/components/agentsinventorylist.md:
+    id: 0dd62e7c6d20
+    last_write_checksum: sha1:1cfc0455436c97b7e1991866e3d9cb2b7994e39b
+    pristine_git_object: 7d05fbcdc675a044a3bb6d36cb708e8756a6abcf
+  docs/models/components/agentsinventorylistcounts.md:
+    id: dc2980d55280
+    last_write_checksum: sha1:be0a7d34b21407484bf74f0ad774cb961e974047
+    pristine_git_object: 33dfbb8f75d1c0194e4767b837acf9b3d40cb70f
+  docs/models/components/agentsinventorylistobject.md:
+    id: 7b2a6587bbb5
+    last_write_checksum: sha1:1b284ca21d0edb1e189b4231fbe77e66a4a2b72d
+    pristine_git_object: 2949cd1f83f568fa7e305f2cd4a7657632eb636d
+  docs/models/components/agentsinventoryreviewstate.md:
+    id: f0402793dd8c
+    last_write_checksum: sha1:57a677fe0d2d5b7ab05e6f9966983da3468ca21d
+    pristine_git_object: edeb264ed83a60d20b42430bffa58206e23b89ae
+  docs/models/components/agentsinventorystatus.md:
+    id: 8ffc87cdce5f
+    last_write_checksum: sha1:98d013a0b556f2d16b97677cfd7609d9bdcb2574
+    pristine_git_object: 6c4868ea75d21a4c9e36ea25e9a178f17744fcea
   docs/models/components/agentsopenapioperation.md:
     id: 9c6389bd621a
     last_write_checksum: sha1:49c07b6fce96550013bb4d613310c9c2f1bbe89d
@@ -4289,6 +4321,14 @@ trackedFiles:
     id: ba1b686a7bc8
     last_write_checksum: sha1:cf58ace99b93f1ac3383921e9deb371d3328766a
     pristine_git_object: efbe205799dbba92c3c3287aadbaea5fc59f861d
+  docs/models/components/assignagentsinventorygovernancerequest.md:
+    id: d970f4ffac3e
+    last_write_checksum: sha1:2c405a0e67b51177e7523750d5cf97f75caf3fb8
+    pristine_git_object: ec12a32823322798501054c16f553666b06873cc
+  docs/models/components/assignagentsinventorygovernancerequestkind.md:
+    id: 9dd2f3ef68ff
+    last_write_checksum: sha1:e541c02f8b438bb135d099b26683484f7028a8b9
+    pristine_git_object: 70f05b6b21331e7f5433980552402fd70f47d51a
   docs/models/components/assignlabellingitemsmove.md:
     id: abeb7fb1aa23
     last_write_checksum: sha1:9082b08a5e832574d0e6eba65d2f9224d4c8d025
@@ -12013,6 +12053,14 @@ trackedFiles:
     id: ae7c062b6cc7
     last_write_checksum: sha1:200559db8d9a80e8456a73478877beddbafae476
     pristine_git_object: 1199f2d683103abb2fd55c91c6fc0098a728994a
+  docs/models/operations/assignagentinventorygovernancerequest.md:
+    id: 3e2e23665499
+    last_write_checksum: sha1:4f78101b77e5b7bc7e6f29082cd66a18020c8c89
+    pristine_git_object: 84572561f45713dc4d83d0aaab88083354191b0b
+  docs/models/operations/assignagentinventorygovernanceresponse.md:
+    id: 2b57cc3e73d8
+    last_write_checksum: sha1:c5925a3dab8f2494959ff6da14f4fe00294e5db8
+    pristine_git_object: d7905cf4b8a856e3291f414780bf36d4ab280f38
   docs/models/operations/assignlabellingitemsrequest.md:
     id: 08fee923e85b
     last_write_checksum: sha1:441e3705bbe5e69d814331c929e89ac4aa06e401
@@ -16073,6 +16121,10 @@ trackedFiles:
     id: 93e69ced4feb
     last_write_checksum: sha1:dcbc143779097515ca64a13c82cf93482391ca62
     pristine_git_object: 842a177b85a3c2d78b6d48be2b20efdc0f527355
+  docs/models/operations/getrequesttracekind.md:
+    id: ae14b5a2bc4e
+    last_write_checksum: sha1:28ac4e280dc12dbb46af542f603e35100e741983
+    pristine_git_object: de8fed9f47c8e29f7c1a61262b9d313d49127e65
   docs/models/operations/getrequesttracerequest.md:
     id: 6fae8f4dad25
     last_write_checksum: sha1:6ce2d7ef316e72c5033c6baa92581680dd406777
@@ -16865,10 +16917,6 @@ trackedFiles:
     id: 8cf5ce77bc01
     last_write_checksum: sha1:160ec4f400c12fbf77334e6255f93c4f46022f33
     pristine_git_object: caeeaa9afb14ad678ffe728c13fff50549e8edd7
-  docs/models/operations/kind.md:
-    id: a367c5c0b637
-    last_write_checksum: sha1:b98945fbbd7a37a6c40c870ac390dba249767bfb
-    pristine_git_object: 37845bc2198887bf1e4e2ac4ddb9092e449e83ec
   docs/models/operations/limit.md:
     id: b3d78a2633ea
     last_write_checksum: sha1:f2b137aea57b92d7f307a782c8973ec357f09309
@@ -16905,6 +16953,18 @@ trackedFiles:
     id: 0e0a9770c334
     last_write_checksum: sha1:da8013ee61790ff821c9bcbbeca9a5f3ec5ec2be
     pristine_git_object: d96f6e4419298e741c689f44e45d68cc029a38d0
+  docs/models/operations/listagentinventorykind.md:
+    id: 44c504abaad5
+    last_write_checksum: sha1:fa4a789df500bf7179207d955d5e59da8c195217
+    pristine_git_object: 961e9b93d21b092fd0d91931aaeb2764a6027c8f
+  docs/models/operations/listagentinventoryrequest.md:
+    id: 16cd3f1abd96
+    last_write_checksum: sha1:17b4df49d1e65ac0b20c75966954906ce5fcddcb
+    pristine_git_object: fdd0cd44650aca1a1e7b168935273d99548d315e
+  docs/models/operations/listagentinventoryresponse.md:
+    id: b702eb0e58cf
+    last_write_checksum: sha1:b128234979a43152b429080a6b59f092816534d3
+    pristine_git_object: 794f28d28b41fbfce770b48a380e4b27f3c000d2
   docs/models/operations/listagentpermissionsrequest.md:
     id: 175875b039e9
     last_write_checksum: sha1:a617f55045d63c8bfac73a7396d552044f50d83c
@@ -20399,8 +20459,8 @@ trackedFiles:
     pristine_git_object: ce6249c17dacf034eed0882fa846e831af2793dc
   docs/models/operations/span.md:
     id: 8dd592b3775e
-    last_write_checksum: sha1:d99989abd0803dde72918865a0efdfb09d32f728
-    pristine_git_object: 97e6971a211f362e614ab63af8440bea49ab6a55
+    last_write_checksum: sha1:0f65abacd86449319173de1dbb21d2dc84a9fd7d
+    pristine_git_object: 19586519483de8e90e348ec3bac6ff9879bb9ca4
   docs/models/operations/startexportfeedbackresponse.md:
     id: 02b0b9a42735
     last_write_checksum: sha1:013e50a749ff03852cdf8ba3ede8a56f2f956b1e
@@ -21971,8 +22031,8 @@ trackedFiles:
     pristine_git_object: c14b4d79177a0167ad3fce53c9fb092c20d874f9
   docs/sdks/agents/README.md:
     id: 5965d8232fd8
-    last_write_checksum: sha1:be0d34dbadcdd79b6b15c81fe763b1814b17e2ac
-    pristine_git_object: cac4b4a79ac3c3876486869a910643a40a8dec96
+    last_write_checksum: sha1:f165cfda7e04c0adf7a411ece50508b5326e3053
+    pristine_git_object: b959f2e7ffe01b8ff31db9e4981e30eab69666ff
   docs/sdks/agentschedules/README.md:
     id: 16f958db6c7d
     last_write_checksum: sha1:4817aa812a25e6d0b9e506858950176ed60933f4
@@ -23165,6 +23225,22 @@ trackedFiles:
     id: 9fbedd81f3b5
     last_write_checksum: sha1:2e0e8485e5197dc8afd9c98ba33de280d17314bc
     pristine_git_object: dd289197c6e6540672373dc7c99c5dc7d710aab9
+  models/components/agentsinventoryasset.go:
+    id: cc9071b76687
+    last_write_checksum: sha1:fe34f9e6f8a5b2c69b0a1a3185e183a27dd7d07f
+    pristine_git_object: 3eaa71ce14f3d8fa94cc096ce563e081a33532a3
+  models/components/agentsinventorylist.go:
+    id: aa405c5529d3
+    last_write_checksum: sha1:541f88bf0d1cd4f2fbe82668692f88488bb7a3e6
+    pristine_git_object: 0925574d7984d3c53f413988d04c381ccf147b20
+  models/components/agentsinventoryreviewstate.go:
+    id: 3bb127a2703a
+    last_write_checksum: sha1:bc2456d3f9e78ddc439156ef073cdace939b5b8c
+    pristine_git_object: 7878340c7188765b2b73e076f3d19db29ca42277
+  models/components/agentsinventorystatus.go:
+    id: 4411fca3a953
+    last_write_checksum: sha1:cbe8e2c9175953b5f7e99f3afcf21ee3a636c9b6
+    pristine_git_object: 4add79e47829aa858c47dad0b83fefcf98331ef4
   models/components/agentsopenapioperation.go:
     id: 4acc65b95a04
     last_write_checksum: sha1:3c3072f3299d5c3f7e7764683cf083586405b5a1
@@ -23305,6 +23381,10 @@ trackedFiles:
     id: 782e576c908f
     last_write_checksum: sha1:c676e041297d9d75621b2cb761b23daa94c9a0af
     pristine_git_object: 789b5073f249c4526b85a070195819b02906eb6d
+  models/components/assignagentsinventorygovernancerequest.go:
+    id: bf5065c4c9b2
+    last_write_checksum: sha1:5b557c86d00603f1241c16e03c92518729df9b20
+    pristine_git_object: 773d16113f2a9e7afad2526d84f3498a1ffce649
   models/components/assignlabellingitemsmove.go:
     id: aa82586b7d4f
     last_write_checksum: sha1:24e1dd2a2ae2148cc1da0214fcd20bdf4e7fa531
@@ -27693,6 +27773,10 @@ trackedFiles:
     id: 42535e1229e9
     last_write_checksum: sha1:908649343add3f79b73307bfefa3b71778b6f236
     pristine_git_object: f2d2e4ab3e15b0605e7a8f3146ed478cf3ff9093
+  models/operations/assignagentinventorygovernance.go:
+    id: 7c96e4444ba5
+    last_write_checksum: sha1:a731b31ffe1d765d47a7c8f26f28185a6443583e
+    pristine_git_object: 67334d54d7ec0da18c12eaed33d4b831f65325ef
   models/operations/assignlabellingitems.go:
     id: 89ee1aa28da1
     last_write_checksum: sha1:5a941776acf2b751f4ca431032d884e51e4f2b71
@@ -28983,8 +29067,8 @@ trackedFiles:
     pristine_git_object: 150a5937fa57d5ed15aa7cbaa135785cc9c8f1eb
   models/operations/getrequesttrace.go:
     id: 980244f72055
-    last_write_checksum: sha1:98d46a093904d5fb6425947f7e6c19786fe43992
-    pristine_git_object: 9607d472208ca7c56e193e822b617a3f68ebea9f
+    last_write_checksum: sha1:72963ef17e314f48a87502e61f6682a3a295f99e
+    pristine_git_object: 77ab4ca7f5a155ea37ed02569bc8e94cfb19eeb2
   models/operations/getrerankusage.go:
     id: 0204cccc660c
     last_write_checksum: sha1:01c87705df7d23186782ce70f9e553fa39f20590
@@ -29213,6 +29297,10 @@ trackedFiles:
     id: b3b929f022fd
     last_write_checksum: sha1:12bc53ae355de3f0883ab1ccc4e2f9500f0e8ded
     pristine_git_object: 9f963e32d4a4e7d1a16b7260ca149d698b551116
+  models/operations/listagentinventory.go:
+    id: cab91e13bfd2
+    last_write_checksum: sha1:5a3dc16e1d54b4312d1c6374d3042621e0ee160f
+    pristine_git_object: cf69179a43ad7b1c787b1466e1bfeb52d2d4b9e8
   models/operations/listagentpermissions.go:
     id: c179ad3ad637
     last_write_checksum: sha1:1334025429e9b31f12e4ee10837b0ebca13ba816
@@ -30627,8 +30715,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:6510a30781396f5b36bb33594d2eaca96a4e2677
-    pristine_git_object: 318dc8ec972ee0ca9507a3dcab9f31ffd5441439
+    last_write_checksum: sha1:3497c948656fbc72ba33bf61d3471cb0a7e32961
+    pristine_git_object: 00be1a54fbb3a84d5cdec16d1839a89ac31004ce
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -39352,4 +39440,32 @@ examples:
           application/json: {"error": {"message": "<value>"}}
         "503":
           application/json: {"error": {"message": "<value>"}}
+  listAgentInventory:
+    speakeasy-default-list-agent-inventory:
+      parameters:
+        query:
+          offset: 0
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [{"object": "agent.inventory_asset", "kind": "model", "asset_id": "<id>", "name": "<value>", "team_id": "<id>", "model": "Mercielago", "provider": "<value>", "source": "<value>", "activation_state": "<value>", "owner": "<value>", "card": null, "status": "active", "next_review_date": "2024-03-18", "review_state": "missing", "governance_updated_at": "2026-08-18T08:21:01.989Z"}], "total": 791979, "has_more": true, "counts": {"total": 126219, "missing": 528140, "overdue": 750130}}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  assignAgentInventoryGovernance:
+    speakeasy-default-assign-agent-inventory-governance:
+      requestBody:
+        application/json: {"kind": "model", "asset_id": "<id>", "owner": "<value>", "card": "<value>", "status": "draft", "next_review_date": "2024-08-27"}
+      responses:
+        "200":
+          application/json: {"object": "agent.inventory_asset", "kind": "agent", "asset_id": "<id>", "name": "<value>", "team_id": "<id>", "model": "Model X", "provider": "<value>", "source": "<value>", "activation_state": "<value>", "owner": "<value>", "card": "<value>", "status": "active", "next_review_date": "2024-11-09", "review_state": "current", "governance_updated_at": "2024-09-21T16:43:48.749Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Agents.ListAgentInventory()`: **Added**
+  * `Sdk.Agents.AssignAgentInventoryGovernance()`: **Added**

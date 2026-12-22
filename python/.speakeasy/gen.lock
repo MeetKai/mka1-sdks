@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 1ea1b1ac67c51b2286af968f15b95f97
+  docChecksum: 02d11d4ee4957af9935de8fd6bd9dc3d
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.30.10
-  configChecksum: b004f450dedc9a24226478c87e40005a
+  releaseVersion: 0.30.11
+  configChecksum: 0997eb83a7b4635f41b92c294305eb2d
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 33c37f4a-49a1-4979-a694-42892c7fe5bd
-  pristine_commit_hash: 1580e477db787521ab0d82afd4d99ae0f878501d
-  pristine_tree_hash: 882faac70266340ab25e249fd575aaf29d9fe967
+  generation_id: 280f71a3-cef2-424e-b9dd-0167ba2e3bb1
+  pristine_commit_hash: 2cf830cf196166a9ef1a3d9730b754b46db43e12
+  pristine_tree_hash: df67260c0859cbd673fcd42e4fb7ab0f5dcfba86
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:39eb7e28f29e29d91326570c0ece2ddea191f873
-    pristine_git_object: ed6db6d11810c000f246ee141bef69cc80cc3c1c
+    last_write_checksum: sha1:1bdaa294f03e4148a4dd823416b615046ef9c6cd
+    pristine_git_object: a59e34390e0944add8fe869db5a0e445cacb424f
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:58287928d62a399147241e965575bb63d8b53dc3
-    pristine_git_object: 5bb5de52ea1889df41a1dfbc4a268529a25d07e8
+    last_write_checksum: sha1:b8ffd1893b804965603f46e6d1dae1ef8c95b984
+    pristine_git_object: 4123ce9adced407fa584d39dfd56b4a9a9a6e67c
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -118,8 +118,8 @@ trackedFiles:
     pristine_git_object: f7fbe9b81b8aba8dd50a6a0470bd3d7e9f521863
   src/meetkai_mka1/agents.py:
     id: e8a0b7197605
-    last_write_checksum: sha1:acdab8d04251407e2e98bcc065f7871a530e6d42
-    pristine_git_object: 01596c1f3ff9f36440446cf546297bbf2eb8f22c
+    last_write_checksum: sha1:bff26c281ea6e22c9f377bbe38fbf587ac1e5f69
+    pristine_git_object: d267a23fb86116dca5f46dc5d7fa0173a68cbf38
   src/meetkai_mka1/analytics.py:
     id: 26dddedd9251
     last_write_checksum: sha1:bd29af8ce1e8d3bc50b22a908ea4f0fe62f493ec
@@ -894,8 +894,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:e49664726185f893ad89f67c0f9b2a91c74e62d1
-    pristine_git_object: b9915a840c6dda059f50efc5e5281c0a0a9c8a10
+    last_write_checksum: sha1:7378b4cb6234fc6b99215ef82b73fa11be559571
+    pristine_git_object: a882e126ce41e6ac26eae2ea5fe7914655da0b82
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1076,6 +1076,22 @@ trackedFiles:
     id: 3dbb2498cb33
     last_write_checksum: sha1:e9f12da54b0d621c2117ccddc0d53775988b970c
     pristine_git_object: f28afb9292c1013cc427a1921a3435232226a6ba
+  src/meetkai_mka1/models/agentsinventoryasset.py:
+    id: 1ca271a57a1b
+    last_write_checksum: sha1:01656ec09dfeaf706c0aa3a3410d574b47ffb800
+    pristine_git_object: 935530013324a5f1b64604d113c59b8157f16d11
+  src/meetkai_mka1/models/agentsinventorylist.py:
+    id: 52dd07167e8c
+    last_write_checksum: sha1:2fd0bd431fa074540ea13bcb5faf10f37fcf4682
+    pristine_git_object: 859f19cad498480de08dafc0469d99b51f4b08c6
+  src/meetkai_mka1/models/agentsinventoryreviewstate.py:
+    id: 7af9eaee0ff7
+    last_write_checksum: sha1:e56c5c755a3f5bce4b3c676b1c07b3a8b5571cd3
+    pristine_git_object: 42e468ff1a4d48021d8529470f0df1801c75c07f
+  src/meetkai_mka1/models/agentsinventorystatus.py:
+    id: 97ddd1a1f086
+    last_write_checksum: sha1:238e829f340bb81fa72f11055bf8ce75d9a5d04d
+    pristine_git_object: f4b18d195c86888ea5b200dee4e3e214a43199b3
   src/meetkai_mka1/models/agentsopenapioperation.py:
     id: ed35a434f507
     last_write_checksum: sha1:8b01edfcc2bafb769af2bb39196a0cf572614da7
@@ -1276,6 +1292,14 @@ trackedFiles:
     id: cc1e373c05f1
     last_write_checksum: sha1:0f65d2a42d170dece12bd61f617b02771f735668
     pristine_git_object: 0c767aa7ec519017e0f06860d33eb43a420ea8d3
+  src/meetkai_mka1/models/assignagentinventorygovernanceop.py:
+    id: f0d802fe48da
+    last_write_checksum: sha1:2c5cd31004001b0deb4aed458689b38232694f5c
+    pristine_git_object: 871723ad44664f08a3c7e242a72599948e96ff3b
+  src/meetkai_mka1/models/assignagentsinventorygovernancerequest.py:
+    id: b22215a5f28f
+    last_write_checksum: sha1:dea4012e1c4a9f0cf2f0d7882b1b2db812ad9290
+    pristine_git_object: a12fb2f9548a97b82763989fbd18bbc8e4df96a3
   src/meetkai_mka1/models/assignlabellingitemsmove.py:
     id: 094047d86767
     last_write_checksum: sha1:7db8b609918f26ea4aa674b646def747a413b56e
@@ -4844,6 +4868,10 @@ trackedFiles:
     id: 7c5769248354
     last_write_checksum: sha1:126e47d8d213e1b60941fa35c0c55a8fa1b432a4
     pristine_git_object: 02301a911ecb7367f0b33dd4e082e655b1a3e01b
+  src/meetkai_mka1/models/listagentinventoryop.py:
+    id: 4b16e564be06
+    last_write_checksum: sha1:4e56d78d9b5f6b260281000151f6898ccf6dd57a
+    pristine_git_object: f34679f26598470df46678a604d97f00ca509a3f
   src/meetkai_mka1/models/listagentpermissionsop.py:
     id: f8b940f0764e
     last_write_checksum: sha1:4ad879fea6ac47ca38abe8e2b7fc3b94cc640abf
@@ -18656,4 +18684,32 @@ examples:
           application/json: {"error": {"message": "<value>"}}
         "503":
           application/json: {"error": {"message": "<value>"}}
+  listAgentInventory:
+    speakeasy-default-list-agent-inventory:
+      parameters:
+        query:
+          offset: 0
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [{"object": "agent.inventory_asset", "kind": "model", "asset_id": "<id>", "name": "<value>", "team_id": "<id>", "model": "Mercielago", "provider": "<value>", "source": "<value>", "activation_state": "<value>", "owner": "<value>", "card": null, "status": "active", "next_review_date": "2024-03-18", "review_state": "missing", "governance_updated_at": "2026-08-18T08:21:01.989Z"}], "total": 791979, "has_more": true, "counts": {"total": 126219, "missing": 528140, "overdue": 750130}}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
+  assignAgentInventoryGovernance:
+    speakeasy-default-assign-agent-inventory-governance:
+      requestBody:
+        application/json: {"kind": "model", "asset_id": "<id>", "owner": "<value>", "card": "<value>", "status": "draft", "next_review_date": "2024-08-27"}
+      responses:
+        "200":
+          application/json: {"object": "agent.inventory_asset", "kind": "agent", "asset_id": "<id>", "name": "<value>", "team_id": "<id>", "model": "Model X", "provider": "<value>", "source": "<value>", "activation_state": "<value>", "owner": "<value>", "card": "<value>", "status": "active", "next_review_date": "2024-11-09", "review_state": "current", "governance_updated_at": "2024-09-21T16:43:48.749Z"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "502":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.agents.list_agent_inventory()`: **Added**
+  * `sdk.agents.assign_agent_inventory_governance()`: **Added**

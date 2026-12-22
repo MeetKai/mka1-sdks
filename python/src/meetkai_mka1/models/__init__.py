@@ -369,6 +369,21 @@ if TYPE_CHECKING:
         AgentsFunctionToolDefinitionTypedDict,
     )
     from .agentsgrantablepermissionrole import AgentsGrantablePermissionRole
+    from .agentsinventoryasset import (
+        AgentsInventoryAsset,
+        AgentsInventoryAssetKind,
+        AgentsInventoryAssetObject,
+        AgentsInventoryAssetTypedDict,
+    )
+    from .agentsinventorylist import (
+        AgentsInventoryList,
+        AgentsInventoryListCounts,
+        AgentsInventoryListCountsTypedDict,
+        AgentsInventoryListObject,
+        AgentsInventoryListTypedDict,
+    )
+    from .agentsinventoryreviewstate import AgentsInventoryReviewState
+    from .agentsinventorystatus import AgentsInventoryStatus
     from .agentsopenapioperation import (
         AgentsOpenAPIOperation,
         AgentsOpenAPIOperationIn,
@@ -645,6 +660,15 @@ if TYPE_CHECKING:
     from .archivefeatureflagop import (
         ArchiveFeatureFlagRequest,
         ArchiveFeatureFlagRequestTypedDict,
+    )
+    from .assignagentinventorygovernanceop import (
+        AssignAgentInventoryGovernanceRequest,
+        AssignAgentInventoryGovernanceRequestTypedDict,
+    )
+    from .assignagentsinventorygovernancerequest import (
+        AssignAgentsInventoryGovernanceRequest,
+        AssignAgentsInventoryGovernanceRequestKind,
+        AssignAgentsInventoryGovernanceRequestTypedDict,
     )
     from .assignlabellingitemsmove import (
         AssignLabellingItemsMove,
@@ -4822,6 +4846,11 @@ if TYPE_CHECKING:
         ListAgentConnectorsOrder,
         ListAgentConnectorsRequest,
         ListAgentConnectorsRequestTypedDict,
+    )
+    from .listagentinventoryop import (
+        ListAgentInventoryKind,
+        ListAgentInventoryRequest,
+        ListAgentInventoryRequestTypedDict,
     )
     from .listagentpermissionsop import (
         ListAgentPermissionsRequest,
@@ -9705,6 +9734,17 @@ __all__ = [
     "AgentsFunctionToolDefinitionType",
     "AgentsFunctionToolDefinitionTypedDict",
     "AgentsGrantablePermissionRole",
+    "AgentsInventoryAsset",
+    "AgentsInventoryAssetKind",
+    "AgentsInventoryAssetObject",
+    "AgentsInventoryAssetTypedDict",
+    "AgentsInventoryList",
+    "AgentsInventoryListCounts",
+    "AgentsInventoryListCountsTypedDict",
+    "AgentsInventoryListObject",
+    "AgentsInventoryListTypedDict",
+    "AgentsInventoryReviewState",
+    "AgentsInventoryStatus",
     "AgentsOpenAPIOperation",
     "AgentsOpenAPIOperationIn",
     "AgentsOpenAPIOperationMethod",
@@ -9873,6 +9913,11 @@ __all__ = [
     "ApproveOwnerKeyRecoveryStatus",
     "ArchiveFeatureFlagRequest",
     "ArchiveFeatureFlagRequestTypedDict",
+    "AssignAgentInventoryGovernanceRequest",
+    "AssignAgentInventoryGovernanceRequestTypedDict",
+    "AssignAgentsInventoryGovernanceRequest",
+    "AssignAgentsInventoryGovernanceRequestKind",
+    "AssignAgentsInventoryGovernanceRequestTypedDict",
     "AssignLabellingItemsMove",
     "AssignLabellingItemsMoveTypedDict",
     "AssignLabellingItemsRequest",
@@ -13012,6 +13057,9 @@ __all__ = [
     "ListAgentConnectorsOrder",
     "ListAgentConnectorsRequest",
     "ListAgentConnectorsRequestTypedDict",
+    "ListAgentInventoryKind",
+    "ListAgentInventoryRequest",
+    "ListAgentInventoryRequestTypedDict",
     "ListAgentPermissionsRequest",
     "ListAgentPermissionsRequestTypedDict",
     "ListAgentRunsOrder",
@@ -16754,6 +16802,17 @@ _dynamic_imports: dict[str, str] = {
     "AgentsFunctionToolDefinitionType": ".agentsfunctiontooldefinition",
     "AgentsFunctionToolDefinitionTypedDict": ".agentsfunctiontooldefinition",
     "AgentsGrantablePermissionRole": ".agentsgrantablepermissionrole",
+    "AgentsInventoryAsset": ".agentsinventoryasset",
+    "AgentsInventoryAssetKind": ".agentsinventoryasset",
+    "AgentsInventoryAssetObject": ".agentsinventoryasset",
+    "AgentsInventoryAssetTypedDict": ".agentsinventoryasset",
+    "AgentsInventoryList": ".agentsinventorylist",
+    "AgentsInventoryListCounts": ".agentsinventorylist",
+    "AgentsInventoryListCountsTypedDict": ".agentsinventorylist",
+    "AgentsInventoryListObject": ".agentsinventorylist",
+    "AgentsInventoryListTypedDict": ".agentsinventorylist",
+    "AgentsInventoryReviewState": ".agentsinventoryreviewstate",
+    "AgentsInventoryStatus": ".agentsinventorystatus",
     "AgentsOpenAPIOperation": ".agentsopenapioperation",
     "AgentsOpenAPIOperationIn": ".agentsopenapioperation",
     "AgentsOpenAPIOperationMethod": ".agentsopenapioperation",
@@ -16959,6 +17018,11 @@ _dynamic_imports: dict[str, str] = {
     "AuthClusterApproveOwnerKeyRecoveryRequestTypedDict": ".approveownerkeyrecoveryop",
     "ArchiveFeatureFlagRequest": ".archivefeatureflagop",
     "ArchiveFeatureFlagRequestTypedDict": ".archivefeatureflagop",
+    "AssignAgentInventoryGovernanceRequest": ".assignagentinventorygovernanceop",
+    "AssignAgentInventoryGovernanceRequestTypedDict": ".assignagentinventorygovernanceop",
+    "AssignAgentsInventoryGovernanceRequest": ".assignagentsinventorygovernancerequest",
+    "AssignAgentsInventoryGovernanceRequestKind": ".assignagentsinventorygovernancerequest",
+    "AssignAgentsInventoryGovernanceRequestTypedDict": ".assignagentsinventorygovernancerequest",
     "AssignLabellingItemsMove": ".assignlabellingitemsmove",
     "AssignLabellingItemsMoveTypedDict": ".assignlabellingitemsmove",
     "AssignLabellingItemsRequestRequest": ".assignlabellingitemsop",
@@ -20084,6 +20148,9 @@ _dynamic_imports: dict[str, str] = {
     "ListAgentConnectorsOrder": ".listagentconnectorsop",
     "ListAgentConnectorsRequest": ".listagentconnectorsop",
     "ListAgentConnectorsRequestTypedDict": ".listagentconnectorsop",
+    "ListAgentInventoryKind": ".listagentinventoryop",
+    "ListAgentInventoryRequest": ".listagentinventoryop",
+    "ListAgentInventoryRequestTypedDict": ".listagentinventoryop",
     "ListAgentPermissionsRequest": ".listagentpermissionsop",
     "ListAgentPermissionsRequestTypedDict": ".listagentpermissionsop",
     "ListAgentRunsOrder": ".listagentrunsop",

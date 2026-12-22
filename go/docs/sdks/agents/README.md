@@ -25,6 +25,8 @@ Create and manage reusable agent definitions.
 * [ListOpenAPIToolSetPermissions](#listopenapitoolsetpermissions) - List who an OpenAPI tool set is shared with
 * [CreateOpenAPIToolSetPermission](#createopenapitoolsetpermission) - Share an OpenAPI tool set
 * [DeleteOpenAPIToolSetPermission](#deleteopenapitoolsetpermission) - Stop sharing an OpenAPI tool set with one person, end user or team
+* [ListAgentInventory](#listagentinventory) - List the organization's agents and models with their governance
+* [AssignAgentInventoryGovernance](#assignagentinventorygovernance) - Set the owner, card, status and next review date of an agent or model
 * [ListAgents](#listagents) - List agents
 * [CreateAgent](#createagent) - Create an agent
 * [GetAgent](#getagent) - Retrieve an agent
@@ -1138,6 +1140,123 @@ func main() {
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
 | apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## ListAgentInventory
+
+Lists every saved agent of the organization, across all teams, and every model in its catalogue, active or not. Each has an owner, a card, a status and a next review date, which are null until an admin assigns them. Requires an owner or admin of the organization. Service accounts and requests on behalf of an end user are refused. read:registry is needed unless kind is agent. Ordered by kind, then name. When the model catalogue cannot be read the request fails with 502 and the code model_catalogue_unavailable instead of leaving models out; kind=agent does not read the catalogue.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAgentInventory" method="get" path="/api/v1/agents/inventory" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListAgentInventory(ctx, operations.ListAgentInventoryRequest{})
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentsInventoryList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.ListAgentInventoryRequest](../../models/operations/listagentinventoryrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.ListAgentInventoryResponse](../../models/operations/listagentinventoryresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 403                | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## AssignAgentInventoryGovernance
+
+Replaces all four fields for one asset the organization has now. It does not change the agent's configuration, a model's activation, or what either may do. Requires an owner or admin of the organization. Service accounts and requests on behalf of an end user are refused. A model also needs read:registry and write:registry.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="assignAgentInventoryGovernance" method="post" path="/api/v1/agents/inventory" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"github.com/MeetKai/mka1-sdks/go/types"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.AssignAgentInventoryGovernance(ctx, components.AssignAgentsInventoryGovernanceRequest{
+        Kind: components.AssignAgentsInventoryGovernanceRequestKindAgent,
+        AssetID: "agt_1w3897ilny0oreii00",
+        Owner: "Research governance",
+        Card: "Summarizes policy documents for the policy team. A person reviews every summary.",
+        Status: components.AgentsInventoryStatusActive,
+        NextReviewDate: types.MustDateFromString("2027-02-01"),
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentsInventoryAsset != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                              | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                                  | :heavy_check_mark:                                                                                                     | The context to use for the request.                                                                                    |
+| `body`                                                                                                                 | [components.AssignAgentsInventoryGovernanceRequest](../../models/components/assignagentsinventorygovernancerequest.md) | :heavy_check_mark:                                                                                                     | N/A                                                                                                                    |
+| `xOnBehalfOf`                                                                                                          | `*string`                                                                                                              | :heavy_minus_sign:                                                                                                     | Optional external end-user identifier forwarded by the API gateway.                                                    |
+| `opts`                                                                                                                 | [][operations.Option](../../models/operations/option.md)                                                               | :heavy_minus_sign:                                                                                                     | The options for this request.                                                                                          |
+
+### Response
+
+**[*operations.AssignAgentInventoryGovernanceResponse](../../models/operations/assignagentinventorygovernanceresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 403, 404           | application/json        |
+| apierrors.ErrorEnvelope | 502                     | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## ListAgents

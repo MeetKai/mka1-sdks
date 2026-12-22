@@ -227,6 +227,8 @@ func main() {
 * [ListOpenAPIToolSetPermissions](docs/sdks/agents/README.md#listopenapitoolsetpermissions) - List who an OpenAPI tool set is shared with
 * [CreateOpenAPIToolSetPermission](docs/sdks/agents/README.md#createopenapitoolsetpermission) - Share an OpenAPI tool set
 * [DeleteOpenAPIToolSetPermission](docs/sdks/agents/README.md#deleteopenapitoolsetpermission) - Stop sharing an OpenAPI tool set with one person, end user or team
+* [ListAgentInventory](docs/sdks/agents/README.md#listagentinventory) - List the organization's agents and models with their governance
+* [AssignAgentInventoryGovernance](docs/sdks/agents/README.md#assignagentinventorygovernance) - Set the owner, card, status and next review date of an agent or model
 * [ListAgents](docs/sdks/agents/README.md#listagents) - List agents
 * [CreateAgent](docs/sdks/agents/README.md#createagent) - Create an agent
 * [GetAgent](docs/sdks/agents/README.md#getagent) - Retrieve an agent

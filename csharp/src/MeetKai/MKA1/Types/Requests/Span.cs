@@ -20,7 +20,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// A model invocation or a tool call.
         /// </summary>
         [JsonProperty("kind")]
-        public Kind Kind { get; set; } = default!;
+        public GetRequestTraceKind Kind { get; set; } = default!;
 
         /// <summary>
         /// Model that served the invocation, or the tool's name.

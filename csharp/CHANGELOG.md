@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.32.11 — 2026-12-22
+### Other changes
+* `Sdk.Agents.ListAgentInventory()`: Added
+* `Sdk.Agents.AssignAgentInventoryGovernance()`: Added
+
 ## v0.32.10 — 2026-12-22
 No SDK method changes.
 

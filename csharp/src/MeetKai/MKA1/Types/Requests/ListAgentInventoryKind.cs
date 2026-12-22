@@ -14,24 +14,24 @@ namespace MeetKai.MKA1.Types.Requests
     using System;
 
     /// <summary>
-    /// A model invocation or a tool call.
+    /// Only agents, or only models.
     /// </summary>
-    public enum Kind
+    public enum ListAgentInventoryKind
     {
+        [JsonProperty("agent")] Agent,
         [JsonProperty("model")] Model,
-        [JsonProperty("tool")] Tool,
     }
 
-    public static class KindExtension
+    public static class ListAgentInventoryKindExtension
     {
-        public static string Value(this Kind value)
+        public static string Value(this ListAgentInventoryKind value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static Kind ToEnum(this string value)
+        public static ListAgentInventoryKind ToEnum(this string value)
         {
-            foreach (var field in typeof(Kind).GetFields())
+            foreach (var field in typeof(ListAgentInventoryKind).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -44,14 +44,14 @@ namespace MeetKai.MKA1.Types.Requests
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is Kind)
+                    if (enumVal is ListAgentInventoryKind)
                     {
-                        return (Kind)enumVal;
+                        return (ListAgentInventoryKind)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum Kind");
+            throw new Exception($"Unknown value {value} for enum ListAgentInventoryKind");
         }
     }
 }

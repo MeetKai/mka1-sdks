@@ -134,28 +134,28 @@ func (g *Gateway) GetUpstreamLatencyMs() *float64 {
 	return g.UpstreamLatencyMs
 }
 
-// Kind - A model invocation or a tool call
-type Kind string
+// GetRequestTraceKind - A model invocation or a tool call
+type GetRequestTraceKind string
 
 const (
-	KindModel Kind = "model"
-	KindTool  Kind = "tool"
+	GetRequestTraceKindModel GetRequestTraceKind = "model"
+	GetRequestTraceKindTool  GetRequestTraceKind = "tool"
 )
 
-func (e Kind) ToPointer() *Kind {
+func (e GetRequestTraceKind) ToPointer() *GetRequestTraceKind {
 	return &e
 }
 
-// KindValues returns every known Kind value in schema order.
-func KindValues() []Kind {
-	return []Kind{
-		KindModel,
-		KindTool,
+// GetRequestTraceKindValues returns every known GetRequestTraceKind value in schema order.
+func GetRequestTraceKindValues() []GetRequestTraceKind {
+	return []GetRequestTraceKind{
+		GetRequestTraceKindModel,
+		GetRequestTraceKindTool,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Kind) IsExact() bool {
+func (e *GetRequestTraceKind) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "model", "tool":
@@ -167,7 +167,7 @@ func (e *Kind) IsExact() bool {
 
 type Span struct {
 	// A model invocation or a tool call
-	Kind Kind `json:"kind"`
+	Kind GetRequestTraceKind `json:"kind"`
 	// Model that served the invocation, or the tool's name
 	Name *string `json:"name"`
 	// Tool call ID; null for model invocations
@@ -194,9 +194,9 @@ func (s *Span) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (s *Span) GetKind() Kind {
+func (s *Span) GetKind() GetRequestTraceKind {
 	if s == nil {
-		return Kind("")
+		return GetRequestTraceKind("")
 	}
 	return s.Kind
 }
