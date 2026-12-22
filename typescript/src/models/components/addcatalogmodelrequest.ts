@@ -313,6 +313,12 @@ export const Weights = {
 } as const;
 export type Weights = ClosedEnum<typeof Weights>;
 
+export const HostingType = {
+  SelfHosted: "self_hosted",
+  ExternalApi: "external_api",
+} as const;
+export type HostingType = ClosedEnum<typeof HostingType>;
+
 export type ModelCard = {
   /**
    * Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
@@ -327,6 +333,7 @@ export type ModelCard = {
   parameterCount?: number | undefined;
   activeParameterCount?: number | undefined;
   releaseDate?: RFCDate | undefined;
+  hostingType?: HostingType | undefined;
   servingLocations?: Array<string> | undefined;
 };
 
@@ -2177,6 +2184,13 @@ export const Weights$outboundSchema: z.ZodNativeEnum<typeof Weights> =
   Weights$inboundSchema;
 
 /** @internal */
+export const HostingType$inboundSchema: z.ZodNativeEnum<typeof HostingType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(HostingType));
+/** @internal */
+export const HostingType$outboundSchema: z.ZodNativeEnum<typeof HostingType> =
+  HostingType$inboundSchema;
+
+/** @internal */
 export const ModelCard$inboundSchema: z.ZodType<
   ModelCard,
   z.ZodTypeDef,
@@ -2193,6 +2207,7 @@ export const ModelCard$inboundSchema: z.ZodType<
     parameterCount: z.number().int().optional(),
     activeParameterCount: z.number().int().optional(),
     releaseDate: z.string().transform(v => new RFCDate(v)).optional(),
+    hostingType: HostingType$inboundSchema.optional(),
     servingLocations: z.array(z.string()).optional(),
   })
 );
@@ -2208,6 +2223,7 @@ export type ModelCard$Outbound = {
   parameterCount?: number | undefined;
   activeParameterCount?: number | undefined;
   releaseDate?: string | undefined;
+  hostingType?: string | undefined;
   servingLocations?: Array<string> | undefined;
 };
 
@@ -2228,6 +2244,7 @@ export const ModelCard$outboundSchema: z.ZodType<
     parameterCount: z.number().int().optional(),
     activeParameterCount: z.number().int().optional(),
     releaseDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    hostingType: HostingType$outboundSchema.optional(),
     servingLocations: z.array(z.string()).optional(),
   })
 );

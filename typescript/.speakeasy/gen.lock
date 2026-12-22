@@ -1,26 +1,26 @@
 lockVersion: 2.0.0
 id: 56b0ed9a-4399-4fa7-a57a-15cae07b6dc4
 management:
-  docChecksum: 674d5c6e82e7fc74b8dd775c4ff9bc52
+  docChecksum: 1d42e9940ccdddb8d5b7708afb8e6d01
   docVersion: 1.1.0
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
-  releaseVersion: 0.74.1
-  configChecksum: 8e5be5e8a04777293b0c2d94c4dd0cea
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.74.2
+  configChecksum: b3093c1ecbb6347c65780724f1262e92
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: typescript
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 2fd0a983-2c5c-4f3b-9c55-1c028ae95e61
-  pristine_commit_hash: 14836c6e5c88a2e2fe27845bdc85b623c489e669
-  pristine_tree_hash: fe988d42dd750449cc5703c8a20445dbef7b9ad0
+  generation_id: 2f3251c0-9204-4434-b027-cc12a0b6bd3c
+  pristine_commit_hash: 5b9d36d4a87f07606136e6c3561224152c96820e
+  pristine_tree_hash: 08731a00baa064d08eb4a4e8ab10adbb9dbcf0dc
 features:
   typescript:
     acceptHeaders: 2.81.2
     additionalDependencies: 0.1.0
     additionalProperties: 0.1.4
     constsAndDefaults: 0.1.14
-    core: 3.31.15
+    core: 3.31.16
     defaultEnabledRetries: 0.1.0
     deprecations: 2.81.1
     downloadStreams: 0.1.1
@@ -92,12 +92,12 @@ trackedFiles:
     pristine_git_object: 36f4a7403d213e61658c181b38812c6c4c9ff53f
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:e8f2281e36c4b25a85cbec81674cb55fb9cc6bac
-    pristine_git_object: c28a9d008b432701164245fd88bb28020961cc81
+    last_write_checksum: sha1:8b4fb7122694e0e2dc451bca6174c26145b7a2a1
+    pristine_git_object: eaede78dded456c570db058bf520240433dae921
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:ce5f63327d839c19c122dbe485124c48cffd7ddb
-    pristine_git_object: e927dabf1cfe75cb182d73ca8c8dae447ef0bb74
+    last_write_checksum: sha1:e2a3fb9876e3e313ec305b35ac845d1963c66678
+    pristine_git_object: 81ad3e245278b86696f3a9f87517f0b93c8aa5fd
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:ce840032c45608f5f4022b32bcce32cb69c5ed26
@@ -3044,8 +3044,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:a115731b61f23a1bd060dbc2066dfad0744aef6e
-    pristine_git_object: d64291401daca62e9ada9cbaf556078eb6f1b18b
+    last_write_checksum: sha1:25c41f499eba6839a2ec9fa997a0c853eca31370
+    pristine_git_object: 2f78495989c56e7b03b7db06890fd0f73ef0d7eb
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -3120,8 +3120,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:296c303fcbdfdf378a6a36f4d0ac2c736f7a86fb
-    pristine_git_object: cad4793c1f625374f750b8e5375de1f282e504b7
+    last_write_checksum: sha1:4990f6080a615db8a5225c0b040ae5f3a1fb13ce
+    pristine_git_object: 75727633b20beb4af00277b6d75cc362c0c2609b
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:b4889e092aa0b816cfe9aa2e534e3f7ed22053ec
@@ -3136,8 +3136,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:c3a2ad8393a2d66153a2509ffd92db93c4a58f34
-    pristine_git_object: 50651ada33d9bb3cbad576e35a008e42ee6d3e75
+    last_write_checksum: sha1:72ad76d62e6569a92a6c5164ee2cc78164a7263c
+    pristine_git_object: 18f1572fbc8583f945060c1ee7d6ecb4010e021b
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -5836,8 +5836,8 @@ trackedFiles:
     pristine_git_object: 7d7799a8f07fa5039029f58af78f5e0b98dcb182
   src/models/components/addcatalogmodelrequest.ts:
     id: 84d71bffd1fe
-    last_write_checksum: sha1:0cf3b2a9a3f3ce8c643240cf0748879ea301df8b
-    pristine_git_object: 956c953607faf2d4e607773371b7a9c0e61f2540
+    last_write_checksum: sha1:7c72d0864a971031deec181660aa12d7f0211e51
+    pristine_git_object: 1d59d08f07bc0538f6fc6263a7009130b8e2c740
   src/models/components/agent.ts:
     id: 36834e0e0bfa
     last_write_checksum: sha1:f7efffed8599c8277160534f51a7925acf2edb2b
@@ -9936,8 +9936,8 @@ trackedFiles:
     pristine_git_object: 44d337ad35cc8d37f9ddf126c4e93f98a7cd4350
   src/models/components/updatecatalogmodelrequest.ts:
     id: 67f29978dd79
-    last_write_checksum: sha1:9b977691d3e4258fd3a7b787bdad7a22446cd667
-    pristine_git_object: 3108a385ffcbc23a93833a455afecbf93af2c606
+    last_write_checksum: sha1:f0b650d3f0994486de64c57ac8c28635eaee7096
+    pristine_git_object: 8a37a6352162070201f4fecb177ab02b698f6aa0
   src/models/components/updateclusterdefaultguardrailsorgrequest.ts:
     id: 563b976d126e
     last_write_checksum: sha1:c54f4c68958158dbf0e9fba3744b9e51170c08c2
@@ -12060,8 +12060,8 @@ trackedFiles:
     pristine_git_object: 8e39b9379604dcea476b7ed820aad8b52bf073df
   src/models/operations/getmodel.ts:
     id: 2ffcb8988513
-    last_write_checksum: sha1:8e63b1b08297fa4975e938c869944b4a947fd3f8
-    pristine_git_object: 1e8322b099d185de64824229d26885c2a14cde39
+    last_write_checksum: sha1:0d3d7b9f85f2d9d6579ee28888be75d46da33965
+    pristine_git_object: 33e5dd1fd52e7e1f6ca25fef7ada9d99bd2ed1e6
   src/models/operations/getmodelquota.ts:
     id: e6d0cb2d3966
     last_write_checksum: sha1:de7ffc7f3c6e645d389af177d4bc8416561dac8b
@@ -12672,8 +12672,8 @@ trackedFiles:
     pristine_git_object: 9ebc845e02cd5327b33b93856461d7ebc0518b83
   src/models/operations/listmodels.ts:
     id: b9dda0bec745
-    last_write_checksum: sha1:190d91d29947746548ad226f41e753416370810f
-    pristine_git_object: 2e6261c0d2275395dbe6a8824f5057679ad13a6b
+    last_write_checksum: sha1:30a0b048f114b87baa8402caff261eb3568498e3
+    pristine_git_object: b7c3b7111d10496c9c0b067d0b0da5d39b4dc72a
   src/models/operations/listopenapitoolsets.ts:
     id: a9f15f4c2baa
     last_write_checksum: sha1:a322df011aa5efff07f8985813bd66521e424b6a
@@ -21400,7 +21400,7 @@ examples:
     speakeasy-default-list-models:
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "object": "model", "created": 78729, "owned_by": "<value>", "model_type": "images", "input_modalities": ["<value 1>", "<value 2>"], "output_modalities": [], "context_window": 78729, "max_image_resolution": {"width": 506178, "height": 600377}, "min_image_resolution": {"width": 119843, "height": 191400}, "embedding_dimension_range": null, "parameter_count": 78729, "active_parameter_count": 506178, "release_date": "2026-04-25", "serving_locations": [], "developer": "<value>", "base_model": null, "weights": "closed", "license": "<value>", "languages": [], "tts": {"default_voice": {}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "active", "deprecated_at": null, "retires_at": "2024-03-23", "successor": "<value>"}, "capabilities": {"supports_temperature": false, "supports_top_p": true, "supports_reasoning": false, "supports_reasoning_effort": false, "supports_structured_outputs": null}, "alias": {"served_model_id": "<id>"}}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "object": "model", "created": 78729, "owned_by": "<value>", "model_type": "images", "input_modalities": ["<value 1>", "<value 2>"], "output_modalities": [], "context_window": 78729, "max_image_resolution": {"width": 506178, "height": 600377}, "min_image_resolution": {"width": 119843, "height": 191400}, "embedding_dimension_range": null, "parameter_count": 78729, "active_parameter_count": 506178, "release_date": "2026-04-25", "hosting_type": "self_hosted", "serving_locations": [], "developer": "<value>", "base_model": null, "weights": "closed", "license": "<value>", "languages": [], "tts": {"default_voice": {}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "active", "deprecated_at": null, "retires_at": "2024-03-23", "successor": "<value>"}, "capabilities": {"supports_temperature": false, "supports_top_p": true, "supports_reasoning": false, "supports_reasoning_effort": false, "supports_structured_outputs": null}, "alias": {"served_model_id": "<id>"}}]}
   getModel:
     speakeasy-default-get-model:
       parameters:
@@ -21408,7 +21408,7 @@ examples:
           model_id: "<id>"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "model", "created": 338671, "owned_by": "<value>", "model_type": "embeddings", "input_modalities": ["<value 1>"], "output_modalities": ["<value 1>", "<value 2>"], "context_window": 606114, "max_image_resolution": {"width": 578843, "height": 732683}, "min_image_resolution": {"width": 228439, "height": 438258}, "embedding_dimension_range": {"min": 93419, "max": 999451, "default": 122984}, "parameter_count": 606114, "active_parameter_count": 578843, "release_date": "2026-11-23", "serving_locations": ["<value 1>", "<value 2>"], "developer": "<value>", "base_model": "<value>", "weights": "closed", "license": "<value>", "languages": [], "tts": {"default_voice": {"key": "<value>", "key1": "<value>"}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "deprecated", "deprecated_at": null, "retires_at": "2024-05-14", "successor": "<value>"}, "capabilities": {"supports_temperature": true, "supports_top_p": false, "supports_reasoning": true, "supports_reasoning_effort": true, "supports_structured_outputs": true}, "alias": {"served_model_id": "<id>"}}
+          application/json: {"id": "<id>", "object": "model", "created": 338671, "owned_by": "<value>", "model_type": "embeddings", "input_modalities": ["<value 1>"], "output_modalities": ["<value 1>", "<value 2>"], "context_window": 606114, "max_image_resolution": {"width": 578843, "height": 732683}, "min_image_resolution": {"width": 228439, "height": 438258}, "embedding_dimension_range": {"min": 93419, "max": 999451, "default": 122984}, "parameter_count": 606114, "active_parameter_count": 578843, "release_date": "2026-11-23", "hosting_type": "external_api", "serving_locations": ["<value 1>", "<value 2>"], "developer": "<value>", "base_model": "<value>", "weights": "closed", "license": "<value>", "languages": [], "tts": {"default_voice": {"key": "<value>", "key1": "<value>"}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "deprecated", "deprecated_at": null, "retires_at": "2024-05-14", "successor": "<value>"}, "capabilities": {"supports_temperature": true, "supports_top_p": false, "supports_reasoning": true, "supports_reasoning_effort": true, "supports_structured_outputs": true}, "alias": {"served_model_id": "<id>"}}
   livekitToken:
     speakeasy-default-livekit-token:
       requestBody:
@@ -30518,12 +30518,7 @@ examples:
           application/json: {}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `sdk.sandbox.create()`:  `response.session` **Changed**
-  * `sdk.sandbox.list()`:  `response.[]` **Changed**
-  * `sdk.sandbox.get()`:  `response` **Changed**
-  * `sdk.sandbox.terminate()`:  `response.session` **Changed**
+releaseNotes: "## Typescript SDK Changes:\n* `sdk.llm.models.list()`:  `response.data[].hostingType` **Added**\n* `sdk.llm.models.get()`:  `response.hostingType` **Added**\n* `sdk.llm.models.addCatalogEntry()`: \n  *  `request.modelCard.hostingType` **Added**\n* `sdk.llm.models.updateCatalogEntry()`: \n  *  `request.modelCard.hostingType` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

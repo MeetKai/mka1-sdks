@@ -343,6 +343,12 @@ export const ModelCardWeights = {
 } as const;
 export type ModelCardWeights = ClosedEnum<typeof ModelCardWeights>;
 
+export const ModelCardHostingType = {
+  SelfHosted: "self_hosted",
+  ExternalApi: "external_api",
+} as const;
+export type ModelCardHostingType = ClosedEnum<typeof ModelCardHostingType>;
+
 export type UpdateCatalogModelRequestModelCard = {
   /**
    * Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
@@ -357,6 +363,7 @@ export type UpdateCatalogModelRequestModelCard = {
   parameterCount?: number | undefined;
   activeParameterCount?: number | undefined;
   releaseDate?: RFCDate | undefined;
+  hostingType?: ModelCardHostingType | undefined;
   servingLocations?: Array<string> | undefined;
 };
 
@@ -2544,6 +2551,15 @@ export const ModelCardWeights$outboundSchema: z.ZodNativeEnum<
 > = ModelCardWeights$inboundSchema;
 
 /** @internal */
+export const ModelCardHostingType$inboundSchema: z.ZodNativeEnum<
+  typeof ModelCardHostingType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ModelCardHostingType));
+/** @internal */
+export const ModelCardHostingType$outboundSchema: z.ZodNativeEnum<
+  typeof ModelCardHostingType
+> = ModelCardHostingType$inboundSchema;
+
+/** @internal */
 export const UpdateCatalogModelRequestModelCard$inboundSchema: z.ZodType<
   UpdateCatalogModelRequestModelCard,
   z.ZodTypeDef,
@@ -2560,6 +2576,7 @@ export const UpdateCatalogModelRequestModelCard$inboundSchema: z.ZodType<
     parameterCount: z.number().int().optional(),
     activeParameterCount: z.number().int().optional(),
     releaseDate: z.string().transform(v => new RFCDate(v)).optional(),
+    hostingType: ModelCardHostingType$inboundSchema.optional(),
     servingLocations: z.array(z.string()).optional(),
   })
 );
@@ -2575,6 +2592,7 @@ export type UpdateCatalogModelRequestModelCard$Outbound = {
   parameterCount?: number | undefined;
   activeParameterCount?: number | undefined;
   releaseDate?: string | undefined;
+  hostingType?: string | undefined;
   servingLocations?: Array<string> | undefined;
 };
 
@@ -2595,6 +2613,7 @@ export const UpdateCatalogModelRequestModelCard$outboundSchema: z.ZodType<
     parameterCount: z.number().int().optional(),
     activeParameterCount: z.number().int().optional(),
     releaseDate: z.instanceof(RFCDate).transform(v => v.toString()).optional(),
+    hostingType: ModelCardHostingType$outboundSchema.optional(),
     servingLocations: z.array(z.string()).optional(),
   })
 );

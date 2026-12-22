@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.74.2 — 2026-12-22
+### Other changes
+* `sdk.llm.models.list()`: `response.data[].hostingType` Added
+* `sdk.llm.models.get()`: `response.hostingType` Added
+* `sdk.llm.models.addCatalogEntry()`: `request.modelCard.hostingType` Added
+* `sdk.llm.models.updateCatalogEntry()`: `request.modelCard.hostingType` Added
+
 ## v0.74.1 — 2026-12-22
 ### Other changes
 * `sdk.sandbox.create()`: `response.session` Changed

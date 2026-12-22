@@ -66,6 +66,12 @@ export type EmbeddingDimensionRange = {
   default: number;
 };
 
+export const HostingType = {
+  SelfHosted: "self_hosted",
+  ExternalApi: "external_api",
+} as const;
+export type HostingType = ClosedEnum<typeof HostingType>;
+
 export const Weights = {
   Open: "open",
   Closed: "closed",
@@ -196,6 +202,10 @@ export type GetModelResponseBody = {
    * Public release date of the model as an ISO calendar date (YYYY-MM-DD), mirroring the registry's `modelCard.releaseDate`. Null when unrecorded.
    */
   releaseDate: RFCDate | null;
+  /**
+   * Who runs the model, mirroring the registry's `modelCard.hostingType`: `self_hosted` on infrastructure the platform operator controls, or `external_api` when requests are forwarded to a third party's API. Declared by the operator, not verified by the gateway. Null when the registry does not declare it; do not read null as either value.
+   */
+  hostingType: HostingType | null;
   /**
    * Where the model may be served from, as the registry declares it (e.g. ["aws:us-west-2"]): short opaque labels, not a guarantee for any one request. A request's own location, when the serving upstream reports it, is on the response object as resolved_serving_location. Null when the registry declares none, which is the case for externally hosted models.
    */
@@ -447,6 +457,13 @@ export function embeddingDimensionRangeFromJSON(
     `Failed to parse 'EmbeddingDimensionRange' from JSON`,
   );
 }
+
+/** @internal */
+export const HostingType$inboundSchema: z.ZodNativeEnum<typeof HostingType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(HostingType));
+/** @internal */
+export const HostingType$outboundSchema: z.ZodNativeEnum<typeof HostingType> =
+  HostingType$inboundSchema;
 
 /** @internal */
 export const Weights$inboundSchema: z.ZodNativeEnum<typeof Weights> =
@@ -748,6 +765,7 @@ export const GetModelResponseBody$inboundSchema: z.ZodType<
     parameter_count: z.nullable(z.number().int()),
     active_parameter_count: z.nullable(z.number().int()),
     release_date: z.nullable(z.string().transform(v => new RFCDate(v))),
+    hosting_type: z.nullable(HostingType$inboundSchema),
     serving_locations: z.nullable(z.array(z.string())),
     developer: z.nullable(z.string()),
     base_model: z.nullable(z.string()),
@@ -773,6 +791,7 @@ export const GetModelResponseBody$inboundSchema: z.ZodType<
       "parameter_count": "parameterCount",
       "active_parameter_count": "activeParameterCount",
       "release_date": "releaseDate",
+      "hosting_type": "hostingType",
       "serving_locations": "servingLocations",
       "base_model": "baseModel",
     });
@@ -794,6 +813,7 @@ export type GetModelResponseBody$Outbound = {
   parameter_count: number | null;
   active_parameter_count: number | null;
   release_date: string | null;
+  hosting_type: string | null;
   serving_locations: Array<string> | null;
   developer: string | null;
   base_model: string | null;
@@ -835,6 +855,7 @@ export const GetModelResponseBody$outboundSchema: z.ZodType<
     parameterCount: z.nullable(z.number().int()),
     activeParameterCount: z.nullable(z.number().int()),
     releaseDate: z.nullable(z.instanceof(RFCDate).transform(v => v.toString())),
+    hostingType: z.nullable(HostingType$outboundSchema),
     servingLocations: z.nullable(z.array(z.string())),
     developer: z.nullable(z.string()),
     baseModel: z.nullable(z.string()),
@@ -860,6 +881,7 @@ export const GetModelResponseBody$outboundSchema: z.ZodType<
       parameterCount: "parameter_count",
       activeParameterCount: "active_parameter_count",
       releaseDate: "release_date",
+      hostingType: "hosting_type",
       servingLocations: "serving_locations",
       baseModel: "base_model",
     });
