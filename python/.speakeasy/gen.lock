@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 688a66561eab8d3540ce6990e589f7d4
+  docChecksum: 3aa33b3508077e28dd3283a7db94e005
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.30.8
-  configChecksum: f3ea22363271b642594d4bef4d47afae
+  releaseVersion: 0.30.9
+  configChecksum: c52feedc4408f2ccc8b44343d2099b5a
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 019c047e-f69e-4822-bcca-3523fee728c7
-  pristine_commit_hash: 8552575eb2922903a799a3429550675688c0eec3
-  pristine_tree_hash: 805130462575b402e3157b60d67526e95b4d59cf
+  generation_id: 5a45936c-0297-42f7-9bf0-203392e6cd83
+  pristine_commit_hash: 52c4bad04ecd1d3a1b36b3c82009f4d0d51b9ba6
+  pristine_tree_hash: 99cb120f3e16de9584c34e8c6cd72441ded99ffd
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:0fc02065f75ac0f5f5694594c8ad93929ea63dae
-    pristine_git_object: 87eacdd8700ac97603e792a1cf0061f66802ec06
+    last_write_checksum: sha1:fea22383b34550d6157f5448795746d703887506
+    pristine_git_object: 349c444a1f3cf2c1e3a718f05a45fbc5ef3045a2
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:91d1fefdd7245f8d7bec450879d5239f19b57d2e
-    pristine_git_object: 830e7553fe4400c9d7bcf04dfa8208b601a889b7
+    last_write_checksum: sha1:2139c1355335ef90d67bd41bf120354772bf002a
+    pristine_git_object: 49d192a203bd65d0d0386972463de602664c9829
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -118,8 +118,8 @@ trackedFiles:
     pristine_git_object: f7fbe9b81b8aba8dd50a6a0470bd3d7e9f521863
   src/meetkai_mka1/agents.py:
     id: e8a0b7197605
-    last_write_checksum: sha1:51036a1229f1b7414d9dbdbea156f147c328b396
-    pristine_git_object: 0ab825b5f0fda93413d6b5724c8fb9899ff20761
+    last_write_checksum: sha1:acdab8d04251407e2e98bcc065f7871a530e6d42
+    pristine_git_object: 01596c1f3ff9f36440446cf546297bbf2eb8f22c
   src/meetkai_mka1/analytics.py:
     id: 26dddedd9251
     last_write_checksum: sha1:bd29af8ce1e8d3bc50b22a908ea4f0fe62f493ec
@@ -894,8 +894,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:1277d64de72ba6f7192232a942e77cffecc3a0be
-    pristine_git_object: ecb3d0b33d5945631ac3329c5ee27428c317458d
+    last_write_checksum: sha1:d54149626abac48fba66665b72e1351c95e2a877
+    pristine_git_object: fb660933b13a62ac9835683b3a3b00bce5912437
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -1012,6 +1012,18 @@ trackedFiles:
     id: 6400842b96e5
     last_write_checksum: sha1:3cce556f784db3d3ae7d7f478033d1baee232521
     pristine_git_object: e597e549e8d9d7b7574d40bd78c9325ca585c4c7
+  src/meetkai_mka1/models/agentpermission.py:
+    id: f2d4516c3611
+    last_write_checksum: sha1:3e0e62fab8d43713c12ead032971e671fe3faab9
+    pristine_git_object: bc873e07493399382ff5f495a10e9106fa2b735e
+  src/meetkai_mka1/models/agentpermissiondeleted.py:
+    id: a7f9f5576693
+    last_write_checksum: sha1:6ef16c0c912918f42f64d494567f68fc4a4f56a2
+    pristine_git_object: 07c89690a446d3d1656363ff7f446610dc9a59ae
+  src/meetkai_mka1/models/agentpermissionlist.py:
+    id: 1c7e88504096
+    last_write_checksum: sha1:ecf55f8d63fe0f03964179779114f63ac87a8720
+    pristine_git_object: 2b2ead8a60f7903258de05129ebc5a5786ab21bf
   src/meetkai_mka1/models/agentreasoningconfiguration.py:
     id: 4762326bec3d
     last_write_checksum: sha1:70c94c72d1240cb3b8288a717a15c67452531a05
@@ -1060,6 +1072,10 @@ trackedFiles:
     id: d37fd18252c5
     last_write_checksum: sha1:4ec1208d92a744ac62e4ee729386006f93f7291d
     pristine_git_object: fdfbf03fc01cf72d711c0300d66d441bb1475e6f
+  src/meetkai_mka1/models/agentsgrantablepermissionrole.py:
+    id: 3dbb2498cb33
+    last_write_checksum: sha1:e9f12da54b0d621c2117ccddc0d53775988b970c
+    pristine_git_object: f28afb9292c1013cc427a1921a3435232226a6ba
   src/meetkai_mka1/models/agentsopenapioperation.py:
     id: ed35a434f507
     last_write_checksum: sha1:8b01edfcc2bafb769af2bb39196a0cf572614da7
@@ -1068,10 +1084,18 @@ trackedFiles:
     id: 1b8d6ce8580a
     last_write_checksum: sha1:dc5e059db6709ad02d4283fac9a3698f4f05f74f
     pristine_git_object: cb7ca25ad8e80189226178d0b8dc30853cf12324
+  src/meetkai_mka1/models/agentspermissiongranteetype.py:
+    id: 544bd55234cb
+    last_write_checksum: sha1:78213872d63dc946a04bec0a309b23e7bdaa1aa1
+    pristine_git_object: 37bea8b8ef42cb6291260904c44ddf668be54dc9
   src/meetkai_mka1/models/agentssandboxsessionscope.py:
     id: bfa4aa88f0f8
     last_write_checksum: sha1:9cc959e924e281c8a731712ae1c67da6c49b152e
     pristine_git_object: 3ecc96a116f35ed2210e7aa42c1513bf2f2ac14b
+  src/meetkai_mka1/models/agentssharepermissionrequest.py:
+    id: 5d0128d62639
+    last_write_checksum: sha1:752fe6381d835c53cca8691d82252baa59dcb711
+    pristine_git_object: 6c0c0e86b376e48f3c4b0302d46df8cbcc319c73
   src/meetkai_mka1/models/agentsshellsessionscope.py:
     id: 00371c8784ff
     last_write_checksum: sha1:3f16e535069f27213291307299e2bc791c9977df
@@ -2160,6 +2184,10 @@ trackedFiles:
     id: 707621f86855
     last_write_checksum: sha1:9163dd8d6116076d8ab384c7371d1d1422741fe2
     pristine_git_object: a46981aece3660e6563d9bc12ac235287aa9cac8
+  src/meetkai_mka1/models/createagentpermissionop.py:
+    id: ce816c00a153
+    last_write_checksum: sha1:cb80b5b17ba3febc89063a9c49609ef3fd1dfa5a
+    pristine_git_object: 5cdbfb4201e2e4bd5d9a7b3975dc3840d92d65a3
   src/meetkai_mka1/models/createagentrequest.py:
     id: a7819a967f33
     last_write_checksum: sha1:77bbcf3481c4c5e1ce815b2a8ed18b6ecf9ff8a0
@@ -2336,6 +2364,10 @@ trackedFiles:
     id: 1bdf5ff019c2
     last_write_checksum: sha1:eefca135a74899a26a1cb5b9aa4e1d8c820df961
     pristine_git_object: b5274a1258079032d977907e4994c614cd7f903d
+  src/meetkai_mka1/models/createfunctiontoolpermissionop.py:
+    id: 143cf4405e73
+    last_write_checksum: sha1:c78f0cb4b606ab3d2c1e61144d9c7cdc43dc9e87
+    pristine_git_object: 242a3e87a54c6ce7dccbe14f2406ac147e3dcedd
   src/meetkai_mka1/models/creategeneration.py:
     id: b6319e7d891b
     last_write_checksum: sha1:bdef0350ec950807c9daf363a5d3fc3203e3ea9d
@@ -2412,6 +2444,10 @@ trackedFiles:
     id: 79a4b5fbb067
     last_write_checksum: sha1:e9ce60b842737f98caca2386b33c8c6848769d98
     pristine_git_object: dc62089cb0b521d930b11f52fce76d7db80850c6
+  src/meetkai_mka1/models/createopenapitoolsetpermissionop.py:
+    id: 70a12665499f
+    last_write_checksum: sha1:68a250bec755836b8fee76b36400e6ab5621f9d7
+    pristine_git_object: 72814492c0311ff5de9e7ff517e328b2082c311c
   src/meetkai_mka1/models/createorganizationbillingportalop.py:
     id: 30cffc15400f
     last_write_checksum: sha1:6e574006e4fb498f14fec2ef7ae4441558eb9cf5
@@ -2704,6 +2740,10 @@ trackedFiles:
     id: a630677e2d3f
     last_write_checksum: sha1:29941aa223d64a32c2dcc4c3ff89488ef28879dd
     pristine_git_object: 2062f30685f4084e5162377efb32c2e88e5301b4
+  src/meetkai_mka1/models/deleteagentpermissionop.py:
+    id: 7b84614efb0c
+    last_write_checksum: sha1:5d69312954e972b9e690a2ca364129d3546fc749
+    pristine_git_object: e59e8d93afa5efc6673fff7ba3b42831772ab911
   src/meetkai_mka1/models/deleteagentscheduleop.py:
     id: adf646103755
     last_write_checksum: sha1:bceb58e24e56a1a7aedf0ee27b75cb8261055a85
@@ -2808,6 +2848,10 @@ trackedFiles:
     id: 54d00e07be37
     last_write_checksum: sha1:a185c29cb5c324db20cf5e2c26ea3c05dc8cf956
     pristine_git_object: 8c58034d6cca49c9744b033d3175e322e8608aa5
+  src/meetkai_mka1/models/deletefunctiontoolpermissionop.py:
+    id: 7f9f6d4c99e3
+    last_write_checksum: sha1:86200ba110883a6222bdb1f4ecc2dfbffd23e0d5
+    pristine_git_object: 6dcf047933af51fdd4abccbf58f37d871cbf3d38
   src/meetkai_mka1/models/deletegroupop.py:
     id: d70f486a6242
     last_write_checksum: sha1:b8498d795af3701b7e849077113da12155cbfceb
@@ -2864,6 +2908,10 @@ trackedFiles:
     id: 9c697629f40b
     last_write_checksum: sha1:219c03feb521c87471436e483c62c5a20f0de3be
     pristine_git_object: 7394948d46cf70c99ad0470076f6847460828d8b
+  src/meetkai_mka1/models/deleteopenapitoolsetpermissionop.py:
+    id: 931293d7e2f9
+    last_write_checksum: sha1:c98af69af7c23fb07d03ccf300cfc520c02a63d6
+    pristine_git_object: 0d2836575c5dcf5a2f34165696b2113d5d8edaf5
   src/meetkai_mka1/models/deleteorgappop.py:
     id: 884a907f9a52
     last_write_checksum: sha1:51708ff0bdcad48eb76fba209856a22f07d8af19
@@ -3704,6 +3752,18 @@ trackedFiles:
     id: 8a6f1f034aa7
     last_write_checksum: sha1:9fcd7ab8cf24b02e94456fcbf890df3cb1d6948f
     pristine_git_object: 5d0410197fd0f6d3cd274cdc0249bc54666aa182
+  src/meetkai_mka1/models/functiontoolpermission.py:
+    id: 1aa8e5a39f02
+    last_write_checksum: sha1:2266dd79c2306be11d23d8c089a7c38b3ca96908
+    pristine_git_object: 5cbf75c3159257769b33eba5cffc11e4f4a8fd16
+  src/meetkai_mka1/models/functiontoolpermissiondeleted.py:
+    id: b69469fde4e2
+    last_write_checksum: sha1:3869c3ce3143d898abaead407614630dd7f182e2
+    pristine_git_object: e66cfa877a9594ba9754167407cfe99810d9c7c0
+  src/meetkai_mka1/models/functiontoolpermissionlist.py:
+    id: 8c81c1a4a39f
+    last_write_checksum: sha1:34334591f2e6f149c7e062830e7bced11885c572
+    pristine_git_object: 21e7bb5b31cc622a4366e3f087abd9ec444a7681
   src/meetkai_mka1/models/functiontoolreference.py:
     id: 4fa09580e6bf
     last_write_checksum: sha1:9c814921d826c8834f1f14d925f174b774b39e2c
@@ -4780,6 +4840,10 @@ trackedFiles:
     id: 7c5769248354
     last_write_checksum: sha1:126e47d8d213e1b60941fa35c0c55a8fa1b432a4
     pristine_git_object: 02301a911ecb7367f0b33dd4e082e655b1a3e01b
+  src/meetkai_mka1/models/listagentpermissionsop.py:
+    id: f8b940f0764e
+    last_write_checksum: sha1:4ad879fea6ac47ca38abe8e2b7fc3b94cc640abf
+    pristine_git_object: ee9a3b04598d19e488443388e68bd44074ba041f
   src/meetkai_mka1/models/listagentrunsop.py:
     id: 66e44cd5daa6
     last_write_checksum: sha1:b353bd1c4179d1e79cbc4691cbcf2fe893d3aace
@@ -4980,6 +5044,10 @@ trackedFiles:
     id: a5b3d9ab891f
     last_write_checksum: sha1:da2ac7bfd19223c3a2b4bb0958543b23ebd1a571
     pristine_git_object: 5cb6d021d81137fd4f7866931833be03b3c934b8
+  src/meetkai_mka1/models/listfunctiontoolpermissionsop.py:
+    id: 21b4411fedeb
+    last_write_checksum: sha1:7e5435d6794295e8e26248694749d37e2d1aa8ae
+    pristine_git_object: a1098ff4bd849b3d1987326a746729f640e1fefc
   src/meetkai_mka1/models/listfunctiontoolsop.py:
     id: 918b9bcafdab
     last_write_checksum: sha1:ddcd777569f08fd88cf7f222ab0595fe38cd7e49
@@ -5092,6 +5160,10 @@ trackedFiles:
     id: f6f772de4560
     last_write_checksum: sha1:551e7ea392b9bc2b3ec56f1e364853d000eaeb89
     pristine_git_object: 43869ad401ef133be9704d8a4caa630d9d9ca409
+  src/meetkai_mka1/models/listopenapitoolsetpermissionsop.py:
+    id: 408342ac3490
+    last_write_checksum: sha1:fe3809400eb1b41bf033e3dc41d221d2b3faf719
+    pristine_git_object: 1729588c0f254be60cfd4fe159c6f2e6acfa0bd2
   src/meetkai_mka1/models/listopenapitoolsetsop.py:
     id: 12869b3d2978
     last_write_checksum: sha1:da5b38d8671d09b47c94e446c5e2ea352600a553
@@ -5712,6 +5784,18 @@ trackedFiles:
     id: 6469201197a4
     last_write_checksum: sha1:f13a3dae9777d260449fe893aa8cebdaf19b9f0d
     pristine_git_object: 295516fe0ecd1f420495362792a357d571e4dff2
+  src/meetkai_mka1/models/openapitoolsetpermission.py:
+    id: ea66b4825430
+    last_write_checksum: sha1:77e565aab6f452eb175989cd823a330852b56a46
+    pristine_git_object: 720090709391e06608c3f8c1fdd31fec2af1bcd3
+  src/meetkai_mka1/models/openapitoolsetpermissiondeleted.py:
+    id: a54fb3ad1735
+    last_write_checksum: sha1:8ec518b315efb1d7362e3604dab0e804121a59a8
+    pristine_git_object: 9fbd7559f32f5e8dddc9b78a83997d553284eed6
+  src/meetkai_mka1/models/openapitoolsetpermissionlist.py:
+    id: 4d1bb3b73fa7
+    last_write_checksum: sha1:3df25be6de18db9677aacf1bfa7124c6a2db2c43
+    pristine_git_object: fb4c015dd3eb429fa482762af72dd23e0c587671
   src/meetkai_mka1/models/openapitoolsetreference.py:
     id: 275a7bfb7c08
     last_write_checksum: sha1:f590fdeef37c09e11a1eafe76d92c6aab4969a29
@@ -18448,5 +18532,135 @@ examples:
           application/json: {"gateway_response_id": "<id>"}
         "401":
           application/json: {"error": {"message": "<value>"}}
+  listAgentPermissions:
+    speakeasy-default-list-agent-permissions:
+      parameters:
+        path:
+          agent_id: "agt_support"
+      responses:
+        "200":
+          application/json: {"object": "list", "data": []}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  createAgentPermission:
+    speakeasy-default-create-agent-permission:
+      parameters:
+        path:
+          agent_id: "agt_support"
+      requestBody:
+        application/json: {"grantee_type": "external_user", "external_user_id": "<id>", "role": "writer"}
+      responses:
+        "200":
+          application/json: {"object": "agent.permission", "agent_id": "<id>", "grantee_type": "service_account", "user_id": "<id>", "external_user_id": "<id>", "team_id": "<id>", "role": "reader"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  deleteAgentPermission:
+    speakeasy-default-delete-agent-permission:
+      parameters:
+        path:
+          agent_id: "agt_support"
+          grantee_type: "service_account"
+          grantee_id: "<id>"
+      responses:
+        "200":
+          application/json: {"object": "agent.permission.deleted", "agent_id": "<id>", "grantee_type": "external_user", "user_id": "<id>", "external_user_id": "<id>", "team_id": "<id>", "deleted": true}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  listFunctionToolPermissions:
+    speakeasy-default-list-function-tool-permissions:
+      parameters:
+        path:
+          tool_id: "fnt_order_lookup"
+      responses:
+        "200":
+          application/json: {"object": "list", "data": []}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  createFunctionToolPermission:
+    speakeasy-default-create-function-tool-permission:
+      parameters:
+        path:
+          tool_id: "fnt_order_lookup"
+      requestBody:
+        application/json: {"grantee_type": "external_user", "external_user_id": "<id>", "role": "reader"}
+      responses:
+        "200":
+          application/json: {"object": "agent.function_tool.permission", "function_tool_id": "<id>", "grantee_type": "team", "user_id": "<id>", "external_user_id": "<id>", "team_id": "<id>", "role": "manager"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  deleteFunctionToolPermission:
+    speakeasy-default-delete-function-tool-permission:
+      parameters:
+        path:
+          tool_id: "fnt_order_lookup"
+          grantee_type: "user"
+          grantee_id: "<id>"
+      responses:
+        "200":
+          application/json: {"object": "agent.function_tool.permission.deleted", "function_tool_id": "<id>", "grantee_type": "service_account", "user_id": "<id>", "external_user_id": null, "team_id": "<id>", "deleted": false}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  listOpenApiToolSetPermissions:
+    speakeasy-default-list-open-api-tool-set-permissions:
+      parameters:
+        path:
+          tool_set_id: "ots_petstore"
+      responses:
+        "200":
+          application/json: {"object": "list", "data": []}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  createOpenApiToolSetPermission:
+    speakeasy-default-create-open-api-tool-set-permission:
+      parameters:
+        path:
+          tool_set_id: "ots_petstore"
+      requestBody:
+        application/json: {"grantee_type": "service_account", "user_id": "<id>", "role": "reader"}
+      responses:
+        "200":
+          application/json: {"object": "agent.openapi_tool_set.permission", "openapi_tool_set_id": "<id>", "grantee_type": "team", "user_id": "<id>", "external_user_id": "<id>", "team_id": null, "role": "manager"}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
+  deleteOpenApiToolSetPermission:
+    speakeasy-default-delete-open-api-tool-set-permission:
+      parameters:
+        path:
+          tool_set_id: "ots_petstore"
+          grantee_type: "external_user"
+          grantee_id: "<id>"
+      responses:
+        "200":
+          application/json: {"object": "agent.openapi_tool_set.permission.deleted", "openapi_tool_set_id": "<id>", "grantee_type": "external_user", "user_id": null, "external_user_id": "<id>", "team_id": "<id>", "deleted": true}
+        "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Python SDK Changes:\n* `sdk.agents.list_open_api_tool_sets()`:  `response.data[].definition` **Changed**\n* `sdk.agents.import_open_api_tool_set()`: \n  *  `request` **Changed**\n  *  `response.definition` **Changed**\n* `sdk.agents.get_open_api_tool_set()`:  `response.definition` **Changed**\n* `sdk.agents.reimport_open_api_tool_set()`: \n  *  `request` **Changed**\n  *  `response.definition` **Changed**\n"
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.agents.list_agent_permissions()`: **Added**
+  * `sdk.agents.create_agent_permission()`: **Added**
+  * `sdk.agents.delete_agent_permission()`: **Added**
+  * `sdk.agents.list_function_tool_permissions()`: **Added**
+  * `sdk.agents.create_function_tool_permission()`: **Added**
+  * `sdk.agents.delete_function_tool_permission()`: **Added**
+  * `sdk.agents.list_open_api_tool_set_permissions()`: **Added**
+  * `sdk.agents.create_open_api_tool_set_permission()`: **Added**
+  * `sdk.agents.delete_open_api_tool_set_permission()`: **Added**

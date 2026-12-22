@@ -289,6 +289,22 @@ if TYPE_CHECKING:
         AgentMessageStatus,
         AgentMessageTypedDict,
     )
+    from .agentpermission import (
+        AgentPermission,
+        AgentPermissionObject,
+        AgentPermissionRole,
+        AgentPermissionTypedDict,
+    )
+    from .agentpermissiondeleted import (
+        AgentPermissionDeleted,
+        AgentPermissionDeletedObject,
+        AgentPermissionDeletedTypedDict,
+    )
+    from .agentpermissionlist import (
+        AgentPermissionList,
+        AgentPermissionListObject,
+        AgentPermissionListTypedDict,
+    )
     from .agentreasoningconfiguration import (
         AgentReasoningConfiguration,
         AgentReasoningConfigurationEffort,
@@ -352,6 +368,7 @@ if TYPE_CHECKING:
         AgentsFunctionToolDefinitionType,
         AgentsFunctionToolDefinitionTypedDict,
     )
+    from .agentsgrantablepermissionrole import AgentsGrantablePermissionRole
     from .agentsopenapioperation import (
         AgentsOpenAPIOperation,
         AgentsOpenAPIOperationIn,
@@ -368,7 +385,24 @@ if TYPE_CHECKING:
         AgentsOpenAPIToolDefinitionType,
         AgentsOpenAPIToolDefinitionTypedDict,
     )
+    from .agentspermissiongranteetype import AgentsPermissionGranteeType
     from .agentssandboxsessionscope import AgentsSandboxSessionScope
+    from .agentssharepermissionrequest import (
+        AgentsSharePermissionRequest,
+        AgentsSharePermissionRequestExternalUser,
+        AgentsSharePermissionRequestExternalUserTypedDict,
+        AgentsSharePermissionRequestServiceAccount,
+        AgentsSharePermissionRequestServiceAccountTypedDict,
+        AgentsSharePermissionRequestTeam,
+        AgentsSharePermissionRequestTeamTypedDict,
+        AgentsSharePermissionRequestTypedDict,
+        AgentsSharePermissionRequestUser,
+        AgentsSharePermissionRequestUserTypedDict,
+        GranteeTypeExternalUser,
+        GranteeTypeServiceAccount,
+        GranteeTypeTeam,
+        GranteeTypeUser,
+    )
     from .agentsshellsessionscope import AgentsShellSessionScope
     from .agenttextconfiguration import (
         AgentTextConfiguration,
@@ -1423,6 +1457,10 @@ if TYPE_CHECKING:
         CreateAgentRequestRequest,
         CreateAgentRequestRequestTypedDict,
     )
+    from .createagentpermissionop import (
+        CreateAgentPermissionRequest,
+        CreateAgentPermissionRequestTypedDict,
+    )
     from .createagentrequest import (
         CreateAgentRequest,
         CreateAgentRequestComputerOwner,
@@ -1684,6 +1722,10 @@ if TYPE_CHECKING:
         CreateFunctionToolRequest,
         CreateFunctionToolRequestTypedDict,
     )
+    from .createfunctiontoolpermissionop import (
+        CreateFunctionToolPermissionRequest,
+        CreateFunctionToolPermissionRequestTypedDict,
+    )
     from .creategeneration import CreateGeneration, CreateGenerationTypedDict
     from .creategithubauthorizationintentop import (
         CreateGitHubAuthorizationIntentRequest,
@@ -1770,6 +1812,10 @@ if TYPE_CHECKING:
     from .createmodelaliasrequest import (
         CreateModelAliasRequest,
         CreateModelAliasRequestTypedDict,
+    )
+    from .createopenapitoolsetpermissionop import (
+        CreateOpenAPIToolSetPermissionRequest,
+        CreateOpenAPIToolSetPermissionRequestTypedDict,
     )
     from .createorganizationbillingportalop import (
         CreateOrganizationBillingPortalRequest,
@@ -2196,6 +2242,10 @@ if TYPE_CHECKING:
         DeleteAgentResponse,
         DeleteAgentResponseTypedDict,
     )
+    from .deleteagentpermissionop import (
+        DeleteAgentPermissionRequest,
+        DeleteAgentPermissionRequestTypedDict,
+    )
     from .deleteagentscheduleop import (
         DeleteAgentScheduleObject,
         DeleteAgentScheduleRequest,
@@ -2324,6 +2374,10 @@ if TYPE_CHECKING:
         DeleteFunctionToolResponse,
         DeleteFunctionToolResponseTypedDict,
     )
+    from .deletefunctiontoolpermissionop import (
+        DeleteFunctionToolPermissionRequest,
+        DeleteFunctionToolPermissionRequestTypedDict,
+    )
     from .deletegroupop import (
         DeleteGroupRequest,
         DeleteGroupRequestTypedDict,
@@ -2384,6 +2438,10 @@ if TYPE_CHECKING:
         DeleteOpenAPIToolSetRequestTypedDict,
         DeleteOpenAPIToolSetResponse,
         DeleteOpenAPIToolSetResponseTypedDict,
+    )
+    from .deleteopenapitoolsetpermissionop import (
+        DeleteOpenAPIToolSetPermissionRequest,
+        DeleteOpenAPIToolSetPermissionRequestTypedDict,
     )
     from .deleteorgappop import (
         DeleteOrgAppRequest,
@@ -3319,6 +3377,22 @@ if TYPE_CHECKING:
         FunctionToolList,
         FunctionToolListObject,
         FunctionToolListTypedDict,
+    )
+    from .functiontoolpermission import (
+        FunctionToolPermission,
+        FunctionToolPermissionObject,
+        FunctionToolPermissionRole,
+        FunctionToolPermissionTypedDict,
+    )
+    from .functiontoolpermissiondeleted import (
+        FunctionToolPermissionDeleted,
+        FunctionToolPermissionDeletedObject,
+        FunctionToolPermissionDeletedTypedDict,
+    )
+    from .functiontoolpermissionlist import (
+        FunctionToolPermissionList,
+        FunctionToolPermissionListObject,
+        FunctionToolPermissionListTypedDict,
     )
     from .functiontoolreference import (
         FunctionToolReference,
@@ -4747,6 +4821,10 @@ if TYPE_CHECKING:
         ListAgentConnectorsRequest,
         ListAgentConnectorsRequestTypedDict,
     )
+    from .listagentpermissionsop import (
+        ListAgentPermissionsRequest,
+        ListAgentPermissionsRequestTypedDict,
+    )
     from .listagentrunsop import (
         ListAgentRunsOrder,
         ListAgentRunsRequest,
@@ -5082,6 +5160,10 @@ if TYPE_CHECKING:
         ListFineTuningJobsResponse,
         ListFineTuningJobsResponseTypedDict,
     )
+    from .listfunctiontoolpermissionsop import (
+        ListFunctionToolPermissionsRequest,
+        ListFunctionToolPermissionsRequestTypedDict,
+    )
     from .listfunctiontoolsop import (
         ListFunctionToolsOrder,
         ListFunctionToolsRequest,
@@ -5245,6 +5327,10 @@ if TYPE_CHECKING:
         ListModelsVoice,
         ListModelsVoiceTypedDict,
         ListModelsWeights,
+    )
+    from .listopenapitoolsetpermissionsop import (
+        ListOpenAPIToolSetPermissionsRequest,
+        ListOpenAPIToolSetPermissionsRequestTypedDict,
     )
     from .listopenapitoolsetsop import (
         ListOpenAPIToolSetsOrder,
@@ -6129,6 +6215,22 @@ if TYPE_CHECKING:
         OpenAPIToolSetList,
         OpenAPIToolSetListObject,
         OpenAPIToolSetListTypedDict,
+    )
+    from .openapitoolsetpermission import (
+        OpenAPIToolSetPermission,
+        OpenAPIToolSetPermissionObject,
+        OpenAPIToolSetPermissionRole,
+        OpenAPIToolSetPermissionTypedDict,
+    )
+    from .openapitoolsetpermissiondeleted import (
+        OpenAPIToolSetPermissionDeleted,
+        OpenAPIToolSetPermissionDeletedObject,
+        OpenAPIToolSetPermissionDeletedTypedDict,
+    )
+    from .openapitoolsetpermissionlist import (
+        OpenAPIToolSetPermissionList,
+        OpenAPIToolSetPermissionListObject,
+        OpenAPIToolSetPermissionListTypedDict,
     )
     from .openapitoolsetreference import (
         OpenAPIToolSetReference,
@@ -9520,6 +9622,16 @@ __all__ = [
     "AgentMessageStatus",
     "AgentMessageTypedDict",
     "AgentObject",
+    "AgentPermission",
+    "AgentPermissionDeleted",
+    "AgentPermissionDeletedObject",
+    "AgentPermissionDeletedTypedDict",
+    "AgentPermissionList",
+    "AgentPermissionListObject",
+    "AgentPermissionListTypedDict",
+    "AgentPermissionObject",
+    "AgentPermissionRole",
+    "AgentPermissionTypedDict",
     "AgentReasoningConfiguration",
     "AgentReasoningConfigurationEffort",
     "AgentReasoningConfigurationTypedDict",
@@ -9590,6 +9702,7 @@ __all__ = [
     "AgentsFunctionToolDefinition",
     "AgentsFunctionToolDefinitionType",
     "AgentsFunctionToolDefinitionTypedDict",
+    "AgentsGrantablePermissionRole",
     "AgentsOpenAPIOperation",
     "AgentsOpenAPIOperationIn",
     "AgentsOpenAPIOperationMethod",
@@ -9600,7 +9713,18 @@ __all__ = [
     "AgentsOpenAPIToolDefinitionSecretHeader",
     "AgentsOpenAPIToolDefinitionType",
     "AgentsOpenAPIToolDefinitionTypedDict",
+    "AgentsPermissionGranteeType",
     "AgentsSandboxSessionScope",
+    "AgentsSharePermissionRequest",
+    "AgentsSharePermissionRequestExternalUser",
+    "AgentsSharePermissionRequestExternalUserTypedDict",
+    "AgentsSharePermissionRequestServiceAccount",
+    "AgentsSharePermissionRequestServiceAccountTypedDict",
+    "AgentsSharePermissionRequestTeam",
+    "AgentsSharePermissionRequestTeamTypedDict",
+    "AgentsSharePermissionRequestTypedDict",
+    "AgentsSharePermissionRequestUser",
+    "AgentsSharePermissionRequestUserTypedDict",
     "AgentsShellSessionScope",
     "Aggregation",
     "AllowedTools",
@@ -10380,6 +10504,8 @@ __all__ = [
     "CreateAgentConnectorRequestTypedDict",
     "CreateAgentHelperRunRequest",
     "CreateAgentHelperRunRequestTypedDict",
+    "CreateAgentPermissionRequest",
+    "CreateAgentPermissionRequestTypedDict",
     "CreateAgentRequest",
     "CreateAgentRequestComputerOwner",
     "CreateAgentRequestConcurrencyOverflow",
@@ -10556,6 +10682,8 @@ __all__ = [
     "CreateFineTuningJobRequestNEpochs",
     "CreateFineTuningJobRequestNEpochsTypedDict",
     "CreateFineTuningJobRequestTypedDict",
+    "CreateFunctionToolPermissionRequest",
+    "CreateFunctionToolPermissionRequestTypedDict",
     "CreateFunctionToolRequest",
     "CreateFunctionToolRequestTypedDict",
     "CreateGeneration",
@@ -10618,6 +10746,8 @@ __all__ = [
     "CreateMemoryStoreRequestTypedDict",
     "CreateModelAliasRequest",
     "CreateModelAliasRequestTypedDict",
+    "CreateOpenAPIToolSetPermissionRequest",
+    "CreateOpenAPIToolSetPermissionRequestTypedDict",
     "CreateOrUpdateSessionPullRequestRequest",
     "CreateOrUpdateSessionPullRequestRequestTypedDict",
     "CreateOrgExportRequest",
@@ -10909,6 +11039,8 @@ __all__ = [
     "DeleteAgentConnectorRequest",
     "DeleteAgentConnectorRequestTypedDict",
     "DeleteAgentObject",
+    "DeleteAgentPermissionRequest",
+    "DeleteAgentPermissionRequestTypedDict",
     "DeleteAgentRequest",
     "DeleteAgentRequestTypedDict",
     "DeleteAgentResponse",
@@ -10983,6 +11115,8 @@ __all__ = [
     "DeleteFileRequest",
     "DeleteFileRequestTypedDict",
     "DeleteFunctionToolObject",
+    "DeleteFunctionToolPermissionRequest",
+    "DeleteFunctionToolPermissionRequestTypedDict",
     "DeleteFunctionToolRequest",
     "DeleteFunctionToolRequestTypedDict",
     "DeleteFunctionToolResponse",
@@ -11016,6 +11150,8 @@ __all__ = [
     "DeleteModelPriceResponse",
     "DeleteModelPriceResponseTypedDict",
     "DeleteOpenAPIToolSetObject",
+    "DeleteOpenAPIToolSetPermissionRequest",
+    "DeleteOpenAPIToolSetPermissionRequestTypedDict",
     "DeleteOpenAPIToolSetRequest",
     "DeleteOpenAPIToolSetRequestTypedDict",
     "DeleteOpenAPIToolSetResponse",
@@ -11724,6 +11860,16 @@ __all__ = [
     "FunctionToolListObject",
     "FunctionToolListTypedDict",
     "FunctionToolObject",
+    "FunctionToolPermission",
+    "FunctionToolPermissionDeleted",
+    "FunctionToolPermissionDeletedObject",
+    "FunctionToolPermissionDeletedTypedDict",
+    "FunctionToolPermissionList",
+    "FunctionToolPermissionListObject",
+    "FunctionToolPermissionListTypedDict",
+    "FunctionToolPermissionObject",
+    "FunctionToolPermissionRole",
+    "FunctionToolPermissionTypedDict",
     "FunctionToolReference",
     "FunctionToolReferenceType",
     "FunctionToolReferenceTypedDict",
@@ -12550,6 +12696,10 @@ __all__ = [
     "GrammarFormatTypedDict",
     "GrantableResourcePermissionRole",
     "GrantableVectorStorePermissionRole",
+    "GranteeTypeExternalUser",
+    "GranteeTypeServiceAccount",
+    "GranteeTypeTeam",
+    "GranteeTypeUser",
     "Granularity",
     "GroundednessClaim",
     "GroundednessClaimTypedDict",
@@ -12860,6 +13010,8 @@ __all__ = [
     "ListAgentConnectorsOrder",
     "ListAgentConnectorsRequest",
     "ListAgentConnectorsRequestTypedDict",
+    "ListAgentPermissionsRequest",
+    "ListAgentPermissionsRequestTypedDict",
     "ListAgentRunsOrder",
     "ListAgentRunsRequest",
     "ListAgentRunsRequestTypedDict",
@@ -13101,6 +13253,8 @@ __all__ = [
     "ListFineTuningJobsResponseTypedDict",
     "ListFormatsAPIV1DatasetsFormatsGetRequest",
     "ListFormatsAPIV1DatasetsFormatsGetRequestTypedDict",
+    "ListFunctionToolPermissionsRequest",
+    "ListFunctionToolPermissionsRequestTypedDict",
     "ListFunctionToolsOrder",
     "ListFunctionToolsRequest",
     "ListFunctionToolsRequestTypedDict",
@@ -13212,6 +13366,8 @@ __all__ = [
     "ListModelsVoice",
     "ListModelsVoiceTypedDict",
     "ListModelsWeights",
+    "ListOpenAPIToolSetPermissionsRequest",
+    "ListOpenAPIToolSetPermissionsRequestTypedDict",
     "ListOpenAPIToolSetsOrder",
     "ListOpenAPIToolSetsRequest",
     "ListOpenAPIToolSetsRequestTypedDict",
@@ -13857,6 +14013,16 @@ __all__ = [
     "OpenAPIToolSetListObject",
     "OpenAPIToolSetListTypedDict",
     "OpenAPIToolSetObject",
+    "OpenAPIToolSetPermission",
+    "OpenAPIToolSetPermissionDeleted",
+    "OpenAPIToolSetPermissionDeletedObject",
+    "OpenAPIToolSetPermissionDeletedTypedDict",
+    "OpenAPIToolSetPermissionList",
+    "OpenAPIToolSetPermissionListObject",
+    "OpenAPIToolSetPermissionListTypedDict",
+    "OpenAPIToolSetPermissionObject",
+    "OpenAPIToolSetPermissionRole",
+    "OpenAPIToolSetPermissionTypedDict",
     "OpenAPIToolSetReference",
     "OpenAPIToolSetReferenceType",
     "OpenAPIToolSetReferenceTypedDict",
@@ -16528,6 +16694,16 @@ _dynamic_imports: dict[str, str] = {
     "AgentMessageObject": ".agentmessage",
     "AgentMessageStatus": ".agentmessage",
     "AgentMessageTypedDict": ".agentmessage",
+    "AgentPermission": ".agentpermission",
+    "AgentPermissionObject": ".agentpermission",
+    "AgentPermissionRole": ".agentpermission",
+    "AgentPermissionTypedDict": ".agentpermission",
+    "AgentPermissionDeleted": ".agentpermissiondeleted",
+    "AgentPermissionDeletedObject": ".agentpermissiondeleted",
+    "AgentPermissionDeletedTypedDict": ".agentpermissiondeleted",
+    "AgentPermissionList": ".agentpermissionlist",
+    "AgentPermissionListObject": ".agentpermissionlist",
+    "AgentPermissionListTypedDict": ".agentpermissionlist",
     "AgentReasoningConfiguration": ".agentreasoningconfiguration",
     "AgentReasoningConfigurationEffort": ".agentreasoningconfiguration",
     "AgentReasoningConfigurationTypedDict": ".agentreasoningconfiguration",
@@ -16575,6 +16751,7 @@ _dynamic_imports: dict[str, str] = {
     "AgentsFunctionToolDefinition": ".agentsfunctiontooldefinition",
     "AgentsFunctionToolDefinitionType": ".agentsfunctiontooldefinition",
     "AgentsFunctionToolDefinitionTypedDict": ".agentsfunctiontooldefinition",
+    "AgentsGrantablePermissionRole": ".agentsgrantablepermissionrole",
     "AgentsOpenAPIOperation": ".agentsopenapioperation",
     "AgentsOpenAPIOperationIn": ".agentsopenapioperation",
     "AgentsOpenAPIOperationMethod": ".agentsopenapioperation",
@@ -16587,7 +16764,22 @@ _dynamic_imports: dict[str, str] = {
     "AgentsOpenAPIToolDefinitionSecretHeader": ".agentsopenapitooldefinition",
     "AgentsOpenAPIToolDefinitionType": ".agentsopenapitooldefinition",
     "AgentsOpenAPIToolDefinitionTypedDict": ".agentsopenapitooldefinition",
+    "AgentsPermissionGranteeType": ".agentspermissiongranteetype",
     "AgentsSandboxSessionScope": ".agentssandboxsessionscope",
+    "AgentsSharePermissionRequest": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestExternalUser": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestExternalUserTypedDict": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestServiceAccount": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestServiceAccountTypedDict": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestTeam": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestTeamTypedDict": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestTypedDict": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestUser": ".agentssharepermissionrequest",
+    "AgentsSharePermissionRequestUserTypedDict": ".agentssharepermissionrequest",
+    "GranteeTypeExternalUser": ".agentssharepermissionrequest",
+    "GranteeTypeServiceAccount": ".agentssharepermissionrequest",
+    "GranteeTypeTeam": ".agentssharepermissionrequest",
+    "GranteeTypeUser": ".agentssharepermissionrequest",
     "AgentsShellSessionScope": ".agentsshellsessionscope",
     "AgentTextConfiguration": ".agenttextconfiguration",
     "AgentTextConfigurationFormat": ".agenttextconfiguration",
@@ -17390,6 +17582,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateAgentHelperRunRequestTypedDict": ".createagenthelperrunop",
     "CreateAgentRequestRequest": ".createagentop",
     "CreateAgentRequestRequestTypedDict": ".createagentop",
+    "CreateAgentPermissionRequest": ".createagentpermissionop",
+    "CreateAgentPermissionRequestTypedDict": ".createagentpermissionop",
     "CreateAgentRequest": ".createagentrequest",
     "CreateAgentRequestComputerOwner": ".createagentrequest",
     "CreateAgentRequestConcurrencyOverflow": ".createagentrequest",
@@ -17569,6 +17763,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateFineTuningJobRequestTypedDict": ".createfinetuningjobrequest",
     "CreateFunctionToolRequest": ".createfunctiontoolop",
     "CreateFunctionToolRequestTypedDict": ".createfunctiontoolop",
+    "CreateFunctionToolPermissionRequest": ".createfunctiontoolpermissionop",
+    "CreateFunctionToolPermissionRequestTypedDict": ".createfunctiontoolpermissionop",
     "CreateGeneration": ".creategeneration",
     "CreateGenerationTypedDict": ".creategeneration",
     "CreateGitHubAuthorizationIntentRequest": ".creategithubauthorizationintentop",
@@ -17627,6 +17823,8 @@ _dynamic_imports: dict[str, str] = {
     "CreateMemoryStoreRequestTypedDict": ".creatememorystorerequest",
     "CreateModelAliasRequest": ".createmodelaliasrequest",
     "CreateModelAliasRequestTypedDict": ".createmodelaliasrequest",
+    "CreateOpenAPIToolSetPermissionRequest": ".createopenapitoolsetpermissionop",
+    "CreateOpenAPIToolSetPermissionRequestTypedDict": ".createopenapitoolsetpermissionop",
     "CreateOrganizationBillingPortalRequest": ".createorganizationbillingportalop",
     "CreateOrganizationBillingPortalRequestTypedDict": ".createorganizationbillingportalop",
     "CreateOrganizationBillingPortalResponse": ".createorganizationbillingportalop",
@@ -17929,6 +18127,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteAgentRequestTypedDict": ".deleteagentop",
     "DeleteAgentResponse": ".deleteagentop",
     "DeleteAgentResponseTypedDict": ".deleteagentop",
+    "DeleteAgentPermissionRequest": ".deleteagentpermissionop",
+    "DeleteAgentPermissionRequestTypedDict": ".deleteagentpermissionop",
     "DeleteAgentScheduleObject": ".deleteagentscheduleop",
     "DeleteAgentScheduleRequest": ".deleteagentscheduleop",
     "DeleteAgentScheduleRequestTypedDict": ".deleteagentscheduleop",
@@ -18017,6 +18217,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteFunctionToolRequestTypedDict": ".deletefunctiontoolop",
     "DeleteFunctionToolResponse": ".deletefunctiontoolop",
     "DeleteFunctionToolResponseTypedDict": ".deletefunctiontoolop",
+    "DeleteFunctionToolPermissionRequest": ".deletefunctiontoolpermissionop",
+    "DeleteFunctionToolPermissionRequestTypedDict": ".deletefunctiontoolpermissionop",
     "DeleteGroupRequest": ".deletegroupop",
     "DeleteGroupRequestTypedDict": ".deletegroupop",
     "DeleteGroupResponse": ".deletegroupop",
@@ -18050,6 +18252,8 @@ _dynamic_imports: dict[str, str] = {
     "DeleteOpenAPIToolSetRequestTypedDict": ".deleteopenapitoolsetop",
     "DeleteOpenAPIToolSetResponse": ".deleteopenapitoolsetop",
     "DeleteOpenAPIToolSetResponseTypedDict": ".deleteopenapitoolsetop",
+    "DeleteOpenAPIToolSetPermissionRequest": ".deleteopenapitoolsetpermissionop",
+    "DeleteOpenAPIToolSetPermissionRequestTypedDict": ".deleteopenapitoolsetpermissionop",
     "DeleteOrgAppRequest": ".deleteorgappop",
     "DeleteOrgAppRequestTypedDict": ".deleteorgappop",
     "DeleteOrgAppResponse": ".deleteorgappop",
@@ -18765,6 +18969,16 @@ _dynamic_imports: dict[str, str] = {
     "FunctionToolList": ".functiontoollist",
     "FunctionToolListObject": ".functiontoollist",
     "FunctionToolListTypedDict": ".functiontoollist",
+    "FunctionToolPermission": ".functiontoolpermission",
+    "FunctionToolPermissionObject": ".functiontoolpermission",
+    "FunctionToolPermissionRole": ".functiontoolpermission",
+    "FunctionToolPermissionTypedDict": ".functiontoolpermission",
+    "FunctionToolPermissionDeleted": ".functiontoolpermissiondeleted",
+    "FunctionToolPermissionDeletedObject": ".functiontoolpermissiondeleted",
+    "FunctionToolPermissionDeletedTypedDict": ".functiontoolpermissiondeleted",
+    "FunctionToolPermissionList": ".functiontoolpermissionlist",
+    "FunctionToolPermissionListObject": ".functiontoolpermissionlist",
+    "FunctionToolPermissionListTypedDict": ".functiontoolpermissionlist",
     "FunctionToolReference": ".functiontoolreference",
     "FunctionToolReferenceType": ".functiontoolreference",
     "FunctionToolReferenceTypedDict": ".functiontoolreference",
@@ -19868,6 +20082,8 @@ _dynamic_imports: dict[str, str] = {
     "ListAgentConnectorsOrder": ".listagentconnectorsop",
     "ListAgentConnectorsRequest": ".listagentconnectorsop",
     "ListAgentConnectorsRequestTypedDict": ".listagentconnectorsop",
+    "ListAgentPermissionsRequest": ".listagentpermissionsop",
+    "ListAgentPermissionsRequestTypedDict": ".listagentpermissionsop",
     "ListAgentRunsOrder": ".listagentrunsop",
     "ListAgentRunsRequest": ".listagentrunsop",
     "ListAgentRunsRequestTypedDict": ".listagentrunsop",
@@ -20115,6 +20331,8 @@ _dynamic_imports: dict[str, str] = {
     "ListFineTuningJobsRequestTypedDict": ".listfinetuningjobsop",
     "ListFineTuningJobsResponse": ".listfinetuningjobsresponse",
     "ListFineTuningJobsResponseTypedDict": ".listfinetuningjobsresponse",
+    "ListFunctionToolPermissionsRequest": ".listfunctiontoolpermissionsop",
+    "ListFunctionToolPermissionsRequestTypedDict": ".listfunctiontoolpermissionsop",
     "ListFunctionToolsOrder": ".listfunctiontoolsop",
     "ListFunctionToolsRequest": ".listfunctiontoolsop",
     "ListFunctionToolsRequestTypedDict": ".listfunctiontoolsop",
@@ -20223,6 +20441,8 @@ _dynamic_imports: dict[str, str] = {
     "ListModelsVoice": ".listmodelsop",
     "ListModelsVoiceTypedDict": ".listmodelsop",
     "ListModelsWeights": ".listmodelsop",
+    "ListOpenAPIToolSetPermissionsRequest": ".listopenapitoolsetpermissionsop",
+    "ListOpenAPIToolSetPermissionsRequestTypedDict": ".listopenapitoolsetpermissionsop",
     "ListOpenAPIToolSetsOrder": ".listopenapitoolsetsop",
     "ListOpenAPIToolSetsRequest": ".listopenapitoolsetsop",
     "ListOpenAPIToolSetsRequestTypedDict": ".listopenapitoolsetsop",
@@ -20922,6 +21142,16 @@ _dynamic_imports: dict[str, str] = {
     "OpenAPIToolSetList": ".openapitoolsetlist",
     "OpenAPIToolSetListObject": ".openapitoolsetlist",
     "OpenAPIToolSetListTypedDict": ".openapitoolsetlist",
+    "OpenAPIToolSetPermission": ".openapitoolsetpermission",
+    "OpenAPIToolSetPermissionObject": ".openapitoolsetpermission",
+    "OpenAPIToolSetPermissionRole": ".openapitoolsetpermission",
+    "OpenAPIToolSetPermissionTypedDict": ".openapitoolsetpermission",
+    "OpenAPIToolSetPermissionDeleted": ".openapitoolsetpermissiondeleted",
+    "OpenAPIToolSetPermissionDeletedObject": ".openapitoolsetpermissiondeleted",
+    "OpenAPIToolSetPermissionDeletedTypedDict": ".openapitoolsetpermissiondeleted",
+    "OpenAPIToolSetPermissionList": ".openapitoolsetpermissionlist",
+    "OpenAPIToolSetPermissionListObject": ".openapitoolsetpermissionlist",
+    "OpenAPIToolSetPermissionListTypedDict": ".openapitoolsetpermissionlist",
     "OpenAPIToolSetReference": ".openapitoolsetreference",
     "OpenAPIToolSetReferenceType": ".openapitoolsetreference",
     "OpenAPIToolSetReferenceTypedDict": ".openapitoolsetreference",

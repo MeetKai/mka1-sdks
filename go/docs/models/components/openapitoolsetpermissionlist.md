@@ -1,0 +1,9 @@
+# OpenAPIToolSetPermissionList
+
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Object`                                                                                                       | [components.OpenAPIToolSetPermissionListObject](../../models/components/openapitoolsetpermissionlistobject.md) | :heavy_check_mark:                                                                                             | N/A                                                                                                            |
+| `Data`                                                                                                         | [][components.OpenAPIToolSetPermission](../../models/components/openapitoolsetpermission.md)                   | :heavy_check_mark:                                                                                             | N/A                                                                                                            |

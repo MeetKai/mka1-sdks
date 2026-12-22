@@ -1,0 +1,9 @@
+# ListOpenAPIToolSetPermissionsResponse
+
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                          | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                  | :heavy_check_mark:                                                                                  | N/A                                                                                                 |
+| `OpenAPIToolSetPermissionList`                                                                      | [*components.OpenAPIToolSetPermissionList](../../models/components/openapitoolsetpermissionlist.md) | :heavy_minus_sign:                                                                                  | Who the OpenAPI tool set is shared with                                                             |

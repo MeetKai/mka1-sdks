@@ -2096,6 +2096,1962 @@ class Agents(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def list_agent_permissions(
+        self,
+        *,
+        agent_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AgentPermissionList:
+        r"""List who an agent is shared with
+
+        Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param agent_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListAgentPermissionsRequest(
+            agent_id=agent_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/agents/{agent_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listAgentPermissions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["read:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AgentPermissionList, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_agent_permissions_async(
+        self,
+        *,
+        agent_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AgentPermissionList:
+        r"""List who an agent is shared with
+
+        Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param agent_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListAgentPermissionsRequest(
+            agent_id=agent_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/agents/{agent_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listAgentPermissions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["read:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AgentPermissionList, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_agent_permission(
+        self,
+        *,
+        agent_id: str,
+        body: Union[
+            models.AgentsSharePermissionRequest,
+            models.AgentsSharePermissionRequestTypedDict,
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AgentPermission:
+        r"""Share an agent
+
+        Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param agent_id:
+        :param body:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateAgentPermissionRequest(
+            agent_id=agent_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=utils.get_pydantic_model(body, models.AgentsSharePermissionRequest),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/agents/{agent_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AgentsSharePermissionRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createAgentPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AgentPermission, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_agent_permission_async(
+        self,
+        *,
+        agent_id: str,
+        body: Union[
+            models.AgentsSharePermissionRequest,
+            models.AgentsSharePermissionRequestTypedDict,
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AgentPermission:
+        r"""Share an agent
+
+        Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param agent_id:
+        :param body:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateAgentPermissionRequest(
+            agent_id=agent_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=utils.get_pydantic_model(body, models.AgentsSharePermissionRequest),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/agents/{agent_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AgentsSharePermissionRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createAgentPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AgentPermission, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def delete_agent_permission(
+        self,
+        *,
+        agent_id: str,
+        grantee_type: models.AgentsPermissionGranteeType,
+        grantee_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AgentPermissionDeleted:
+        r"""Stop sharing an agent with one person, end user or team
+
+        Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param agent_id:
+        :param grantee_type: Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`).
+        :param grantee_id: The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteAgentPermissionRequest(
+            agent_id=agent_id,
+            grantee_type=grantee_type,
+            grantee_id=grantee_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/v1/agents/{agent_id}/permissions/{grantee_type}/{grantee_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteAgentPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AgentPermissionDeleted, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def delete_agent_permission_async(
+        self,
+        *,
+        agent_id: str,
+        grantee_type: models.AgentsPermissionGranteeType,
+        grantee_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AgentPermissionDeleted:
+        r"""Stop sharing an agent with one person, end user or team
+
+        Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param agent_id:
+        :param grantee_type: Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`).
+        :param grantee_id: The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteAgentPermissionRequest(
+            agent_id=agent_id,
+            grantee_type=grantee_type,
+            grantee_id=grantee_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/v1/agents/{agent_id}/permissions/{grantee_type}/{grantee_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteAgentPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AgentPermissionDeleted, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_function_tool_permissions(
+        self,
+        *,
+        tool_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.FunctionToolPermissionList:
+        r"""List who a function tool is shared with
+
+        Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListFunctionToolPermissionsRequest(
+            tool_id=tool_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/agents/function-tools/{tool_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listFunctionToolPermissions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["read:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.FunctionToolPermissionList, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_function_tool_permissions_async(
+        self,
+        *,
+        tool_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.FunctionToolPermissionList:
+        r"""List who a function tool is shared with
+
+        Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListFunctionToolPermissionsRequest(
+            tool_id=tool_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/agents/function-tools/{tool_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listFunctionToolPermissions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["read:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.FunctionToolPermissionList, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_function_tool_permission(
+        self,
+        *,
+        tool_id: str,
+        body: Union[
+            models.AgentsSharePermissionRequest,
+            models.AgentsSharePermissionRequestTypedDict,
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.FunctionToolPermission:
+        r"""Share a function tool
+
+        Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_id:
+        :param body:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateFunctionToolPermissionRequest(
+            tool_id=tool_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=utils.get_pydantic_model(body, models.AgentsSharePermissionRequest),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/agents/function-tools/{tool_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AgentsSharePermissionRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createFunctionToolPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.FunctionToolPermission, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_function_tool_permission_async(
+        self,
+        *,
+        tool_id: str,
+        body: Union[
+            models.AgentsSharePermissionRequest,
+            models.AgentsSharePermissionRequestTypedDict,
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.FunctionToolPermission:
+        r"""Share a function tool
+
+        Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_id:
+        :param body:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateFunctionToolPermissionRequest(
+            tool_id=tool_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=utils.get_pydantic_model(body, models.AgentsSharePermissionRequest),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/agents/function-tools/{tool_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AgentsSharePermissionRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createFunctionToolPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.FunctionToolPermission, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def delete_function_tool_permission(
+        self,
+        *,
+        tool_id: str,
+        grantee_type: models.AgentsPermissionGranteeType,
+        grantee_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.FunctionToolPermissionDeleted:
+        r"""Stop sharing a function tool with one person, end user or team
+
+        Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_id:
+        :param grantee_type: Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`).
+        :param grantee_id: The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteFunctionToolPermissionRequest(
+            tool_id=tool_id,
+            grantee_type=grantee_type,
+            grantee_id=grantee_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/v1/agents/function-tools/{tool_id}/permissions/{grantee_type}/{grantee_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteFunctionToolPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.FunctionToolPermissionDeleted, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def delete_function_tool_permission_async(
+        self,
+        *,
+        tool_id: str,
+        grantee_type: models.AgentsPermissionGranteeType,
+        grantee_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.FunctionToolPermissionDeleted:
+        r"""Stop sharing a function tool with one person, end user or team
+
+        Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_id:
+        :param grantee_type: Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`).
+        :param grantee_id: The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteFunctionToolPermissionRequest(
+            tool_id=tool_id,
+            grantee_type=grantee_type,
+            grantee_id=grantee_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/v1/agents/function-tools/{tool_id}/permissions/{grantee_type}/{grantee_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteFunctionToolPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.FunctionToolPermissionDeleted, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_open_api_tool_set_permissions(
+        self,
+        *,
+        tool_set_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.OpenAPIToolSetPermissionList:
+        r"""List who an OpenAPI tool set is shared with
+
+        Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_set_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOpenAPIToolSetPermissionsRequest(
+            tool_set_id=tool_set_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOpenApiToolSetPermissions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["read:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.OpenAPIToolSetPermissionList, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_open_api_tool_set_permissions_async(
+        self,
+        *,
+        tool_set_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.OpenAPIToolSetPermissionList:
+        r"""List who an OpenAPI tool set is shared with
+
+        Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_set_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListOpenAPIToolSetPermissionsRequest(
+            tool_set_id=tool_set_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listOpenApiToolSetPermissions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["read:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.OpenAPIToolSetPermissionList, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_open_api_tool_set_permission(
+        self,
+        *,
+        tool_set_id: str,
+        body: Union[
+            models.AgentsSharePermissionRequest,
+            models.AgentsSharePermissionRequestTypedDict,
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.OpenAPIToolSetPermission:
+        r"""Share an OpenAPI tool set
+
+        Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_set_id:
+        :param body:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateOpenAPIToolSetPermissionRequest(
+            tool_set_id=tool_set_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=utils.get_pydantic_model(body, models.AgentsSharePermissionRequest),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AgentsSharePermissionRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createOpenApiToolSetPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.OpenAPIToolSetPermission, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_open_api_tool_set_permission_async(
+        self,
+        *,
+        tool_set_id: str,
+        body: Union[
+            models.AgentsSharePermissionRequest,
+            models.AgentsSharePermissionRequestTypedDict,
+        ],
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.OpenAPIToolSetPermission:
+        r"""Share an OpenAPI tool set
+
+        Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_set_id:
+        :param body:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateOpenAPIToolSetPermissionRequest(
+            tool_set_id=tool_set_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=utils.get_pydantic_model(body, models.AgentsSharePermissionRequest),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AgentsSharePermissionRequest
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createOpenApiToolSetPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.OpenAPIToolSetPermission, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "409", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def delete_open_api_tool_set_permission(
+        self,
+        *,
+        tool_set_id: str,
+        grantee_type: models.AgentsPermissionGranteeType,
+        grantee_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.OpenAPIToolSetPermissionDeleted:
+        r"""Stop sharing an OpenAPI tool set with one person, end user or team
+
+        Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_set_id:
+        :param grantee_type: Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`).
+        :param grantee_id: The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteOpenAPIToolSetPermissionRequest(
+            tool_set_id=tool_set_id,
+            grantee_type=grantee_type,
+            grantee_id=grantee_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions/{grantee_type}/{grantee_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteOpenApiToolSetPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.OpenAPIToolSetPermissionDeleted, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def delete_open_api_tool_set_permission_async(
+        self,
+        *,
+        tool_set_id: str,
+        grantee_type: models.AgentsPermissionGranteeType,
+        grantee_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.OpenAPIToolSetPermissionDeleted:
+        r"""Stop sharing an OpenAPI tool set with one person, end user or team
+
+        Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param tool_set_id:
+        :param grantee_type: Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`).
+        :param grantee_id: The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteOpenAPIToolSetPermissionRequest(
+            tool_set_id=tool_set_id,
+            grantee_type=grantee_type,
+            grantee_id=grantee_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions/{grantee_type}/{grantee_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteOpenApiToolSetPermission",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Agents"],
+                extensions={"x-required-scopes": ["write:agents"]},
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.OpenAPIToolSetPermissionDeleted, http_res
+            )
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404", "422"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "503", "application/json"):
+            response_data = unmarshal_json_response(errors.ErrorEnvelopeData, http_res)
+            raise errors.ErrorEnvelope(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def list_agents(
         self,
         *,

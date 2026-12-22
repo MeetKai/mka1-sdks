@@ -16,6 +16,15 @@ Create and manage reusable agent definitions.
 * [GetOpenAPIToolSet](#getopenapitoolset) - Get an imported OpenAPI tool set
 * [ReimportOpenAPIToolSet](#reimportopenapitoolset) - Replace an OpenAPI tool set with a new import
 * [DeleteOpenAPIToolSet](#deleteopenapitoolset) - Delete an OpenAPI tool set
+* [ListAgentPermissions](#listagentpermissions) - List who an agent is shared with
+* [CreateAgentPermission](#createagentpermission) - Share an agent
+* [DeleteAgentPermission](#deleteagentpermission) - Stop sharing an agent with one person, end user or team
+* [ListFunctionToolPermissions](#listfunctiontoolpermissions) - List who a function tool is shared with
+* [CreateFunctionToolPermission](#createfunctiontoolpermission) - Share a function tool
+* [DeleteFunctionToolPermission](#deletefunctiontoolpermission) - Stop sharing a function tool with one person, end user or team
+* [ListOpenAPIToolSetPermissions](#listopenapitoolsetpermissions) - List who an OpenAPI tool set is shared with
+* [CreateOpenAPIToolSetPermission](#createopenapitoolsetpermission) - Share an OpenAPI tool set
+* [DeleteOpenAPIToolSetPermission](#deleteopenapitoolsetpermission) - Stop sharing an OpenAPI tool set with one person, end user or team
 * [ListAgents](#listagents) - List agents
 * [CreateAgent](#createagent) - Create an agent
 * [GetAgent](#getagent) - Retrieve an agent
@@ -611,6 +620,525 @@ func main() {
 | Error Type         | Status Code        | Content Type       |
 | ------------------ | ------------------ | ------------------ |
 | apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListAgentPermissions
+
+Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listAgentPermissions" method="get" path="/api/v1/agents/{agent_id}/permissions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListAgentPermissions(ctx, "agt_support", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentPermissionList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `agentID`                                                           | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | agt_support                                                         |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.ListAgentPermissionsResponse](../../models/operations/listagentpermissionsresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## CreateAgentPermission
+
+Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createAgentPermission" method="post" path="/api/v1/agents/{agent_id}/permissions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.CreateAgentPermission(ctx, "agt_support", components.CreateAgentsSharePermissionRequestAgentsSharePermissionRequestTeam(
+        components.AgentsSharePermissionRequestTeam{
+            GranteeType: components.GranteeTypeTeamTeam,
+            TeamID: "team_support",
+            Role: components.AgentsGrantablePermissionRoleReader,
+        },
+    ), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentPermission != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |                                                                                                    |
+| `agentID`                                                                                          | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                | agt_support                                                                                        |
+| `body`                                                                                             | [components.AgentsSharePermissionRequest](../../models/components/agentssharepermissionrequest.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |                                                                                                    |
+| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |                                                                                                    |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |                                                                                                    |
+
+### Response
+
+**[*operations.CreateAgentPermissionResponse](../../models/operations/createagentpermissionresponse.md), error**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| apierrors.ErrorEnvelope      | 400, 401, 403, 404, 409, 422 | application/json             |
+| apierrors.ErrorEnvelope      | 503                          | application/json             |
+| apierrors.APIError           | 4XX, 5XX                     | \*/\*                        |
+
+## DeleteAgentPermission
+
+Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteAgentPermission" method="delete" path="/api/v1/agents/{agent_id}/permissions/{grantee_type}/{grantee_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.DeleteAgentPermission(ctx, "agt_support", components.AgentsPermissionGranteeTypeServiceAccount, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.AgentPermissionDeleted != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                             | Type                                                                                                                                                                                                                                                                  | Required                                                                                                                                                                                                                                                              | Description                                                                                                                                                                                                                                                           | Example                                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                                                                                                                                 | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                                                                                                                    | The context to use for the request.                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                       |
+| `agentID`                                                                                                                                                                                                                                                             | `string`                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                    | N/A                                                                                                                                                                                                                                                                   | agt_support                                                                                                                                                                                                                                                           |
+| `granteeType`                                                                                                                                                                                                                                                         | [components.AgentsPermissionGranteeType](../../models/components/agentspermissiongranteetype.md)                                                                                                                                                                      | :heavy_check_mark:                                                                                                                                                                                                                                                    | Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`). |                                                                                                                                                                                                                                                                       |
+| `granteeID`                                                                                                                                                                                                                                                           | `string`                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                    | The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.                                                                                                                                                             |                                                                                                                                                                                                                                                                       |
+| `xOnBehalfOf`                                                                                                                                                                                                                                                         | `*string`                                                                                                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                                                                    | Optional external end-user identifier forwarded by the API gateway.                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                       |
+| `opts`                                                                                                                                                                                                                                                                | [][operations.Option](../../models/operations/option.md)                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                    | The options for this request.                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                       |
+
+### Response
+
+**[*operations.DeleteAgentPermissionResponse](../../models/operations/deleteagentpermissionresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## ListFunctionToolPermissions
+
+Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listFunctionToolPermissions" method="get" path="/api/v1/agents/function-tools/{tool_id}/permissions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListFunctionToolPermissions(ctx, "fnt_order_lookup", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FunctionToolPermissionList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `toolID`                                                            | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | fnt_order_lookup                                                    |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.ListFunctionToolPermissionsResponse](../../models/operations/listfunctiontoolpermissionsresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## CreateFunctionToolPermission
+
+Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createFunctionToolPermission" method="post" path="/api/v1/agents/function-tools/{tool_id}/permissions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.CreateFunctionToolPermission(ctx, "fnt_order_lookup", components.CreateAgentsSharePermissionRequestAgentsSharePermissionRequestTeam(
+        components.AgentsSharePermissionRequestTeam{
+            GranteeType: components.GranteeTypeTeamTeam,
+            TeamID: "team_support",
+            Role: components.AgentsGrantablePermissionRoleReader,
+        },
+    ), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FunctionToolPermission != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |                                                                                                    |
+| `toolID`                                                                                           | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                | fnt_order_lookup                                                                                   |
+| `body`                                                                                             | [components.AgentsSharePermissionRequest](../../models/components/agentssharepermissionrequest.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |                                                                                                    |
+| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |                                                                                                    |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |                                                                                                    |
+
+### Response
+
+**[*operations.CreateFunctionToolPermissionResponse](../../models/operations/createfunctiontoolpermissionresponse.md), error**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| apierrors.ErrorEnvelope      | 400, 401, 403, 404, 409, 422 | application/json             |
+| apierrors.ErrorEnvelope      | 503                          | application/json             |
+| apierrors.APIError           | 4XX, 5XX                     | \*/\*                        |
+
+## DeleteFunctionToolPermission
+
+Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteFunctionToolPermission" method="delete" path="/api/v1/agents/function-tools/{tool_id}/permissions/{grantee_type}/{grantee_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.DeleteFunctionToolPermission(ctx, "fnt_order_lookup", components.AgentsPermissionGranteeTypeUser, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FunctionToolPermissionDeleted != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                             | Type                                                                                                                                                                                                                                                                  | Required                                                                                                                                                                                                                                                              | Description                                                                                                                                                                                                                                                           | Example                                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                                                                                                                                 | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                                                                                                                    | The context to use for the request.                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                       |
+| `toolID`                                                                                                                                                                                                                                                              | `string`                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                    | N/A                                                                                                                                                                                                                                                                   | fnt_order_lookup                                                                                                                                                                                                                                                      |
+| `granteeType`                                                                                                                                                                                                                                                         | [components.AgentsPermissionGranteeType](../../models/components/agentspermissiongranteetype.md)                                                                                                                                                                      | :heavy_check_mark:                                                                                                                                                                                                                                                    | Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`). |                                                                                                                                                                                                                                                                       |
+| `granteeID`                                                                                                                                                                                                                                                           | `string`                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                    | The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.                                                                                                                                                             |                                                                                                                                                                                                                                                                       |
+| `xOnBehalfOf`                                                                                                                                                                                                                                                         | `*string`                                                                                                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                                                                    | Optional external end-user identifier forwarded by the API gateway.                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                       |
+| `opts`                                                                                                                                                                                                                                                                | [][operations.Option](../../models/operations/option.md)                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                    | The options for this request.                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                       |
+
+### Response
+
+**[*operations.DeleteFunctionToolPermissionResponse](../../models/operations/deletefunctiontoolpermissionresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## ListOpenAPIToolSetPermissions
+
+Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOpenApiToolSetPermissions" method="get" path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListOpenAPIToolSetPermissions(ctx, "ots_petstore", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.OpenAPIToolSetPermissionList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `toolSetID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | ots_petstore                                                        |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.ListOpenAPIToolSetPermissionsResponse](../../models/operations/listopenapitoolsetpermissionsresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## CreateOpenAPIToolSetPermission
+
+Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="createOpenApiToolSetPermission" method="post" path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.CreateOpenAPIToolSetPermission(ctx, "ots_petstore", components.CreateAgentsSharePermissionRequestAgentsSharePermissionRequestTeam(
+        components.AgentsSharePermissionRequestTeam{
+            GranteeType: components.GranteeTypeTeamTeam,
+            TeamID: "team_support",
+            Role: components.AgentsGrantablePermissionRoleReader,
+        },
+    ), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.OpenAPIToolSetPermission != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | :heavy_check_mark:                                                                                 | The context to use for the request.                                                                |                                                                                                    |
+| `toolSetID`                                                                                        | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                | ots_petstore                                                                                       |
+| `body`                                                                                             | [components.AgentsSharePermissionRequest](../../models/components/agentssharepermissionrequest.md) | :heavy_check_mark:                                                                                 | N/A                                                                                                |                                                                                                    |
+| `xOnBehalfOf`                                                                                      | `*string`                                                                                          | :heavy_minus_sign:                                                                                 | Optional external end-user identifier forwarded by the API gateway.                                |                                                                                                    |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.md)                                           | :heavy_minus_sign:                                                                                 | The options for this request.                                                                      |                                                                                                    |
+
+### Response
+
+**[*operations.CreateOpenAPIToolSetPermissionResponse](../../models/operations/createopenapitoolsetpermissionresponse.md), error**
+
+### Errors
+
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| apierrors.ErrorEnvelope      | 400, 401, 403, 404, 409, 422 | application/json             |
+| apierrors.ErrorEnvelope      | 503                          | application/json             |
+| apierrors.APIError           | 4XX, 5XX                     | \*/\*                        |
+
+## DeleteOpenAPIToolSetPermission
+
+Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="deleteOpenApiToolSetPermission" method="delete" path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/permissions/{grantee_type}/{grantee_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.DeleteOpenAPIToolSetPermission(ctx, "ots_petstore", components.AgentsPermissionGranteeTypeExternalUser, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.OpenAPIToolSetPermissionDeleted != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                                                                                                             | Type                                                                                                                                                                                                                                                                  | Required                                                                                                                                                                                                                                                              | Description                                                                                                                                                                                                                                                           | Example                                                                                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                                                                                                                                                                 | [context.Context](https://pkg.go.dev/context#Context)                                                                                                                                                                                                                 | :heavy_check_mark:                                                                                                                                                                                                                                                    | The context to use for the request.                                                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                       |
+| `toolSetID`                                                                                                                                                                                                                                                           | `string`                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                    | N/A                                                                                                                                                                                                                                                                   | ots_petstore                                                                                                                                                                                                                                                          |
+| `granteeType`                                                                                                                                                                                                                                                         | [components.AgentsPermissionGranteeType](../../models/components/agentspermissiongranteetype.md)                                                                                                                                                                      | :heavy_check_mark:                                                                                                                                                                                                                                                    | Who a share names: a person of the organization (`user`), a service account of the organization (`service_account`), an end user that requests are made on behalf of with `X-On-Behalf-Of` (`external_user`), or every member of a team of the organization (`team`). |                                                                                                                                                                                                                                                                       |
+| `granteeID`                                                                                                                                                                                                                                                           | `string`                                                                                                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                                                    | The id for that type: a user id, a service account id, an end user's id, or a team id. Percent-encode it.                                                                                                                                                             |                                                                                                                                                                                                                                                                       |
+| `xOnBehalfOf`                                                                                                                                                                                                                                                         | `*string`                                                                                                                                                                                                                                                             | :heavy_minus_sign:                                                                                                                                                                                                                                                    | Optional external end-user identifier forwarded by the API gateway.                                                                                                                                                                                                   |                                                                                                                                                                                                                                                                       |
+| `opts`                                                                                                                                                                                                                                                                | [][operations.Option](../../models/operations/option.md)                                                                                                                                                                                                              | :heavy_minus_sign:                                                                                                                                                                                                                                                    | The options for this request.                                                                                                                                                                                                                                         |                                                                                                                                                                                                                                                                       |
+
+### Response
+
+**[*operations.DeleteOpenAPIToolSetPermissionResponse](../../models/operations/deleteopenapitoolsetpermissionresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 400, 401, 403, 404, 422 | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## ListAgents
 

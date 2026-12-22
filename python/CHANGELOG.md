@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.30.9 — 2026-12-22
+### Other changes
+* `sdk.agents.list_agent_permissions()`: Added
+* `sdk.agents.create_agent_permission()`: Added
+* `sdk.agents.delete_agent_permission()`: Added
+* `sdk.agents.list_function_tool_permissions()`: Added
+* `sdk.agents.create_function_tool_permission()`: Added
+* `sdk.agents.delete_function_tool_permission()`: Added
+* `sdk.agents.list_open_api_tool_set_permissions()`: Added
+* `sdk.agents.create_open_api_tool_set_permission()`: Added
+* `sdk.agents.delete_open_api_tool_set_permission()`: Added
+
 ## v0.30.8 — 2026-12-22
 ### Other changes
 * `sdk.agents.list_open_api_tool_sets()`: `response.data[].definition` Changed

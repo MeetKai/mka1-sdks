@@ -1,0 +1,9 @@
+# FunctionToolPermissionList
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Object`                                                                                                   | [components.FunctionToolPermissionListObject](../../models/components/functiontoolpermissionlistobject.md) | :heavy_check_mark:                                                                                         | N/A                                                                                                        |
+| `Data`                                                                                                     | [][components.FunctionToolPermission](../../models/components/functiontoolpermission.md)                   | :heavy_check_mark:                                                                                         | N/A                                                                                                        |

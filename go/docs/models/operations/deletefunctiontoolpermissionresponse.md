@@ -1,0 +1,9 @@
+# DeleteFunctionToolPermissionResponse
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                            | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                    | :heavy_check_mark:                                                                                    | N/A                                                                                                   |
+| `FunctionToolPermissionDeleted`                                                                       | [*components.FunctionToolPermissionDeleted](../../models/components/functiontoolpermissiondeleted.md) | :heavy_minus_sign:                                                                                    | Removed                                                                                               |

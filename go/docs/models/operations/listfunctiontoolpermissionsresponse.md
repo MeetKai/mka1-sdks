@@ -1,0 +1,9 @@
+# ListFunctionToolPermissionsResponse
+
+
+## Fields
+
+| Field                                                                                           | Type                                                                                            | Required                                                                                        | Description                                                                                     |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                      | [components.HTTPMetadata](../../models/components/httpmetadata.md)                              | :heavy_check_mark:                                                                              | N/A                                                                                             |
+| `FunctionToolPermissionList`                                                                    | [*components.FunctionToolPermissionList](../../models/components/functiontoolpermissionlist.md) | :heavy_minus_sign:                                                                              | Who the function tool is shared with                                                            |

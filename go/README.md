@@ -218,6 +218,15 @@ func main() {
 * [GetOpenAPIToolSet](docs/sdks/agents/README.md#getopenapitoolset) - Get an imported OpenAPI tool set
 * [ReimportOpenAPIToolSet](docs/sdks/agents/README.md#reimportopenapitoolset) - Replace an OpenAPI tool set with a new import
 * [DeleteOpenAPIToolSet](docs/sdks/agents/README.md#deleteopenapitoolset) - Delete an OpenAPI tool set
+* [ListAgentPermissions](docs/sdks/agents/README.md#listagentpermissions) - List who an agent is shared with
+* [CreateAgentPermission](docs/sdks/agents/README.md#createagentpermission) - Share an agent
+* [DeleteAgentPermission](docs/sdks/agents/README.md#deleteagentpermission) - Stop sharing an agent with one person, end user or team
+* [ListFunctionToolPermissions](docs/sdks/agents/README.md#listfunctiontoolpermissions) - List who a function tool is shared with
+* [CreateFunctionToolPermission](docs/sdks/agents/README.md#createfunctiontoolpermission) - Share a function tool
+* [DeleteFunctionToolPermission](docs/sdks/agents/README.md#deletefunctiontoolpermission) - Stop sharing a function tool with one person, end user or team
+* [ListOpenAPIToolSetPermissions](docs/sdks/agents/README.md#listopenapitoolsetpermissions) - List who an OpenAPI tool set is shared with
+* [CreateOpenAPIToolSetPermission](docs/sdks/agents/README.md#createopenapitoolsetpermission) - Share an OpenAPI tool set
+* [DeleteOpenAPIToolSetPermission](docs/sdks/agents/README.md#deleteopenapitoolsetpermission) - Stop sharing an OpenAPI tool set with one person, end user or team
 * [ListAgents](docs/sdks/agents/README.md#listagents) - List agents
 * [CreateAgent](docs/sdks/agents/README.md#createagent) - Create an agent
 * [GetAgent](docs/sdks/agents/README.md#getagent) - Retrieve an agent

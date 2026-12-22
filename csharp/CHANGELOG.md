@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.32.9 — 2026-12-22
+### Other changes
+* `Sdk.Agents.ListAgentPermissions()`: Added
+* `Sdk.Agents.CreateAgentPermission()`: Added
+* `Sdk.Agents.DeleteAgentPermission()`: Added
+* `Sdk.Agents.ListFunctionToolPermissions()`: Added
+* `Sdk.Agents.CreateFunctionToolPermission()`: Added
+* `Sdk.Agents.DeleteFunctionToolPermission()`: Added
+* `Sdk.Agents.ListOpenApiToolSetPermissions()`: Added
+* `Sdk.Agents.CreateOpenApiToolSetPermission()`: Added
+* `Sdk.Agents.DeleteOpenApiToolSetPermission()`: Added
+
 ## v0.32.8 — 2026-12-22
 ### Other changes
 * `Sdk.Agents.ListOpenApiToolSets()`: `response.data[].Definition` Changed
