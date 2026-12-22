@@ -228,6 +228,23 @@ export type ToolDefinitionContainerMemoryLimit = ClosedEnum<
   typeof ToolDefinitionContainerMemoryLimit
 >;
 
+export type NetworkPolicy2 = {
+  type: "allowlist";
+  allowedDomains?: Array<string> | undefined;
+};
+
+export type NetworkPolicy1 = {
+  type: "public_internet";
+};
+
+/**
+ * Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted.
+ */
+export type NetworkPolicy =
+  | NetworkPolicy1
+  | NetworkPolicy2
+  | discriminatedUnionTypes.Unknown<"type">;
+
 export type ToolDefinitionContainer2 = {
   type: ContainerType;
   /**
@@ -236,6 +253,14 @@ export type ToolDefinitionContainer2 = {
   sessionScope?: AgentsSandboxSessionScope | undefined;
   fileIds?: Array<string> | null | undefined;
   memoryLimit?: ToolDefinitionContainerMemoryLimit | null | undefined;
+  /**
+   * Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted.
+   */
+  networkPolicy?:
+    | NetworkPolicy1
+    | NetworkPolicy2
+    | discriminatedUnionTypes.Unknown<"type">
+    | undefined;
 };
 
 export type ToolDefinitionContainer = ToolDefinitionContainer2 | string;
@@ -1185,6 +1210,136 @@ export const ToolDefinitionContainerMemoryLimit$outboundSchema: z.ZodNativeEnum<
 > = ToolDefinitionContainerMemoryLimit$inboundSchema;
 
 /** @internal */
+export const NetworkPolicy2$inboundSchema: z.ZodType<
+  NetworkPolicy2,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.literal("allowlist"),
+    allowed_domains: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "allowed_domains": "allowedDomains",
+    });
+  })
+);
+/** @internal */
+export type NetworkPolicy2$Outbound = {
+  type: "allowlist";
+  allowed_domains?: Array<string> | undefined;
+};
+
+/** @internal */
+export const NetworkPolicy2$outboundSchema: z.ZodType<
+  NetworkPolicy2$Outbound,
+  z.ZodTypeDef,
+  NetworkPolicy2
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.literal("allowlist"),
+    allowedDomains: z.array(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      allowedDomains: "allowed_domains",
+    });
+  })
+);
+
+export function networkPolicy2ToJSON(networkPolicy2: NetworkPolicy2): string {
+  return JSON.stringify(NetworkPolicy2$outboundSchema.parse(networkPolicy2));
+}
+export function networkPolicy2FromJSON(
+  jsonString: string,
+): SafeParseResult<NetworkPolicy2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => NetworkPolicy2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'NetworkPolicy2' from JSON`,
+  );
+}
+
+/** @internal */
+export const NetworkPolicy1$inboundSchema: z.ZodType<
+  NetworkPolicy1,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.literal("public_internet"),
+  })
+);
+/** @internal */
+export type NetworkPolicy1$Outbound = {
+  type: "public_internet";
+};
+
+/** @internal */
+export const NetworkPolicy1$outboundSchema: z.ZodType<
+  NetworkPolicy1$Outbound,
+  z.ZodTypeDef,
+  NetworkPolicy1
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: z.literal("public_internet"),
+  })
+);
+
+export function networkPolicy1ToJSON(networkPolicy1: NetworkPolicy1): string {
+  return JSON.stringify(NetworkPolicy1$outboundSchema.parse(networkPolicy1));
+}
+export function networkPolicy1FromJSON(
+  jsonString: string,
+): SafeParseResult<NetworkPolicy1, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => NetworkPolicy1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'NetworkPolicy1' from JSON`,
+  );
+}
+
+/** @internal */
+export const NetworkPolicy$inboundSchema: z.ZodType<
+  NetworkPolicy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  discriminatedUnion("type", {
+    public_internet: z.lazy(() => NetworkPolicy1$inboundSchema),
+    allowlist: z.lazy(() => NetworkPolicy2$inboundSchema),
+  })
+);
+/** @internal */
+export type NetworkPolicy$Outbound =
+  | NetworkPolicy1$Outbound
+  | NetworkPolicy2$Outbound;
+
+/** @internal */
+export const NetworkPolicy$outboundSchema: z.ZodType<
+  NetworkPolicy$Outbound,
+  z.ZodTypeDef,
+  NetworkPolicy
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.union([
+    z.lazy(() => NetworkPolicy1$outboundSchema),
+    z.lazy(() => NetworkPolicy2$outboundSchema),
+  ])
+);
+
+export function networkPolicyToJSON(networkPolicy: NetworkPolicy): string {
+  return JSON.stringify(NetworkPolicy$outboundSchema.parse(networkPolicy));
+}
+export function networkPolicyFromJSON(
+  jsonString: string,
+): SafeParseResult<NetworkPolicy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => NetworkPolicy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'NetworkPolicy' from JSON`,
+  );
+}
+
+/** @internal */
 export const ToolDefinitionContainer2$inboundSchema: z.ZodType<
   ToolDefinitionContainer2,
   z.ZodTypeDef,
@@ -1196,11 +1351,16 @@ export const ToolDefinitionContainer2$inboundSchema: z.ZodType<
     file_ids: z.nullable(z.array(z.string())).optional(),
     memory_limit: z.nullable(ToolDefinitionContainerMemoryLimit$inboundSchema)
       .optional(),
+    network_policy: discriminatedUnion("type", {
+      public_internet: z.lazy(() => NetworkPolicy1$inboundSchema),
+      allowlist: z.lazy(() => NetworkPolicy2$inboundSchema),
+    }).optional(),
   }).transform((v) => {
     return remap$(v, {
       "session_scope": "sessionScope",
       "file_ids": "fileIds",
       "memory_limit": "memoryLimit",
+      "network_policy": "networkPolicy",
     });
   })
 );
@@ -1210,6 +1370,10 @@ export type ToolDefinitionContainer2$Outbound = {
   session_scope?: string | undefined;
   file_ids?: Array<string> | null | undefined;
   memory_limit?: string | null | undefined;
+  network_policy?:
+    | NetworkPolicy1$Outbound
+    | NetworkPolicy2$Outbound
+    | undefined;
 };
 
 /** @internal */
@@ -1224,11 +1388,16 @@ export const ToolDefinitionContainer2$outboundSchema: z.ZodType<
     fileIds: z.nullable(z.array(z.string())).optional(),
     memoryLimit: z.nullable(ToolDefinitionContainerMemoryLimit$outboundSchema)
       .optional(),
+    networkPolicy: z.union([
+      z.lazy(() => NetworkPolicy1$outboundSchema),
+      z.lazy(() => NetworkPolicy2$outboundSchema),
+    ]).optional(),
   }).transform((v) => {
     return remap$(v, {
       sessionScope: "session_scope",
       fileIds: "file_ids",
       memoryLimit: "memory_limit",
+      networkPolicy: "network_policy",
     });
   })
 );

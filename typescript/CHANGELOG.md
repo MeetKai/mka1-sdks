@@ -1,5 +1,46 @@
 # Changelog
 
+## v0.74.4 — 2026-12-22
+### Other changes
+* `sdk.agents.listAgentPermissions()`: Added
+* `sdk.agents.createAgentPermission()`: Added
+* `sdk.agents.deleteAgentPermission()`: Added
+* `sdk.agents.listFunctionToolPermissions()`: Added
+* `sdk.agents.createFunctionToolPermission()`: Added
+* `sdk.agents.deleteFunctionToolPermission()`: Added
+* `sdk.agents.listOpenApiToolSetPermissions()`: Added
+* `sdk.agents.createOpenApiToolSetPermission()`: Added
+* `sdk.agents.deleteOpenApiToolSetPermission()`: Added
+* `sdk.agentRuns.getAgentRunResponseId()`: Added
+* `sdk.llm.responses.create()`:
+  * `request.responsesCreateRequest.tools[]` Changed
+  * `response` Changed
+* `sdk.llm.responses.list()`: `response.data[].tools[]` Changed
+* `sdk.llm.responses.get()`: `response` Changed
+* `sdk.llm.responses.update()`: `response.tools[]` Changed
+* `sdk.llm.responses.cancel()`: `response.tools[]` Changed
+* `sdk.llm.speech.livekitToken()`: `request.livekitTokenRequest.llm.tools[]` Changed
+* `sdk.agents.listOpenApiToolSets()`: `response.data[].definition` Changed
+* `sdk.agents.importOpenApiToolSet()`:
+  * `request.importOpenApiToolSetRequest` Changed
+  * `response.definition` Changed
+* `sdk.agents.getOpenApiToolSet()`: `response.definition` Changed
+* `sdk.agents.reimportOpenApiToolSet()`:
+  * `request.importOpenApiToolSetRequest` Changed
+  * `response.definition` Changed
+* `sdk.agents.listAgents()`: `response.data[].tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agents.createAgent()`:
+  * `request.createAgentRequest.tools[].union(8).container.union(2).networkPolicy` Added
+  * `response.tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agents.getAgent()`: `response.tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agents.updateAgent()`:
+  * `request.updateAgentRequest.tools[].union(8).container.union(2).networkPolicy` Added
+  * `response.tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agents.restoreAgent()`: `response.tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agentVersions.listAgentVersions()`: `response.data[].tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agentVersions.getAgentVersion()`: `response.tools[].union(8).container.union(2).networkPolicy` Added
+* `sdk.agentVersions.rollbackAgentVersion()`: `response.tools[].union(8).container.union(2).networkPolicy` Added
+
 ## v0.74.3 — 2026-12-22
 ### Other changes
 * `sdk.agents.createFunctionTool()`: `error` Changed

@@ -196,6 +196,186 @@ const agentsDeleteOpenApiToolSet =
       ),
     )) as typeof import("../funcs/agentsDeleteOpenApiToolSet.js").agentsDeleteOpenApiToolSet;
 
+let agentsListAgentPermissions$module:
+  | Promise<typeof import("../funcs/agentsListAgentPermissions.js")>
+  | undefined;
+const agentsListAgentPermissions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListAgentPermissions.js").agentsListAgentPermissions
+    >
+  ) =>
+    new APIPromise(
+      (agentsListAgentPermissions$module ??= import(
+        "../funcs/agentsListAgentPermissions.js"
+      ).catch((error: unknown) => {
+        agentsListAgentPermissions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsListAgentPermissions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsListAgentPermissions.js").agentsListAgentPermissions;
+
+let agentsCreateAgentPermission$module:
+  | Promise<typeof import("../funcs/agentsCreateAgentPermission.js")>
+  | undefined;
+const agentsCreateAgentPermission =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsCreateAgentPermission.js").agentsCreateAgentPermission
+    >
+  ) =>
+    new APIPromise(
+      (agentsCreateAgentPermission$module ??= import(
+        "../funcs/agentsCreateAgentPermission.js"
+      ).catch((error: unknown) => {
+        agentsCreateAgentPermission$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsCreateAgentPermission(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsCreateAgentPermission.js").agentsCreateAgentPermission;
+
+let agentsDeleteAgentPermission$module:
+  | Promise<typeof import("../funcs/agentsDeleteAgentPermission.js")>
+  | undefined;
+const agentsDeleteAgentPermission =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsDeleteAgentPermission.js").agentsDeleteAgentPermission
+    >
+  ) =>
+    new APIPromise(
+      (agentsDeleteAgentPermission$module ??= import(
+        "../funcs/agentsDeleteAgentPermission.js"
+      ).catch((error: unknown) => {
+        agentsDeleteAgentPermission$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsDeleteAgentPermission(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsDeleteAgentPermission.js").agentsDeleteAgentPermission;
+
+let agentsListFunctionToolPermissions$module:
+  | Promise<typeof import("../funcs/agentsListFunctionToolPermissions.js")>
+  | undefined;
+const agentsListFunctionToolPermissions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListFunctionToolPermissions.js").agentsListFunctionToolPermissions
+    >
+  ) =>
+    new APIPromise(
+      (agentsListFunctionToolPermissions$module ??= import(
+        "../funcs/agentsListFunctionToolPermissions.js"
+      ).catch((error: unknown) => {
+        agentsListFunctionToolPermissions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsListFunctionToolPermissions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsListFunctionToolPermissions.js").agentsListFunctionToolPermissions;
+
+let agentsCreateFunctionToolPermission$module:
+  | Promise<typeof import("../funcs/agentsCreateFunctionToolPermission.js")>
+  | undefined;
+const agentsCreateFunctionToolPermission =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsCreateFunctionToolPermission.js").agentsCreateFunctionToolPermission
+    >
+  ) =>
+    new APIPromise(
+      (agentsCreateFunctionToolPermission$module ??= import(
+        "../funcs/agentsCreateFunctionToolPermission.js"
+      ).catch((error: unknown) => {
+        agentsCreateFunctionToolPermission$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsCreateFunctionToolPermission(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsCreateFunctionToolPermission.js").agentsCreateFunctionToolPermission;
+
+let agentsDeleteFunctionToolPermission$module:
+  | Promise<typeof import("../funcs/agentsDeleteFunctionToolPermission.js")>
+  | undefined;
+const agentsDeleteFunctionToolPermission =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsDeleteFunctionToolPermission.js").agentsDeleteFunctionToolPermission
+    >
+  ) =>
+    new APIPromise(
+      (agentsDeleteFunctionToolPermission$module ??= import(
+        "../funcs/agentsDeleteFunctionToolPermission.js"
+      ).catch((error: unknown) => {
+        agentsDeleteFunctionToolPermission$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsDeleteFunctionToolPermission(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsDeleteFunctionToolPermission.js").agentsDeleteFunctionToolPermission;
+
+let agentsListOpenApiToolSetPermissions$module:
+  | Promise<typeof import("../funcs/agentsListOpenApiToolSetPermissions.js")>
+  | undefined;
+const agentsListOpenApiToolSetPermissions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListOpenApiToolSetPermissions.js").agentsListOpenApiToolSetPermissions
+    >
+  ) =>
+    new APIPromise(
+      (agentsListOpenApiToolSetPermissions$module ??= import(
+        "../funcs/agentsListOpenApiToolSetPermissions.js"
+      ).catch((error: unknown) => {
+        agentsListOpenApiToolSetPermissions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsListOpenApiToolSetPermissions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsListOpenApiToolSetPermissions.js").agentsListOpenApiToolSetPermissions;
+
+let agentsCreateOpenApiToolSetPermission$module:
+  | Promise<typeof import("../funcs/agentsCreateOpenApiToolSetPermission.js")>
+  | undefined;
+const agentsCreateOpenApiToolSetPermission =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsCreateOpenApiToolSetPermission.js").agentsCreateOpenApiToolSetPermission
+    >
+  ) =>
+    new APIPromise(
+      (agentsCreateOpenApiToolSetPermission$module ??= import(
+        "../funcs/agentsCreateOpenApiToolSetPermission.js"
+      ).catch((error: unknown) => {
+        agentsCreateOpenApiToolSetPermission$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsCreateOpenApiToolSetPermission(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsCreateOpenApiToolSetPermission.js").agentsCreateOpenApiToolSetPermission;
+
+let agentsDeleteOpenApiToolSetPermission$module:
+  | Promise<typeof import("../funcs/agentsDeleteOpenApiToolSetPermission.js")>
+  | undefined;
+const agentsDeleteOpenApiToolSetPermission =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsDeleteOpenApiToolSetPermission.js").agentsDeleteOpenApiToolSetPermission
+    >
+  ) =>
+    new APIPromise(
+      (agentsDeleteOpenApiToolSetPermission$module ??= import(
+        "../funcs/agentsDeleteOpenApiToolSetPermission.js"
+      ).catch((error: unknown) => {
+        agentsDeleteOpenApiToolSetPermission$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsDeleteOpenApiToolSetPermission(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsDeleteOpenApiToolSetPermission.js").agentsDeleteOpenApiToolSetPermission;
+
 let agentsListAgents$module:
   | Promise<typeof import("../funcs/agentsListAgents.js")>
   | undefined;
@@ -485,7 +665,7 @@ export class Agents extends ClientSDK {
    * Import an OpenAPI document as a tool set
    *
    * @remarks
-   * Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a credential vault server registered for the API's base URL.
+   * Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a saved secret for the API host or a credential vault server for its base URL.
    */
   async importOpenApiToolSet(
     request: operations.ImportOpenApiToolSetRequest,
@@ -540,6 +720,159 @@ export class Agents extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.DeleteOpenApiToolSetResponseBody> {
     return unwrapAsync(agentsDeleteOpenApiToolSet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List who an agent is shared with
+   *
+   * @remarks
+   * Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async listAgentPermissions(
+    request: operations.ListAgentPermissionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentPermissionList> {
+    return unwrapAsync(agentsListAgentPermissions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Share an agent
+   *
+   * @remarks
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async createAgentPermission(
+    request: operations.CreateAgentPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentPermission> {
+    return unwrapAsync(agentsCreateAgentPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop sharing an agent with one person, end user or team
+   *
+   * @remarks
+   * Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async deleteAgentPermission(
+    request: operations.DeleteAgentPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentPermissionDeleted> {
+    return unwrapAsync(agentsDeleteAgentPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List who a function tool is shared with
+   *
+   * @remarks
+   * Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async listFunctionToolPermissions(
+    request: operations.ListFunctionToolPermissionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolPermissionList> {
+    return unwrapAsync(agentsListFunctionToolPermissions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Share a function tool
+   *
+   * @remarks
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async createFunctionToolPermission(
+    request: operations.CreateFunctionToolPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolPermission> {
+    return unwrapAsync(agentsCreateFunctionToolPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop sharing a function tool with one person, end user or team
+   *
+   * @remarks
+   * Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async deleteFunctionToolPermission(
+    request: operations.DeleteFunctionToolPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolPermissionDeleted> {
+    return unwrapAsync(agentsDeleteFunctionToolPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List who an OpenAPI tool set is shared with
+   *
+   * @remarks
+   * Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async listOpenApiToolSetPermissions(
+    request: operations.ListOpenApiToolSetPermissionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetPermissionList> {
+    return unwrapAsync(agentsListOpenApiToolSetPermissions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Share an OpenAPI tool set
+   *
+   * @remarks
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async createOpenApiToolSetPermission(
+    request: operations.CreateOpenApiToolSetPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetPermission> {
+    return unwrapAsync(agentsCreateOpenApiToolSetPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop sharing an OpenAPI tool set with one person, end user or team
+   *
+   * @remarks
+   * Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async deleteOpenApiToolSetPermission(
+    request: operations.DeleteOpenApiToolSetPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetPermissionDeleted> {
+    return unwrapAsync(agentsDeleteOpenApiToolSetPermission(
       this,
       request,
       options,

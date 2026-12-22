@@ -5,6 +5,7 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
@@ -12,6 +13,20 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  * The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB).
  */
 export type Spec = string | { [k: string]: any };
+
+/**
+ * Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+ */
+export const ImportOpenApiToolSetRequestSecretHeader = {
+  Authorization: "Authorization",
+  XAPIKey: "X-API-Key",
+} as const;
+/**
+ * Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+ */
+export type ImportOpenApiToolSetRequestSecretHeader = ClosedEnum<
+  typeof ImportOpenApiToolSetRequestSecretHeader
+>;
 
 export type ImportOpenApiToolSetRequest = {
   /**
@@ -30,6 +45,14 @@ export type ImportOpenApiToolSetRequest = {
    * operationIds to import. Defaults to every supported operation (at most 128).
    */
   operations?: Array<string> | undefined;
+  /**
+   * Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+   */
+  secretId?: string | undefined;
+  /**
+   * Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+   */
+  secretHeader?: ImportOpenApiToolSetRequestSecretHeader | undefined;
   /**
    * Credential vault server, registered for the API's base URL, whose credential authenticates every call.
    */
@@ -64,6 +87,17 @@ export function specFromJSON(
 }
 
 /** @internal */
+export const ImportOpenApiToolSetRequestSecretHeader$inboundSchema:
+  z.ZodNativeEnum<typeof ImportOpenApiToolSetRequestSecretHeader> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(ImportOpenApiToolSetRequestSecretHeader)
+    );
+/** @internal */
+export const ImportOpenApiToolSetRequestSecretHeader$outboundSchema:
+  z.ZodNativeEnum<typeof ImportOpenApiToolSetRequestSecretHeader> =
+    ImportOpenApiToolSetRequestSecretHeader$inboundSchema;
+
+/** @internal */
 export const ImportOpenApiToolSetRequest$inboundSchema: z.ZodType<
   ImportOpenApiToolSetRequest,
   z.ZodTypeDef,
@@ -74,11 +108,16 @@ export const ImportOpenApiToolSetRequest$inboundSchema: z.ZodType<
     spec: z.union([z.string(), z.record(z.any())]),
     server_url: z.string().optional(),
     operations: z.array(z.string()).optional(),
+    secret_id: z.string().optional(),
+    secret_header: ImportOpenApiToolSetRequestSecretHeader$inboundSchema
+      .optional(),
     mcp_server_id: z.string().optional(),
     mcp_credential_id: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_url": "serverUrl",
+      "secret_id": "secretId",
+      "secret_header": "secretHeader",
       "mcp_server_id": "mcpServerId",
       "mcp_credential_id": "mcpCredentialId",
     });
@@ -90,6 +129,8 @@ export type ImportOpenApiToolSetRequest$Outbound = {
   spec: string | { [k: string]: any };
   server_url?: string | undefined;
   operations?: Array<string> | undefined;
+  secret_id?: string | undefined;
+  secret_header?: string | undefined;
   mcp_server_id?: string | undefined;
   mcp_credential_id?: string | undefined;
 };
@@ -105,11 +146,16 @@ export const ImportOpenApiToolSetRequest$outboundSchema: z.ZodType<
     spec: z.union([z.string(), z.record(z.any())]),
     serverUrl: z.string().optional(),
     operations: z.array(z.string()).optional(),
+    secretId: z.string().optional(),
+    secretHeader: ImportOpenApiToolSetRequestSecretHeader$outboundSchema
+      .optional(),
     mcpServerId: z.string().optional(),
     mcpCredentialId: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       serverUrl: "server_url",
+      secretId: "secret_id",
+      secretHeader: "secret_header",
       mcpServerId: "mcp_server_id",
       mcpCredentialId: "mcp_credential_id",
     });

@@ -3,20 +3,29 @@
  */
 
 import { agentsCreateAgent } from "../funcs/agentsCreateAgent.js";
+import { agentsCreateAgentPermission } from "../funcs/agentsCreateAgentPermission.js";
 import { agentsCreateAgentSecret } from "../funcs/agentsCreateAgentSecret.js";
 import { agentsCreateFunctionTool } from "../funcs/agentsCreateFunctionTool.js";
+import { agentsCreateFunctionToolPermission } from "../funcs/agentsCreateFunctionToolPermission.js";
+import { agentsCreateOpenApiToolSetPermission } from "../funcs/agentsCreateOpenApiToolSetPermission.js";
 import { agentsDeleteAgent } from "../funcs/agentsDeleteAgent.js";
+import { agentsDeleteAgentPermission } from "../funcs/agentsDeleteAgentPermission.js";
 import { agentsDeleteAgentSecret } from "../funcs/agentsDeleteAgentSecret.js";
 import { agentsDeleteFunctionTool } from "../funcs/agentsDeleteFunctionTool.js";
+import { agentsDeleteFunctionToolPermission } from "../funcs/agentsDeleteFunctionToolPermission.js";
 import { agentsDeleteOpenApiToolSet } from "../funcs/agentsDeleteOpenApiToolSet.js";
+import { agentsDeleteOpenApiToolSetPermission } from "../funcs/agentsDeleteOpenApiToolSetPermission.js";
 import { agentsGetAgent } from "../funcs/agentsGetAgent.js";
 import { agentsGetAgentSecret } from "../funcs/agentsGetAgentSecret.js";
 import { agentsGetFunctionTool } from "../funcs/agentsGetFunctionTool.js";
 import { agentsGetOpenApiToolSet } from "../funcs/agentsGetOpenApiToolSet.js";
 import { agentsImportOpenApiToolSet } from "../funcs/agentsImportOpenApiToolSet.js";
+import { agentsListAgentPermissions } from "../funcs/agentsListAgentPermissions.js";
 import { agentsListAgents } from "../funcs/agentsListAgents.js";
 import { agentsListAgentSecrets } from "../funcs/agentsListAgentSecrets.js";
+import { agentsListFunctionToolPermissions } from "../funcs/agentsListFunctionToolPermissions.js";
 import { agentsListFunctionTools } from "../funcs/agentsListFunctionTools.js";
+import { agentsListOpenApiToolSetPermissions } from "../funcs/agentsListOpenApiToolSetPermissions.js";
 import { agentsListOpenApiToolSets } from "../funcs/agentsListOpenApiToolSets.js";
 import { agentsReimportOpenApiToolSet } from "../funcs/agentsReimportOpenApiToolSet.js";
 import { agentsRestoreAgent } from "../funcs/agentsRestoreAgent.js";
@@ -123,7 +132,7 @@ export class Agents extends ClientSDK {
    * Import an OpenAPI document as a tool set
    *
    * @remarks
-   * Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a credential vault server registered for the API's base URL.
+   * Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a saved secret for the API host or a credential vault server for its base URL.
    */
   async importOpenApiToolSet(
     request: operations.ImportOpenApiToolSetRequest,
@@ -178,6 +187,159 @@ export class Agents extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.DeleteOpenApiToolSetResponseBody> {
     return unwrapAsync(agentsDeleteOpenApiToolSet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List who an agent is shared with
+   *
+   * @remarks
+   * Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async listAgentPermissions(
+    request: operations.ListAgentPermissionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentPermissionList> {
+    return unwrapAsync(agentsListAgentPermissions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Share an agent
+   *
+   * @remarks
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async createAgentPermission(
+    request: operations.CreateAgentPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentPermission> {
+    return unwrapAsync(agentsCreateAgentPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop sharing an agent with one person, end user or team
+   *
+   * @remarks
+   * Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async deleteAgentPermission(
+    request: operations.DeleteAgentPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentPermissionDeleted> {
+    return unwrapAsync(agentsDeleteAgentPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List who a function tool is shared with
+   *
+   * @remarks
+   * Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async listFunctionToolPermissions(
+    request: operations.ListFunctionToolPermissionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolPermissionList> {
+    return unwrapAsync(agentsListFunctionToolPermissions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Share a function tool
+   *
+   * @remarks
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async createFunctionToolPermission(
+    request: operations.CreateFunctionToolPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolPermission> {
+    return unwrapAsync(agentsCreateFunctionToolPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop sharing a function tool with one person, end user or team
+   *
+   * @remarks
+   * Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async deleteFunctionToolPermission(
+    request: operations.DeleteFunctionToolPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolPermissionDeleted> {
+    return unwrapAsync(agentsDeleteFunctionToolPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List who an OpenAPI tool set is shared with
+   *
+   * @remarks
+   * Its creator first, as `manager`, then the teams it is shared with, then every person and end user, by id. The list is complete, not paginated. Admins of the organization manage it too and are not listed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async listOpenApiToolSetPermissions(
+    request: operations.ListOpenApiToolSetPermissionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetPermissionList> {
+    return unwrapAsync(agentsListOpenApiToolSetPermissions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Share an OpenAPI tool set
+   *
+   * @remarks
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async createOpenApiToolSetPermission(
+    request: operations.CreateOpenApiToolSetPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetPermission> {
+    return unwrapAsync(agentsCreateOpenApiToolSetPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Stop sharing an OpenAPI tool set with one person, end user or team
+   *
+   * @remarks
+   * Removes whatever role they hold. The creator's and the organization admins' access cannot be removed. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   */
+  async deleteOpenApiToolSetPermission(
+    request: operations.DeleteOpenApiToolSetPermissionRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetPermissionDeleted> {
+    return unwrapAsync(agentsDeleteOpenApiToolSetPermission(
       this,
       request,
       options,

@@ -23,12 +23,34 @@ export type AgentsOpenApiToolDefinitionType = ClosedEnum<
 >;
 
 /**
+ * Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+ */
+export const AgentsOpenApiToolDefinitionSecretHeader = {
+  Authorization: "Authorization",
+  XAPIKey: "X-API-Key",
+} as const;
+/**
+ * Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+ */
+export type AgentsOpenApiToolDefinitionSecretHeader = ClosedEnum<
+  typeof AgentsOpenApiToolDefinitionSecretHeader
+>;
+
+/**
  * The normalized tool definition an agent run sends. It holds credential references, never credential values.
  */
 export type AgentsOpenApiToolDefinition = {
   type: AgentsOpenApiToolDefinitionType;
   name: string;
   serverUrl: string;
+  /**
+   * Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+   */
+  secretId?: string | undefined;
+  /**
+   * Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+   */
+  secretHeader?: AgentsOpenApiToolDefinitionSecretHeader | undefined;
   mcpServerId?: string | undefined;
   mcpCredentialId?: string | undefined;
   operations: Array<AgentsOpenApiOperation>;
@@ -46,6 +68,17 @@ export const AgentsOpenApiToolDefinitionType$outboundSchema: z.ZodNativeEnum<
 > = AgentsOpenApiToolDefinitionType$inboundSchema;
 
 /** @internal */
+export const AgentsOpenApiToolDefinitionSecretHeader$inboundSchema:
+  z.ZodNativeEnum<typeof AgentsOpenApiToolDefinitionSecretHeader> =
+    /* @__PURE__ */ lazySchema$(() =>
+      z.nativeEnum(AgentsOpenApiToolDefinitionSecretHeader)
+    );
+/** @internal */
+export const AgentsOpenApiToolDefinitionSecretHeader$outboundSchema:
+  z.ZodNativeEnum<typeof AgentsOpenApiToolDefinitionSecretHeader> =
+    AgentsOpenApiToolDefinitionSecretHeader$inboundSchema;
+
+/** @internal */
 export const AgentsOpenApiToolDefinition$inboundSchema: z.ZodType<
   AgentsOpenApiToolDefinition,
   z.ZodTypeDef,
@@ -55,12 +88,17 @@ export const AgentsOpenApiToolDefinition$inboundSchema: z.ZodType<
     type: AgentsOpenApiToolDefinitionType$inboundSchema,
     name: z.string(),
     server_url: z.string(),
+    secret_id: z.string().optional(),
+    secret_header: AgentsOpenApiToolDefinitionSecretHeader$inboundSchema
+      .optional(),
     mcp_server_id: z.string().optional(),
     mcp_credential_id: z.string().optional(),
     operations: z.array(AgentsOpenApiOperation$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "server_url": "serverUrl",
+      "secret_id": "secretId",
+      "secret_header": "secretHeader",
       "mcp_server_id": "mcpServerId",
       "mcp_credential_id": "mcpCredentialId",
     });
@@ -71,6 +109,8 @@ export type AgentsOpenApiToolDefinition$Outbound = {
   type: string;
   name: string;
   server_url: string;
+  secret_id?: string | undefined;
+  secret_header?: string | undefined;
   mcp_server_id?: string | undefined;
   mcp_credential_id?: string | undefined;
   operations: Array<AgentsOpenApiOperation$Outbound>;
@@ -86,12 +126,17 @@ export const AgentsOpenApiToolDefinition$outboundSchema: z.ZodType<
     type: AgentsOpenApiToolDefinitionType$outboundSchema,
     name: z.string(),
     serverUrl: z.string(),
+    secretId: z.string().optional(),
+    secretHeader: AgentsOpenApiToolDefinitionSecretHeader$outboundSchema
+      .optional(),
     mcpServerId: z.string().optional(),
     mcpCredentialId: z.string().optional(),
     operations: z.array(AgentsOpenApiOperation$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       serverUrl: "server_url",
+      secretId: "secret_id",
+      secretHeader: "secret_header",
       mcpServerId: "mcp_server_id",
       mcpCredentialId: "mcp_credential_id",
     });

@@ -160,6 +160,26 @@ const agentRunsResumeAgentRunToolApproval =
       ),
     )) as typeof import("../funcs/agentRunsResumeAgentRunToolApproval.js").agentRunsResumeAgentRunToolApproval;
 
+let agentRunsGetAgentRunResponseId$module:
+  | Promise<typeof import("../funcs/agentRunsGetAgentRunResponseId.js")>
+  | undefined;
+const agentRunsGetAgentRunResponseId =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentRunsGetAgentRunResponseId.js").agentRunsGetAgentRunResponseId
+    >
+  ) =>
+    new APIPromise(
+      (agentRunsGetAgentRunResponseId$module ??= import(
+        "../funcs/agentRunsGetAgentRunResponseId.js"
+      ).catch((error: unknown) => {
+        agentRunsGetAgentRunResponseId$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentRunsGetAgentRunResponseId(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentRunsGetAgentRunResponseId.js").agentRunsGetAgentRunResponseId;
+
 let agentRunsGetAgentRun$module:
   | Promise<typeof import("../funcs/agentRunsGetAgentRun.js")>
   | undefined;
@@ -306,6 +326,23 @@ export class AgentRuns extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentRunApprovalResume> {
     return unwrapAsync(agentRunsResumeAgentRunToolApproval(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Look up the gateway response ID for a visible agent run
+   *
+   * @remarks
+   * Requires read:agents in the active team. Returns null for a run without a linked response.
+   */
+  async getAgentRunResponseId(
+    request: operations.GetAgentRunResponseIdRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetAgentRunResponseIdResponseBody> {
+    return unwrapAsync(agentRunsGetAgentRunResponseId(
       this,
       request,
       options,

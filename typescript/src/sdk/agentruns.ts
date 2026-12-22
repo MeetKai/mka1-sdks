@@ -7,6 +7,7 @@ import { agentRunsCreateAgentHelperRun } from "../funcs/agentRunsCreateAgentHelp
 import { agentRunsCreateAgentRun } from "../funcs/agentRunsCreateAgentRun.js";
 import { agentRunsDecideAgentRunMcpApproval } from "../funcs/agentRunsDecideAgentRunMcpApproval.js";
 import { agentRunsGetAgentRun } from "../funcs/agentRunsGetAgentRun.js";
+import { agentRunsGetAgentRunResponseId } from "../funcs/agentRunsGetAgentRunResponseId.js";
 import { agentRunsListAgentRuns } from "../funcs/agentRunsListAgentRuns.js";
 import { agentRunsResumeAgentRunToolApproval } from "../funcs/agentRunsResumeAgentRunToolApproval.js";
 import { agentRunsStreamAgentRunEvents } from "../funcs/agentRunsStreamAgentRunEvents.js";
@@ -144,6 +145,23 @@ export class AgentRuns extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.AgentRunApprovalResume> {
     return unwrapAsync(agentRunsResumeAgentRunToolApproval(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Look up the gateway response ID for a visible agent run
+   *
+   * @remarks
+   * Requires read:agents in the active team. Returns null for a run without a linked response.
+   */
+  async getAgentRunResponseId(
+    request: operations.GetAgentRunResponseIdRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetAgentRunResponseIdResponseBody> {
+    return unwrapAsync(agentRunsGetAgentRunResponseId(
       this,
       request,
       options,

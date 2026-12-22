@@ -29,6 +29,7 @@ import { tool$agentRunsCreateAgentHelperRun } from "./tools/agentRunsCreateAgent
 import { tool$agentRunsCreateAgentRun } from "./tools/agentRunsCreateAgentRun.js";
 import { tool$agentRunsDecideAgentRunMcpApproval } from "./tools/agentRunsDecideAgentRunMcpApproval.js";
 import { tool$agentRunsGetAgentRun } from "./tools/agentRunsGetAgentRun.js";
+import { tool$agentRunsGetAgentRunResponseId } from "./tools/agentRunsGetAgentRunResponseId.js";
 import { tool$agentRunsListAgentRuns } from "./tools/agentRunsListAgentRuns.js";
 import { tool$agentRunsResumeAgentRunToolApproval } from "./tools/agentRunsResumeAgentRunToolApproval.js";
 import { tool$agentRunsStreamAgentRunEvents } from "./tools/agentRunsStreamAgentRunEvents.js";
@@ -41,20 +42,29 @@ import { tool$agentSchedulesPauseAgentSchedule } from "./tools/agentSchedulesPau
 import { tool$agentSchedulesResumeAgentSchedule } from "./tools/agentSchedulesResumeAgentSchedule.js";
 import { tool$agentSchedulesUpdateAgentSchedule } from "./tools/agentSchedulesUpdateAgentSchedule.js";
 import { tool$agentsCreateAgent } from "./tools/agentsCreateAgent.js";
+import { tool$agentsCreateAgentPermission } from "./tools/agentsCreateAgentPermission.js";
 import { tool$agentsCreateAgentSecret } from "./tools/agentsCreateAgentSecret.js";
 import { tool$agentsCreateFunctionTool } from "./tools/agentsCreateFunctionTool.js";
+import { tool$agentsCreateFunctionToolPermission } from "./tools/agentsCreateFunctionToolPermission.js";
+import { tool$agentsCreateOpenApiToolSetPermission } from "./tools/agentsCreateOpenApiToolSetPermission.js";
 import { tool$agentsDeleteAgent } from "./tools/agentsDeleteAgent.js";
+import { tool$agentsDeleteAgentPermission } from "./tools/agentsDeleteAgentPermission.js";
 import { tool$agentsDeleteAgentSecret } from "./tools/agentsDeleteAgentSecret.js";
 import { tool$agentsDeleteFunctionTool } from "./tools/agentsDeleteFunctionTool.js";
+import { tool$agentsDeleteFunctionToolPermission } from "./tools/agentsDeleteFunctionToolPermission.js";
 import { tool$agentsDeleteOpenApiToolSet } from "./tools/agentsDeleteOpenApiToolSet.js";
+import { tool$agentsDeleteOpenApiToolSetPermission } from "./tools/agentsDeleteOpenApiToolSetPermission.js";
 import { tool$agentsGetAgent } from "./tools/agentsGetAgent.js";
 import { tool$agentsGetAgentSecret } from "./tools/agentsGetAgentSecret.js";
 import { tool$agentsGetFunctionTool } from "./tools/agentsGetFunctionTool.js";
 import { tool$agentsGetOpenApiToolSet } from "./tools/agentsGetOpenApiToolSet.js";
 import { tool$agentsImportOpenApiToolSet } from "./tools/agentsImportOpenApiToolSet.js";
+import { tool$agentsListAgentPermissions } from "./tools/agentsListAgentPermissions.js";
 import { tool$agentsListAgents } from "./tools/agentsListAgents.js";
 import { tool$agentsListAgentSecrets } from "./tools/agentsListAgentSecrets.js";
+import { tool$agentsListFunctionToolPermissions } from "./tools/agentsListFunctionToolPermissions.js";
 import { tool$agentsListFunctionTools } from "./tools/agentsListFunctionTools.js";
+import { tool$agentsListOpenApiToolSetPermissions } from "./tools/agentsListOpenApiToolSetPermissions.js";
 import { tool$agentsListOpenApiToolSets } from "./tools/agentsListOpenApiToolSets.js";
 import { tool$agentsReimportOpenApiToolSet } from "./tools/agentsReimportOpenApiToolSet.js";
 import { tool$agentsRestoreAgent } from "./tools/agentsRestoreAgent.js";
@@ -690,7 +700,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.74.3",
+    version: "0.74.4",
   });
 
   const client = new SDKCore({
@@ -779,6 +789,15 @@ export function createMCPServer(deps: {
   tool(tool$agentsGetOpenApiToolSet);
   tool(tool$agentsReimportOpenApiToolSet);
   tool(tool$agentsDeleteOpenApiToolSet);
+  tool(tool$agentsListAgentPermissions);
+  tool(tool$agentsCreateAgentPermission);
+  tool(tool$agentsDeleteAgentPermission);
+  tool(tool$agentsListFunctionToolPermissions);
+  tool(tool$agentsCreateFunctionToolPermission);
+  tool(tool$agentsDeleteFunctionToolPermission);
+  tool(tool$agentsListOpenApiToolSetPermissions);
+  tool(tool$agentsCreateOpenApiToolSetPermission);
+  tool(tool$agentsDeleteOpenApiToolSetPermission);
   tool(tool$agentsListAgents);
   tool(tool$agentsCreateAgent);
   tool(tool$agentsGetAgent);
@@ -827,6 +846,7 @@ export function createMCPServer(deps: {
   tool(tool$agentRunsWakeAgentRun);
   tool(tool$agentRunsDecideAgentRunMcpApproval);
   tool(tool$agentRunsResumeAgentRunToolApproval);
+  tool(tool$agentRunsGetAgentRunResponseId);
   tool(tool$agentRunsGetAgentRun);
   tool(tool$billingGetOrganizationBilling);
   tool(tool$billingSetOrganizationBillingEnabled);

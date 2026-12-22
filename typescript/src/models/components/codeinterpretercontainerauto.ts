@@ -9,6 +9,12 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  InterpreterNetworkPolicy,
+  InterpreterNetworkPolicy$inboundSchema,
+  InterpreterNetworkPolicy$Outbound,
+  InterpreterNetworkPolicy$outboundSchema,
+} from "./interpreternetworkpolicy.js";
+import {
   SandboxSessionScope,
   SandboxSessionScope$inboundSchema,
   SandboxSessionScope$outboundSchema,
@@ -26,6 +32,7 @@ export type MemoryLimit = ClosedEnum<typeof MemoryLimit>;
 
 export type CodeInterpreterContainerAuto = {
   type: "auto";
+  networkPolicy?: InterpreterNetworkPolicy | undefined;
   /**
    * Workspace lifetime. conversation (default) reuses the conversation or previous_response_id chain workspace; independent top-level responses start fresh. Delegated agents inherit their parent's workspace by default without inheriting its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance.
    */
@@ -52,11 +59,13 @@ export const CodeInterpreterContainerAuto$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: z.literal("auto"),
+    network_policy: InterpreterNetworkPolicy$inboundSchema.optional(),
     session_scope: SandboxSessionScope$inboundSchema.optional(),
     file_ids: z.nullable(z.array(z.string())).optional(),
     memory_limit: z.nullable(MemoryLimit$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
+      "network_policy": "networkPolicy",
       "session_scope": "sessionScope",
       "file_ids": "fileIds",
       "memory_limit": "memoryLimit",
@@ -66,6 +75,7 @@ export const CodeInterpreterContainerAuto$inboundSchema: z.ZodType<
 /** @internal */
 export type CodeInterpreterContainerAuto$Outbound = {
   type: "auto";
+  network_policy?: InterpreterNetworkPolicy$Outbound | undefined;
   session_scope?: string | undefined;
   file_ids?: Array<string> | null | undefined;
   memory_limit?: string | null | undefined;
@@ -79,11 +89,13 @@ export const CodeInterpreterContainerAuto$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: z.literal("auto"),
+    networkPolicy: InterpreterNetworkPolicy$outboundSchema.optional(),
     sessionScope: SandboxSessionScope$outboundSchema.optional(),
     fileIds: z.nullable(z.array(z.string())).optional(),
     memoryLimit: z.nullable(MemoryLimit$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
+      networkPolicy: "network_policy",
       sessionScope: "session_scope",
       fileIds: "file_ids",
       memoryLimit: "memory_limit",
