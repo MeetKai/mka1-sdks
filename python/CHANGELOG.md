@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.30.6 — 2026-12-22
+### Other changes
+* `sdk.agent_runs.get_agent_run_response_id()`: Added
+
 ## v0.30.5 — 2026-12-22
 ### Other changes
 * `sdk.agents.list_agents()`: `response.data[].tools[].union(class (7)).container.union(class (1)).network_policy` Added

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.32.6 — 2026-12-22
+### Other changes
+* `Sdk.AgentRuns.GetAgentRunResponseId()`: Added
+
 ## v0.32.5 — 2026-12-22
 ### Other changes
 * `Sdk.Agents.ListAgents()`: `response.data[].Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added

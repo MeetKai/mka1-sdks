@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 58efbe1f3163a0fd7add7dc136c5c68c
+  docChecksum: ec9bc1250a9e2102905cf197c54e6934
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.18.5
-  configChecksum: 323f92e248e7f73dd456248a4acb11a9
+  releaseVersion: 0.18.6
+  configChecksum: 6fb098d6797cfda733bdcfe348529596
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 2d38f3c2-37e6-4fef-8415-cb8521f7d6fd
-  pristine_commit_hash: 6657570fe6a90bddfe15c44286c3b764489e1275
-  pristine_tree_hash: 78be2f7ceba541c170e940cf04b4b2b223e6de0e
+  generation_id: 690353cf-1c9d-436d-a247-6bada9570908
+  pristine_commit_hash: ceba3e8b9d5cbd7adba88e12aed31f76423a2d03
+  pristine_tree_hash: 448dd1a91e6a680a1a639110fb6dff31964f5281
 features:
   go:
     acceptHeaders: 2.81.2
@@ -59,8 +59,8 @@ trackedFiles:
     pristine_git_object: c909b9432f98287b8003d76d2e6e21f0dbe2733c
   agentruns.go:
     id: cbb466776c30
-    last_write_checksum: sha1:e45a34a9203a175290f07ed75bca32763a3a8a99
-    pristine_git_object: c05e839dde436b2d1a15b9f0c4b673872e2b41fa
+    last_write_checksum: sha1:1f5bfcea8b7c4769d8683a522ba1c36664c848fb
+    pristine_git_object: b4ffb31489c2e2c7d1487542c626e7bb6182916a
   agents.go:
     id: 148cd435d94c
     last_write_checksum: sha1:a2318ed3f6d82b600be5497d75ee3fd322f13008
@@ -14441,6 +14441,18 @@ trackedFiles:
     id: aaca5f14c8bb
     last_write_checksum: sha1:5acf11e9644eace85ab7f86da10bc29b85acba66
     pristine_git_object: 3918304d0c6862e133e862ac189cd2c483c9e5b8
+  docs/models/operations/getagentrunresponseidrequest.md:
+    id: 3bbb63dad6cb
+    last_write_checksum: sha1:fd03c8660b8813672e88baf9d3df5cdf83ebcd69
+    pristine_git_object: 9e28e5fc7f273ea3eb3673f8da52ff96c613f7ef
+  docs/models/operations/getagentrunresponseidresponse.md:
+    id: 850479e61a61
+    last_write_checksum: sha1:45bc73fa3e71712e3f8dc86cc1cdcdac83f19da0
+    pristine_git_object: c1ad8ff292e2c2e2e5d1f66130713294095fd524
+  docs/models/operations/getagentrunresponseidresponsebody.md:
+    id: 1e0aa9cbfb80
+    last_write_checksum: sha1:13069dc677ef4f07042a4ddeec5da4d19a9410cd
+    pristine_git_object: 6ddfbd8eb0310add64d007914a503d15daefbea4
   docs/models/operations/getagentschedulerequest.md:
     id: cbce55e36fca
     last_write_checksum: sha1:eb06bb1d7a8aa2848e506caf9a27850a20f9d67d
@@ -21743,8 +21755,8 @@ trackedFiles:
     pristine_git_object: fef1b5925e1ce454fa9e5fa4b2950757facd1c33
   docs/sdks/agentruns/README.md:
     id: fdc8ab2dcc4a
-    last_write_checksum: sha1:781c0ad4b00cd87e068a61003622774b9a4e3a12
-    pristine_git_object: 2bde4b5198059bbe61515c37b3e498fc260acabb
+    last_write_checksum: sha1:a6b1539165be14e43dca9a43f0b0031b31abedf0
+    pristine_git_object: c14b4d79177a0167ad3fce53c9fb092c20d874f9
   docs/sdks/agents/README.md:
     id: 5965d8232fd8
     last_write_checksum: sha1:cb7acb61269e12151311f88447fe9c8113e955b8
@@ -28265,6 +28277,10 @@ trackedFiles:
     id: a56eca8cfd6e
     last_write_checksum: sha1:a13cdd1ceb2810bb877b4ac4566b70f6004379a0
     pristine_git_object: 4a0bbf918a7c57670d46f2604dc5be89a81d7a20
+  models/operations/getagentrunresponseid.go:
+    id: 7d3c63ebfea1
+    last_write_checksum: sha1:ce8d5976b89c839ba8ebb02d17f12908ca2b661c
+    pristine_git_object: 28aa32086cd7c6ed4733d3c39353b899c95b188d
   models/operations/getagentschedule.go:
     id: 85b0c5c35bcc
     last_write_checksum: sha1:3c88a0ea6923a7e1aec79d3203d75e3e65c9cd70
@@ -30311,8 +30327,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:96a4193754e31518d6721b131fa00692a9e6dfb9
-    pristine_git_object: 798a9d79181564be8d94f0cad46382e1122204f5
+    last_write_checksum: sha1:2f472033c1afb519c99f95bf59f9c80c95a39d09
+    pristine_git_object: 4fe9e840ebd87b877bda724fe70851b0fa289342
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -38906,5 +38922,17 @@ examples:
       responses:
         "200":
           application/json: {}
+  getAgentRunResponseId:
+    speakeasy-default-get-agent-run-response-id:
+      parameters:
+        path:
+          run_id: "<id>"
+      responses:
+        "200":
+          application/json: {"gateway_response_id": "<id>"}
+        "401":
+          application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Agents.ListAgents()`:  `response.Data[].Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.Agents.CreateAgent()`: \n  *  `request.Body.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n  *  `response.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.Agents.GetAgent()`:  `response.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.Agents.UpdateAgent()`: \n  *  `request.Body.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n  *  `response.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.Agents.RestoreAgent()`:  `response.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.AgentVersions.ListAgentVersions()`:  `response.Data[].Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.AgentVersions.GetAgentVersion()`:  `response.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n* `Sdk.AgentVersions.RollbackAgentVersion()`:  `response.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.AgentRuns.GetAgentRunResponseId()`: **Added**

@@ -176,6 +176,7 @@ func main() {
 * [WakeAgentRun](docs/sdks/agentruns/README.md#wakeagentrun) - Wake a sleeping agent run
 * [DecideAgentRunMcpApproval](docs/sdks/agentruns/README.md#decideagentrunmcpapproval) - Approve or deny a run's pending tool calls
 * [ResumeAgentRunToolApproval](docs/sdks/agentruns/README.md#resumeagentruntoolapproval) - Continue a run after its approvers decided
+* [GetAgentRunResponseID](docs/sdks/agentruns/README.md#getagentrunresponseid) - Look up the gateway response ID for a visible agent run
 * [GetAgentRun](docs/sdks/agentruns/README.md#getagentrun) - Retrieve an agent run
 
 ### [AgentSchedules](docs/sdks/agentschedules/README.md)

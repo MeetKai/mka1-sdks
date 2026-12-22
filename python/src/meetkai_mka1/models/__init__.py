@@ -3410,6 +3410,12 @@ if TYPE_CHECKING:
     )
     from .getagentop import GetAgentRequest, GetAgentRequestTypedDict
     from .getagentrunop import GetAgentRunRequest, GetAgentRunRequestTypedDict
+    from .getagentrunresponseidop import (
+        GetAgentRunResponseIDRequest,
+        GetAgentRunResponseIDRequestTypedDict,
+        GetAgentRunResponseIDResponse,
+        GetAgentRunResponseIDResponseTypedDict,
+    )
     from .getagentscheduleop import (
         GetAgentScheduleRequest,
         GetAgentScheduleRequestTypedDict,
@@ -11793,6 +11799,10 @@ __all__ = [
     "GetAgentRequestTypedDict",
     "GetAgentRunRequest",
     "GetAgentRunRequestTypedDict",
+    "GetAgentRunResponseIDRequest",
+    "GetAgentRunResponseIDRequestTypedDict",
+    "GetAgentRunResponseIDResponse",
+    "GetAgentRunResponseIDResponseTypedDict",
     "GetAgentScheduleRequest",
     "GetAgentScheduleRequestTypedDict",
     "GetAgentSecretRequest",
@@ -18822,6 +18832,10 @@ _dynamic_imports: dict[str, str] = {
     "GetAgentRequestTypedDict": ".getagentop",
     "GetAgentRunRequest": ".getagentrunop",
     "GetAgentRunRequestTypedDict": ".getagentrunop",
+    "GetAgentRunResponseIDRequest": ".getagentrunresponseidop",
+    "GetAgentRunResponseIDRequestTypedDict": ".getagentrunresponseidop",
+    "GetAgentRunResponseIDResponse": ".getagentrunresponseidop",
+    "GetAgentRunResponseIDResponseTypedDict": ".getagentrunresponseidop",
     "GetAgentScheduleRequest": ".getagentscheduleop",
     "GetAgentScheduleRequestTypedDict": ".getagentscheduleop",
     "GetAgentSecretRequest": ".getagentsecretop",

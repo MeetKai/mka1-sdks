@@ -14,6 +14,7 @@ Execute saved agents and inspect persisted run results.
 * [WakeAgentRun](#wakeagentrun) - Wake a sleeping agent run
 * [DecideAgentRunMcpApproval](#decideagentrunmcpapproval) - Approve or deny a run's pending tool calls
 * [ResumeAgentRunToolApproval](#resumeagentruntoolapproval) - Continue a run after its approvers decided
+* [GetAgentRunResponseID](#getagentrunresponseid) - Look up the gateway response ID for a visible agent run
 * [GetAgentRun](#getagentrun) - Retrieve an agent run
 
 ## ListAgentRuns
@@ -485,6 +486,59 @@ func main() {
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.ErrorEnvelope | 401, 403, 404, 409, 429 | application/json        |
 | apierrors.ErrorEnvelope | 502                     | application/json        |
+| apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
+
+## GetAgentRunResponseID
+
+Requires read:agents in the active team. Returns null for a run without a linked response.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getAgentRunResponseId" method="get" path="/api/v1/agents/runs/{run_id}/response" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.AgentRuns.GetAgentRunResponseID(ctx, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
+| `runID`                                                             | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+
+### Response
+
+**[*operations.GetAgentRunResponseIDResponse](../../models/operations/getagentrunresponseidresponse.md), error**
+
+### Errors
+
+| Error Type              | Status Code             | Content Type            |
+| ----------------------- | ----------------------- | ----------------------- |
+| apierrors.ErrorEnvelope | 401, 403, 404           | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## GetAgentRun
