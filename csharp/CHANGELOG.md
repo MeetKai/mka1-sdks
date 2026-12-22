@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.32.5 — 2026-12-22
+### Other changes
+* `Sdk.Agents.ListAgents()`: `response.data[].Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.Agents.CreateAgent()`:
+  * `request.body.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+  * `response.tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.Agents.GetAgent()`: `response.tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.Agents.UpdateAgent()`:
+  * `request.body.Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+  * `response.tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.Agents.RestoreAgent()`: `response.tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.AgentVersions.ListAgentVersions()`: `response.data[].Tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.AgentVersions.GetAgentVersion()`: `response.tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+* `Sdk.AgentVersions.RollbackAgentVersion()`: `response.tools[].union(class (7)).Container.union(class (1)).NetworkPolicy` Added
+
 ## v0.32.4 — 2026-12-22
 ### Other changes
 * `Sdk.Llm.Responses.Create()`:

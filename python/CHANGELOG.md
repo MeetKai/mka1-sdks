@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.30.5 — 2026-12-22
+### Other changes
+* `sdk.agents.list_agents()`: `response.data[].tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agents.create_agent()`:
+  * `request.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+  * `response.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agents.get_agent()`: `response.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agents.update_agent()`:
+  * `request.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+  * `response.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agents.restore_agent()`: `response.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agent_versions.list_agent_versions()`: `response.data[].tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agent_versions.get_agent_version()`: `response.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+* `sdk.agent_versions.rollback_agent_version()`: `response.tools[].union(class (7)).container.union(class (1)).network_policy` Added
+
 ## v0.30.4 — 2026-12-22
 ### Other changes
 * `sdk.llm.responses.create()`:

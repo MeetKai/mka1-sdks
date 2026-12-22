@@ -961,25 +961,25 @@ func (e *TypeCodeInterpreter) IsExact() bool {
 	return false
 }
 
-type ContainerType string
+type TypeAuto string
 
 const (
-	ContainerTypeAuto ContainerType = "auto"
+	TypeAutoAuto TypeAuto = "auto"
 )
 
-func (e ContainerType) ToPointer() *ContainerType {
+func (e TypeAuto) ToPointer() *TypeAuto {
 	return &e
 }
 
-// ContainerTypeValues returns every known ContainerType value in schema order.
-func ContainerTypeValues() []ContainerType {
-	return []ContainerType{
-		ContainerTypeAuto,
+// TypeAutoValues returns every known TypeAuto value in schema order.
+func TypeAutoValues() []TypeAuto {
+	return []TypeAuto{
+		TypeAutoAuto,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ContainerType) IsExact() bool {
+func (e *TypeAuto) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "auto":
@@ -1021,12 +1021,253 @@ func (e *ToolDefinitionMemoryLimit) IsExact() bool {
 	return false
 }
 
+type TypeAllowlist string
+
+const (
+	TypeAllowlistAllowlist TypeAllowlist = "allowlist"
+)
+
+func (e TypeAllowlist) ToPointer() *TypeAllowlist {
+	return &e
+}
+
+// TypeAllowlistValues returns every known TypeAllowlist value in schema order.
+func TypeAllowlistValues() []TypeAllowlist {
+	return []TypeAllowlist{
+		TypeAllowlistAllowlist,
+	}
+}
+func (e *TypeAllowlist) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "allowlist":
+		*e = TypeAllowlist(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypeAllowlist: %v", v)
+	}
+}
+
+type NetworkPolicyAllowlist struct {
+	Type           TypeAllowlist `json:"type"`
+	AllowedDomains []string      `json:"allowed_domains,omitzero"`
+}
+
+func (n NetworkPolicyAllowlist) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(n, "", false)
+}
+
+func (n *NetworkPolicyAllowlist) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &n, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (n *NetworkPolicyAllowlist) GetType() TypeAllowlist {
+	if n == nil {
+		return TypeAllowlist("")
+	}
+	return n.Type
+}
+
+func (n *NetworkPolicyAllowlist) GetAllowedDomains() []string {
+	if n == nil {
+		return nil
+	}
+	return n.AllowedDomains
+}
+
+type TypePublicInternet string
+
+const (
+	TypePublicInternetPublicInternet TypePublicInternet = "public_internet"
+)
+
+func (e TypePublicInternet) ToPointer() *TypePublicInternet {
+	return &e
+}
+
+// TypePublicInternetValues returns every known TypePublicInternet value in schema order.
+func TypePublicInternetValues() []TypePublicInternet {
+	return []TypePublicInternet{
+		TypePublicInternetPublicInternet,
+	}
+}
+func (e *TypePublicInternet) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "public_internet":
+		*e = TypePublicInternet(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for TypePublicInternet: %v", v)
+	}
+}
+
+type NetworkPolicyPublicInternet struct {
+	Type TypePublicInternet `json:"type"`
+}
+
+func (n NetworkPolicyPublicInternet) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(n, "", false)
+}
+
+func (n *NetworkPolicyPublicInternet) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &n, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (n *NetworkPolicyPublicInternet) GetType() TypePublicInternet {
+	if n == nil {
+		return TypePublicInternet("")
+	}
+	return n.Type
+}
+
+type NetworkPolicyType string
+
+const (
+	NetworkPolicyTypePublicInternet NetworkPolicyType = "public_internet"
+	NetworkPolicyTypeAllowlist      NetworkPolicyType = "allowlist"
+	NetworkPolicyTypeUnknown        NetworkPolicyType = "UNKNOWN"
+)
+
+// NetworkPolicy - Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted.
+type NetworkPolicy struct {
+	NetworkPolicyPublicInternet *NetworkPolicyPublicInternet `queryParam:"inline" union:"member"`
+	NetworkPolicyAllowlist      *NetworkPolicyAllowlist      `queryParam:"inline" union:"member"`
+	UnknownRaw                  json.RawMessage              `json:"-" union:"unknown"`
+
+	Type NetworkPolicyType
+}
+
+func CreateNetworkPolicyPublicInternet(publicInternet NetworkPolicyPublicInternet) NetworkPolicy {
+	typ := NetworkPolicyTypePublicInternet
+
+	typStr := TypePublicInternet(typ)
+	publicInternet.Type = typStr
+
+	return NetworkPolicy{
+		NetworkPolicyPublicInternet: &publicInternet,
+		Type:                        typ,
+	}
+}
+
+func CreateNetworkPolicyAllowlist(allowlist NetworkPolicyAllowlist) NetworkPolicy {
+	typ := NetworkPolicyTypeAllowlist
+
+	typStr := TypeAllowlist(typ)
+	allowlist.Type = typStr
+
+	return NetworkPolicy{
+		NetworkPolicyAllowlist: &allowlist,
+		Type:                   typ,
+	}
+}
+
+func CreateNetworkPolicyUnknown(raw json.RawMessage) NetworkPolicy {
+	return NetworkPolicy{
+		UnknownRaw: raw,
+		Type:       NetworkPolicyTypeUnknown,
+	}
+}
+
+func (u NetworkPolicy) GetUnknownRaw() json.RawMessage {
+	return u.UnknownRaw
+}
+
+func (u NetworkPolicy) IsUnknown() bool {
+	return u.Type == NetworkPolicyTypeUnknown
+}
+
+func (u *NetworkPolicy) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = NetworkPolicy{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	type discriminator struct {
+		Type string `json:"type"`
+	}
+
+	dis := new(discriminator)
+	if err := json.Unmarshal(data, &dis); err != nil {
+		var syntaxErr *json.SyntaxError
+		if errors.As(err, &syntaxErr) {
+			return fmt.Errorf("could not unmarshal discriminator: %w", err)
+		}
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = NetworkPolicyTypeUnknown
+		return nil
+	}
+	if dis == nil {
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = NetworkPolicyTypeUnknown
+		return nil
+	}
+
+	switch dis.Type {
+	case "public_internet":
+		networkPolicyPublicInternet := new(NetworkPolicyPublicInternet)
+		if err := utils.UnmarshalJSON(data, &networkPolicyPublicInternet, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == public_internet) type NetworkPolicyPublicInternet within NetworkPolicy: %w", string(data), err)
+		}
+
+		u.NetworkPolicyPublicInternet = networkPolicyPublicInternet
+		u.Type = NetworkPolicyTypePublicInternet
+		return nil
+	case "allowlist":
+		networkPolicyAllowlist := new(NetworkPolicyAllowlist)
+		if err := utils.UnmarshalJSON(data, &networkPolicyAllowlist, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == allowlist) type NetworkPolicyAllowlist within NetworkPolicy: %w", string(data), err)
+		}
+
+		u.NetworkPolicyAllowlist = networkPolicyAllowlist
+		u.Type = NetworkPolicyTypeAllowlist
+		return nil
+	default:
+		u.UnknownRaw = json.RawMessage(data)
+		u.Type = NetworkPolicyTypeUnknown
+		return nil
+	}
+
+}
+
+func (u NetworkPolicy) MarshalJSON() ([]byte, error) {
+	if u.NetworkPolicyPublicInternet != nil {
+		return utils.MarshalJSON(u.NetworkPolicyPublicInternet, "", true)
+	}
+
+	if u.NetworkPolicyAllowlist != nil {
+		return utils.MarshalJSON(u.NetworkPolicyAllowlist, "", true)
+	}
+
+	if u.UnknownRaw != nil {
+		return json.RawMessage(u.UnknownRaw), nil
+	}
+	return nil, errors.New("could not marshal union type NetworkPolicy: all fields are null")
+}
+
 type ContainerAuto struct {
-	Type ContainerType `json:"type"`
+	Type TypeAuto `json:"type"`
 	// Workspace lifetime. conversation (default) keeps files within the same conversation or response chain. Delegated agents inherit their parent's workspace without its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance. Independent top-level responses start fresh.
 	SessionScope *AgentsSandboxSessionScope                                   `json:"session_scope,omitzero"`
 	FileIds      optionalnullable.OptionalNullable[[]string]                  `json:"file_ids,omitzero"`
 	MemoryLimit  optionalnullable.OptionalNullable[ToolDefinitionMemoryLimit] `json:"memory_limit,omitzero"`
+	// Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted.
+	NetworkPolicy *NetworkPolicy `json:"network_policy,omitzero"`
 }
 
 func (c ContainerAuto) MarshalJSON() ([]byte, error) {
@@ -1040,9 +1281,9 @@ func (c *ContainerAuto) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *ContainerAuto) GetType() ContainerType {
+func (c *ContainerAuto) GetType() TypeAuto {
 	if c == nil {
-		return ContainerType("")
+		return TypeAuto("")
 	}
 	return c.Type
 }
@@ -1066,6 +1307,27 @@ func (c *ContainerAuto) GetMemoryLimit() optionalnullable.OptionalNullable[ToolD
 		return nil
 	}
 	return c.MemoryLimit
+}
+
+func (c *ContainerAuto) GetNetworkPolicy() *NetworkPolicy {
+	if c == nil {
+		return nil
+	}
+	return c.NetworkPolicy
+}
+
+func (c *ContainerAuto) GetNetworkPolicyPublicInternet() *NetworkPolicyPublicInternet {
+	if v := c.GetNetworkPolicy(); v != nil {
+		return v.NetworkPolicyPublicInternet
+	}
+	return nil
+}
+
+func (c *ContainerAuto) GetNetworkPolicyAllowlist() *NetworkPolicyAllowlist {
+	if v := c.GetNetworkPolicy(); v != nil {
+		return v.NetworkPolicyAllowlist
+	}
+	return nil
 }
 
 type ToolDefinitionContainerUnionType string

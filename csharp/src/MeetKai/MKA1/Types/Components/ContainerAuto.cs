@@ -17,7 +17,7 @@ namespace MeetKai.MKA1.Types.Components
     public class ContainerAuto
     {
         [JsonProperty("type")]
-        public ContainerType Type { get; set; } = default!;
+        public TypeAuto Type { get; set; } = default!;
 
         /// <summary>
         /// Workspace lifetime. conversation (default) keeps files within the same conversation or response chain. Delegated agents inherit their parent's workspace without its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance. Independent top-level responses start fresh.
@@ -30,5 +30,21 @@ namespace MeetKai.MKA1.Types.Components
 
         [JsonProperty("memory_limit")]
         public ToolDefinitionMemoryLimit? MemoryLimit { get; set; } = null;
+
+        /// <summary>
+        /// Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted.
+        /// </summary>
+        [JsonProperty("network_policy", NullValueHandling = NullValueHandling.Include)]
+        public NetworkPolicy? NetworkPolicy { get; set; }
+
+        public NetworkPolicyPublicInternet? GetNetworkPolicyPublicInternet()
+        {
+            return NetworkPolicy != null ? NetworkPolicy.NetworkPolicyPublicInternet : null;
+        }
+
+        public NetworkPolicyAllowlist? GetNetworkPolicyAllowlist()
+        {
+            return NetworkPolicy != null ? NetworkPolicy.NetworkPolicyAllowlist : null;
+        }
     }
 }

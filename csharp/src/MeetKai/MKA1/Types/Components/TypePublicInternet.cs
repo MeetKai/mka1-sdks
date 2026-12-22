@@ -13,21 +13,21 @@ namespace MeetKai.MKA1.Types.Components
     using Newtonsoft.Json;
     using System;
 
-    public enum ContainerType
+    public enum TypePublicInternet
     {
-        [JsonProperty("auto")] Auto,
+        [JsonProperty("public_internet")] PublicInternet,
     }
 
-    public static class ContainerTypeExtension
+    public static class TypePublicInternetExtension
     {
-        public static string Value(this ContainerType value)
+        public static string Value(this TypePublicInternet value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static ContainerType ToEnum(this string value)
+        public static TypePublicInternet ToEnum(this string value)
         {
-            foreach (var field in typeof(ContainerType).GetFields())
+            foreach (var field in typeof(TypePublicInternet).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -40,14 +40,14 @@ namespace MeetKai.MKA1.Types.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is ContainerType)
+                    if (enumVal is TypePublicInternet)
                     {
-                        return (ContainerType)enumVal;
+                        return (TypePublicInternet)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum ContainerType");
+            throw new Exception($"Unknown value {value} for enum TypePublicInternet");
         }
     }
 }

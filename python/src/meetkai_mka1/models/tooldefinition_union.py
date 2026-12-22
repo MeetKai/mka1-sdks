@@ -460,7 +460,7 @@ class ToolDefinitionSleep(BaseModel):
 TypeCodeInterpreter = Literal["code_interpreter",]
 
 
-ContainerType = Literal["auto",]
+TypeAuto = Literal["auto",]
 
 
 ToolDefinitionMemoryLimit = Union[
@@ -473,16 +473,107 @@ ToolDefinitionMemoryLimit = Union[
 ]
 
 
+class NetworkPolicyAllowlistTypedDict(TypedDict):
+    type: Literal["allowlist"]
+    allowed_domains: NotRequired[List[str]]
+
+
+class NetworkPolicyAllowlist(BaseModel):
+    type: Annotated[
+        Annotated[Literal["allowlist"], AfterValidator(validate_const("allowlist"))],
+        pydantic.Field(alias="type"),
+    ] = "allowlist"
+
+    allowed_domains: Optional[List[str]] = None
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        optional_fields = set(["allowed_domains"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                if val is not None or k not in optional_fields:
+                    m[k] = val
+
+        return m
+
+
+class NetworkPolicyPublicInternetTypedDict(TypedDict):
+    type: Literal["public_internet"]
+
+
+class NetworkPolicyPublicInternet(BaseModel):
+    type: Annotated[
+        Annotated[
+            Literal["public_internet"],
+            AfterValidator(validate_const("public_internet")),
+        ],
+        pydantic.Field(alias="type"),
+    ] = "public_internet"
+
+
+NetworkPolicyTypedDict = TypeAliasType(
+    "NetworkPolicyTypedDict",
+    Union[NetworkPolicyPublicInternetTypedDict, NetworkPolicyAllowlistTypedDict],
+)
+r"""Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted."""
+
+
+class UnknownNetworkPolicy(BaseModel):
+    r"""A NetworkPolicy variant the SDK doesn't recognize. Preserves the raw payload."""
+
+    type: Literal["UNKNOWN"] = "UNKNOWN"
+    raw: Any
+    is_unknown: Literal[True] = True
+
+    model_config = ConfigDict(frozen=True)
+
+
+_NETWORK_POLICY_VARIANTS: dict[str, Any] = {
+    "public_internet": NetworkPolicyPublicInternet,
+    "allowlist": NetworkPolicyAllowlist,
+}
+
+
+NetworkPolicy = Annotated[
+    Union[NetworkPolicyPublicInternet, NetworkPolicyAllowlist, UnknownNetworkPolicy],
+    BeforeValidator(
+        partial(
+            parse_open_union,
+            disc_key="type",
+            variants=_NETWORK_POLICY_VARIANTS,
+            unknown_cls=UnknownNetworkPolicy,
+            union_name="NetworkPolicy",
+        )
+    ),
+]
+r"""Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted."""
+
+
 class ContainerAutoTypedDict(TypedDict):
-    type: ContainerType
+    type: TypeAuto
     session_scope: NotRequired[AgentsSandboxSessionScope]
     r"""Workspace lifetime. conversation (default) keeps files within the same conversation or response chain. Delegated agents inherit their parent's workspace without its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance. Independent top-level responses start fresh."""
     file_ids: NotRequired[Nullable[List[str]]]
     memory_limit: NotRequired[Nullable[ToolDefinitionMemoryLimit]]
+    network_policy: NotRequired[NetworkPolicyTypedDict]
+    r"""Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted."""
 
 
 class ContainerAuto(BaseModel):
-    type: ContainerType
+    type: TypeAuto
 
     session_scope: Optional[AgentsSandboxSessionScope] = None
     r"""Workspace lifetime. conversation (default) keeps files within the same conversation or response chain. Delegated agents inherit their parent's workspace without its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance. Independent top-level responses start fresh."""
@@ -491,12 +582,17 @@ class ContainerAuto(BaseModel):
 
     memory_limit: OptionalNullable[ToolDefinitionMemoryLimit] = UNSET
 
+    network_policy: Optional[NetworkPolicy] = None
+    r"""Public web access or a hostname allowlist for Code Interpreter. An empty list blocks outbound access. Shell domain secrets are never accepted."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["session_scope", "file_ids", "memory_limit"])
+        optional_fields = set(
+            ["session_scope", "file_ids", "memory_limit", "network_policy"]
+        )
         nullable_fields = set(["file_ids", "memory_limit"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
@@ -1218,5 +1314,13 @@ except NameError:
     pass
 try:
     EnvironmentContainerAuto.model_rebuild()
+except NameError:
+    pass
+try:
+    NetworkPolicyAllowlist.model_rebuild()
+except NameError:
+    pass
+try:
+    NetworkPolicyPublicInternet.model_rebuild()
 except NameError:
     pass
