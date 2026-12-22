@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 065d47a2b3367e41a608865d0275bb00
+  docChecksum: 303798c5f26225b5f21ef7bef20007e7
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.32.2
-  configChecksum: fb3cc2b73377bfc66dc20d0c1fa6f3bd
+  releaseVersion: 0.32.3
+  configChecksum: 3790d36a53772cf5833a634d78484250
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 45e85dd5-55f0-4bb7-ac5a-82e1fb5f447f
-  pristine_commit_hash: cd6019b60ceff045a372ad80c015d46214e824dd
-  pristine_tree_hash: 635eb03ea11916717477d002bb66be00d688d797
+  generation_id: 7fcc6c2a-3134-4595-904e-701099fe347a
+  pristine_commit_hash: 689db185f8f5b3b7c7a07565448e77325e922a6f
+  pristine_tree_hash: eb0831404206a9aca8c2be05fa024104fea1d20b
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -78,8 +78,8 @@ trackedFiles:
     pristine_git_object: 46f2ce5ddcc9f55f91fafebce02bb071c047d3b0
   src/MeetKai/MKA1/Agents.cs:
     id: a297dfbc78a4
-    last_write_checksum: sha1:a017a5162b565e925159f79ea6998d0fd7a216a2
-    pristine_git_object: c68252d1b824bc88f2c0539535a717ea2f75e9c0
+    last_write_checksum: sha1:f3525ab2561565780855f740764af704ac955d6e
+    pristine_git_object: 8bfe84e494050e4ad02550fa10ee4051ac7a47d9
   src/MeetKai/MKA1/Analytics.cs:
     id: 0705b4d10988
     last_write_checksum: sha1:9ebc1a7cb7e0c07fd47ae5d1abfab529b1231b50
@@ -294,8 +294,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:5ba699ddefa82fcf0e79b6eb42d6685182615f8a
-    pristine_git_object: 4c92fd46d7a60618c8675d2b811122849367aa9c
+    last_write_checksum: sha1:36e3ee5404da756e54f623c30c640f3b4589e776
+    pristine_git_object: e38efc1f247ddfc0fbe781563c157ddef79f15f4
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -366,8 +366,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:9cf2f923a0229f95e1838ae0ca685b4072557947
-    pristine_git_object: c51ef82eb6eacccc6c41fbdfc80afcc37649ad07
+    last_write_checksum: sha1:a272743774d455f8ba1d7f2c935e18cb6917fe22
+    pristine_git_object: fed7c4779cae6601921999cd1e7cecd07248d2f3
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -21978,8 +21978,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:864e87c2f5dca8d9b81a668959ce719462c359a9
-    pristine_git_object: 8cbda6bae04a059540aae3c8e74dc61755ad6d07
+    last_write_checksum: sha1:ecbbededc9e75e918022b0dbdd7b4eafeab2834f
+    pristine_git_object: 28b1b50aa66a6da174dadff536e49d568ccc8525
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -23667,6 +23667,8 @@ examples:
         "201":
           application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "since unselfish woot whoa", "model": "functionary-pt", "instructions": null, "tools": [], "tool_choice": true, "parallel_tool_calls": true, "max_tool_calls": null, "fallback_models": ["<value 1>"], "max_concurrent_runs": 220866, "concurrency_overflow": "reject", "computer_owner": "caller", "computer_run_as": {}, "text": null, "reasoning": {}, "metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "version": 353432, "created_at": "2024-05-16T03:31:01.828Z", "updated_at": "2025-02-27T02:13:04.327Z", "deleted_at": "2026-04-04T02:53:42.231Z", "retention_expires_at": "2024-08-30T01:40:02.440Z", "within_restore_window": true, "can_restore": false}
         "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
           application/json: {"error": {"message": "<value>"}}
   getAgent:
     speakeasy-default-get-agent:
@@ -32081,4 +32083,8 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Llm.Models.List()`:  `response.data[].HostingType` **Added**\n* `Sdk.Llm.Models.Get()`:  `response.hostingType` **Added**\n* `Sdk.Llm.Models.AddCatalogEntry()`: \n  *  `request.ModelCard.HostingType` **Added**\n* `Sdk.Llm.Models.UpdateCatalogEntry()`: \n  *  `request.ModelCard.HostingType` **Added**\n"
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Agents.CreateFunctionTool()`:  `error` **Changed**
+  * `Sdk.Agents.ImportOpenApiToolSet()`:  `error.status[503]` **Added**
+  * `Sdk.Agents.CreateAgent()`:  `error.status[503]` **Added**

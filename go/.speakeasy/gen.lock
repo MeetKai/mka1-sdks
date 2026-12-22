@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 065d47a2b3367e41a608865d0275bb00
+  docChecksum: 303798c5f26225b5f21ef7bef20007e7
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.18.2
-  configChecksum: 734f71a205bee30db6504470eda54462
+  releaseVersion: 0.18.3
+  configChecksum: 508b96d7d9ce7564826b138031a69c0f
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 17562b59-1fac-484b-94eb-9ceefefd3858
-  pristine_commit_hash: 90769cca09a7360b92d7da25ee0018abed032231
-  pristine_tree_hash: 738894436432094c679b142c6dd6255a0de3830c
+  generation_id: cee2d013-6bb0-401c-8bfb-4c79abc8aece
+  pristine_commit_hash: 1b4ab87a46df5e4df2c2623f80b91b66b745c24e
+  pristine_tree_hash: 5f0af220a54dc7081fdbc2ade40fc4e59e4d7cb1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -63,8 +63,8 @@ trackedFiles:
     pristine_git_object: c05e839dde436b2d1a15b9f0c4b673872e2b41fa
   agents.go:
     id: 148cd435d94c
-    last_write_checksum: sha1:1329aecb0b8e67b3de6471044d71b2b2d0d97afe
-    pristine_git_object: 23908909a2060a83cffaf88b727596da51c79b25
+    last_write_checksum: sha1:a2318ed3f6d82b600be5497d75ee3fd322f13008
+    pristine_git_object: 96a0f2227c6b168f5d6e9395d4819adcf6532101
   agentschedules.go:
     id: 20e05a12b6fa
     last_write_checksum: sha1:faee5c09aabd6232a267ee76a61cea2b63365960
@@ -21719,8 +21719,8 @@ trackedFiles:
     pristine_git_object: 2bde4b5198059bbe61515c37b3e498fc260acabb
   docs/sdks/agents/README.md:
     id: 5965d8232fd8
-    last_write_checksum: sha1:620b52b90b4bb8a870bc857c294d0649599c122c
-    pristine_git_object: a9d7360bad611d4629f379ff02525ee1e6a74d9a
+    last_write_checksum: sha1:cb7acb61269e12151311f88447fe9c8113e955b8
+    pristine_git_object: 8d7e70fbccf5cc64c04749689c5785d6c1c93acf
   docs/sdks/agentschedules/README.md:
     id: 16f958db6c7d
     last_write_checksum: sha1:4817aa812a25e6d0b9e506858950176ed60933f4
@@ -30279,8 +30279,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:33ace71e36a8114238bd5c3ee9d9b79ac41ed3a2
-    pristine_git_object: ae786025c2ee7a062e81e04e69e4ac036f1bb364
+    last_write_checksum: sha1:415092723f3ad47bc1d55587f0cc9abd618c07c6
+    pristine_git_object: de113a4fb8c273da9f6d23af25aed4cf845ec440
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -33969,6 +33969,8 @@ examples:
         "201":
           application/json: {"object": "agent", "id": "<id>", "name": "<value>", "description": "since unselfish woot whoa", "model": "functionary-pt", "instructions": null, "tools": [], "tool_choice": "<value>", "parallel_tool_calls": true, "max_tool_calls": 119705, "fallback_models": [], "max_concurrent_runs": 220866, "concurrency_overflow": "reject", "computer_owner": "caller", "computer_run_as": {}, "text": null, "reasoning": null, "metadata": {"key": "<value>", "key1": "<value>"}, "version": 756925, "created_at": "2024-05-16T03:31:01.828Z", "updated_at": "2025-02-27T02:13:04.327Z", "deleted_at": "2026-04-04T02:53:42.231Z", "retention_expires_at": "2026-11-19T14:22:08.924Z", "within_restore_window": true, "can_restore": false}
         "400":
+          application/json: {"error": {"message": "<value>"}}
+        "503":
           application/json: {"error": {"message": "<value>"}}
   getAgent:
     speakeasy-default-get-agent:
@@ -38873,4 +38875,8 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.Models.List()`:  `response.Data[].HostingType` **Added**\n* `Sdk.Llm.Models.Get()`:  `response.HostingType` **Added**\n* `Sdk.Llm.Models.AddCatalogEntry()`: \n  *  `request.Request.ModelCard.HostingType` **Added**\n* `Sdk.Llm.Models.UpdateCatalogEntry()`: \n  *  `request.Request.ModelCard.HostingType` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Agents.CreateFunctionTool()`:  `error` **Changed**
+  * `Sdk.Agents.ImportOpenApiToolSet()`:  `error.status[503]` **Added**
+  * `Sdk.Agents.CreateAgent()`:  `error.status[503]` **Added**

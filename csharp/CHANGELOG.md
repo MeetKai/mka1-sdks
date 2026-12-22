@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.32.3 — 2026-12-22
+### Other changes
+* `Sdk.Agents.CreateFunctionTool()`: `error` Changed
+* `Sdk.Agents.ImportOpenApiToolSet()`: `error.status[503]` Added
+* `Sdk.Agents.CreateAgent()`: `error.status[503]` Added
+
 ## v0.32.2 — 2026-12-22
 ### Other changes
 * `Sdk.Llm.Models.List()`: `response.data[].HostingType` Added

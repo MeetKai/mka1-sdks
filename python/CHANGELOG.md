@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.30.3 — 2026-12-22
+### Other changes
+* `sdk.agents.create_function_tool()`: `error` Changed
+* `sdk.agents.import_open_api_tool_set()`: `error.status[503]` Added
+* `sdk.agents.create_agent()`: `error.status[503]` Added
+
 ## v0.30.2 — 2026-12-22
 ### Other changes
 * `sdk.llm.models.list()`: `response.data[].hosting_type` Added

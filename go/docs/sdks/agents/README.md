@@ -732,6 +732,7 @@ func main() {
 | Error Type              | Status Code             | Content Type            |
 | ----------------------- | ----------------------- | ----------------------- |
 | apierrors.ErrorEnvelope | 400, 401, 422           | application/json        |
+| apierrors.ErrorEnvelope | 503                     | application/json        |
 | apierrors.APIError      | 4XX, 5XX                | \*/\*                   |
 
 ## GetAgent
