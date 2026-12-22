@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.74.5 — 2026-12-22
+### Other changes
+* `sdk.agents.listAgentInventory()`: Added
+* `sdk.agents.assignAgentInventoryGovernance()`: Added
+
 ## v0.74.4 — 2026-12-22
 ### Other changes
 * `sdk.agents.listAgentPermissions()`: Added

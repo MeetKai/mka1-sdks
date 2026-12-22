@@ -34,6 +34,7 @@ import { tool$agentRunsListAgentRuns } from "./tools/agentRunsListAgentRuns.js";
 import { tool$agentRunsResumeAgentRunToolApproval } from "./tools/agentRunsResumeAgentRunToolApproval.js";
 import { tool$agentRunsStreamAgentRunEvents } from "./tools/agentRunsStreamAgentRunEvents.js";
 import { tool$agentRunsWakeAgentRun } from "./tools/agentRunsWakeAgentRun.js";
+import { tool$agentsAssignAgentInventoryGovernance } from "./tools/agentsAssignAgentInventoryGovernance.js";
 import { tool$agentSchedulesCreateAgentSchedule } from "./tools/agentSchedulesCreateAgentSchedule.js";
 import { tool$agentSchedulesDeleteAgentSchedule } from "./tools/agentSchedulesDeleteAgentSchedule.js";
 import { tool$agentSchedulesGetAgentSchedule } from "./tools/agentSchedulesGetAgentSchedule.js";
@@ -59,6 +60,7 @@ import { tool$agentsGetAgentSecret } from "./tools/agentsGetAgentSecret.js";
 import { tool$agentsGetFunctionTool } from "./tools/agentsGetFunctionTool.js";
 import { tool$agentsGetOpenApiToolSet } from "./tools/agentsGetOpenApiToolSet.js";
 import { tool$agentsImportOpenApiToolSet } from "./tools/agentsImportOpenApiToolSet.js";
+import { tool$agentsListAgentInventory } from "./tools/agentsListAgentInventory.js";
 import { tool$agentsListAgentPermissions } from "./tools/agentsListAgentPermissions.js";
 import { tool$agentsListAgents } from "./tools/agentsListAgents.js";
 import { tool$agentsListAgentSecrets } from "./tools/agentsListAgentSecrets.js";
@@ -700,7 +702,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.74.4",
+    version: "0.74.5",
   });
 
   const client = new SDKCore({
@@ -798,6 +800,8 @@ export function createMCPServer(deps: {
   tool(tool$agentsListOpenApiToolSetPermissions);
   tool(tool$agentsCreateOpenApiToolSetPermission);
   tool(tool$agentsDeleteOpenApiToolSetPermission);
+  tool(tool$agentsListAgentInventory);
+  tool(tool$agentsAssignAgentInventoryGovernance);
   tool(tool$agentsListAgents);
   tool(tool$agentsCreateAgent);
   tool(tool$agentsGetAgent);

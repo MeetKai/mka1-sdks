@@ -376,6 +376,44 @@ const agentsDeleteOpenApiToolSetPermission =
       ),
     )) as typeof import("../funcs/agentsDeleteOpenApiToolSetPermission.js").agentsDeleteOpenApiToolSetPermission;
 
+let agentsListAgentInventory$module:
+  | Promise<typeof import("../funcs/agentsListAgentInventory.js")>
+  | undefined;
+const agentsListAgentInventory =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsListAgentInventory.js").agentsListAgentInventory
+    >
+  ) =>
+    new APIPromise(
+      (agentsListAgentInventory$module ??= import(
+        "../funcs/agentsListAgentInventory.js"
+      ).catch((error: unknown) => {
+        agentsListAgentInventory$module = undefined;
+        throw error;
+      })).then((module) => module.agentsListAgentInventory(...args).$inspect()),
+    )) as typeof import("../funcs/agentsListAgentInventory.js").agentsListAgentInventory;
+
+let agentsAssignAgentInventoryGovernance$module:
+  | Promise<typeof import("../funcs/agentsAssignAgentInventoryGovernance.js")>
+  | undefined;
+const agentsAssignAgentInventoryGovernance =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/agentsAssignAgentInventoryGovernance.js").agentsAssignAgentInventoryGovernance
+    >
+  ) =>
+    new APIPromise(
+      (agentsAssignAgentInventoryGovernance$module ??= import(
+        "../funcs/agentsAssignAgentInventoryGovernance.js"
+      ).catch((error: unknown) => {
+        agentsAssignAgentInventoryGovernance$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.agentsAssignAgentInventoryGovernance(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/agentsAssignAgentInventoryGovernance.js").agentsAssignAgentInventoryGovernance;
+
 let agentsListAgents$module:
   | Promise<typeof import("../funcs/agentsListAgents.js")>
   | undefined;
@@ -873,6 +911,40 @@ export class Agents extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.OpenApiToolSetPermissionDeleted> {
     return unwrapAsync(agentsDeleteOpenApiToolSetPermission(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List the organization's agents and models with their governance
+   *
+   * @remarks
+   * Lists every saved agent of the organization, across all teams, and every model in its catalogue, active or not. Each has an owner, a card, a status and a next review date, which are null until an admin assigns them. Requires an owner or admin of the organization. Service accounts and requests on behalf of an end user are refused. read:registry is needed unless kind is agent. Ordered by kind, then name. When the model catalogue cannot be read the request fails with 502 and the code model_catalogue_unavailable instead of leaving models out; kind=agent does not read the catalogue.
+   */
+  async listAgentInventory(
+    request: operations.ListAgentInventoryRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentsInventoryList> {
+    return unwrapAsync(agentsListAgentInventory(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set the owner, card, status and next review date of an agent or model
+   *
+   * @remarks
+   * Replaces all four fields for one asset the organization has now. It does not change the agent's configuration, a model's activation, or what either may do. Requires an owner or admin of the organization. Service accounts and requests on behalf of an end user are refused. A model also needs read:registry and write:registry.
+   */
+  async assignAgentInventoryGovernance(
+    request: operations.AssignAgentInventoryGovernanceRequest,
+    options?: RequestOptions,
+  ): Promise<components.AgentsInventoryAsset> {
+    return unwrapAsync(agentsAssignAgentInventoryGovernance(
       this,
       request,
       options,

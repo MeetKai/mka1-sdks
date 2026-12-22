@@ -46,20 +46,20 @@ export type Gateway = {
 /**
  * A model invocation or a tool call
  */
-export const Kind = {
+export const GetRequestTraceKind = {
   Model: "model",
   Tool: "tool",
 } as const;
 /**
  * A model invocation or a tool call
  */
-export type Kind = ClosedEnum<typeof Kind>;
+export type GetRequestTraceKind = ClosedEnum<typeof GetRequestTraceKind>;
 
 export type Spans = {
   /**
    * A model invocation or a tool call
    */
-  kind: Kind;
+  kind: GetRequestTraceKind;
   /**
    * Model that served the invocation, or the tool's name
    */
@@ -278,17 +278,19 @@ export function gatewayFromJSON(
 }
 
 /** @internal */
-export const Kind$inboundSchema: z.ZodNativeEnum<typeof Kind> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Kind));
+export const GetRequestTraceKind$inboundSchema: z.ZodNativeEnum<
+  typeof GetRequestTraceKind
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetRequestTraceKind));
 /** @internal */
-export const Kind$outboundSchema: z.ZodNativeEnum<typeof Kind> =
-  Kind$inboundSchema;
+export const GetRequestTraceKind$outboundSchema: z.ZodNativeEnum<
+  typeof GetRequestTraceKind
+> = GetRequestTraceKind$inboundSchema;
 
 /** @internal */
 export const Spans$inboundSchema: z.ZodType<Spans, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      kind: Kind$inboundSchema,
+      kind: GetRequestTraceKind$inboundSchema,
       name: z.nullable(z.string()),
       call_id: z.nullable(z.string()),
       step: z.nullable(z.number()),
@@ -330,7 +332,7 @@ export const Spans$outboundSchema: z.ZodType<
   Spans
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    kind: Kind$outboundSchema,
+    kind: GetRequestTraceKind$outboundSchema,
     name: z.nullable(z.string()),
     callId: z.nullable(z.string()),
     step: z.nullable(z.number()),
