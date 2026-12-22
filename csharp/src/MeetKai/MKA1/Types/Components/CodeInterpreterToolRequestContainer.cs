@@ -19,6 +19,14 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("type")]
         public string Type { get; } = "auto";
 
+        [JsonProperty("network_policy", NullValueHandling = NullValueHandling.Include)]
+        public InterpreterNetworkPolicyUnion? NetworkPolicy { get; set; }
+
+        public ShellPublicInternetNetworkPolicy? GetNetworkPolicyPublicInternet()
+        {
+            return NetworkPolicy != null ? NetworkPolicy.ShellPublicInternetNetworkPolicy : null;
+        }
+
         /// <summary>
         /// Workspace lifetime. conversation (default) reuses the conversation or previous_response_id chain workspace; independent top-level responses start fresh. Delegated agents inherit their parent's workspace by default without inheriting its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance.
         /// </summary>

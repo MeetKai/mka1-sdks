@@ -47,7 +47,8 @@ func (e *CodeInterpreterContainerAutoMemoryLimit) IsExact() bool {
 
 type CodeInterpreterContainerAuto struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_ string `const:"auto" json:"type"`
+	type_         string                         `const:"auto" json:"type"`
+	NetworkPolicy *InterpreterNetworkPolicyUnion `json:"network_policy,omitzero"`
 	// Workspace lifetime. conversation (default) reuses the conversation or previous_response_id chain workspace; independent top-level responses start fresh. Delegated agents inherit their parent's workspace by default without inheriting its conversation history. request starts a fresh workspace for this response and its default-scoped delegated agents. Explicit child request scope or container IDs override inheritance.
 	SessionScope *SandboxSessionScope                        `json:"session_scope,omitzero"`
 	FileIds      optionalnullable.OptionalNullable[[]string] `json:"file_ids,omitzero"`
@@ -68,6 +69,20 @@ func (c *CodeInterpreterContainerAuto) UnmarshalJSON(data []byte) error {
 
 func (c *CodeInterpreterContainerAuto) GetType() string {
 	return "auto"
+}
+
+func (c *CodeInterpreterContainerAuto) GetNetworkPolicy() *InterpreterNetworkPolicyUnion {
+	if c == nil {
+		return nil
+	}
+	return c.NetworkPolicy
+}
+
+func (c *CodeInterpreterContainerAuto) GetNetworkPolicyPublicInternet() *ShellPublicInternetNetworkPolicy {
+	if v := c.GetNetworkPolicy(); v != nil {
+		return v.ShellPublicInternetNetworkPolicy
+	}
+	return nil
 }
 
 func (c *CodeInterpreterContainerAuto) GetSessionScope() *SandboxSessionScope {

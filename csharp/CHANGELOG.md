@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.32.4 — 2026-12-22
+### Other changes
+* `Sdk.Llm.Responses.Create()`:
+  * `request.body.Tools[].union(CodeInterpreterToolRequest).Container.union(class (1)).NetworkPolicy` Added
+  * `response` Changed
+* `Sdk.Llm.Responses.List()`: `response.data[].Tools[].union(CodeInterpreterToolDefinition).Container.union(CodeInterpreterContainerAuto).NetworkPolicy` Added
+* `Sdk.Llm.Responses.Get()`: `response` Changed
+* `Sdk.Llm.Responses.Update()`: `response.tools[].union(CodeInterpreterToolDefinition).Container.union(CodeInterpreterContainerAuto).NetworkPolicy` Added
+* `Sdk.Llm.Responses.Cancel()`: `response.tools[].union(CodeInterpreterToolDefinition).Container.union(CodeInterpreterContainerAuto).NetworkPolicy` Added
+* `Sdk.Llm.Speech.LivekitToken()`: `request.body.Llm.Tools[].union(CodeInterpreterToolRequest).Container.union(class (1)).NetworkPolicy` Added
+
 ## v0.32.3 — 2026-12-22
 ### Other changes
 * `Sdk.Agents.CreateFunctionTool()`: `error` Changed
