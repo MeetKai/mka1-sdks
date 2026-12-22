@@ -168,8 +168,8 @@ async function $do(
     | SDKValidationError
   >(
     M.json(201, components.FunctionTool$inboundSchema),
-    M.fail("4XX"),
-    M.fail("5XX"),
+    M.fail([422, "4XX"]),
+    M.fail([503, "5XX"]),
   )(response, req);
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];

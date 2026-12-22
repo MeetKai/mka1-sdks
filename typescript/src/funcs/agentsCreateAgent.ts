@@ -177,6 +177,7 @@ async function $do(
   >(
     M.json(201, components.Agent$inboundSchema),
     M.jsonErr([400, 401, 422], errors.ErrorEnvelope$inboundSchema),
+    M.jsonErr(503, errors.ErrorEnvelope$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });
