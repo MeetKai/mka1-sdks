@@ -9,7 +9,7 @@ from meetkai_mka1.types import (
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import NotRequired, TypeAliasType, TypedDict
 
 
@@ -21,6 +21,13 @@ Spec = TypeAliasType("Spec", Union[str, Dict[str, Any]])
 r"""The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB)."""
 
 
+ImportOpenAPIToolSetRequestSecretHeader = Literal[
+    "Authorization",
+    "X-API-Key",
+]
+r"""Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id."""
+
+
 class ImportOpenAPIToolSetRequestTypedDict(TypedDict):
     spec: SpecTypedDict
     r"""The OpenAPI 3.0 or 3.1 document, as an object or as JSON or YAML text (at most 4 MiB)."""
@@ -30,6 +37,10 @@ class ImportOpenAPIToolSetRequestTypedDict(TypedDict):
     r"""The API's public base URL. Defaults to the document's first server, with variables set to their defaults."""
     operations: NotRequired[List[str]]
     r"""operationIds to import. Defaults to every supported operation (at most 128)."""
+    secret_id: NotRequired[str]
+    r"""Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields."""
+    secret_header: NotRequired[ImportOpenAPIToolSetRequestSecretHeader]
+    r"""Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id."""
     mcp_server_id: NotRequired[str]
     r"""Credential vault server, registered for the API's base URL, whose credential authenticates every call."""
     mcp_credential_id: NotRequired[str]
@@ -49,6 +60,12 @@ class ImportOpenAPIToolSetRequest(BaseModel):
     operations: Optional[List[str]] = None
     r"""operationIds to import. Defaults to every supported operation (at most 128)."""
 
+    secret_id: Optional[str] = None
+    r"""Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields."""
+
+    secret_header: Optional[ImportOpenAPIToolSetRequestSecretHeader] = None
+    r"""Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id."""
+
     mcp_server_id: Optional[str] = None
     r"""Credential vault server, registered for the API's base URL, whose credential authenticates every call."""
 
@@ -61,7 +78,15 @@ class ImportOpenAPIToolSetRequest(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["name", "server_url", "operations", "mcp_server_id", "mcp_credential_id"]
+            [
+                "name",
+                "server_url",
+                "operations",
+                "secret_id",
+                "secret_header",
+                "mcp_server_id",
+                "mcp_credential_id",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

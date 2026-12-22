@@ -364,6 +364,7 @@ if TYPE_CHECKING:
     )
     from .agentsopenapitooldefinition import (
         AgentsOpenAPIToolDefinition,
+        AgentsOpenAPIToolDefinitionSecretHeader,
         AgentsOpenAPIToolDefinitionType,
         AgentsOpenAPIToolDefinitionTypedDict,
     )
@@ -4534,6 +4535,7 @@ if TYPE_CHECKING:
     )
     from .importopenapitoolsetrequest import (
         ImportOpenAPIToolSetRequest,
+        ImportOpenAPIToolSetRequestSecretHeader,
         ImportOpenAPIToolSetRequestTypedDict,
         Spec,
         SpecTypedDict,
@@ -6110,8 +6112,8 @@ if TYPE_CHECKING:
     )
     from .openapitooldefinition import (
         OpenAPIToolDefinition,
+        OpenAPIToolDefinitionSecretHeader,
         OpenAPIToolDefinitionTypedDict,
-        SecretHeader,
     )
     from .openapitoolset import (
         Authentication,
@@ -9595,6 +9597,7 @@ __all__ = [
     "AgentsOpenAPIOperationRequestBodyTypedDict",
     "AgentsOpenAPIOperationTypedDict",
     "AgentsOpenAPIToolDefinition",
+    "AgentsOpenAPIToolDefinitionSecretHeader",
     "AgentsOpenAPIToolDefinitionType",
     "AgentsOpenAPIToolDefinitionTypedDict",
     "AgentsSandboxSessionScope",
@@ -12656,6 +12659,7 @@ __all__ = [
     "ImportOpenAPIToolSetRequest",
     "ImportOpenAPIToolSetRequestRequest",
     "ImportOpenAPIToolSetRequestRequestTypedDict",
+    "ImportOpenAPIToolSetRequestSecretHeader",
     "ImportOpenAPIToolSetRequestTypedDict",
     "Include",
     "IncludeArchived",
@@ -13846,6 +13850,7 @@ __all__ = [
     "OpenAPIParameterIn",
     "OpenAPIParameterTypedDict",
     "OpenAPIToolDefinition",
+    "OpenAPIToolDefinitionSecretHeader",
     "OpenAPIToolDefinitionTypedDict",
     "OpenAPIToolSet",
     "OpenAPIToolSetList",
@@ -14764,7 +14769,6 @@ __all__ = [
     "Secret",
     "SecretDeleted",
     "SecretDeletedTypedDict",
-    "SecretHeader",
     "SecretList",
     "SecretListTypedDict",
     "SecretTypedDict",
@@ -16580,6 +16584,7 @@ _dynamic_imports: dict[str, str] = {
     "Parameter": ".agentsopenapioperation",
     "ParameterTypedDict": ".agentsopenapioperation",
     "AgentsOpenAPIToolDefinition": ".agentsopenapitooldefinition",
+    "AgentsOpenAPIToolDefinitionSecretHeader": ".agentsopenapitooldefinition",
     "AgentsOpenAPIToolDefinitionType": ".agentsopenapitooldefinition",
     "AgentsOpenAPIToolDefinitionTypedDict": ".agentsopenapitooldefinition",
     "AgentsSandboxSessionScope": ".agentssandboxsessionscope",
@@ -19677,6 +19682,7 @@ _dynamic_imports: dict[str, str] = {
     "ImportOpenAPIToolSetRequestRequest": ".importopenapitoolsetop",
     "ImportOpenAPIToolSetRequestRequestTypedDict": ".importopenapitoolsetop",
     "ImportOpenAPIToolSetRequest": ".importopenapitoolsetrequest",
+    "ImportOpenAPIToolSetRequestSecretHeader": ".importopenapitoolsetrequest",
     "ImportOpenAPIToolSetRequestTypedDict": ".importopenapitoolsetrequest",
     "Spec": ".importopenapitoolsetrequest",
     "SpecTypedDict": ".importopenapitoolsetrequest",
@@ -20903,8 +20909,8 @@ _dynamic_imports: dict[str, str] = {
     "OpenAPIParameterIn": ".openapiparameter",
     "OpenAPIParameterTypedDict": ".openapiparameter",
     "OpenAPIToolDefinition": ".openapitooldefinition",
+    "OpenAPIToolDefinitionSecretHeader": ".openapitooldefinition",
     "OpenAPIToolDefinitionTypedDict": ".openapitooldefinition",
-    "SecretHeader": ".openapitooldefinition",
     "Authentication": ".openapitoolset",
     "AuthenticationTypedDict": ".openapitoolset",
     "OpenAPIToolSet": ".openapitoolset",

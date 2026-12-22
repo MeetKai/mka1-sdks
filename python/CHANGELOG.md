@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.30.8 — 2026-12-22
+### Other changes
+* `sdk.agents.list_open_api_tool_sets()`: `response.data[].definition` Changed
+* `sdk.agents.import_open_api_tool_set()`:
+  * `request` Changed
+  * `response.definition` Changed
+* `sdk.agents.get_open_api_tool_set()`: `response.definition` Changed
+* `sdk.agents.reimport_open_api_tool_set()`:
+  * `request` Changed
+  * `response.definition` Changed
+
 ## v0.30.7 — 2026-12-22
 ### Other changes
 * `sdk.llm.responses.create()`:

@@ -8,16 +8,27 @@ from .agentsopenapioperation import (
 from meetkai_mka1.types import (
     BaseModel,
     UNSET_SENTINEL,
+    UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import List, Literal, Optional
+from typing import List, Literal, Optional, Union
 from typing_extensions import NotRequired, TypedDict
 
 
 AgentsOpenAPIToolDefinitionType = Literal["openapi",]
+
+
+AgentsOpenAPIToolDefinitionSecretHeader = Union[
+    Literal[
+        "Authorization",
+        "X-API-Key",
+    ],
+    UnrecognizedStr,
+]
+r"""Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id."""
 
 
 class AgentsOpenAPIToolDefinitionTypedDict(TypedDict):
@@ -27,6 +38,10 @@ class AgentsOpenAPIToolDefinitionTypedDict(TypedDict):
     name: str
     server_url: str
     operations: List[AgentsOpenAPIOperationTypedDict]
+    secret_id: NotRequired[str]
+    r"""Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields."""
+    secret_header: NotRequired[AgentsOpenAPIToolDefinitionSecretHeader]
+    r"""Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id."""
     mcp_server_id: NotRequired[str]
     mcp_credential_id: NotRequired[str]
 
@@ -42,6 +57,12 @@ class AgentsOpenAPIToolDefinition(BaseModel):
 
     operations: List[AgentsOpenAPIOperation]
 
+    secret_id: Optional[str] = None
+    r"""Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields."""
+
+    secret_header: Optional[AgentsOpenAPIToolDefinitionSecretHeader] = None
+    r"""Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id."""
+
     mcp_server_id: Optional[str] = None
 
     mcp_credential_id: Optional[str] = None
@@ -51,7 +72,9 @@ class AgentsOpenAPIToolDefinition(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["mcp_server_id", "mcp_credential_id"])
+        optional_fields = set(
+            ["secret_id", "secret_header", "mcp_server_id", "mcp_credential_id"]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)

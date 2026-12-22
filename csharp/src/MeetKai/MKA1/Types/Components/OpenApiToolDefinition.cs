@@ -44,7 +44,7 @@ namespace MeetKai.MKA1.Types.Components
         /// Authorization sends a Bearer token (default). X-API-Key sends the raw key.
         /// </summary>
         [JsonProperty("secret_header")]
-        public SecretHeader? SecretHeader { get; set; }
+        public OpenApiToolDefinitionSecretHeader? SecretHeader { get; set; }
 
         /// <summary>
         /// Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url.

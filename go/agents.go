@@ -1416,7 +1416,7 @@ func (s *Agents) ListOpenAPIToolSets(ctx context.Context, after *string, limit *
 }
 
 // ImportOpenAPIToolSet - Import an OpenAPI document as a tool set
-// Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a credential vault server registered for the API's base URL.
+// Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a saved secret for the API host or a credential vault server for its base URL.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Agents) ImportOpenAPIToolSet(ctx context.Context, body components.ImportOpenAPIToolSetRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.ImportOpenAPIToolSetResponse, error) {

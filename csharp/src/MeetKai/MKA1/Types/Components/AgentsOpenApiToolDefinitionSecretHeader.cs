@@ -14,24 +14,24 @@ namespace MeetKai.MKA1.Types.Components
     using System;
 
     /// <summary>
-    /// Authorization sends a Bearer token (default). X-API-Key sends the raw key.
+    /// Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
     /// </summary>
-    public enum SecretHeader
+    public enum AgentsOpenApiToolDefinitionSecretHeader
     {
         [JsonProperty("Authorization")] Authorization,
         [JsonProperty("X-API-Key")] XAPIKey,
     }
 
-    public static class SecretHeaderExtension
+    public static class AgentsOpenApiToolDefinitionSecretHeaderExtension
     {
-        public static string Value(this SecretHeader value)
+        public static string Value(this AgentsOpenApiToolDefinitionSecretHeader value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static SecretHeader ToEnum(this string value)
+        public static AgentsOpenApiToolDefinitionSecretHeader ToEnum(this string value)
         {
-            foreach (var field in typeof(SecretHeader).GetFields())
+            foreach (var field in typeof(AgentsOpenApiToolDefinitionSecretHeader).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -44,14 +44,14 @@ namespace MeetKai.MKA1.Types.Components
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is SecretHeader)
+                    if (enumVal is AgentsOpenApiToolDefinitionSecretHeader)
                     {
-                        return (SecretHeader)enumVal;
+                        return (AgentsOpenApiToolDefinitionSecretHeader)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum SecretHeader");
+            throw new Exception($"Unknown value {value} for enum AgentsOpenApiToolDefinitionSecretHeader");
         }
     }
 }

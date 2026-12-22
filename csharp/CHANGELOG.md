@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.32.8 — 2026-12-22
+### Other changes
+* `Sdk.Agents.ListOpenApiToolSets()`: `response.data[].Definition` Changed
+* `Sdk.Agents.ImportOpenApiToolSet()`:
+  * `request.body` Changed
+  * `response.definition` Changed
+* `Sdk.Agents.GetOpenApiToolSet()`: `response.definition` Changed
+* `Sdk.Agents.ReimportOpenApiToolSet()`:
+  * `request.body` Changed
+  * `response.definition` Changed
+
 ## v0.32.7 — 2026-12-22
 ### Other changes
 * `Sdk.Llm.Responses.Create()`:

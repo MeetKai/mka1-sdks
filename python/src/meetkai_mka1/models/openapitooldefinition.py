@@ -18,7 +18,7 @@ from typing import List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
-SecretHeader = Union[
+OpenAPIToolDefinitionSecretHeader = Union[
     Literal[
         "Authorization",
         "X-API-Key",
@@ -39,7 +39,7 @@ class OpenAPIToolDefinitionTypedDict(TypedDict):
     type: Literal["openapi"]
     secret_id: NotRequired[str]
     r"""Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials."""
-    secret_header: NotRequired[SecretHeader]
+    secret_header: NotRequired[OpenAPIToolDefinitionSecretHeader]
     r"""Authorization sends a Bearer token (default). X-API-Key sends the raw key."""
     mcp_server_id: NotRequired[str]
     r"""Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url."""
@@ -66,7 +66,7 @@ class OpenAPIToolDefinition(BaseModel):
     secret_id: Optional[str] = None
     r"""Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials."""
 
-    secret_header: Optional[SecretHeader] = None
+    secret_header: Optional[OpenAPIToolDefinitionSecretHeader] = None
     r"""Authorization sends a Bearer token (default). X-API-Key sends the raw key."""
 
     mcp_server_id: Optional[str] = None

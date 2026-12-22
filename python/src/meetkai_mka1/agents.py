@@ -1242,6 +1242,8 @@ class Agents(BaseSDK):
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
+        secret_id: Optional[str] = None,
+        secret_header: Optional[models.ImportOpenAPIToolSetRequestSecretHeader] = None,
         mcp_server_id: Optional[str] = None,
         mcp_credential_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1251,7 +1253,7 @@ class Agents(BaseSDK):
     ) -> models.OpenAPIToolSet:
         r"""Import an OpenAPI document as a tool set
 
-        Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a credential vault server registered for the API's base URL.
+        Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a saved secret for the API host or a credential vault server for its base URL.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1260,6 +1262,8 @@ class Agents(BaseSDK):
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
+        :param secret_id: Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+        :param secret_header: Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
         :param mcp_server_id: Credential vault server, registered for the API's base URL, whose credential authenticates every call.
         :param mcp_credential_id: Credential of mcp_server_id to use. Defaults to the server's newest active credential at run time.
         :param retries: Override the default retry configuration for this method
@@ -1284,6 +1288,8 @@ class Agents(BaseSDK):
                 spec=utils.unmarshal(spec, models.Spec),
                 server_url=server_url_,
                 operations=utils.unmarshal(operations, Optional[List[str]]),
+                secret_id=secret_id,
+                secret_header=secret_header,
                 mcp_server_id=mcp_server_id,
                 mcp_credential_id=mcp_credential_id,
             ),
@@ -1356,6 +1362,8 @@ class Agents(BaseSDK):
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
+        secret_id: Optional[str] = None,
+        secret_header: Optional[models.ImportOpenAPIToolSetRequestSecretHeader] = None,
         mcp_server_id: Optional[str] = None,
         mcp_credential_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1365,7 +1373,7 @@ class Agents(BaseSDK):
     ) -> models.OpenAPIToolSet:
         r"""Import an OpenAPI document as a tool set
 
-        Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a credential vault server registered for the API's base URL.
+        Parses an OpenAPI 3.0 or 3.1 document (JSON or YAML, sent in the body; it is never fetched from a URL) and stores its supported operations as tools an agent can call. Operations that cannot be called faithfully are listed in `skipped_operations`; selecting one with `operations` rejects the import instead. Credentials are never part of the document: reference a saved secret for the API host or a credential vault server for its base URL.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1374,6 +1382,8 @@ class Agents(BaseSDK):
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
+        :param secret_id: Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+        :param secret_header: Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
         :param mcp_server_id: Credential vault server, registered for the API's base URL, whose credential authenticates every call.
         :param mcp_credential_id: Credential of mcp_server_id to use. Defaults to the server's newest active credential at run time.
         :param retries: Override the default retry configuration for this method
@@ -1398,6 +1408,8 @@ class Agents(BaseSDK):
                 spec=utils.unmarshal(spec, models.Spec),
                 server_url=server_url_,
                 operations=utils.unmarshal(operations, Optional[List[str]]),
+                secret_id=secret_id,
+                secret_header=secret_header,
                 mcp_server_id=mcp_server_id,
                 mcp_credential_id=mcp_credential_id,
             ),
@@ -1655,6 +1667,8 @@ class Agents(BaseSDK):
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
+        secret_id: Optional[str] = None,
+        secret_header: Optional[models.ImportOpenAPIToolSetRequestSecretHeader] = None,
         mcp_server_id: Optional[str] = None,
         mcp_credential_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1674,6 +1688,8 @@ class Agents(BaseSDK):
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
+        :param secret_id: Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+        :param secret_header: Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
         :param mcp_server_id: Credential vault server, registered for the API's base URL, whose credential authenticates every call.
         :param mcp_credential_id: Credential of mcp_server_id to use. Defaults to the server's newest active credential at run time.
         :param retries: Override the default retry configuration for this method
@@ -1699,6 +1715,8 @@ class Agents(BaseSDK):
                 spec=utils.unmarshal(spec, models.Spec),
                 server_url=server_url_,
                 operations=utils.unmarshal(operations, Optional[List[str]]),
+                secret_id=secret_id,
+                secret_header=secret_header,
                 mcp_server_id=mcp_server_id,
                 mcp_credential_id=mcp_credential_id,
             ),
@@ -1772,6 +1790,8 @@ class Agents(BaseSDK):
         name: Optional[str] = None,
         server_url_: Optional[str] = None,
         operations: Optional[Iterable[str]] = None,
+        secret_id: Optional[str] = None,
+        secret_header: Optional[models.ImportOpenAPIToolSetRequestSecretHeader] = None,
         mcp_server_id: Optional[str] = None,
         mcp_credential_id: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
@@ -1791,6 +1811,8 @@ class Agents(BaseSDK):
         :param name: Label for the tool set. Defaults to a slug of the document's info.title.
         :param server_url_: The API's public base URL. Defaults to the document's first server, with variables set to their defaults.
         :param operations: operationIds to import. Defaults to every supported operation (at most 128).
+        :param secret_id: Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+        :param secret_header: Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
         :param mcp_server_id: Credential vault server, registered for the API's base URL, whose credential authenticates every call.
         :param mcp_credential_id: Credential of mcp_server_id to use. Defaults to the server's newest active credential at run time.
         :param retries: Override the default retry configuration for this method
@@ -1816,6 +1838,8 @@ class Agents(BaseSDK):
                 spec=utils.unmarshal(spec, models.Spec),
                 server_url=server_url_,
                 operations=utils.unmarshal(operations, Optional[List[str]]),
+                secret_id=secret_id,
+                secret_header=secret_header,
                 mcp_server_id=mcp_server_id,
                 mcp_credential_id=mcp_credential_id,
             ),

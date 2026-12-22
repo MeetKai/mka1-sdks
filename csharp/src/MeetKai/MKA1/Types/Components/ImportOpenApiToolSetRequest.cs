@@ -41,6 +41,18 @@ namespace MeetKai.MKA1.Types.Components
         public List<string>? Operations { get; set; }
 
         /// <summary>
+        /// Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+        /// </summary>
+        [JsonProperty("secret_id")]
+        public string? SecretId { get; set; }
+
+        /// <summary>
+        /// Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+        /// </summary>
+        [JsonProperty("secret_header")]
+        public ImportOpenApiToolSetRequestSecretHeader? SecretHeader { get; set; }
+
+        /// <summary>
         /// Credential vault server, registered for the API's base URL, whose credential authenticates every call.
         /// </summary>
         [JsonProperty("mcp_server_id")]

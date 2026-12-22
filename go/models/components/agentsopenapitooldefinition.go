@@ -30,14 +30,49 @@ func (e *AgentsOpenAPIToolDefinitionType) IsExact() bool {
 	return false
 }
 
+// AgentsOpenAPIToolDefinitionSecretHeader - Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+type AgentsOpenAPIToolDefinitionSecretHeader string
+
+const (
+	AgentsOpenAPIToolDefinitionSecretHeaderAuthorization AgentsOpenAPIToolDefinitionSecretHeader = "Authorization"
+	AgentsOpenAPIToolDefinitionSecretHeaderXAPIKey       AgentsOpenAPIToolDefinitionSecretHeader = "X-API-Key"
+)
+
+func (e AgentsOpenAPIToolDefinitionSecretHeader) ToPointer() *AgentsOpenAPIToolDefinitionSecretHeader {
+	return &e
+}
+
+// AgentsOpenAPIToolDefinitionSecretHeaderValues returns every known AgentsOpenAPIToolDefinitionSecretHeader value in schema order.
+func AgentsOpenAPIToolDefinitionSecretHeaderValues() []AgentsOpenAPIToolDefinitionSecretHeader {
+	return []AgentsOpenAPIToolDefinitionSecretHeader{
+		AgentsOpenAPIToolDefinitionSecretHeaderAuthorization,
+		AgentsOpenAPIToolDefinitionSecretHeaderXAPIKey,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AgentsOpenAPIToolDefinitionSecretHeader) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "Authorization", "X-API-Key":
+			return true
+		}
+	}
+	return false
+}
+
 // AgentsOpenAPIToolDefinition - The normalized tool definition an agent run sends. It holds credential references, never credential values.
 type AgentsOpenAPIToolDefinition struct {
-	Type            AgentsOpenAPIToolDefinitionType `json:"type"`
-	Name            string                          `json:"name"`
-	ServerURL       string                          `json:"server_url"`
-	McpServerID     *string                         `json:"mcp_server_id,omitzero"`
-	McpCredentialID *string                         `json:"mcp_credential_id,omitzero"`
-	Operations      []AgentsOpenAPIOperation        `json:"operations"`
+	Type      AgentsOpenAPIToolDefinitionType `json:"type"`
+	Name      string                          `json:"name"`
+	ServerURL string                          `json:"server_url"`
+	// Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+	SecretID *string `json:"secret_id,omitzero"`
+	// Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+	SecretHeader    *AgentsOpenAPIToolDefinitionSecretHeader `json:"secret_header,omitzero"`
+	McpServerID     *string                                  `json:"mcp_server_id,omitzero"`
+	McpCredentialID *string                                  `json:"mcp_credential_id,omitzero"`
+	Operations      []AgentsOpenAPIOperation                 `json:"operations"`
 }
 
 func (a *AgentsOpenAPIToolDefinition) GetType() AgentsOpenAPIToolDefinitionType {
@@ -59,6 +94,20 @@ func (a *AgentsOpenAPIToolDefinition) GetServerURL() string {
 		return ""
 	}
 	return a.ServerURL
+}
+
+func (a *AgentsOpenAPIToolDefinition) GetSecretID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.SecretID
+}
+
+func (a *AgentsOpenAPIToolDefinition) GetSecretHeader() *AgentsOpenAPIToolDefinitionSecretHeader {
+	if a == nil {
+		return nil
+	}
+	return a.SecretHeader
 }
 
 func (a *AgentsOpenAPIToolDefinition) GetMcpServerID() *string {

@@ -6,28 +6,28 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// SecretHeader - Authorization sends a Bearer token (default). X-API-Key sends the raw key.
-type SecretHeader string
+// OpenAPIToolDefinitionSecretHeader - Authorization sends a Bearer token (default). X-API-Key sends the raw key.
+type OpenAPIToolDefinitionSecretHeader string
 
 const (
-	SecretHeaderAuthorization SecretHeader = "Authorization"
-	SecretHeaderXAPIKey       SecretHeader = "X-API-Key"
+	OpenAPIToolDefinitionSecretHeaderAuthorization OpenAPIToolDefinitionSecretHeader = "Authorization"
+	OpenAPIToolDefinitionSecretHeaderXAPIKey       OpenAPIToolDefinitionSecretHeader = "X-API-Key"
 )
 
-func (e SecretHeader) ToPointer() *SecretHeader {
+func (e OpenAPIToolDefinitionSecretHeader) ToPointer() *OpenAPIToolDefinitionSecretHeader {
 	return &e
 }
 
-// SecretHeaderValues returns every known SecretHeader value in schema order.
-func SecretHeaderValues() []SecretHeader {
-	return []SecretHeader{
-		SecretHeaderAuthorization,
-		SecretHeaderXAPIKey,
+// OpenAPIToolDefinitionSecretHeaderValues returns every known OpenAPIToolDefinitionSecretHeader value in schema order.
+func OpenAPIToolDefinitionSecretHeaderValues() []OpenAPIToolDefinitionSecretHeader {
+	return []OpenAPIToolDefinitionSecretHeader{
+		OpenAPIToolDefinitionSecretHeaderAuthorization,
+		OpenAPIToolDefinitionSecretHeaderXAPIKey,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *SecretHeader) IsExact() bool {
+func (e *OpenAPIToolDefinitionSecretHeader) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "Authorization", "X-API-Key":
@@ -48,7 +48,7 @@ type OpenAPIToolDefinition struct {
 	// Caller-owned Secrets key for the exact HTTPS host on port 443. Mutually exclusive with vault credentials.
 	SecretID *string `json:"secret_id,omitzero"`
 	// Authorization sends a Bearer token (default). X-API-Key sends the raw key.
-	SecretHeader *SecretHeader `json:"secret_header,omitzero"`
+	SecretHeader *OpenAPIToolDefinitionSecretHeader `json:"secret_header,omitzero"`
 	// Gateway-managed credential vault server whose credential authenticates the calls. Its server_url must have the same origin as this tool's server_url.
 	McpServerID *string `json:"mcp_server_id,omitzero"`
 	// Credential of mcp_server_id to use, owned by the run caller. Defaults to the server's newest active credential.
@@ -92,7 +92,7 @@ func (o *OpenAPIToolDefinition) GetSecretID() *string {
 	return o.SecretID
 }
 
-func (o *OpenAPIToolDefinition) GetSecretHeader() *SecretHeader {
+func (o *OpenAPIToolDefinition) GetSecretHeader() *OpenAPIToolDefinitionSecretHeader {
 	if o == nil {
 		return nil
 	}

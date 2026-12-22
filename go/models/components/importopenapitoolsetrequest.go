@@ -3,6 +3,7 @@
 package components
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
@@ -105,6 +106,41 @@ func (u Spec) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type Spec: all fields are null")
 }
 
+// ImportOpenAPIToolSetRequestSecretHeader - Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+type ImportOpenAPIToolSetRequestSecretHeader string
+
+const (
+	ImportOpenAPIToolSetRequestSecretHeaderAuthorization ImportOpenAPIToolSetRequestSecretHeader = "Authorization"
+	ImportOpenAPIToolSetRequestSecretHeaderXAPIKey       ImportOpenAPIToolSetRequestSecretHeader = "X-API-Key"
+)
+
+func (e ImportOpenAPIToolSetRequestSecretHeader) ToPointer() *ImportOpenAPIToolSetRequestSecretHeader {
+	return &e
+}
+
+// ImportOpenAPIToolSetRequestSecretHeaderValues returns every known ImportOpenAPIToolSetRequestSecretHeader value in schema order.
+func ImportOpenAPIToolSetRequestSecretHeaderValues() []ImportOpenAPIToolSetRequestSecretHeader {
+	return []ImportOpenAPIToolSetRequestSecretHeader{
+		ImportOpenAPIToolSetRequestSecretHeaderAuthorization,
+		ImportOpenAPIToolSetRequestSecretHeaderXAPIKey,
+	}
+}
+func (e *ImportOpenAPIToolSetRequestSecretHeader) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "Authorization":
+		fallthrough
+	case "X-API-Key":
+		*e = ImportOpenAPIToolSetRequestSecretHeader(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ImportOpenAPIToolSetRequestSecretHeader: %v", v)
+	}
+}
+
 type ImportOpenAPIToolSetRequest struct {
 	// Label for the tool set. Defaults to a slug of the document's info.title.
 	Name *string `json:"name,omitzero"`
@@ -114,6 +150,10 @@ type ImportOpenAPIToolSetRequest struct {
 	ServerURL *string `json:"server_url,omitzero"`
 	// operationIds to import. Defaults to every supported operation (at most 128).
 	Operations []string `json:"operations,omitzero"`
+	// Caller-owned saved key for the exact HTTPS host on port 443. Cannot be combined with vault fields.
+	SecretID *string `json:"secret_id,omitzero"`
+	// Authorization sends a Bearer token by default. X-API-Key sends the raw key. Requires secret_id.
+	SecretHeader *ImportOpenAPIToolSetRequestSecretHeader `json:"secret_header,omitzero"`
 	// Credential vault server, registered for the API's base URL, whose credential authenticates every call.
 	McpServerID *string `json:"mcp_server_id,omitzero"`
 	// Credential of mcp_server_id to use. Defaults to the server's newest active credential at run time.
@@ -157,6 +197,20 @@ func (i *ImportOpenAPIToolSetRequest) GetOperations() []string {
 		return nil
 	}
 	return i.Operations
+}
+
+func (i *ImportOpenAPIToolSetRequest) GetSecretID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SecretID
+}
+
+func (i *ImportOpenAPIToolSetRequest) GetSecretHeader() *ImportOpenAPIToolSetRequestSecretHeader {
+	if i == nil {
+		return nil
+	}
+	return i.SecretHeader
 }
 
 func (i *ImportOpenAPIToolSetRequest) GetMcpServerID() *string {
