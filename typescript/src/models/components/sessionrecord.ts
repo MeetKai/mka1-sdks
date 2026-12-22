@@ -73,6 +73,12 @@ export type SessionRecord = {
   resourceClass?: SandboxResourceClass | null | undefined;
   assignmentGeneration?: number | undefined;
   managedServices?: Array<ManagedServiceRecord> | undefined;
+  cloudOwned?: boolean | null | undefined;
+  cloudName?: string | null | undefined;
+  cloudTitle?: string | null | undefined;
+  cloudArchived?: boolean | null | undefined;
+  cloudDeleted?: boolean | null | undefined;
+  cloudRecoverable?: boolean | null | undefined;
   githubRepositoryManifestVersion?: number | null | undefined;
   environmentId?: number | null | undefined;
   environmentSetupStatus?: string | null | undefined;
@@ -119,6 +125,12 @@ export const SessionRecord$inboundSchema: z.ZodType<
     resource_class: z.nullable(SandboxResourceClass$inboundSchema).optional(),
     assignment_generation: z.number().int().default(1),
     managed_services: z.array(ManagedServiceRecord$inboundSchema).optional(),
+    cloud_owned: z.nullable(z.boolean()).optional(),
+    cloud_name: z.nullable(z.string()).optional(),
+    cloud_title: z.nullable(z.string()).optional(),
+    cloud_archived: z.nullable(z.boolean()).optional(),
+    cloud_deleted: z.nullable(z.boolean()).optional(),
+    cloud_recoverable: z.nullable(z.boolean()).optional(),
     github_repository_manifest_version: z.nullable(z.number().int()).optional(),
     environment_id: z.nullable(z.number().int()).optional(),
     environment_setup_status: z.nullable(z.string()).optional(),
@@ -173,6 +185,12 @@ export const SessionRecord$inboundSchema: z.ZodType<
       "resource_class": "resourceClass",
       "assignment_generation": "assignmentGeneration",
       "managed_services": "managedServices",
+      "cloud_owned": "cloudOwned",
+      "cloud_name": "cloudName",
+      "cloud_title": "cloudTitle",
+      "cloud_archived": "cloudArchived",
+      "cloud_deleted": "cloudDeleted",
+      "cloud_recoverable": "cloudRecoverable",
       "github_repository_manifest_version": "githubRepositoryManifestVersion",
       "environment_id": "environmentId",
       "environment_setup_status": "environmentSetupStatus",
@@ -212,6 +230,12 @@ export type SessionRecord$Outbound = {
   resource_class?: string | null | undefined;
   assignment_generation: number;
   managed_services?: Array<ManagedServiceRecord$Outbound> | undefined;
+  cloud_owned?: boolean | null | undefined;
+  cloud_name?: string | null | undefined;
+  cloud_title?: string | null | undefined;
+  cloud_archived?: boolean | null | undefined;
+  cloud_deleted?: boolean | null | undefined;
+  cloud_recoverable?: boolean | null | undefined;
   github_repository_manifest_version?: number | null | undefined;
   environment_id?: number | null | undefined;
   environment_setup_status?: string | null | undefined;
@@ -258,6 +282,12 @@ export const SessionRecord$outboundSchema: z.ZodType<
     resourceClass: z.nullable(SandboxResourceClass$outboundSchema).optional(),
     assignmentGeneration: z.number().int().default(1),
     managedServices: z.array(ManagedServiceRecord$outboundSchema).optional(),
+    cloudOwned: z.nullable(z.boolean()).optional(),
+    cloudName: z.nullable(z.string()).optional(),
+    cloudTitle: z.nullable(z.string()).optional(),
+    cloudArchived: z.nullable(z.boolean()).optional(),
+    cloudDeleted: z.nullable(z.boolean()).optional(),
+    cloudRecoverable: z.nullable(z.boolean()).optional(),
     githubRepositoryManifestVersion: z.nullable(z.number().int()).optional(),
     environmentId: z.nullable(z.number().int()).optional(),
     environmentSetupStatus: z.nullable(z.string()).optional(),
@@ -302,6 +332,12 @@ export const SessionRecord$outboundSchema: z.ZodType<
       resourceClass: "resource_class",
       assignmentGeneration: "assignment_generation",
       managedServices: "managed_services",
+      cloudOwned: "cloud_owned",
+      cloudName: "cloud_name",
+      cloudTitle: "cloud_title",
+      cloudArchived: "cloud_archived",
+      cloudDeleted: "cloud_deleted",
+      cloudRecoverable: "cloud_recoverable",
       githubRepositoryManifestVersion: "github_repository_manifest_version",
       environmentId: "environment_id",
       environmentSetupStatus: "environment_setup_status",

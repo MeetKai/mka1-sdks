@@ -50,6 +50,24 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("managed_services")]
         public List<ManagedServiceRecord>? ManagedServices { get; set; }
 
+        [JsonProperty("cloud_owned")]
+        public bool? CloudOwned { get; set; } = null;
+
+        [JsonProperty("cloud_name")]
+        public string? CloudName { get; set; } = null;
+
+        [JsonProperty("cloud_title")]
+        public string? CloudTitle { get; set; } = null;
+
+        [JsonProperty("cloud_archived")]
+        public bool? CloudArchived { get; set; } = null;
+
+        [JsonProperty("cloud_deleted")]
+        public bool? CloudDeleted { get; set; } = null;
+
+        [JsonProperty("cloud_recoverable")]
+        public bool? CloudRecoverable { get; set; } = null;
+
         [JsonProperty("github_repository_manifest_version")]
         public long? GithubRepositoryManifestVersion { get; set; } = null;
 

@@ -42,6 +42,12 @@ class SessionRecordTypedDict(TypedDict):
     resource_class: NotRequired[Nullable[SandboxResourceClass]]
     assignment_generation: NotRequired[int]
     managed_services: NotRequired[List[ManagedServiceRecordTypedDict]]
+    cloud_owned: NotRequired[Nullable[bool]]
+    cloud_name: NotRequired[Nullable[str]]
+    cloud_title: NotRequired[Nullable[str]]
+    cloud_archived: NotRequired[Nullable[bool]]
+    cloud_deleted: NotRequired[Nullable[bool]]
+    cloud_recoverable: NotRequired[Nullable[bool]]
     github_repository_manifest_version: NotRequired[Nullable[int]]
     environment_id: NotRequired[Nullable[int]]
     environment_setup_status: NotRequired[Nullable[str]]
@@ -91,6 +97,18 @@ class SessionRecord(BaseModel):
     assignment_generation: Optional[int] = 1
 
     managed_services: Optional[List[ManagedServiceRecord]] = None
+
+    cloud_owned: OptionalNullable[bool] = UNSET
+
+    cloud_name: OptionalNullable[str] = UNSET
+
+    cloud_title: OptionalNullable[str] = UNSET
+
+    cloud_archived: OptionalNullable[bool] = UNSET
+
+    cloud_deleted: OptionalNullable[bool] = UNSET
+
+    cloud_recoverable: OptionalNullable[bool] = UNSET
 
     github_repository_manifest_version: OptionalNullable[int] = UNSET
 
@@ -158,6 +176,12 @@ class SessionRecord(BaseModel):
                 "resource_class",
                 "assignment_generation",
                 "managed_services",
+                "cloud_owned",
+                "cloud_name",
+                "cloud_title",
+                "cloud_archived",
+                "cloud_deleted",
+                "cloud_recoverable",
                 "github_repository_manifest_version",
                 "environment_id",
                 "environment_setup_status",
@@ -192,6 +216,12 @@ class SessionRecord(BaseModel):
                 "team_id",
                 "network_policy",
                 "resource_class",
+                "cloud_owned",
+                "cloud_name",
+                "cloud_title",
+                "cloud_archived",
+                "cloud_deleted",
+                "cloud_recoverable",
                 "github_repository_manifest_version",
                 "environment_id",
                 "environment_setup_status",

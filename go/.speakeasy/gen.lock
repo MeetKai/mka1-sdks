@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 1eda1dddcbb59007de0457cf9e119fd6
+  docChecksum: 5c1bc3dde5b8e0497c8b885c10778011
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.18.0
-  configChecksum: 620f849588bfd1ecee013bc2ddd0af3c
+  releaseVersion: 0.18.1
+  configChecksum: de2503b1a13347f2fe74ee767ae6dc66
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: b23b5dc6-d343-492c-ba01-a079537a4b3e
-  pristine_commit_hash: 85e7beca1a4e966a332cd4418d465ec546facdc9
-  pristine_tree_hash: 6c6902cfe11ce871163a3d8c8aea5d6ecb17c3a0
+  generation_id: 279081b2-4c59-4748-865e-a86c1b87280f
+  pristine_commit_hash: d42f1625647edb45b129ab8ddee9a9d24eabe2ad
+  pristine_tree_hash: f87c4dad0ec198b07c7237d0860480a3ab9dfcd1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -9855,8 +9855,8 @@ trackedFiles:
     pristine_git_object: 7b3bf0bf6e24b3d24c0a993a953b2d22edcb3872
   docs/models/components/sessionrecord.md:
     id: 88ebceba2777
-    last_write_checksum: sha1:ac761b6f5d00bbed0e2580b11ad994f1b28ae2d6
-    pristine_git_object: 505228c39d38cfc0e5b2b44a93c54a93c7dd19b6
+    last_write_checksum: sha1:0f416bf55d317fe2ccb1abcc91b4d274c09b388e
+    pristine_git_object: ae75af8e05fe6ac8684fd84c77a9f66ea14e7119
   docs/models/components/sessionrepositoryfailure.md:
     id: ba0bce52511f
     last_write_checksum: sha1:7bbf8bb25771bcd9cddcecdfd23c09a6b1da4ef9
@@ -26467,8 +26467,8 @@ trackedFiles:
     pristine_git_object: a3303d5404bf9257d40cdf611bb9ebaf6040b9eb
   models/components/sessionrecord.go:
     id: 1ff3ccf4424b
-    last_write_checksum: sha1:d23895d1278621def8b0f3b9da5b02dc627a79e5
-    pristine_git_object: b75a64d10eb897cf4f2cc8955d12b3b0ed9d59f2
+    last_write_checksum: sha1:5a3740850f22c0af54640435f13eaa8840f6da6f
+    pristine_git_object: 4b81a21b84ec4b8af4db8179312472c441d7b0fe
   models/components/sessionrepositoryfailure.go:
     id: be976088a48f
     last_write_checksum: sha1:962118cda479db29901694f4e1897619cadb27ee
@@ -30263,8 +30263,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:a543dfa7c827ee39bb2f4001271d44cc17cc433d
-    pristine_git_object: 28e752eed7bf319054e3539d76c387e11721eb5a
+    last_write_checksum: sha1:a7b06d620d4dafa3013916c85c406af0b7b36f0a
+    pristine_git_object: 46a3bfa31f9589b3dde3ae9647f06b42b552eac3
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -38857,4 +38857,9 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.AgentConnectors.ListAgentConnectors()`:  `response.Data[].SlackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.CreateAgentConnector()`:  `response.SlackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.GetAgentConnector()`:  `response.SlackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: \n  *  `request.Body` **Changed** (Breaking ⚠️)\n  *  `response.SlackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.ActivateAgentConnector()`:  `response.SlackSetup` **Changed** (Breaking ⚠️)\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Sandbox.Create()`:  `response.Session` **Changed**
+  * `Sdk.Sandbox.List()`:  `response.[]` **Changed**
+  * `Sdk.Sandbox.Get()`:  `response` **Changed**
+  * `Sdk.Sandbox.Terminate()`:  `response.Session` **Changed**

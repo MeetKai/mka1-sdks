@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.74.1 — 2026-12-22
+### Other changes
+* `sdk.sandbox.create()`: `response.session` Changed
+* `sdk.sandbox.list()`: `response.[]` Changed
+* `sdk.sandbox.get()`: `response` Changed
+* `sdk.sandbox.terminate()`: `response.session` Changed
+
 ## v0.74.0 — 2026-12-21
 ### ⚠️ Breaking changes
 * `sdk.agentConnectors.listAgentConnectors()`: `response.data[].slackSetup` Changed

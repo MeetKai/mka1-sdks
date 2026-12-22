@@ -20,6 +20,12 @@ type SessionRecord struct {
 	ResourceClass                   optionalnullable.OptionalNullable[SandboxResourceClass]         `json:"resource_class,omitzero"`
 	AssignmentGeneration            *int64                                                          `default:"1" json:"assignment_generation"`
 	ManagedServices                 []ManagedServiceRecord                                          `json:"managed_services,omitzero"`
+	CloudOwned                      optionalnullable.OptionalNullable[bool]                         `json:"cloud_owned,omitzero"`
+	CloudName                       optionalnullable.OptionalNullable[string]                       `json:"cloud_name,omitzero"`
+	CloudTitle                      optionalnullable.OptionalNullable[string]                       `json:"cloud_title,omitzero"`
+	CloudArchived                   optionalnullable.OptionalNullable[bool]                         `json:"cloud_archived,omitzero"`
+	CloudDeleted                    optionalnullable.OptionalNullable[bool]                         `json:"cloud_deleted,omitzero"`
+	CloudRecoverable                optionalnullable.OptionalNullable[bool]                         `json:"cloud_recoverable,omitzero"`
 	GithubRepositoryManifestVersion optionalnullable.OptionalNullable[int64]                        `json:"github_repository_manifest_version,omitzero"`
 	EnvironmentID                   optionalnullable.OptionalNullable[int64]                        `json:"environment_id,omitzero"`
 	EnvironmentSetupStatus          optionalnullable.OptionalNullable[string]                       `json:"environment_setup_status,omitzero"`
@@ -133,6 +139,48 @@ func (s *SessionRecord) GetManagedServices() []ManagedServiceRecord {
 		return nil
 	}
 	return s.ManagedServices
+}
+
+func (s *SessionRecord) GetCloudOwned() optionalnullable.OptionalNullable[bool] {
+	if s == nil {
+		return nil
+	}
+	return s.CloudOwned
+}
+
+func (s *SessionRecord) GetCloudName() optionalnullable.OptionalNullable[string] {
+	if s == nil {
+		return nil
+	}
+	return s.CloudName
+}
+
+func (s *SessionRecord) GetCloudTitle() optionalnullable.OptionalNullable[string] {
+	if s == nil {
+		return nil
+	}
+	return s.CloudTitle
+}
+
+func (s *SessionRecord) GetCloudArchived() optionalnullable.OptionalNullable[bool] {
+	if s == nil {
+		return nil
+	}
+	return s.CloudArchived
+}
+
+func (s *SessionRecord) GetCloudDeleted() optionalnullable.OptionalNullable[bool] {
+	if s == nil {
+		return nil
+	}
+	return s.CloudDeleted
+}
+
+func (s *SessionRecord) GetCloudRecoverable() optionalnullable.OptionalNullable[bool] {
+	if s == nil {
+		return nil
+	}
+	return s.CloudRecoverable
 }
 
 func (s *SessionRecord) GetGithubRepositoryManifestVersion() optionalnullable.OptionalNullable[int64] {

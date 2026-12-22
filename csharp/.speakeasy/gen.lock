@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 1eda1dddcbb59007de0457cf9e119fd6
+  docChecksum: 5c1bc3dde5b8e0497c8b885c10778011
   docVersion: 1.1.0
   speakeasyVersion: 1.814.7
   generationVersion: 2.973.8
-  releaseVersion: 0.32.0
-  configChecksum: cf01d6febe78cc6cf680dd1911ec5c7f
+  releaseVersion: 0.32.1
+  configChecksum: 19c24f72845457752a3a887cb21776e7
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 60cfdff7-a946-45c6-87f3-31b3d776e32d
-  pristine_commit_hash: 1b9410ba9a808f99af19f2a823d3cee639cbf43c
-  pristine_tree_hash: 5abfe85df2cf1d673f354fbba1ec5b9e71665880
+  generation_id: 12c456dd-0bc5-4628-bd58-d172f52c8459
+  pristine_commit_hash: 8ee093100962690936448ba698b050b78e0da25a
+  pristine_tree_hash: 562bd224439e7aa58d8a53b0d298e190523aff3b
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -294,8 +294,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:118d133e81bda308d92150091b907f2f5c4aef82
-    pristine_git_object: 8559614b000b7a093ced3a779306671269bcc153
+    last_write_checksum: sha1:34c9a9780f9c0072b8fb1cdd0ec446d9fb123033
+    pristine_git_object: 49d770d76a4222a050181479238f92b355521d13
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -366,8 +366,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:e5def9634498316d5d43443cf07d5b409fcbec91
-    pristine_git_object: d0a1be71ffa8d6b6b95ff79a3b11197477c66767
+    last_write_checksum: sha1:b453bdb2f8ab585c4aaa9343f4d30677167bb8e8
+    pristine_git_object: c80fd7f162d64e9c1c6dbd5f9917b029ace55781
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -6758,8 +6758,8 @@ trackedFiles:
     pristine_git_object: b9a366e9fd8bd9936523d46f9b97e6d15c21e234
   src/MeetKai/MKA1/Types/Components/SessionRecord.cs:
     id: 4a2c58ea5740
-    last_write_checksum: sha1:ee4e79ad104f63dbfc5dfa640b7947d26acaaa56
-    pristine_git_object: 378f72e1906d736b110df7a2f17bcea1d72c1be2
+    last_write_checksum: sha1:57e68b2b86c468952f4d1228b6a2d71e1f01bc09
+    pristine_git_object: dd693dac4fb743fc8ea62e19d8716abc5d56dd00
   src/MeetKai/MKA1/Types/Components/SessionRepositoryFailure.cs:
     id: 51cbcf62dc87
     last_write_checksum: sha1:35c635160bd18b04ec6dbff8ce6ac872975e643a
@@ -21962,8 +21962,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:3309e039c604795c1f2bddc616a4a82870d642ad
-    pristine_git_object: 8bcaa7379a14311af97d2a3e7425ba3b41436968
+    last_write_checksum: sha1:fa171617ece6afa096a56f12bdef79f582464a09
+    pristine_git_object: a1535032f50edbb9392bb5b41588966999cdfa48
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -32065,4 +32065,9 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.AgentConnectors.ListAgentConnectors()`:  `response.data[].SlackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.CreateAgentConnector()`:  `response.slackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.GetAgentConnector()`:  `response.slackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.UpdateAgentConnectorAccess()`: \n  *  `request.body` **Changed** (Breaking ⚠️)\n  *  `response.slackSetup` **Changed** (Breaking ⚠️)\n* `Sdk.AgentConnectors.ActivateAgentConnector()`:  `response.slackSetup` **Changed** (Breaking ⚠️)\n"
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Sandbox.Create()`:  `response.session` **Changed**
+  * `Sdk.Sandbox.List()`:  `response.[]` **Changed**
+  * `Sdk.Sandbox.Get()`:  `response` **Changed**
+  * `Sdk.Sandbox.Terminate()`:  `response.session` **Changed**
