@@ -4651,12 +4651,14 @@ if TYPE_CHECKING:
         Wandb,
         WandbTypedDict,
     )
-    from .interpreternetworkpolicy_union import (
+    from .interpreterallowlistnetworkpolicy import (
+        InterpreterAllowlistNetworkPolicy,
+        InterpreterAllowlistNetworkPolicyTypedDict,
+    )
+    from .interpreternetworkpolicy import (
         InterpreterNetworkPolicy,
         InterpreterNetworkPolicyTypedDict,
-        InterpreterNetworkPolicyUnion,
-        InterpreterNetworkPolicyUnionTypedDict,
-        UnknownInterpreterNetworkPolicyUnion,
+        UnknownInterpreterNetworkPolicy,
     )
     from .inviteclusterorgmembersop import (
         InviteClusterOrgMembersDetail,
@@ -12859,10 +12861,10 @@ __all__ = [
     "InternalServerErrorDetailTypedDict",
     "InternalServerErrorError",
     "InternalServerErrorErrorTypedDict",
+    "InterpreterAllowlistNetworkPolicy",
+    "InterpreterAllowlistNetworkPolicyTypedDict",
     "InterpreterNetworkPolicy",
     "InterpreterNetworkPolicyTypedDict",
-    "InterpreterNetworkPolicyUnion",
-    "InterpreterNetworkPolicyUnionTypedDict",
     "Invitation",
     "InvitationCluster",
     "InvitationClusterTypedDict",
@@ -15738,7 +15740,7 @@ __all__ = [
     "UnknownGradersUnion",
     "UnknownGroundednessSourceUnion",
     "UnknownGuardrailConfig",
-    "UnknownInterpreterNetworkPolicyUnion",
+    "UnknownInterpreterNetworkPolicy",
     "UnknownInvitation",
     "UnknownInviteOrgMemberResponse",
     "UnknownNetworkPolicy",
@@ -19937,11 +19939,11 @@ _dynamic_imports: dict[str, str] = {
     "IntegrationObjectTypedDict": ".integrationobject",
     "Wandb": ".integrationobject",
     "WandbTypedDict": ".integrationobject",
-    "InterpreterNetworkPolicy": ".interpreternetworkpolicy_union",
-    "InterpreterNetworkPolicyTypedDict": ".interpreternetworkpolicy_union",
-    "InterpreterNetworkPolicyUnion": ".interpreternetworkpolicy_union",
-    "InterpreterNetworkPolicyUnionTypedDict": ".interpreternetworkpolicy_union",
-    "UnknownInterpreterNetworkPolicyUnion": ".interpreternetworkpolicy_union",
+    "InterpreterAllowlistNetworkPolicy": ".interpreterallowlistnetworkpolicy",
+    "InterpreterAllowlistNetworkPolicyTypedDict": ".interpreterallowlistnetworkpolicy",
+    "InterpreterNetworkPolicy": ".interpreternetworkpolicy",
+    "InterpreterNetworkPolicyTypedDict": ".interpreternetworkpolicy",
+    "UnknownInterpreterNetworkPolicy": ".interpreternetworkpolicy",
     "InviteClusterOrgMembersDetail": ".inviteclusterorgmembersop",
     "InviteClusterOrgMembersDetailTypedDict": ".inviteclusterorgmembersop",
     "InviteClusterOrgMembersInvitation": ".inviteclusterorgmembersop",

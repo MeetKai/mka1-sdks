@@ -9,19 +9,206 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Components
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using Newtonsoft.Json.Linq;
+    using System;
     using System.Collections.Generic;
+    using System.Numerics;
+    using System.Reflection;
 
-    public class InterpreterNetworkPolicy
+    public class InterpreterNetworkPolicyType
     {
-        [JsonProperty("type")]
-        public string Type { get; } = "allowlist";
+        private InterpreterNetworkPolicyType(string value)
+        {
+            Value = value;
+        }
 
-        /// <summary>
-        /// Up to 256 hostnames and their subdomains. An empty or omitted list blocks outbound access. Organization, team and operator restrictions still apply.
-        /// </summary>
-        [JsonProperty("allowed_domains")]
-        public List<string>? AllowedDomains { get; set; }
+        public string Value { get; private set; }
+
+        public static InterpreterNetworkPolicyType Allowlist
+        {
+            get {
+                return new InterpreterNetworkPolicyType("allowlist");
+            }
+        }
+
+        public static InterpreterNetworkPolicyType PublicInternet
+        {
+            get {
+                return new InterpreterNetworkPolicyType("public_internet");
+            }
+        }
+
+        public static InterpreterNetworkPolicyType Unknown
+        {
+            get {
+                return new InterpreterNetworkPolicyType("UNKNOWN");
+            }
+        }
+
+        public override string ToString()
+        {
+            return Value;
+        }
+        public static implicit operator String(InterpreterNetworkPolicyType v)
+        {
+            return v.Value;
+        }
+        public static InterpreterNetworkPolicyType FromString(string v)
+        {
+            switch (v)
+            {
+                case "allowlist":
+                    return Allowlist;
+                case "public_internet":
+                    return PublicInternet;
+                case "UNKNOWN":
+                    return Unknown;
+                default:
+                    throw new ArgumentException("Invalid value for InterpreterNetworkPolicyType");
+            }
+        }
+        public override bool Equals(object? obj)
+        {
+            if (obj == null || GetType() != obj.GetType())
+            {
+                return false;
+            }
+            return Value.Equals(((InterpreterNetworkPolicyType)obj).Value);
+        }
+
+        public override int GetHashCode()
+        {
+            return Value.GetHashCode();
+        }
+    }
+
+    [JsonConverter(typeof(InterpreterNetworkPolicy.InterpreterNetworkPolicyConverter))]
+    public class InterpreterNetworkPolicy : MeetKai.MKA1.Utils.IOpenUnion
+    {
+        public InterpreterNetworkPolicy(InterpreterNetworkPolicyType type)
+        {
+            Type = type;
+        }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public InterpreterAllowlistNetworkPolicy? InterpreterAllowlistNetworkPolicy { get; set; }
+
+        [SpeakeasyMetadata("form:explode=true")]
+        public ShellPublicInternetNetworkPolicy? ShellPublicInternetNetworkPolicy { get; set; }
+
+        public InterpreterNetworkPolicyType Type { get; set; }
+
+        [JsonIgnore]
+        public JToken? UnknownRaw { get; private set; }
+
+        public static InterpreterNetworkPolicy CreateUnknown(JToken raw)
+        {
+            return new InterpreterNetworkPolicy(InterpreterNetworkPolicyType.Unknown) { UnknownRaw = raw };
+        }
+
+        public bool IsUnknown()
+        {
+            return Type.Equals(InterpreterNetworkPolicyType.Unknown);
+        }
+
+        bool MeetKai.MKA1.Utils.IOpenUnion.IsUnknown() => IsUnknown();
+
+        public static InterpreterNetworkPolicy CreateAllowlist(InterpreterAllowlistNetworkPolicy allowlist)
+        {
+            InterpreterNetworkPolicyType typ = InterpreterNetworkPolicyType.Allowlist;
+            InterpreterNetworkPolicy res = new InterpreterNetworkPolicy(typ);
+            res.InterpreterAllowlistNetworkPolicy = allowlist;
+            return res;
+        }
+
+        public static InterpreterNetworkPolicy CreatePublicInternet(ShellPublicInternetNetworkPolicy publicInternet)
+        {
+            InterpreterNetworkPolicyType typ = InterpreterNetworkPolicyType.PublicInternet;
+            InterpreterNetworkPolicy res = new InterpreterNetworkPolicy(typ);
+            res.ShellPublicInternetNetworkPolicy = publicInternet;
+            return res;
+        }
+
+        public class InterpreterNetworkPolicyConverter : JsonConverter
+        {
+            public override bool CanConvert(System.Type objectType) => objectType == typeof(InterpreterNetworkPolicy);
+
+            public override bool CanRead => true;
+
+            public override object? ReadJson(JsonReader reader, System.Type objectType, object? existingValue, JsonSerializer serializer)
+            {
+                if (reader.TokenType == JsonToken.Null)
+                {
+                    return CreateUnknown(JValue.CreateNull());
+                }
+
+                JToken token = Utilities.LoadRawToken(reader);
+                JObject? jo = token as JObject;
+                if (jo == null)
+                {
+                    return CreateUnknown(token);
+                }
+
+                JToken? discriminatorToken = jo.GetValue("type");
+                if (discriminatorToken == null || discriminatorToken.Type != JTokenType.String)
+                {
+                    return CreateUnknown(jo);
+                }
+
+                string discriminator = discriminatorToken.ToString();
+                if (discriminator == InterpreterNetworkPolicyType.Allowlist.ToString())
+                {
+                    InterpreterAllowlistNetworkPolicy interpreterAllowlistNetworkPolicy = ResponseBodyDeserializer.DeserializeNotNull<InterpreterAllowlistNetworkPolicy>(jo.ToString());
+                    return CreateAllowlist(interpreterAllowlistNetworkPolicy);
+                }
+                if (discriminator == InterpreterNetworkPolicyType.PublicInternet.ToString())
+                {
+                    ShellPublicInternetNetworkPolicy shellPublicInternetNetworkPolicy = ResponseBodyDeserializer.DeserializeNotNull<ShellPublicInternetNetworkPolicy>(jo.ToString());
+                    return CreatePublicInternet(shellPublicInternetNetworkPolicy);
+                }
+
+                return CreateUnknown(jo);
+            }
+
+            public override void WriteJson(JsonWriter writer, object? value, JsonSerializer serializer)
+            {
+                if (value == null)
+                {
+                    throw new InvalidOperationException("Unexpected null JSON value.");
+                }
+
+                InterpreterNetworkPolicy res = (InterpreterNetworkPolicy)value;
+
+                if (res.IsUnknown())
+                {
+                    if (res.UnknownRaw != null)
+                    {
+                        res.UnknownRaw.WriteTo(writer);
+                        return;
+                    }
+                    throw new InvalidOperationException("Unknown union value has no raw payload; construct via CreateUnknown(JToken).");
+                }
+
+                if (res.InterpreterAllowlistNetworkPolicy != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.InterpreterAllowlistNetworkPolicy));
+                    return;
+                }
+
+                if (res.ShellPublicInternetNetworkPolicy != null)
+                {
+                    writer.WriteRawValue(Utilities.SerializeJSON(res.ShellPublicInternetNetworkPolicy));
+                    return;
+                }
+
+                throw new InvalidOperationException(
+                    "Could not serialize union to JSON: no variant value was set. " +
+                    "Construct this union using one of the Create* factory methods."
+                );
+            }
+        }
     }
 }

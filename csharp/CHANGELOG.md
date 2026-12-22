@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.32.10 — 2026-12-22
+No SDK method changes.
+
 ## v0.32.9 — 2026-12-22
 ### Other changes
 * `Sdk.Agents.ListAgentPermissions()`: Added

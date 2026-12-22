@@ -20,7 +20,12 @@ namespace MeetKai.MKA1.Types.Components
         public string Type { get; } = "auto";
 
         [JsonProperty("network_policy", NullValueHandling = NullValueHandling.Include)]
-        public InterpreterNetworkPolicyUnion? NetworkPolicy { get; set; }
+        public InterpreterNetworkPolicy? NetworkPolicy { get; set; }
+
+        public InterpreterAllowlistNetworkPolicy? GetNetworkPolicyAllowlist()
+        {
+            return NetworkPolicy != null ? NetworkPolicy.InterpreterAllowlistNetworkPolicy : null;
+        }
 
         public ShellPublicInternetNetworkPolicy? GetNetworkPolicyPublicInternet()
         {
