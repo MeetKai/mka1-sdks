@@ -50,6 +50,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("releaseDate")]
         public DateOnly? ReleaseDate { get; set; }
 
+        [JsonProperty("hostingType")]
+        public AddCatalogModelRequestHostingType? HostingType { get; set; }
+
         [JsonProperty("servingLocations")]
         public List<string>? ServingLocations { get; set; }
     }

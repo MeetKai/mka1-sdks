@@ -2246,19 +2246,54 @@ func (e *UpdateCatalogModelRequestWeights) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type UpdateCatalogModelRequestHostingType string
+
+const (
+	UpdateCatalogModelRequestHostingTypeSelfHosted  UpdateCatalogModelRequestHostingType = "self_hosted"
+	UpdateCatalogModelRequestHostingTypeExternalAPI UpdateCatalogModelRequestHostingType = "external_api"
+)
+
+func (e UpdateCatalogModelRequestHostingType) ToPointer() *UpdateCatalogModelRequestHostingType {
+	return &e
+}
+
+// UpdateCatalogModelRequestHostingTypeValues returns every known UpdateCatalogModelRequestHostingType value in schema order.
+func UpdateCatalogModelRequestHostingTypeValues() []UpdateCatalogModelRequestHostingType {
+	return []UpdateCatalogModelRequestHostingType{
+		UpdateCatalogModelRequestHostingTypeSelfHosted,
+		UpdateCatalogModelRequestHostingTypeExternalAPI,
+	}
+}
+func (e *UpdateCatalogModelRequestHostingType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "self_hosted":
+		fallthrough
+	case "external_api":
+		*e = UpdateCatalogModelRequestHostingType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateCatalogModelRequestHostingType: %v", v)
+	}
+}
+
 type UpdateCatalogModelRequestModelCard struct {
 	// Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
-	Metadata             map[string]any                    `json:"metadata,omitzero"`
-	Developer            *string                           `json:"developer,omitzero"`
-	BaseModel            *string                           `json:"baseModel,omitzero"`
-	Weights              *UpdateCatalogModelRequestWeights `json:"weights,omitzero"`
-	License              *string                           `json:"license,omitzero"`
-	Languages            []string                          `json:"languages,omitzero"`
-	Limitations          *string                           `json:"limitations,omitzero"`
-	ParameterCount       *int64                            `json:"parameterCount,omitzero"`
-	ActiveParameterCount *int64                            `json:"activeParameterCount,omitzero"`
-	ReleaseDate          *types.Date                       `json:"releaseDate,omitzero"`
-	ServingLocations     []string                          `json:"servingLocations,omitzero"`
+	Metadata             map[string]any                        `json:"metadata,omitzero"`
+	Developer            *string                               `json:"developer,omitzero"`
+	BaseModel            *string                               `json:"baseModel,omitzero"`
+	Weights              *UpdateCatalogModelRequestWeights     `json:"weights,omitzero"`
+	License              *string                               `json:"license,omitzero"`
+	Languages            []string                              `json:"languages,omitzero"`
+	Limitations          *string                               `json:"limitations,omitzero"`
+	ParameterCount       *int64                                `json:"parameterCount,omitzero"`
+	ActiveParameterCount *int64                                `json:"activeParameterCount,omitzero"`
+	ReleaseDate          *types.Date                           `json:"releaseDate,omitzero"`
+	HostingType          *UpdateCatalogModelRequestHostingType `json:"hostingType,omitzero"`
+	ServingLocations     []string                              `json:"servingLocations,omitzero"`
 }
 
 func (u UpdateCatalogModelRequestModelCard) MarshalJSON() ([]byte, error) {
@@ -2340,6 +2375,13 @@ func (u *UpdateCatalogModelRequestModelCard) GetReleaseDate() *types.Date {
 		return nil
 	}
 	return u.ReleaseDate
+}
+
+func (u *UpdateCatalogModelRequestModelCard) GetHostingType() *UpdateCatalogModelRequestHostingType {
+	if u == nil {
+		return nil
+	}
+	return u.HostingType
 }
 
 func (u *UpdateCatalogModelRequestModelCard) GetServingLocations() []string {

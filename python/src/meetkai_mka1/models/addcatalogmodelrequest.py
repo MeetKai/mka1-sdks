@@ -1195,6 +1195,12 @@ AddCatalogModelRequestWeights = Literal[
 ]
 
 
+AddCatalogModelRequestHostingType = Literal[
+    "self_hosted",
+    "external_api",
+]
+
+
 class AddCatalogModelRequestModelCardTypedDict(TypedDict):
     metadata: NotRequired[Dict[str, Any]]
     r"""Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data."""
@@ -1207,6 +1213,7 @@ class AddCatalogModelRequestModelCardTypedDict(TypedDict):
     parameter_count: NotRequired[int]
     active_parameter_count: NotRequired[int]
     release_date: NotRequired[date]
+    hosting_type: NotRequired[AddCatalogModelRequestHostingType]
     serving_locations: NotRequired[List[str]]
 
 
@@ -1236,6 +1243,10 @@ class AddCatalogModelRequestModelCard(BaseModel):
 
     release_date: Annotated[Optional[date], pydantic.Field(alias="releaseDate")] = None
 
+    hosting_type: Annotated[
+        Optional[AddCatalogModelRequestHostingType], pydantic.Field(alias="hostingType")
+    ] = None
+
     serving_locations: Annotated[
         Optional[List[str]], pydantic.Field(alias="servingLocations")
     ] = None
@@ -1257,6 +1268,7 @@ class AddCatalogModelRequestModelCard(BaseModel):
                 "parameterCount",
                 "activeParameterCount",
                 "releaseDate",
+                "hostingType",
                 "servingLocations",
             ]
         )

@@ -132,6 +132,15 @@ class GetModelEmbeddingDimensionRange(BaseModel):
     r"""Declared default output vector size. Vector stores use it when created without `embedding_dimensions`; `/embeddings` does not apply it, so a request that omits `dimensions` gets the upstream's own default."""
 
 
+GetModelHostingType = Union[
+    Literal[
+        "self_hosted",
+        "external_api",
+    ],
+    UnrecognizedStr,
+]
+
+
 GetModelWeights = Union[
     Literal[
         "open",
@@ -317,6 +326,8 @@ class GetModelResponseTypedDict(TypedDict):
     r"""Parameters active per token for mixture-of-experts models, mirroring the registry's `modelCard.activeParameterCount`. Null for dense models and whenever unrecorded."""
     release_date: Nullable[date]
     r"""Public release date of the model as an ISO calendar date (YYYY-MM-DD), mirroring the registry's `modelCard.releaseDate`. Null when unrecorded."""
+    hosting_type: Nullable[GetModelHostingType]
+    r"""Who runs the model, mirroring the registry's `modelCard.hostingType`: `self_hosted` on infrastructure the platform operator controls, or `external_api` when requests are forwarded to a third party's API. Declared by the operator, not verified by the gateway. Null when the registry does not declare it; do not read null as either value."""
     serving_locations: Nullable[List[str]]
     r"""Where the model may be served from, as the registry declares it (e.g. [\"aws:us-west-2\"]): short opaque labels, not a guarantee for any one request. A request's own location, when the serving upstream reports it, is on the response object as resolved_serving_location. Null when the registry declares none, which is the case for externally hosted models."""
     developer: Nullable[str]
@@ -382,6 +393,9 @@ class GetModelResponse(BaseModel):
     release_date: Nullable[date]
     r"""Public release date of the model as an ISO calendar date (YYYY-MM-DD), mirroring the registry's `modelCard.releaseDate`. Null when unrecorded."""
 
+    hosting_type: Nullable[GetModelHostingType]
+    r"""Who runs the model, mirroring the registry's `modelCard.hostingType`: `self_hosted` on infrastructure the platform operator controls, or `external_api` when requests are forwarded to a third party's API. Declared by the operator, not verified by the gateway. Null when the registry does not declare it; do not read null as either value."""
+
     serving_locations: Nullable[List[str]]
     r"""Where the model may be served from, as the registry declares it (e.g. [\"aws:us-west-2\"]): short opaque labels, not a guarantee for any one request. A request's own location, when the serving upstream reports it, is on the response object as resolved_serving_location. Null when the registry declares none, which is the case for externally hosted models."""
 
@@ -438,6 +452,7 @@ class GetModelResponse(BaseModel):
                 "parameter_count",
                 "active_parameter_count",
                 "release_date",
+                "hosting_type",
                 "serving_locations",
                 "developer",
                 "base_model",

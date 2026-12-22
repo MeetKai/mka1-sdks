@@ -90,6 +90,12 @@ namespace MeetKai.MKA1.Types.Requests
         public DateOnly? ReleaseDate { get; set; }
 
         /// <summary>
+        /// Who runs the model, mirroring the registry's `modelCard.hostingType`: `self_hosted` on infrastructure the platform operator controls, or `external_api` when requests are forwarded to a third party's API. Declared by the operator, not verified by the gateway. Null when the registry does not declare it; do not read null as either value.
+        /// </summary>
+        [JsonProperty("hosting_type", NullValueHandling = NullValueHandling.Include)]
+        public GetModelHostingType? HostingType { get; set; }
+
+        /// <summary>
         /// Where the model may be served from, as the registry declares it (e.g. ["aws:us-west-2"]): short opaque labels, not a guarantee for any one request. A request's own location, when the serving upstream reports it, is on the response object as resolved_serving_location. Null when the registry declares none, which is the case for externally hosted models.
         /// </summary>
         [JsonProperty("serving_locations", NullValueHandling = NullValueHandling.Include)]

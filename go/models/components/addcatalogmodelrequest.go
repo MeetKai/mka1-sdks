@@ -2245,19 +2245,54 @@ func (e *AddCatalogModelRequestWeights) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type AddCatalogModelRequestHostingType string
+
+const (
+	AddCatalogModelRequestHostingTypeSelfHosted  AddCatalogModelRequestHostingType = "self_hosted"
+	AddCatalogModelRequestHostingTypeExternalAPI AddCatalogModelRequestHostingType = "external_api"
+)
+
+func (e AddCatalogModelRequestHostingType) ToPointer() *AddCatalogModelRequestHostingType {
+	return &e
+}
+
+// AddCatalogModelRequestHostingTypeValues returns every known AddCatalogModelRequestHostingType value in schema order.
+func AddCatalogModelRequestHostingTypeValues() []AddCatalogModelRequestHostingType {
+	return []AddCatalogModelRequestHostingType{
+		AddCatalogModelRequestHostingTypeSelfHosted,
+		AddCatalogModelRequestHostingTypeExternalAPI,
+	}
+}
+func (e *AddCatalogModelRequestHostingType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "self_hosted":
+		fallthrough
+	case "external_api":
+		*e = AddCatalogModelRequestHostingType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AddCatalogModelRequestHostingType: %v", v)
+	}
+}
+
 type AddCatalogModelRequestModelCard struct {
 	// Public model card metadata. Use JSON values only, up to 12 levels and 16 KiB. Never include secrets or private data.
-	Metadata             map[string]any                 `json:"metadata,omitzero"`
-	Developer            *string                        `json:"developer,omitzero"`
-	BaseModel            *string                        `json:"baseModel,omitzero"`
-	Weights              *AddCatalogModelRequestWeights `json:"weights,omitzero"`
-	License              *string                        `json:"license,omitzero"`
-	Languages            []string                       `json:"languages,omitzero"`
-	Limitations          *string                        `json:"limitations,omitzero"`
-	ParameterCount       *int64                         `json:"parameterCount,omitzero"`
-	ActiveParameterCount *int64                         `json:"activeParameterCount,omitzero"`
-	ReleaseDate          *types.Date                    `json:"releaseDate,omitzero"`
-	ServingLocations     []string                       `json:"servingLocations,omitzero"`
+	Metadata             map[string]any                     `json:"metadata,omitzero"`
+	Developer            *string                            `json:"developer,omitzero"`
+	BaseModel            *string                            `json:"baseModel,omitzero"`
+	Weights              *AddCatalogModelRequestWeights     `json:"weights,omitzero"`
+	License              *string                            `json:"license,omitzero"`
+	Languages            []string                           `json:"languages,omitzero"`
+	Limitations          *string                            `json:"limitations,omitzero"`
+	ParameterCount       *int64                             `json:"parameterCount,omitzero"`
+	ActiveParameterCount *int64                             `json:"activeParameterCount,omitzero"`
+	ReleaseDate          *types.Date                        `json:"releaseDate,omitzero"`
+	HostingType          *AddCatalogModelRequestHostingType `json:"hostingType,omitzero"`
+	ServingLocations     []string                           `json:"servingLocations,omitzero"`
 }
 
 func (a AddCatalogModelRequestModelCard) MarshalJSON() ([]byte, error) {
@@ -2339,6 +2374,13 @@ func (a *AddCatalogModelRequestModelCard) GetReleaseDate() *types.Date {
 		return nil
 	}
 	return a.ReleaseDate
+}
+
+func (a *AddCatalogModelRequestModelCard) GetHostingType() *AddCatalogModelRequestHostingType {
+	if a == nil {
+		return nil
+	}
+	return a.HostingType
 }
 
 func (a *AddCatalogModelRequestModelCard) GetServingLocations() []string {

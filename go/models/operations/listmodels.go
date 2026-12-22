@@ -133,6 +133,36 @@ func (l *ListModelsEmbeddingDimensionRange) GetDefault() int64 {
 	return l.Default
 }
 
+type ListModelsHostingType string
+
+const (
+	ListModelsHostingTypeSelfHosted  ListModelsHostingType = "self_hosted"
+	ListModelsHostingTypeExternalAPI ListModelsHostingType = "external_api"
+)
+
+func (e ListModelsHostingType) ToPointer() *ListModelsHostingType {
+	return &e
+}
+
+// ListModelsHostingTypeValues returns every known ListModelsHostingType value in schema order.
+func ListModelsHostingTypeValues() []ListModelsHostingType {
+	return []ListModelsHostingType{
+		ListModelsHostingTypeSelfHosted,
+		ListModelsHostingTypeExternalAPI,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *ListModelsHostingType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "self_hosted", "external_api":
+			return true
+		}
+	}
+	return false
+}
+
 type ListModelsWeights string
 
 const (
@@ -379,6 +409,8 @@ type ListModelsData struct {
 	ActiveParameterCount *int64 `json:"active_parameter_count"`
 	// Public release date of the model as an ISO calendar date (YYYY-MM-DD), mirroring the registry's `modelCard.releaseDate`. Null when unrecorded.
 	ReleaseDate *types.Date `json:"release_date"`
+	// Who runs the model, mirroring the registry's `modelCard.hostingType`: `self_hosted` on infrastructure the platform operator controls, or `external_api` when requests are forwarded to a third party's API. Declared by the operator, not verified by the gateway. Null when the registry does not declare it; do not read null as either value.
+	HostingType *ListModelsHostingType `json:"hosting_type"`
 	// Where the model may be served from, as the registry declares it (e.g. ["aws:us-west-2"]): short opaque labels, not a guarantee for any one request. A request's own location, when the serving upstream reports it, is on the response object as resolved_serving_location. Null when the registry declares none, which is the case for externally hosted models.
 	ServingLocations []string `json:"serving_locations"`
 	// Who trained the model, mirroring the registry's `modelCard.developer` (e.g. "MeetKai", "Z.AI"). Null when unrecorded.
@@ -509,6 +541,13 @@ func (l *ListModelsData) GetReleaseDate() *types.Date {
 		return nil
 	}
 	return l.ReleaseDate
+}
+
+func (l *ListModelsData) GetHostingType() *ListModelsHostingType {
+	if l == nil {
+		return nil
+	}
+	return l.HostingType
 }
 
 func (l *ListModelsData) GetServingLocations() []string {

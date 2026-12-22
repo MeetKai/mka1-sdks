@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 5c1bc3dde5b8e0497c8b885c10778011
+  docChecksum: 065d47a2b3367e41a608865d0275bb00
   docVersion: 1.1.0
-  speakeasyVersion: 1.814.7
-  generationVersion: 2.973.8
-  releaseVersion: 0.18.1
-  configChecksum: de2503b1a13347f2fe74ee767ae6dc66
+  speakeasyVersion: 1.814.8
+  generationVersion: 2.973.9
+  releaseVersion: 0.18.2
+  configChecksum: 734f71a205bee30db6504470eda54462
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 279081b2-4c59-4748-865e-a86c1b87280f
-  pristine_commit_hash: d42f1625647edb45b129ab8ddee9a9d24eabe2ad
-  pristine_tree_hash: f87c4dad0ec198b07c7237d0860480a3ab9dfcd1
+  generation_id: 17562b59-1fac-484b-94eb-9ceefefd3858
+  pristine_commit_hash: 90769cca09a7360b92d7da25ee0018abed032231
+  pristine_tree_hash: 738894436432094c679b142c6dd6255a0de3830c
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3649,6 +3649,10 @@ trackedFiles:
     id: 63c2b93d679a
     last_write_checksum: sha1:34330c0c018fce0084f4f8b099f6162061028ac1
     pristine_git_object: 2bd0d5cd414250e8b4003e463043ef36cbb4fc5c
+  docs/models/components/addcatalogmodelrequesthostingtype.md:
+    id: fdb858133e10
+    last_write_checksum: sha1:b1af82329ce06ca40a85b3a6648b332675724eda
+    pristine_git_object: f751e63ba688eb202fac959b4b9a22ba24ed752c
   docs/models/components/addcatalogmodelrequestinput.md:
     id: 6194738d92b6
     last_write_checksum: sha1:41eab7029496cd55cebdb1c91a440eee33fd7717
@@ -3679,8 +3683,8 @@ trackedFiles:
     pristine_git_object: c71f2560431e29328d55007d49a4b0b81f65e46d
   docs/models/components/addcatalogmodelrequestmodelcard.md:
     id: f74741e1172d
-    last_write_checksum: sha1:af125a3ca41b4bb00f62a1b35fe02a66b14d147c
-    pristine_git_object: dd77a84c25dfcbf7be967350dc551567a9e20a82
+    last_write_checksum: sha1:621cb55d8678dd5e6b34faf307659194b29eec70
+    pristine_git_object: 867cc96560e22a59fec29d2d7ddf7279028821f1
   docs/models/components/addcatalogmodelrequestoutput.md:
     id: 6c96d28a7185
     last_write_checksum: sha1:c5058adbdace3713477ed283d7237f4ac1b336f2
@@ -10773,6 +10777,10 @@ trackedFiles:
     id: 6b6b1b77bc3e
     last_write_checksum: sha1:44848b697ed783445b8b9b40de038d30dd66ced4
     pristine_git_object: fca59a1275ab9276a8582fdfd1dba92fcd4692f8
+  docs/models/components/updatecatalogmodelrequesthostingtype.md:
+    id: 77ecc0eb240c
+    last_write_checksum: sha1:1f84a67ae2fb820696b21e7a44e170b7e7e1f510
+    pristine_git_object: 69d6cdb0cbc2cf61cbde79eddfb5d6fa777cdb5f
   docs/models/components/updatecatalogmodelrequestinput.md:
     id: 4530c4449433
     last_write_checksum: sha1:addd66c149b4df4ef3659c0e306970a6f38a09e3
@@ -10803,8 +10811,8 @@ trackedFiles:
     pristine_git_object: 98932646b8ee8e186fe664f34903eba6f453acfd
   docs/models/components/updatecatalogmodelrequestmodelcard.md:
     id: 5ffad27be86f
-    last_write_checksum: sha1:c4b808136af1e5bb6c7770d398fb82d10ce7a17a
-    pristine_git_object: f4323e0ae516b33e1947605b4e037d14a7578b4e
+    last_write_checksum: sha1:e2e2e18e07f5a78571b1e2426848ab0c7a0eafbe
+    pristine_git_object: 683466d6418c17a7d3e08a7588dc180b3a127daa
   docs/models/components/updatecatalogmodelrequestoutput.md:
     id: f58623ff556f
     last_write_checksum: sha1:22185da398feb6bdbd4d051fe4882809c8472688
@@ -15313,6 +15321,10 @@ trackedFiles:
     id: a78a240f23cf
     last_write_checksum: sha1:200d9e630a01bc38f9d9f769db1af8e6f002bd1f
     pristine_git_object: ef7b23008d51366f2c60ffd9fb92dbaca470304e
+  docs/models/operations/getmodelhostingtype.md:
+    id: 73f619215a2a
+    last_write_checksum: sha1:651e0f22b33469b85132e3f143a5288b3c8a5506
+    pristine_git_object: dbdf83a73dbb8efdec5f32db9b23b38756f3262f
   docs/models/operations/getmodellifecycle.md:
     id: d4b5d75ee944
     last_write_checksum: sha1:cbcb8f8733ba2172db902ebd416420882a627804
@@ -15355,8 +15367,8 @@ trackedFiles:
     pristine_git_object: 82b499172bba2e8befb6c65d8f06f1930f738956
   docs/models/operations/getmodelresponsebody.md:
     id: 0ed426a02539
-    last_write_checksum: sha1:822b3c990afeefd622381c81f555338679b586d7
-    pristine_git_object: 9afc07c6cce967447ecd1ba4ad8ddeb130727a97
+    last_write_checksum: sha1:d372351d0020d6752dc7f753c1f1fbc773428001
+    pristine_git_object: 15c194206569a1645ddf3cc0e35ac60fc75ca138
   docs/models/operations/getmodelstatus.md:
     id: 11c704511bea
     last_write_checksum: sha1:7d6f164eb08c4bd7b155f3fadb39afe06c9812db
@@ -17627,12 +17639,16 @@ trackedFiles:
     pristine_git_object: d290e686d09049ea0285b07f3032c2e02097cd7d
   docs/models/operations/listmodelsdata.md:
     id: 2e87a811a9cb
-    last_write_checksum: sha1:8c82f6834c44163a53084dbeab2cdfa8f31b5434
-    pristine_git_object: 240e2f94b40bf43996e2b608dcdc166cd1ff4bb1
+    last_write_checksum: sha1:ec49ae34da052d2681d58415907e1e882225d833
+    pristine_git_object: b7e8041a2dc1fe2162331e2744d4e2f75de151ca
   docs/models/operations/listmodelsembeddingdimensionrange.md:
     id: 519f2088efd6
     last_write_checksum: sha1:3c07595481195a3341ea87dc83550aaaed657553
     pristine_git_object: b7f2651d93f334a85c39e2f85d7ad94e04e3256c
+  docs/models/operations/listmodelshostingtype.md:
+    id: e0634e48f973
+    last_write_checksum: sha1:026911395045b147b43d9d1d7ee7722903a02efa
+    pristine_git_object: 9d84294dcc9231c54c9bdd6d3184e7f0742f2d50
   docs/models/operations/listmodelslifecycle.md:
     id: 4da3d2e38278
     last_write_checksum: sha1:397cdda2a1af73e789f051eda0bd7b3bde1bc91c
@@ -22791,8 +22807,8 @@ trackedFiles:
     pristine_git_object: 396e4d6a6c0f8a36757460d3e003b640f7176d97
   models/components/addcatalogmodelrequest.go:
     id: 30e662072cf4
-    last_write_checksum: sha1:6db7b687a10294a95df85fa0d9a4f9ee33ea2505
-    pristine_git_object: 66d642ac9afad8e636aa8d9a14458e559a8d158c
+    last_write_checksum: sha1:844e517e4f85c550bb094c3f396cdb5e4efe7655
+    pristine_git_object: a9719e7d51acd544b7d8046fbecdb40452671f92
   models/components/agent.go:
     id: 0c6730e28980
     last_write_checksum: sha1:2621662f8864b2852c20c81ae5a062be0982f10c
@@ -26899,8 +26915,8 @@ trackedFiles:
     pristine_git_object: a4b3acb1360e47374341d6978cf599eede5f0fae
   models/components/updatecatalogmodelrequest.go:
     id: 81062e899a70
-    last_write_checksum: sha1:a99f2d350bffe2323a750cce8260c679e5b4f641
-    pristine_git_object: 163d12379e5736ecaa5c129bd2ff626894adbaea
+    last_write_checksum: sha1:bfb1e94c40d7de8b2e0da8366c9fe43304340125
+    pristine_git_object: 2b4c5116d260660e8aac2d711de8fca3b4e5235f
   models/components/updateclusterdefaultguardrailsorgrequest.go:
     id: 7f5046c66cce
     last_write_checksum: sha1:3adf24ae0ee62fadf8d4099238a56defc1d717d8
@@ -28519,8 +28535,8 @@ trackedFiles:
     pristine_git_object: b95ce8bf889898e144b969cde28e1b117cdf903d
   models/operations/getmodel.go:
     id: 5328e62e520f
-    last_write_checksum: sha1:eac6bbb4379aa8d736c0352a193f38d14fb2a341
-    pristine_git_object: 6e7eb9a0c477f099c5074407c9fe36ee69be908b
+    last_write_checksum: sha1:5c064e784883996de2e62f9c2f64f1d92afcc4ee
+    pristine_git_object: add45b84ad0148e6c22d62dbeb8e622e379b4976
   models/operations/getmodelquota.go:
     id: ae2d79361b68
     last_write_checksum: sha1:4ea0f127823967e6dff07b0f7e462f9cdc6e5f92
@@ -29147,8 +29163,8 @@ trackedFiles:
     pristine_git_object: ffc79e1ee9824a37fc8310c078ff8f3540a4f80c
   models/operations/listmodels.go:
     id: 0519f05530dc
-    last_write_checksum: sha1:87548a4e3810d7b99bfd46b9eff0e94e43aa807d
-    pristine_git_object: 337afd912a3fdc9bce1e64e04a6e64f54b20459e
+    last_write_checksum: sha1:a825f6db0c4e2cfd12bce27ae24d3c92076c461a
+    pristine_git_object: 0b235212cf1d51d5f27896eb906cc92fe5df8028
   models/operations/listopenapitoolsets.go:
     id: 1cae8d7d8915
     last_write_checksum: sha1:bc1cd6eedfcd0450b2848e591a291d7348fd6a53
@@ -30263,8 +30279,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:a7b06d620d4dafa3013916c85c406af0b7b36f0a
-    pristine_git_object: 46a3bfa31f9589b3dde3ae9647f06b42b552eac3
+    last_write_checksum: sha1:33ace71e36a8114238bd5c3ee9d9b79ac41ed3a2
+    pristine_git_object: ae786025c2ee7a062e81e04e69e4ac036f1bb364
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -31296,7 +31312,7 @@ examples:
     speakeasy-default-list-models:
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "object": "model", "created": 78729, "owned_by": "<value>", "model_type": "images", "input_modalities": ["<value 1>", "<value 2>"], "output_modalities": ["<value 1>", "<value 2>"], "context_window": 119843, "max_image_resolution": {"width": 38663, "height": 57980}, "min_image_resolution": {"width": 75290, "height": 150533}, "embedding_dimension_range": null, "parameter_count": 661079, "active_parameter_count": 420239, "release_date": "2024-01-27", "serving_locations": ["<value 1>"], "developer": "<value>", "base_model": "<value>", "weights": "closed", "license": "<value>", "languages": ["<value 1>", "<value 2>", "<value 3>"], "tts": {"default_voice": {}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "deprecated", "deprecated_at": "2025-10-02", "retires_at": "2025-01-05", "successor": "<value>"}, "capabilities": {"supports_temperature": true, "supports_top_p": true, "supports_reasoning": true, "supports_reasoning_effort": false, "supports_structured_outputs": null}, "alias": {"served_model_id": "<id>"}}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "object": "model", "created": 78729, "owned_by": "<value>", "model_type": "images", "input_modalities": ["<value 1>", "<value 2>"], "output_modalities": ["<value 1>", "<value 2>"], "context_window": 119843, "max_image_resolution": {"width": 38663, "height": 57980}, "min_image_resolution": {"width": 75290, "height": 150533}, "embedding_dimension_range": null, "parameter_count": 661079, "active_parameter_count": 420239, "release_date": "2024-01-27", "hosting_type": "self_hosted", "serving_locations": ["<value 1>"], "developer": "<value>", "base_model": "<value>", "weights": "closed", "license": "<value>", "languages": ["<value 1>", "<value 2>", "<value 3>"], "tts": {"default_voice": {}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "deprecated", "deprecated_at": "2025-10-02", "retires_at": "2025-01-05", "successor": "<value>"}, "capabilities": {"supports_temperature": true, "supports_top_p": true, "supports_reasoning": true, "supports_reasoning_effort": false, "supports_structured_outputs": null}, "alias": {"served_model_id": "<id>"}}]}
   getModel:
     speakeasy-default-get-model:
       parameters:
@@ -31304,7 +31320,7 @@ examples:
           model_id: "meetkai:functionary-urdu-mini-pak"
       responses:
         "200":
-          application/json: {"id": "<id>", "object": "model", "created": 338671, "owned_by": "<value>", "model_type": "speech_to_text", "input_modalities": ["<value 1>", "<value 2>"], "output_modalities": ["<value 1>", "<value 2>"], "context_window": 964891, "max_image_resolution": {"width": 438258, "height": 665926}, "min_image_resolution": null, "embedding_dimension_range": {"min": 122984, "max": 260408, "default": 2513}, "parameter_count": 46830, "active_parameter_count": 158140, "release_date": "2025-01-10", "serving_locations": ["<value 1>", "<value 2>"], "developer": "<value>", "base_model": "<value>", "weights": null, "license": null, "languages": ["<value 1>", "<value 2>"], "tts": {"default_voice": {"key": "<value>", "key1": "<value>"}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "retired", "deprecated_at": "2025-09-18", "retires_at": "2025-05-17", "successor": "<value>"}, "capabilities": {"supports_temperature": true, "supports_top_p": true, "supports_reasoning": false, "supports_reasoning_effort": false, "supports_structured_outputs": true}, "alias": {"served_model_id": "<id>"}}
+          application/json: {"id": "<id>", "object": "model", "created": 338671, "owned_by": "<value>", "model_type": "speech_to_text", "input_modalities": ["<value 1>", "<value 2>"], "output_modalities": ["<value 1>", "<value 2>"], "context_window": 964891, "max_image_resolution": {"width": 438258, "height": 665926}, "min_image_resolution": null, "embedding_dimension_range": {"min": 122984, "max": 260408, "default": 2513}, "parameter_count": 46830, "active_parameter_count": 158140, "release_date": "2025-01-10", "hosting_type": "external_api", "serving_locations": ["<value 1>", "<value 2>"], "developer": "<value>", "base_model": "<value>", "weights": null, "license": null, "languages": ["<value 1>", "<value 2>"], "tts": {"default_voice": {"key": "<value>", "key1": "<value>"}, "voices": [{"id": "<id>", "name": "<value>", "language": "<value>"}]}, "limitations": "<value>", "lifecycle": {"status": "retired", "deprecated_at": "2025-09-18", "retires_at": "2025-05-17", "successor": "<value>"}, "capabilities": {"supports_temperature": true, "supports_top_p": true, "supports_reasoning": false, "supports_reasoning_effort": false, "supports_structured_outputs": true}, "alias": {"served_model_id": "<id>"}}
   getModelQuota:
     speakeasy-default-get-model-quota:
       parameters:
@@ -38857,9 +38873,4 @@ examples:
         "200":
           application/json: {}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Sandbox.Create()`:  `response.Session` **Changed**
-  * `Sdk.Sandbox.List()`:  `response.[]` **Changed**
-  * `Sdk.Sandbox.Get()`:  `response` **Changed**
-  * `Sdk.Sandbox.Terminate()`:  `response.Session` **Changed**
+releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.Models.List()`:  `response.Data[].HostingType` **Added**\n* `Sdk.Llm.Models.Get()`:  `response.HostingType` **Added**\n* `Sdk.Llm.Models.AddCatalogEntry()`: \n  *  `request.Request.ModelCard.HostingType` **Added**\n* `Sdk.Llm.Models.UpdateCatalogEntry()`: \n  *  `request.Request.ModelCard.HostingType` **Added**\n"

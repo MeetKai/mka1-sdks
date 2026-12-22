@@ -141,6 +141,36 @@ func (g *GetModelEmbeddingDimensionRange) GetDefault() int64 {
 	return g.Default
 }
 
+type GetModelHostingType string
+
+const (
+	GetModelHostingTypeSelfHosted  GetModelHostingType = "self_hosted"
+	GetModelHostingTypeExternalAPI GetModelHostingType = "external_api"
+)
+
+func (e GetModelHostingType) ToPointer() *GetModelHostingType {
+	return &e
+}
+
+// GetModelHostingTypeValues returns every known GetModelHostingType value in schema order.
+func GetModelHostingTypeValues() []GetModelHostingType {
+	return []GetModelHostingType{
+		GetModelHostingTypeSelfHosted,
+		GetModelHostingTypeExternalAPI,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *GetModelHostingType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "self_hosted", "external_api":
+			return true
+		}
+	}
+	return false
+}
+
 type GetModelWeights string
 
 const (
@@ -388,6 +418,8 @@ type GetModelResponseBody struct {
 	ActiveParameterCount *int64 `json:"active_parameter_count"`
 	// Public release date of the model as an ISO calendar date (YYYY-MM-DD), mirroring the registry's `modelCard.releaseDate`. Null when unrecorded.
 	ReleaseDate *types.Date `json:"release_date"`
+	// Who runs the model, mirroring the registry's `modelCard.hostingType`: `self_hosted` on infrastructure the platform operator controls, or `external_api` when requests are forwarded to a third party's API. Declared by the operator, not verified by the gateway. Null when the registry does not declare it; do not read null as either value.
+	HostingType *GetModelHostingType `json:"hosting_type"`
 	// Where the model may be served from, as the registry declares it (e.g. ["aws:us-west-2"]): short opaque labels, not a guarantee for any one request. A request's own location, when the serving upstream reports it, is on the response object as resolved_serving_location. Null when the registry declares none, which is the case for externally hosted models.
 	ServingLocations []string `json:"serving_locations"`
 	// Who trained the model, mirroring the registry's `modelCard.developer` (e.g. "MeetKai", "Z.AI"). Null when unrecorded.
@@ -518,6 +550,13 @@ func (g *GetModelResponseBody) GetReleaseDate() *types.Date {
 		return nil
 	}
 	return g.ReleaseDate
+}
+
+func (g *GetModelResponseBody) GetHostingType() *GetModelHostingType {
+	if g == nil {
+		return nil
+	}
+	return g.HostingType
 }
 
 func (g *GetModelResponseBody) GetServingLocations() []string {
