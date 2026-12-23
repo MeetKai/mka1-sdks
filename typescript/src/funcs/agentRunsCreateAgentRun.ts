@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Start a saved agent run
  *
  * @remarks
- * Starts an asynchronous background run for a saved agent and returns the queued run record. Use the run retrieval endpoint to poll status or the events endpoint to stream progress. When the agent is already running max_concurrent_runs runs, concurrency_overflow decides: reject returns 429 with error code agent_concurrency_limit and creates no run; queue returns 202 with a waiting run that starts when a slot frees.
+ * Starts an asynchronous background run for a saved agent and returns the queued run record. Requires write:agent-runs or write:agents. Use the run retrieval endpoint to poll status or the events endpoint to stream progress. When the agent is already running max_concurrent_runs runs, concurrency_overflow decides: reject returns 429 with error code agent_concurrency_limit and creates no run; queue returns 202 with a waiting run that starts when a slot frees.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */
