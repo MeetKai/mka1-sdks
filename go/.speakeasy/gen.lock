@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: af50465b780c7d12e672944c0d899f2e
+  docChecksum: bdf98cb5fa79d9dfd50996c0ebb7d287
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.18.11
-  configChecksum: 436d20ee3a69db16808264314c98d424
+  releaseVersion: 0.18.12
+  configChecksum: 98fba04cf2897cf782dbeb9f135216f7
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 4420b978-1073-48d5-92e8-6eb9221e73a1
-  pristine_commit_hash: 61ff82448e4e92a4a1bd424f2427e7fe1afeacf1
-  pristine_tree_hash: 9da76b4d2d05a587df6fcebd738b9e46a344ae84
+  generation_id: 4d498fc5-4d43-4bce-9992-49f47f79bf03
+  pristine_commit_hash: c67d96844ec320ee6f793088fd5d0f5be81d2472
+  pristine_tree_hash: 086da2c92e69bc9e93b33ad172d5f48579fe09f5
 features:
   go:
     acceptHeaders: 2.81.2
@@ -59,8 +59,8 @@ trackedFiles:
     pristine_git_object: c909b9432f98287b8003d76d2e6e21f0dbe2733c
   agentruns.go:
     id: cbb466776c30
-    last_write_checksum: sha1:1f5bfcea8b7c4769d8683a522ba1c36664c848fb
-    pristine_git_object: b4ffb31489c2e2c7d1487542c626e7bb6182916a
+    last_write_checksum: sha1:034d3c21c9ab99ad1398e1560c7ab162c24545d0
+    pristine_git_object: 73db442d67ca5c857b8b54eb51af6e38d3deb2fb
   agents.go:
     id: 148cd435d94c
     last_write_checksum: sha1:a81d056b5a1ad82fe783ee9ad9bc990025bc0819
@@ -22027,8 +22027,8 @@ trackedFiles:
     pristine_git_object: fef1b5925e1ce454fa9e5fa4b2950757facd1c33
   docs/sdks/agentruns/README.md:
     id: fdc8ab2dcc4a
-    last_write_checksum: sha1:a6b1539165be14e43dca9a43f0b0031b31abedf0
-    pristine_git_object: c14b4d79177a0167ad3fce53c9fb092c20d874f9
+    last_write_checksum: sha1:8b2fdc325a3b787ed135ea448dd543584fdccf66
+    pristine_git_object: 7f1251918446a67a40cd0ecb7f6b0ae9d21e5827
   docs/sdks/agents/README.md:
     id: 5965d8232fd8
     last_write_checksum: sha1:f165cfda7e04c0adf7a411ece50508b5326e3053
@@ -30715,8 +30715,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:3497c948656fbc72ba33bf61d3471cb0a7e32961
-    pristine_git_object: 00be1a54fbb3a84d5cdec16d1839a89ac31004ce
+    last_write_checksum: sha1:8c520b6a400d15be0e406a2bcd9e0277fae9df19
+    pristine_git_object: e819707a76a2072f5b2f043394f496df6137f912
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -39465,7 +39465,3 @@ examples:
         "502":
           application/json: {"error": {"message": "<value>"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Agents.ListAgentInventory()`: **Added**
-  * `Sdk.Agents.AssignAgentInventoryGovernance()`: **Added**

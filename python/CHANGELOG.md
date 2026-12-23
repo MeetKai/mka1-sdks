@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.30.12 — 2026-12-23
+No SDK method changes.
+
 ## v0.30.11 — 2026-12-22
 ### Other changes
 * `sdk.agents.list_agent_inventory()`: Added

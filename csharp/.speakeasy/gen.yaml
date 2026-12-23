@@ -33,7 +33,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 csharp:
-  version: 0.32.11
+  version: 0.32.12
   additionalDependencies: []
   author: MeetKai
   baseErrorName: SDKException
