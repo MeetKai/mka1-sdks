@@ -67,20 +67,21 @@ func (e *ListScopedAPIKeysUserType) IsExact() bool {
 }
 
 type ListScopedAPIKeysResponseBody struct {
-	ID                  string                                     `json:"id"`
-	Name                optionalnullable.OptionalNullable[string]  `json:"name,omitzero"`
-	Key                 *string                                    `json:"key,omitzero"`
-	Prefix              optionalnullable.OptionalNullable[string]  `json:"prefix,omitzero"`
-	Start               optionalnullable.OptionalNullable[string]  `json:"start,omitzero"`
-	UserID              string                                     `json:"userId"`
-	UserType            ListScopedAPIKeysUserType                  `json:"userType"`
-	OrgID               *string                                    `json:"orgId"`
-	TeamID              *string                                    `json:"teamId"`
-	Scopes              []string                                   `json:"scopes"`
-	RateLimitEnabled    optionalnullable.OptionalNullable[bool]    `json:"rateLimitEnabled,omitzero"`
-	RateLimitTimeWindow optionalnullable.OptionalNullable[float64] `json:"rateLimitTimeWindow,omitzero"`
-	RateLimitMax        optionalnullable.OptionalNullable[float64] `json:"rateLimitMax,omitzero"`
-	ExpiresAt           optionalnullable.OptionalNullable[string]  `json:"expiresAt,omitzero"`
+	ID                     string                                     `json:"id"`
+	Name                   optionalnullable.OptionalNullable[string]  `json:"name,omitzero"`
+	Key                    *string                                    `json:"key,omitzero"`
+	Prefix                 optionalnullable.OptionalNullable[string]  `json:"prefix,omitzero"`
+	Start                  optionalnullable.OptionalNullable[string]  `json:"start,omitzero"`
+	UserID                 string                                     `json:"userId"`
+	UserType               ListScopedAPIKeysUserType                  `json:"userType"`
+	OrgID                  *string                                    `json:"orgId"`
+	TeamID                 *string                                    `json:"teamId"`
+	Scopes                 []string                                   `json:"scopes"`
+	RefuseOnBehalfOfHeader bool                                       `json:"refuseOnBehalfOfHeader"`
+	RateLimitEnabled       optionalnullable.OptionalNullable[bool]    `json:"rateLimitEnabled,omitzero"`
+	RateLimitTimeWindow    optionalnullable.OptionalNullable[float64] `json:"rateLimitTimeWindow,omitzero"`
+	RateLimitMax           optionalnullable.OptionalNullable[float64] `json:"rateLimitMax,omitzero"`
+	ExpiresAt              optionalnullable.OptionalNullable[string]  `json:"expiresAt,omitzero"`
 }
 
 func (l *ListScopedAPIKeysResponseBody) GetID() string {
@@ -151,6 +152,13 @@ func (l *ListScopedAPIKeysResponseBody) GetScopes() []string {
 		return []string{}
 	}
 	return l.Scopes
+}
+
+func (l *ListScopedAPIKeysResponseBody) GetRefuseOnBehalfOfHeader() bool {
+	if l == nil {
+		return false
+	}
+	return l.RefuseOnBehalfOfHeader
 }
 
 func (l *ListScopedAPIKeysResponseBody) GetRateLimitEnabled() optionalnullable.OptionalNullable[bool] {

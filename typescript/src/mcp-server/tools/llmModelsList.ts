@@ -14,7 +14,7 @@ export const tool$llmModelsList: ToolDefinition<typeof args> = {
   name: "llm-models-list",
   description: `List available models
 
-Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.`,
+Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmModelsList(

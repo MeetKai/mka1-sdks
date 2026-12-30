@@ -16,7 +16,7 @@ from meetkai_mka1.utils import (
 )
 import pydantic
 from pydantic import model_serializer
-from typing import Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypeAliasType, TypedDict
 
 
@@ -73,23 +73,13 @@ class DownloadAuditExportRequest(BaseModel):
         return m
 
 
-class DownloadAuditExportResponseBodyTypedDict(TypedDict):
-    pass
-
-
-class DownloadAuditExportResponseBody(BaseModel):
-    pass
-
-
 DownloadAuditExportResponseResultTypedDict = TypeAliasType(
-    "DownloadAuditExportResponseResultTypedDict",
-    Union[List[DownloadAuditExportResponseBodyTypedDict], str],
+    "DownloadAuditExportResponseResultTypedDict", Union[List[Dict[str, Any]], str]
 )
 
 
 DownloadAuditExportResponseResult = TypeAliasType(
-    "DownloadAuditExportResponseResult",
-    Union[List[DownloadAuditExportResponseBody], str],
+    "DownloadAuditExportResponseResult", Union[List[Dict[str, Any]], str]
 )
 
 

@@ -10,13 +10,14 @@ import (
 )
 
 type UpdateScopedAPIKeyRequestBody struct {
-	KeyID               string                                       `json:"keyId"`
-	Scopes              []string                                     `json:"scopes"`
-	Name                *string                                      `json:"name,omitzero"`
-	RateLimitEnabled    *bool                                        `json:"rateLimitEnabled,omitzero"`
-	RateLimitTimeWindow *float64                                     `json:"rateLimitTimeWindow,omitzero"`
-	RateLimitMax        *float64                                     `json:"rateLimitMax,omitzero"`
-	ExpiresAt           optionalnullable.OptionalNullable[time.Time] `json:"expiresAt,omitzero"`
+	KeyID                  string                                       `json:"keyId"`
+	Scopes                 []string                                     `json:"scopes"`
+	Name                   *string                                      `json:"name,omitzero"`
+	RateLimitEnabled       *bool                                        `json:"rateLimitEnabled,omitzero"`
+	RateLimitTimeWindow    *float64                                     `json:"rateLimitTimeWindow,omitzero"`
+	RateLimitMax           *float64                                     `json:"rateLimitMax,omitzero"`
+	RefuseOnBehalfOfHeader *bool                                        `json:"refuseOnBehalfOfHeader,omitzero"`
+	ExpiresAt              optionalnullable.OptionalNullable[time.Time] `json:"expiresAt,omitzero"`
 }
 
 func (u UpdateScopedAPIKeyRequestBody) MarshalJSON() ([]byte, error) {
@@ -70,6 +71,13 @@ func (u *UpdateScopedAPIKeyRequestBody) GetRateLimitMax() *float64 {
 		return nil
 	}
 	return u.RateLimitMax
+}
+
+func (u *UpdateScopedAPIKeyRequestBody) GetRefuseOnBehalfOfHeader() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.RefuseOnBehalfOfHeader
 }
 
 func (u *UpdateScopedAPIKeyRequestBody) GetExpiresAt() optionalnullable.OptionalNullable[time.Time] {
@@ -161,11 +169,12 @@ func (e *UpdateScopedAPIKeyUserType) IsExact() bool {
 
 // UpdateScopedAPIKeyResponseBody - Updated
 type UpdateScopedAPIKeyResponseBody struct {
-	ID        string                     `json:"id"`
-	Scopes    []string                   `json:"scopes"`
-	UserType  UpdateScopedAPIKeyUserType `json:"userType"`
-	OrgID     string                     `json:"orgId"`
-	ExpiresAt *string                    `json:"expiresAt"`
+	ID                     string                     `json:"id"`
+	Scopes                 []string                   `json:"scopes"`
+	UserType               UpdateScopedAPIKeyUserType `json:"userType"`
+	OrgID                  string                     `json:"orgId"`
+	RefuseOnBehalfOfHeader bool                       `json:"refuseOnBehalfOfHeader"`
+	ExpiresAt              *string                    `json:"expiresAt"`
 }
 
 func (u *UpdateScopedAPIKeyResponseBody) GetID() string {
@@ -194,6 +203,13 @@ func (u *UpdateScopedAPIKeyResponseBody) GetOrgID() string {
 		return ""
 	}
 	return u.OrgID
+}
+
+func (u *UpdateScopedAPIKeyResponseBody) GetRefuseOnBehalfOfHeader() bool {
+	if u == nil {
+		return false
+	}
+	return u.RefuseOnBehalfOfHeader
 }
 
 func (u *UpdateScopedAPIKeyResponseBody) GetExpiresAt() *string {

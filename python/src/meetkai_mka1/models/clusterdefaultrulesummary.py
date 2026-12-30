@@ -27,7 +27,7 @@ ClusterDefaultRuleSummaryOutputTiming = Union[
     ],
     UnrecognizedStr,
 ]
-r"""When this guardrail checks model output: once on the finished text (final, the default) or while it streams"""
+r"""When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams"""
 
 
 class ClusterDefaultRuleSummaryTypedDict(TypedDict):
@@ -40,7 +40,7 @@ class ClusterDefaultRuleSummaryTypedDict(TypedDict):
     check_output: NotRequired[bool]
     r"""Whether this guardrail also checks model output"""
     output_timing: NotRequired[ClusterDefaultRuleSummaryOutputTiming]
-    r"""When this guardrail checks model output: once on the finished text (final, the default) or while it streams"""
+    r"""When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams"""
     rejection_message: NotRequired[str]
     r"""The message returned when this guardrail blocks a request"""
     pii: NotRequired[ClusterDefaultPiiSummaryTypedDict]
@@ -61,7 +61,7 @@ class ClusterDefaultRuleSummary(BaseModel):
     r"""Whether this guardrail also checks model output"""
 
     output_timing: Optional[ClusterDefaultRuleSummaryOutputTiming] = None
-    r"""When this guardrail checks model output: once on the finished text (final, the default) or while it streams"""
+    r"""When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams"""
 
     rejection_message: Optional[str] = None
     r"""The message returned when this guardrail blocks a request"""

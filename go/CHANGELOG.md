@@ -1,5 +1,84 @@
 # Changelog
 
+## v0.20.7 — 2026-12-30
+No SDK method changes.
+
+## v0.20.6 — 2026-12-30
+### Other changes
+* `Sdk.Audit.ListStreams()`: Added
+* `Sdk.Audit.CreateStream()`: Added
+* `Sdk.Audit.GetStream()`: Added
+* `Sdk.Audit.UpdateStream()`: Added
+* `Sdk.Audit.DeleteStream()`: Added
+* `Sdk.Audit.TestStream()`: Added
+
+## v0.20.5 — 2026-12-30
+### Other changes
+* `Sdk.Agents.ListFunctionToolVersions()`: Added
+* `Sdk.Agents.RestoreFunctionToolVersion()`: Added
+* `Sdk.Agents.ListOpenApiToolSetVersions()`: Added
+* `Sdk.Agents.RestoreOpenApiToolSetVersion()`: Added
+* `Sdk.AgentVersions.ListAgentVersions()`: `response.Data[].CreatedBy` Added
+* `Sdk.AgentVersions.GetAgentVersion()`: `response.CreatedBy` Added
+
+## v0.20.4 — 2026-12-29
+### Other changes
+* `Sdk.Llm.Evals.CreateSuiteVersion()`: `response.CreatedBy` Added
+* `Sdk.Llm.Evals.ListSuiteVersions()`: `response.Data[].CreatedBy` Added
+* `Sdk.Llm.Evals.GetSuiteVersion()`: `response.CreatedBy` Added
+* `Sdk.Llm.Prompts.Create()`: `response.Version.CreatedBy` Added
+* `Sdk.Llm.Prompts.CreateVersion()`: `response.CreatedBy` Added
+* `Sdk.Llm.Prompts.ListVersions()`: `response.Data[].CreatedBy` Added
+* `Sdk.Llm.Prompts.GetVersion()`: `response.CreatedBy` Added
+* `Sdk.Llm.Skills.CreateVersion()`: `response.CreatedBy` Added
+* `Sdk.Llm.Skills.ListVersions()`: `response.Data[].CreatedBy` Added
+* `Sdk.Llm.Skills.GetVersion()`: `response.CreatedBy` Added
+
+## v0.20.3 — 2026-12-29
+No SDK method changes.
+
+## v0.20.2 — 2026-12-28
+### Other changes
+* `Sdk.Guardrails.GetClusterDefaultGuardrails()`: `response` Changed
+* `Sdk.Guardrails.UpdateClusterDefaultGuardrails()`: `response` Changed
+* `Sdk.Guardrails.ResetClusterDefaultGuardrails()`: `response` Changed
+
+## v0.20.1 — 2026-12-28
+### Other changes
+* `Sdk.Audit.ListSecurityEvents()`: Added
+* `Sdk.Audit.ExportSecurityEvents()`: Added
+
+## v0.20.0 — 2026-12-28
+### ⚠️ Breaking changes
+* `Sdk.Audit.DownloadExport()`: `response.[]` Changed
+
+## v0.19.0 — 2026-12-28
+### ⚠️ Breaking changes
+* `Sdk.Llm.Models.List()`: `request` Changed
+
+## v0.18.15 — 2026-12-28
+### Other changes
+* `Sdk.Auth.Orgs.GetEndUserIdentity()`: Added
+* `Sdk.Auth.Orgs.UpdateEndUserIdentity()`: Added
+* `Sdk.Auth.ApiKeys.Create()`:
+  * `request.Body.RefuseOnBehalfOfHeader` Added
+  * `response.RefuseOnBehalfOfHeader` Added
+* `Sdk.Auth.ApiKeys.List()`: `response.[].RefuseOnBehalfOfHeader` Added
+* `Sdk.Auth.ApiKeys.Update()`:
+  * `request.Body.RefuseOnBehalfOfHeader` Added
+  * `response.RefuseOnBehalfOfHeader` Added
+* `Sdk.Auth.ServiceAccounts.ListApiKeys()`: `response.[].RefuseOnBehalfOfHeader` Added
+* `Sdk.Auth.ServiceAccounts.UpdateApiKey()`: `request.Request.Body.RefuseOnBehalfOfHeader` Added
+* `Sdk.Auth.Cluster.AcceptInvite()`: `response.ApiKey.RefuseOnBehalfOfHeader` Added
+
+## v0.18.14 — 2026-12-28
+No SDK method changes.
+
+## v0.18.13 — 2026-12-28
+### Other changes
+* `Sdk.Audit.ListChanges()`: Added
+* `Sdk.Audit.ExportChanges()`: Added
+
 ## v0.18.12 — 2026-12-23
 No SDK method changes.
 

@@ -27,7 +27,7 @@ PiiGuardrailOutputTiming = Union[
     ],
     UnrecognizedStr,
 ]
-r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text"""
+r"""When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text"""
 
 
 class PiiGuardrailTypedDict(TypedDict):
@@ -37,11 +37,11 @@ class PiiGuardrailTypedDict(TypedDict):
     check_output: NotRequired[bool]
     r"""Also apply this guardrail to model output, not just the request"""
     output_timing: NotRequired[PiiGuardrailOutputTiming]
-    r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text"""
+    r"""When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text"""
     output_window: NotRequired[OutputWindowTypedDict]
     r"""When a streaming output check runs: whichever of max_chars and max_ms fills first"""
     input_sources: NotRequired[List[GuardrailInputSource]]
-    r"""Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; only what the user sends for prompt_injection and leakage, whose keyword patterns match ordinary instructions, replies and documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only."""
+    r"""Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only."""
     config: NotRequired[PiiConfigTypedDict]
     r"""Configuration for personal data (PII) detection and masking guardrail"""
 
@@ -59,13 +59,13 @@ class PiiGuardrail(BaseModel):
     r"""Also apply this guardrail to model output, not just the request"""
 
     output_timing: Optional[PiiGuardrailOutputTiming] = None
-    r"""When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text"""
+    r"""When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text"""
 
     output_window: Optional[OutputWindow] = None
     r"""When a streaming output check runs: whichever of max_chars and max_ms fills first"""
 
     input_sources: Optional[List[GuardrailInputSource]] = None
-    r"""Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; only what the user sends for prompt_injection and leakage, whose keyword patterns match ordinary instructions, replies and documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only."""
+    r"""Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only."""
 
     config: Optional[PiiConfig] = None
     r"""Configuration for personal data (PII) detection and masking guardrail"""

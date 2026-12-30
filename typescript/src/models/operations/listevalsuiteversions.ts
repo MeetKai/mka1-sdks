@@ -10,6 +10,7 @@ import {
   safeParse,
 } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
+import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
 export type ListEvalSuiteVersionsRequest = {
@@ -44,6 +45,10 @@ export type ListEvalSuiteVersionsData = {
   datasetFileIds: Array<string>;
   metadata: { [k: string]: string };
   createdAt: number;
+  /**
+   * Who created this version. Null for older versions or versions owned by another organization.
+   */
+  createdBy: components.ConfigVersionActor | null;
 };
 
 /**
@@ -205,11 +210,13 @@ export const ListEvalSuiteVersionsData$inboundSchema: z.ZodType<
     dataset_file_ids: z.array(z.string()),
     metadata: z.record(z.string()),
     created_at: z.number().int(),
+    created_by: z.nullable(components.ConfigVersionActor$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "suite_id": "suiteId",
       "dataset_file_ids": "datasetFileIds",
       "created_at": "createdAt",
+      "created_by": "createdBy",
     });
   })
 );
@@ -223,6 +230,7 @@ export type ListEvalSuiteVersionsData$Outbound = {
   dataset_file_ids: Array<string>;
   metadata: { [k: string]: string };
   created_at: number;
+  created_by: components.ConfigVersionActor$Outbound | null;
 };
 
 /** @internal */
@@ -240,11 +248,13 @@ export const ListEvalSuiteVersionsData$outboundSchema: z.ZodType<
     datasetFileIds: z.array(z.string()),
     metadata: z.record(z.string()),
     createdAt: z.number().int(),
+    createdBy: z.nullable(components.ConfigVersionActor$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       suiteId: "suite_id",
       datasetFileIds: "dataset_file_ids",
       createdAt: "created_at",
+      createdBy: "created_by",
     });
   })
 );

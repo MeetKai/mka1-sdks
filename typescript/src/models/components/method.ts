@@ -29,12 +29,12 @@ import {
   SupervisedHyperparameters$outboundSchema,
 } from "./supervisedhyperparameters.js";
 
-export const Type = {
+export const MethodType = {
   Supervised: "supervised",
   Dpo: "dpo",
   Reinforcement: "reinforcement",
 } as const;
-export type Type = ClosedEnum<typeof Type>;
+export type MethodType = ClosedEnum<typeof MethodType>;
 
 export type Supervised = {
   hyperparameters?: SupervisedHyperparameters | null | undefined;
@@ -281,18 +281,18 @@ export type Reinforcement = {
 };
 
 export type Method = {
-  type: Type;
+  type: MethodType;
   supervised?: Supervised | null | undefined;
   dpo?: Dpo | null | undefined;
   reinforcement?: Reinforcement | null | undefined;
 };
 
 /** @internal */
-export const Type$inboundSchema: z.ZodNativeEnum<typeof Type> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Type));
+export const MethodType$inboundSchema: z.ZodNativeEnum<typeof MethodType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(MethodType));
 /** @internal */
-export const Type$outboundSchema: z.ZodNativeEnum<typeof Type> =
-  Type$inboundSchema;
+export const MethodType$outboundSchema: z.ZodNativeEnum<typeof MethodType> =
+  MethodType$inboundSchema;
 
 /** @internal */
 export const Supervised$inboundSchema: z.ZodType<
@@ -1580,7 +1580,7 @@ export function reinforcementFromJSON(
 export const Method$inboundSchema: z.ZodType<Method, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      type: Type$inboundSchema,
+      type: MethodType$inboundSchema,
       supervised: z.nullable(z.lazy(() => Supervised$inboundSchema)).optional(),
       dpo: z.nullable(z.lazy(() => Dpo$inboundSchema)).optional(),
       reinforcement: z.nullable(z.lazy(() => Reinforcement$inboundSchema))
@@ -1602,7 +1602,7 @@ export const Method$outboundSchema: z.ZodType<
   Method
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: Type$outboundSchema,
+    type: MethodType$outboundSchema,
     supervised: z.nullable(z.lazy(() => Supervised$outboundSchema)).optional(),
     dpo: z.nullable(z.lazy(() => Dpo$outboundSchema)).optional(),
     reinforcement: z.nullable(z.lazy(() => Reinforcement$outboundSchema))

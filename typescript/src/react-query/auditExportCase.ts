@@ -107,7 +107,7 @@ export function setAuditExportCaseData(
   queryKeyBase: [
     responseId: string,
     parameters: {
-      format?: operations.QueryParamFormat | undefined;
+      format?: operations.ExportAuditCaseQueryParamFormat | undefined;
       orgId?: string | undefined;
       xOnBehalfOf?: string | undefined;
     },
@@ -125,7 +125,7 @@ export function invalidateAuditExportCase(
     [
       responseId: string,
       parameters: {
-        format?: operations.QueryParamFormat | undefined;
+        format?: operations.ExportAuditCaseQueryParamFormat | undefined;
         orgId?: string | undefined;
         xOnBehalfOf?: string | undefined;
       },

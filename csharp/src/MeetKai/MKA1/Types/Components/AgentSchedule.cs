@@ -90,7 +90,7 @@ namespace MeetKai.MKA1.Types.Components
         public string? LastRunId { get; set; }
 
         /// <summary>
-        /// Outcome of the most recent occurrence: the created run's status (updated when the run finishes), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence.
+        /// Outcome of the most recent occurrence: the created run's status (updated when the run finishes), blocked when a guardrail blocked that run (the run itself has status completed), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence.
         /// </summary>
         [JsonProperty("last_run_status", NullValueHandling = NullValueHandling.Include)]
         public string? LastRunStatus { get; set; }

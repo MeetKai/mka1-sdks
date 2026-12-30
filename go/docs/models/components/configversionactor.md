@@ -1,0 +1,10 @@
+# ConfigVersionActor
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `Type`                                                                                 | [components.ConfigVersionActorType](../../models/components/configversionactortype.md) | :heavy_check_mark:                                                                     | Whether a person, a service account or the platform made the change                    |
+| `ID`                                                                                   | `string`                                                                               | :heavy_check_mark:                                                                     | ID of that person or service account, or the name of the platform service              |
+| `APIKeyID`                                                                             | `*string`                                                                              | :heavy_check_mark:                                                                     | API key used for the change. Null when it was made without one                         |

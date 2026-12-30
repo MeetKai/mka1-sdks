@@ -7,6 +7,7 @@ import { authOrgsCreateRole } from "../funcs/authOrgsCreateRole.js";
 import { authOrgsDeleteRole } from "../funcs/authOrgsDeleteRole.js";
 import { authOrgsDeleteSsoProvider } from "../funcs/authOrgsDeleteSsoProvider.js";
 import { authOrgsGetById } from "../funcs/authOrgsGetById.js";
+import { authOrgsGetEndUserIdentity } from "../funcs/authOrgsGetEndUserIdentity.js";
 import { authOrgsGetInboundRules } from "../funcs/authOrgsGetInboundRules.js";
 import { authOrgsGetMe } from "../funcs/authOrgsGetMe.js";
 import { authOrgsGetQuota } from "../funcs/authOrgsGetQuota.js";
@@ -24,6 +25,7 @@ import { authOrgsRemoveMember } from "../funcs/authOrgsRemoveMember.js";
 import { authOrgsRequestSsoDomainVerification } from "../funcs/authOrgsRequestSsoDomainVerification.js";
 import { authOrgsSetMemberRoles } from "../funcs/authOrgsSetMemberRoles.js";
 import { authOrgsUpdate } from "../funcs/authOrgsUpdate.js";
+import { authOrgsUpdateEndUserIdentity } from "../funcs/authOrgsUpdateEndUserIdentity.js";
 import { authOrgsUpdateInboundRules } from "../funcs/authOrgsUpdateInboundRules.js";
 import { authOrgsUpdateMember } from "../funcs/authOrgsUpdateMember.js";
 import { authOrgsUpdateQuota } from "../funcs/authOrgsUpdateQuota.js";
@@ -563,6 +565,44 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.UpdateOrgInboundRulesResponseBody> {
     return unwrapAsync(authOrgsUpdateInboundRules(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an org's end-user identity setting
+   *
+   * @remarks
+   * Whether the gateway refuses end users that callers name in the `X-On-Behalf-Of` header. Off by default.
+   */
+  async getEndUserIdentity(
+    security: operations.GetOrgEndUserIdentitySecurity,
+    request: operations.GetOrgEndUserIdentityRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetOrgEndUserIdentityResponseBody> {
+    return unwrapAsync(authOrgsGetEndUserIdentity(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set an org's end-user identity setting (org owner/admin, browser session)
+   *
+   * @remarks
+   * With `refuseOnBehalfOfHeader` on, an API-key request that carries `X-On-Behalf-Of` gets 403 `end_user_header_refused`, and only a signed short-lived token can name an end user. A change applies within about two minutes. A request carrying an Authorization header is refused with 403.
+   */
+  async updateEndUserIdentity(
+    security: operations.UpdateOrgEndUserIdentitySecurity,
+    request: operations.UpdateOrgEndUserIdentityRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateOrgEndUserIdentityResponseBody> {
+    return unwrapAsync(authOrgsUpdateEndUserIdentity(
       this,
       security,
       request,

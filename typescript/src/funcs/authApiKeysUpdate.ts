@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Update a scoped API key
  *
  * @remarks
- * Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes).
+ * Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`, or when the calling key refuses it.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

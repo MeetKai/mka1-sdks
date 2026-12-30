@@ -16,6 +16,7 @@ export type UpdateScopedApiKeyRequestBody = {
   rateLimitEnabled?: boolean | undefined;
   rateLimitTimeWindow?: number | undefined;
   rateLimitMax?: number | undefined;
+  refuseOnBehalfOfHeader?: boolean | undefined;
   expiresAt?: Date | null | undefined;
 };
 
@@ -43,6 +44,7 @@ export type UpdateScopedApiKeyResponseBody = {
   scopes: Array<string>;
   userType: UpdateScopedApiKeyUserType;
   orgId: string;
+  refuseOnBehalfOfHeader: boolean;
   expiresAt: string | null;
 };
 
@@ -59,6 +61,7 @@ export const UpdateScopedApiKeyRequestBody$inboundSchema: z.ZodType<
     rateLimitEnabled: z.boolean().optional(),
     rateLimitTimeWindow: z.number().optional(),
     rateLimitMax: z.number().optional(),
+    refuseOnBehalfOfHeader: z.boolean().optional(),
     expiresAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
@@ -72,6 +75,7 @@ export type UpdateScopedApiKeyRequestBody$Outbound = {
   rateLimitEnabled?: boolean | undefined;
   rateLimitTimeWindow?: number | undefined;
   rateLimitMax?: number | undefined;
+  refuseOnBehalfOfHeader?: boolean | undefined;
   expiresAt?: string | null | undefined;
 };
 
@@ -88,6 +92,7 @@ export const UpdateScopedApiKeyRequestBody$outboundSchema: z.ZodType<
     rateLimitEnabled: z.boolean().optional(),
     rateLimitTimeWindow: z.number().optional(),
     rateLimitMax: z.number().optional(),
+    refuseOnBehalfOfHeader: z.boolean().optional(),
     expiresAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
   })
 );
@@ -189,6 +194,7 @@ export const UpdateScopedApiKeyResponseBody$inboundSchema: z.ZodType<
     scopes: z.array(z.string()),
     userType: UpdateScopedApiKeyUserType$inboundSchema,
     orgId: z.string(),
+    refuseOnBehalfOfHeader: z.boolean(),
     expiresAt: z.nullable(z.string()),
   })
 );
@@ -198,6 +204,7 @@ export type UpdateScopedApiKeyResponseBody$Outbound = {
   scopes: Array<string>;
   userType: string;
   orgId: string;
+  refuseOnBehalfOfHeader: boolean;
   expiresAt: string | null;
 };
 
@@ -212,6 +219,7 @@ export const UpdateScopedApiKeyResponseBody$outboundSchema: z.ZodType<
     scopes: z.array(z.string()),
     userType: UpdateScopedApiKeyUserType$outboundSchema,
     orgId: z.string(),
+    refuseOnBehalfOfHeader: z.boolean(),
     expiresAt: z.nullable(z.string()),
   })
 );

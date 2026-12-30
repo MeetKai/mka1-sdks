@@ -25,9 +25,17 @@ export type ClusterDefaultGuardrailsResponse = {
    */
   guardrails: Array<GuardrailConfig>;
   /**
-   * True while the cluster runs the built-in default (switched on, with no rules) because no operator has saved one
+   * True while the cluster runs the built-in default (switched on) because no operator has saved one
    */
   builtIn: boolean;
+  /**
+   * The built-in default's rules. They are enforced only while `built_in` is true: a saved cluster default replaces them completely, even when it is switched off or has no rules. Empty when the cluster is not configured with a model for them
+   */
+  builtInGuardrails: Array<GuardrailConfig>;
+  /**
+   * Every organization enrolled in the cluster default, or null when the list could not be read. Organizations deleted since they enrolled stay listed
+   */
+  enrolledOrgIds: Array<string> | null;
   /**
    * True when some saved cluster default rules cannot be read: only the rules shown here are enforced. Saving this state back drops the unreadable rules, so do not unless that is intended
    */
@@ -53,6 +61,8 @@ export const ClusterDefaultGuardrailsResponse$inboundSchema: z.ZodType<
     enabled: z.boolean(),
     guardrails: z.array(GuardrailConfig$inboundSchema),
     built_in: z.boolean(),
+    built_in_guardrails: z.array(GuardrailConfig$inboundSchema),
+    enrolled_org_ids: z.nullable(z.array(z.string())),
     settings_unreadable: z.boolean(),
     updated_by: z.nullable(z.string()),
     updated_at: z.nullable(
@@ -61,6 +71,8 @@ export const ClusterDefaultGuardrailsResponse$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "built_in": "builtIn",
+      "built_in_guardrails": "builtInGuardrails",
+      "enrolled_org_ids": "enrolledOrgIds",
       "settings_unreadable": "settingsUnreadable",
       "updated_by": "updatedBy",
       "updated_at": "updatedAt",
@@ -73,6 +85,8 @@ export type ClusterDefaultGuardrailsResponse$Outbound = {
   enabled: boolean;
   guardrails: Array<GuardrailConfig$Outbound>;
   built_in: boolean;
+  built_in_guardrails: Array<GuardrailConfig$Outbound>;
+  enrolled_org_ids: Array<string> | null;
   settings_unreadable: boolean;
   updated_by: string | null;
   updated_at: string | null;
@@ -89,12 +103,16 @@ export const ClusterDefaultGuardrailsResponse$outboundSchema: z.ZodType<
     enabled: z.boolean(),
     guardrails: z.array(GuardrailConfig$outboundSchema),
     builtIn: z.boolean(),
+    builtInGuardrails: z.array(GuardrailConfig$outboundSchema),
+    enrolledOrgIds: z.nullable(z.array(z.string())),
     settingsUnreadable: z.boolean(),
     updatedBy: z.nullable(z.string()),
     updatedAt: z.nullable(z.date().transform(v => v.toISOString())),
   }).transform((v) => {
     return remap$(v, {
       builtIn: "built_in",
+      builtInGuardrails: "built_in_guardrails",
+      enrolledOrgIds: "enrolled_org_ids",
       settingsUnreadable: "settings_unreadable",
       updatedBy: "updated_by",
       updatedAt: "updated_at",

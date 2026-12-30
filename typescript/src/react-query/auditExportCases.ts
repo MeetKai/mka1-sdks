@@ -109,9 +109,9 @@ export function setAuditExportCasesData(
   client: QueryClient,
   queryKeyBase: [
     parameters: {
-      format?: operations.Format | undefined;
+      format?: operations.ExportAuditCasesQueryParamFormat | undefined;
       orgId?: string | undefined;
-      scope?: operations.QueryParamScope | undefined;
+      scope?: operations.ExportAuditCasesQueryParamScope | undefined;
       dateFrom?: Date | undefined;
       dateTo?: Date | undefined;
       order?: operations.ExportAuditCasesQueryParamOrder | undefined;
@@ -138,9 +138,9 @@ export function invalidateAuditExportCases(
   client: QueryClient,
   queryKeyBase: TupleToPrefixes<
     [parameters: {
-      format?: operations.Format | undefined;
+      format?: operations.ExportAuditCasesQueryParamFormat | undefined;
       orgId?: string | undefined;
-      scope?: operations.QueryParamScope | undefined;
+      scope?: operations.ExportAuditCasesQueryParamScope | undefined;
       dateFrom?: Date | undefined;
       dateTo?: Date | undefined;
       order?: operations.ExportAuditCasesQueryParamOrder | undefined;

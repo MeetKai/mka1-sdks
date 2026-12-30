@@ -17,7 +17,7 @@ class PromptInjectionConfigTypedDict(TypedDict):
     r"""Configuration for prompt injection detection guardrail"""
 
     threshold: NotRequired[float]
-    r"""Detection threshold (0-1)"""
+    r"""Has no effect: the check looks for fixed phrases, which either match or do not"""
     rejection_message: NotRequired[str]
     r"""The message to return when this guardrail is triggered"""
 
@@ -26,7 +26,7 @@ class PromptInjectionConfig(BaseModel):
     r"""Configuration for prompt injection detection guardrail"""
 
     threshold: Optional[float] = 0.7
-    r"""Detection threshold (0-1)"""
+    r"""Has no effect: the check looks for fixed phrases, which either match or do not"""
 
     rejection_message: Optional[str] = (
         "I'm sorry, but I can't process this request. Please rephrase your message in a different way."

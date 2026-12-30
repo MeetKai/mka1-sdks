@@ -7,6 +7,12 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  ConfigVersionActor,
+  ConfigVersionActor$inboundSchema,
+  ConfigVersionActor$Outbound,
+  ConfigVersionActor$outboundSchema,
+} from "./configversionactor.js";
 
 export type SkillVersion = {
   /**
@@ -17,6 +23,10 @@ export type SkillVersion = {
    * Unix timestamp when the version was created
    */
   createdAt: number;
+  /**
+   * Who created this version. Null for older versions or versions owned by another organization.
+   */
+  createdBy: ConfigVersionActor | null;
   /**
    * Description of the skill version
    */
@@ -45,6 +55,7 @@ export const SkillVersion$inboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     created_at: z.number().int(),
+    created_by: z.nullable(ConfigVersionActor$inboundSchema),
     description: z.string(),
     name: z.string(),
     object: z.literal("skill.version").default("skill.version"),
@@ -53,6 +64,7 @@ export const SkillVersion$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "created_at": "createdAt",
+      "created_by": "createdBy",
       "skill_id": "skillId",
     });
   })
@@ -61,6 +73,7 @@ export const SkillVersion$inboundSchema: z.ZodType<
 export type SkillVersion$Outbound = {
   id: string;
   created_at: number;
+  created_by: ConfigVersionActor$Outbound | null;
   description: string;
   name: string;
   object: "skill.version";
@@ -77,6 +90,7 @@ export const SkillVersion$outboundSchema: z.ZodType<
   z.object({
     id: z.string(),
     createdAt: z.number().int(),
+    createdBy: z.nullable(ConfigVersionActor$outboundSchema),
     description: z.string(),
     name: z.string(),
     object: z.literal("skill.version").default("skill.version" as const),
@@ -85,6 +99,7 @@ export const SkillVersion$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       createdAt: "created_at",
+      createdBy: "created_by",
       skillId: "skill_id",
     });
   })

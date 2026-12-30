@@ -26,14 +26,14 @@ import {
 } from "./guardrailmode.js";
 
 /**
- * When this guardrail checks model output: once on the finished text (final, the default) or while it streams
+ * When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
  */
 export const ClusterDefaultRuleSummaryOutputTiming = {
   Final: "final",
   Streaming: "streaming",
 } as const;
 /**
- * When this guardrail checks model output: once on the finished text (final, the default) or while it streams
+ * When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
  */
 export type ClusterDefaultRuleSummaryOutputTiming = ClosedEnum<
   typeof ClusterDefaultRuleSummaryOutputTiming
@@ -50,7 +50,7 @@ export type ClusterDefaultRuleSummary = {
    */
   checkOutput?: boolean | undefined;
   /**
-   * When this guardrail checks model output: once on the finished text (final, the default) or while it streams
+   * When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
    */
   outputTiming?: ClusterDefaultRuleSummaryOutputTiming | undefined;
   /**

@@ -14,7 +14,7 @@ namespace MeetKai.MKA1.Types.Components
     using System;
 
     /// <summary>
-    /// When this guardrail checks model output: once on the finished text (final, the default) or while it streams.
+    /// When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams.
     /// </summary>
     public enum ClusterDefaultRuleSummaryOutputTiming
     {

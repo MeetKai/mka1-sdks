@@ -8,7 +8,7 @@ import (
 
 // PromptInjectionConfig - Configuration for prompt injection detection guardrail
 type PromptInjectionConfig struct {
-	// Detection threshold (0-1)
+	// Has no effect: the check looks for fixed phrases, which either match or do not
 	Threshold *float64 `default:"0.7" json:"threshold"`
 	// The message to return when this guardrail is triggered
 	RejectionMessage *string `default:"I'm sorry, but I can't process this request. Please rephrase your message in a different way." json:"rejection_message"`

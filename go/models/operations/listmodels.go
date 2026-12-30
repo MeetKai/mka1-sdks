@@ -3,15 +3,241 @@
 package operations
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 	"github.com/MeetKai/mka1-sdks/go/models/components"
 	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"github.com/MeetKai/mka1-sdks/go/types"
 )
 
+// QueryParamModelType - Only return models of this type.
+type QueryParamModelType string
+
+const (
+	QueryParamModelTypeLlm          QueryParamModelType = "llm"
+	QueryParamModelTypeEmbeddings   QueryParamModelType = "embeddings"
+	QueryParamModelTypeImages       QueryParamModelType = "images"
+	QueryParamModelTypeSpeechToText QueryParamModelType = "speech_to_text"
+	QueryParamModelTypeTextToSpeech QueryParamModelType = "text_to_speech"
+	QueryParamModelTypeRerank       QueryParamModelType = "rerank"
+)
+
+func (e QueryParamModelType) ToPointer() *QueryParamModelType {
+	return &e
+}
+
+// QueryParamModelTypeValues returns every known QueryParamModelType value in schema order.
+func QueryParamModelTypeValues() []QueryParamModelType {
+	return []QueryParamModelType{
+		QueryParamModelTypeLlm,
+		QueryParamModelTypeEmbeddings,
+		QueryParamModelTypeImages,
+		QueryParamModelTypeSpeechToText,
+		QueryParamModelTypeTextToSpeech,
+		QueryParamModelTypeRerank,
+	}
+}
+func (e *QueryParamModelType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "llm":
+		fallthrough
+	case "embeddings":
+		fallthrough
+	case "images":
+		fallthrough
+	case "speech_to_text":
+		fallthrough
+	case "text_to_speech":
+		fallthrough
+	case "rerank":
+		*e = QueryParamModelType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for QueryParamModelType: %v", v)
+	}
+}
+
+// ListModelsQueryParamStatus - Filter by model lifecycle status.
+type ListModelsQueryParamStatus string
+
+const (
+	ListModelsQueryParamStatusActive     ListModelsQueryParamStatus = "active"
+	ListModelsQueryParamStatusDeprecated ListModelsQueryParamStatus = "deprecated"
+	ListModelsQueryParamStatusRetired    ListModelsQueryParamStatus = "retired"
+)
+
+func (e ListModelsQueryParamStatus) ToPointer() *ListModelsQueryParamStatus {
+	return &e
+}
+
+// ListModelsQueryParamStatusValues returns every known ListModelsQueryParamStatus value in schema order.
+func ListModelsQueryParamStatusValues() []ListModelsQueryParamStatus {
+	return []ListModelsQueryParamStatus{
+		ListModelsQueryParamStatusActive,
+		ListModelsQueryParamStatusDeprecated,
+		ListModelsQueryParamStatusRetired,
+	}
+}
+func (e *ListModelsQueryParamStatus) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "active":
+		fallthrough
+	case "deprecated":
+		fallthrough
+	case "retired":
+		*e = ListModelsQueryParamStatus(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ListModelsQueryParamStatus: %v", v)
+	}
+}
+
+// SortBy - Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+type SortBy string
+
+const (
+	SortByID          SortBy = "id"
+	SortByCreated     SortBy = "created"
+	SortByReleaseDate SortBy = "release_date"
+)
+
+func (e SortBy) ToPointer() *SortBy {
+	return &e
+}
+
+// SortByValues returns every known SortBy value in schema order.
+func SortByValues() []SortBy {
+	return []SortBy{
+		SortByID,
+		SortByCreated,
+		SortByReleaseDate,
+	}
+}
+func (e *SortBy) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "id":
+		fallthrough
+	case "created":
+		fallthrough
+	case "release_date":
+		*e = SortBy(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SortBy: %v", v)
+	}
+}
+
+// ListModelsOrder - Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+type ListModelsOrder string
+
+const (
+	ListModelsOrderAsc  ListModelsOrder = "asc"
+	ListModelsOrderDesc ListModelsOrder = "desc"
+)
+
+func (e ListModelsOrder) ToPointer() *ListModelsOrder {
+	return &e
+}
+
+// ListModelsOrderValues returns every known ListModelsOrder value in schema order.
+func ListModelsOrderValues() []ListModelsOrder {
+	return []ListModelsOrder{
+		ListModelsOrderAsc,
+		ListModelsOrderDesc,
+	}
+}
+func (e *ListModelsOrder) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "asc":
+		fallthrough
+	case "desc":
+		*e = ListModelsOrder(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ListModelsOrder: %v", v)
+	}
+}
+
 type ListModelsRequest struct {
+	Search    *string `queryParam:"style=form,explode=true,name=search"`
+	Developer *string `queryParam:"style=form,explode=true,name=developer"`
+	// Only return models of this type.
+	ModelType *QueryParamModelType `queryParam:"style=form,explode=true,name=model_type"`
+	// Filter by model lifecycle status.
+	Status *ListModelsQueryParamStatus `queryParam:"style=form,explode=true,name=status"`
+	// Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+	SortBy *SortBy `queryParam:"style=form,explode=true,name=sort_by"`
+	// Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+	Order *ListModelsOrder `queryParam:"style=form,explode=true,name=order"`
+	Limit *int64           `queryParam:"style=form,explode=true,name=limit"`
 	// Optional external end-user identifier forwarded by the API gateway.
 	XOnBehalfOf *string `header:"style=simple,explode=false,name=X-On-Behalf-Of"`
+}
+
+func (l *ListModelsRequest) GetSearch() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Search
+}
+
+func (l *ListModelsRequest) GetDeveloper() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Developer
+}
+
+func (l *ListModelsRequest) GetModelType() *QueryParamModelType {
+	if l == nil {
+		return nil
+	}
+	return l.ModelType
+}
+
+func (l *ListModelsRequest) GetStatus() *ListModelsQueryParamStatus {
+	if l == nil {
+		return nil
+	}
+	return l.Status
+}
+
+func (l *ListModelsRequest) GetSortBy() *SortBy {
+	if l == nil {
+		return nil
+	}
+	return l.SortBy
+}
+
+func (l *ListModelsRequest) GetOrder() *ListModelsOrder {
+	if l == nil {
+		return nil
+	}
+	return l.Order
+}
+
+func (l *ListModelsRequest) GetLimit() *int64 {
+	if l == nil {
+		return nil
+	}
+	return l.Limit
 }
 
 func (l *ListModelsRequest) GetXOnBehalfOf() *string {
@@ -21,37 +247,37 @@ func (l *ListModelsRequest) GetXOnBehalfOf() *string {
 	return l.XOnBehalfOf
 }
 
-type ListModelsModelType string
+type DataModelType string
 
 const (
-	ListModelsModelTypeLlm          ListModelsModelType = "llm"
-	ListModelsModelTypeEmbeddings   ListModelsModelType = "embeddings"
-	ListModelsModelTypeImages       ListModelsModelType = "images"
-	ListModelsModelTypeSpeechToText ListModelsModelType = "speech_to_text"
-	ListModelsModelTypeTextToSpeech ListModelsModelType = "text_to_speech"
-	ListModelsModelTypeRerank       ListModelsModelType = "rerank"
-	ListModelsModelTypeDecisions    ListModelsModelType = "decisions"
+	DataModelTypeLlm          DataModelType = "llm"
+	DataModelTypeEmbeddings   DataModelType = "embeddings"
+	DataModelTypeImages       DataModelType = "images"
+	DataModelTypeSpeechToText DataModelType = "speech_to_text"
+	DataModelTypeTextToSpeech DataModelType = "text_to_speech"
+	DataModelTypeRerank       DataModelType = "rerank"
+	DataModelTypeDecisions    DataModelType = "decisions"
 )
 
-func (e ListModelsModelType) ToPointer() *ListModelsModelType {
+func (e DataModelType) ToPointer() *DataModelType {
 	return &e
 }
 
-// ListModelsModelTypeValues returns every known ListModelsModelType value in schema order.
-func ListModelsModelTypeValues() []ListModelsModelType {
-	return []ListModelsModelType{
-		ListModelsModelTypeLlm,
-		ListModelsModelTypeEmbeddings,
-		ListModelsModelTypeImages,
-		ListModelsModelTypeSpeechToText,
-		ListModelsModelTypeTextToSpeech,
-		ListModelsModelTypeRerank,
-		ListModelsModelTypeDecisions,
+// DataModelTypeValues returns every known DataModelType value in schema order.
+func DataModelTypeValues() []DataModelType {
+	return []DataModelType{
+		DataModelTypeLlm,
+		DataModelTypeEmbeddings,
+		DataModelTypeImages,
+		DataModelTypeSpeechToText,
+		DataModelTypeTextToSpeech,
+		DataModelTypeRerank,
+		DataModelTypeDecisions,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ListModelsModelType) IsExact() bool {
+func (e *DataModelType) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "llm", "embeddings", "images", "speech_to_text", "text_to_speech", "rerank", "decisions":
@@ -239,30 +465,30 @@ func (l *ListModelsTts) GetVoices() []ListModelsVoice {
 	return l.Voices
 }
 
-// ListModelsStatus - `active`, `deprecated` (still served, retirement announced or pending) or `retired` (the retirement date has passed). Informational in this version: the gateway does not yet refuse a retired model.
-type ListModelsStatus string
+// ListModelsLifecycleStatus - `active`, `deprecated` (still served, retirement announced or pending) or `retired` (the retirement date has passed). Informational in this version: the gateway does not yet refuse a retired model.
+type ListModelsLifecycleStatus string
 
 const (
-	ListModelsStatusActive     ListModelsStatus = "active"
-	ListModelsStatusDeprecated ListModelsStatus = "deprecated"
-	ListModelsStatusRetired    ListModelsStatus = "retired"
+	ListModelsLifecycleStatusActive     ListModelsLifecycleStatus = "active"
+	ListModelsLifecycleStatusDeprecated ListModelsLifecycleStatus = "deprecated"
+	ListModelsLifecycleStatusRetired    ListModelsLifecycleStatus = "retired"
 )
 
-func (e ListModelsStatus) ToPointer() *ListModelsStatus {
+func (e ListModelsLifecycleStatus) ToPointer() *ListModelsLifecycleStatus {
 	return &e
 }
 
-// ListModelsStatusValues returns every known ListModelsStatus value in schema order.
-func ListModelsStatusValues() []ListModelsStatus {
-	return []ListModelsStatus{
-		ListModelsStatusActive,
-		ListModelsStatusDeprecated,
-		ListModelsStatusRetired,
+// ListModelsLifecycleStatusValues returns every known ListModelsLifecycleStatus value in schema order.
+func ListModelsLifecycleStatusValues() []ListModelsLifecycleStatus {
+	return []ListModelsLifecycleStatus{
+		ListModelsLifecycleStatusActive,
+		ListModelsLifecycleStatusDeprecated,
+		ListModelsLifecycleStatusRetired,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *ListModelsStatus) IsExact() bool {
+func (e *ListModelsLifecycleStatus) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "active", "deprecated", "retired":
@@ -275,7 +501,7 @@ func (e *ListModelsStatus) IsExact() bool {
 // ListModelsLifecycle - Where the model is in its life. `status` is `active` unless the registry says otherwise; a deprecated or retired model carries the dates and, when one is named, the registry id of its `successor`. MKA1 announces a retirement at least 90 days before `retires_at`. Informational: a retired model is not yet refused by the gateway.
 type ListModelsLifecycle struct {
 	// `active`, `deprecated` (still served, retirement announced or pending) or `retired` (the retirement date has passed). Informational in this version: the gateway does not yet refuse a retired model.
-	Status ListModelsStatus `json:"status"`
+	Status ListModelsLifecycleStatus `json:"status"`
 	// The day the deprecation took effect (YYYY-MM-DD). Null while active or unrecorded.
 	DeprecatedAt *types.Date `json:"deprecated_at"`
 	// The day the model stops being served (YYYY-MM-DD). Null while active or not yet announced.
@@ -295,9 +521,9 @@ func (l *ListModelsLifecycle) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (l *ListModelsLifecycle) GetStatus() ListModelsStatus {
+func (l *ListModelsLifecycle) GetStatus() ListModelsLifecycleStatus {
 	if l == nil {
-		return ListModelsStatus("")
+		return ListModelsLifecycleStatus("")
 	}
 	return l.Status
 }
@@ -387,10 +613,10 @@ func (l *ListModelsAlias) GetServedModelID() string {
 type ListModelsData struct {
 	ID string `json:"id"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	object    string              `const:"model" json:"object"`
-	Created   int64               `json:"created"`
-	OwnedBy   string              `json:"owned_by"`
-	ModelType ListModelsModelType `json:"model_type"`
+	object    string        `const:"model" json:"object"`
+	Created   int64         `json:"created"`
+	OwnedBy   string        `json:"owned_by"`
+	ModelType DataModelType `json:"model_type"`
 	// Modalities this model accepts as input, mirroring the registry's `capabilities.modalities.input` (e.g. `["text", "image"]`). Clients use it to decide whether an attachment — an image, audio clip, or video — can be sent to this model at all.
 	InputModalities []string `json:"input_modalities"`
 	// Modalities this model can produce, mirroring the registry's `capabilities.modalities.output`. Unconstrained strings rather than a closed enum so a new registry modality reaches clients without a breaking schema change.
@@ -473,9 +699,9 @@ func (l *ListModelsData) GetOwnedBy() string {
 	return l.OwnedBy
 }
 
-func (l *ListModelsData) GetModelType() ListModelsModelType {
+func (l *ListModelsData) GetModelType() DataModelType {
 	if l == nil {
-		return ListModelsModelType("")
+		return DataModelType("")
 	}
 	return l.ModelType
 }

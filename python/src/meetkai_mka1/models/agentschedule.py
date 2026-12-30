@@ -60,7 +60,7 @@ class AgentScheduleTypedDict(TypedDict):
     last_run_at: Nullable[datetime]
     last_run_id: Nullable[str]
     last_run_status: Nullable[str]
-    r"""Outcome of the most recent occurrence: the created run's status (updated when the run finishes), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence."""
+    r"""Outcome of the most recent occurrence: the created run's status (updated when the run finishes), blocked when a guardrail blocked that run (the run itself has status completed), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence."""
     last_error: Nullable[str]
     r"""Error message from the most recent occurrence, or null when it produced a run without error."""
     next_run_at: Nullable[datetime]
@@ -109,7 +109,7 @@ class AgentSchedule(BaseModel):
     last_run_id: Nullable[str]
 
     last_run_status: Nullable[str]
-    r"""Outcome of the most recent occurrence: the created run's status (updated when the run finishes), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence."""
+    r"""Outcome of the most recent occurrence: the created run's status (updated when the run finishes), blocked when a guardrail blocked that run (the run itself has status completed), skipped when no run was created (orphaned schedule or concurrency limit), or failed when the occurrence exhausted its retries. An occurrence that created no run clears last_run_id. Null before the first occurrence."""
 
     last_error: Nullable[str]
     r"""Error message from the most recent occurrence, or null when it produced a run without error."""

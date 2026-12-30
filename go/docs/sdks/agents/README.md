@@ -6,11 +6,15 @@ Create and manage reusable agent definitions.
 
 ### Available Operations
 
+* [ListFunctionToolVersions](#listfunctiontoolversions) - List function tool versions
+* [RestoreFunctionToolVersion](#restorefunctiontoolversion) - Restore a function tool version
 * [ListFunctionTools](#listfunctiontools) - List reusable function tools
 * [CreateFunctionTool](#createfunctiontool) - Create a reusable function tool
 * [GetFunctionTool](#getfunctiontool) - Get a reusable function tool
 * [UpdateFunctionTool](#updatefunctiontool) - Replace a reusable function definition
 * [DeleteFunctionTool](#deletefunctiontool) - Delete a reusable function tool
+* [ListOpenAPIToolSetVersions](#listopenapitoolsetversions) - List OpenAPI tool set versions
+* [RestoreOpenAPIToolSetVersion](#restoreopenapitoolsetversion) - Restore an OpenAPI tool set version
 * [ListOpenAPIToolSets](#listopenapitoolsets) - List imported OpenAPI tool sets
 * [ImportOpenAPIToolSet](#importopenapitoolset) - Import an OpenAPI document as a tool set
 * [GetOpenAPIToolSet](#getopenapitoolset) - Get an imported OpenAPI tool set
@@ -38,6 +42,113 @@ Create and manage reusable agent definitions.
 * [GetAgentSecret](#getagentsecret) - Retrieve one of an agent's secrets
 * [UpdateAgentSecret](#updateagentsecret) - Update or rotate one of an agent's secrets
 * [DeleteAgentSecret](#deleteagentsecret) - Delete one of an agent's secrets
+
+## ListFunctionToolVersions
+
+Returns saved versions newest first, including deleted tools. Requires read:agents and the tool's organization and team. created_by is null for the state saved before the first recorded change.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listFunctionToolVersions" method="get" path="/api/v1/agents/function-tools/{tool_id}/versions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListFunctionToolVersions(ctx, "fnt_order_lookup", mka1.Pointer[int64](20), mka1.Pointer[int64](0), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FunctionToolVersionList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `toolID`                                                            | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | fnt_order_lookup                                                    |
+| `limit`                                                             | `*int64`                                                            | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
+| `offset`                                                            | `*int64`                                                            | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.ListFunctionToolVersionsResponse](../../models/operations/listfunctiontoolversionsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## RestoreFunctionToolVersion
+
+Creates a new version and restores a deleted tool. Requires write:agents and the same organization, team and delegated user as editing. The saved definition is validated again. Agents using this tool run the restored definition from their next run.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restoreFunctionToolVersion" method="post" path="/api/v1/agents/function-tools/{tool_id}/versions/{version}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.RestoreFunctionToolVersion(ctx, "fnt_order_lookup", 1, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.FunctionTool != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `toolID`                                                            | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | fnt_order_lookup                                                    |
+| `version`                                                           | `int64`                                                             | :heavy_check_mark:                                                  | N/A                                                                 | 1                                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.RestoreFunctionToolVersionResponse](../../models/operations/restorefunctiontoolversionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
 
 ## ListFunctionTools
 
@@ -330,6 +441,113 @@ func main() {
 ### Response
 
 **[*operations.DeleteFunctionToolResponse](../../models/operations/deletefunctiontoolresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListOpenAPIToolSetVersions
+
+Returns saved versions newest first, including deleted tools. Requires read:agents and the tool's organization and team. created_by is null for the state saved before the first recorded change.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listOpenApiToolSetVersions" method="get" path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/versions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.ListOpenAPIToolSetVersions(ctx, "ots_petstore", mka1.Pointer[int64](20), mka1.Pointer[int64](0), nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.OpenAPIToolSetVersionList != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `toolSetID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | ots_petstore                                                        |
+| `limit`                                                             | `*int64`                                                            | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
+| `offset`                                                            | `*int64`                                                            | :heavy_minus_sign:                                                  | N/A                                                                 |                                                                     |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.ListOpenAPIToolSetVersionsResponse](../../models/operations/listopenapitoolsetversionsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## RestoreOpenAPIToolSetVersion
+
+Restores the stored definition and report without fetching the original document. Creates a new version and restores a deleted tool. Requires write:agents and the same organization, team and delegated user as editing. The saved definition and access to its vault credential are checked again. Agents using this tool run the restored definition from their next run.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restoreOpenApiToolSetVersion" method="post" path="/api/v1/agents/openapi-tool-sets/{tool_set_id}/versions/{version}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Agents.RestoreOpenAPIToolSetVersion(ctx, "ots_petstore", 1, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.OpenAPIToolSet != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `toolSetID`                                                         | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | ots_petstore                                                        |
+| `version`                                                           | `int64`                                                             | :heavy_check_mark:                                                  | N/A                                                                 | 1                                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.RestoreOpenAPIToolSetVersionResponse](../../models/operations/restoreopenapitoolsetversionresponse.md), error**
 
 ### Errors
 
@@ -679,7 +897,7 @@ func main() {
 
 ## CreateAgentPermission
 
-Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
 
 ### Example Usage
 
@@ -852,7 +1070,7 @@ func main() {
 
 ## CreateFunctionToolPermission
 
-Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
 
 ### Example Usage
 
@@ -1025,7 +1243,7 @@ func main() {
 
 ## CreateOpenAPIToolSetPermission
 
-Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
 
 ### Example Usage
 

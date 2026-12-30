@@ -9,6 +9,16 @@ import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 import { Metrics } from "./metrics.lazy.js";
 
+export enum ExportChangesAcceptEnum {
+  applicationJson = "application/json",
+  textCsv = "text/csv",
+}
+
+export enum ExportSecurityEventsAcceptEnum {
+  applicationJson = "application/json",
+  textCsv = "text/csv",
+}
+
 export enum ExportCasesAcceptEnum {
   applicationJson = "application/json",
   textCsv = "text/csv",
@@ -35,6 +45,184 @@ export enum DownloadExportAcceptEnum {
   applicationJson = "application/json",
   textCsv = "text/csv",
 }
+
+let auditListChanges$module:
+  | Promise<typeof import("../funcs/auditListChanges.js")>
+  | undefined;
+const auditListChanges =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditListChanges.js").auditListChanges
+    >
+  ) =>
+    new APIPromise(
+      (auditListChanges$module ??= import("../funcs/auditListChanges.js").catch(
+        (error: unknown) => {
+          auditListChanges$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.auditListChanges(...args).$inspect()),
+    )) as typeof import("../funcs/auditListChanges.js").auditListChanges;
+
+let auditExportChanges$module:
+  | Promise<typeof import("../funcs/auditExportChanges.js")>
+  | undefined;
+const auditExportChanges =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditExportChanges.js").auditExportChanges
+    >
+  ) =>
+    new APIPromise(
+      (auditExportChanges$module ??= import("../funcs/auditExportChanges.js")
+        .catch((error: unknown) => {
+          auditExportChanges$module = undefined;
+          throw error;
+        })).then((module) => module.auditExportChanges(...args).$inspect()),
+    )) as typeof import("../funcs/auditExportChanges.js").auditExportChanges;
+
+let auditListSecurityEvents$module:
+  | Promise<typeof import("../funcs/auditListSecurityEvents.js")>
+  | undefined;
+const auditListSecurityEvents =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditListSecurityEvents.js").auditListSecurityEvents
+    >
+  ) =>
+    new APIPromise(
+      (auditListSecurityEvents$module ??= import(
+        "../funcs/auditListSecurityEvents.js"
+      ).catch((error: unknown) => {
+        auditListSecurityEvents$module = undefined;
+        throw error;
+      })).then((module) => module.auditListSecurityEvents(...args).$inspect()),
+    )) as typeof import("../funcs/auditListSecurityEvents.js").auditListSecurityEvents;
+
+let auditExportSecurityEvents$module:
+  | Promise<typeof import("../funcs/auditExportSecurityEvents.js")>
+  | undefined;
+const auditExportSecurityEvents =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditExportSecurityEvents.js").auditExportSecurityEvents
+    >
+  ) =>
+    new APIPromise(
+      (auditExportSecurityEvents$module ??= import(
+        "../funcs/auditExportSecurityEvents.js"
+      ).catch((error: unknown) => {
+        auditExportSecurityEvents$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.auditExportSecurityEvents(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/auditExportSecurityEvents.js").auditExportSecurityEvents;
+
+let auditListStreams$module:
+  | Promise<typeof import("../funcs/auditListStreams.js")>
+  | undefined;
+const auditListStreams =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditListStreams.js").auditListStreams
+    >
+  ) =>
+    new APIPromise(
+      (auditListStreams$module ??= import("../funcs/auditListStreams.js").catch(
+        (error: unknown) => {
+          auditListStreams$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.auditListStreams(...args).$inspect()),
+    )) as typeof import("../funcs/auditListStreams.js").auditListStreams;
+
+let auditCreateStream$module:
+  | Promise<typeof import("../funcs/auditCreateStream.js")>
+  | undefined;
+const auditCreateStream =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditCreateStream.js").auditCreateStream
+    >
+  ) =>
+    new APIPromise(
+      (auditCreateStream$module ??= import("../funcs/auditCreateStream.js")
+        .catch((error: unknown) => {
+          auditCreateStream$module = undefined;
+          throw error;
+        })).then((module) => module.auditCreateStream(...args).$inspect()),
+    )) as typeof import("../funcs/auditCreateStream.js").auditCreateStream;
+
+let auditGetStream$module:
+  | Promise<typeof import("../funcs/auditGetStream.js")>
+  | undefined;
+const auditGetStream =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditGetStream.js").auditGetStream
+    >
+  ) =>
+    new APIPromise(
+      (auditGetStream$module ??= import("../funcs/auditGetStream.js").catch(
+        (error: unknown) => {
+          auditGetStream$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.auditGetStream(...args).$inspect()),
+    )) as typeof import("../funcs/auditGetStream.js").auditGetStream;
+
+let auditUpdateStream$module:
+  | Promise<typeof import("../funcs/auditUpdateStream.js")>
+  | undefined;
+const auditUpdateStream =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditUpdateStream.js").auditUpdateStream
+    >
+  ) =>
+    new APIPromise(
+      (auditUpdateStream$module ??= import("../funcs/auditUpdateStream.js")
+        .catch((error: unknown) => {
+          auditUpdateStream$module = undefined;
+          throw error;
+        })).then((module) => module.auditUpdateStream(...args).$inspect()),
+    )) as typeof import("../funcs/auditUpdateStream.js").auditUpdateStream;
+
+let auditDeleteStream$module:
+  | Promise<typeof import("../funcs/auditDeleteStream.js")>
+  | undefined;
+const auditDeleteStream =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditDeleteStream.js").auditDeleteStream
+    >
+  ) =>
+    new APIPromise(
+      (auditDeleteStream$module ??= import("../funcs/auditDeleteStream.js")
+        .catch((error: unknown) => {
+          auditDeleteStream$module = undefined;
+          throw error;
+        })).then((module) => module.auditDeleteStream(...args).$inspect()),
+    )) as typeof import("../funcs/auditDeleteStream.js").auditDeleteStream;
+
+let auditTestStream$module:
+  | Promise<typeof import("../funcs/auditTestStream.js")>
+  | undefined;
+const auditTestStream =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/auditTestStream.js").auditTestStream
+    >
+  ) =>
+    new APIPromise(
+      (auditTestStream$module ??= import("../funcs/auditTestStream.js").catch(
+        (error: unknown) => {
+          auditTestStream$module = undefined;
+          throw error;
+        },
+      )).then((module) => module.auditTestStream(...args).$inspect()),
+    )) as typeof import("../funcs/auditTestStream.js").auditTestStream;
 
 let auditExportCases$module:
   | Promise<typeof import("../funcs/auditExportCases.js")>
@@ -180,6 +368,180 @@ export class Audit extends ClientSDK {
   private _metrics?: Metrics;
   get metrics(): Metrics {
     return (this._metrics ??= new Metrics(this._options));
+  }
+
+  /**
+   * List configuration changes
+   *
+   * @remarks
+   * Configuration, credential and workflow configuration changes, newest first. Defaults to your organization. Cluster admins may choose another organization or scope=cluster. Requires read:audit and an organization owner or admin role.
+   */
+  async listChanges(
+    request: operations.ListConfigChangesRequest,
+    options?: RequestOptions,
+  ): Promise<components.ConfigChangeList> {
+    return unwrapAsync(auditListChanges(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Export configuration changes
+   *
+   * @remarks
+   * Download configuration, credential and workflow configuration changes as JSON or CSV. CSV stores actor, target and changes as JSON cells. Large exports use the background export job. Requesting or downloading an export is recorded in the audit ledger.
+   */
+  async exportChanges(
+    request: operations.ExportConfigChangesRequest,
+    options?: RequestOptions & {
+      acceptHeaderOverride?: ExportChangesAcceptEnum;
+    },
+  ): Promise<operations.ExportConfigChangesResponse> {
+    return unwrapAsync(auditExportChanges(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List runtime security events
+   *
+   * @remarks
+   * Falco runtime security events from the whole cluster, newest first. Cluster admins only: the events belong to no organization and include process command lines. Requires read:audit. Events are kept as long as the deployment keeps its logs.
+   */
+  async listSecurityEvents(
+    request: operations.ListSecurityEventsRequest,
+    options?: RequestOptions,
+  ): Promise<components.SecurityEventList> {
+    return unwrapAsync(auditListSecurityEvents(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Export runtime security events
+   *
+   * @remarks
+   * Download Falco runtime security events from the whole cluster as JSON or CSV, newest first. Cluster admins only. CSV stores outputFields as a JSON cell. An export over the row limit is cut off, never queued: x-export-truncated is then true. Each export is recorded in the audit ledger.
+   */
+  async exportSecurityEvents(
+    request: operations.ExportSecurityEventsRequest,
+    options?: RequestOptions & {
+      acceptHeaderOverride?: ExportSecurityEventsAcceptEnum;
+    },
+  ): Promise<operations.ExportSecurityEventsResponse> {
+    return unwrapAsync(auditExportSecurityEvents(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List audit streams
+   *
+   * @remarks
+   * Your organization's audit streams, oldest first. Requires read:audit and an organization owner or admin role.
+   */
+  async listStreams(
+    request: operations.ListAuditStreamsRequest,
+    options?: RequestOptions,
+  ): Promise<components.AuditStreamList> {
+    return unwrapAsync(auditListStreams(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create an audit stream
+   *
+   * @remarks
+   * Sends your organization's new audit records to an OTLP/HTTP logs endpoint, such as a SIEM or an OpenTelemetry Collector, about 30 seconds after they are written. Records from before the stream existed are not sent; use the exports for those. Delivery is at least once: a retry can repeat a record, with the same mka1.audit.event_id. An organization can have 5 streams. Requires write:audit and an organization owner or admin role.
+   */
+  async createStream(
+    request: operations.CreateAuditStreamRequest,
+    options?: RequestOptions,
+  ): Promise<components.AuditStream> {
+    return unwrapAsync(auditCreateStream(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an audit stream
+   *
+   * @remarks
+   * One stream, with its last delivery and last error. Requires read:audit and an organization owner or admin role.
+   */
+  async getStream(
+    request: operations.GetAuditStreamRequest,
+    options?: RequestOptions,
+  ): Promise<components.AuditStream> {
+    return unwrapAsync(auditGetStream(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an audit stream
+   *
+   * @remarks
+   * Changes the fields you send. A record type you add starts from now. Requires write:audit and an organization owner or admin role.
+   */
+  async updateStream(
+    request: operations.UpdateAuditStreamRequest,
+    options?: RequestOptions,
+  ): Promise<components.AuditStream> {
+    return unwrapAsync(auditUpdateStream(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete an audit stream
+   *
+   * @remarks
+   * Stops the stream and deletes its stored headers. Requires write:audit and an organization owner or admin role.
+   */
+  async deleteStream(
+    request: operations.DeleteAuditStreamRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(auditDeleteStream(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Test an audit stream
+   *
+   * @remarks
+   * Sends one test record to the endpoint now, even when the stream is paused, and reports whether the endpoint accepted it. Requires write:audit and an organization owner or admin role.
+   */
+  async testStream(
+    request: operations.TestAuditStreamRequest,
+    options?: RequestOptions,
+  ): Promise<components.AuditStreamTest> {
+    return unwrapAsync(auditTestStream(
+      this,
+      request,
+      options,
+    ));
   }
 
   /**

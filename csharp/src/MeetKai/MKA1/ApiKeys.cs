@@ -29,7 +29,7 @@ namespace MeetKai.MKA1
         /// Mint a scoped API key.
         /// </summary>
         /// <remarks>
-        /// Mint an API key bound to a (principal, team) carrying an explicit scope set. Requires a session, a bearer key holding `write:apikeys`, or (when OAuth is enabled) an OAuth access token holding `write:apikeys` for the authentication management service. OAuth issuance is self-only and bound to the consented team, configured client scope ceiling and maximum expiry; credential/tenancy administration scopes are forbidden. A human Cluster owner/admin may issue Cluster scopes on behalf of an admin-enabled service account in Cluster with an explicit team membership; a presenting key must also hold every delegated scope. Other Cluster-scope issuance remains bootstrap-only. Service accounts cannot mint keys. The plaintext secret is returned once.<br/>
+        /// Mint an API key bound to a (principal, team) carrying an explicit scope set. Requires a session, a bearer key holding `write:apikeys`, or (when OAuth is enabled) an OAuth access token holding `write:apikeys` for the authentication management service. OAuth issuance is self-only and bound to the consented team, configured client scope ceiling and maximum expiry; credential/tenancy administration scopes are forbidden. A human Cluster owner/admin may issue Cluster scopes on behalf of an admin-enabled service account in Cluster with an explicit team membership; a presenting key must also hold every delegated scope. Other Cluster-scope issuance remains bootstrap-only. Service accounts cannot mint keys. With `refuseOnBehalfOfHeader` on, calls made with the key that carry `X-On-Behalf-Of` get 403 `end_user_header_refused`; setting it to `false` is refused with 403 while the organization refuses the header. A key minted by a key that refuses the header refuses it too. The plaintext secret is returned once.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
@@ -91,7 +91,7 @@ namespace MeetKai.MKA1
         /// Update a scoped API key.
         /// </summary>
         /// <remarks>
-        /// Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes).<br/>
+        /// Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`, or when the calling key refuses it.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
@@ -223,7 +223,7 @@ namespace MeetKai.MKA1
         /// Mint a scoped API key.
         /// </summary>
         /// <remarks>
-        /// Mint an API key bound to a (principal, team) carrying an explicit scope set. Requires a session, a bearer key holding `write:apikeys`, or (when OAuth is enabled) an OAuth access token holding `write:apikeys` for the authentication management service. OAuth issuance is self-only and bound to the consented team, configured client scope ceiling and maximum expiry; credential/tenancy administration scopes are forbidden. A human Cluster owner/admin may issue Cluster scopes on behalf of an admin-enabled service account in Cluster with an explicit team membership; a presenting key must also hold every delegated scope. Other Cluster-scope issuance remains bootstrap-only. Service accounts cannot mint keys. The plaintext secret is returned once.<br/>
+        /// Mint an API key bound to a (principal, team) carrying an explicit scope set. Requires a session, a bearer key holding `write:apikeys`, or (when OAuth is enabled) an OAuth access token holding `write:apikeys` for the authentication management service. OAuth issuance is self-only and bound to the consented team, configured client scope ceiling and maximum expiry; credential/tenancy administration scopes are forbidden. A human Cluster owner/admin may issue Cluster scopes on behalf of an admin-enabled service account in Cluster with an explicit team membership; a presenting key must also hold every delegated scope. Other Cluster-scope issuance remains bootstrap-only. Service accounts cannot mint keys. With `refuseOnBehalfOfHeader` on, calls made with the key that carry `X-On-Behalf-Of` get 403 `end_user_header_refused`; setting it to `false` is refused with 403 while the organization refuses the header. A key minted by a key that refuses the header refuses it too. The plaintext secret is returned once.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
@@ -908,7 +908,7 @@ namespace MeetKai.MKA1
         /// Update a scoped API key.
         /// </summary>
         /// <remarks>
-        /// Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes).<br/>
+        /// Update a key's scopes (and optionally name / rate limit). Scopes already on the key are retained; newly-added scopes are bounded by the caller's role (and, for a key caller, the calling key's own scopes). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`, or when the calling key refuses it.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>

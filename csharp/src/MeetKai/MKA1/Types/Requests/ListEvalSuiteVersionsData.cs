@@ -9,6 +9,7 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Requests
 {
+    using MeetKai.MKA1.Types.Components;
     using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
@@ -42,5 +43,11 @@ namespace MeetKai.MKA1.Types.Requests
 
         [JsonProperty("created_at")]
         public long CreatedAt { get; set; } = default!;
+
+        /// <summary>
+        /// Who created this version. Null for older versions or versions owned by another organization.
+        /// </summary>
+        [JsonProperty("created_by", NullValueHandling = NullValueHandling.Include)]
+        public ConfigVersionActor? CreatedBy { get; set; }
     }
 }

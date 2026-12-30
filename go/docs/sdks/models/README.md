@@ -45,7 +45,7 @@
 
 ## List
 
-Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
+Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.
 
 ### Example Usage
 
@@ -56,6 +56,7 @@ package main
 import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
 	"log"
 )
 
@@ -66,7 +67,15 @@ func main() {
         mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
     )
 
-    res, err := s.Llm.Models.List(ctx, nil)
+    res, err := s.Llm.Models.List(ctx, operations.ListModelsRequest{
+        Search: mka1.Pointer("functionary"),
+        Developer: mka1.Pointer("MeetKai"),
+        ModelType: operations.QueryParamModelTypeLlm.ToPointer(),
+        Status: operations.ListModelsQueryParamStatusActive.ToPointer(),
+        SortBy: operations.SortByReleaseDate.ToPointer(),
+        Order: operations.ListModelsOrderDesc.ToPointer(),
+        Limit: mka1.Pointer[int64](10),
+    })
     if err != nil {
         log.Fatal(err)
     }
@@ -78,11 +87,11 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |
-| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |
-| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |
+| Parameter                                                                    | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `ctx`                                                                        | [context.Context](https://pkg.go.dev/context#Context)                        | :heavy_check_mark:                                                           | The context to use for the request.                                          |
+| `request`                                                                    | [operations.ListModelsRequest](../../models/operations/listmodelsrequest.md) | :heavy_check_mark:                                                           | The request object to use for the request.                                   |
+| `opts`                                                                       | [][operations.Option](../../models/operations/option.md)                     | :heavy_minus_sign:                                                           | The options for this request.                                                |
 
 ### Response
 

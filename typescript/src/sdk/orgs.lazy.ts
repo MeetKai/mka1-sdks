@@ -535,6 +535,46 @@ const authOrgsUpdateInboundRules =
       ),
     )) as typeof import("../funcs/authOrgsUpdateInboundRules.js").authOrgsUpdateInboundRules;
 
+let authOrgsGetEndUserIdentity$module:
+  | Promise<typeof import("../funcs/authOrgsGetEndUserIdentity.js")>
+  | undefined;
+const authOrgsGetEndUserIdentity =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsGetEndUserIdentity.js").authOrgsGetEndUserIdentity
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsGetEndUserIdentity$module ??= import(
+        "../funcs/authOrgsGetEndUserIdentity.js"
+      ).catch((error: unknown) => {
+        authOrgsGetEndUserIdentity$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsGetEndUserIdentity(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsGetEndUserIdentity.js").authOrgsGetEndUserIdentity;
+
+let authOrgsUpdateEndUserIdentity$module:
+  | Promise<typeof import("../funcs/authOrgsUpdateEndUserIdentity.js")>
+  | undefined;
+const authOrgsUpdateEndUserIdentity =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsUpdateEndUserIdentity.js").authOrgsUpdateEndUserIdentity
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsUpdateEndUserIdentity$module ??= import(
+        "../funcs/authOrgsUpdateEndUserIdentity.js"
+      ).catch((error: unknown) => {
+        authOrgsUpdateEndUserIdentity$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsUpdateEndUserIdentity(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsUpdateEndUserIdentity.js").authOrgsUpdateEndUserIdentity;
+
 let authOrgsGetServicedBy$module:
   | Promise<typeof import("../funcs/authOrgsGetServicedBy.js")>
   | undefined;
@@ -1096,6 +1136,44 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.UpdateOrgInboundRulesResponseBody> {
     return unwrapAsync(authOrgsUpdateInboundRules(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get an org's end-user identity setting
+   *
+   * @remarks
+   * Whether the gateway refuses end users that callers name in the `X-On-Behalf-Of` header. Off by default.
+   */
+  async getEndUserIdentity(
+    security: operations.GetOrgEndUserIdentitySecurity,
+    request: operations.GetOrgEndUserIdentityRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetOrgEndUserIdentityResponseBody> {
+    return unwrapAsync(authOrgsGetEndUserIdentity(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Set an org's end-user identity setting (org owner/admin, browser session)
+   *
+   * @remarks
+   * With `refuseOnBehalfOfHeader` on, an API-key request that carries `X-On-Behalf-Of` gets 403 `end_user_header_refused`, and only a signed short-lived token can name an end user. A change applies within about two minutes. A request carrying an Authorization header is refused with 403.
+   */
+  async updateEndUserIdentity(
+    security: operations.UpdateOrgEndUserIdentitySecurity,
+    request: operations.UpdateOrgEndUserIdentityRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateOrgEndUserIdentityResponseBody> {
+    return unwrapAsync(authOrgsUpdateEndUserIdentity(
       this,
       security,
       request,

@@ -25,7 +25,11 @@ class ClusterDefaultGuardrailsResponseTypedDict(TypedDict):
     guardrails: List[GuardrailConfigTypedDict]
     r"""Guardrails enforced on every enrolled organization"""
     built_in: bool
-    r"""True while the cluster runs the built-in default (switched on, with no rules) because no operator has saved one"""
+    r"""True while the cluster runs the built-in default (switched on) because no operator has saved one"""
+    built_in_guardrails: List[GuardrailConfigTypedDict]
+    r"""The built-in default's rules. They are enforced only while `built_in` is true: a saved cluster default replaces them completely, even when it is switched off or has no rules. Empty when the cluster is not configured with a model for them"""
+    enrolled_org_ids: Nullable[List[str]]
+    r"""Every organization enrolled in the cluster default, or null when the list could not be read. Organizations deleted since they enrolled stay listed"""
     settings_unreadable: bool
     r"""True when some saved cluster default rules cannot be read: only the rules shown here are enforced. Saving this state back drops the unreadable rules, so do not unless that is intended"""
     updated_by: Nullable[str]
@@ -43,7 +47,13 @@ class ClusterDefaultGuardrailsResponse(BaseModel):
     r"""Guardrails enforced on every enrolled organization"""
 
     built_in: bool
-    r"""True while the cluster runs the built-in default (switched on, with no rules) because no operator has saved one"""
+    r"""True while the cluster runs the built-in default (switched on) because no operator has saved one"""
+
+    built_in_guardrails: List[GuardrailConfig]
+    r"""The built-in default's rules. They are enforced only while `built_in` is true: a saved cluster default replaces them completely, even when it is switched off or has no rules. Empty when the cluster is not configured with a model for them"""
+
+    enrolled_org_ids: Nullable[List[str]]
+    r"""Every organization enrolled in the cluster default, or null when the list could not be read. Organizations deleted since they enrolled stay listed"""
 
     settings_unreadable: bool
     r"""True when some saved cluster default rules cannot be read: only the rules shown here are enforced. Saving this state back drops the unreadable rules, so do not unless that is intended"""

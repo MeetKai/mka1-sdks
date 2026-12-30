@@ -14,8 +14,12 @@ type ClusterDefaultGuardrailsResponse struct {
 	Enabled bool `json:"enabled"`
 	// Guardrails enforced on every enrolled organization
 	Guardrails []GuardrailConfig `json:"guardrails"`
-	// True while the cluster runs the built-in default (switched on, with no rules) because no operator has saved one
+	// True while the cluster runs the built-in default (switched on) because no operator has saved one
 	BuiltIn bool `json:"built_in"`
+	// The built-in default's rules. They are enforced only while `built_in` is true: a saved cluster default replaces them completely, even when it is switched off or has no rules. Empty when the cluster is not configured with a model for them
+	BuiltInGuardrails []GuardrailConfig `json:"built_in_guardrails"`
+	// Every organization enrolled in the cluster default, or null when the list could not be read. Organizations deleted since they enrolled stay listed
+	EnrolledOrgIds []string `json:"enrolled_org_ids"`
 	// True when some saved cluster default rules cannot be read: only the rules shown here are enforced. Saving this state back drops the unreadable rules, so do not unless that is intended
 	SettingsUnreadable bool `json:"settings_unreadable"`
 	// User who last changed the cluster default; null while the built-in default applies
@@ -58,6 +62,20 @@ func (c *ClusterDefaultGuardrailsResponse) GetBuiltIn() bool {
 		return false
 	}
 	return c.BuiltIn
+}
+
+func (c *ClusterDefaultGuardrailsResponse) GetBuiltInGuardrails() []GuardrailConfig {
+	if c == nil {
+		return []GuardrailConfig{}
+	}
+	return c.BuiltInGuardrails
+}
+
+func (c *ClusterDefaultGuardrailsResponse) GetEnrolledOrgIds() []string {
+	if c == nil {
+		return nil
+	}
+	return c.EnrolledOrgIds
 }
 
 func (c *ClusterDefaultGuardrailsResponse) GetSettingsUnreadable() bool {

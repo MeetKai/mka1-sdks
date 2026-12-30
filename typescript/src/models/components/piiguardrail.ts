@@ -27,14 +27,14 @@ import {
 } from "./piiconfig.js";
 
 /**
- * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
+ * When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text
  */
 export const PiiGuardrailOutputTiming = {
   Final: "final",
   Streaming: "streaming",
 } as const;
 /**
- * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
+ * When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text
  */
 export type PiiGuardrailOutputTiming = ClosedEnum<
   typeof PiiGuardrailOutputTiming
@@ -51,7 +51,7 @@ export type PiiGuardrail = {
    */
   checkOutput?: boolean | undefined;
   /**
-   * When this rule checks model output: final (default) checks the finished text once, after it has streamed; streaming holds text until every streaming rule clears it. Final rules do not delay those releases, and later checks cannot retract earlier text
+   * When this rule checks model output: streaming (default) holds text until every streaming rule clears it; final checks the finished text once, after it has streamed. A rule that checks output and is saved without a timing is saved as streaming; rules saved before that default are returned as final and stay final. Final rules do not delay those releases, and later checks cannot retract earlier text
    */
   outputTiming?: PiiGuardrailOutputTiming | undefined;
   /**
@@ -59,7 +59,7 @@ export type PiiGuardrail = {
    */
   outputWindow?: OutputWindow | undefined;
   /**
-   * Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; only what the user sends for prompt_injection and leakage, whose keyword patterns match ordinary instructions, replies and documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only.
+   * Request sources this guardrail checks before they reach the model. Omit to use the mode's default: every source for classifier; every source except system for ban_words, since instructions often name the terms they forbid; what the user sends, tool results and retrieved documents for prompt_injection; only what the user sends for leakage. By default prompt_injection checks tool results and documents for explicit injection phrases only; list tool or retrieval to run its broader keyword patterns on them too, which also match ordinary documents. An empty list checks no input, so the rule only checks output when check_output is set. Rules saved before this field existed were set to user messages only.
    */
   inputSources?: Array<GuardrailInputSource> | undefined;
   /**

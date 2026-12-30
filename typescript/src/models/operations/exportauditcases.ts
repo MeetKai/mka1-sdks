@@ -13,25 +13,29 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * json returns a JSON array of rows; csv returns a header row and one line per row.
  */
-export const Format = {
+export const ExportAuditCasesQueryParamFormat = {
   Json: "json",
   Csv: "csv",
 } as const;
 /**
  * json returns a JSON array of rows; csv returns a header row and one line per row.
  */
-export type Format = ClosedEnum<typeof Format>;
+export type ExportAuditCasesQueryParamFormat = ClosedEnum<
+  typeof ExportAuditCasesQueryParamFormat
+>;
 
 /**
  * Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
  */
-export const QueryParamScope = {
+export const ExportAuditCasesQueryParamScope = {
   Cluster: "cluster",
 } as const;
 /**
  * Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
  */
-export type QueryParamScope = ClosedEnum<typeof QueryParamScope>;
+export type ExportAuditCasesQueryParamScope = ClosedEnum<
+  typeof ExportAuditCasesQueryParamScope
+>;
 
 /**
  * Sort by creation time.
@@ -63,7 +67,7 @@ export type ExportAuditCasesRequest = {
   /**
    * json returns a JSON array of rows; csv returns a header row and one line per row.
    */
-  format?: Format | undefined;
+  format?: ExportAuditCasesQueryParamFormat | undefined;
   /**
    * Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
    */
@@ -71,7 +75,7 @@ export type ExportAuditCasesRequest = {
   /**
    * Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
    */
-  scope?: QueryParamScope | undefined;
+  scope?: ExportAuditCasesQueryParamScope | undefined;
   /**
    * Only records at or after this time.
    */
@@ -140,20 +144,26 @@ export type ExportAuditCasesResponse = {
 };
 
 /** @internal */
-export const Format$inboundSchema: z.ZodNativeEnum<typeof Format> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Format));
+export const ExportAuditCasesQueryParamFormat$inboundSchema: z.ZodNativeEnum<
+  typeof ExportAuditCasesQueryParamFormat
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ExportAuditCasesQueryParamFormat)
+);
 /** @internal */
-export const Format$outboundSchema: z.ZodNativeEnum<typeof Format> =
-  Format$inboundSchema;
+export const ExportAuditCasesQueryParamFormat$outboundSchema: z.ZodNativeEnum<
+  typeof ExportAuditCasesQueryParamFormat
+> = ExportAuditCasesQueryParamFormat$inboundSchema;
 
 /** @internal */
-export const QueryParamScope$inboundSchema: z.ZodNativeEnum<
-  typeof QueryParamScope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamScope));
+export const ExportAuditCasesQueryParamScope$inboundSchema: z.ZodNativeEnum<
+  typeof ExportAuditCasesQueryParamScope
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ExportAuditCasesQueryParamScope)
+);
 /** @internal */
-export const QueryParamScope$outboundSchema: z.ZodNativeEnum<
-  typeof QueryParamScope
-> = QueryParamScope$inboundSchema;
+export const ExportAuditCasesQueryParamScope$outboundSchema: z.ZodNativeEnum<
+  typeof ExportAuditCasesQueryParamScope
+> = ExportAuditCasesQueryParamScope$inboundSchema;
 
 /** @internal */
 export const ExportAuditCasesQueryParamOrder$inboundSchema: z.ZodNativeEnum<
@@ -182,9 +192,9 @@ export const ExportAuditCasesRequest$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    format: Format$inboundSchema.default("json"),
+    format: ExportAuditCasesQueryParamFormat$inboundSchema.default("json"),
     orgId: z.string().optional(),
-    scope: QueryParamScope$inboundSchema.optional(),
+    scope: ExportAuditCasesQueryParamScope$inboundSchema.optional(),
     dateFrom: z.string().datetime({ offset: true }).transform(v => new Date(v))
       .optional(),
     dateTo: z.string().datetime({ offset: true }).transform(v => new Date(v))
@@ -233,9 +243,9 @@ export const ExportAuditCasesRequest$outboundSchema: z.ZodType<
   ExportAuditCasesRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    format: Format$outboundSchema.default("json"),
+    format: ExportAuditCasesQueryParamFormat$outboundSchema.default("json"),
     orgId: z.string().optional(),
-    scope: QueryParamScope$outboundSchema.optional(),
+    scope: ExportAuditCasesQueryParamScope$outboundSchema.optional(),
     dateFrom: z.date().transform(v => v.toISOString()).optional(),
     dateTo: z.date().transform(v => v.toISOString()).optional(),
     order: ExportAuditCasesQueryParamOrder$outboundSchema.default("newest"),

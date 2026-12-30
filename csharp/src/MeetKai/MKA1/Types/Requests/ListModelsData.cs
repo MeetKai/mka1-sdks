@@ -30,7 +30,7 @@ namespace MeetKai.MKA1.Types.Requests
         public string OwnedBy { get; set; } = default!;
 
         [JsonProperty("model_type")]
-        public ListModelsModelType ModelType { get; set; } = default!;
+        public DataModelType ModelType { get; set; } = default!;
 
         /// <summary>
         /// Modalities this model accepts as input, mirroring the registry's `capabilities.modalities.input` (e.g. `["text", "image"]`). Clients use it to decide whether an attachment — an image, audio clip, or video — can be sent to this model at all.

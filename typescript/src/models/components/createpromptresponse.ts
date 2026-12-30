@@ -7,6 +7,12 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  ConfigVersionActor,
+  ConfigVersionActor$inboundSchema,
+  ConfigVersionActor$Outbound,
+  ConfigVersionActor$outboundSchema,
+} from "./configversionactor.js";
 
 /**
  * The initial version created with this prompt
@@ -32,6 +38,10 @@ export type Version = {
    * The prompt template text with {{variable}} placeholders
    */
   template: string;
+  /**
+   * Who created this version. Null for older versions or versions owned by another organization.
+   */
+  createdBy: ConfigVersionActor | null;
   /**
    * Timestamp when this version was created
    */
@@ -90,12 +100,14 @@ export const Version$inboundSchema: z.ZodType<Version, z.ZodTypeDef, unknown> =
       version: z.number().int(),
       object: z.literal("prompt.version"),
       template: z.string(),
+      created_by: z.nullable(ConfigVersionActor$inboundSchema),
       created_at: z.string().datetime({ offset: true }).transform(v =>
         new Date(v)
       ),
     }).transform((v) => {
       return remap$(v, {
         "prompt_id": "promptId",
+        "created_by": "createdBy",
         "created_at": "createdAt",
       });
     })
@@ -107,6 +119,7 @@ export type Version$Outbound = {
   version: number;
   object: "prompt.version";
   template: string;
+  created_by: ConfigVersionActor$Outbound | null;
   created_at: string;
 };
 
@@ -122,10 +135,12 @@ export const Version$outboundSchema: z.ZodType<
     version: z.number().int(),
     object: z.literal("prompt.version"),
     template: z.string(),
+    createdBy: z.nullable(ConfigVersionActor$outboundSchema),
     createdAt: z.date().transform(v => v.toISOString()),
   }).transform((v) => {
     return remap$(v, {
       promptId: "prompt_id",
+      createdBy: "created_by",
       createdAt: "created_at",
     });
   })

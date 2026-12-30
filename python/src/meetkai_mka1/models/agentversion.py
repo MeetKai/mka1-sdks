@@ -15,16 +15,62 @@ from meetkai_mka1.types import (
     BaseModel,
     Nullable,
     UNSET_SENTINEL,
+    UnrecognizedStr,
     current_exclude_none,
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Any, Dict, List, Literal
+from typing import Any, Dict, List, Literal, Union
 from typing_extensions import TypedDict
 
 
 AgentVersionObject = Literal["agent.version",]
+
+
+AgentVersionType = Union[
+    Literal[
+        "user",
+        "service-account",
+        "system",
+    ],
+    UnrecognizedStr,
+]
+
+
+class AgentVersionCreatedByTypedDict(TypedDict):
+    type: AgentVersionType
+    id: Nullable[str]
+    api_key_id: Nullable[str]
+
+
+class AgentVersionCreatedBy(BaseModel):
+    type: AgentVersionType
+
+    id: Nullable[str]
+
+    api_key_id: Nullable[str]
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
 
 
 class AgentVersionTypedDict(TypedDict):
@@ -34,6 +80,7 @@ class AgentVersionTypedDict(TypedDict):
     version: int
     is_current: bool
     r"""True when this version matches the agent's current configuration."""
+    created_by: Nullable[AgentVersionCreatedByTypedDict]
     restored_from_version: Nullable[int]
     r"""When this version was produced by a rollback, the version it was restored from."""
     name: str
@@ -63,6 +110,8 @@ class AgentVersion(BaseModel):
 
     is_current: bool
     r"""True when this version matches the agent's current configuration."""
+
+    created_by: Nullable[AgentVersionCreatedBy]
 
     restored_from_version: Nullable[int]
     r"""When this version was produced by a rollback, the version it was restored from."""

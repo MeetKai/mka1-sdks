@@ -33,10 +33,22 @@ namespace MeetKai.MKA1.Types.Components
         public List<GuardrailConfig> Guardrails { get; set; } = default!;
 
         /// <summary>
-        /// True while the cluster runs the built-in default (switched on, with no rules) because no operator has saved one.
+        /// True while the cluster runs the built-in default (switched on) because no operator has saved one.
         /// </summary>
         [JsonProperty("built_in")]
         public bool BuiltIn { get; set; } = default!;
+
+        /// <summary>
+        /// The built-in default's rules. They are enforced only while `built_in` is true: a saved cluster default replaces them completely, even when it is switched off or has no rules. Empty when the cluster is not configured with a model for them.
+        /// </summary>
+        [JsonProperty("built_in_guardrails")]
+        public List<GuardrailConfig> BuiltInGuardrails { get; set; } = default!;
+
+        /// <summary>
+        /// Every organization enrolled in the cluster default, or null when the list could not be read. Organizations deleted since they enrolled stay listed.
+        /// </summary>
+        [JsonProperty("enrolled_org_ids", NullValueHandling = NullValueHandling.Include)]
+        public List<string>? EnrolledOrgIds { get; set; }
 
         /// <summary>
         /// True when some saved cluster default rules cannot be read: only the rules shown here are enforced. Saving this state back drops the unreadable rules, so do not unless that is intended.

@@ -112,6 +112,8 @@ type ListEvalSuiteVersionsData struct {
 	DatasetFileIds []string                      `json:"dataset_file_ids"`
 	Metadata       map[string]string             `json:"metadata"`
 	CreatedAt      int64                         `json:"created_at"`
+	// Who created this version. Null for older versions or versions owned by another organization.
+	CreatedBy *components.ConfigVersionActor `json:"created_by"`
 }
 
 func (l ListEvalSuiteVersionsData) MarshalJSON() ([]byte, error) {
@@ -176,6 +178,13 @@ func (l *ListEvalSuiteVersionsData) GetCreatedAt() int64 {
 		return 0
 	}
 	return l.CreatedAt
+}
+
+func (l *ListEvalSuiteVersionsData) GetCreatedBy() *components.ConfigVersionActor {
+	if l == nil {
+		return nil
+	}
+	return l.CreatedBy
 }
 
 // ListEvalSuiteVersionsResponseBody - OK

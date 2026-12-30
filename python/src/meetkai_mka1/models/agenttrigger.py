@@ -51,7 +51,7 @@ class AgentTriggerTypedDict(TypedDict):
     last_run_at: Nullable[datetime]
     last_run_id: Nullable[str]
     last_run_status: Nullable[str]
-    r"""Outcome of the most recent accepted delivery: the started run's status (updated when the run finishes), skipped when no run was started (the agent was at its concurrent run limit), or failed when the run could not be started. A delivery that started no run clears last_run_id. Null before the first delivery."""
+    r"""Outcome of the most recent accepted delivery: the started run's status (updated when the run finishes), blocked when a guardrail blocked that run (the run itself has status completed), skipped when no run was started (the agent was at its concurrent run limit), or failed when the run could not be started. A delivery that started no run clears last_run_id. Null before the first delivery."""
     last_error: Nullable[str]
     r"""Error message from the most recent accepted delivery, or null when it started a run without error."""
     run_count: int
@@ -97,7 +97,7 @@ class AgentTrigger(BaseModel):
     last_run_id: Nullable[str]
 
     last_run_status: Nullable[str]
-    r"""Outcome of the most recent accepted delivery: the started run's status (updated when the run finishes), skipped when no run was started (the agent was at its concurrent run limit), or failed when the run could not be started. A delivery that started no run clears last_run_id. Null before the first delivery."""
+    r"""Outcome of the most recent accepted delivery: the started run's status (updated when the run finishes), blocked when a guardrail blocked that run (the run itself has status completed), skipped when no run was started (the agent was at its concurrent run limit), or failed when the run could not be started. A delivery that started no run clears last_run_id. Null before the first delivery."""
 
     last_error: Nullable[str]
     r"""Error message from the most recent accepted delivery, or null when it started a run without error."""

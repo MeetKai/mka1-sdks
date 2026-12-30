@@ -10,12 +10,13 @@ import (
 )
 
 type UpdateServiceAccountAPIKeyRequestBody struct {
-	Scopes              []string                                     `json:"scopes"`
-	Name                *string                                      `json:"name,omitzero"`
-	RateLimitEnabled    *bool                                        `json:"rateLimitEnabled,omitzero"`
-	RateLimitTimeWindow *float64                                     `json:"rateLimitTimeWindow,omitzero"`
-	RateLimitMax        *float64                                     `json:"rateLimitMax,omitzero"`
-	ExpiresAt           optionalnullable.OptionalNullable[time.Time] `json:"expiresAt,omitzero"`
+	Scopes                 []string                                     `json:"scopes"`
+	Name                   *string                                      `json:"name,omitzero"`
+	RateLimitEnabled       *bool                                        `json:"rateLimitEnabled,omitzero"`
+	RateLimitTimeWindow    *float64                                     `json:"rateLimitTimeWindow,omitzero"`
+	RateLimitMax           *float64                                     `json:"rateLimitMax,omitzero"`
+	RefuseOnBehalfOfHeader *bool                                        `json:"refuseOnBehalfOfHeader,omitzero"`
+	ExpiresAt              optionalnullable.OptionalNullable[time.Time] `json:"expiresAt,omitzero"`
 }
 
 func (u UpdateServiceAccountAPIKeyRequestBody) MarshalJSON() ([]byte, error) {
@@ -62,6 +63,13 @@ func (u *UpdateServiceAccountAPIKeyRequestBody) GetRateLimitMax() *float64 {
 		return nil
 	}
 	return u.RateLimitMax
+}
+
+func (u *UpdateServiceAccountAPIKeyRequestBody) GetRefuseOnBehalfOfHeader() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.RefuseOnBehalfOfHeader
 }
 
 func (u *UpdateServiceAccountAPIKeyRequestBody) GetExpiresAt() optionalnullable.OptionalNullable[time.Time] {

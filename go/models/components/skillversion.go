@@ -12,6 +12,8 @@ type SkillVersion struct {
 	ID string `json:"id"`
 	// Unix timestamp when the version was created
 	CreatedAt int64 `json:"created_at"`
+	// Who created this version. Null for older versions or versions owned by another organization.
+	CreatedBy *ConfigVersionActor `json:"created_by"`
 	// Description of the skill version
 	Description string `json:"description"`
 	// Name of the skill version
@@ -47,6 +49,13 @@ func (s *SkillVersion) GetCreatedAt() int64 {
 		return 0
 	}
 	return s.CreatedAt
+}
+
+func (s *SkillVersion) GetCreatedBy() *ConfigVersionActor {
+	if s == nil {
+		return nil
+	}
+	return s.CreatedBy
 }
 
 func (s *SkillVersion) GetDescription() string {

@@ -276,6 +276,9 @@ export class ServiceAccounts extends ClientSDK {
 
   /**
    * Update a service-account API key
+   *
+   * @remarks
+   * Update a service-account key's scopes (and optionally its name, rate limit, expiry or `refuseOnBehalfOfHeader`). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`.
    */
   async updateApiKey(
     request: operations.UpdateServiceAccountApiKeyRequest,

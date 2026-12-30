@@ -13,7 +13,7 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
  */
 export type PromptInjectionConfig = {
   /**
-   * Detection threshold (0-1)
+   * Has no effect: the check looks for fixed phrases, which either match or do not
    */
   threshold?: number | undefined;
   /**

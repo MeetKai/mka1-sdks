@@ -10,20 +10,22 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import * as components from "../components/index.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export const QueryParamFormat = {
+export const ExportAuditCaseQueryParamFormat = {
   Json: "json",
   Csv: "csv",
   Ndjson: "ndjson",
   Html: "html",
 } as const;
-export type QueryParamFormat = ClosedEnum<typeof QueryParamFormat>;
+export type ExportAuditCaseQueryParamFormat = ClosedEnum<
+  typeof ExportAuditCaseQueryParamFormat
+>;
 
 export type ExportAuditCaseRequest = {
   /**
    * The response id of the case.
    */
   responseId: string;
-  format?: QueryParamFormat | undefined;
+  format?: ExportAuditCaseQueryParamFormat | undefined;
   /**
    * Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
    */
@@ -41,13 +43,15 @@ export type ExportAuditCaseResponse =
   | string;
 
 /** @internal */
-export const QueryParamFormat$inboundSchema: z.ZodNativeEnum<
-  typeof QueryParamFormat
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamFormat));
+export const ExportAuditCaseQueryParamFormat$inboundSchema: z.ZodNativeEnum<
+  typeof ExportAuditCaseQueryParamFormat
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ExportAuditCaseQueryParamFormat)
+);
 /** @internal */
-export const QueryParamFormat$outboundSchema: z.ZodNativeEnum<
-  typeof QueryParamFormat
-> = QueryParamFormat$inboundSchema;
+export const ExportAuditCaseQueryParamFormat$outboundSchema: z.ZodNativeEnum<
+  typeof ExportAuditCaseQueryParamFormat
+> = ExportAuditCaseQueryParamFormat$inboundSchema;
 
 /** @internal */
 export const ExportAuditCaseRequest$inboundSchema: z.ZodType<
@@ -57,7 +61,7 @@ export const ExportAuditCaseRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     response_id: z.string(),
-    format: QueryParamFormat$inboundSchema.default("json"),
+    format: ExportAuditCaseQueryParamFormat$inboundSchema.default("json"),
     orgId: z.string().optional(),
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
@@ -83,7 +87,7 @@ export const ExportAuditCaseRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     responseId: z.string(),
-    format: QueryParamFormat$outboundSchema.default("json"),
+    format: ExportAuditCaseQueryParamFormat$outboundSchema.default("json"),
     orgId: z.string().optional(),
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {

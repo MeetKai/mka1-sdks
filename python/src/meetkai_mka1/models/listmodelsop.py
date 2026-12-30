@@ -13,7 +13,12 @@ from meetkai_mka1.types import (
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
-from meetkai_mka1.utils import FieldMetadata, HeaderMetadata, validate_const
+from meetkai_mka1.utils import (
+    FieldMetadata,
+    HeaderMetadata,
+    QueryParamMetadata,
+    validate_const,
+)
 import pydantic
 from pydantic import model_serializer
 from pydantic.functional_validators import AfterValidator
@@ -21,12 +26,96 @@ from typing import Any, Dict, List, Literal, Optional, Union
 from typing_extensions import Annotated, NotRequired, TypedDict
 
 
+QueryParamModelType = Literal[
+    "llm",
+    "embeddings",
+    "images",
+    "speech_to_text",
+    "text_to_speech",
+    "rerank",
+]
+r"""Only return models of this type."""
+
+
+ListModelsQueryParamStatus = Literal[
+    "active",
+    "deprecated",
+    "retired",
+]
+r"""Filter by model lifecycle status."""
+
+
+SortBy = Literal[
+    "id",
+    "created",
+    "release_date",
+]
+r"""Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending."""
+
+
+ListModelsOrder = Literal[
+    "asc",
+    "desc",
+]
+r"""Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID."""
+
+
 class ListModelsRequestTypedDict(TypedDict):
+    search: NotRequired[str]
+    developer: NotRequired[str]
+    model_type: NotRequired[QueryParamModelType]
+    r"""Only return models of this type."""
+    status: NotRequired[ListModelsQueryParamStatus]
+    r"""Filter by model lifecycle status."""
+    sort_by: NotRequired[SortBy]
+    r"""Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending."""
+    order: NotRequired[ListModelsOrder]
+    r"""Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID."""
+    limit: NotRequired[int]
     x_on_behalf_of: NotRequired[str]
     r"""Optional external end-user identifier forwarded by the API gateway."""
 
 
 class ListModelsRequest(BaseModel):
+    search: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
+    developer: Annotated[
+        Optional[str],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
+    model_type: Annotated[
+        Optional[QueryParamModelType],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Only return models of this type."""
+
+    status: Annotated[
+        Optional[ListModelsQueryParamStatus],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Filter by model lifecycle status."""
+
+    sort_by: Annotated[
+        Optional[SortBy],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending."""
+
+    order: Annotated[
+        Optional[ListModelsOrder],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+    r"""Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID."""
+
+    limit: Annotated[
+        Optional[int],
+        FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
+    ] = None
+
     x_on_behalf_of: Annotated[
         Optional[str],
         pydantic.Field(alias="X-On-Behalf-Of"),
@@ -39,7 +128,18 @@ class ListModelsRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["X-On-Behalf-Of"])
+        optional_fields = set(
+            [
+                "search",
+                "developer",
+                "model_type",
+                "status",
+                "sort_by",
+                "order",
+                "limit",
+                "X-On-Behalf-Of",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -58,7 +158,7 @@ class ListModelsRequest(BaseModel):
         return m
 
 
-ListModelsModelType = Union[
+DataModelType = Union[
     Literal[
         "llm",
         "embeddings",
@@ -165,7 +265,7 @@ class ListModelsTts(BaseModel):
     voices: List[ListModelsVoice]
 
 
-ListModelsStatus = Union[
+ListModelsLifecycleStatus = Union[
     Literal[
         "active",
         "deprecated",
@@ -179,7 +279,7 @@ r"""`active`, `deprecated` (still served, retirement announced or pending) or `r
 class ListModelsLifecycleTypedDict(TypedDict):
     r"""Where the model is in its life. `status` is `active` unless the registry says otherwise; a deprecated or retired model carries the dates and, when one is named, the registry id of its `successor`. MKA1 announces a retirement at least 90 days before `retires_at`. Informational: a retired model is not yet refused by the gateway."""
 
-    status: ListModelsStatus
+    status: ListModelsLifecycleStatus
     r"""`active`, `deprecated` (still served, retirement announced or pending) or `retired` (the retirement date has passed). Informational in this version: the gateway does not yet refuse a retired model."""
     deprecated_at: Nullable[date]
     r"""The day the deprecation took effect (YYYY-MM-DD). Null while active or unrecorded."""
@@ -192,7 +292,7 @@ class ListModelsLifecycleTypedDict(TypedDict):
 class ListModelsLifecycle(BaseModel):
     r"""Where the model is in its life. `status` is `active` unless the registry says otherwise; a deprecated or retired model carries the dates and, when one is named, the registry id of its `successor`. MKA1 announces a retirement at least 90 days before `retires_at`. Informational: a retired model is not yet refused by the gateway."""
 
-    status: ListModelsStatus
+    status: ListModelsLifecycleStatus
     r"""`active`, `deprecated` (still served, retirement announced or pending) or `retired` (the retirement date has passed). Informational in this version: the gateway does not yet refuse a retired model."""
 
     deprecated_at: Nullable[date]
@@ -295,7 +395,7 @@ class ListModelsDataTypedDict(TypedDict):
     id: str
     created: int
     owned_by: str
-    model_type: ListModelsModelType
+    model_type: DataModelType
     input_modalities: List[str]
     r"""Modalities this model accepts as input, mirroring the registry's `capabilities.modalities.input` (e.g. `[\"text\", \"image\"]`). Clients use it to decide whether an attachment — an image, audio clip, or video — can be sent to this model at all."""
     output_modalities: List[str]
@@ -350,7 +450,7 @@ class ListModelsData(BaseModel):
 
     owned_by: str
 
-    model_type: ListModelsModelType
+    model_type: DataModelType
 
     input_modalities: List[str]
     r"""Modalities this model accepts as input, mirroring the registry's `capabilities.modalities.input` (e.g. `[\"text\", \"image\"]`). Clients use it to decide whether an attachment — an image, audio clip, or video — can be sent to this model at all."""

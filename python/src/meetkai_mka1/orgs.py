@@ -8351,6 +8351,590 @@ class Orgs(BaseSDK):
 
         raise errors.SDKDefaultError("Unexpected response received", http_res)
 
+    def get_end_user_identity(
+        self,
+        *,
+        security: Union[
+            models.GetOrgEndUserIdentitySecurity,
+            models.GetOrgEndUserIdentitySecurityTypedDict,
+        ],
+        org_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetOrgEndUserIdentityResponse:
+        r"""Get an org's end-user identity setting
+
+        Whether the gateway refuses end users that callers name in the `X-On-Behalf-Of` header. Off by default.
+
+        :param security:
+        :param org_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetOrgEndUserIdentityRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/end-user-identity",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.GetOrgEndUserIdentitySecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getOrgEndUserIdentity",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.GetOrgEndUserIdentityResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityBadRequestErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityUnauthorizedErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityForbiddenErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityNotFoundErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityConflictErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityGoneErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityTooManyRequestsErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_end_user_identity_async(
+        self,
+        *,
+        security: Union[
+            models.GetOrgEndUserIdentitySecurity,
+            models.GetOrgEndUserIdentitySecurityTypedDict,
+        ],
+        org_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.GetOrgEndUserIdentityResponse:
+        r"""Get an org's end-user identity setting
+
+        Whether the gateway refuses end users that callers name in the `X-On-Behalf-Of` header. Off by default.
+
+        :param security:
+        :param org_id:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetOrgEndUserIdentityRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/authentication/orgs/{orgId}/end-user-identity",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.GetOrgEndUserIdentitySecurity
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getOrgEndUserIdentity",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.GetOrgEndUserIdentityResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityBadRequestErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityBadRequestError(response_data, http_res)
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityUnauthorizedErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityUnauthorizedError(response_data, http_res)
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityForbiddenErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityNotFoundErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityConflictErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityGoneErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.GetOrgEndUserIdentityTooManyRequestsErrorData, http_res
+            )
+            raise errors.GetOrgEndUserIdentityTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_end_user_identity(
+        self,
+        *,
+        security: Union[
+            models.UpdateOrgEndUserIdentitySecurity,
+            models.UpdateOrgEndUserIdentitySecurityTypedDict,
+        ],
+        org_id: str,
+        refuse_on_behalf_of_header: bool,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateOrgEndUserIdentityResponse:
+        r"""Set an org's end-user identity setting (org owner/admin, browser session)
+
+        With `refuseOnBehalfOfHeader` on, an API-key request that carries `X-On-Behalf-Of` gets 403 `end_user_header_refused`, and only a signed short-lived token can name an end user. A change applies within about two minutes. A request carrying an Authorization header is refused with 403.
+
+        :param security:
+        :param org_id:
+        :param refuse_on_behalf_of_header:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateOrgEndUserIdentityRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.UpdateOrgEndUserIdentityRequestBody(
+                refuse_on_behalf_of_header=refuse_on_behalf_of_header,
+            ),
+        )
+
+        req = self._build_request(
+            method="PUT",
+            path="/api/v1/authentication/orgs/{orgId}/end-user-identity",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.UpdateOrgEndUserIdentitySecurity
+            ),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.UpdateOrgEndUserIdentityRequestBody,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateOrgEndUserIdentity",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.UpdateOrgEndUserIdentityResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityBadRequestErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityUnauthorizedErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityForbiddenErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityNotFoundErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityConflictErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityGoneErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityTooManyRequestsErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_end_user_identity_async(
+        self,
+        *,
+        security: Union[
+            models.UpdateOrgEndUserIdentitySecurity,
+            models.UpdateOrgEndUserIdentitySecurityTypedDict,
+        ],
+        org_id: str,
+        refuse_on_behalf_of_header: bool,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UpdateOrgEndUserIdentityResponse:
+        r"""Set an org's end-user identity setting (org owner/admin, browser session)
+
+        With `refuseOnBehalfOfHeader` on, an API-key request that carries `X-On-Behalf-Of` gets 403 `end_user_header_refused`, and only a signed short-lived token can name an end user. A change applies within about two minutes. A request carrying an Authorization header is refused with 403.
+
+        :param security:
+        :param org_id:
+        :param refuse_on_behalf_of_header:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateOrgEndUserIdentityRequest(
+            org_id=org_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.UpdateOrgEndUserIdentityRequestBody(
+                refuse_on_behalf_of_header=refuse_on_behalf_of_header,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PUT",
+            path="/api/v1/authentication/orgs/{orgId}/end-user-identity",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=utils.get_pydantic_model(
+                security, models.UpdateOrgEndUserIdentitySecurity
+            ),
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body,
+                False,
+                False,
+                "json",
+                models.UpdateOrgEndUserIdentityRequestBody,
+            ),
+            allow_empty_value=None,
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateOrgEndUserIdentity",
+                oauth2_scopes=None,
+                security_source=security,
+                tags=["Organization"],
+                extensions=None,
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.UpdateOrgEndUserIdentityResponse, http_res
+            )
+        if utils.match_response(http_res, "400", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityBadRequestErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityBadRequestError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "401", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityUnauthorizedErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityUnauthorizedError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "403", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityForbiddenErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityForbiddenError(response_data, http_res)
+        if utils.match_response(http_res, "404", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityNotFoundErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityNotFoundError(response_data, http_res)
+        if utils.match_response(http_res, "409", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityConflictErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityConflictError(response_data, http_res)
+        if utils.match_response(http_res, "410", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityGoneErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityGoneError(response_data, http_res)
+        if utils.match_response(http_res, "429", "application/json"):
+            response_data = unmarshal_json_response(
+                errors.UpdateOrgEndUserIdentityTooManyRequestsErrorData, http_res
+            )
+            raise errors.UpdateOrgEndUserIdentityTooManyRequestsError(
+                response_data, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def get_serviced_by(
         self,
         *,

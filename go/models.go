@@ -32,14 +32,10 @@ func newModels(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hoo
 }
 
 // List available models
-// Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
+// Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
-func (s *Models) List(ctx context.Context, xOnBehalfOf *string, opts ...operations.Option) (*operations.ListModelsResponse, error) {
-	request := operations.ListModelsRequest{
-		XOnBehalfOf: xOnBehalfOf,
-	}
-
+func (s *Models) List(ctx context.Context, request operations.ListModelsRequest, opts ...operations.Option) (*operations.ListModelsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -92,6 +88,10 @@ func (s *Models) List(ctx context.Context, xOnBehalfOf *string, opts ...operatio
 	req.Header.Set("User-Agent", s.sdkConfiguration.UserAgent)
 
 	utils.PopulateHeaders(ctx, req, request, nil)
+
+	if err := utils.PopulateQueryParams(ctx, req, request, nil, nil); err != nil {
+		return nil, fmt.Errorf("error populating query params: %w", err)
+	}
 
 	if err := utils.PopulateSecurity(ctx, req, s.sdkConfiguration.Security, "BearerAuth"); err != nil {
 		return nil, err

@@ -10,7 +10,6 @@
 namespace MeetKai.MKA1.Types.Requests
 {
     using MeetKai.MKA1.Types.Components;
-    using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
     using System.Collections.Generic;
@@ -23,7 +22,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// <summary>
         /// The export file.
         /// </summary>
-        public List<DownloadAuditExportResponseBody>? ResponseBodies { get; set; }
+        public List<Dictionary<string, object>>? Maps { get; set; }
 
         /// <summary>
         /// The export file.

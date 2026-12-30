@@ -66,10 +66,14 @@ import { tool$agentsListAgents } from "./tools/agentsListAgents.js";
 import { tool$agentsListAgentSecrets } from "./tools/agentsListAgentSecrets.js";
 import { tool$agentsListFunctionToolPermissions } from "./tools/agentsListFunctionToolPermissions.js";
 import { tool$agentsListFunctionTools } from "./tools/agentsListFunctionTools.js";
+import { tool$agentsListFunctionToolVersions } from "./tools/agentsListFunctionToolVersions.js";
 import { tool$agentsListOpenApiToolSetPermissions } from "./tools/agentsListOpenApiToolSetPermissions.js";
 import { tool$agentsListOpenApiToolSets } from "./tools/agentsListOpenApiToolSets.js";
+import { tool$agentsListOpenApiToolSetVersions } from "./tools/agentsListOpenApiToolSetVersions.js";
 import { tool$agentsReimportOpenApiToolSet } from "./tools/agentsReimportOpenApiToolSet.js";
 import { tool$agentsRestoreAgent } from "./tools/agentsRestoreAgent.js";
+import { tool$agentsRestoreFunctionToolVersion } from "./tools/agentsRestoreFunctionToolVersion.js";
+import { tool$agentsRestoreOpenApiToolSetVersion } from "./tools/agentsRestoreOpenApiToolSetVersion.js";
 import { tool$agentsUpdateAgent } from "./tools/agentsUpdateAgent.js";
 import { tool$agentsUpdateAgentSecret } from "./tools/agentsUpdateAgentSecret.js";
 import { tool$agentsUpdateFunctionTool } from "./tools/agentsUpdateFunctionTool.js";
@@ -95,14 +99,24 @@ import { tool$analyticsProjectsList } from "./tools/analyticsProjectsList.js";
 import { tool$analyticsProjectsUpdate } from "./tools/analyticsProjectsUpdate.js";
 import { tool$analyticsQuery } from "./tools/analyticsQuery.js";
 import { tool$analyticsVisitorsSearch } from "./tools/analyticsVisitorsSearch.js";
+import { tool$auditCreateStream } from "./tools/auditCreateStream.js";
+import { tool$auditDeleteStream } from "./tools/auditDeleteStream.js";
 import { tool$auditDownloadExport } from "./tools/auditDownloadExport.js";
 import { tool$auditExportCase } from "./tools/auditExportCase.js";
 import { tool$auditExportCases } from "./tools/auditExportCases.js";
+import { tool$auditExportChanges } from "./tools/auditExportChanges.js";
 import { tool$auditExportFinding } from "./tools/auditExportFinding.js";
 import { tool$auditExportFindings } from "./tools/auditExportFindings.js";
 import { tool$auditExportRequests } from "./tools/auditExportRequests.js";
+import { tool$auditExportSecurityEvents } from "./tools/auditExportSecurityEvents.js";
 import { tool$auditGetExport } from "./tools/auditGetExport.js";
+import { tool$auditGetStream } from "./tools/auditGetStream.js";
+import { tool$auditListChanges } from "./tools/auditListChanges.js";
+import { tool$auditListSecurityEvents } from "./tools/auditListSecurityEvents.js";
+import { tool$auditListStreams } from "./tools/auditListStreams.js";
 import { tool$auditMetricsInference } from "./tools/auditMetricsInference.js";
+import { tool$auditTestStream } from "./tools/auditTestStream.js";
+import { tool$auditUpdateStream } from "./tools/auditUpdateStream.js";
 import { tool$auditVerifyCaseLedger } from "./tools/auditVerifyCaseLedger.js";
 import { tool$authApiKeyGetJwtFromKey } from "./tools/authApiKeyGetJwtFromKey.js";
 import { tool$authApiKeysCreate } from "./tools/authApiKeysCreate.js";
@@ -702,7 +716,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.74.6",
+    version: "0.75.7",
   });
 
   const client = new SDKCore({
@@ -781,11 +795,15 @@ export function createMCPServer(deps: {
   tool(tool$usageSandbox);
   tool(tool$usageCosts);
   tool(tool$usageListRecords);
+  tool(tool$agentsListFunctionToolVersions);
+  tool(tool$agentsRestoreFunctionToolVersion);
   tool(tool$agentsListFunctionTools);
   tool(tool$agentsCreateFunctionTool);
   tool(tool$agentsGetFunctionTool);
   tool(tool$agentsUpdateFunctionTool);
   tool(tool$agentsDeleteFunctionTool);
+  tool(tool$agentsListOpenApiToolSetVersions);
+  tool(tool$agentsRestoreOpenApiToolSetVersion);
   tool(tool$agentsListOpenApiToolSets);
   tool(tool$agentsImportOpenApiToolSet);
   tool(tool$agentsGetOpenApiToolSet);
@@ -955,6 +973,16 @@ export function createMCPServer(deps: {
   tool(tool$flagsSetEnvironmentState);
   tool(tool$flagsUnarchive);
   tool(tool$statusGet);
+  tool(tool$auditListChanges);
+  tool(tool$auditExportChanges);
+  tool(tool$auditListSecurityEvents);
+  tool(tool$auditExportSecurityEvents);
+  tool(tool$auditListStreams);
+  tool(tool$auditCreateStream);
+  tool(tool$auditGetStream);
+  tool(tool$auditUpdateStream);
+  tool(tool$auditDeleteStream);
+  tool(tool$auditTestStream);
   tool(tool$auditExportCases);
   tool(tool$auditExportCase);
   tool(tool$auditVerifyCaseLedger);

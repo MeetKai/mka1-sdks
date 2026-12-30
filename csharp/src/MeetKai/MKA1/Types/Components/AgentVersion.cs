@@ -35,6 +35,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("is_current")]
         public bool IsCurrent { get; set; } = default!;
 
+        [JsonProperty("created_by", NullValueHandling = NullValueHandling.Include)]
+        public AgentVersionCreatedBy? CreatedBy { get; set; }
+
         /// <summary>
         /// When this version was produced by a rollback, the version it was restored from.
         /// </summary>

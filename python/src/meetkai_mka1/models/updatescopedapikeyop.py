@@ -27,6 +27,7 @@ class UpdateScopedAPIKeyRequestBodyTypedDict(TypedDict):
     rate_limit_enabled: NotRequired[bool]
     rate_limit_time_window: NotRequired[float]
     rate_limit_max: NotRequired[float]
+    refuse_on_behalf_of_header: NotRequired[bool]
     expires_at: NotRequired[Nullable[datetime]]
 
 
@@ -49,6 +50,10 @@ class UpdateScopedAPIKeyRequestBody(BaseModel):
         None
     )
 
+    refuse_on_behalf_of_header: Annotated[
+        Optional[bool], pydantic.Field(alias="refuseOnBehalfOfHeader")
+    ] = None
+
     expires_at: Annotated[
         OptionalNullable[datetime], pydantic.Field(alias="expiresAt")
     ] = UNSET
@@ -64,6 +69,7 @@ class UpdateScopedAPIKeyRequestBody(BaseModel):
                 "rateLimitEnabled",
                 "rateLimitTimeWindow",
                 "rateLimitMax",
+                "refuseOnBehalfOfHeader",
                 "expiresAt",
             ]
         )
@@ -164,6 +170,7 @@ class UpdateScopedAPIKeyResponseTypedDict(TypedDict):
     scopes: List[str]
     user_type: UpdateScopedAPIKeyUserType
     org_id: str
+    refuse_on_behalf_of_header: bool
     expires_at: Nullable[str]
 
 
@@ -177,6 +184,10 @@ class UpdateScopedAPIKeyResponse(BaseModel):
     user_type: Annotated[UpdateScopedAPIKeyUserType, pydantic.Field(alias="userType")]
 
     org_id: Annotated[str, pydantic.Field(alias="orgId")]
+
+    refuse_on_behalf_of_header: Annotated[
+        bool, pydantic.Field(alias="refuseOnBehalfOfHeader")
+    ]
 
     expires_at: Annotated[Nullable[str], pydantic.Field(alias="expiresAt")]
 

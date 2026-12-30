@@ -208,11 +208,15 @@ func main() {
 
 ### [Agents](docs/sdks/agents/README.md)
 
+* [ListFunctionToolVersions](docs/sdks/agents/README.md#listfunctiontoolversions) - List function tool versions
+* [RestoreFunctionToolVersion](docs/sdks/agents/README.md#restorefunctiontoolversion) - Restore a function tool version
 * [ListFunctionTools](docs/sdks/agents/README.md#listfunctiontools) - List reusable function tools
 * [CreateFunctionTool](docs/sdks/agents/README.md#createfunctiontool) - Create a reusable function tool
 * [GetFunctionTool](docs/sdks/agents/README.md#getfunctiontool) - Get a reusable function tool
 * [UpdateFunctionTool](docs/sdks/agents/README.md#updatefunctiontool) - Replace a reusable function definition
 * [DeleteFunctionTool](docs/sdks/agents/README.md#deletefunctiontool) - Delete a reusable function tool
+* [ListOpenAPIToolSetVersions](docs/sdks/agents/README.md#listopenapitoolsetversions) - List OpenAPI tool set versions
+* [RestoreOpenAPIToolSetVersion](docs/sdks/agents/README.md#restoreopenapitoolsetversion) - Restore an OpenAPI tool set version
 * [ListOpenAPIToolSets](docs/sdks/agents/README.md#listopenapitoolsets) - List imported OpenAPI tool sets
 * [ImportOpenAPIToolSet](docs/sdks/agents/README.md#importopenapitoolset) - Import an OpenAPI document as a tool set
 * [GetOpenAPIToolSet](docs/sdks/agents/README.md#getopenapitoolset) - Get an imported OpenAPI tool set
@@ -270,6 +274,16 @@ func main() {
 
 ### [Audit](docs/sdks/audit/README.md)
 
+* [ListChanges](docs/sdks/audit/README.md#listchanges) - List configuration changes
+* [ExportChanges](docs/sdks/audit/README.md#exportchanges) - Export configuration changes
+* [ListSecurityEvents](docs/sdks/audit/README.md#listsecurityevents) - List runtime security events
+* [ExportSecurityEvents](docs/sdks/audit/README.md#exportsecurityevents) - Export runtime security events
+* [ListStreams](docs/sdks/audit/README.md#liststreams) - List audit streams
+* [CreateStream](docs/sdks/audit/README.md#createstream) - Create an audit stream
+* [GetStream](docs/sdks/audit/README.md#getstream) - Get an audit stream
+* [UpdateStream](docs/sdks/audit/README.md#updatestream) - Update an audit stream
+* [DeleteStream](docs/sdks/audit/README.md#deletestream) - Delete an audit stream
+* [TestStream](docs/sdks/audit/README.md#teststream) - Test an audit stream
 * [ExportCases](docs/sdks/audit/README.md#exportcases) - Export audit cases
 * [ExportCase](docs/sdks/audit/README.md#exportcase) - Export one audit case
 * [VerifyCaseLedger](docs/sdks/audit/README.md#verifycaseledger) - Verify a case's ledger
@@ -395,6 +409,8 @@ func main() {
 * [UpdateRateLimit](docs/sdks/orgs/README.md#updateratelimit) - Set an org's rate limit (cluster-admin)
 * [GetInboundRules](docs/sdks/orgs/README.md#getinboundrules) - Get an org's inbound IP rules
 * [UpdateInboundRules](docs/sdks/orgs/README.md#updateinboundrules) - Replace an org's inbound IP rules (org owner/admin, browser session)
+* [GetEndUserIdentity](docs/sdks/orgs/README.md#getenduseridentity) - Get an org's end-user identity setting
+* [UpdateEndUserIdentity](docs/sdks/orgs/README.md#updateenduseridentity) - Set an org's end-user identity setting (org owner/admin, browser session)
 * [GetServicedBy](docs/sdks/orgs/README.md#getservicedby) - Get an org's servicing organization and the orgs it services
 * [UpdateServicedBy](docs/sdks/orgs/README.md#updateservicedby) - Set or clear the organization that services an org (cluster-admin)
 

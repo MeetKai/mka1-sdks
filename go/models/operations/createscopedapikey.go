@@ -37,14 +37,15 @@ func (o *OnBehalfOf) GetServiceAccountID() string {
 }
 
 type CreateScopedAPIKeyRequestBody struct {
-	Name                string      `json:"name"`
-	TeamID              string      `json:"teamId"`
-	Scopes              []string    `json:"scopes"`
-	ExpiresIn           *int64      `json:"expiresIn,omitzero"`
-	RateLimitEnabled    *bool       `default:"false" json:"rateLimitEnabled"`
-	RateLimitTimeWindow *float64    `json:"rateLimitTimeWindow,omitzero"`
-	RateLimitMax        *float64    `json:"rateLimitMax,omitzero"`
-	OnBehalfOf          *OnBehalfOf `json:"onBehalfOf,omitzero"`
+	Name                   string      `json:"name"`
+	TeamID                 string      `json:"teamId"`
+	Scopes                 []string    `json:"scopes"`
+	ExpiresIn              *int64      `json:"expiresIn,omitzero"`
+	RateLimitEnabled       *bool       `default:"false" json:"rateLimitEnabled"`
+	RateLimitTimeWindow    *float64    `json:"rateLimitTimeWindow,omitzero"`
+	RateLimitMax           *float64    `json:"rateLimitMax,omitzero"`
+	RefuseOnBehalfOfHeader *bool       `json:"refuseOnBehalfOfHeader,omitzero"`
+	OnBehalfOf             *OnBehalfOf `json:"onBehalfOf,omitzero"`
 }
 
 func (c CreateScopedAPIKeyRequestBody) MarshalJSON() ([]byte, error) {
@@ -105,6 +106,13 @@ func (c *CreateScopedAPIKeyRequestBody) GetRateLimitMax() *float64 {
 		return nil
 	}
 	return c.RateLimitMax
+}
+
+func (c *CreateScopedAPIKeyRequestBody) GetRefuseOnBehalfOfHeader() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.RefuseOnBehalfOfHeader
 }
 
 func (c *CreateScopedAPIKeyRequestBody) GetOnBehalfOf() *OnBehalfOf {
@@ -196,20 +204,21 @@ func (e *CreateScopedAPIKeyUserType) IsExact() bool {
 
 // CreateScopedAPIKeyResponseBody - Key minted (plaintext returned once)
 type CreateScopedAPIKeyResponseBody struct {
-	ID                  string                                     `json:"id"`
-	Name                optionalnullable.OptionalNullable[string]  `json:"name,omitzero"`
-	Key                 *string                                    `json:"key,omitzero"`
-	Prefix              optionalnullable.OptionalNullable[string]  `json:"prefix,omitzero"`
-	Start               optionalnullable.OptionalNullable[string]  `json:"start,omitzero"`
-	UserID              string                                     `json:"userId"`
-	UserType            CreateScopedAPIKeyUserType                 `json:"userType"`
-	OrgID               *string                                    `json:"orgId"`
-	TeamID              *string                                    `json:"teamId"`
-	Scopes              []string                                   `json:"scopes"`
-	RateLimitEnabled    optionalnullable.OptionalNullable[bool]    `json:"rateLimitEnabled,omitzero"`
-	RateLimitTimeWindow optionalnullable.OptionalNullable[float64] `json:"rateLimitTimeWindow,omitzero"`
-	RateLimitMax        optionalnullable.OptionalNullable[float64] `json:"rateLimitMax,omitzero"`
-	ExpiresAt           optionalnullable.OptionalNullable[string]  `json:"expiresAt,omitzero"`
+	ID                     string                                     `json:"id"`
+	Name                   optionalnullable.OptionalNullable[string]  `json:"name,omitzero"`
+	Key                    *string                                    `json:"key,omitzero"`
+	Prefix                 optionalnullable.OptionalNullable[string]  `json:"prefix,omitzero"`
+	Start                  optionalnullable.OptionalNullable[string]  `json:"start,omitzero"`
+	UserID                 string                                     `json:"userId"`
+	UserType               CreateScopedAPIKeyUserType                 `json:"userType"`
+	OrgID                  *string                                    `json:"orgId"`
+	TeamID                 *string                                    `json:"teamId"`
+	Scopes                 []string                                   `json:"scopes"`
+	RefuseOnBehalfOfHeader bool                                       `json:"refuseOnBehalfOfHeader"`
+	RateLimitEnabled       optionalnullable.OptionalNullable[bool]    `json:"rateLimitEnabled,omitzero"`
+	RateLimitTimeWindow    optionalnullable.OptionalNullable[float64] `json:"rateLimitTimeWindow,omitzero"`
+	RateLimitMax           optionalnullable.OptionalNullable[float64] `json:"rateLimitMax,omitzero"`
+	ExpiresAt              optionalnullable.OptionalNullable[string]  `json:"expiresAt,omitzero"`
 }
 
 func (c *CreateScopedAPIKeyResponseBody) GetID() string {
@@ -280,6 +289,13 @@ func (c *CreateScopedAPIKeyResponseBody) GetScopes() []string {
 		return []string{}
 	}
 	return c.Scopes
+}
+
+func (c *CreateScopedAPIKeyResponseBody) GetRefuseOnBehalfOfHeader() bool {
+	if c == nil {
+		return false
+	}
+	return c.RefuseOnBehalfOfHeader
 }
 
 func (c *CreateScopedAPIKeyResponseBody) GetRateLimitEnabled() optionalnullable.OptionalNullable[bool] {

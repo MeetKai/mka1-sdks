@@ -59,7 +59,7 @@ export type AgentTriggerWithSecret = {
   lastRunAt: Date | null;
   lastRunId: string | null;
   /**
-   * Outcome of the most recent accepted delivery: the started run's status (updated when the run finishes), skipped when no run was started (the agent was at its concurrent run limit), or failed when the run could not be started. A delivery that started no run clears last_run_id. Null before the first delivery.
+   * Outcome of the most recent accepted delivery: the started run's status (updated when the run finishes), blocked when a guardrail blocked that run (the run itself has status completed), skipped when no run was started (the agent was at its concurrent run limit), or failed when the run could not be started. A delivery that started no run clears last_run_id. Null before the first delivery.
    */
   lastRunStatus: string | null;
   /**

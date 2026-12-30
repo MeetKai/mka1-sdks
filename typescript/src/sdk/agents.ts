@@ -27,10 +27,14 @@ import { agentsListAgents } from "../funcs/agentsListAgents.js";
 import { agentsListAgentSecrets } from "../funcs/agentsListAgentSecrets.js";
 import { agentsListFunctionToolPermissions } from "../funcs/agentsListFunctionToolPermissions.js";
 import { agentsListFunctionTools } from "../funcs/agentsListFunctionTools.js";
+import { agentsListFunctionToolVersions } from "../funcs/agentsListFunctionToolVersions.js";
 import { agentsListOpenApiToolSetPermissions } from "../funcs/agentsListOpenApiToolSetPermissions.js";
 import { agentsListOpenApiToolSets } from "../funcs/agentsListOpenApiToolSets.js";
+import { agentsListOpenApiToolSetVersions } from "../funcs/agentsListOpenApiToolSetVersions.js";
 import { agentsReimportOpenApiToolSet } from "../funcs/agentsReimportOpenApiToolSet.js";
 import { agentsRestoreAgent } from "../funcs/agentsRestoreAgent.js";
+import { agentsRestoreFunctionToolVersion } from "../funcs/agentsRestoreFunctionToolVersion.js";
+import { agentsRestoreOpenApiToolSetVersion } from "../funcs/agentsRestoreOpenApiToolSetVersion.js";
 import { agentsUpdateAgent } from "../funcs/agentsUpdateAgent.js";
 import { agentsUpdateAgentSecret } from "../funcs/agentsUpdateAgentSecret.js";
 import { agentsUpdateFunctionTool } from "../funcs/agentsUpdateFunctionTool.js";
@@ -40,6 +44,40 @@ import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 
 export class Agents extends ClientSDK {
+  /**
+   * List function tool versions
+   *
+   * @remarks
+   * Returns saved versions newest first, including deleted tools. Requires read:agents and the tool's organization and team. created_by is null for the state saved before the first recorded change.
+   */
+  async listFunctionToolVersions(
+    request: operations.ListFunctionToolVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionToolVersionList> {
+    return unwrapAsync(agentsListFunctionToolVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a function tool version
+   *
+   * @remarks
+   * Creates a new version and restores a deleted tool. Requires write:agents and the same organization, team and delegated user as editing. The saved definition is validated again. Agents using this tool run the restored definition from their next run.
+   */
+  async restoreFunctionToolVersion(
+    request: operations.RestoreFunctionToolVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.FunctionTool> {
+    return unwrapAsync(agentsRestoreFunctionToolVersion(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * List reusable function tools
    */
@@ -110,6 +148,40 @@ export class Agents extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.DeleteFunctionToolResponseBody> {
     return unwrapAsync(agentsDeleteFunctionTool(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List OpenAPI tool set versions
+   *
+   * @remarks
+   * Returns saved versions newest first, including deleted tools. Requires read:agents and the tool's organization and team. created_by is null for the state saved before the first recorded change.
+   */
+  async listOpenApiToolSetVersions(
+    request: operations.ListOpenApiToolSetVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSetVersionList> {
+    return unwrapAsync(agentsListOpenApiToolSetVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore an OpenAPI tool set version
+   *
+   * @remarks
+   * Restores the stored definition and report without fetching the original document. Creates a new version and restores a deleted tool. Requires write:agents and the same organization, team and delegated user as editing. The saved definition and access to its vault credential are checked again. Agents using this tool run the restored definition from their next run.
+   */
+  async restoreOpenApiToolSetVersion(
+    request: operations.RestoreOpenApiToolSetVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.OpenApiToolSet> {
+    return unwrapAsync(agentsRestoreOpenApiToolSetVersion(
       this,
       request,
       options,
@@ -216,7 +288,7 @@ export class Agents extends ClientSDK {
    * Share an agent
    *
    * @remarks
-   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
    */
   async createAgentPermission(
     request: operations.CreateAgentPermissionRequest,
@@ -267,7 +339,7 @@ export class Agents extends ClientSDK {
    * Share a function tool
    *
    * @remarks
-   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
    */
   async createFunctionToolPermission(
     request: operations.CreateFunctionToolPermissionRequest,
@@ -318,7 +390,7 @@ export class Agents extends ClientSDK {
    * Share an OpenAPI tool set
    *
    * @remarks
-   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+   * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
    */
   async createOpenApiToolSetPermission(
     request: operations.CreateOpenApiToolSetPermissionRequest,

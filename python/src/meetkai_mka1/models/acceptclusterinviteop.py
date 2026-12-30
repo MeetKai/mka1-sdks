@@ -180,6 +180,7 @@ class AcceptClusterInviteAPIKeyTypedDict(TypedDict):
     org_id: Nullable[str]
     team_id: Nullable[str]
     scopes: List[str]
+    refuse_on_behalf_of_header: bool
     name: NotRequired[Nullable[str]]
     key: NotRequired[str]
     prefix: NotRequired[Nullable[str]]
@@ -202,6 +203,10 @@ class AcceptClusterInviteAPIKey(BaseModel):
     team_id: Annotated[Nullable[str], pydantic.Field(alias="teamId")]
 
     scopes: List[str]
+
+    refuse_on_behalf_of_header: Annotated[
+        bool, pydantic.Field(alias="refuseOnBehalfOfHeader")
+    ]
 
     name: OptionalNullable[str] = UNSET
 

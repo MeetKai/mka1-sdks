@@ -23,7 +23,7 @@ namespace MeetKai.MKA1.Types.Requests
         /// `active`, `deprecated` (still served, retirement announced or pending) or `retired` (the retirement date has passed). Informational in this version: the gateway does not yet refuse a retired model.
         /// </summary>
         [JsonProperty("status")]
-        public ListModelsStatus Status { get; set; } = default!;
+        public ListModelsLifecycleStatus Status { get; set; } = default!;
 
         /// <summary>
         /// The day the deprecation took effect (YYYY-MM-DD). Null while active or unrecorded.

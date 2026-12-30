@@ -87,9 +87,9 @@ export function buildAuditExportCasesQuery(
 
 export function queryKeyAuditExportCases(
   parameters: {
-    format?: operations.Format | undefined;
+    format?: operations.ExportAuditCasesQueryParamFormat | undefined;
     orgId?: string | undefined;
-    scope?: operations.QueryParamScope | undefined;
+    scope?: operations.ExportAuditCasesQueryParamScope | undefined;
     dateFrom?: Date | undefined;
     dateTo?: Date | undefined;
     order?: operations.ExportAuditCasesQueryParamOrder | undefined;

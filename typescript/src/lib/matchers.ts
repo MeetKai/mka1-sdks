@@ -179,6 +179,18 @@ export type MatchFunc<T, E> = (
   options?: { resultKey?: string; extraFields?: Record<string, unknown> },
 ) => Promise<[result: Result<T, E>, raw: unknown]>;
 
+/** The error for a failed request whose body matches no declared error. */
+function requestFailed(
+  httpMeta: { response: Response; request: Request; body: string },
+): APIError {
+  return new APIError(
+    httpMeta.response.status === 401
+      ? "The API key is missing or was refused"
+      : "API error occurred",
+    httpMeta,
+  );
+}
+
 export function match<T, E>(
   ...matchers: Array<Matcher<T, E>>
 ): MatchFunc<T, E | APIError | ResponseValidationError> {
@@ -256,7 +268,7 @@ export function match<T, E>(
     if (matcher.enc === "fail") {
       return [{
         ok: false,
-        error: new APIError("API error occurred", { request, response, body }),
+        error: requestFailed({ request, response, body }),
       }, raw];
     }
 
@@ -292,7 +304,7 @@ export function match<T, E>(
       const result = safeParseResponse(
         data,
         (v: unknown) => matcher.schema.parse(v),
-        "Response validation failed",
+        requestFailed({ request, response, body }).message,
         { request, response, body },
       );
       return [result.ok ? { ok: false, error: result.value } : result, raw];

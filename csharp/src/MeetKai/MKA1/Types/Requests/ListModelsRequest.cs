@@ -9,10 +9,44 @@
 #nullable enable
 namespace MeetKai.MKA1.Types.Requests
 {
+    using MeetKai.MKA1.Types.Requests;
     using MeetKai.MKA1.Utils;
 
     public class ListModelsRequest
     {
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=search")]
+        public string? Search { get; set; }
+
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=developer")]
+        public string? Developer { get; set; }
+
+        /// <summary>
+        /// Only return models of this type.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=model_type")]
+        public QueryParamModelType? ModelType { get; set; }
+
+        /// <summary>
+        /// Filter by model lifecycle status.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=status")]
+        public ListModelsQueryParamStatus? Status { get; set; }
+
+        /// <summary>
+        /// Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=sort_by")]
+        public SortBy? SortBy { get; set; }
+
+        /// <summary>
+        /// Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+        /// </summary>
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=order")]
+        public ListModelsOrder? Order { get; set; }
+
+        [SpeakeasyMetadata("queryParam:style=form,explode=true,name=limit")]
+        public long? Limit { get; set; }
+
         /// <summary>
         /// Optional external end-user identifier forwarded by the API gateway.
         /// </summary>

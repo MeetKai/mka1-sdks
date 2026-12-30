@@ -9,7 +9,17 @@ from meetkai_mka1._hooks import HookContext
 from meetkai_mka1.metrics import Metrics
 from meetkai_mka1.types import OptionalNullable, UNSET
 from meetkai_mka1.utils.unmarshal_json_response import unmarshal_json_response
-from typing import Any, List, Mapping, Optional
+from typing import Any, Dict, Iterable, List, Mapping, Optional
+
+
+class ExportChangesAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    TEXT_CSV = "text/csv"
+
+
+class ExportSecurityEventsAcceptEnum(str, Enum):
+    APPLICATION_JSON = "application/json"
+    TEXT_CSV = "text/csv"
 
 
 class ExportCasesAcceptEnum(str, Enum):
@@ -51,6 +61,2354 @@ class Audit(BaseSDK):
 
     def _init_sdks(self):
         self.metrics = Metrics(self.sdk_configuration, parent_ref=self.parent_ref)
+
+    def list_changes(
+        self,
+        *,
+        org_id: Optional[str] = None,
+        scope: Optional[models.ListConfigChangesScope] = None,
+        object_type: Optional[str] = None,
+        object_id: Optional[str] = None,
+        action: Optional[str] = None,
+        actor_id: Optional[str] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        limit: Optional[int] = 25,
+        offset: Optional[int] = 0,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ConfigChangeList:
+        r"""List configuration changes
+
+        Configuration, credential and workflow configuration changes, newest first. Defaults to your organization. Cluster admins may choose another organization or scope=cluster. Requires read:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
+        :param scope: Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
+        :param object_type: Target type, for example prompt or workflow. Workflow schedule changes use workflow. Without a target type, matches the event type before its first dot.
+        :param object_id: Target object ID.
+        :param action: Change action, for example updated or restored.
+        :param actor_id: User or service account ID that made the change.
+        :param date_from: Only records at or after this time.
+        :param date_to: Only records at or before this time.
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListConfigChangesRequest(
+            org_id=org_id,
+            scope=scope,
+            object_type=object_type,
+            object_id=object_id,
+            action=action,
+            actor_id=actor_id,
+            date_from=date_from,
+            date_to=date_to,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/audit/changes",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listConfigChanges",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ConfigChangeList, http_res)
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_changes_async(
+        self,
+        *,
+        org_id: Optional[str] = None,
+        scope: Optional[models.ListConfigChangesScope] = None,
+        object_type: Optional[str] = None,
+        object_id: Optional[str] = None,
+        action: Optional[str] = None,
+        actor_id: Optional[str] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        limit: Optional[int] = 25,
+        offset: Optional[int] = 0,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ConfigChangeList:
+        r"""List configuration changes
+
+        Configuration, credential and workflow configuration changes, newest first. Defaults to your organization. Cluster admins may choose another organization or scope=cluster. Requires read:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
+        :param scope: Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
+        :param object_type: Target type, for example prompt or workflow. Workflow schedule changes use workflow. Without a target type, matches the event type before its first dot.
+        :param object_id: Target object ID.
+        :param action: Change action, for example updated or restored.
+        :param actor_id: User or service account ID that made the change.
+        :param date_from: Only records at or after this time.
+        :param date_to: Only records at or before this time.
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListConfigChangesRequest(
+            org_id=org_id,
+            scope=scope,
+            object_type=object_type,
+            object_id=object_id,
+            action=action,
+            actor_id=actor_id,
+            date_from=date_from,
+            date_to=date_to,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/audit/changes",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listConfigChanges",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ConfigChangeList, http_res)
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def export_changes(
+        self,
+        *,
+        format_: Optional[models.ExportConfigChangesFormat] = "json",
+        org_id: Optional[str] = None,
+        scope: Optional[models.ExportConfigChangesScope] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        object_type: Optional[str] = None,
+        object_id: Optional[str] = None,
+        action: Optional[str] = None,
+        actor_id: Optional[str] = None,
+        order: Optional[models.ExportConfigChangesOrder] = "newest",
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[ExportChangesAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ExportConfigChangesResponse:
+        r"""Export configuration changes
+
+        Download configuration, credential and workflow configuration changes as JSON or CSV. CSV stores actor, target and changes as JSON cells. Large exports use the background export job. Requesting or downloading an export is recorded in the audit ledger.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param format_: json returns a JSON array of rows; csv returns a header row and one line per row.
+        :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
+        :param scope: Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
+        :param date_from: Only records at or after this time.
+        :param date_to: Only records at or before this time.
+        :param object_type: Target type, for example prompt or workflow. Workflow schedule changes use workflow. Without a target type, matches the event type before its first dot.
+        :param object_id: Target object ID.
+        :param action: Change action, for example updated or restored.
+        :param actor_id: User or service account ID that made the change.
+        :param order:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ExportConfigChangesRequest(
+            format_=format_,
+            org_id=org_id,
+            scope=scope,
+            date_from=date_from,
+            date_to=date_to,
+            object_type=object_type,
+            object_id=object_id,
+            action=action,
+            actor_id=actor_id,
+            order=order,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/audit/changes/export",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, text/csv;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="exportConfigChanges",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return models.ExportConfigChangesResponse(
+                result=unmarshal_json_response(List[models.ConfigChange], http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "200", "text/csv"):
+            return models.ExportConfigChangesResponse(
+                result=http_res.text,
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "202", "application/json"):
+            return models.ExportConfigChangesResponse(
+                result=unmarshal_json_response(models.AuditExportQueued, http_res),
+                headers={},
+            )
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def export_changes_async(
+        self,
+        *,
+        format_: Optional[models.ExportConfigChangesFormat] = "json",
+        org_id: Optional[str] = None,
+        scope: Optional[models.ExportConfigChangesScope] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        object_type: Optional[str] = None,
+        object_id: Optional[str] = None,
+        action: Optional[str] = None,
+        actor_id: Optional[str] = None,
+        order: Optional[models.ExportConfigChangesOrder] = "newest",
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[ExportChangesAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ExportConfigChangesResponse:
+        r"""Export configuration changes
+
+        Download configuration, credential and workflow configuration changes as JSON or CSV. CSV stores actor, target and changes as JSON cells. Large exports use the background export job. Requesting or downloading an export is recorded in the audit ledger.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param format_: json returns a JSON array of rows; csv returns a header row and one line per row.
+        :param org_id: Target organization ID. Cluster admins may pass another organization's ID (omitting it defaults to the caller's org on list/metrics endpoints, or searches across all organizations on single-resource lookups); non-cluster-admin callers may only pass their own organization.
+        :param scope: Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
+        :param date_from: Only records at or after this time.
+        :param date_to: Only records at or before this time.
+        :param object_type: Target type, for example prompt or workflow. Workflow schedule changes use workflow. Without a target type, matches the event type before its first dot.
+        :param object_id: Target object ID.
+        :param action: Change action, for example updated or restored.
+        :param actor_id: User or service account ID that made the change.
+        :param order:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ExportConfigChangesRequest(
+            format_=format_,
+            org_id=org_id,
+            scope=scope,
+            date_from=date_from,
+            date_to=date_to,
+            object_type=object_type,
+            object_id=object_id,
+            action=action,
+            actor_id=actor_id,
+            order=order,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/audit/changes/export",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, text/csv;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="exportConfigChanges",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return models.ExportConfigChangesResponse(
+                result=unmarshal_json_response(List[models.ConfigChange], http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "200", "text/csv"):
+            return models.ExportConfigChangesResponse(
+                result=http_res.text,
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "202", "application/json"):
+            return models.ExportConfigChangesResponse(
+                result=unmarshal_json_response(models.AuditExportQueued, http_res),
+                headers={},
+            )
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_security_events(
+        self,
+        *,
+        priority: Optional[str] = None,
+        rule: Optional[str] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        limit: Optional[int] = 25,
+        offset: Optional[int] = 0,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.SecurityEventList:
+        r"""List runtime security events
+
+        Falco runtime security events from the whole cluster, newest first. Cluster admins only: the events belong to no organization and include process command lines. Requires read:audit. Events are kept as long as the deployment keeps its logs.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param priority: Comma-separated Falco priorities: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug.
+        :param rule: Comma-separated Falco rule names, matched exactly.
+        :param date_from: Only events at or after this time. Defaults to 30 days before dateTo.
+        :param date_to: Only events at or before this time. Defaults to now.
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListSecurityEventsRequest(
+            priority=priority,
+            rule=rule,
+            date_from=date_from,
+            date_to=date_to,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/audit/security-events",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listSecurityEvents",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.SecurityEventList, http_res)
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, ["501", "502"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_security_events_async(
+        self,
+        *,
+        priority: Optional[str] = None,
+        rule: Optional[str] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        limit: Optional[int] = 25,
+        offset: Optional[int] = 0,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.SecurityEventList:
+        r"""List runtime security events
+
+        Falco runtime security events from the whole cluster, newest first. Cluster admins only: the events belong to no organization and include process command lines. Requires read:audit. Events are kept as long as the deployment keeps its logs.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param priority: Comma-separated Falco priorities: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug.
+        :param rule: Comma-separated Falco rule names, matched exactly.
+        :param date_from: Only events at or after this time. Defaults to 30 days before dateTo.
+        :param date_to: Only events at or before this time. Defaults to now.
+        :param limit:
+        :param offset:
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListSecurityEventsRequest(
+            priority=priority,
+            rule=rule,
+            date_from=date_from,
+            date_to=date_to,
+            limit=limit,
+            offset=offset,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/audit/security-events",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listSecurityEvents",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.SecurityEventList, http_res)
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, ["501", "502"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def export_security_events(
+        self,
+        *,
+        format_: Optional[models.ExportSecurityEventsFormat] = "json",
+        priority: Optional[str] = None,
+        rule: Optional[str] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[ExportSecurityEventsAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ExportSecurityEventsResponse:
+        r"""Export runtime security events
+
+        Download Falco runtime security events from the whole cluster as JSON or CSV, newest first. Cluster admins only. CSV stores outputFields as a JSON cell. An export over the row limit is cut off, never queued: x-export-truncated is then true. Each export is recorded in the audit ledger.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param format_: json returns a JSON array of rows; csv returns a header row and one line per row.
+        :param priority: Comma-separated Falco priorities: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug.
+        :param rule: Comma-separated Falco rule names, matched exactly.
+        :param date_from: Only events at or after this time. Defaults to 30 days before dateTo.
+        :param date_to: Only events at or before this time. Defaults to now.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ExportSecurityEventsRequest(
+            format_=format_,
+            priority=priority,
+            rule=rule,
+            date_from=date_from,
+            date_to=date_to,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/audit/security-events/export",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, text/csv;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="exportSecurityEvents",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return models.ExportSecurityEventsResponse(
+                result=unmarshal_json_response(List[models.SecurityEvent], http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "200", "text/csv"):
+            return models.ExportSecurityEventsResponse(
+                result=http_res.text,
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, ["501", "502"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def export_security_events_async(
+        self,
+        *,
+        format_: Optional[models.ExportSecurityEventsFormat] = "json",
+        priority: Optional[str] = None,
+        rule: Optional[str] = None,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        accept_header_override: Optional[ExportSecurityEventsAcceptEnum] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ExportSecurityEventsResponse:
+        r"""Export runtime security events
+
+        Download Falco runtime security events from the whole cluster as JSON or CSV, newest first. Cluster admins only. CSV stores outputFields as a JSON cell. An export over the row limit is cut off, never queued: x-export-truncated is then true. Each export is recorded in the audit ledger.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param format_: json returns a JSON array of rows; csv returns a header row and one line per row.
+        :param priority: Comma-separated Falco priorities: Emergency, Alert, Critical, Error, Warning, Notice, Informational or Debug.
+        :param rule: Comma-separated Falco rule names, matched exactly.
+        :param date_from: Only events at or after this time. Defaults to 30 days before dateTo.
+        :param date_to: Only events at or before this time. Defaults to now.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param accept_header_override: Override the default accept header for this method
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ExportSecurityEventsRequest(
+            format_=format_,
+            priority=priority,
+            rule=rule,
+            date_from=date_from,
+            date_to=date_to,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/audit/security-events/export",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value=accept_header_override.value
+            if accept_header_override is not None
+            else "application/json;q=1, text/csv;q=0",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="exportSecurityEvents",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return models.ExportSecurityEventsResponse(
+                result=unmarshal_json_response(List[models.SecurityEvent], http_res),
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, "200", "text/csv"):
+            return models.ExportSecurityEventsResponse(
+                result=http_res.text,
+                headers=utils.get_response_headers(http_res.headers),
+            )
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, ["501", "502"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_streams(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStreamList:
+        r"""List audit streams
+
+        Your organization's audit streams, oldest first. Requires read:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListAuditStreamsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/audit/streams",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listAuditStreams",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStreamList, http_res)
+        if utils.match_response(http_res, ["401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_streams_async(
+        self,
+        *,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStreamList:
+        r"""List audit streams
+
+        Your organization's audit streams, oldest first. Requires read:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListAuditStreamsRequest(
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/audit/streams",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listAuditStreams",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStreamList, http_res)
+        if utils.match_response(http_res, ["401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def create_stream(
+        self,
+        *,
+        name: str,
+        endpoint: str,
+        x_on_behalf_of: Optional[str] = None,
+        headers: Optional[Mapping[str, str]] = None,
+        record_types: Optional[Iterable[models.AuditStreamInputRecordType]] = None,
+        enabled: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStream:
+        r"""Create an audit stream
+
+        Sends your organization's new audit records to an OTLP/HTTP logs endpoint, such as a SIEM or an OpenTelemetry Collector, about 30 seconds after they are written. Records from before the stream existed are not sent; use the exports for those. Delivery is at least once: a retry can repeat a record, with the same mka1.audit.event_id. An organization can have 5 streams. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param name: A label for the stream.
+        :param endpoint: The full URL of an OTLP/HTTP logs endpoint, usually ending in /v1/logs. It must use HTTPS on a public address. Redirects are not followed.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param headers: Headers sent with every request, such as an authorization header; at most 10. They are encrypted, and only their names are returned. On an update they replace all stored headers, and are required to change the endpoint's host.
+        :param record_types: What to send: audit cases, gateway requests, misuse findings and configuration changes. All of them by default.
+        :param enabled: false pauses the stream. It resumes where it stopped.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateAuditStreamRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.AuditStreamInput(
+                name=name,
+                endpoint=endpoint,
+                headers=utils.unmarshal(headers, Optional[Dict[str, str]]),
+                record_types=utils.unmarshal(
+                    record_types, Optional[List[models.AuditStreamInputRecordType]]
+                ),
+                enabled=enabled,
+            ),
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/audit/streams",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AuditStreamInput
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(models.AuditStream, http_res)
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def create_stream_async(
+        self,
+        *,
+        name: str,
+        endpoint: str,
+        x_on_behalf_of: Optional[str] = None,
+        headers: Optional[Mapping[str, str]] = None,
+        record_types: Optional[Iterable[models.AuditStreamInputRecordType]] = None,
+        enabled: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStream:
+        r"""Create an audit stream
+
+        Sends your organization's new audit records to an OTLP/HTTP logs endpoint, such as a SIEM or an OpenTelemetry Collector, about 30 seconds after they are written. Records from before the stream existed are not sent; use the exports for those. Delivery is at least once: a retry can repeat a record, with the same mka1.audit.event_id. An organization can have 5 streams. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param name: A label for the stream.
+        :param endpoint: The full URL of an OTLP/HTTP logs endpoint, usually ending in /v1/logs. It must use HTTPS on a public address. Redirects are not followed.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param headers: Headers sent with every request, such as an authorization header; at most 10. They are encrypted, and only their names are returned. On an update they replace all stored headers, and are required to change the endpoint's host.
+        :param record_types: What to send: audit cases, gateway requests, misuse findings and configuration changes. All of them by default.
+        :param enabled: false pauses the stream. It resumes where it stopped.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.CreateAuditStreamRequest(
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.AuditStreamInput(
+                name=name,
+                endpoint=endpoint,
+                headers=utils.unmarshal(headers, Optional[Dict[str, str]]),
+                record_types=utils.unmarshal(
+                    record_types, Optional[List[models.AuditStreamInputRecordType]]
+                ),
+                enabled=enabled,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/audit/streams",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AuditStreamInput
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="createAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "201", "application/json"):
+            return unmarshal_json_response(models.AuditStream, http_res)
+        if utils.match_response(http_res, ["400", "401", "403"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def get_stream(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStream:
+        r"""Get an audit stream
+
+        One stream, with its last delivery and last error. Requires read:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/audit/streams/{stream_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStream, http_res)
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def get_stream_async(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStream:
+        r"""Get an audit stream
+
+        One stream, with its last delivery and last error. Requires read:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.GetAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/audit/streams/{stream_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="getAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStream, http_res)
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def update_stream(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        endpoint: Optional[str] = None,
+        headers: Optional[Mapping[str, str]] = None,
+        record_types: Optional[Iterable[models.AuditStreamPatchRecordType]] = None,
+        enabled: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStream:
+        r"""Update an audit stream
+
+        Changes the fields you send. A record type you add starts from now. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name: A label for the stream.
+        :param endpoint: The full URL of an OTLP/HTTP logs endpoint, usually ending in /v1/logs. It must use HTTPS on a public address. Redirects are not followed.
+        :param headers: Headers sent with every request, such as an authorization header; at most 10. They are encrypted, and only their names are returned. On an update they replace all stored headers, and are required to change the endpoint's host.
+        :param record_types: What to send: audit cases, gateway requests, misuse findings and configuration changes. All of them by default.
+        :param enabled: false pauses the stream. It resumes where it stopped.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.AuditStreamPatch(
+                name=name,
+                endpoint=endpoint,
+                headers=utils.unmarshal(headers, Optional[Dict[str, str]]),
+                record_types=utils.unmarshal(
+                    record_types, Optional[List[models.AuditStreamPatchRecordType]]
+                ),
+                enabled=enabled,
+            ),
+        )
+
+        req = self._build_request(
+            method="PATCH",
+            path="/api/v1/audit/streams/{stream_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AuditStreamPatch
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStream, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def update_stream_async(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        name: Optional[str] = None,
+        endpoint: Optional[str] = None,
+        headers: Optional[Mapping[str, str]] = None,
+        record_types: Optional[Iterable[models.AuditStreamPatchRecordType]] = None,
+        enabled: Optional[bool] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStream:
+        r"""Update an audit stream
+
+        Changes the fields you send. A record type you add starts from now. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param name: A label for the stream.
+        :param endpoint: The full URL of an OTLP/HTTP logs endpoint, usually ending in /v1/logs. It must use HTTPS on a public address. Redirects are not followed.
+        :param headers: Headers sent with every request, such as an authorization header; at most 10. They are encrypted, and only their names are returned. On an update they replace all stored headers, and are required to change the endpoint's host.
+        :param record_types: What to send: audit cases, gateway requests, misuse findings and configuration changes. All of them by default.
+        :param enabled: false pauses the stream. It resumes where it stopped.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.UpdateAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+            body=models.AuditStreamPatch(
+                name=name,
+                endpoint=endpoint,
+                headers=utils.unmarshal(headers, Optional[Dict[str, str]]),
+                record_types=utils.unmarshal(
+                    record_types, Optional[List[models.AuditStreamPatchRecordType]]
+                ),
+                enabled=enabled,
+            ),
+        )
+
+        req = self._build_request_async(
+            method="PATCH",
+            path="/api/v1/audit/streams/{stream_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=True,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            get_serialized_body=lambda: utils.serialize_request_body(
+                request.body, False, False, "json", models.AuditStreamPatch
+            ),
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="updateAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStream, http_res)
+        if utils.match_response(
+            http_res, ["400", "401", "403", "404"], "application/json"
+        ):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def delete_stream(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""Delete an audit stream
+
+        Stops the stream and deletes its stored headers. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="DELETE",
+            path="/api/v1/audit/streams/{stream_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "204", "*"):
+            return
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def delete_stream_async(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ):
+        r"""Delete an audit stream
+
+        Stops the stream and deletes its stored headers. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.DeleteAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="DELETE",
+            path="/api/v1/audit/streams/{stream_id}",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="deleteAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "204", "*"):
+            return
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def test_stream(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStreamTest:
+        r"""Test an audit stream
+
+        Sends one test record to the endpoint now, even when the stream is paused, and reports whether the endpoint accepted it. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.TestAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/audit/streams/{stream_id}/test",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="testAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStreamTest, http_res)
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def test_stream_async(
+        self,
+        *,
+        stream_id: str,
+        x_on_behalf_of: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.AuditStreamTest:
+        r"""Test an audit stream
+
+        Sends one test record to the endpoint now, even when the stream is paused, and reports whether the endpoint accepted it. Requires write:audit and an organization owner or admin role.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param stream_id: The stream's id.
+        :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.TestAuditStreamRequest(
+            stream_id=stream_id,
+            x_on_behalf_of=x_on_behalf_of,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/audit/streams/{stream_id}/test",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="testAuditStream",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Audit"],
+                extensions={
+                    "x-gateway-auth": {"provider": "kong", "supportsOnBehalfOf": False}
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        response_data: Any = None
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.AuditStreamTest, http_res)
+        if utils.match_response(http_res, ["401", "403", "404"], "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "501", "application/json"):
+            response_data = unmarshal_json_response(errors.AuditAPIErrorData, http_res)
+            raise errors.AuditAPIError(response_data, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
 
     def export_cases(
         self,
@@ -1919,9 +4277,7 @@ class Audit(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return models.DownloadAuditExportResponse(
-                result=unmarshal_json_response(
-                    List[models.DownloadAuditExportResponseBody], http_res
-                ),
+                result=unmarshal_json_response(List[Dict[str, Any]], http_res),
                 headers=utils.get_response_headers(http_res.headers),
             )
         if utils.match_response(http_res, "200", "text/csv"):
@@ -2038,9 +4394,7 @@ class Audit(BaseSDK):
         response_data: Any = None
         if utils.match_response(http_res, "200", "application/json"):
             return models.DownloadAuditExportResponse(
-                result=unmarshal_json_response(
-                    List[models.DownloadAuditExportResponseBody], http_res
-                ),
+                result=unmarshal_json_response(List[Dict[str, Any]], http_res),
                 headers=utils.get_response_headers(http_res.headers),
             )
         if utils.match_response(http_res, "200", "text/csv"):

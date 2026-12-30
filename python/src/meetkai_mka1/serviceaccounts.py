@@ -1692,6 +1692,7 @@ class ServiceAccounts(BaseSDK):
         rate_limit_enabled: Optional[bool] = None,
         rate_limit_time_window: Optional[float] = None,
         rate_limit_max: Optional[float] = None,
+        refuse_on_behalf_of_header: Optional[bool] = None,
         expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1699,6 +1700,8 @@ class ServiceAccounts(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.UpdateServiceAccountAPIKeyResponse:
         r"""Update a service-account API key
+
+        Update a service-account key's scopes (and optionally its name, rate limit, expiry or `refuseOnBehalfOfHeader`). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1711,6 +1714,7 @@ class ServiceAccounts(BaseSDK):
         :param rate_limit_enabled:
         :param rate_limit_time_window:
         :param rate_limit_max:
+        :param refuse_on_behalf_of_header:
         :param expires_at:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1738,6 +1742,7 @@ class ServiceAccounts(BaseSDK):
                 rate_limit_enabled=rate_limit_enabled,
                 rate_limit_time_window=rate_limit_time_window,
                 rate_limit_max=rate_limit_max,
+                refuse_on_behalf_of_header=refuse_on_behalf_of_header,
                 expires_at=expires_at,
             ),
         )
@@ -1867,6 +1872,7 @@ class ServiceAccounts(BaseSDK):
         rate_limit_enabled: Optional[bool] = None,
         rate_limit_time_window: Optional[float] = None,
         rate_limit_max: Optional[float] = None,
+        refuse_on_behalf_of_header: Optional[bool] = None,
         expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -1874,6 +1880,8 @@ class ServiceAccounts(BaseSDK):
         http_headers: Optional[Mapping[str, str]] = None,
     ) -> models.UpdateServiceAccountAPIKeyResponse:
         r"""Update a service-account API key
+
+        Update a service-account key's scopes (and optionally its name, rate limit, expiry or `refuseOnBehalfOfHeader`). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -1886,6 +1894,7 @@ class ServiceAccounts(BaseSDK):
         :param rate_limit_enabled:
         :param rate_limit_time_window:
         :param rate_limit_max:
+        :param refuse_on_behalf_of_header:
         :param expires_at:
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -1913,6 +1922,7 @@ class ServiceAccounts(BaseSDK):
                 rate_limit_enabled=rate_limit_enabled,
                 rate_limit_time_window=rate_limit_time_window,
                 rate_limit_max=rate_limit_max,
+                refuse_on_behalf_of_header=refuse_on_behalf_of_header,
                 expires_at=expires_at,
             ),
         )

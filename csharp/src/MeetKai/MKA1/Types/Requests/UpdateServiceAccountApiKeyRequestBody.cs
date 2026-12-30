@@ -31,6 +31,9 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("rateLimitMax")]
         public double? RateLimitMax { get; set; }
 
+        [JsonProperty("refuseOnBehalfOfHeader")]
+        public bool? RefuseOnBehalfOfHeader { get; set; }
+
         [JsonProperty("expiresAt")]
         public DateTime? ExpiresAt { get; set; } = null;
     }

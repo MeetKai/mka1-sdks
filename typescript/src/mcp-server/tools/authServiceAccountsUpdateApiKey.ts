@@ -13,7 +13,9 @@ const args = {
 export const tool$authServiceAccountsUpdateApiKey: ToolDefinition<typeof args> =
   {
     name: "auth-service-accounts-update-api-key",
-    description: `Update a service-account API key`,
+    description: `Update a service-account API key
+
+Update a service-account key's scopes (and optionally its name, rate limit, expiry or \`refuseOnBehalfOfHeader\`). Setting \`refuseOnBehalfOfHeader\` to \`false\` is refused with 403 while the organization refuses \`X-On-Behalf-Of\`.`,
     args,
     tool: async (client, args, ctx) => {
       const [result, apiCall] = await authServiceAccountsUpdateApiKey(

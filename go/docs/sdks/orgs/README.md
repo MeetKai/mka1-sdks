@@ -33,6 +33,8 @@
 * [UpdateRateLimit](#updateratelimit) - Set an org's rate limit (cluster-admin)
 * [GetInboundRules](#getinboundrules) - Get an org's inbound IP rules
 * [UpdateInboundRules](#updateinboundrules) - Replace an org's inbound IP rules (org owner/admin, browser session)
+* [GetEndUserIdentity](#getenduseridentity) - Get an org's end-user identity setting
+* [UpdateEndUserIdentity](#updateenduseridentity) - Set an org's end-user identity setting (org owner/admin, browser session)
 * [GetServicedBy](#getservicedby) - Get an org's servicing organization and the orgs it services
 * [UpdateServicedBy](#updateservicedby) - Set or clear the organization that services an org (cluster-admin)
 
@@ -1870,6 +1872,131 @@ func main() {
 | apierrors.UpdateOrgInboundRulesGoneError            | 410                                                 | application/json                                    |
 | apierrors.UpdateOrgInboundRulesTooManyRequestsError | 429                                                 | application/json                                    |
 | apierrors.APIError                                  | 4XX, 5XX                                            | \*/\*                                               |
+
+## GetEndUserIdentity
+
+Whether the gateway refuses end users that callers name in the `X-On-Behalf-Of` header. Off by default.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="getOrgEndUserIdentity" method="get" path="/api/v1/authentication/orgs/{orgId}/end-user-identity" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.GetEndUserIdentity(ctx, operations.GetOrgEndUserIdentitySecurity{
+        BearerAuth: mka1.Pointer("<YOUR_BEARER_TOKEN_HERE>"),
+    }, "<id>", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                            | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                | [context.Context](https://pkg.go.dev/context#Context)                                                | :heavy_check_mark:                                                                                   | The context to use for the request.                                                                  |
+| `security`                                                                                           | [operations.GetOrgEndUserIdentitySecurity](../../models/operations/getorgenduseridentitysecurity.md) | :heavy_check_mark:                                                                                   | The security requirements to use for the request.                                                    |
+| `orgID`                                                                                              | `string`                                                                                             | :heavy_check_mark:                                                                                   | N/A                                                                                                  |
+| `xOnBehalfOf`                                                                                        | `*string`                                                                                            | :heavy_minus_sign:                                                                                   | Optional external end-user identifier forwarded by the API gateway.                                  |
+| `opts`                                                                                               | [][operations.Option](../../models/operations/option.md)                                             | :heavy_minus_sign:                                                                                   | The options for this request.                                                                        |
+
+### Response
+
+**[*operations.GetOrgEndUserIdentityResponse](../../models/operations/getorgenduseridentityresponse.md), error**
+
+### Errors
+
+| Error Type                                          | Status Code                                         | Content Type                                        |
+| --------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| apierrors.GetOrgEndUserIdentityBadRequestError      | 400                                                 | application/json                                    |
+| apierrors.GetOrgEndUserIdentityUnauthorizedError    | 401                                                 | application/json                                    |
+| apierrors.GetOrgEndUserIdentityForbiddenError       | 403                                                 | application/json                                    |
+| apierrors.GetOrgEndUserIdentityNotFoundError        | 404                                                 | application/json                                    |
+| apierrors.GetOrgEndUserIdentityConflictError        | 409                                                 | application/json                                    |
+| apierrors.GetOrgEndUserIdentityGoneError            | 410                                                 | application/json                                    |
+| apierrors.GetOrgEndUserIdentityTooManyRequestsError | 429                                                 | application/json                                    |
+| apierrors.APIError                                  | 4XX, 5XX                                            | \*/\*                                               |
+
+## UpdateEndUserIdentity
+
+With `refuseOnBehalfOfHeader` on, an API-key request that carries `X-On-Behalf-Of` gets 403 `end_user_header_refused`, and only a signed short-lived token can name an end user. A change applies within about two minutes. A request carrying an Authorization header is refused with 403.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateOrgEndUserIdentity" method="put" path="/api/v1/authentication/orgs/{orgId}/end-user-identity" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New()
+
+    res, err := s.Auth.Orgs.UpdateEndUserIdentity(ctx, operations.UpdateOrgEndUserIdentitySecurity{
+        SessionCookie: "<YOUR_API_KEY_HERE>",
+    }, "<id>", operations.UpdateOrgEndUserIdentityRequestBody{
+        RefuseOnBehalfOfHeader: false,
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                        | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                            | [context.Context](https://pkg.go.dev/context#Context)                                                            | :heavy_check_mark:                                                                                               | The context to use for the request.                                                                              |
+| `security`                                                                                                       | [operations.UpdateOrgEndUserIdentitySecurity](../../models/operations/updateorgenduseridentitysecurity.md)       | :heavy_check_mark:                                                                                               | The security requirements to use for the request.                                                                |
+| `orgID`                                                                                                          | `string`                                                                                                         | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
+| `body`                                                                                                           | [operations.UpdateOrgEndUserIdentityRequestBody](../../models/operations/updateorgenduseridentityrequestbody.md) | :heavy_check_mark:                                                                                               | N/A                                                                                                              |
+| `xOnBehalfOf`                                                                                                    | `*string`                                                                                                        | :heavy_minus_sign:                                                                                               | Optional external end-user identifier forwarded by the API gateway.                                              |
+| `opts`                                                                                                           | [][operations.Option](../../models/operations/option.md)                                                         | :heavy_minus_sign:                                                                                               | The options for this request.                                                                                    |
+
+### Response
+
+**[*operations.UpdateOrgEndUserIdentityResponse](../../models/operations/updateorgenduseridentityresponse.md), error**
+
+### Errors
+
+| Error Type                                             | Status Code                                            | Content Type                                           |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| apierrors.UpdateOrgEndUserIdentityBadRequestError      | 400                                                    | application/json                                       |
+| apierrors.UpdateOrgEndUserIdentityUnauthorizedError    | 401                                                    | application/json                                       |
+| apierrors.UpdateOrgEndUserIdentityForbiddenError       | 403                                                    | application/json                                       |
+| apierrors.UpdateOrgEndUserIdentityNotFoundError        | 404                                                    | application/json                                       |
+| apierrors.UpdateOrgEndUserIdentityConflictError        | 409                                                    | application/json                                       |
+| apierrors.UpdateOrgEndUserIdentityGoneError            | 410                                                    | application/json                                       |
+| apierrors.UpdateOrgEndUserIdentityTooManyRequestsError | 429                                                    | application/json                                       |
+| apierrors.APIError                                     | 4XX, 5XX                                               | \*/\*                                                  |
 
 ## GetServicedBy
 

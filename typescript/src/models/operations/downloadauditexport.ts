@@ -23,15 +23,13 @@ export type DownloadAuditExportRequest = {
   xOnBehalfOf?: string | undefined;
 };
 
-export type DownloadAuditExportResponseBody = {};
-
 export type DownloadAuditExportResponseResult =
-  | Array<DownloadAuditExportResponseBody>
+  | Array<{ [k: string]: any }>
   | string;
 
 export type DownloadAuditExportResponse = {
   headers: { [k: string]: Array<string> };
-  result: Array<DownloadAuditExportResponseBody> | string;
+  result: Array<{ [k: string]: any }> | string;
 };
 
 /** @internal */
@@ -94,54 +92,16 @@ export function downloadAuditExportRequestFromJSON(
 }
 
 /** @internal */
-export const DownloadAuditExportResponseBody$inboundSchema: z.ZodType<
-  DownloadAuditExportResponseBody,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type DownloadAuditExportResponseBody$Outbound = {};
-
-/** @internal */
-export const DownloadAuditExportResponseBody$outboundSchema: z.ZodType<
-  DownloadAuditExportResponseBody$Outbound,
-  z.ZodTypeDef,
-  DownloadAuditExportResponseBody
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function downloadAuditExportResponseBodyToJSON(
-  downloadAuditExportResponseBody: DownloadAuditExportResponseBody,
-): string {
-  return JSON.stringify(
-    DownloadAuditExportResponseBody$outboundSchema.parse(
-      downloadAuditExportResponseBody,
-    ),
-  );
-}
-export function downloadAuditExportResponseBodyFromJSON(
-  jsonString: string,
-): SafeParseResult<DownloadAuditExportResponseBody, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => DownloadAuditExportResponseBody$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'DownloadAuditExportResponseBody' from JSON`,
-  );
-}
-
-/** @internal */
 export const DownloadAuditExportResponseResult$inboundSchema: z.ZodType<
   DownloadAuditExportResponseResult,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([
-    z.array(z.lazy(() => DownloadAuditExportResponseBody$inboundSchema)),
-    z.string(),
-  ])
+  z.union([z.array(z.record(z.any())), z.string()])
 );
 /** @internal */
 export type DownloadAuditExportResponseResult$Outbound =
-  | Array<DownloadAuditExportResponseBody$Outbound>
+  | Array<{ [k: string]: any }>
   | string;
 
 /** @internal */
@@ -150,10 +110,7 @@ export const DownloadAuditExportResponseResult$outboundSchema: z.ZodType<
   z.ZodTypeDef,
   DownloadAuditExportResponseResult
 > = /* @__PURE__ */ lazySchema$(() =>
-  z.union([
-    z.array(z.lazy(() => DownloadAuditExportResponseBody$outboundSchema)),
-    z.string(),
-  ])
+  z.union([z.array(z.record(z.any())), z.string()])
 );
 
 export function downloadAuditExportResponseResultToJSON(
@@ -183,10 +140,7 @@ export const DownloadAuditExportResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     Headers: z.record(z.array(z.string())).default({}),
-    Result: z.union([
-      z.array(z.lazy(() => DownloadAuditExportResponseBody$inboundSchema)),
-      z.string(),
-    ]),
+    Result: z.union([z.array(z.record(z.any())), z.string()]),
   }).transform((v) => {
     return remap$(v, {
       "Headers": "headers",
@@ -197,7 +151,7 @@ export const DownloadAuditExportResponse$inboundSchema: z.ZodType<
 /** @internal */
 export type DownloadAuditExportResponse$Outbound = {
   Headers: { [k: string]: Array<string> };
-  Result: Array<DownloadAuditExportResponseBody$Outbound> | string;
+  Result: Array<{ [k: string]: any }> | string;
 };
 
 /** @internal */
@@ -208,10 +162,7 @@ export const DownloadAuditExportResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     headers: z.record(z.array(z.string())),
-    result: z.union([
-      z.array(z.lazy(() => DownloadAuditExportResponseBody$outboundSchema)),
-      z.string(),
-    ]),
+    result: z.union([z.array(z.record(z.any())), z.string()]),
   }).transform((v) => {
     return remap$(v, {
       headers: "Headers",

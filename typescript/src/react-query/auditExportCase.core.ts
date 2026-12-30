@@ -73,7 +73,7 @@ export function buildAuditExportCaseQuery(
 export function queryKeyAuditExportCase(
   responseId: string,
   parameters: {
-    format?: operations.QueryParamFormat | undefined;
+    format?: operations.ExportAuditCaseQueryParamFormat | undefined;
     orgId?: string | undefined;
     xOnBehalfOf?: string | undefined;
   },

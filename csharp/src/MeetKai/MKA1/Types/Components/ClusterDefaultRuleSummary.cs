@@ -32,7 +32,7 @@ namespace MeetKai.MKA1.Types.Components
         public bool? CheckOutput { get; set; }
 
         /// <summary>
-        /// When this guardrail checks model output: once on the finished text (final, the default) or while it streams.
+        /// When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams.
         /// </summary>
         [JsonProperty("output_timing")]
         public ClusterDefaultRuleSummaryOutputTiming? OutputTiming { get; set; }

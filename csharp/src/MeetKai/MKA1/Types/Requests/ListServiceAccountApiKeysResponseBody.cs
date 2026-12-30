@@ -46,6 +46,9 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("scopes")]
         public List<string> Scopes { get; set; } = default!;
 
+        [JsonProperty("refuseOnBehalfOfHeader")]
+        public bool RefuseOnBehalfOfHeader { get; set; } = default!;
+
         [JsonProperty("rateLimitEnabled")]
         public bool? RateLimitEnabled { get; set; } = null;
 

@@ -18,7 +18,7 @@ export type GetModelRequest = {
   xOnBehalfOf?: string | undefined;
 };
 
-export const ModelType = {
+export const GetModelModelType = {
   Llm: "llm",
   Embeddings: "embeddings",
   Images: "images",
@@ -27,7 +27,7 @@ export const ModelType = {
   Rerank: "rerank",
   Decisions: "decisions",
 } as const;
-export type ModelType = ClosedEnum<typeof ModelType>;
+export type GetModelModelType = ClosedEnum<typeof GetModelModelType>;
 
 export type MaxImageResolution = {
   /**
@@ -165,7 +165,7 @@ export type GetModelResponseBody = {
   object: "model";
   created: number;
   ownedBy: string;
-  modelType: ModelType;
+  modelType: GetModelModelType;
   /**
    * Modalities this model accepts as input, mirroring the registry's `capabilities.modalities.input` (e.g. `["text", "image"]`). Clients use it to decide whether an attachment — an image, audio clip, or video — can be sent to this model at all.
    */
@@ -311,11 +311,13 @@ export function getModelRequestFromJSON(
 }
 
 /** @internal */
-export const ModelType$inboundSchema: z.ZodNativeEnum<typeof ModelType> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ModelType));
+export const GetModelModelType$inboundSchema: z.ZodNativeEnum<
+  typeof GetModelModelType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetModelModelType));
 /** @internal */
-export const ModelType$outboundSchema: z.ZodNativeEnum<typeof ModelType> =
-  ModelType$inboundSchema;
+export const GetModelModelType$outboundSchema: z.ZodNativeEnum<
+  typeof GetModelModelType
+> = GetModelModelType$inboundSchema;
 
 /** @internal */
 export const MaxImageResolution$inboundSchema: z.ZodType<
@@ -749,7 +751,7 @@ export const GetModelResponseBody$inboundSchema: z.ZodType<
     object: z.literal("model"),
     created: z.number().int(),
     owned_by: z.string(),
-    model_type: ModelType$inboundSchema,
+    model_type: GetModelModelType$inboundSchema,
     input_modalities: z.array(z.string()),
     output_modalities: z.array(z.string()),
     context_window: z.nullable(z.number().int()),
@@ -839,7 +841,7 @@ export const GetModelResponseBody$outboundSchema: z.ZodType<
     object: z.literal("model"),
     created: z.number().int(),
     ownedBy: z.string(),
-    modelType: ModelType$outboundSchema,
+    modelType: GetModelModelType$outboundSchema,
     inputModalities: z.array(z.string()),
     outputModalities: z.array(z.string()),
     contextWindow: z.nullable(z.number().int()),

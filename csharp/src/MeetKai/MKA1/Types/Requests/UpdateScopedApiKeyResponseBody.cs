@@ -31,6 +31,9 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("orgId")]
         public string OrgId { get; set; } = default!;
 
+        [JsonProperty("refuseOnBehalfOfHeader")]
+        public bool RefuseOnBehalfOfHeader { get; set; } = default!;
+
         [JsonProperty("expiresAt", NullValueHandling = NullValueHandling.Include)]
         public string? ExpiresAt { get; set; }
     }

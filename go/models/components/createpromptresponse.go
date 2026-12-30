@@ -20,6 +20,8 @@ type CreatePromptResponseVersion struct {
 	object string `const:"prompt.version" json:"object"`
 	// The prompt template text with {{variable}} placeholders
 	Template string `json:"template"`
+	// Who created this version. Null for older versions or versions owned by another organization.
+	CreatedBy *ConfigVersionActor `json:"created_by"`
 	// Timestamp when this version was created
 	CreatedAt time.Time `json:"created_at"`
 }
@@ -65,6 +67,13 @@ func (c *CreatePromptResponseVersion) GetTemplate() string {
 		return ""
 	}
 	return c.Template
+}
+
+func (c *CreatePromptResponseVersion) GetCreatedBy() *ConfigVersionActor {
+	if c == nil {
+		return nil
+	}
+	return c.CreatedBy
 }
 
 func (c *CreatePromptResponseVersion) GetCreatedAt() time.Time {

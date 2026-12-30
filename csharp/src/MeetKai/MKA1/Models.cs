@@ -29,10 +29,10 @@ namespace MeetKai.MKA1
         /// List available models.
         /// </summary>
         /// <remarks>
-        /// Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.<br/>
+        /// Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListModelsRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListModelsResponse"/> response envelope when completed.</returns>
@@ -41,7 +41,7 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public Task<ListModelsResponse> ListAsync(
-            string? xOnBehalfOf = null,
+            ListModelsRequest? request = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         );
@@ -885,10 +885,10 @@ namespace MeetKai.MKA1
         /// List available models.
         /// </summary>
         /// <remarks>
-        /// Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.<br/>
+        /// Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
-        /// <param name="xOnBehalfOf">Optional external end-user identifier forwarded by the API gateway.</param>
+        /// <param name="request">A <see cref="ListModelsRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
         /// <param name="cancellationToken">An optional cancellation token to signal when the operation should be aborted.</param>
         /// <returns>An awaitable task that returns a <see cref="ListModelsResponse"/> response envelope when completed.</returns>
@@ -897,17 +897,13 @@ namespace MeetKai.MKA1
         /// <exception cref="ResponseValidationException">The response body could not be deserialized.</exception>
         /// <exception cref="APIException">Default API Exception. Thrown when the API returns a 4XX or 5XX response.</exception>
         public async Task<ListModelsResponse> ListAsync(
-            string? xOnBehalfOf = null,
+            ListModelsRequest? request = null,
             RetryConfig? retryConfig = null,
             CancellationToken? cancellationToken = null
         )
         {
-            var request = new ListModelsRequest() {
-                XOnBehalfOf = xOnBehalfOf,
-            };
-
             string baseUrl = this.SDKConfiguration.GetTemplatedServerUrl();
-            var urlString = baseUrl + "/api/v1/llm/models";
+            var urlString = URLBuilder.Build(baseUrl, "/api/v1/llm/models", request, null);
 
             var httpRequest = new HttpRequestMessage(HttpMethod.Get, urlString);
             httpRequest.Headers.Add("user-agent", SDKConfiguration.UserAgent);

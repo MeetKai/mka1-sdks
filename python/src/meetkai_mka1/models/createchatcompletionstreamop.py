@@ -77,14 +77,14 @@ class CreateChatCompletionStreamRequest(BaseModel):
         return m
 
 
-class CreateChatCompletionStreamResponseBody3TypedDict(TypedDict):
+class ResponseBody3TypedDict(TypedDict):
     event: Literal["error"]
     data: NotRequired[Nullable[str]]
     id: NotRequired[str]
     retry: NotRequired[int]
 
 
-class CreateChatCompletionStreamResponseBody3(BaseModel):
+class ResponseBody3(BaseModel):
     event: Annotated[
         Annotated[Literal["error"], AfterValidator(validate_const("error"))],
         pydantic.Field(alias="event"),
@@ -129,14 +129,14 @@ class CreateChatCompletionStreamResponseBody3(BaseModel):
         return m
 
 
-class CreateChatCompletionStreamResponseBody2TypedDict(TypedDict):
+class ResponseBody2TypedDict(TypedDict):
     event: Literal["done"]
     data: NotRequired[Nullable[str]]
     id: NotRequired[str]
     retry: NotRequired[int]
 
 
-class CreateChatCompletionStreamResponseBody2(BaseModel):
+class ResponseBody2(BaseModel):
     event: Annotated[
         Annotated[Literal["done"], AfterValidator(validate_const("done"))],
         pydantic.Field(alias="event"),
@@ -181,7 +181,7 @@ class CreateChatCompletionStreamResponseBody2(BaseModel):
         return m
 
 
-class CreateChatCompletionStreamResponseBody1TypedDict(TypedDict):
+class ResponseBody1TypedDict(TypedDict):
     data: OpenAIChatCompletionChunkTypedDict
     r"""Represents a streamed chunk of a chat completion response"""
     event: Literal["message"]
@@ -189,7 +189,7 @@ class CreateChatCompletionStreamResponseBody1TypedDict(TypedDict):
     retry: NotRequired[int]
 
 
-class CreateChatCompletionStreamResponseBody1(BaseModel):
+class ResponseBody1(BaseModel):
     data: OpenAIChatCompletionChunk
     r"""Represents a streamed chunk of a chat completion response"""
 
@@ -228,11 +228,7 @@ class CreateChatCompletionStreamResponseBody1(BaseModel):
 
 CreateChatCompletionStreamResponseBodyTypedDict = TypeAliasType(
     "CreateChatCompletionStreamResponseBodyTypedDict",
-    Union[
-        CreateChatCompletionStreamResponseBody1TypedDict,
-        CreateChatCompletionStreamResponseBody2TypedDict,
-        CreateChatCompletionStreamResponseBody3TypedDict,
-    ],
+    Union[ResponseBody1TypedDict, ResponseBody2TypedDict, ResponseBody3TypedDict],
 )
 r"""OK"""
 
@@ -248,17 +244,17 @@ class UnknownCreateChatCompletionStreamResponseBody(BaseModel):
 
 
 _CREATE_CHAT_COMPLETION_STREAM_RESPONSE_BODY_VARIANTS: dict[str, Any] = {
-    "message": CreateChatCompletionStreamResponseBody1,
-    "done": CreateChatCompletionStreamResponseBody2,
-    "error": CreateChatCompletionStreamResponseBody3,
+    "message": ResponseBody1,
+    "done": ResponseBody2,
+    "error": ResponseBody3,
 }
 
 
 CreateChatCompletionStreamResponseBody = Annotated[
     Union[
-        CreateChatCompletionStreamResponseBody1,
-        CreateChatCompletionStreamResponseBody2,
-        CreateChatCompletionStreamResponseBody3,
+        ResponseBody1,
+        ResponseBody2,
+        ResponseBody3,
         UnknownCreateChatCompletionStreamResponseBody,
     ],
     BeforeValidator(
@@ -275,14 +271,14 @@ r"""OK"""
 
 
 try:
-    CreateChatCompletionStreamResponseBody3.model_rebuild()
+    ResponseBody3.model_rebuild()
 except NameError:
     pass
 try:
-    CreateChatCompletionStreamResponseBody2.model_rebuild()
+    ResponseBody2.model_rebuild()
 except NameError:
     pass
 try:
-    CreateChatCompletionStreamResponseBody1.model_rebuild()
+    ResponseBody1.model_rebuild()
 except NameError:
     pass

@@ -14,6 +14,7 @@ export type UpdateServiceAccountApiKeyRequestBody = {
   rateLimitEnabled?: boolean | undefined;
   rateLimitTimeWindow?: number | undefined;
   rateLimitMax?: number | undefined;
+  refuseOnBehalfOfHeader?: boolean | undefined;
   expiresAt?: Date | null | undefined;
 };
 
@@ -48,6 +49,7 @@ export const UpdateServiceAccountApiKeyRequestBody$inboundSchema: z.ZodType<
     rateLimitEnabled: z.boolean().optional(),
     rateLimitTimeWindow: z.number().optional(),
     rateLimitMax: z.number().optional(),
+    refuseOnBehalfOfHeader: z.boolean().optional(),
     expiresAt: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
@@ -60,6 +62,7 @@ export type UpdateServiceAccountApiKeyRequestBody$Outbound = {
   rateLimitEnabled?: boolean | undefined;
   rateLimitTimeWindow?: number | undefined;
   rateLimitMax?: number | undefined;
+  refuseOnBehalfOfHeader?: boolean | undefined;
   expiresAt?: string | null | undefined;
 };
 
@@ -75,6 +78,7 @@ export const UpdateServiceAccountApiKeyRequestBody$outboundSchema: z.ZodType<
     rateLimitEnabled: z.boolean().optional(),
     rateLimitTimeWindow: z.number().optional(),
     rateLimitMax: z.number().optional(),
+    refuseOnBehalfOfHeader: z.boolean().optional(),
     expiresAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
   })
 );

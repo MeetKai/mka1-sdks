@@ -39,7 +39,16 @@ export function buildLlmModelsListQuery(
   queryFn: (context: QueryFunctionContext) => Promise<LlmModelsListQueryData>;
 } {
   return {
-    queryKey: queryKeyLlmModelsList({ xOnBehalfOf: request.xOnBehalfOf }),
+    queryKey: queryKeyLlmModelsList({
+      search: request.search,
+      developer: request.developer,
+      modelType: request.modelType,
+      status: request.status,
+      sortBy: request.sortBy,
+      order: request.order,
+      limit: request.limit,
+      xOnBehalfOf: request.xOnBehalfOf,
+    }),
     queryFn: async function llmModelsListQueryFn(
       ctx,
     ): Promise<LlmModelsListQueryData> {
@@ -64,7 +73,16 @@ export function buildLlmModelsListQuery(
 }
 
 export function queryKeyLlmModelsList(
-  parameters: { xOnBehalfOf?: string | undefined },
+  parameters: {
+    search?: string | undefined;
+    developer?: string | undefined;
+    modelType?: operations.ModelType | undefined;
+    status?: operations.ListModelsQueryParamStatus | undefined;
+    sortBy?: operations.SortBy | undefined;
+    order?: operations.ListModelsQueryParamOrder | undefined;
+    limit?: number | undefined;
+    xOnBehalfOf?: string | undefined;
+  },
 ): QueryKey {
   return ["@meetkai/mka1", "models", "list", parameters];
 }

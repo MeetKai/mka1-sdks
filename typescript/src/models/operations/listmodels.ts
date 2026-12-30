@@ -10,7 +10,84 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { RFCDate } from "../../types/rfcdate.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
+/**
+ * Only return models of this type.
+ */
+export const ModelType = {
+  Llm: "llm",
+  Embeddings: "embeddings",
+  Images: "images",
+  SpeechToText: "speech_to_text",
+  TextToSpeech: "text_to_speech",
+  Rerank: "rerank",
+} as const;
+/**
+ * Only return models of this type.
+ */
+export type ModelType = ClosedEnum<typeof ModelType>;
+
+/**
+ * Filter by model lifecycle status.
+ */
+export const ListModelsQueryParamStatus = {
+  Active: "active",
+  Deprecated: "deprecated",
+  Retired: "retired",
+} as const;
+/**
+ * Filter by model lifecycle status.
+ */
+export type ListModelsQueryParamStatus = ClosedEnum<
+  typeof ListModelsQueryParamStatus
+>;
+
+/**
+ * Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+ */
+export const SortBy = {
+  Id: "id",
+  Created: "created",
+  ReleaseDate: "release_date",
+} as const;
+/**
+ * Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+ */
+export type SortBy = ClosedEnum<typeof SortBy>;
+
+/**
+ * Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+ */
+export const ListModelsQueryParamOrder = {
+  Asc: "asc",
+  Desc: "desc",
+} as const;
+/**
+ * Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+ */
+export type ListModelsQueryParamOrder = ClosedEnum<
+  typeof ListModelsQueryParamOrder
+>;
+
 export type ListModelsRequest = {
+  search?: string | undefined;
+  developer?: string | undefined;
+  /**
+   * Only return models of this type.
+   */
+  modelType?: ModelType | undefined;
+  /**
+   * Filter by model lifecycle status.
+   */
+  status?: ListModelsQueryParamStatus | undefined;
+  /**
+   * Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+   */
+  sortBy?: SortBy | undefined;
+  /**
+   * Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+   */
+  order?: ListModelsQueryParamOrder | undefined;
+  limit?: number | undefined;
   /**
    * Optional external end-user identifier forwarded by the API gateway.
    */
@@ -261,21 +338,69 @@ export type ListModelsResponseBody = {
 };
 
 /** @internal */
+export const ModelType$inboundSchema: z.ZodNativeEnum<typeof ModelType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ModelType));
+/** @internal */
+export const ModelType$outboundSchema: z.ZodNativeEnum<typeof ModelType> =
+  ModelType$inboundSchema;
+
+/** @internal */
+export const ListModelsQueryParamStatus$inboundSchema: z.ZodNativeEnum<
+  typeof ListModelsQueryParamStatus
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListModelsQueryParamStatus));
+/** @internal */
+export const ListModelsQueryParamStatus$outboundSchema: z.ZodNativeEnum<
+  typeof ListModelsQueryParamStatus
+> = ListModelsQueryParamStatus$inboundSchema;
+
+/** @internal */
+export const SortBy$inboundSchema: z.ZodNativeEnum<typeof SortBy> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SortBy));
+/** @internal */
+export const SortBy$outboundSchema: z.ZodNativeEnum<typeof SortBy> =
+  SortBy$inboundSchema;
+
+/** @internal */
+export const ListModelsQueryParamOrder$inboundSchema: z.ZodNativeEnum<
+  typeof ListModelsQueryParamOrder
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListModelsQueryParamOrder));
+/** @internal */
+export const ListModelsQueryParamOrder$outboundSchema: z.ZodNativeEnum<
+  typeof ListModelsQueryParamOrder
+> = ListModelsQueryParamOrder$inboundSchema;
+
+/** @internal */
 export const ListModelsRequest$inboundSchema: z.ZodType<
   ListModelsRequest,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    search: z.string().optional(),
+    developer: z.string().optional(),
+    model_type: ModelType$inboundSchema.optional(),
+    status: ListModelsQueryParamStatus$inboundSchema.optional(),
+    sort_by: SortBy$inboundSchema.optional(),
+    order: ListModelsQueryParamOrder$inboundSchema.optional(),
+    limit: z.number().int().optional(),
     "X-On-Behalf-Of": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      "model_type": "modelType",
+      "sort_by": "sortBy",
       "X-On-Behalf-Of": "xOnBehalfOf",
     });
   })
 );
 /** @internal */
 export type ListModelsRequest$Outbound = {
+  search?: string | undefined;
+  developer?: string | undefined;
+  model_type?: string | undefined;
+  status?: string | undefined;
+  sort_by?: string | undefined;
+  order?: string | undefined;
+  limit?: number | undefined;
   "X-On-Behalf-Of"?: string | undefined;
 };
 
@@ -286,9 +411,18 @@ export const ListModelsRequest$outboundSchema: z.ZodType<
   ListModelsRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    search: z.string().optional(),
+    developer: z.string().optional(),
+    modelType: ModelType$outboundSchema.optional(),
+    status: ListModelsQueryParamStatus$outboundSchema.optional(),
+    sortBy: SortBy$outboundSchema.optional(),
+    order: ListModelsQueryParamOrder$outboundSchema.optional(),
+    limit: z.number().int().optional(),
     xOnBehalfOf: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
+      modelType: "model_type",
+      sortBy: "sort_by",
       xOnBehalfOf: "X-On-Behalf-Of",
     });
   })

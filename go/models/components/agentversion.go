@@ -35,13 +35,73 @@ func (e *AgentVersionObject) IsExact() bool {
 	return false
 }
 
+type AgentVersionType string
+
+const (
+	AgentVersionTypeUser           AgentVersionType = "user"
+	AgentVersionTypeServiceAccount AgentVersionType = "service-account"
+	AgentVersionTypeSystem         AgentVersionType = "system"
+)
+
+func (e AgentVersionType) ToPointer() *AgentVersionType {
+	return &e
+}
+
+// AgentVersionTypeValues returns every known AgentVersionType value in schema order.
+func AgentVersionTypeValues() []AgentVersionType {
+	return []AgentVersionType{
+		AgentVersionTypeUser,
+		AgentVersionTypeServiceAccount,
+		AgentVersionTypeSystem,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *AgentVersionType) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "user", "service-account", "system":
+			return true
+		}
+	}
+	return false
+}
+
+type AgentVersionCreatedBy struct {
+	Type     AgentVersionType `json:"type"`
+	ID       *string          `json:"id"`
+	APIKeyID *string          `json:"api_key_id"`
+}
+
+func (a *AgentVersionCreatedBy) GetType() AgentVersionType {
+	if a == nil {
+		return AgentVersionType("")
+	}
+	return a.Type
+}
+
+func (a *AgentVersionCreatedBy) GetID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.ID
+}
+
+func (a *AgentVersionCreatedBy) GetAPIKeyID() *string {
+	if a == nil {
+		return nil
+	}
+	return a.APIKeyID
+}
+
 type AgentVersion struct {
 	Object  AgentVersionObject `json:"object"`
 	ID      string             `json:"id"`
 	AgentID string             `json:"agent_id"`
 	Version int64              `json:"version"`
 	// True when this version matches the agent's current configuration.
-	IsCurrent bool `json:"is_current"`
+	IsCurrent bool                   `json:"is_current"`
+	CreatedBy *AgentVersionCreatedBy `json:"created_by"`
 	// When this version was produced by a rollback, the version it was restored from.
 	RestoredFromVersion *int64                `json:"restored_from_version"`
 	Name                string                `json:"name"`
@@ -104,6 +164,13 @@ func (a *AgentVersion) GetIsCurrent() bool {
 		return false
 	}
 	return a.IsCurrent
+}
+
+func (a *AgentVersion) GetCreatedBy() *AgentVersionCreatedBy {
+	if a == nil {
+		return nil
+	}
+	return a.CreatedBy
 }
 
 func (a *AgentVersion) GetRestoredFromVersion() *int64 {

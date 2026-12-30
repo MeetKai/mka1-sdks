@@ -30,7 +30,7 @@ import { Result } from "../types/fp.js";
  * Share a function tool
  *
  * @remarks
- * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. A team can be any team of the organization. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
+ * Shares it with a person, a service account, an end user or a team of its organization, as reader or writer. `writer` includes `reader`. The role replaces any role they already hold, in one write. It has one home team, and a share stays inside it: the team named must be its home team, a person or service account a member of that team, and an end user is given a share only by a request acting in that team. Only its managers can call this: its creator and the admins of its organization. A share does not change who can reach it yet: that is still decided by organization and team, and the caller must reach it that way to call this.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

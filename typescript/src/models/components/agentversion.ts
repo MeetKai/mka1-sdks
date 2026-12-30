@@ -32,6 +32,19 @@ export const AgentVersionObject = {
 } as const;
 export type AgentVersionObject = ClosedEnum<typeof AgentVersionObject>;
 
+export const AgentVersionType = {
+  User: "user",
+  ServiceAccount: "service-account",
+  System: "system",
+} as const;
+export type AgentVersionType = ClosedEnum<typeof AgentVersionType>;
+
+export type AgentVersionCreatedBy = {
+  type: AgentVersionType;
+  id: string | null;
+  apiKeyId: string | null;
+};
+
 export type AgentVersion = {
   object: AgentVersionObject;
   id: string;
@@ -41,6 +54,7 @@ export type AgentVersion = {
    * True when this version matches the agent's current configuration.
    */
   isCurrent: boolean;
+  createdBy: AgentVersionCreatedBy | null;
   /**
    * When this version was produced by a rollback, the version it was restored from.
    */
@@ -73,6 +87,72 @@ export const AgentVersionObject$outboundSchema: z.ZodNativeEnum<
 > = AgentVersionObject$inboundSchema;
 
 /** @internal */
+export const AgentVersionType$inboundSchema: z.ZodNativeEnum<
+  typeof AgentVersionType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AgentVersionType));
+/** @internal */
+export const AgentVersionType$outboundSchema: z.ZodNativeEnum<
+  typeof AgentVersionType
+> = AgentVersionType$inboundSchema;
+
+/** @internal */
+export const AgentVersionCreatedBy$inboundSchema: z.ZodType<
+  AgentVersionCreatedBy,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: AgentVersionType$inboundSchema,
+    id: z.nullable(z.string()),
+    api_key_id: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      "api_key_id": "apiKeyId",
+    });
+  })
+);
+/** @internal */
+export type AgentVersionCreatedBy$Outbound = {
+  type: string;
+  id: string | null;
+  api_key_id: string | null;
+};
+
+/** @internal */
+export const AgentVersionCreatedBy$outboundSchema: z.ZodType<
+  AgentVersionCreatedBy$Outbound,
+  z.ZodTypeDef,
+  AgentVersionCreatedBy
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    type: AgentVersionType$outboundSchema,
+    id: z.nullable(z.string()),
+    apiKeyId: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      apiKeyId: "api_key_id",
+    });
+  })
+);
+
+export function agentVersionCreatedByToJSON(
+  agentVersionCreatedBy: AgentVersionCreatedBy,
+): string {
+  return JSON.stringify(
+    AgentVersionCreatedBy$outboundSchema.parse(agentVersionCreatedBy),
+  );
+}
+export function agentVersionCreatedByFromJSON(
+  jsonString: string,
+): SafeParseResult<AgentVersionCreatedBy, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AgentVersionCreatedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AgentVersionCreatedBy' from JSON`,
+  );
+}
+
+/** @internal */
 export const AgentVersion$inboundSchema: z.ZodType<
   AgentVersion,
   z.ZodTypeDef,
@@ -84,6 +164,7 @@ export const AgentVersion$inboundSchema: z.ZodType<
     agent_id: z.string(),
     version: z.number().int(),
     is_current: z.boolean(),
+    created_by: z.nullable(z.lazy(() => AgentVersionCreatedBy$inboundSchema)),
     restored_from_version: z.nullable(z.number().int()),
     name: z.string(),
     description: z.nullable(z.string()),
@@ -104,6 +185,7 @@ export const AgentVersion$inboundSchema: z.ZodType<
     return remap$(v, {
       "agent_id": "agentId",
       "is_current": "isCurrent",
+      "created_by": "createdBy",
       "restored_from_version": "restoredFromVersion",
       "tool_choice": "toolChoice",
       "parallel_tool_calls": "parallelToolCalls",
@@ -120,6 +202,7 @@ export type AgentVersion$Outbound = {
   agent_id: string;
   version: number;
   is_current: boolean;
+  created_by: AgentVersionCreatedBy$Outbound | null;
   restored_from_version: number | null;
   name: string;
   description: string | null;
@@ -148,6 +231,7 @@ export const AgentVersion$outboundSchema: z.ZodType<
     agentId: z.string(),
     version: z.number().int(),
     isCurrent: z.boolean(),
+    createdBy: z.nullable(z.lazy(() => AgentVersionCreatedBy$outboundSchema)),
     restoredFromVersion: z.nullable(z.number().int()),
     name: z.string(),
     description: z.nullable(z.string()),
@@ -166,6 +250,7 @@ export const AgentVersion$outboundSchema: z.ZodType<
     return remap$(v, {
       agentId: "agent_id",
       isCurrent: "is_current",
+      createdBy: "created_by",
       restoredFromVersion: "restored_from_version",
       toolChoice: "tool_choice",
       parallelToolCalls: "parallel_tool_calls",

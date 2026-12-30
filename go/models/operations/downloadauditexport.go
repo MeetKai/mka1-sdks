@@ -37,13 +37,10 @@ func (d *DownloadAuditExportRequest) GetXOnBehalfOf() *string {
 	return d.XOnBehalfOf
 }
 
-type DownloadAuditExportResponseBody struct {
-}
-
 type DownloadAuditExportResponse struct {
 	HTTPMeta components.HTTPMetadata `json:"-"`
 	// The export file.
-	ResponseBodies []DownloadAuditExportResponseBody
+	Maps []map[string]any
 	// The export file.
 	Res     *string
 	Headers map[string][]string
@@ -67,11 +64,11 @@ func (d *DownloadAuditExportResponse) GetHTTPMeta() components.HTTPMetadata {
 	return d.HTTPMeta
 }
 
-func (d *DownloadAuditExportResponse) GetResponseBodies() []DownloadAuditExportResponseBody {
+func (d *DownloadAuditExportResponse) GetMaps() []map[string]any {
 	if d == nil {
 		return nil
 	}
-	return d.ResponseBodies
+	return d.Maps
 }
 
 func (d *DownloadAuditExportResponse) GetRes() *string {

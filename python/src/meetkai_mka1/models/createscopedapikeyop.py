@@ -50,6 +50,7 @@ class CreateScopedAPIKeyRequestBodyTypedDict(TypedDict):
     rate_limit_enabled: NotRequired[bool]
     rate_limit_time_window: NotRequired[float]
     rate_limit_max: NotRequired[float]
+    refuse_on_behalf_of_header: NotRequired[bool]
     on_behalf_of: NotRequired[OnBehalfOfTypedDict]
 
 
@@ -74,6 +75,10 @@ class CreateScopedAPIKeyRequestBody(BaseModel):
         None
     )
 
+    refuse_on_behalf_of_header: Annotated[
+        Optional[bool], pydantic.Field(alias="refuseOnBehalfOfHeader")
+    ] = None
+
     on_behalf_of: Annotated[
         Optional[OnBehalfOf], pydantic.Field(alias="onBehalfOf")
     ] = None
@@ -89,6 +94,7 @@ class CreateScopedAPIKeyRequestBody(BaseModel):
                 "rateLimitEnabled",
                 "rateLimitTimeWindow",
                 "rateLimitMax",
+                "refuseOnBehalfOfHeader",
                 "onBehalfOf",
             ]
         )
@@ -182,6 +188,7 @@ class CreateScopedAPIKeyResponseTypedDict(TypedDict):
     org_id: Nullable[str]
     team_id: Nullable[str]
     scopes: List[str]
+    refuse_on_behalf_of_header: bool
     name: NotRequired[Nullable[str]]
     key: NotRequired[str]
     prefix: NotRequired[Nullable[str]]
@@ -206,6 +213,10 @@ class CreateScopedAPIKeyResponse(BaseModel):
     team_id: Annotated[Nullable[str], pydantic.Field(alias="teamId")]
 
     scopes: List[str]
+
+    refuse_on_behalf_of_header: Annotated[
+        bool, pydantic.Field(alias="refuseOnBehalfOfHeader")
+    ]
 
     name: OptionalNullable[str] = UNSET
 

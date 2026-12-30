@@ -12,6 +12,13 @@ class Models(BaseSDK):
     def list(
         self,
         *,
+        search: Optional[str] = None,
+        developer: Optional[str] = None,
+        model_type: Optional[models.QueryParamModelType] = None,
+        status: Optional[models.ListModelsQueryParamStatus] = None,
+        sort_by: Optional[models.SortBy] = None,
+        order: Optional[models.ListModelsOrder] = None,
+        limit: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -20,10 +27,17 @@ class Models(BaseSDK):
     ) -> models.ListModelsResponse:
         r"""List available models
 
-        Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
+        Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.
 
         If set, this operation will use `bearer_auth` from the global security.
 
+        :param search:
+        :param developer:
+        :param model_type: Only return models of this type.
+        :param status: Filter by model lifecycle status.
+        :param sort_by: Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+        :param order: Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+        :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -41,6 +55,13 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ListModelsRequest(
+            search=search,
+            developer=developer,
+            model_type=model_type,
+            status=status,
+            sort_by=sort_by,
+            order=order,
+            limit=limit,
             x_on_behalf_of=x_on_behalf_of,
         )
 
@@ -109,6 +130,13 @@ class Models(BaseSDK):
     async def list_async(
         self,
         *,
+        search: Optional[str] = None,
+        developer: Optional[str] = None,
+        model_type: Optional[models.QueryParamModelType] = None,
+        status: Optional[models.ListModelsQueryParamStatus] = None,
+        sort_by: Optional[models.SortBy] = None,
+        order: Optional[models.ListModelsOrder] = None,
+        limit: Optional[int] = None,
         x_on_behalf_of: Optional[str] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -117,10 +145,17 @@ class Models(BaseSDK):
     ) -> models.ListModelsResponse:
         r"""List available models
 
-        Lists active, visible models and aliases. Check capabilities, limits and lifecycle before choosing an ID. Card fields may be null. An alias can change its serving model over time.
+        Lists models and aliases visible to the caller. Filters combine with AND. Without sorting, models retain registry order followed by aliases. To compare releases use sort_by=release_date and order=desc without a limit so ties and undated matches remain visible. Aliases can change targets.
 
         If set, this operation will use `bearer_auth` from the global security.
 
+        :param search:
+        :param developer:
+        :param model_type: Only return models of this type.
+        :param status: Filter by model lifecycle status.
+        :param sort_by: Sort by public ID, creation timestamp or release date. Missing dates sort last in both directions. Ties use ID ascending.
+        :param order: Sort direction. Defaults to ascending when sort_by is set. Used alone, sorts by ID.
+        :param limit:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -138,6 +173,13 @@ class Models(BaseSDK):
             base_url = self._get_url(base_url, url_variables)
 
         request = models.ListModelsRequest(
+            search=search,
+            developer=developer,
+            model_type=model_type,
+            status=status,
+            sort_by=sort_by,
+            order=order,
+            limit=limit,
             x_on_behalf_of=x_on_behalf_of,
         )
 

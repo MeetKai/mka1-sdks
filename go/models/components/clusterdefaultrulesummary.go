@@ -6,7 +6,7 @@ import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
 )
 
-// ClusterDefaultRuleSummaryOutputTiming - When this guardrail checks model output: once on the finished text (final, the default) or while it streams
+// ClusterDefaultRuleSummaryOutputTiming - When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
 type ClusterDefaultRuleSummaryOutputTiming string
 
 const (
@@ -43,7 +43,7 @@ type ClusterDefaultRuleSummary struct {
 	Enabled bool          `json:"enabled"`
 	// Whether this guardrail also checks model output
 	CheckOutput *bool `json:"check_output,omitzero"`
-	// When this guardrail checks model output: once on the finished text (final, the default) or while it streams
+	// When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
 	OutputTiming *ClusterDefaultRuleSummaryOutputTiming `json:"output_timing,omitzero"`
 	// Request sources this guardrail checks
 	InputSources []GuardrailInputSource `json:"input_sources"`

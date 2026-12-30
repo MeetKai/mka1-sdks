@@ -18,7 +18,7 @@ namespace MeetKai.MKA1.Types.Components
     public class PromptInjectionConfig
     {
         /// <summary>
-        /// Detection threshold (0-1).
+        /// Has no effect: the check looks for fixed phrases, which either match or do not.
         /// </summary>
         [JsonProperty("threshold")]
         public double? Threshold { get; set; } = 0.7D;

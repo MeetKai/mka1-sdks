@@ -223,7 +223,8 @@ namespace MeetKai.MKA1
         /// Update a service-account API key.
         /// </summary>
         /// <remarks>
-        /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
+        /// Update a service-account key's scopes (and optionally its name, rate limit, expiry or `refuseOnBehalfOfHeader`). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`.<br/>
+        /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="UpdateServiceAccountApiKeyRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>
@@ -2410,7 +2411,8 @@ namespace MeetKai.MKA1
         /// Update a service-account API key.
         /// </summary>
         /// <remarks>
-        /// If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.
+        /// Update a service-account key's scopes (and optionally its name, rate limit, expiry or `refuseOnBehalfOfHeader`). Setting `refuseOnBehalfOfHeader` to `false` is refused with 403 while the organization refuses `X-On-Behalf-Of`.<br/>
+        /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="request">A <see cref="UpdateServiceAccountApiKeyRequest"/> parameter.</param>
         /// <param name="retryConfig">The retry configuration to use for this operation.</param>

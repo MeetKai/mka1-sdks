@@ -1,5 +1,84 @@
 # Changelog
 
+## v0.31.7 — 2026-12-30
+No SDK method changes.
+
+## v0.31.6 — 2026-12-30
+### Other changes
+* `sdk.audit.list_streams()`: Added
+* `sdk.audit.create_stream()`: Added
+* `sdk.audit.get_stream()`: Added
+* `sdk.audit.update_stream()`: Added
+* `sdk.audit.delete_stream()`: Added
+* `sdk.audit.test_stream()`: Added
+
+## v0.31.5 — 2026-12-30
+### Other changes
+* `sdk.agents.list_function_tool_versions()`: Added
+* `sdk.agents.restore_function_tool_version()`: Added
+* `sdk.agents.list_open_api_tool_set_versions()`: Added
+* `sdk.agents.restore_open_api_tool_set_version()`: Added
+* `sdk.agent_versions.list_agent_versions()`: `response.data[].created_by` Added
+* `sdk.agent_versions.get_agent_version()`: `response.created_by` Added
+
+## v0.31.4 — 2026-12-29
+### Other changes
+* `sdk.llm.evals.create_suite_version()`: `response.created_by` Added
+* `sdk.llm.evals.list_suite_versions()`: `response.data[].created_by` Added
+* `sdk.llm.evals.get_suite_version()`: `response.created_by` Added
+* `sdk.llm.prompts.create()`: `response.version.created_by` Added
+* `sdk.llm.prompts.create_version()`: `response.created_by` Added
+* `sdk.llm.prompts.list_versions()`: `response.data[].created_by` Added
+* `sdk.llm.prompts.get_version()`: `response.created_by` Added
+* `sdk.llm.skills.create_version()`: `response.created_by` Added
+* `sdk.llm.skills.list_versions()`: `response.data[].created_by` Added
+* `sdk.llm.skills.get_version()`: `response.created_by` Added
+
+## v0.31.3 — 2026-12-29
+No SDK method changes.
+
+## v0.31.2 — 2026-12-28
+### Other changes
+* `sdk.guardrails.get_cluster_default_guardrails()`: `response` Changed
+* `sdk.guardrails.update_cluster_default_guardrails()`: `response` Changed
+* `sdk.guardrails.reset_cluster_default_guardrails()`: `response` Changed
+
+## v0.31.1 — 2026-12-28
+### Other changes
+* `sdk.audit.list_security_events()`: Added
+* `sdk.audit.export_security_events()`: Added
+
+## v0.31.0 — 2026-12-28
+### ⚠️ Breaking changes
+* `sdk.audit.download_export()`: `response.[]` Changed
+
+## v0.30.16 — 2026-12-28
+### Other changes
+* `sdk.llm.models.list()`: `request` Changed
+
+## v0.30.15 — 2026-12-28
+### Other changes
+* `sdk.auth.orgs.get_end_user_identity()`: Added
+* `sdk.auth.orgs.update_end_user_identity()`: Added
+* `sdk.auth.api_keys.create()`:
+  * `request.body.refuse_on_behalf_of_header` Added
+  * `response.refuse_on_behalf_of_header` Added
+* `sdk.auth.api_keys.list()`: `response.[].refuse_on_behalf_of_header` Added
+* `sdk.auth.api_keys.update()`:
+  * `request.body.refuse_on_behalf_of_header` Added
+  * `response.refuse_on_behalf_of_header` Added
+* `sdk.auth.service_accounts.list_api_keys()`: `response.[].refuse_on_behalf_of_header` Added
+* `sdk.auth.service_accounts.update_api_key()`: `request.refuse_on_behalf_of_header` Added
+* `sdk.auth.cluster.accept_invite()`: `response.api_key.refuse_on_behalf_of_header` Added
+
+## v0.30.14 — 2026-12-28
+No SDK method changes.
+
+## v0.30.13 — 2026-12-28
+### Other changes
+* `sdk.audit.list_changes()`: Added
+* `sdk.audit.export_changes()`: Added
+
 ## v0.30.12 — 2026-12-23
 No SDK method changes.
 

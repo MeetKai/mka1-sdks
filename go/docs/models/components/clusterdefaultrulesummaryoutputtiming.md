@@ -1,6 +1,6 @@
 # ClusterDefaultRuleSummaryOutputTiming
 
-When this guardrail checks model output: once on the finished text (final, the default) or while it streams
+When this guardrail checks model output: once on the finished text (final, also when absent) or while it streams
 
 ## Example Usage
 

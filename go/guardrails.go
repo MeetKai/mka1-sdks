@@ -1174,7 +1174,7 @@ func (s *Guardrails) TestGuardrails(ctx context.Context, body components.TestGua
 }
 
 // GetClusterDefaultGuardrails - Get the cluster default guardrails
-// Cluster operator view of the default guardrails enforced beneath the org-wide and team policies of every enrolled organization. Until an operator saves one, the built-in default applies: switched on, with no rules, so nothing is enforced.
+// Cluster operator view of the default guardrails enforced beneath the org-wide and team policies of every enrolled organization. Until an operator saves one, the built-in default applies: switched on, with a prompt-attack classifier if the cluster is configured with a model for it, otherwise with no rules, so nothing is enforced.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Guardrails) GetClusterDefaultGuardrails(ctx context.Context, opts ...operations.Option) (*operations.GetClusterDefaultGuardrailsResponse, error) {
@@ -1617,7 +1617,7 @@ func (s *Guardrails) UpdateClusterDefaultGuardrails(ctx context.Context, request
 }
 
 // ResetClusterDefaultGuardrails - Reset the cluster default guardrails
-// Delete the saved cluster default so the built-in default applies again: switched on, with no rules, so nothing is enforced. To stop enforcing a cluster default, update it with enabled set to false instead.
+// Delete the saved cluster default so the built-in default applies again: switched on, with a prompt-attack classifier if the cluster is configured with a model for it, otherwise with no rules, so nothing is enforced. To stop enforcing a cluster default, update it with enabled set to false instead.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Guardrails) ResetClusterDefaultGuardrails(ctx context.Context, opts ...operations.Option) (*operations.ResetClusterDefaultGuardrailsResponse, error) {
