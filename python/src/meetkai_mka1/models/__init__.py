@@ -5881,6 +5881,16 @@ if TYPE_CHECKING:
         ListTeamsTeam,
         ListTeamsTeamTypedDict,
     )
+    from .listtenantnetworkpolicyversionsop import (
+        ListTenantNetworkPolicyVersionsRequest,
+        ListTenantNetworkPolicyVersionsRequestTypedDict,
+        ListTenantNetworkPolicyVersionsScope,
+    )
+    from .listtenantresourcepolicyversionsop import (
+        ListTenantResourcePolicyVersionsRequest,
+        ListTenantResourcePolicyVersionsRequestTypedDict,
+        ListTenantResourcePolicyVersionsScope,
+    )
     from .listtexttospeechhistoryop import (
         ListTextToSpeechHistoryOrder,
         ListTextToSpeechHistoryRequest,
@@ -6217,6 +6227,10 @@ if TYPE_CHECKING:
         MoveAgentConversationResponseTypedDict,
     )
     from .networkaccess import NetworkAccess
+    from .networkpolicysnapshot import (
+        NetworkPolicySnapshot,
+        NetworkPolicySnapshotTypedDict,
+    )
     from .openaichatcompletion import (
         OpenAIChatCompletion,
         OpenAIChatCompletionCompletionTokensDetails,
@@ -6547,6 +6561,23 @@ if TYPE_CHECKING:
         PiiMaskingSummaryTypedDict,
     )
     from .policytooltype import PolicyToolType
+    from .policyversion_networkpolicysnapshot_ import (
+        PolicyVersionNetworkPolicySnapshot,
+        PolicyVersionNetworkPolicySnapshotTypedDict,
+    )
+    from .policyversion_resourcepolicysnapshot_ import (
+        PolicyVersionResourcePolicySnapshot,
+        PolicyVersionResourcePolicySnapshotTypedDict,
+    )
+    from .policyversionactor import PolicyVersionActor, PolicyVersionActorTypedDict
+    from .policyversionpage_networkpolicysnapshot_ import (
+        PolicyVersionPageNetworkPolicySnapshot,
+        PolicyVersionPageNetworkPolicySnapshotTypedDict,
+    )
+    from .policyversionpage_resourcepolicysnapshot_ import (
+        PolicyVersionPageResourcePolicySnapshot,
+        PolicyVersionPageResourcePolicySnapshotTypedDict,
+    )
     from .preconfiguredskill import PreconfiguredSkill, PreconfiguredSkillTypedDict
     from .preconfiguredskilllist import (
         PreconfiguredSkillList,
@@ -6980,6 +7011,10 @@ if TYPE_CHECKING:
     from .resourcepermissiongranteetype import ResourcePermissionGranteeType
     from .resourcepermissionrole import ResourcePermissionRole
     from .resourcepermissionsource import ResourcePermissionSource
+    from .resourcepolicysnapshot import (
+        ResourcePolicySnapshot,
+        ResourcePolicySnapshotTypedDict,
+    )
     from .resources import Resources, ResourcesTypedDict
     from .responseagentcallcompletedevent import (
         ResponseAgentCallCompletedEvent,
@@ -7505,6 +7540,24 @@ if TYPE_CHECKING:
         RestoreOrgRoleVersionRoleTypedDict,
         RestoreOrgRoleVersionSecurity,
         RestoreOrgRoleVersionSecurityTypedDict,
+    )
+    from .restorepolicyversion import (
+        RestorePolicyVersion,
+        RestorePolicyVersionTypedDict,
+    )
+    from .restoreresourcepolicyversion import (
+        RestoreResourcePolicyVersion,
+        RestoreResourcePolicyVersionTypedDict,
+    )
+    from .restoretenantnetworkpolicyversionop import (
+        RestoreTenantNetworkPolicyVersionRequest,
+        RestoreTenantNetworkPolicyVersionRequestTypedDict,
+        RestoreTenantNetworkPolicyVersionScope,
+    )
+    from .restoretenantresourcepolicyversionop import (
+        RestoreTenantResourcePolicyVersionRequest,
+        RestoreTenantResourcePolicyVersionRequestTypedDict,
+        RestoreTenantResourcePolicyVersionScope,
     )
     from .resumeagentruntoolapprovalop import (
         ResumeAgentRunToolApprovalRequest,
@@ -14044,6 +14097,12 @@ __all__ = [
     "ListTeamsResponseTypedDict",
     "ListTeamsTeam",
     "ListTeamsTeamTypedDict",
+    "ListTenantNetworkPolicyVersionsRequest",
+    "ListTenantNetworkPolicyVersionsRequestTypedDict",
+    "ListTenantNetworkPolicyVersionsScope",
+    "ListTenantResourcePolicyVersionsRequest",
+    "ListTenantResourcePolicyVersionsRequestTypedDict",
+    "ListTenantResourcePolicyVersionsScope",
     "ListTextToSpeechHistoryOrder",
     "ListTextToSpeechHistoryRequest",
     "ListTextToSpeechHistoryRequestTypedDict",
@@ -14279,6 +14338,8 @@ __all__ = [
     "NetworkPolicyAllowlistTypedDict",
     "NetworkPolicyPublicInternet",
     "NetworkPolicyPublicInternetTypedDict",
+    "NetworkPolicySnapshot",
+    "NetworkPolicySnapshotTypedDict",
     "NetworkPolicyTypedDict",
     "NotFoundError",
     "NotFoundErrorTypedDict",
@@ -14551,6 +14612,16 @@ __all__ = [
     "PiiMaskingSummaryTypedDict",
     "Policy",
     "PolicyToolType",
+    "PolicyVersionActor",
+    "PolicyVersionActorTypedDict",
+    "PolicyVersionNetworkPolicySnapshot",
+    "PolicyVersionNetworkPolicySnapshotTypedDict",
+    "PolicyVersionPageNetworkPolicySnapshot",
+    "PolicyVersionPageNetworkPolicySnapshotTypedDict",
+    "PolicyVersionPageResourcePolicySnapshot",
+    "PolicyVersionPageResourcePolicySnapshotTypedDict",
+    "PolicyVersionResourcePolicySnapshot",
+    "PolicyVersionResourcePolicySnapshotTypedDict",
     "PreconfiguredSkill",
     "PreconfiguredSkillList",
     "PreconfiguredSkillListTypedDict",
@@ -14895,6 +14966,8 @@ __all__ = [
     "ResourcePermissionGranteeType",
     "ResourcePermissionRole",
     "ResourcePermissionSource",
+    "ResourcePolicySnapshot",
+    "ResourcePolicySnapshotTypedDict",
     "Resources",
     "ResourcesTypedDict",
     "Response",
@@ -15211,6 +15284,16 @@ __all__ = [
     "RestoreOrgRoleVersionRoleTypedDict",
     "RestoreOrgRoleVersionSecurity",
     "RestoreOrgRoleVersionSecurityTypedDict",
+    "RestorePolicyVersion",
+    "RestorePolicyVersionTypedDict",
+    "RestoreResourcePolicyVersion",
+    "RestoreResourcePolicyVersionTypedDict",
+    "RestoreTenantNetworkPolicyVersionRequest",
+    "RestoreTenantNetworkPolicyVersionRequestTypedDict",
+    "RestoreTenantNetworkPolicyVersionScope",
+    "RestoreTenantResourcePolicyVersionRequest",
+    "RestoreTenantResourcePolicyVersionRequestTypedDict",
+    "RestoreTenantResourcePolicyVersionScope",
     "Result",
     "ResultTypedDict",
     "ResumeAgentRunToolApprovalRequest",
@@ -21340,6 +21423,12 @@ _dynamic_imports: dict[str, str] = {
     "ListTeamsResponseTypedDict": ".listteamsop",
     "ListTeamsTeam": ".listteamsop",
     "ListTeamsTeamTypedDict": ".listteamsop",
+    "ListTenantNetworkPolicyVersionsRequest": ".listtenantnetworkpolicyversionsop",
+    "ListTenantNetworkPolicyVersionsRequestTypedDict": ".listtenantnetworkpolicyversionsop",
+    "ListTenantNetworkPolicyVersionsScope": ".listtenantnetworkpolicyversionsop",
+    "ListTenantResourcePolicyVersionsRequest": ".listtenantresourcepolicyversionsop",
+    "ListTenantResourcePolicyVersionsRequestTypedDict": ".listtenantresourcepolicyversionsop",
+    "ListTenantResourcePolicyVersionsScope": ".listtenantresourcepolicyversionsop",
     "ListTextToSpeechHistoryOrder": ".listtexttospeechhistoryop",
     "ListTextToSpeechHistoryRequest": ".listtexttospeechhistoryop",
     "ListTextToSpeechHistoryRequestTypedDict": ".listtexttospeechhistoryop",
@@ -21615,6 +21704,8 @@ _dynamic_imports: dict[str, str] = {
     "MoveAgentConversationResponse": ".moveagentconversationop",
     "MoveAgentConversationResponseTypedDict": ".moveagentconversationop",
     "NetworkAccess": ".networkaccess",
+    "NetworkPolicySnapshot": ".networkpolicysnapshot",
+    "NetworkPolicySnapshotTypedDict": ".networkpolicysnapshot",
     "OpenAIChatCompletion": ".openaichatcompletion",
     "OpenAIChatCompletionCompletionTokensDetails": ".openaichatcompletion",
     "OpenAIChatCompletionCompletionTokensDetailsTypedDict": ".openaichatcompletion",
@@ -21891,6 +21982,16 @@ _dynamic_imports: dict[str, str] = {
     "PiiMaskingSummaryCountsTypedDict": ".piimaskingsummary",
     "PiiMaskingSummaryTypedDict": ".piimaskingsummary",
     "PolicyToolType": ".policytooltype",
+    "PolicyVersionNetworkPolicySnapshot": ".policyversion_networkpolicysnapshot_",
+    "PolicyVersionNetworkPolicySnapshotTypedDict": ".policyversion_networkpolicysnapshot_",
+    "PolicyVersionResourcePolicySnapshot": ".policyversion_resourcepolicysnapshot_",
+    "PolicyVersionResourcePolicySnapshotTypedDict": ".policyversion_resourcepolicysnapshot_",
+    "PolicyVersionActor": ".policyversionactor",
+    "PolicyVersionActorTypedDict": ".policyversionactor",
+    "PolicyVersionPageNetworkPolicySnapshot": ".policyversionpage_networkpolicysnapshot_",
+    "PolicyVersionPageNetworkPolicySnapshotTypedDict": ".policyversionpage_networkpolicysnapshot_",
+    "PolicyVersionPageResourcePolicySnapshot": ".policyversionpage_resourcepolicysnapshot_",
+    "PolicyVersionPageResourcePolicySnapshotTypedDict": ".policyversionpage_resourcepolicysnapshot_",
     "PreconfiguredSkill": ".preconfiguredskill",
     "PreconfiguredSkillTypedDict": ".preconfiguredskill",
     "PreconfiguredSkillList": ".preconfiguredskilllist",
@@ -22216,6 +22317,8 @@ _dynamic_imports: dict[str, str] = {
     "ResourcePermissionGranteeType": ".resourcepermissiongranteetype",
     "ResourcePermissionRole": ".resourcepermissionrole",
     "ResourcePermissionSource": ".resourcepermissionsource",
+    "ResourcePolicySnapshot": ".resourcepolicysnapshot",
+    "ResourcePolicySnapshotTypedDict": ".resourcepolicysnapshot",
     "Resources": ".resources",
     "ResourcesTypedDict": ".resources",
     "ResponseAgentCallCompletedEvent": ".responseagentcallcompletedevent",
@@ -22547,6 +22650,16 @@ _dynamic_imports: dict[str, str] = {
     "RestoreOrgRoleVersionRoleTypedDict": ".restoreorgroleversionop",
     "RestoreOrgRoleVersionSecurity": ".restoreorgroleversionop",
     "RestoreOrgRoleVersionSecurityTypedDict": ".restoreorgroleversionop",
+    "RestorePolicyVersion": ".restorepolicyversion",
+    "RestorePolicyVersionTypedDict": ".restorepolicyversion",
+    "RestoreResourcePolicyVersion": ".restoreresourcepolicyversion",
+    "RestoreResourcePolicyVersionTypedDict": ".restoreresourcepolicyversion",
+    "RestoreTenantNetworkPolicyVersionRequest": ".restoretenantnetworkpolicyversionop",
+    "RestoreTenantNetworkPolicyVersionRequestTypedDict": ".restoretenantnetworkpolicyversionop",
+    "RestoreTenantNetworkPolicyVersionScope": ".restoretenantnetworkpolicyversionop",
+    "RestoreTenantResourcePolicyVersionRequest": ".restoretenantresourcepolicyversionop",
+    "RestoreTenantResourcePolicyVersionRequestTypedDict": ".restoretenantresourcepolicyversionop",
+    "RestoreTenantResourcePolicyVersionScope": ".restoretenantresourcepolicyversionop",
     "ResumeAgentRunToolApprovalRequest": ".resumeagentruntoolapprovalop",
     "ResumeAgentRunToolApprovalRequestTypedDict": ".resumeagentruntoolapprovalop",
     "ResumeAgentScheduleRequest": ".resumeagentscheduleop",

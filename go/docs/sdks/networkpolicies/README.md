@@ -7,6 +7,8 @@
 * [Effective](#effective) - Get Effective Network Policy
 * [Get](#get) - Get Tenant Network Policy
 * [Set](#set) - Set Tenant Network Policy
+* [ListVersions](#listversions) - List tenant network policy versions
+* [RestoreVersion](#restoreversion) - Restore a tenant network policy version
 
 ## Effective
 
@@ -172,6 +174,127 @@ func main() {
 ### Response
 
 **[*operations.SetTenantNetworkPolicyResponse](../../models/operations/settenantnetworkpolicyresponse.md), error**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| apierrors.HTTPValidationError | 422                           | application/json              |
+| apierrors.APIError            | 4XX, 5XX                      | \*/\*                         |
+
+## ListVersions
+
+Read saved settings for the authenticated organization or team, newest first. Requires the same permission as reading the current policy. Use limit and pass next_page as page to read older versions. Returns 503 while the history is unavailable.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listTenantNetworkPolicyVersions" method="get" path="/api/v1/sandbox/network-policy/{scope}/versions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Sandbox.NetworkPolicies.ListVersions(ctx, operations.ListTenantNetworkPolicyVersionsRequest{
+        Scope: operations.ListTenantNetworkPolicyVersionsScopeOrganization,
+        ExpectedOrganizationID: optionalnullable.From(mka1.Pointer("org_123")),
+        ExpectedTeamID: optionalnullable.From(mka1.Pointer("team_123")),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.PolicyVersionPageNetworkPolicySnapshot != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                              | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                                                  | :heavy_check_mark:                                                                                                     | The context to use for the request.                                                                                    |
+| `request`                                                                                                              | [operations.ListTenantNetworkPolicyVersionsRequest](../../models/operations/listtenantnetworkpolicyversionsrequest.md) | :heavy_check_mark:                                                                                                     | The request object to use for the request.                                                                             |
+| `opts`                                                                                                                 | [][operations.Option](../../models/operations/option.md)                                                               | :heavy_minus_sign:                                                                                                     | The options for this request.                                                                                          |
+
+### Response
+
+**[*operations.ListTenantNetworkPolicyVersionsResponse](../../models/operations/listtenantnetworkpolicyversionsresponse.md), error**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| apierrors.HTTPValidationError | 422                           | application/json              |
+| apierrors.APIError            | 4XX, 5XX                      | \*/\*                         |
+
+## RestoreVersion
+
+Save an earlier version as a new revision. Requires a browser session and a fresh administrator check. Send expected_revision to reject stale writes. Current policy validation and runner upgrade checks apply. Returns 503 while the history is unavailable.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restoreTenantNetworkPolicyVersion" method="post" path="/api/v1/sandbox/network-policy/{scope}/versions/{version}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Sandbox.NetworkPolicies.RestoreVersion(ctx, operations.RestoreTenantNetworkPolicyVersionRequest{
+        Scope: operations.RestoreTenantNetworkPolicyVersionScopeOrganization,
+        Version: 1,
+        ExpectedOrganizationID: optionalnullable.From(mka1.Pointer("org_123")),
+        ExpectedTeamID: optionalnullable.From(mka1.Pointer("team_123")),
+        Body: components.RestorePolicyVersion{
+            ExpectedRevision: 2,
+        },
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.TenantNetworkPolicy != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                  | Type                                                                                                                       | Required                                                                                                                   | Description                                                                                                                |
+| -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                      | [context.Context](https://pkg.go.dev/context#Context)                                                                      | :heavy_check_mark:                                                                                                         | The context to use for the request.                                                                                        |
+| `request`                                                                                                                  | [operations.RestoreTenantNetworkPolicyVersionRequest](../../models/operations/restoretenantnetworkpolicyversionrequest.md) | :heavy_check_mark:                                                                                                         | The request object to use for the request.                                                                                 |
+| `opts`                                                                                                                     | [][operations.Option](../../models/operations/option.md)                                                                   | :heavy_minus_sign:                                                                                                         | The options for this request.                                                                                              |
+
+### Response
+
+**[*operations.RestoreTenantNetworkPolicyVersionResponse](../../models/operations/restoretenantnetworkpolicyversionresponse.md), error**
 
 ### Errors
 

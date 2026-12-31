@@ -1108,11 +1108,15 @@ func main() {
 * [Effective](docs/sdks/networkpolicies/README.md#effective) - Get Effective Network Policy
 * [Get](docs/sdks/networkpolicies/README.md#get) - Get Tenant Network Policy
 * [Set](docs/sdks/networkpolicies/README.md#set) - Set Tenant Network Policy
+* [ListVersions](docs/sdks/networkpolicies/README.md#listversions) - List tenant network policy versions
+* [RestoreVersion](docs/sdks/networkpolicies/README.md#restoreversion) - Restore a tenant network policy version
 
 #### [Sandbox.ResourcePolicies](docs/sdks/resourcepolicies/README.md)
 
 * [Get](docs/sdks/resourcepolicies/README.md#get) - Get Tenant Resource Policy
 * [Set](docs/sdks/resourcepolicies/README.md#set) - Set Tenant Resource Policy
+* [ListVersions](docs/sdks/resourcepolicies/README.md#listversions) - List tenant resource policy versions
+* [RestoreVersion](docs/sdks/resourcepolicies/README.md#restoreversion) - Restore a tenant resource policy version
 
 ### [Session](docs/sdks/session/README.md)
 

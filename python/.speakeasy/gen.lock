@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: edaf91b87737d11de8e572d2925530f3
+  docChecksum: 494212b607459e01294d135aa0f4057d
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.9
-  configChecksum: 2d7b74b14974209ac436e0160fcc8ba9
+  releaseVersion: 0.31.10
+  configChecksum: 733ea73679ac71f36702370848209555
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 1225a232-5ca2-4138-881e-d3cbc4788e47
-  pristine_commit_hash: f0672d50f5ba9650047af788f4d378c1829bfdd4
-  pristine_tree_hash: d5e6a5b7870830a1056b2267568c63629e685182
+  generation_id: aa56d437-aa1d-4273-a828-0b2fa3c9ddbe
+  pristine_commit_hash: 4b4519465ee19eceb16b39e2f60f4bbe97ddd7fd
+  pristine_tree_hash: a5c71f0786b3a6d1fcfcfe81ca53b60991fc0136
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:bf28cd46a39866e8d64bacb901db1a971c3acf9d
-    pristine_git_object: 3d72f09e31199230be8b867413ec1e3f4d1313d2
+    last_write_checksum: sha1:aaf5f1f8093afb1bb7a9d33c4affae6e5c1a98aa
+    pristine_git_object: 695fb0352351a1ba85fd55b4719b0d60aac85621
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:a90007d158dfbfd19af34eb79299309ca08cb0c2
-    pristine_git_object: 71f98d421ca1e8bb0ea71d05af487fc34c492229
+    last_write_checksum: sha1:96393a57a2491350c98911eeadc8cfb76bc81ef0
+    pristine_git_object: 8506c4d1475ed5d8fb87f11f000d66f75331226f
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -918,8 +918,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:24a1df729a1e25c9188fbb14737c953c4be7fb4c
-    pristine_git_object: d58db22959eddbfa0ac3c288abbf52a1f66d047c
+    last_write_checksum: sha1:f037f6a81b2831636f445f0d7d9825bcf693d25e
+    pristine_git_object: cbac7df4b51a558f2959a5cbdd3c49d55b19904c
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -5540,6 +5540,14 @@ trackedFiles:
     id: e95e529621c9
     last_write_checksum: sha1:5086998426bc6e44d146662f91370093d1cc5443
     pristine_git_object: 302ba6fe25bc38ae5db9ae13132202381feda88b
+  src/meetkai_mka1/models/listtenantnetworkpolicyversionsop.py:
+    id: 8a7dd4c497de
+    last_write_checksum: sha1:9775edb598c7fdf11789f782653b5e95a13d8656
+    pristine_git_object: 18089466656810065b810b98a5bfb7bbd12e200c
+  src/meetkai_mka1/models/listtenantresourcepolicyversionsop.py:
+    id: 43f891d36b28
+    last_write_checksum: sha1:45d4f54828f4b19f93b90e5ef5117a8268ece4d4
+    pristine_git_object: f002126e198fd04fe02189916921f29a7187a4c3
   src/meetkai_mka1/models/listtexttospeechhistoryop.py:
     id: 3822bc9d95bb
     last_write_checksum: sha1:b33cef9284a66e2b1769f67939999f0f073cee2c
@@ -5888,6 +5896,10 @@ trackedFiles:
     id: 72725b78d869
     last_write_checksum: sha1:56bfcd56a1046076e0f7805913528eec2525c0c1
     pristine_git_object: d135ad6581d4ab262cea9f272c9fb50f4fb179e4
+  src/meetkai_mka1/models/networkpolicysnapshot.py:
+    id: 43606553ff5b
+    last_write_checksum: sha1:c65c3828893ea921cb53ea01f367bca85ee1af9a
+    pristine_git_object: b102498f24766b1b749a38577503ed12bdba5bef
   src/meetkai_mka1/models/openaichatcompletion.py:
     id: 587903119d42
     last_write_checksum: sha1:9812ac677faf333f48a3995c45d6707ade27aab7
@@ -6104,6 +6116,26 @@ trackedFiles:
     id: 4a59db37d7d6
     last_write_checksum: sha1:1a1afc0e761d491684d61c49aedec618c117a349
     pristine_git_object: a485bc09aa7984a41bc9313129a3b6dd0f4a8d2a
+  src/meetkai_mka1/models/policyversion_networkpolicysnapshot_.py:
+    id: 9f6aa25fc607
+    last_write_checksum: sha1:976bda80dd98b5236b6de2d59e5704c7098f3640
+    pristine_git_object: dea70e9915cf3ba0442d25a44e9f0b9d7eea1fd2
+  src/meetkai_mka1/models/policyversion_resourcepolicysnapshot_.py:
+    id: 656c2824f861
+    last_write_checksum: sha1:e81115518cded3caa25a8b2abddc2089b0d597d8
+    pristine_git_object: 3c7ff42f82a47a2f2807844ee5142c227f96665f
+  src/meetkai_mka1/models/policyversionactor.py:
+    id: e97304cc4e62
+    last_write_checksum: sha1:44188727fe6e177157bc0fdeb67dcc681e42cabb
+    pristine_git_object: ea60e520c3803c25df0196529abe88c6257cca82
+  src/meetkai_mka1/models/policyversionpage_networkpolicysnapshot_.py:
+    id: 38102886f619
+    last_write_checksum: sha1:2423f58cc5898d5133b48818c9386b6cf32d6f8a
+    pristine_git_object: a821beea9cbd23d112d89e5b7bbebdc2078aa08b
+  src/meetkai_mka1/models/policyversionpage_resourcepolicysnapshot_.py:
+    id: c664d2268a6e
+    last_write_checksum: sha1:b3faf9a903176479061742e13c877da48d03d699
+    pristine_git_object: fd381fc6aec81bcba035550b573587db8889566b
   src/meetkai_mka1/models/preconfiguredskill.py:
     id: e0943073aeb8
     last_write_checksum: sha1:8b0bd01e53f070a067f3622c66190128ff950e69
@@ -6488,6 +6520,10 @@ trackedFiles:
     id: a7305b0e48b5
     last_write_checksum: sha1:423cd0e9c68d14a418bc63707018325eafe74e8c
     pristine_git_object: fd352844c6afb0260382a56706cd8c9dbbea20dc
+  src/meetkai_mka1/models/resourcepolicysnapshot.py:
+    id: 6c3a587a9ae9
+    last_write_checksum: sha1:cd0b69e2fabce3f1f80934cfe0c98561c99d1f5d
+    pristine_git_object: 314239593703572f62f6aeb97b73bb953d278516
   src/meetkai_mka1/models/resources.py:
     id: b6f459e80e7f
     last_write_checksum: sha1:1d152175e6eaa4595a9ee28bbbb96ca032045522
@@ -6928,6 +6964,22 @@ trackedFiles:
     id: d620390379eb
     last_write_checksum: sha1:24f26593057f4e7f36a144a0bf28684d3a423d85
     pristine_git_object: 6c86735166514f7c2b4bbb11f84638a933910d3f
+  src/meetkai_mka1/models/restorepolicyversion.py:
+    id: e6ac04a4a80e
+    last_write_checksum: sha1:42d7b24bc96dec33ca2ea062859baa5b2942661f
+    pristine_git_object: 38de403e34168a02da7d746cdcf2089ccec807a8
+  src/meetkai_mka1/models/restoreresourcepolicyversion.py:
+    id: 6b2b3c67b719
+    last_write_checksum: sha1:50d5fd6cc337a94566e445ce5f8c94e2cfecf3a3
+    pristine_git_object: 09b816483ad4589a3c9f8b36971b30434986b94e
+  src/meetkai_mka1/models/restoretenantnetworkpolicyversionop.py:
+    id: 19a99e883833
+    last_write_checksum: sha1:060196a02a6e9895ba3ce5a5ce3e3ad7f28566b2
+    pristine_git_object: c6442f9ded8037235e624fbdc9517fd742c7ca8f
+  src/meetkai_mka1/models/restoretenantresourcepolicyversionop.py:
+    id: 988f62f56363
+    last_write_checksum: sha1:53ae6c55abd1f529bf0c75db992d3a30295b9e9d
+    pristine_git_object: 282803f412c1c4a37feaefbdf12e61aff5b1336d
   src/meetkai_mka1/models/resumeagentruntoolapprovalop.py:
     id: 6681f521d8b8
     last_write_checksum: sha1:65f1ddca4af31cd02fb47092e448f93fbf12f721
@@ -8514,8 +8566,8 @@ trackedFiles:
     pristine_git_object: d2839361b3dc60e5f3335c4b457bdb27ec515165
   src/meetkai_mka1/networkpolicies.py:
     id: 12cb7b2cfca2
-    last_write_checksum: sha1:19d08fd64c8ae4e8f4bc0afc773f0e6fda2341b3
-    pristine_git_object: e82757c87a1679aff123958b158b1eb1cf1fc76e
+    last_write_checksum: sha1:9db2477a2d2f12661a095f5df019c3847f68187d
+    pristine_git_object: eec1d0ff83e89b2a59b6f94b75099cf99a8a068a
   src/meetkai_mka1/oauth.py:
     id: 5dfa5c2fb31c
     last_write_checksum: sha1:84e4f18f9c67ea1f7cb4efd61544bfe2409ef9c9
@@ -8550,8 +8602,8 @@ trackedFiles:
     pristine_git_object: 15ebbbf7826173de4b29084d7de1da4e78dac356
   src/meetkai_mka1/resourcepolicies.py:
     id: 73bc5e62fd3f
-    last_write_checksum: sha1:b630f8c48d9f6234f275be4d73ff81ad6acfd771
-    pristine_git_object: 542e23830d12625fcc4821e23949c645cec752b8
+    last_write_checksum: sha1:92a5af826cba84b56d1876c9f7755861466de78d
+    pristine_git_object: 907332d5ef970f8a49b934fafe919fd1ecf4c3e8
   src/meetkai_mka1/responses.py:
     id: e7ce2e6ae10e
     last_write_checksum: sha1:de9fd9874151d3de8fea74ec0adaf5cf7d576c2a
@@ -19217,10 +19269,70 @@ examples:
           application/json: {"message": "<value>"}
         "503":
           application/json: {"message": "<value>"}
+  listTenantNetworkPolicyVersions:
+    speakeasy-default-list-tenant-network-policy-versions:
+      parameters:
+        path:
+          scope: "organization"
+        query:
+          expected_organization_id: "org_123"
+          expected_team_id: "team_123"
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "page", "data": [{"version": 840283, "snapshot": {"enabled": false, "allowed_domains": []}, "created_by": {"type": "user", "id": "<id>"}, "restored_from": 244138, "created_at": "2026-12-20T16:10:55.472Z", "current": false}], "has_more": false, "next_page": "<value>"}
+        "422":
+          application/json: {}
+  restoreTenantNetworkPolicyVersion:
+    speakeasy-default-restore-tenant-network-policy-version:
+      parameters:
+        path:
+          scope: "organization"
+          version: 1
+        query:
+          expected_organization_id: "org_123"
+          expected_team_id: "team_123"
+      requestBody:
+        application/json: {"expected_revision": 901373}
+      responses:
+        "200":
+          application/json: {"enabled": false, "revision": 0}
+        "422":
+          application/json: {}
+  listTenantResourcePolicyVersions:
+    speakeasy-default-list-tenant-resource-policy-versions:
+      parameters:
+        path:
+          scope: "organization"
+        query:
+          expected_organization_id: "org_123"
+          expected_team_id: "team_123"
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "page", "data": [], "has_more": false, "next_page": "<value>"}
+        "422":
+          application/json: {}
+  restoreTenantResourcePolicyVersion:
+    speakeasy-default-restore-tenant-resource-policy-version:
+      parameters:
+        path:
+          scope: "organization"
+          version: 1
+        query:
+          expected_organization_id: "org_123"
+          expected_team_id: "team_123"
+      requestBody:
+        application/json: {"expected_revision": 927498}
+      responses:
+        "200":
+          application/json: {"revision": 0}
+        "422":
+          application/json: {}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Python SDK Changes:
-  * `sdk.auth.orgs.list_role_versions()`: **Added**
-  * `sdk.auth.orgs.restore_role_version()`: **Added**
-  * `sdk.auth.orgs.list_inbound_rules_versions()`: **Added**
-  * `sdk.auth.orgs.restore_inbound_rules_version()`: **Added**
+  * `sdk.sandbox.network_policies.list_versions()`: **Added**
+  * `sdk.sandbox.network_policies.restore_version()`: **Added**
+  * `sdk.sandbox.resource_policies.list_versions()`: **Added**
+  * `sdk.sandbox.resource_policies.restore_version()`: **Added**
