@@ -4,13 +4,14 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
 type ComputeSecretRotate struct {
 	Data map[string]string `json:"data"`
-	// When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
-	ExpiresAt *time.Time `json:"expires_at,omitzero"`
+	// When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed.
+	ExpiresAt optionalnullable.OptionalNullable[time.Time] `json:"expires_at,omitzero"`
 }
 
 func (c ComputeSecretRotate) MarshalJSON() ([]byte, error) {
@@ -31,7 +32,7 @@ func (c *ComputeSecretRotate) GetData() map[string]string {
 	return c.Data
 }
 
-func (c *ComputeSecretRotate) GetExpiresAt() *time.Time {
+func (c *ComputeSecretRotate) GetExpiresAt() optionalnullable.OptionalNullable[time.Time] {
 	if c == nil {
 		return nil
 	}

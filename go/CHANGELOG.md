@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.20.22 — 2026-12-31
+### Other changes
+* `Sdk.ComputeSecrets.RotateComputeSecret()`: `request.Body.ExpiresAt` Changed
+
 ## v0.20.21 — 2026-12-31
 ### Other changes
 * `Sdk.Llm.Models.AddCatalogEntry()`: `request.Request.DecisionCapabilities.InputOverflow` Added

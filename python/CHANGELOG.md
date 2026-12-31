@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.31.22 — 2026-12-31
+### Other changes
+* `sdk.compute_secrets.rotate_compute_secret()`: `request.expires_at` Changed
+
 ## v0.31.21 — 2026-12-31
 ### Other changes
 * `sdk.llm.models.add_catalog_entry()`: `request.decision_capabilities.input_overflow` Added

@@ -20,9 +20,9 @@ namespace MeetKai.MKA1.Types.Components
         public Dictionary<string, string> Data { get; set; } = default!;
 
         /// <summary>
-        /// When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
+        /// When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed.
         /// </summary>
         [JsonProperty("expires_at")]
-        public DateTime? ExpiresAt { get; set; }
+        public DateTime? ExpiresAt { get; set; } = null;
     }
 }

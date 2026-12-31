@@ -4,27 +4,30 @@ from __future__ import annotations
 from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
+    Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     current_exclude_none,
     serialize_with_info,
 )
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
-from typing import Dict, Optional
+from typing import Dict
 from typing_extensions import NotRequired, TypedDict
 
 
 class ComputeSecretRotateTypedDict(TypedDict):
     data: Dict[str, str]
-    expires_at: NotRequired[datetime]
-    r"""When the new version stops resolving for new launches. Must be in the future; omit for no expiry."""
+    expires_at: NotRequired[Nullable[datetime]]
+    r"""When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed."""
 
 
 class ComputeSecretRotate(BaseModel):
     data: Dict[str, str]
 
-    expires_at: Optional[datetime] = None
-    r"""When the new version stops resolving for new launches. Must be in the future; omit for no expiry."""
+    expires_at: OptionalNullable[datetime] = UNSET
+    r"""When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -32,6 +35,7 @@ class ComputeSecretRotate(BaseModel):
 
     def serialize_model(self, handler):
         optional_fields = set(["expires_at"])
+        nullable_fields = set(["expires_at"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -42,9 +46,17 @@ class ComputeSecretRotate(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                if val is not None or k not in optional_fields:
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
                     m[k] = val
 
         return m

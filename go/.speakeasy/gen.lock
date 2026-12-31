@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: c80cd384e3290b792e12b734e6b10f6b
+  docChecksum: f8c0ec0716d85c2dc48b20bbd1dd117e
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.21
-  configChecksum: 18f1ac302042d525685a89078be363a7
+  releaseVersion: 0.20.22
+  configChecksum: 846f2caacb18e4403d6437572ba7220a
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 9e29e201-3724-4100-8329-5906c512ed5f
-  pristine_commit_hash: 8f861803aac7b04cd67f6818e1484194e8077daf
-  pristine_tree_hash: 933e9721bc32c519d72f1afe10a8af1133d1cce6
+  generation_id: 28dc943b-91ad-4b2e-a1c8-77ef3f865a88
+  pristine_commit_hash: f4990adff11c3a3defa1ffbdf83ecfd306d59b93
+  pristine_tree_hash: 3f371cd6d272b50182abab316f44fdc13691cdc1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -151,8 +151,8 @@ trackedFiles:
     pristine_git_object: e952084eb33182602bc62e8edfd74fd86bf9b4f9
   computesecrets.go:
     id: 85f59aac0537
-    last_write_checksum: sha1:a47c4a4e49c08873c0d7a39f0c7f1a4e44e43434
-    pristine_git_object: b2c0d97db0da2b93a2f6213c56f5e88787dc3d67
+    last_write_checksum: sha1:620377bc0628530f9b1b18401823688b9d495716
+    pristine_git_object: d32dceac7aa197203e00efecc2217a462ac8ef20
   computeservices.go:
     id: 5766f5c7697a
     last_write_checksum: sha1:bc44e0bfb844b7646f87d12ed6cf184296d0776f
@@ -5435,8 +5435,8 @@ trackedFiles:
     pristine_git_object: 9d13ef7f422858532f311b48eec1bfb020ac1455
   docs/models/components/computesecretrotate.md:
     id: 268fe353bbf2
-    last_write_checksum: sha1:2cf22e8294cf2469ec25eff32fb3d473b1591c0c
-    pristine_git_object: a0e18d25b90c3d273eca3f7edab531fa8085a265
+    last_write_checksum: sha1:069c3d50d13821fdfa9cfe7a30b0264ce6b0e6d7
+    pristine_git_object: 5f2b5f90d7c6f0dddb43ed9e996184e05b505259
   docs/models/components/computeservice.md:
     id: 5505de1f7728
     last_write_checksum: sha1:d9b7eb0b21fa992f5cd027663f3378a6083e9e00
@@ -23111,8 +23111,8 @@ trackedFiles:
     pristine_git_object: aa2856f33fd995361f46a1397ca15b307b310910
   docs/sdks/computesecrets/README.md:
     id: 8d0adc508461
-    last_write_checksum: sha1:873baf5d9e1d6b1869826fbd89f2c268779d38af
-    pristine_git_object: 502d1dddfbd325339255a17cdfc123aa541ab860
+    last_write_checksum: sha1:be2e394307a39289ab1bd556195588befff5f7b6
+    pristine_git_object: 9a67fd4985bddaff8050ecb7376d6703c07673e4
   docs/sdks/computeservices/README.md:
     id: bae707f54d4b
     last_write_checksum: sha1:ee8dff0236d51b71f0fb07ceffcb44a5e886d4ed
@@ -25035,8 +25035,8 @@ trackedFiles:
     pristine_git_object: aca2293ef9ff2b20d45d18cd9f7f27792a985189
   models/components/computesecretrotate.go:
     id: 83637b35ff70
-    last_write_checksum: sha1:384806bbc4abbf89b5c1994fa56344d32ceb238a
-    pristine_git_object: 9ea408da514fc61a53e9a51d9236c4f3bba16808
+    last_write_checksum: sha1:e323a7b6f0451c91a46c6a6c48af0f8422cfa779
+    pristine_git_object: 8d45d3c7886bb91fbf6050227fc57b2b9a958b73
   models/components/computeservice.go:
     id: 63bd34157153
     last_write_checksum: sha1:4c250f840fc1b4735ced8b5361b2b071d346bf0c
@@ -32043,8 +32043,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:a94262b73927e2da55be9dedad34729d67cd4b3f
-    pristine_git_object: 60d109e4e54b3146e6644d112934c285919e8f71
+    last_write_checksum: sha1:ce6d3a42f2f1ca093f818f1dd76dcbd88b7c26c5
+    pristine_git_object: c3faea6464b18f24fe798fdbec0d24bde756e29a
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -41228,4 +41228,4 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.Models.AddCatalogEntry()`: \n  *  `request.Request.DecisionCapabilities.InputOverflow` **Added**\n* `Sdk.Llm.Models.UpdateCatalogEntry()`: \n  *  `request.Request.DecisionCapabilities.InputOverflow` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `Sdk.ComputeSecrets.RotateComputeSecret()`: \n  *  `request.Body.ExpiresAt` **Changed**\n"

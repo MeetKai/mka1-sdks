@@ -844,7 +844,7 @@ class ComputeSecrets(BaseSDK):
         id: str,
         data: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
-        expires_at: Optional[datetime] = None,
+        expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -852,14 +852,14 @@ class ComputeSecrets(BaseSDK):
     ) -> models.RotateComputeSecretResponse:
         r"""Rotate a secret
 
-        Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The expiry is set from the request: omit expires_at for a version that never expires.
+        Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The secret keeps its current expiry unless the request sends expires_at: a new time replaces it and null removes it. Once the current expiry has passed, expires_at is required.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id:
         :param data:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param expires_at: When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
+        :param expires_at: When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
@@ -957,7 +957,7 @@ class ComputeSecrets(BaseSDK):
         id: str,
         data: Mapping[str, str],
         x_on_behalf_of: Optional[str] = None,
-        expires_at: Optional[datetime] = None,
+        expires_at: OptionalNullable[datetime] = UNSET,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
         timeout_ms: Optional[int] = None,
@@ -965,14 +965,14 @@ class ComputeSecrets(BaseSDK):
     ) -> models.RotateComputeSecretResponse:
         r"""Rotate a secret
 
-        Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The expiry is set from the request: omit expires_at for a version that never expires.
+        Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The secret keeps its current expiry unless the request sends expires_at: a new time replaces it and null removes it. Once the current expiry has passed, expires_at is required.
 
         If set, this operation will use `bearer_auth` from the global security.
 
         :param id:
         :param data:
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
-        :param expires_at: When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
+        :param expires_at: When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
         :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
