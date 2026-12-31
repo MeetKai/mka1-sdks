@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.75.22 — 2026-12-31
+### Other changes
+* `sdk.computeSecrets.rotateComputeSecret()`: `request.computeSecretRotate.expiresAt` Changed
+
 ## v0.75.21 — 2026-12-31
 ### Other changes
 * `sdk.llm.models.addCatalogEntry()`: `request.decisionCapabilities.inputOverflow` Added

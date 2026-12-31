@@ -11,9 +11,9 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 export type ComputeSecretRotate = {
   data: { [k: string]: string };
   /**
-   * When the new version stops resolving for new launches. Must be in the future; omit for no expiry.
+   * When the new version stops resolving for new launches. Must be in the future; omit to keep the current expiry, or send null for no expiry. Required once the current expiry has passed.
    */
-  expiresAt?: Date | undefined;
+  expiresAt?: Date | null | undefined;
 };
 
 /** @internal */
@@ -24,8 +24,8 @@ export const ComputeSecretRotate$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.record(z.string()),
-    expires_at: z.string().datetime({ offset: true }).transform(v =>
-      new Date(v)
+    expires_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -36,7 +36,7 @@ export const ComputeSecretRotate$inboundSchema: z.ZodType<
 /** @internal */
 export type ComputeSecretRotate$Outbound = {
   data: { [k: string]: string };
-  expires_at?: string | undefined;
+  expires_at?: string | null | undefined;
 };
 
 /** @internal */
@@ -47,7 +47,7 @@ export const ComputeSecretRotate$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.record(z.string()),
-    expiresAt: z.date().transform(v => v.toISOString()).optional(),
+    expiresAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
   }).transform((v) => {
     return remap$(v, {
       expiresAt: "expires_at",

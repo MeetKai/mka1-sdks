@@ -28,7 +28,7 @@ import { Result } from "../types/fp.js";
  * Rotate a secret
  *
  * @remarks
- * Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The expiry is set from the request: omit expires_at for a version that never expires.
+ * Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The secret keeps its current expiry unless the request sends expires_at: a new time replaces it and null removes it. Once the current expiry has passed, expires_at is required.
  *
  * If set, this operation will use {@link Security.bearerAuth} from the global security.
  */

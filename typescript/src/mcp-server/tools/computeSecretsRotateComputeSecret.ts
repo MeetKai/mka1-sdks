@@ -16,7 +16,7 @@ export const tool$computeSecretsRotateComputeSecret: ToolDefinition<
   name: "compute-secrets-rotate-compute-secret",
   description: `Rotate a secret
 
-Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The expiry is set from the request: omit expires_at for a version that never expires.`,
+Replaces every value of the secret under the same id and increments its version. Resources that reference it read the new values at their next launch, retry or restart; running workloads keep the values they started with. The new keys must include every key a live resource references. The secret keeps its current expiry unless the request sends expires_at: a new time replaces it and null removes it. Once the current expiry has passed, expires_at is required.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await computeSecretsRotateComputeSecret(
