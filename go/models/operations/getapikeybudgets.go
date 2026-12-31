@@ -256,7 +256,11 @@ type GetAPIKeyBudgetsData struct {
 	Limit           float64                     `json:"limit"`
 	Thresholds      []GetAPIKeyBudgetsThreshold `json:"thresholds"`
 	AlertWebhookURL *string                     `json:"alert_webhook_url"`
-	Spend           GetAPIKeyBudgetsSpend       `json:"spend"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string               `json:"set_at"`
+	Spend GetAPIKeyBudgetsSpend `json:"spend"`
 }
 
 func (g *GetAPIKeyBudgetsData) GetID() string {
@@ -320,6 +324,20 @@ func (g *GetAPIKeyBudgetsData) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return g.AlertWebhookURL
+}
+
+func (g *GetAPIKeyBudgetsData) GetSetBy() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SetBy
+}
+
+func (g *GetAPIKeyBudgetsData) GetSetAt() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SetAt
 }
 
 func (g *GetAPIKeyBudgetsData) GetSpend() GetAPIKeyBudgetsSpend {

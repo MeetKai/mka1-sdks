@@ -43,6 +43,18 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("alert_webhook_url", NullValueHandling = NullValueHandling.Include)]
         public string? AlertWebhookUrl { get; set; }
 
+        /// <summary>
+        /// Who last set this budget. Null unless the caller may manage it.
+        /// </summary>
+        [JsonProperty("set_by", NullValueHandling = NullValueHandling.Include)]
+        public string? SetBy { get; set; }
+
+        /// <summary>
+        /// When this budget was last set, in ISO 8601 format.
+        /// </summary>
+        [JsonProperty("set_at", NullValueHandling = NullValueHandling.Include)]
+        public string? SetAt { get; set; }
+
         [JsonProperty("spend")]
         public GetUserBudgetsSpend Spend { get; set; } = default!;
     }

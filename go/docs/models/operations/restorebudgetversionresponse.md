@@ -1,0 +1,9 @@
+# RestoreBudgetVersionResponse
+
+
+## Fields
+
+| Field                                                                                                       | Type                                                                                                        | Required                                                                                                    | Description                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `HTTPMeta`                                                                                                  | [components.HTTPMetadata](../../models/components/httpmetadata.md)                                          | :heavy_check_mark:                                                                                          | N/A                                                                                                         |
+| `OneOf`                                                                                                     | [*operations.RestoreBudgetVersionResponseBody](../../models/operations/restorebudgetversionresponsebody.md) | :heavy_minus_sign:                                                                                          | OK                                                                                                          |

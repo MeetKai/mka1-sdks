@@ -383,6 +383,10 @@ type SetUserDefaultBudgetResponseBody struct {
 	Limit           float64                                 `json:"limit"`
 	Thresholds      []SetUserDefaultBudgetThresholdResponse `json:"thresholds"`
 	AlertWebhookURL *string                                 `json:"alert_webhook_url"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string `json:"set_at"`
 }
 
 func (s *SetUserDefaultBudgetResponseBody) GetID() string {
@@ -446,6 +450,20 @@ func (s *SetUserDefaultBudgetResponseBody) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return s.AlertWebhookURL
+}
+
+func (s *SetUserDefaultBudgetResponseBody) GetSetBy() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SetBy
+}
+
+func (s *SetUserDefaultBudgetResponseBody) GetSetAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SetAt
 }
 
 type SetUserDefaultBudgetResponse struct {

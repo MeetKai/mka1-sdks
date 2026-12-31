@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 422a0543991574d225218ce4eb4b0995
+  docChecksum: ea63e586a21b0fe573f77490cfacbb47
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.7
-  configChecksum: 0b6bc62bd5ceeec74194866f87cfbdbe
+  releaseVersion: 0.31.8
+  configChecksum: a70e40fdcfd1f42df4dd1634fa28d840
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 1d4cbd24-2a96-4963-887e-584acde0188b
-  pristine_commit_hash: 85299daf679e7b286c608968aa132cb29870c5e4
-  pristine_tree_hash: dbc15c9c42c6ada3e65454dac0dc1379db0d015c
+  generation_id: f4a87870-4fb6-4e53-81ce-984135198080
+  pristine_commit_hash: 4c519d47cbf07443fb888dc602d74aa6a52f7eb4
+  pristine_tree_hash: ec617e86ef5731164d49a974fab97439ca050a25
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:67ae0b2fd765725ec9d18ceac1c4e91d5e8dde8d
-    pristine_git_object: 7249d4f3714ffd1fdce42f431f9d4ca241b37b65
+    last_write_checksum: sha1:49e1585e5068307000a6c93ce7411e53bf7912a7
+    pristine_git_object: 2e7a7d3ffd3e3393c8902b49dbb4211b3ea01824
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:fb2904c3ca9544aa564685eb3eeb8515617af9cd
-    pristine_git_object: f2128eca13245947f173d372dd51dd0c5fdd8ee7
+    last_write_checksum: sha1:34d043dfde47d00f9ebc2560b8ab8d7998318c71
+    pristine_git_object: c45e2ad8b339da611443794213989dc228b29e4e
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -162,8 +162,8 @@ trackedFiles:
     pristine_git_object: 184d1ca5bc00621dc2813da1cb704e7509258316
   src/meetkai_mka1/budgets.py:
     id: 1eca18c787f8
-    last_write_checksum: sha1:3d9116a29c0ecbca67acc210400c42db293e95e7
-    pristine_git_object: b9ba1dbd2b065eb6b7f34def9ad0cb93c5813860
+    last_write_checksum: sha1:0bd690631907d2abd2ea11198f8cef32cf135973
+    pristine_git_object: 9cc2fb46b448b967cf87e8e62585309e38a77b44
   src/meetkai_mka1/cases.py:
     id: 026e009e40f5
     last_write_checksum: sha1:44953907edf09ed505ccfce829a8b7a4a71fc0d7
@@ -902,8 +902,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:8272f25e8d5749e263713be303d4371e4f02867d
-    pristine_git_object: 6e4c5a7a60221b46a696de3cf75eacecd7f4b224
+    last_write_checksum: sha1:c1a261a0015a22f6a66bc55a18f3bc6eeea5c865
+    pristine_git_object: 4c179d493b158eff4c3ced7540292cb7bf016e95
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -2306,8 +2306,8 @@ trackedFiles:
     pristine_git_object: 1e57ec1d44d93564bb9a66a0469da74b47e7f842
   src/meetkai_mka1/models/createchatcompletionstreamop.py:
     id: b4b8763d23f8
-    last_write_checksum: sha1:5b230f90f1c181cbc9660af70ea6f52652d977a6
-    pristine_git_object: 5c27e7d4dce3977f03c87b358815c4cd15c1e9be
+    last_write_checksum: sha1:fc30d292a02b6cdfc33ead7ec74973f77dfadf02
+    pristine_git_object: 326ce88e5d4bdc1c2117ccc495073e2a752bda58
   src/meetkai_mka1/models/createclusterinviteop.py:
     id: 566dbcea30c6
     last_write_checksum: sha1:f7c51fb964a375f6fe9dc3c129c59ecdcfafe3a0
@@ -4006,8 +4006,8 @@ trackedFiles:
     pristine_git_object: ff3e05d7af35249fd195ce42f43c11a524014909
   src/meetkai_mka1/models/getapikeybudgetsop.py:
     id: d8d4aab09b2c
-    last_write_checksum: sha1:60f39fc1bd2c1a4b8ee3c46385451e0e31d8d50f
-    pristine_git_object: faddbb0519e2577c5b1464aa02ad2b82dba9ff95
+    last_write_checksum: sha1:c09fd077a5961cff09b4f23fcaf3cdf1384c7edb
+    pristine_git_object: dafe848730ca5646912a222db10edf36ed355812
   src/meetkai_mka1/models/getauditexportop.py:
     id: 2feb01afa27f
     last_write_checksum: sha1:88f5c07952ed8a9b33d9a77ce37cb4f54dd4b6e9
@@ -4162,12 +4162,12 @@ trackedFiles:
     pristine_git_object: 6e2b0b6aa948d5a7c40d5795c8dabea88f6b77d2
   src/meetkai_mka1/models/getexternaluserbudgetsop.py:
     id: c8f9ca685a70
-    last_write_checksum: sha1:98ac3d623e1afbd835ae304ffd20879f467f37fb
-    pristine_git_object: 2c32e1008e06e973df644d6f206c36ad1d6c05d0
+    last_write_checksum: sha1:2486fea6e939c386935630284d3cc38092e8843e
+    pristine_git_object: 731b9aff71b4694b95eea104cc6ac01df0d0d4d7
   src/meetkai_mka1/models/getexternaluserdefaultbudgetsop.py:
     id: 623c88675664
-    last_write_checksum: sha1:11da53bb9eb13ea5f1ff38ae4f1ecb334a518223
-    pristine_git_object: fca003ea2290f79e58396a7aa1b10965e349b170
+    last_write_checksum: sha1:d294354e28b91788b01a4bc9690b1cdbc8621b0e
+    pristine_git_object: da8f762ed19e49fe80584765f22142be72ae98e7
   src/meetkai_mka1/models/getextractschemaop.py:
     id: 85cc74c41cc0
     last_write_checksum: sha1:8839b858a8f411f6af146cc50ee97577e66f89f2
@@ -4314,8 +4314,8 @@ trackedFiles:
     pristine_git_object: c08c1b272eba9972d7d69a3457aca8bc5ba78cb1
   src/meetkai_mka1/models/getorgbudgetsop.py:
     id: 996d547fd150
-    last_write_checksum: sha1:8788560620d1f0482687a273bd0ea196eb9b7abe
-    pristine_git_object: 4b0d28dc09dbd3e2c28eb7ea776e699221abcafc
+    last_write_checksum: sha1:8c4f69d2b6cade945c2b05acdd212b07b92a240b
+    pristine_git_object: d54587674d9a9aea44bf151e01db6f7107f37eb2
   src/meetkai_mka1/models/getorgbyidop.py:
     id: 831d453ae825
     last_write_checksum: sha1:0bdd41397f62186ff10250be4b3e5d9146fd2601
@@ -4506,12 +4506,12 @@ trackedFiles:
     pristine_git_object: 50cace3df490b4ea852c84861572482f4bdbc0dc
   src/meetkai_mka1/models/getteambudgetsop.py:
     id: d9f56b1f3139
-    last_write_checksum: sha1:a941efec7c2bb211f063ca6e3d2441f369fdf47b
-    pristine_git_object: 917b5dff43bc23f9de397dfa3a4031e5439a059d
+    last_write_checksum: sha1:ca858c62b8ef68b30f5fc84b7e5b828b03f535ff
+    pristine_git_object: 3fd4ed890b48e731c497e8d531a509a0e5628d59
   src/meetkai_mka1/models/getteamdefaultbudgetsop.py:
     id: b3ab85bfe30a
-    last_write_checksum: sha1:eb588c4405c65e95455d77ee9d4bff527745caba
-    pristine_git_object: 147b1cc7636ff9a5a4c9d835d2aeb99a100fa7ed
+    last_write_checksum: sha1:6bb6c6c7203fa0cca54e682e7ba388d431a14b6c
+    pristine_git_object: 6e3165f826bab117c1c1c92fa646acbb09d94d3e
   src/meetkai_mka1/models/getteammodelaccessop.py:
     id: c4fde72a9f2e
     last_write_checksum: sha1:5da5400383623994c0f1ceb9d0df25aa8f575aed
@@ -4546,12 +4546,12 @@ trackedFiles:
     pristine_git_object: a2f0a4c552bcd2adb8606adde68af26f2efee271
   src/meetkai_mka1/models/getuserbudgetsop.py:
     id: 2a6c661586bf
-    last_write_checksum: sha1:f4bec54262d4c76987c08f43cde2bea70a2713a0
-    pristine_git_object: 23e8ac98cc54248b219fd1823617d7ce2173d6a8
+    last_write_checksum: sha1:9cedf4b165c9bda64a16e02d92bc774c586d3dd2
+    pristine_git_object: 8d493940c0c568dd5a4b10f8f14ad996573f9ae5
   src/meetkai_mka1/models/getuserdefaultbudgetsop.py:
     id: c5b5aca6ca84
-    last_write_checksum: sha1:04cb82c63959cd58af8571233f7af28b7b6ec595
-    pristine_git_object: 2bb2d7e23de7a3fac3db4829ebc52af8111b7fc8
+    last_write_checksum: sha1:63b1fd0613ed7d8626cefd97b76b287f2f836ba3
+    pristine_git_object: 4685c3700f41530bb71e431e0d332370ca10348d
   src/meetkai_mka1/models/getvectorstoreconnectorop.py:
     id: 8d039c477471
     last_write_checksum: sha1:b6bac15cf473425a3b536de1943491361f4297a0
@@ -4998,8 +4998,12 @@ trackedFiles:
     pristine_git_object: c8df8c6a706ed1b7dc4d296b3400713be26ff802
   src/meetkai_mka1/models/listbudgetsop.py:
     id: d3199421921e
-    last_write_checksum: sha1:622ea6de37502335bdcb4438c86600aa9ad50d83
-    pristine_git_object: 7fa83109f674f60085117bdbd870eeaccd21c1b4
+    last_write_checksum: sha1:30e6b7d97dd8b9b0cfd08ada202101aeb9438a56
+    pristine_git_object: 9bda7c8d8f71ed91c58864d4032ab1465a52595a
+  src/meetkai_mka1/models/listbudgetversionsop.py:
+    id: b51b4186f729
+    last_write_checksum: sha1:9c6862f43caab3ee3c5d8ed7802758754d30a601
+    pristine_git_object: 7b50d6443314b039d45ea41f2700047d3fc9f474
   src/meetkai_mka1/models/listcheckpointsresponse.py:
     id: 1c605a32e115
     last_write_checksum: sha1:b5b0cf901bd94b8d77db91430160400fec019db5
@@ -6868,6 +6872,10 @@ trackedFiles:
     id: 2ad41bde7975
     last_write_checksum: sha1:141b06a36749bcea9acfcb923f48846cca07ee7a
     pristine_git_object: 96ba9d59f80a8334c1d47939bf1de5904cf8031d
+  src/meetkai_mka1/models/restorebudgetversionop.py:
+    id: ae86aec8ddea
+    last_write_checksum: sha1:6c49c88bed4937eaa9ba8dccf1575fa9616e46a4
+    pristine_git_object: 871cdcebb40d16047f1b9b28095bd2cc355f79a8
   src/meetkai_mka1/models/restorefunctiontoolversionop.py:
     id: 9f1488d5b3b2
     last_write_checksum: sha1:5a0d8b3cfd1ccf0aae1e3fa432ea941ec60f1e12
@@ -7206,8 +7214,8 @@ trackedFiles:
     pristine_git_object: 8831f968768e620b23d36ab847e1e7f2d73d6878
   src/meetkai_mka1/models/setapikeybudgetop.py:
     id: d7e447b797b5
-    last_write_checksum: sha1:59c20bd5f73211ff1b9a0a415cef29aedc5ffc44
-    pristine_git_object: 7498c1df005e290da2ef9022af3b54745dbd81aa
+    last_write_checksum: sha1:b0b3417c7355c855ccb5fd3be3098782f29155e8
+    pristine_git_object: 7b86795e241665f22777eccbdb72a783b1513332
   src/meetkai_mka1/models/setconnectorapikeyrequest.py:
     id: c401325c8491
     last_write_checksum: sha1:7889df62b3ccf1657180a6d77b06e3819145c7af
@@ -7222,12 +7230,12 @@ trackedFiles:
     pristine_git_object: e03f785a02d04c4ee851717a86eec91ae6a7fe0d
   src/meetkai_mka1/models/setexternaluserbudgetop.py:
     id: e6e2776869b2
-    last_write_checksum: sha1:745295b4f5c23387bb932c4ef9b4a80fe3a2cb33
-    pristine_git_object: 1eb7f610767f8dad24d428e1de945b0ee77ad3a7
+    last_write_checksum: sha1:b2a967ccc6058ea4586972135323d8166754a765
+    pristine_git_object: d585e79f7b5b746f715502b831dfef68c50dbc5d
   src/meetkai_mka1/models/setexternaluserdefaultbudgetop.py:
     id: 5ad2c42ecc12
-    last_write_checksum: sha1:3f5013a766d75b73f33c5746cd71f74c37c8bd03
-    pristine_git_object: bfddb96d778bfdb6dbd93258629221caba67d5d4
+    last_write_checksum: sha1:8be36bfceb57a179e59869f512bcbf65312751eb
+    pristine_git_object: 53d01ecaedee47b0618720c597a53046252857fb
   src/meetkai_mka1/models/setfeatureflagenvironmentstateop.py:
     id: b25ca71f710e
     last_write_checksum: sha1:815474f128d3bdf389373794fc64221acbfbf3ed
@@ -7246,8 +7254,8 @@ trackedFiles:
     pristine_git_object: 58b23245e54a0ec1b8be5b993c1ee439de34ddf2
   src/meetkai_mka1/models/setorgbudgetop.py:
     id: 30c5c26c866e
-    last_write_checksum: sha1:5fd9f78017c4a12a79021bc7419e88eee8b62e9c
-    pristine_git_object: 50b19a11c9603c6dd4bcd50431d7dd90a2f57b70
+    last_write_checksum: sha1:c08dcfa038131db0a432237b9423ca3bd6b7f327
+    pristine_git_object: 1a3f7ccd87713ea9bba1a7d00052cba2be63244b
   src/meetkai_mka1/models/setorgmemberrolesop.py:
     id: 679fadcfa58c
     last_write_checksum: sha1:967e961e2c92121b3c73ac700abd94d291bbe669
@@ -7270,12 +7278,12 @@ trackedFiles:
     pristine_git_object: f3c0e76691f2b19ad0a4c9b2b8cfae76bc93b9e8
   src/meetkai_mka1/models/setteambudgetop.py:
     id: b8270b7641d1
-    last_write_checksum: sha1:45033ce867e704ec30612bb60b25bd7495022e7b
-    pristine_git_object: adb6885ed59c6d2e64dae4698cd341873e7ca25b
+    last_write_checksum: sha1:bfd479d610f68a8fdad4bc2627ef31de630f31f7
+    pristine_git_object: de21937a37f973762a7136dbc42b38378df81fa0
   src/meetkai_mka1/models/setteamdefaultbudgetop.py:
     id: 171ba86888a9
-    last_write_checksum: sha1:cefed5a01b8d41b42101ba338f694d6daa7071ef
-    pristine_git_object: c95424d57e42b3a9d46069944973495201107c8e
+    last_write_checksum: sha1:7631327f50793235d1249b7ede7fb2cc5bc48f06
+    pristine_git_object: bd073a49bdea3c6e5e5093542079f12064f3b899
   src/meetkai_mka1/models/setteammodelaccessop.py:
     id: 98e010d36373
     last_write_checksum: sha1:5c0da8e73aa6338c104b926614b67f7ecb318b99
@@ -7294,12 +7302,12 @@ trackedFiles:
     pristine_git_object: 886fad43c9b3ddf21853e681d6bfd6e5ec2c0264
   src/meetkai_mka1/models/setuserbudgetop.py:
     id: 83ec4bf7ef31
-    last_write_checksum: sha1:3661a0826e352e3c7ce4945dd09781ad7f70a895
-    pristine_git_object: ddb00fea2f1b02c928d3b3f10330dc7ee6b68e57
+    last_write_checksum: sha1:453c500cf46cad91a5d4f8266a4573b4482234a0
+    pristine_git_object: d0ac21228df34313908de7475c42dc5f743f79ef
   src/meetkai_mka1/models/setuserdefaultbudgetop.py:
     id: e781988a472d
-    last_write_checksum: sha1:5fc0190cf1b82fe08e6bc9a14a7519035ba79ccd
-    pristine_git_object: 7b1f9326ef04be23b8e823bbef3145379bda525f
+    last_write_checksum: sha1:c28573341afa199e09d6aee1137a6df46969d425
+    pristine_git_object: 5536c0477418e45287e2bcd9246f95e53d948ae3
   src/meetkai_mka1/models/severity.py:
     id: a5e36df2baee
     last_write_checksum: sha1:82c0ef881daae0e2e084963c3588ac77ddcf3551
@@ -11149,7 +11157,7 @@ examples:
     speakeasy-default-list-budgets:
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "weekly", "limit": 8007.3, "thresholds": [], "alert_webhook_url": "https://square-doorpost.name"}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "weekly", "limit": 8007.3, "thresholds": [], "alert_webhook_url": "https://square-doorpost.name", "set_by": "<value>", "set_at": "<value>"}]}
   getOrgBudgets:
     speakeasy-default-get-org-budgets:
       parameters:
@@ -11157,7 +11165,7 @@ examples:
           orgId: "<id>"
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "org", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "daily", "limit": 8726.98, "thresholds": [{"pct": 477668, "action": "alert"}], "alert_webhook_url": "https://brave-hose.biz", "spend": {"window": "<value>", "cost_spent": 3012.61, "limit": 7601.98, "pct": 9545.45, "status": "blocked"}}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "org", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "daily", "limit": 8726.98, "thresholds": [{"pct": 477668, "action": "alert"}], "alert_webhook_url": "https://brave-hose.biz", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 3012.61, "limit": 7601.98, "pct": 9545.45, "status": "blocked"}}]}
   setOrgBudget:
     speakeasy-default-set-org-budget:
       parameters:
@@ -11167,7 +11175,7 @@ examples:
         application/json: {"owner": "org", "period": "monthly", "limit": 1009.12, "thresholds": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "org", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "daily", "limit": 3120.2, "thresholds": [], "alert_webhook_url": null, "spend": {"window": "<value>", "cost_spent": 9802.84, "limit": 8244.6, "pct": 6370.75, "status": "ok"}}
+          application/json: {"id": "<id>", "scope": "org", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "daily", "limit": 3120.2, "thresholds": [], "alert_webhook_url": null, "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 9802.84, "limit": 8244.6, "pct": 6370.75, "status": "ok"}}
   deleteOrgBudget:
     speakeasy-default-delete-org-budget:
       parameters:
@@ -11193,7 +11201,7 @@ examples:
           apiKeyId: "<id>"
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "org", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 2824.65, "thresholds": [], "alert_webhook_url": "https://vengeful-euphonium.com", "spend": {"window": "<value>", "cost_spent": 2083.77, "limit": 7591.59, "pct": 6557.49, "status": "ok"}}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "org", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 2824.65, "thresholds": [], "alert_webhook_url": "https://vengeful-euphonium.com", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 2083.77, "limit": 7591.59, "pct": 6557.49, "status": "ok"}}]}
   setApiKeyBudget:
     speakeasy-default-set-api-key-budget:
       parameters:
@@ -11203,7 +11211,7 @@ examples:
         application/json: {"owner": "org", "period": "weekly", "limit": 3281.35, "thresholds": [{"pct": 793338, "action": "alert"}]}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "apikey", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "daily", "limit": 5391.87, "thresholds": [], "alert_webhook_url": "https://lighthearted-cash.com", "spend": {"window": "<value>", "cost_spent": 6063.77, "limit": 4481.85, "pct": 5715.22, "status": "blocked"}}
+          application/json: {"id": "<id>", "scope": "apikey", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "daily", "limit": 5391.87, "thresholds": [], "alert_webhook_url": "https://lighthearted-cash.com", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 6063.77, "limit": 4481.85, "pct": 5715.22, "status": "blocked"}}
   deleteApiKeyBudget:
     speakeasy-default-delete-api-key-budget:
       parameters:
@@ -13710,7 +13718,7 @@ examples:
         application/json: {"owner": "org", "period": "weekly", "limit": 6011.89, "thresholds": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "external_user", "scope_id": "<id>", "scope_org_id": null, "owner": "org", "period": "monthly", "limit": 5921.12, "thresholds": [], "alert_webhook_url": "https://crafty-kettledrum.info/", "spend": {"window": "<value>", "cost_spent": 8912.73, "limit": 6145, "pct": 72279, "status": "blocked"}}
+          application/json: {"id": "<id>", "scope": "external_user", "scope_id": "<id>", "scope_org_id": null, "owner": "org", "period": "monthly", "limit": 5921.12, "thresholds": [], "alert_webhook_url": "https://crafty-kettledrum.info/", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 8912.73, "limit": 6145, "pct": 72279, "status": "blocked"}}
   deleteUserBudget:
     speakeasy-default-delete-user-budget:
       parameters:
@@ -13736,7 +13744,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "team_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 974.6, "thresholds": [], "alert_webhook_url": null, "spend": {"window": "<value>", "cost_spent": 2465.11, "limit": 8954.29, "pct": 989588, "status": "ok"}}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "team_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 974.6, "thresholds": [], "alert_webhook_url": null, "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 2465.11, "limit": 8954.29, "pct": 989588, "status": "ok"}}]}
   setTeamBudget:
     speakeasy-default-set-team-budget:
       parameters:
@@ -13746,7 +13754,7 @@ examples:
         application/json: {"owner": "org", "period": "daily", "limit": 3256.74, "thresholds": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "apikey", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "daily", "limit": 5874.58, "thresholds": [], "alert_webhook_url": "https://muffled-transparency.name", "spend": {"window": "<value>", "cost_spent": 9375.81, "limit": 3375.7, "pct": 597936, "status": "ok"}}
+          application/json: {"id": "<id>", "scope": "apikey", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "daily", "limit": 5874.58, "thresholds": [], "alert_webhook_url": "https://muffled-transparency.name", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 9375.81, "limit": 3375.7, "pct": 597936, "status": "ok"}}
   deleteTeamBudget:
     speakeasy-default-delete-team-budget:
       parameters:
@@ -13772,7 +13780,7 @@ examples:
           id: "<id>"
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "daily", "limit": 9107.39, "thresholds": [{"pct": 89724, "action": "block"}], "alert_webhook_url": "https://responsible-tusk.com", "spend": {"window": "<value>", "cost_spent": 6746.94, "limit": 4932.62, "pct": 51244, "status": "ok"}}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "daily", "limit": 9107.39, "thresholds": [{"pct": 89724, "action": "block"}], "alert_webhook_url": "https://responsible-tusk.com", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 6746.94, "limit": 4932.62, "pct": 51244, "status": "ok"}}]}
   setExternalUserBudget:
     speakeasy-default-set-external-user-budget:
       parameters:
@@ -13782,7 +13790,7 @@ examples:
         application/json: {"owner": "org", "period": "monthly", "limit": 9414.34, "thresholds": [{"pct": 649006, "action": "block"}]}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "user", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 6840.91, "thresholds": [{"pct": 203110, "action": "alert"}], "alert_webhook_url": "https://entire-surface.com/", "spend": {"window": "<value>", "cost_spent": 8283.01, "limit": 4031.32, "pct": 695985, "status": "ok"}}
+          application/json: {"id": "<id>", "scope": "user", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 6840.91, "thresholds": [{"pct": 203110, "action": "alert"}], "alert_webhook_url": "https://entire-surface.com/", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 8283.01, "limit": 4031.32, "pct": 695985, "status": "ok"}}
   deleteExternalUserBudget:
     speakeasy-default-delete-external-user-budget:
       parameters:
@@ -13805,14 +13813,14 @@ examples:
     speakeasy-default-get-user-default-budgets:
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "external_user", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "daily", "limit": 2770.9, "thresholds": [{"pct": 752190, "action": "block"}], "alert_webhook_url": "https://red-exhaust.com"}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "external_user", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "daily", "limit": 2770.9, "thresholds": [{"pct": 752190, "action": "block"}], "alert_webhook_url": "https://red-exhaust.com", "set_by": "<value>", "set_at": "<value>"}]}
   setUserDefaultBudget:
     speakeasy-default-set-user-default-budget:
       requestBody:
         application/json: {"owner": "org", "period": "weekly", "limit": 6669.11, "thresholds": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "team", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "weekly", "limit": 6731.95, "thresholds": [{"pct": 210180, "action": "alert"}], "alert_webhook_url": "https://edible-wallaby.org/"}
+          application/json: {"id": "<id>", "scope": "team", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "weekly", "limit": 6731.95, "thresholds": [{"pct": 210180, "action": "alert"}], "alert_webhook_url": "https://edible-wallaby.org/", "set_by": "<value>", "set_at": "<value>"}
   deleteUserDefaultBudget:
     speakeasy-default-delete-user-default-budget:
       parameters:
@@ -13837,7 +13845,7 @@ examples:
         application/json: {"owner": "org", "period": "daily", "limit": 1351.42, "thresholds": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "external_user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "weekly", "limit": 6514.05, "thresholds": [], "alert_webhook_url": "https://our-vol.com"}
+          application/json: {"id": "<id>", "scope": "external_user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "weekly", "limit": 6514.05, "thresholds": [], "alert_webhook_url": "https://our-vol.com", "set_by": "<value>", "set_at": "<value>"}
   deleteTeamDefaultBudget:
     speakeasy-default-delete-team-default-budget:
       parameters:
@@ -13855,14 +13863,14 @@ examples:
     speakeasy-default-get-external-user-default-budgets:
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 4241.52, "thresholds": [], "alert_webhook_url": "https://thorny-puritan.info/"}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 4241.52, "thresholds": [], "alert_webhook_url": "https://thorny-puritan.info/", "set_by": "<value>", "set_at": "<value>"}]}
   setExternalUserDefaultBudget:
     speakeasy-default-set-external-user-default-budget:
       requestBody:
         application/json: {"owner": "org", "period": "monthly", "limit": 7392.64, "thresholds": []}
       responses:
         "200":
-          application/json: {"id": "<id>", "scope": "external_user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 5065.91, "thresholds": [], "alert_webhook_url": "https://unused-goodwill.info/"}
+          application/json: {"id": "<id>", "scope": "external_user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "org", "period": "monthly", "limit": 5065.91, "thresholds": [], "alert_webhook_url": "https://unused-goodwill.info/", "set_by": "<value>", "set_at": "<value>"}
   deleteExternalUserDefaultBudget:
     speakeasy-default-delete-external-user-default-budget:
       parameters:
@@ -19050,4 +19058,44 @@ examples:
           application/json: {"message": "<value>"}
         "501":
           application/json: {"message": "<value>"}
+  listBudgetVersions:
+    speakeasy-default-list-budget-versions:
+      parameters:
+        query:
+          scope: "org"
+          id: "org_123"
+          owner: "org"
+          limit: 50
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "has_more": true, "next_cursor": "<value>"}
+  restoreBudgetVersion:
+    speakeasy-default-restore-budget-version:
+      parameters:
+        path:
+          version_id: "32848d26-e094-4e8e-a637-0561b843a883"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "scope": "user_default", "scope_id": "<id>", "scope_org_id": "<id>", "owner": "cluster", "period": "weekly", "limit": 9348.76, "thresholds": [{"pct": 115091, "action": "alert"}], "alert_webhook_url": "https://creamy-chainstay.org/", "set_by": "<value>", "set_at": "<value>", "spend": {"window": "<value>", "cost_spent": 9930.44, "limit": 7834.72, "pct": 891349, "status": "blocked"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.budgets.list_versions()`: **Added**
+  * `sdk.budgets.restore_version()`: **Added**
+  * `sdk.budgets.list()`:  `response.data[]` **Changed**
+  * `sdk.budgets.get_org()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_org()`:  `response` **Changed**
+  * `sdk.budgets.get_api_key()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_api_key()`:  `response` **Changed**
+  * `sdk.budgets.get_user()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_user()`:  `response` **Changed**
+  * `sdk.budgets.get_team()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_team()`:  `response` **Changed**
+  * `sdk.budgets.get_external_user()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_external_user()`:  `response` **Changed**
+  * `sdk.budgets.get_user_default()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_user_default()`:  `response` **Changed**
+  * `sdk.budgets.get_team_default()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_team_default()`:  `response` **Changed**
+  * `sdk.budgets.get_external_user_default()`:  `response.data[]` **Changed**
+  * `sdk.budgets.set_external_user_default()`:  `response` **Changed**

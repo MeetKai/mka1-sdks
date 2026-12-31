@@ -1,0 +1,10 @@
+# CreatedBy
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `Type`                                                                                 | [operations.ListBudgetVersionsType](../../models/operations/listbudgetversionstype.md) | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `ID`                                                                                   | `*string`                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |
+| `APIKeyID`                                                                             | `*string`                                                                              | :heavy_check_mark:                                                                     | N/A                                                                                    |

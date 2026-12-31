@@ -149,6 +149,10 @@ class GetOrgBudgetsDataTypedDict(TypedDict):
     limit: float
     thresholds: List[GetOrgBudgetsThresholdTypedDict]
     alert_webhook_url: Nullable[str]
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
     spend: GetOrgBudgetsSpendTypedDict
 
 
@@ -170,6 +174,12 @@ class GetOrgBudgetsData(BaseModel):
     thresholds: List[GetOrgBudgetsThreshold]
 
     alert_webhook_url: Nullable[str]
+
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
 
     spend: GetOrgBudgetsSpend
 

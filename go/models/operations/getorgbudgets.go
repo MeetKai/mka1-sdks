@@ -256,7 +256,11 @@ type GetOrgBudgetsData struct {
 	Limit           float64                  `json:"limit"`
 	Thresholds      []GetOrgBudgetsThreshold `json:"thresholds"`
 	AlertWebhookURL *string                  `json:"alert_webhook_url"`
-	Spend           GetOrgBudgetsSpend       `json:"spend"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string            `json:"set_at"`
+	Spend GetOrgBudgetsSpend `json:"spend"`
 }
 
 func (g *GetOrgBudgetsData) GetID() string {
@@ -320,6 +324,20 @@ func (g *GetOrgBudgetsData) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return g.AlertWebhookURL
+}
+
+func (g *GetOrgBudgetsData) GetSetBy() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SetBy
+}
+
+func (g *GetOrgBudgetsData) GetSetAt() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SetAt
 }
 
 func (g *GetOrgBudgetsData) GetSpend() GetOrgBudgetsSpend {

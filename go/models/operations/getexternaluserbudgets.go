@@ -264,7 +264,11 @@ type GetExternalUserBudgetsData struct {
 	Limit           float64                           `json:"limit"`
 	Thresholds      []GetExternalUserBudgetsThreshold `json:"thresholds"`
 	AlertWebhookURL *string                           `json:"alert_webhook_url"`
-	Spend           GetExternalUserBudgetsSpend       `json:"spend"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string                     `json:"set_at"`
+	Spend GetExternalUserBudgetsSpend `json:"spend"`
 }
 
 func (g *GetExternalUserBudgetsData) GetID() string {
@@ -328,6 +332,20 @@ func (g *GetExternalUserBudgetsData) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return g.AlertWebhookURL
+}
+
+func (g *GetExternalUserBudgetsData) GetSetBy() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SetBy
+}
+
+func (g *GetExternalUserBudgetsData) GetSetAt() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SetAt
 }
 
 func (g *GetExternalUserBudgetsData) GetSpend() GetExternalUserBudgetsSpend {

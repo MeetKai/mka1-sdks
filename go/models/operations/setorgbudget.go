@@ -458,7 +458,11 @@ type SetOrgBudgetResponseBody struct {
 	Limit           float64                         `json:"limit"`
 	Thresholds      []SetOrgBudgetThresholdResponse `json:"thresholds"`
 	AlertWebhookURL *string                         `json:"alert_webhook_url"`
-	Spend           SetOrgBudgetSpend               `json:"spend"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string           `json:"set_at"`
+	Spend SetOrgBudgetSpend `json:"spend"`
 }
 
 func (s *SetOrgBudgetResponseBody) GetID() string {
@@ -522,6 +526,20 @@ func (s *SetOrgBudgetResponseBody) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return s.AlertWebhookURL
+}
+
+func (s *SetOrgBudgetResponseBody) GetSetBy() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SetBy
+}
+
+func (s *SetOrgBudgetResponseBody) GetSetAt() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SetAt
 }
 
 func (s *SetOrgBudgetResponseBody) GetSpend() SetOrgBudgetSpend {

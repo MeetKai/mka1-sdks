@@ -116,6 +116,10 @@ class GetTeamDefaultBudgetsDataTypedDict(TypedDict):
     limit: float
     thresholds: List[GetTeamDefaultBudgetsThresholdTypedDict]
     alert_webhook_url: Nullable[str]
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
 
 
 class GetTeamDefaultBudgetsData(BaseModel):
@@ -136,6 +140,12 @@ class GetTeamDefaultBudgetsData(BaseModel):
     thresholds: List[GetTeamDefaultBudgetsThreshold]
 
     alert_webhook_url: Nullable[str]
+
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):

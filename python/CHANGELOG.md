@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.31.8 — 2026-12-31
+### Other changes
+* `sdk.budgets.list_versions()`: Added
+* `sdk.budgets.restore_version()`: Added
+* `sdk.budgets.list()`: `response.data[]` Changed
+* `sdk.budgets.get_org()`: `response.data[]` Changed
+* `sdk.budgets.set_org()`: `response` Changed
+* `sdk.budgets.get_api_key()`: `response.data[]` Changed
+* `sdk.budgets.set_api_key()`: `response` Changed
+* `sdk.budgets.get_user()`: `response.data[]` Changed
+* `sdk.budgets.set_user()`: `response` Changed
+* `sdk.budgets.get_team()`: `response.data[]` Changed
+* `sdk.budgets.set_team()`: `response` Changed
+* `sdk.budgets.get_external_user()`: `response.data[]` Changed
+* `sdk.budgets.set_external_user()`: `response` Changed
+* `sdk.budgets.get_user_default()`: `response.data[]` Changed
+* `sdk.budgets.set_user_default()`: `response` Changed
+* `sdk.budgets.get_team_default()`: `response.data[]` Changed
+* `sdk.budgets.set_team_default()`: `response` Changed
+* `sdk.budgets.get_external_user_default()`: `response.data[]` Changed
+* `sdk.budgets.set_external_user_default()`: `response` Changed
+
 ## v0.31.7 — 2026-12-30
 No SDK method changes.
 

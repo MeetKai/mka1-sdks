@@ -187,6 +187,10 @@ type ListBudgetsData2 struct {
 	Limit           float64                 `json:"limit"`
 	Thresholds      []ListBudgetsThreshold2 `json:"thresholds"`
 	AlertWebhookURL *string                 `json:"alert_webhook_url"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string `json:"set_at"`
 }
 
 func (l ListBudgetsData2) MarshalJSON() ([]byte, error) {
@@ -261,6 +265,20 @@ func (l *ListBudgetsData2) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return l.AlertWebhookURL
+}
+
+func (l *ListBudgetsData2) GetSetBy() *string {
+	if l == nil {
+		return nil
+	}
+	return l.SetBy
+}
+
+func (l *ListBudgetsData2) GetSetAt() *string {
+	if l == nil {
+		return nil
+	}
+	return l.SetAt
 }
 
 // #region class-body-listbudgetsdata2
@@ -529,7 +547,11 @@ type ListBudgetsData1 struct {
 	Limit           float64                 `json:"limit"`
 	Thresholds      []ListBudgetsThreshold1 `json:"thresholds"`
 	AlertWebhookURL *string                 `json:"alert_webhook_url"`
-	Spend           ListBudgetsSpend        `json:"spend"`
+	// Who last set this budget. Null unless the caller may manage it.
+	SetBy *string `json:"set_by"`
+	// When this budget was last set, in ISO 8601 format.
+	SetAt *string          `json:"set_at"`
+	Spend ListBudgetsSpend `json:"spend"`
 }
 
 func (l ListBudgetsData1) MarshalJSON() ([]byte, error) {
@@ -604,6 +626,20 @@ func (l *ListBudgetsData1) GetAlertWebhookURL() *string {
 		return nil
 	}
 	return l.AlertWebhookURL
+}
+
+func (l *ListBudgetsData1) GetSetBy() *string {
+	if l == nil {
+		return nil
+	}
+	return l.SetBy
+}
+
+func (l *ListBudgetsData1) GetSetAt() *string {
+	if l == nil {
+		return nil
+	}
+	return l.SetAt
 }
 
 func (l *ListBudgetsData1) GetSpend() ListBudgetsSpend {

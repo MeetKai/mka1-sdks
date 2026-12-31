@@ -462,6 +462,8 @@ func main() {
 
 ### [Budgets](docs/sdks/budgets/README.md)
 
+* [ListVersions](docs/sdks/budgets/README.md#listversions) - List budget versions
+* [RestoreVersion](docs/sdks/budgets/README.md#restoreversion) - Restore a budget version
 * [List](docs/sdks/budgets/README.md#list) - List budgets
 * [GetOrg](docs/sdks/budgets/README.md#getorg) - List org budgets
 * [SetOrg](docs/sdks/budgets/README.md#setorg) - Set an org budget

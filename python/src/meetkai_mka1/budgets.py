@@ -9,6 +9,446 @@ from typing import Iterable, List, Mapping, Optional, Union
 
 
 class Budgets(BaseSDK):
+    def list_versions(
+        self,
+        *,
+        scope: models.ListBudgetVersionsScope,
+        id: str,
+        owner: models.ListBudgetVersionsQueryParamOwner,
+        org_id: Optional[str] = None,
+        limit: Optional[int] = 50,
+        after: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListBudgetVersionsResponse:
+        r"""List budget versions
+
+        Returns saved settings newest first, including deleted budgets. Use the budget's scope_id as id. Requires read:budgets and the same permissions as budget reads. Page with after from next_cursor. Snapshots omit webhook secrets and show only the origin of the webhook address, because the rest can hold credentials. Returns 503 while the history is unavailable, which does not affect budgets.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param scope:
+        :param id:
+        :param owner:
+        :param org_id:
+        :param limit:
+        :param after:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListBudgetVersionsRequest(
+            scope=scope,
+            id=id,
+            owner=owner,
+            org_id=org_id,
+            limit=limit,
+            after=after,
+        )
+
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/budgeting/budgets/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listBudgetVersions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Budgets"],
+                extensions={
+                    "x-badges": [{"color": "red", "name": "ADMIN ONLY"}],
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "admin",
+                    "x-required-scopes": ["read:budgets"],
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ListBudgetVersionsResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_versions_async(
+        self,
+        *,
+        scope: models.ListBudgetVersionsScope,
+        id: str,
+        owner: models.ListBudgetVersionsQueryParamOwner,
+        org_id: Optional[str] = None,
+        limit: Optional[int] = 50,
+        after: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.ListBudgetVersionsResponse:
+        r"""List budget versions
+
+        Returns saved settings newest first, including deleted budgets. Use the budget's scope_id as id. Requires read:budgets and the same permissions as budget reads. Page with after from next_cursor. Snapshots omit webhook secrets and show only the origin of the webhook address, because the rest can hold credentials. Returns 503 while the history is unavailable, which does not affect budgets.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param scope:
+        :param id:
+        :param owner:
+        :param org_id:
+        :param limit:
+        :param after:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.ListBudgetVersionsRequest(
+            scope=scope,
+            id=id,
+            owner=owner,
+            org_id=org_id,
+            limit=limit,
+            after=after,
+        )
+
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/budgeting/budgets/versions",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listBudgetVersions",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Budgets"],
+                extensions={
+                    "x-badges": [{"color": "red", "name": "ADMIN ONLY"}],
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "admin",
+                    "x-required-scopes": ["read:budgets"],
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.ListBudgetVersionsResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def restore_version(
+        self,
+        *,
+        version_id: str,
+        org_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.RestoreBudgetVersionResponse:
+        r"""Restore a budget version
+
+        Requires write:budgets and restores saved settings, including the full webhook address, using current budget permissions and validation. Deleted budgets are re-created. Deletion versions return 409. An existing budget keeps its webhook secret; a re-created budget has none. Restoring unchanged settings creates no version. Only cluster admins may restore operator ceilings. Returns 503 while the history is unavailable.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param version_id:
+        :param org_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.RestoreBudgetVersionRequest(
+            version_id=version_id,
+            org_id=org_id,
+        )
+
+        req = self._build_request(
+            method="POST",
+            path="/api/v1/budgeting/budgets/versions/{version_id}/restore",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="restoreBudgetVersion",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Budgets"],
+                extensions={
+                    "x-badges": [{"color": "red", "name": "ADMIN ONLY"}],
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "admin",
+                    "x-required-scopes": ["write:budgets"],
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.RestoreBudgetVersionResponse, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def restore_version_async(
+        self,
+        *,
+        version_id: str,
+        org_id: Optional[str] = None,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.RestoreBudgetVersionResponse:
+        r"""Restore a budget version
+
+        Requires write:budgets and restores saved settings, including the full webhook address, using current budget permissions and validation. Deleted budgets are re-created. Deletion versions return 409. An existing budget keeps its webhook secret; a re-created budget has none. Restoring unchanged settings creates no version. Only cluster admins may restore operator ceilings. Returns 503 while the history is unavailable.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param version_id:
+        :param org_id:
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+
+        request = models.RestoreBudgetVersionRequest(
+            version_id=version_id,
+            org_id=org_id,
+        )
+
+        req = self._build_request_async(
+            method="POST",
+            path="/api/v1/budgeting/budgets/versions/{version_id}/restore",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=request,
+            request_body_required=False,
+            request_has_path_params=True,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="restoreBudgetVersion",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Budgets"],
+                extensions={
+                    "x-badges": [{"color": "red", "name": "ADMIN ONLY"}],
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "admin",
+                    "x-required-scopes": ["write:budgets"],
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(
+                models.RestoreBudgetVersionResponse, http_res
+            )
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
     def list(
         self,
         *,

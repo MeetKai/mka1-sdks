@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.34.8 — 2026-12-31
+### Other changes
+* `Sdk.Budgets.ListVersions()`: Added
+* `Sdk.Budgets.RestoreVersion()`: Added
+* `Sdk.Budgets.List()`: `response.data[]` Changed
+* `Sdk.Budgets.GetOrg()`: `response.data[]` Changed
+* `Sdk.Budgets.SetOrg()`: `response` Changed
+* `Sdk.Budgets.GetApiKey()`: `response.data[]` Changed
+* `Sdk.Budgets.SetApiKey()`: `response` Changed
+* `Sdk.Budgets.GetUser()`: `response.data[]` Changed
+* `Sdk.Budgets.SetUser()`: `response` Changed
+* `Sdk.Budgets.GetTeam()`: `response.data[]` Changed
+* `Sdk.Budgets.SetTeam()`: `response` Changed
+* `Sdk.Budgets.GetExternalUser()`: `response.data[]` Changed
+* `Sdk.Budgets.SetExternalUser()`: `response` Changed
+* `Sdk.Budgets.GetUserDefault()`: `response.data[]` Changed
+* `Sdk.Budgets.SetUserDefault()`: `response` Changed
+* `Sdk.Budgets.GetTeamDefault()`: `response.data[]` Changed
+* `Sdk.Budgets.SetTeamDefault()`: `response` Changed
+* `Sdk.Budgets.GetExternalUserDefault()`: `response.data[]` Changed
+* `Sdk.Budgets.SetExternalUserDefault()`: `response` Changed
+
 ## v0.34.7 — 2026-12-30
 No SDK method changes.
 

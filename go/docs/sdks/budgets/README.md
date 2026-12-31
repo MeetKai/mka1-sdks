@@ -4,6 +4,8 @@
 
 ### Available Operations
 
+* [ListVersions](#listversions) - List budget versions
+* [RestoreVersion](#restoreversion) - Restore a budget version
 * [List](#list) - List budgets
 * [GetOrg](#getorg) - List org budgets
 * [SetOrg](#setorg) - Set an org budget
@@ -39,6 +41,123 @@
 * [ExternalUserDefaultEvents](#externaluserdefaultevents) - List per-external user default budget events
 * [GetCurrency](#getcurrency) - Get display currency
 * [SetCurrency](#setcurrency) - Set display currency
+
+## ListVersions
+
+Returns saved settings newest first, including deleted budgets. Use the budget's scope_id as id. Requires read:budgets and the same permissions as budget reads. Page with after from next_cursor. Snapshots omit webhook secrets and show only the origin of the webhook address, because the rest can hold credentials. Returns 503 while the history is unavailable, which does not affect budgets.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listBudgetVersions" method="get" path="/api/v1/budgeting/budgets/versions" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Budgets.ListVersions(ctx, operations.ListBudgetVersionsRequest{
+        Scope: operations.ListBudgetVersionsScopeOrg,
+        ID: "org_123",
+        Owner: operations.ListBudgetVersionsQueryParamOwnerOrg,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                    | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                        | [context.Context](https://pkg.go.dev/context#Context)                                        | :heavy_check_mark:                                                                           | The context to use for the request.                                                          |
+| `request`                                                                                    | [operations.ListBudgetVersionsRequest](../../models/operations/listbudgetversionsrequest.md) | :heavy_check_mark:                                                                           | The request object to use for the request.                                                   |
+| `opts`                                                                                       | [][operations.Option](../../models/operations/option.md)                                     | :heavy_minus_sign:                                                                           | The options for this request.                                                                |
+
+### Response
+
+**[*operations.ListBudgetVersionsResponse](../../models/operations/listbudgetversionsresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## RestoreVersion
+
+Requires write:budgets and restores saved settings, including the full webhook address, using current budget permissions and validation. Deleted budgets are re-created. Deletion versions return 409. An existing budget keeps its webhook secret; a re-created budget has none. Restoring unchanged settings creates no version. Only cluster admins may restore operator ceilings. Returns 503 while the history is unavailable.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restoreBudgetVersion" method="post" path="/api/v1/budgeting/budgets/versions/{version_id}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+	"github.com/MeetKai/mka1-sdks/go/models/operations"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Budgets.RestoreVersion(ctx, "32848d26-e094-4e8e-a637-0561b843a883", nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.OneOf != nil {
+        switch res.OneOf.Type {
+            case operations.RestoreBudgetVersionResponseBodyTypeRestoreBudgetVersionResponseBody1:
+                // res.OneOf.RestoreBudgetVersionResponseBody1 is populated
+            case operations.RestoreBudgetVersionResponseBodyTypeRestoreBudgetVersionResponseBody2:
+                // res.OneOf.RestoreBudgetVersionResponseBody2 is populated
+            default:
+                // Unknown type - use res.OneOf.GetUnknownRaw() for raw JSON
+        }
+
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |                                                          |
+| `versionID`                                              | `string`                                                 | :heavy_check_mark:                                       | N/A                                                      | 32848d26-e094-4e8e-a637-0561b843a883                     |
+| `orgID`                                                  | `*string`                                                | :heavy_minus_sign:                                       | N/A                                                      |                                                          |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |                                                          |
+
+### Response
+
+**[*operations.RestoreBudgetVersionResponse](../../models/operations/restorebudgetversionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
 
 ## List
 

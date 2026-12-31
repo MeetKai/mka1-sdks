@@ -82,6 +82,10 @@ class ListBudgetsData2TypedDict(TypedDict):
     limit: float
     thresholds: List[ListBudgetsThreshold2TypedDict]
     alert_webhook_url: Nullable[str]
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
 
 
 class ListBudgetsData2(BaseModel):
@@ -102,6 +106,12 @@ class ListBudgetsData2(BaseModel):
     thresholds: List[ListBudgetsThreshold2]
 
     alert_webhook_url: Nullable[str]
+
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
 
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
@@ -222,6 +232,10 @@ class ListBudgetsData1TypedDict(TypedDict):
     limit: float
     thresholds: List[ListBudgetsThreshold1TypedDict]
     alert_webhook_url: Nullable[str]
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
     spend: ListBudgetsSpendTypedDict
 
 
@@ -243,6 +257,12 @@ class ListBudgetsData1(BaseModel):
     thresholds: List[ListBudgetsThreshold1]
 
     alert_webhook_url: Nullable[str]
+
+    set_by: Nullable[str]
+    r"""Who last set this budget. Null unless the caller may manage it."""
+
+    set_at: Nullable[str]
+    r"""When this budget was last set, in ISO 8601 format."""
 
     spend: ListBudgetsSpend
 
