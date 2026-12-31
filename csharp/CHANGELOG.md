@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.34.17 — 2026-12-31
+### Other changes
+* `Sdk.ComputeCatalog.ListComputeOffers()`: `response.data[].GpuQuota` Added
+
 ## v0.34.16 — 2026-12-31
 ### Other changes
 * `Sdk.Llm.Models.ListUnpricedModels()`: Added

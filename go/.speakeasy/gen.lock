@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 0583b7ae69dbefd86e6a2373a8e01075
+  docChecksum: 434033df461610e4da7e7b1c88f0e58f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.16
-  configChecksum: 003a67e2cd45c0bfa17f953298287ac0
+  releaseVersion: 0.20.17
+  configChecksum: ed96b8efdbccf5497fd505da8a190c52
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 411aa9f5-c545-4449-82f0-01f085a5bfd9
-  pristine_commit_hash: de72641ea0ddfa27a9b7ef0b668d4e77be4188ea
-  pristine_tree_hash: f1def0ade86f63e7ee3b311ba9dc25d21172daad
+  generation_id: 95537c71-3cef-48c0-ab68-d5861cc1449c
+  pristine_commit_hash: 7d0971a0cd2fee764edbafa00b778c48109580fb
+  pristine_tree_hash: 4e11bb65e203edcaa0d59c7532ab9d419bc11bb3
 features:
   go:
     acceptHeaders: 2.81.2
@@ -5205,6 +5205,10 @@ trackedFiles:
     id: ad7c8a261175
     last_write_checksum: sha1:d3afda72c9ba66dd0a135f51038a0a81df1f3326
     pristine_git_object: e0dfd708b8912dcc2bf6986a40c0c1af3540f7bf
+  docs/models/components/computegpuquota.md:
+    id: e8eaa0444027
+    last_write_checksum: sha1:a1bac78cb5cc17c71b6a1fe3f7fc3e08480acb7b
+    pristine_git_object: 86e33bee318124f3525c42d571f3c7df7a941a65
   docs/models/components/computehardware.md:
     id: bff3b0f52366
     last_write_checksum: sha1:ffd8435bc1995adac23b2e1dc06eb1314c1a572c
@@ -5259,8 +5263,8 @@ trackedFiles:
     pristine_git_object: 5ac474116810b330b127101552a78870473b1a17
   docs/models/components/computeoffer.md:
     id: 43ccd07a1901
-    last_write_checksum: sha1:7061301f33ffdd3cc4d642472cd0426b4c791aa3
-    pristine_git_object: 7dec1ace8566932b06474510a12e02fc62df84a2
+    last_write_checksum: sha1:b79d234856d41bb9545b79a4faa7afe58bda3db4
+    pristine_git_object: ce5c85c2e529fa2bfbef9bc41c6979a2d4ad7ebf
   docs/models/components/computeoffercapabilities.md:
     id: dffc1c649c39
     last_write_checksum: sha1:2fe0fcd0d8d21c9df41bcf8fcc4ffec159ba4e76
@@ -24785,6 +24789,10 @@ trackedFiles:
     id: 057f3afb0b7f
     last_write_checksum: sha1:3eb9ef95f8b7d9bfd928891ccdeddc38cfb053fd
     pristine_git_object: 7ccad34a5f3fedfee1d789f174dfa044f3f3c3ab
+  models/components/computegpuquota.go:
+    id: 8abff355a13a
+    last_write_checksum: sha1:1c4b2d9a0c9e97029adc146c20b39873882bd886
+    pristine_git_object: c58499f261e4f800ebeb7df62ba71ea4fef3eda2
   models/components/computehardware.go:
     id: ed1d2075fabc
     last_write_checksum: sha1:28142232e5a08d077419795e3cc4dc56225da3e3
@@ -24831,8 +24839,8 @@ trackedFiles:
     pristine_git_object: 0e9a2478c8a55ec8234a1cac160cb2b21450229c
   models/components/computeoffer.go:
     id: 00df99c795dc
-    last_write_checksum: sha1:8fce11347889f9730d0e57784915e6e23bf32479
-    pristine_git_object: 41a96893a03663a2946a626f9381d5cce239bb9f
+    last_write_checksum: sha1:a6a1fe614c303979333475171314841ea4abc5a1
+    pristine_git_object: 2f08755f5de05a5bf00c9284e9974b41fab2d44f
   models/components/computeofferlist.go:
     id: c6e67a859dd5
     last_write_checksum: sha1:9074585c7b868ec95425c25acda9d15ff66f6d30
@@ -31951,8 +31959,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:707216c5f264884d46110a42f896f7dcae3f1de4
-    pristine_git_object: c69151d4583f851a9a07826c81bf2c22488f2241
+    last_write_checksum: sha1:19eb7f42455fe51eeb8c655a56e6be0a34336b0f
+    pristine_git_object: cd3c8abc086af5e37279e37dd74199e2b8125e41
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -41111,4 +41119,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `Sdk.Llm.Models.ListUnpricedModels()`: **Added**
+  * `Sdk.ComputeCatalog.ListComputeOffers()`:  `response.Data[].GpuQuota` **Added**

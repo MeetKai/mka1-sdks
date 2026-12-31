@@ -199,6 +199,8 @@ type ComputeOffer struct {
 	Capabilities ComputeOfferCapabilities `json:"capabilities"`
 	Compute      Compute                  `json:"compute"`
 	ExpiresAt    *time.Time               `json:"expires_at"`
+	// The organization's GPU entitlement on this offer's resource pool. It is shared across workloads and does not report currently free devices.
+	GpuQuota *ComputeGPUQuota `json:"gpu_quota,omitzero"`
 	// What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
 	Kind       ComputeProviderKind `json:"kind"`
 	ObservedAt time.Time           `json:"observed_at"`
@@ -246,6 +248,13 @@ func (c *ComputeOffer) GetExpiresAt() *time.Time {
 		return nil
 	}
 	return c.ExpiresAt
+}
+
+func (c *ComputeOffer) GetGpuQuota() *ComputeGPUQuota {
+	if c == nil {
+		return nil
+	}
+	return c.GpuQuota
 }
 
 func (c *ComputeOffer) GetKind() ComputeProviderKind {

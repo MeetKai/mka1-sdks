@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 0583b7ae69dbefd86e6a2373a8e01075
+  docChecksum: 434033df461610e4da7e7b1c88f0e58f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.34.16
-  configChecksum: 0c752cdc08371a5cc7cf02e1d19e5eb3
+  releaseVersion: 0.34.17
+  configChecksum: 5a5cfafa4fbc384a496a9f0310ee7bbe
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 270b278e-6b75-41cc-b78b-55ebb8815467
-  pristine_commit_hash: 2b9428f412abd52a8d86f58be008364b78abe3bd
-  pristine_tree_hash: 946713dc30a39c1d78927726b192b33a5e91175e
+  generation_id: 55135396-f3e8-4265-9775-2ea5d2ecb881
+  pristine_commit_hash: 9c76ab0a209d57b45d5b70420424a8dfdaa8c498
+  pristine_tree_hash: 94e163f688c74af888f5857a0834931a5b1504be
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -294,8 +294,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:223dd6f549fb4d2a8d0aabec4be9f9436a6342d2
-    pristine_git_object: a87a84b2078aa23d982907603d018d3a9849189d
+    last_write_checksum: sha1:d92d74bcf60197badf55b6367c1d5ba1e8c00fa8
+    pristine_git_object: 325aa9714153c5445f047efa044545859defba84
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -366,8 +366,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:a72cce5f279025a834f20afe32b3123d8252c62a
-    pristine_git_object: fdf232a9517a2f44e81a1f38d87a665f608d2513
+    last_write_checksum: sha1:51ea22f7e7305d69b2745d9c8d2176d12b9baf97
+    pristine_git_object: 27655f1f1459a0e7374b3d6a41da3c64290d90b2
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -1924,6 +1924,10 @@ trackedFiles:
     id: 5b2a2d0ff9c5
     last_write_checksum: sha1:4c9bc83265581b7dbcc21ceb14ced89292ff984e
     pristine_git_object: 51ddf7e9d9d7869029872779ffdb296c0bd5d997
+  src/MeetKai/MKA1/Types/Components/ComputeGPUQuota.cs:
+    id: ba62cb695955
+    last_write_checksum: sha1:1fe760b414dec1810a7a692c2557b1dd87c4cdf8
+    pristine_git_object: 3bba58dae0bc43d5fbe5f596532a1daa3aa286aa
   src/MeetKai/MKA1/Types/Components/ComputeHardware.cs:
     id: fbd31fdb1c75
     last_write_checksum: sha1:3567d0e164b0d9f46d29b40865417e0d30b0fe54
@@ -1978,8 +1982,8 @@ trackedFiles:
     pristine_git_object: 70b5bfbe496b80f1af8bf29c8e5fed93b98f6923
   src/MeetKai/MKA1/Types/Components/ComputeOffer.cs:
     id: d4cc6869fbeb
-    last_write_checksum: sha1:c056fc4a5c762841020d838ee6a8ad4a3c8789c3
-    pristine_git_object: d23a61e69e8ad5eda660088bd09256540dc51580
+    last_write_checksum: sha1:5e66e2b5050cc4080b08bd3bbae0ad2f67100d24
+    pristine_git_object: a9565ca9b13d421212fb52f7235d223b92e8fac8
   src/MeetKai/MKA1/Types/Components/ComputeOfferCapabilities.cs:
     id: a301f99029b7
     last_write_checksum: sha1:1cabaa47f868a0e0c7d90df2d5654faf280129b6
@@ -23226,8 +23230,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:0e16258fa20b00ac62627265fc470e1eedb8b394
-    pristine_git_object: 853cf6a586e767917edff70eaaa9281ee71da21a
+    last_write_checksum: sha1:f87de4bbd064100f6f5fc956f50c3fcb4e9b5a80
+    pristine_git_object: 6689d0e09547ffa5aeb4e05be9947ff69e82215a
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -33895,4 +33899,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Csharp SDK Changes:
-  * `Sdk.Llm.Models.ListUnpricedModels()`: **Added**
+  * `Sdk.ComputeCatalog.ListComputeOffers()`:  `response.data[].GpuQuota` **Added**

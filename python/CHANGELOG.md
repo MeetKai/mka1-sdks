@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.31.17 — 2026-12-31
+### Other changes
+* `sdk.compute_catalog.list_compute_offers()`: `response.data[].gpu_quota` Added
+
 ## v0.31.16 — 2026-12-31
 ### Other changes
 * `sdk.llm.models.list_unpriced_models()`: Added

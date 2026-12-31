@@ -1157,6 +1157,7 @@ if TYPE_CHECKING:
     )
     from .computeevent import ComputeEvent, ComputeEventTypedDict
     from .computeeventlist import ComputeEventList, ComputeEventListTypedDict
+    from .computegpuquota import ComputeGPUQuota, ComputeGPUQuotaTypedDict
     from .computehardware import ComputeHardware, ComputeHardwareTypedDict
     from .computeinstance import ComputeInstance, ComputeInstanceTypedDict
     from .computeinstancelist import ComputeInstanceList, ComputeInstanceListTypedDict
@@ -10671,6 +10672,8 @@ __all__ = [
     "ComputeEventList",
     "ComputeEventListTypedDict",
     "ComputeEventTypedDict",
+    "ComputeGPUQuota",
+    "ComputeGPUQuotaTypedDict",
     "ComputeHardware",
     "ComputeHardwareTypedDict",
     "ComputeInstance",
@@ -18036,6 +18039,8 @@ _dynamic_imports: dict[str, str] = {
     "ComputeEventTypedDict": ".computeevent",
     "ComputeEventList": ".computeeventlist",
     "ComputeEventListTypedDict": ".computeeventlist",
+    "ComputeGPUQuota": ".computegpuquota",
+    "ComputeGPUQuotaTypedDict": ".computegpuquota",
     "ComputeHardware": ".computehardware",
     "ComputeHardwareTypedDict": ".computehardware",
     "ComputeInstance": ".computeinstance",

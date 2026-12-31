@@ -29,6 +29,12 @@ namespace MeetKai.MKA1.Types.Components
         public DateTime? ExpiresAt { get; set; }
 
         /// <summary>
+        /// The organization's GPU entitlement on this offer's resource pool. It is shared across workloads and does not report currently free devices.
+        /// </summary>
+        [JsonProperty("gpu_quota")]
+        public ComputeGPUQuota? GpuQuota { get; set; }
+
+        /// <summary>
         /// What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
         /// </summary>
         [JsonProperty("kind")]
