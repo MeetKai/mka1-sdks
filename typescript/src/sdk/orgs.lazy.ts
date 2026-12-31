@@ -150,6 +150,84 @@ const authOrgsCreateRole =
         })).then((module) => module.authOrgsCreateRole(...args).$inspect()),
     )) as typeof import("../funcs/authOrgsCreateRole.js").authOrgsCreateRole;
 
+let authOrgsListRoleVersions$module:
+  | Promise<typeof import("../funcs/authOrgsListRoleVersions.js")>
+  | undefined;
+const authOrgsListRoleVersions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsListRoleVersions.js").authOrgsListRoleVersions
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsListRoleVersions$module ??= import(
+        "../funcs/authOrgsListRoleVersions.js"
+      ).catch((error: unknown) => {
+        authOrgsListRoleVersions$module = undefined;
+        throw error;
+      })).then((module) => module.authOrgsListRoleVersions(...args).$inspect()),
+    )) as typeof import("../funcs/authOrgsListRoleVersions.js").authOrgsListRoleVersions;
+
+let authOrgsRestoreRoleVersion$module:
+  | Promise<typeof import("../funcs/authOrgsRestoreRoleVersion.js")>
+  | undefined;
+const authOrgsRestoreRoleVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsRestoreRoleVersion.js").authOrgsRestoreRoleVersion
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsRestoreRoleVersion$module ??= import(
+        "../funcs/authOrgsRestoreRoleVersion.js"
+      ).catch((error: unknown) => {
+        authOrgsRestoreRoleVersion$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsRestoreRoleVersion(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsRestoreRoleVersion.js").authOrgsRestoreRoleVersion;
+
+let authOrgsListInboundRulesVersions$module:
+  | Promise<typeof import("../funcs/authOrgsListInboundRulesVersions.js")>
+  | undefined;
+const authOrgsListInboundRulesVersions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsListInboundRulesVersions.js").authOrgsListInboundRulesVersions
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsListInboundRulesVersions$module ??= import(
+        "../funcs/authOrgsListInboundRulesVersions.js"
+      ).catch((error: unknown) => {
+        authOrgsListInboundRulesVersions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsListInboundRulesVersions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsListInboundRulesVersions.js").authOrgsListInboundRulesVersions;
+
+let authOrgsRestoreInboundRulesVersion$module:
+  | Promise<typeof import("../funcs/authOrgsRestoreInboundRulesVersion.js")>
+  | undefined;
+const authOrgsRestoreInboundRulesVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/authOrgsRestoreInboundRulesVersion.js").authOrgsRestoreInboundRulesVersion
+    >
+  ) =>
+    new APIPromise(
+      (authOrgsRestoreInboundRulesVersion$module ??= import(
+        "../funcs/authOrgsRestoreInboundRulesVersion.js"
+      ).catch((error: unknown) => {
+        authOrgsRestoreInboundRulesVersion$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.authOrgsRestoreInboundRulesVersion(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/authOrgsRestoreInboundRulesVersion.js").authOrgsRestoreInboundRulesVersion;
+
 let authOrgsUpdateRole$module:
   | Promise<typeof import("../funcs/authOrgsUpdateRole.js")>
   | undefined;
@@ -757,6 +835,82 @@ export class Orgs extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.CreateOrgRoleResponseBody> {
     return unwrapAsync(authOrgsCreateRole(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List custom role versions
+   *
+   * @remarks
+   * Requires the same permission as reading roles. Returns newest first, including history for deleted roles. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+   */
+  async listRoleVersions(
+    security: operations.ListOrgRoleVersionsSecurity,
+    request: operations.ListOrgRoleVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListOrgRoleVersionsResponseBody> {
+    return unwrapAsync(authOrgsListRoleVersions(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a custom role version
+   *
+   * @remarks
+   * Requires the same permission as updating roles. Restores content as a new version and checks current scope permissions, name uniqueness and the role limit. A deleted role is recreated with its original ID. Member assignments do not return.
+   */
+  async restoreRoleVersion(
+    security: operations.RestoreOrgRoleVersionSecurity,
+    request: operations.RestoreOrgRoleVersionRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RestoreOrgRoleVersionResponseBody> {
+    return unwrapAsync(authOrgsRestoreRoleVersion(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List inbound IP rule versions
+   *
+   * @remarks
+   * Requires the same permission as reading inbound rules. Returns newest first. limit is 1 to 100 and defaults to 100; offset defaults to 0. Other values return 400.
+   */
+  async listInboundRulesVersions(
+    security: operations.ListOrgInboundRulesVersionsSecurity,
+    request: operations.ListOrgInboundRulesVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListOrgInboundRulesVersionsResponseBody> {
+    return unwrapAsync(authOrgsListInboundRulesVersions(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore inbound IP rules
+   *
+   * @remarks
+   * Requires a live browser session, a trusted Origin and the current organization owner or admin role. Any Authorization header is refused. Restores the policy as a new version using the same validation as replacing rules. Enabling is refused when inbound rules are unavailable.
+   */
+  async restoreInboundRulesVersion(
+    security: operations.RestoreOrgInboundRulesVersionSecurity,
+    request: operations.RestoreOrgInboundRulesVersionRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RestoreOrgInboundRulesVersionResponseBody> {
+    return unwrapAsync(authOrgsRestoreInboundRulesVersion(
       this,
       security,
       request,

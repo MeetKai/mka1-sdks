@@ -709,6 +709,8 @@ export * from "./organizationcodeconfig.js";
 export * from "./organizationmetadata.js";
 export * from "./organizationmetadataoutput.js";
 export * from "./orgautomodel.js";
+export * from "./orginboundrulessnapshot.js";
+export * from "./orgrolesnapshot.js";
 export * from "./otherchunkingstrategy.js";
 export * from "./outboundnetworkpolicy.js";
 export * from "./outboundnetworkpolicysummary.js";

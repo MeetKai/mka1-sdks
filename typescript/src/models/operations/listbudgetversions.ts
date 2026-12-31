@@ -91,7 +91,7 @@ export const CreatedByType = {
 } as const;
 export type CreatedByType = ClosedEnum<typeof CreatedByType>;
 
-export type CreatedBy = {
+export type ListBudgetVersionsCreatedBy = {
   type: CreatedByType;
   id: string | null;
   apiKeyId: string | null;
@@ -107,7 +107,7 @@ export type ListBudgetVersionsData = {
   /**
    * Who saved the version. Null for a baseline or when the caller cannot manage this budget.
    */
-  createdBy: CreatedBy | null;
+  createdBy: ListBudgetVersionsCreatedBy | null;
   createdAt: string;
 };
 
@@ -358,8 +358,8 @@ export const CreatedByType$outboundSchema: z.ZodNativeEnum<
 > = CreatedByType$inboundSchema;
 
 /** @internal */
-export const CreatedBy$inboundSchema: z.ZodType<
-  CreatedBy,
+export const ListBudgetVersionsCreatedBy$inboundSchema: z.ZodType<
+  ListBudgetVersionsCreatedBy,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -374,17 +374,17 @@ export const CreatedBy$inboundSchema: z.ZodType<
   })
 );
 /** @internal */
-export type CreatedBy$Outbound = {
+export type ListBudgetVersionsCreatedBy$Outbound = {
   type: string;
   id: string | null;
   api_key_id: string | null;
 };
 
 /** @internal */
-export const CreatedBy$outboundSchema: z.ZodType<
-  CreatedBy$Outbound,
+export const ListBudgetVersionsCreatedBy$outboundSchema: z.ZodType<
+  ListBudgetVersionsCreatedBy$Outbound,
   z.ZodTypeDef,
-  CreatedBy
+  ListBudgetVersionsCreatedBy
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     type: CreatedByType$outboundSchema,
@@ -397,16 +397,22 @@ export const CreatedBy$outboundSchema: z.ZodType<
   })
 );
 
-export function createdByToJSON(createdBy: CreatedBy): string {
-  return JSON.stringify(CreatedBy$outboundSchema.parse(createdBy));
+export function listBudgetVersionsCreatedByToJSON(
+  listBudgetVersionsCreatedBy: ListBudgetVersionsCreatedBy,
+): string {
+  return JSON.stringify(
+    ListBudgetVersionsCreatedBy$outboundSchema.parse(
+      listBudgetVersionsCreatedBy,
+    ),
+  );
 }
-export function createdByFromJSON(
+export function listBudgetVersionsCreatedByFromJSON(
   jsonString: string,
-): SafeParseResult<CreatedBy, SDKValidationError> {
+): SafeParseResult<ListBudgetVersionsCreatedBy, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => CreatedBy$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'CreatedBy' from JSON`,
+    (x) => ListBudgetVersionsCreatedBy$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListBudgetVersionsCreatedBy' from JSON`,
   );
 }
 
@@ -423,7 +429,9 @@ export const ListBudgetVersionsData$inboundSchema: z.ZodType<
     changed_fields: z.array(z.string()),
     snapshot: z.nullable(z.lazy(() => Snapshot$inboundSchema)),
     restored_from: z.nullable(z.number().int()),
-    created_by: z.nullable(z.lazy(() => CreatedBy$inboundSchema)),
+    created_by: z.nullable(
+      z.lazy(() => ListBudgetVersionsCreatedBy$inboundSchema),
+    ),
     created_at: z.string(),
   }).transform((v) => {
     return remap$(v, {
@@ -442,7 +450,7 @@ export type ListBudgetVersionsData$Outbound = {
   changed_fields: Array<string>;
   snapshot: Snapshot$Outbound | null;
   restored_from: number | null;
-  created_by: CreatedBy$Outbound | null;
+  created_by: ListBudgetVersionsCreatedBy$Outbound | null;
   created_at: string;
 };
 
@@ -459,7 +467,9 @@ export const ListBudgetVersionsData$outboundSchema: z.ZodType<
     changedFields: z.array(z.string()),
     snapshot: z.nullable(z.lazy(() => Snapshot$outboundSchema)),
     restoredFrom: z.nullable(z.number().int()),
-    createdBy: z.nullable(z.lazy(() => CreatedBy$outboundSchema)),
+    createdBy: z.nullable(
+      z.lazy(() => ListBudgetVersionsCreatedBy$outboundSchema),
+    ),
     createdAt: z.string(),
   }).transform((v) => {
     return remap$(v, {
