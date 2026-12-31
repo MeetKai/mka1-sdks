@@ -205,7 +205,9 @@ import { tool$budgetsGetTeamDefault } from "./tools/budgetsGetTeamDefault.js";
 import { tool$budgetsGetUser } from "./tools/budgetsGetUser.js";
 import { tool$budgetsGetUserDefault } from "./tools/budgetsGetUserDefault.js";
 import { tool$budgetsList } from "./tools/budgetsList.js";
+import { tool$budgetsListVersions } from "./tools/budgetsListVersions.js";
 import { tool$budgetsOrgEvents } from "./tools/budgetsOrgEvents.js";
+import { tool$budgetsRestoreVersion } from "./tools/budgetsRestoreVersion.js";
 import { tool$budgetsSetApiKey } from "./tools/budgetsSetApiKey.js";
 import { tool$budgetsSetCurrency } from "./tools/budgetsSetCurrency.js";
 import { tool$budgetsSetExternalUser } from "./tools/budgetsSetExternalUser.js";
@@ -716,7 +718,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.75.7",
+    version: "0.75.8",
   });
 
   const client = new SDKCore({
@@ -876,6 +878,8 @@ export function createMCPServer(deps: {
   tool(tool$billingCreateOrganizationBillingSetup);
   tool(tool$billingCreateOrganizationBillingPortal);
   tool(tool$billingListOrganizationBillingInvoices);
+  tool(tool$budgetsListVersions);
+  tool(tool$budgetsRestoreVersion);
   tool(tool$budgetsList);
   tool(tool$budgetsGetOrg);
   tool(tool$budgetsSetOrg);

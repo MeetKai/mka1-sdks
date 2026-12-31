@@ -67,6 +67,14 @@ export type GetExternalUserDefaultBudgetsData = {
   limit: number;
   thresholds: Array<GetExternalUserDefaultBudgetsThresholds>;
   alertWebhookUrl: string | null;
+  /**
+   * Who last set this budget. Null unless the caller may manage it.
+   */
+  setBy: string | null;
+  /**
+   * When this budget was last set, in ISO 8601 format.
+   */
+  setAt: string | null;
 };
 
 /**
@@ -248,11 +256,15 @@ export const GetExternalUserDefaultBudgetsData$inboundSchema: z.ZodType<
       z.lazy(() => GetExternalUserDefaultBudgetsThresholds$inboundSchema),
     ),
     alert_webhook_url: z.nullable(z.string()),
+    set_by: z.nullable(z.string()),
+    set_at: z.nullable(z.string()),
   }).transform((v) => {
     return remap$(v, {
       "scope_id": "scopeId",
       "scope_org_id": "scopeOrgId",
       "alert_webhook_url": "alertWebhookUrl",
+      "set_by": "setBy",
+      "set_at": "setAt",
     });
   })
 );
@@ -267,6 +279,8 @@ export type GetExternalUserDefaultBudgetsData$Outbound = {
   limit: number;
   thresholds: Array<GetExternalUserDefaultBudgetsThresholds$Outbound>;
   alert_webhook_url: string | null;
+  set_by: string | null;
+  set_at: string | null;
 };
 
 /** @internal */
@@ -287,11 +301,15 @@ export const GetExternalUserDefaultBudgetsData$outboundSchema: z.ZodType<
       z.lazy(() => GetExternalUserDefaultBudgetsThresholds$outboundSchema),
     ),
     alertWebhookUrl: z.nullable(z.string()),
+    setBy: z.nullable(z.string()),
+    setAt: z.nullable(z.string()),
   }).transform((v) => {
     return remap$(v, {
       scopeId: "scope_id",
       scopeOrgId: "scope_org_id",
       alertWebhookUrl: "alert_webhook_url",
+      setBy: "set_by",
+      setAt: "set_at",
     });
   })
 );

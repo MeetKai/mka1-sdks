@@ -12,13 +12,15 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
  */
-export const QueryParamScope = {
+export const ListConfigChangesQueryParamScope = {
   Cluster: "cluster",
 } as const;
 /**
  * Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
  */
-export type QueryParamScope = ClosedEnum<typeof QueryParamScope>;
+export type ListConfigChangesQueryParamScope = ClosedEnum<
+  typeof ListConfigChangesQueryParamScope
+>;
 
 export type ListConfigChangesRequest = {
   /**
@@ -28,7 +30,7 @@ export type ListConfigChangesRequest = {
   /**
    * Set to cluster (cluster admins only) to export across all organizations on the cluster. Mutually exclusive with orgId.
    */
-  scope?: QueryParamScope | undefined;
+  scope?: ListConfigChangesQueryParamScope | undefined;
   /**
    * Target type, for example prompt or workflow. Workflow schedule changes use workflow. Without a target type, matches the event type before its first dot.
    */
@@ -62,13 +64,15 @@ export type ListConfigChangesRequest = {
 };
 
 /** @internal */
-export const QueryParamScope$inboundSchema: z.ZodNativeEnum<
-  typeof QueryParamScope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamScope));
+export const ListConfigChangesQueryParamScope$inboundSchema: z.ZodNativeEnum<
+  typeof ListConfigChangesQueryParamScope
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListConfigChangesQueryParamScope)
+);
 /** @internal */
-export const QueryParamScope$outboundSchema: z.ZodNativeEnum<
-  typeof QueryParamScope
-> = QueryParamScope$inboundSchema;
+export const ListConfigChangesQueryParamScope$outboundSchema: z.ZodNativeEnum<
+  typeof ListConfigChangesQueryParamScope
+> = ListConfigChangesQueryParamScope$inboundSchema;
 
 /** @internal */
 export const ListConfigChangesRequest$inboundSchema: z.ZodType<
@@ -78,7 +82,7 @@ export const ListConfigChangesRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     orgId: z.string().optional(),
-    scope: QueryParamScope$inboundSchema.optional(),
+    scope: ListConfigChangesQueryParamScope$inboundSchema.optional(),
     objectType: z.string().optional(),
     objectId: z.string().optional(),
     action: z.string().optional(),
@@ -119,7 +123,7 @@ export const ListConfigChangesRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     orgId: z.string().optional(),
-    scope: QueryParamScope$outboundSchema.optional(),
+    scope: ListConfigChangesQueryParamScope$outboundSchema.optional(),
     objectType: z.string().optional(),
     objectId: z.string().optional(),
     action: z.string().optional(),

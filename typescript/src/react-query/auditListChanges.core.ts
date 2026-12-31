@@ -81,7 +81,7 @@ export function buildAuditListChangesQuery(
 export function queryKeyAuditListChanges(
   parameters: {
     orgId?: string | undefined;
-    scope?: operations.QueryParamScope | undefined;
+    scope?: operations.ListConfigChangesQueryParamScope | undefined;
     objectType?: string | undefined;
     objectId?: string | undefined;
     action?: string | undefined;

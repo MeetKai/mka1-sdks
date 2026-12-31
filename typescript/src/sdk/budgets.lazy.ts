@@ -7,6 +7,41 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 
+let budgetsListVersions$module:
+  | Promise<typeof import("../funcs/budgetsListVersions.js")>
+  | undefined;
+const budgetsListVersions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/budgetsListVersions.js").budgetsListVersions
+    >
+  ) =>
+    new APIPromise(
+      (budgetsListVersions$module ??= import("../funcs/budgetsListVersions.js")
+        .catch((error: unknown) => {
+          budgetsListVersions$module = undefined;
+          throw error;
+        })).then((module) => module.budgetsListVersions(...args).$inspect()),
+    )) as typeof import("../funcs/budgetsListVersions.js").budgetsListVersions;
+
+let budgetsRestoreVersion$module:
+  | Promise<typeof import("../funcs/budgetsRestoreVersion.js")>
+  | undefined;
+const budgetsRestoreVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/budgetsRestoreVersion.js").budgetsRestoreVersion
+    >
+  ) =>
+    new APIPromise(
+      (budgetsRestoreVersion$module ??= import(
+        "../funcs/budgetsRestoreVersion.js"
+      ).catch((error: unknown) => {
+        budgetsRestoreVersion$module = undefined;
+        throw error;
+      })).then((module) => module.budgetsRestoreVersion(...args).$inspect()),
+    )) as typeof import("../funcs/budgetsRestoreVersion.js").budgetsRestoreVersion;
+
 let budgetsList$module:
   | Promise<typeof import("../funcs/budgetsList.js")>
   | undefined;
@@ -640,6 +675,40 @@ const budgetsSetCurrency =
     )) as typeof import("../funcs/budgetsSetCurrency.js").budgetsSetCurrency;
 
 export class Budgets extends ClientSDK {
+  /**
+   * List budget versions
+   *
+   * @remarks
+   * Returns saved settings newest first, including deleted budgets. Use the budget's scope_id as id. Requires read:budgets and the same permissions as budget reads. Page with after from next_cursor. Snapshots omit webhook secrets and show only the origin of the webhook address, because the rest can hold credentials. Returns 503 while the history is unavailable, which does not affect budgets.
+   */
+  async listVersions(
+    request: operations.ListBudgetVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.ListBudgetVersionsResponseBody> {
+    return unwrapAsync(budgetsListVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a budget version
+   *
+   * @remarks
+   * Requires write:budgets and restores saved settings, including the full webhook address, using current budget permissions and validation. Deleted budgets are re-created. Deletion versions return 409. An existing budget keeps its webhook secret; a re-created budget has none. Restoring unchanged settings creates no version. Only cluster admins may restore operator ceilings. Returns 503 while the history is unavailable.
+   */
+  async restoreVersion(
+    request: operations.RestoreBudgetVersionRequest,
+    options?: RequestOptions,
+  ): Promise<operations.RestoreBudgetVersionResponseBody> {
+    return unwrapAsync(budgetsRestoreVersion(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * List budgets
    *

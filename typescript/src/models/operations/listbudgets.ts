@@ -21,11 +21,11 @@ export const ListBudgetsDataScope = {
 } as const;
 export type ListBudgetsDataScope = ClosedEnum<typeof ListBudgetsDataScope>;
 
-export const DataOwner = {
+export const ListBudgetsDataOwner = {
   Cluster: "cluster",
   Org: "org",
 } as const;
-export type DataOwner = ClosedEnum<typeof DataOwner>;
+export type ListBudgetsDataOwner = ClosedEnum<typeof ListBudgetsDataOwner>;
 
 export const ListBudgetsDataPeriod = {
   Daily: "daily",
@@ -34,15 +34,15 @@ export const ListBudgetsDataPeriod = {
 } as const;
 export type ListBudgetsDataPeriod = ClosedEnum<typeof ListBudgetsDataPeriod>;
 
-export const DataAction = {
+export const ListBudgetsDataAction = {
   Alert: "alert",
   Block: "block",
 } as const;
-export type DataAction = ClosedEnum<typeof DataAction>;
+export type ListBudgetsDataAction = ClosedEnum<typeof ListBudgetsDataAction>;
 
-export type DataThresholds = {
+export type ListBudgetsDataThresholds = {
   pct: number;
-  action: DataAction;
+  action: ListBudgetsDataAction;
 };
 
 export type Data2 = {
@@ -50,11 +50,19 @@ export type Data2 = {
   scope: ListBudgetsDataScope;
   scopeId: string;
   scopeOrgId: string | null;
-  owner: DataOwner;
+  owner: ListBudgetsDataOwner;
   period: ListBudgetsDataPeriod;
   limit: number;
-  thresholds: Array<DataThresholds>;
+  thresholds: Array<ListBudgetsDataThresholds>;
   alertWebhookUrl: string | null;
+  /**
+   * Who last set this budget. Null unless the caller may manage it.
+   */
+  setBy: string | null;
+  /**
+   * When this budget was last set, in ISO 8601 format.
+   */
+  setAt: string | null;
 };
 
 export const DataScope = {
@@ -69,11 +77,11 @@ export const DataScope = {
 } as const;
 export type DataScope = ClosedEnum<typeof DataScope>;
 
-export const ListBudgetsDataOwner = {
+export const DataOwner = {
   Cluster: "cluster",
   Org: "org",
 } as const;
-export type ListBudgetsDataOwner = ClosedEnum<typeof ListBudgetsDataOwner>;
+export type DataOwner = ClosedEnum<typeof DataOwner>;
 
 export const DataPeriod = {
   Daily: "daily",
@@ -82,15 +90,15 @@ export const DataPeriod = {
 } as const;
 export type DataPeriod = ClosedEnum<typeof DataPeriod>;
 
-export const ListBudgetsDataAction = {
+export const DataAction = {
   Alert: "alert",
   Block: "block",
 } as const;
-export type ListBudgetsDataAction = ClosedEnum<typeof ListBudgetsDataAction>;
+export type DataAction = ClosedEnum<typeof DataAction>;
 
-export type ListBudgetsDataThresholds = {
+export type DataThresholds = {
   pct: number;
-  action: ListBudgetsDataAction;
+  action: DataAction;
 };
 
 export const DataStatus = {
@@ -118,11 +126,19 @@ export type Data1 = {
   scope: DataScope;
   scopeId: string;
   scopeOrgId: string | null;
-  owner: ListBudgetsDataOwner;
+  owner: DataOwner;
   period: DataPeriod;
   limit: number;
-  thresholds: Array<ListBudgetsDataThresholds>;
+  thresholds: Array<DataThresholds>;
   alertWebhookUrl: string | null;
+  /**
+   * Who last set this budget. Null unless the caller may manage it.
+   */
+  setBy: string | null;
+  /**
+   * When this budget was last set, in ISO 8601 format.
+   */
+  setAt: string | null;
   spend: DataSpend;
 };
 
@@ -146,150 +162,6 @@ export const ListBudgetsDataScope$outboundSchema: z.ZodNativeEnum<
 > = ListBudgetsDataScope$inboundSchema;
 
 /** @internal */
-export const DataOwner$inboundSchema: z.ZodNativeEnum<typeof DataOwner> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataOwner));
-/** @internal */
-export const DataOwner$outboundSchema: z.ZodNativeEnum<typeof DataOwner> =
-  DataOwner$inboundSchema;
-
-/** @internal */
-export const ListBudgetsDataPeriod$inboundSchema: z.ZodNativeEnum<
-  typeof ListBudgetsDataPeriod
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListBudgetsDataPeriod));
-/** @internal */
-export const ListBudgetsDataPeriod$outboundSchema: z.ZodNativeEnum<
-  typeof ListBudgetsDataPeriod
-> = ListBudgetsDataPeriod$inboundSchema;
-
-/** @internal */
-export const DataAction$inboundSchema: z.ZodNativeEnum<typeof DataAction> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataAction));
-/** @internal */
-export const DataAction$outboundSchema: z.ZodNativeEnum<typeof DataAction> =
-  DataAction$inboundSchema;
-
-/** @internal */
-export const DataThresholds$inboundSchema: z.ZodType<
-  DataThresholds,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    pct: z.number().int(),
-    action: DataAction$inboundSchema,
-  })
-);
-/** @internal */
-export type DataThresholds$Outbound = {
-  pct: number;
-  action: string;
-};
-
-/** @internal */
-export const DataThresholds$outboundSchema: z.ZodType<
-  DataThresholds$Outbound,
-  z.ZodTypeDef,
-  DataThresholds
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    pct: z.number().int(),
-    action: DataAction$outboundSchema,
-  })
-);
-
-export function dataThresholdsToJSON(dataThresholds: DataThresholds): string {
-  return JSON.stringify(DataThresholds$outboundSchema.parse(dataThresholds));
-}
-export function dataThresholdsFromJSON(
-  jsonString: string,
-): SafeParseResult<DataThresholds, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => DataThresholds$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'DataThresholds' from JSON`,
-  );
-}
-
-/** @internal */
-export const Data2$inboundSchema: z.ZodType<Data2, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      id: z.string(),
-      scope: ListBudgetsDataScope$inboundSchema,
-      scope_id: z.string(),
-      scope_org_id: z.nullable(z.string()),
-      owner: DataOwner$inboundSchema,
-      period: ListBudgetsDataPeriod$inboundSchema,
-      limit: z.number(),
-      thresholds: z.array(z.lazy(() => DataThresholds$inboundSchema)),
-      alert_webhook_url: z.nullable(z.string()),
-    }).transform((v) => {
-      return remap$(v, {
-        "scope_id": "scopeId",
-        "scope_org_id": "scopeOrgId",
-        "alert_webhook_url": "alertWebhookUrl",
-      });
-    })
-  );
-/** @internal */
-export type Data2$Outbound = {
-  id: string;
-  scope: string;
-  scope_id: string;
-  scope_org_id: string | null;
-  owner: string;
-  period: string;
-  limit: number;
-  thresholds: Array<DataThresholds$Outbound>;
-  alert_webhook_url: string | null;
-};
-
-/** @internal */
-export const Data2$outboundSchema: z.ZodType<
-  Data2$Outbound,
-  z.ZodTypeDef,
-  Data2
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    id: z.string(),
-    scope: ListBudgetsDataScope$outboundSchema,
-    scopeId: z.string(),
-    scopeOrgId: z.nullable(z.string()),
-    owner: DataOwner$outboundSchema,
-    period: ListBudgetsDataPeriod$outboundSchema,
-    limit: z.number(),
-    thresholds: z.array(z.lazy(() => DataThresholds$outboundSchema)),
-    alertWebhookUrl: z.nullable(z.string()),
-  }).transform((v) => {
-    return remap$(v, {
-      scopeId: "scope_id",
-      scopeOrgId: "scope_org_id",
-      alertWebhookUrl: "alert_webhook_url",
-    });
-  })
-);
-
-export function data2ToJSON(data2: Data2): string {
-  return JSON.stringify(Data2$outboundSchema.parse(data2));
-}
-export function data2FromJSON(
-  jsonString: string,
-): SafeParseResult<Data2, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => Data2$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Data2' from JSON`,
-  );
-}
-
-/** @internal */
-export const DataScope$inboundSchema: z.ZodNativeEnum<typeof DataScope> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataScope));
-/** @internal */
-export const DataScope$outboundSchema: z.ZodNativeEnum<typeof DataScope> =
-  DataScope$inboundSchema;
-
-/** @internal */
 export const ListBudgetsDataOwner$inboundSchema: z.ZodNativeEnum<
   typeof ListBudgetsDataOwner
 > = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListBudgetsDataOwner));
@@ -299,11 +171,13 @@ export const ListBudgetsDataOwner$outboundSchema: z.ZodNativeEnum<
 > = ListBudgetsDataOwner$inboundSchema;
 
 /** @internal */
-export const DataPeriod$inboundSchema: z.ZodNativeEnum<typeof DataPeriod> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataPeriod));
+export const ListBudgetsDataPeriod$inboundSchema: z.ZodNativeEnum<
+  typeof ListBudgetsDataPeriod
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListBudgetsDataPeriod));
 /** @internal */
-export const DataPeriod$outboundSchema: z.ZodNativeEnum<typeof DataPeriod> =
-  DataPeriod$inboundSchema;
+export const ListBudgetsDataPeriod$outboundSchema: z.ZodNativeEnum<
+  typeof ListBudgetsDataPeriod
+> = ListBudgetsDataPeriod$inboundSchema;
 
 /** @internal */
 export const ListBudgetsDataAction$inboundSchema: z.ZodNativeEnum<
@@ -357,6 +231,160 @@ export function listBudgetsDataThresholdsFromJSON(
     jsonString,
     (x) => ListBudgetsDataThresholds$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'ListBudgetsDataThresholds' from JSON`,
+  );
+}
+
+/** @internal */
+export const Data2$inboundSchema: z.ZodType<Data2, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      id: z.string(),
+      scope: ListBudgetsDataScope$inboundSchema,
+      scope_id: z.string(),
+      scope_org_id: z.nullable(z.string()),
+      owner: ListBudgetsDataOwner$inboundSchema,
+      period: ListBudgetsDataPeriod$inboundSchema,
+      limit: z.number(),
+      thresholds: z.array(
+        z.lazy(() => ListBudgetsDataThresholds$inboundSchema),
+      ),
+      alert_webhook_url: z.nullable(z.string()),
+      set_by: z.nullable(z.string()),
+      set_at: z.nullable(z.string()),
+    }).transform((v) => {
+      return remap$(v, {
+        "scope_id": "scopeId",
+        "scope_org_id": "scopeOrgId",
+        "alert_webhook_url": "alertWebhookUrl",
+        "set_by": "setBy",
+        "set_at": "setAt",
+      });
+    })
+  );
+/** @internal */
+export type Data2$Outbound = {
+  id: string;
+  scope: string;
+  scope_id: string;
+  scope_org_id: string | null;
+  owner: string;
+  period: string;
+  limit: number;
+  thresholds: Array<ListBudgetsDataThresholds$Outbound>;
+  alert_webhook_url: string | null;
+  set_by: string | null;
+  set_at: string | null;
+};
+
+/** @internal */
+export const Data2$outboundSchema: z.ZodType<
+  Data2$Outbound,
+  z.ZodTypeDef,
+  Data2
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string(),
+    scope: ListBudgetsDataScope$outboundSchema,
+    scopeId: z.string(),
+    scopeOrgId: z.nullable(z.string()),
+    owner: ListBudgetsDataOwner$outboundSchema,
+    period: ListBudgetsDataPeriod$outboundSchema,
+    limit: z.number(),
+    thresholds: z.array(z.lazy(() => ListBudgetsDataThresholds$outboundSchema)),
+    alertWebhookUrl: z.nullable(z.string()),
+    setBy: z.nullable(z.string()),
+    setAt: z.nullable(z.string()),
+  }).transform((v) => {
+    return remap$(v, {
+      scopeId: "scope_id",
+      scopeOrgId: "scope_org_id",
+      alertWebhookUrl: "alert_webhook_url",
+      setBy: "set_by",
+      setAt: "set_at",
+    });
+  })
+);
+
+export function data2ToJSON(data2: Data2): string {
+  return JSON.stringify(Data2$outboundSchema.parse(data2));
+}
+export function data2FromJSON(
+  jsonString: string,
+): SafeParseResult<Data2, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Data2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Data2' from JSON`,
+  );
+}
+
+/** @internal */
+export const DataScope$inboundSchema: z.ZodNativeEnum<typeof DataScope> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataScope));
+/** @internal */
+export const DataScope$outboundSchema: z.ZodNativeEnum<typeof DataScope> =
+  DataScope$inboundSchema;
+
+/** @internal */
+export const DataOwner$inboundSchema: z.ZodNativeEnum<typeof DataOwner> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataOwner));
+/** @internal */
+export const DataOwner$outboundSchema: z.ZodNativeEnum<typeof DataOwner> =
+  DataOwner$inboundSchema;
+
+/** @internal */
+export const DataPeriod$inboundSchema: z.ZodNativeEnum<typeof DataPeriod> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataPeriod));
+/** @internal */
+export const DataPeriod$outboundSchema: z.ZodNativeEnum<typeof DataPeriod> =
+  DataPeriod$inboundSchema;
+
+/** @internal */
+export const DataAction$inboundSchema: z.ZodNativeEnum<typeof DataAction> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(DataAction));
+/** @internal */
+export const DataAction$outboundSchema: z.ZodNativeEnum<typeof DataAction> =
+  DataAction$inboundSchema;
+
+/** @internal */
+export const DataThresholds$inboundSchema: z.ZodType<
+  DataThresholds,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    pct: z.number().int(),
+    action: DataAction$inboundSchema,
+  })
+);
+/** @internal */
+export type DataThresholds$Outbound = {
+  pct: number;
+  action: string;
+};
+
+/** @internal */
+export const DataThresholds$outboundSchema: z.ZodType<
+  DataThresholds$Outbound,
+  z.ZodTypeDef,
+  DataThresholds
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    pct: z.number().int(),
+    action: DataAction$outboundSchema,
+  })
+);
+
+export function dataThresholdsToJSON(dataThresholds: DataThresholds): string {
+  return JSON.stringify(DataThresholds$outboundSchema.parse(dataThresholds));
+}
+export function dataThresholdsFromJSON(
+  jsonString: string,
+): SafeParseResult<DataThresholds, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => DataThresholds$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'DataThresholds' from JSON`,
   );
 }
 
@@ -434,19 +462,21 @@ export const Data1$inboundSchema: z.ZodType<Data1, z.ZodTypeDef, unknown> =
       scope: DataScope$inboundSchema,
       scope_id: z.string(),
       scope_org_id: z.nullable(z.string()),
-      owner: ListBudgetsDataOwner$inboundSchema,
+      owner: DataOwner$inboundSchema,
       period: DataPeriod$inboundSchema,
       limit: z.number(),
-      thresholds: z.array(
-        z.lazy(() => ListBudgetsDataThresholds$inboundSchema),
-      ),
+      thresholds: z.array(z.lazy(() => DataThresholds$inboundSchema)),
       alert_webhook_url: z.nullable(z.string()),
+      set_by: z.nullable(z.string()),
+      set_at: z.nullable(z.string()),
       spend: z.lazy(() => DataSpend$inboundSchema),
     }).transform((v) => {
       return remap$(v, {
         "scope_id": "scopeId",
         "scope_org_id": "scopeOrgId",
         "alert_webhook_url": "alertWebhookUrl",
+        "set_by": "setBy",
+        "set_at": "setAt",
       });
     })
   );
@@ -459,8 +489,10 @@ export type Data1$Outbound = {
   owner: string;
   period: string;
   limit: number;
-  thresholds: Array<ListBudgetsDataThresholds$Outbound>;
+  thresholds: Array<DataThresholds$Outbound>;
   alert_webhook_url: string | null;
+  set_by: string | null;
+  set_at: string | null;
   spend: DataSpend$Outbound;
 };
 
@@ -475,17 +507,21 @@ export const Data1$outboundSchema: z.ZodType<
     scope: DataScope$outboundSchema,
     scopeId: z.string(),
     scopeOrgId: z.nullable(z.string()),
-    owner: ListBudgetsDataOwner$outboundSchema,
+    owner: DataOwner$outboundSchema,
     period: DataPeriod$outboundSchema,
     limit: z.number(),
-    thresholds: z.array(z.lazy(() => ListBudgetsDataThresholds$outboundSchema)),
+    thresholds: z.array(z.lazy(() => DataThresholds$outboundSchema)),
     alertWebhookUrl: z.nullable(z.string()),
+    setBy: z.nullable(z.string()),
+    setAt: z.nullable(z.string()),
     spend: z.lazy(() => DataSpend$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       scopeId: "scope_id",
       scopeOrgId: "scope_org_id",
       alertWebhookUrl: "alert_webhook_url",
+      setBy: "set_by",
+      setAt: "set_at",
     });
   })
 );

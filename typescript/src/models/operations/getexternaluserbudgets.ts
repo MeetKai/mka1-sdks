@@ -90,6 +90,14 @@ export type GetExternalUserBudgetsData = {
   limit: number;
   thresholds: Array<GetExternalUserBudgetsThresholds>;
   alertWebhookUrl: string | null;
+  /**
+   * Who last set this budget. Null unless the caller may manage it.
+   */
+  setBy: string | null;
+  /**
+   * When this budget was last set, in ISO 8601 format.
+   */
+  setAt: string | null;
   spend: GetExternalUserBudgetsSpend;
 };
 
@@ -343,12 +351,16 @@ export const GetExternalUserBudgetsData$inboundSchema: z.ZodType<
       z.lazy(() => GetExternalUserBudgetsThresholds$inboundSchema),
     ),
     alert_webhook_url: z.nullable(z.string()),
+    set_by: z.nullable(z.string()),
+    set_at: z.nullable(z.string()),
     spend: z.lazy(() => GetExternalUserBudgetsSpend$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
       "scope_id": "scopeId",
       "scope_org_id": "scopeOrgId",
       "alert_webhook_url": "alertWebhookUrl",
+      "set_by": "setBy",
+      "set_at": "setAt",
     });
   })
 );
@@ -363,6 +375,8 @@ export type GetExternalUserBudgetsData$Outbound = {
   limit: number;
   thresholds: Array<GetExternalUserBudgetsThresholds$Outbound>;
   alert_webhook_url: string | null;
+  set_by: string | null;
+  set_at: string | null;
   spend: GetExternalUserBudgetsSpend$Outbound;
 };
 
@@ -384,12 +398,16 @@ export const GetExternalUserBudgetsData$outboundSchema: z.ZodType<
       z.lazy(() => GetExternalUserBudgetsThresholds$outboundSchema),
     ),
     alertWebhookUrl: z.nullable(z.string()),
+    setBy: z.nullable(z.string()),
+    setAt: z.nullable(z.string()),
     spend: z.lazy(() => GetExternalUserBudgetsSpend$outboundSchema),
   }).transform((v) => {
     return remap$(v, {
       scopeId: "scope_id",
       scopeOrgId: "scope_org_id",
       alertWebhookUrl: "alert_webhook_url",
+      setBy: "set_by",
+      setAt: "set_at",
     });
   })
 );

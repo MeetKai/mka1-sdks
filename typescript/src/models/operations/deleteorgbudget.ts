@@ -9,14 +9,16 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export const QueryParamOwner = {
+export const DeleteOrgBudgetQueryParamOwner = {
   Cluster: "cluster",
   Org: "org",
 } as const;
-export type QueryParamOwner = ClosedEnum<typeof QueryParamOwner>;
+export type DeleteOrgBudgetQueryParamOwner = ClosedEnum<
+  typeof DeleteOrgBudgetQueryParamOwner
+>;
 
 export type DeleteOrgBudgetRequest = {
-  owner: QueryParamOwner;
+  owner: DeleteOrgBudgetQueryParamOwner;
   orgId?: string | undefined;
 };
 
@@ -49,13 +51,15 @@ export type DeleteOrgBudgetResponseBody = {
 };
 
 /** @internal */
-export const QueryParamOwner$inboundSchema: z.ZodNativeEnum<
-  typeof QueryParamOwner
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(QueryParamOwner));
+export const DeleteOrgBudgetQueryParamOwner$inboundSchema: z.ZodNativeEnum<
+  typeof DeleteOrgBudgetQueryParamOwner
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(DeleteOrgBudgetQueryParamOwner)
+);
 /** @internal */
-export const QueryParamOwner$outboundSchema: z.ZodNativeEnum<
-  typeof QueryParamOwner
-> = QueryParamOwner$inboundSchema;
+export const DeleteOrgBudgetQueryParamOwner$outboundSchema: z.ZodNativeEnum<
+  typeof DeleteOrgBudgetQueryParamOwner
+> = DeleteOrgBudgetQueryParamOwner$inboundSchema;
 
 /** @internal */
 export const DeleteOrgBudgetRequest$inboundSchema: z.ZodType<
@@ -64,7 +68,7 @@ export const DeleteOrgBudgetRequest$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    owner: QueryParamOwner$inboundSchema,
+    owner: DeleteOrgBudgetQueryParamOwner$inboundSchema,
     org_id: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -85,7 +89,7 @@ export const DeleteOrgBudgetRequest$outboundSchema: z.ZodType<
   DeleteOrgBudgetRequest
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    owner: QueryParamOwner$outboundSchema,
+    owner: DeleteOrgBudgetQueryParamOwner$outboundSchema,
     orgId: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
