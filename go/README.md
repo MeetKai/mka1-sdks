@@ -901,6 +901,7 @@ func main() {
 * [ListClusterPrices](docs/sdks/models/README.md#listclusterprices) - List cluster-default model prices
 * [SetClusterPrice](docs/sdks/models/README.md#setclusterprice) - Set a cluster-default model price
 * [ClearClusterPrice](docs/sdks/models/README.md#clearclusterprice) - Clear a cluster-default model price
+* [ListUnpricedModels](docs/sdks/models/README.md#listunpricedmodels) - List models with no price
 * [ListOrgPrices](docs/sdks/models/README.md#listorgprices) - List an org's price overrides
 * [SetOrgPrice](docs/sdks/models/README.md#setorgprice) - Set an org price override
 * [ClearOrgPrice](docs/sdks/models/README.md#clearorgprice) - Clear an org price override

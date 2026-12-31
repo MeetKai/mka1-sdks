@@ -38,6 +38,7 @@
 * [ListClusterPrices](#listclusterprices) - List cluster-default model prices
 * [SetClusterPrice](#setclusterprice) - Set a cluster-default model price
 * [ClearClusterPrice](#clearclusterprice) - Clear a cluster-default model price
+* [ListUnpricedModels](#listunpricedmodels) - List models with no price
 * [ListOrgPrices](#listorgprices) - List an org's price overrides
 * [SetOrgPrice](#setorgprice) - Set an org price override
 * [ClearOrgPrice](#clearorgprice) - Clear an org price override
@@ -1847,7 +1848,7 @@ func main() {
 
 ## ClearClusterPrice
 
-Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0).
+Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0, or refused with 503 `model_pricing_unavailable` on a cluster that requires prices).
 
 ### Example Usage
 
@@ -1889,6 +1890,56 @@ func main() {
 ### Response
 
 **[*operations.ClearClusterPriceResponse](../../models/operations/clearclusterpriceresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListUnpricedModels
+
+Every model across the cluster that can run with no price in effect: cluster catalog models with no cluster default, the gateway's own speech services that this cluster bills (`azure-speech-stt`, `azure-speech-fast-transcription`) with none, and organizations' own active models with no price of their own. Each row names the price to add. Review it before requiring prices on the cluster, and again when a request is refused with `model_pricing_unavailable`.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="listUnpricedModels" method="get" path="/api/v1/llm/models/pricing/unpriced" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Models.ListUnpricedModels(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.UnpricedModelsResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | :heavy_check_mark:                                       | The context to use for the request.                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.md) | :heavy_minus_sign:                                       | The options for this request.                            |
+
+### Response
+
+**[*operations.ListUnpricedModelsResponse](../../models/operations/listunpricedmodelsresponse.md), error**
 
 ### Errors
 
@@ -2058,7 +2109,7 @@ func main() {
 
 ## ListEffectivePrices
 
-For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the gateway's own speech services (`azure-speech-stt`, `azure-speech-fast-transcription`) when this cluster bills them and they are priced; they are billed under these ids but cannot be requested as models. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
 
 ### Example Usage
 

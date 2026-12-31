@@ -7322,7 +7322,7 @@ class Models(BaseSDK):
     ) -> models.DeleteModelPriceResponse:
         r"""Clear a cluster-default model price
 
-        Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0).
+        Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0, or refused with 503 `model_pricing_unavailable` on a cluster that requires prices).
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -7421,7 +7421,7 @@ class Models(BaseSDK):
     ) -> models.DeleteModelPriceResponse:
         r"""Clear a cluster-default model price
 
-        Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0).
+        Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0, or refused with 503 `model_pricing_unavailable` on a cluster that requires prices).
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -7500,6 +7500,190 @@ class Models(BaseSDK):
 
         if utils.match_response(http_res, "200", "application/json"):
             return unmarshal_json_response(models.DeleteModelPriceResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = await utils.stream_to_text_async(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    def list_unpriced_models(
+        self,
+        *,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UnpricedModelsResponse:
+        r"""List models with no price
+
+        Every model across the cluster that can run with no price in effect: cluster catalog models with no cluster default, the gateway's own speech services that this cluster bills (`azure-speech-stt`, `azure-speech-fast-transcription`) with none, and organizations' own active models with no price of their own. Each row names the price to add. Review it before requiring prices on the cluster, and again when a request is refused with `model_pricing_unavailable`.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+        req = self._build_request(
+            method="GET",
+            path="/api/v1/llm/models/pricing/unpriced",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=None,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = self.do_request(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listUnpricedModels",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Models"],
+                extensions={
+                    "x-badges": [{"color": "red", "name": "ADMIN ONLY"}],
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "admin",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.UnpricedModelsResponse, http_res)
+        if utils.match_response(http_res, "4XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+        if utils.match_response(http_res, "5XX", "*"):
+            http_res_text = utils.stream_to_text(http_res)
+            raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
+
+        raise errors.SDKDefaultError("Unexpected response received", http_res)
+
+    async def list_unpriced_models_async(
+        self,
+        *,
+        retries: OptionalNullable[utils.RetryConfig] = UNSET,
+        server_url: Optional[str] = None,
+        timeout_ms: Optional[int] = None,
+        http_headers: Optional[Mapping[str, str]] = None,
+    ) -> models.UnpricedModelsResponse:
+        r"""List models with no price
+
+        Every model across the cluster that can run with no price in effect: cluster catalog models with no cluster default, the gateway's own speech services that this cluster bills (`azure-speech-stt`, `azure-speech-fast-transcription`) with none, and organizations' own active models with no price of their own. Each row names the price to add. Review it before requiring prices on the cluster, and again when a request is refused with `model_pricing_unavailable`.
+
+        If set, this operation will use `bearer_auth` from the global security.
+
+        :param retries: Override the default retry configuration for this method
+        :param server_url: Override the default server URL for this method
+        :param timeout_ms: Override the default request timeout configuration for this method in milliseconds
+        :param http_headers: Additional headers to set or replace on requests.
+        """
+        base_url = None
+        url_variables = None
+        if timeout_ms is None:
+            timeout_ms = self.sdk_configuration.timeout_ms
+
+        if server_url is not None:
+            base_url = server_url
+        else:
+            base_url = self._get_url(base_url, url_variables)
+        req = self._build_request_async(
+            method="GET",
+            path="/api/v1/llm/models/pricing/unpriced",
+            base_url=base_url,
+            url_variables=url_variables,
+            request=None,
+            request_body_required=False,
+            request_has_path_params=False,
+            request_has_query_params=True,
+            user_agent_header="user-agent",
+            accept_header_value="application/json",
+            http_headers=http_headers,
+            security=self.sdk_configuration.security,
+            allow_empty_value=None,
+            allowed_fields=["bearer_auth"],
+            timeout_ms=timeout_ms,
+        )
+
+        if retries == UNSET:
+            if self.sdk_configuration.retry_config is not UNSET:
+                retries = self.sdk_configuration.retry_config
+            else:
+                retries = utils.RetryConfig(
+                    "backoff", utils.BackoffStrategy(500, 5000, 1.5, 15000), True
+                )
+
+        retry_config = None
+        if isinstance(retries, utils.RetryConfig):
+            retry_config = (retries, ["429", "500", "502", "503", "504"])
+
+        http_res = await self.do_request_async(
+            hook_ctx=HookContext(
+                config=self.sdk_configuration,
+                base_url=base_url or "",
+                operation_id="listUnpricedModels",
+                oauth2_scopes=None,
+                security_source=self.sdk_configuration.security,
+                tags=["Models"],
+                extensions={
+                    "x-badges": [{"color": "red", "name": "ADMIN ONLY"}],
+                    "x-gateway-auth": {
+                        "onBehalfOfHeader": "X-On-Behalf-Of",
+                        "provider": "kong",
+                        "supportsOnBehalfOf": True,
+                    },
+                    "x-mk-auth-scope": "admin",
+                },
+            ),
+            request=req,
+            is_error_status_code=lambda c: utils.match_status_codes(["4XX", "5XX"], c),
+            retry_config=retry_config,
+        )
+
+        if utils.match_response(http_res, "200", "application/json"):
+            return unmarshal_json_response(models.UnpricedModelsResponse, http_res)
         if utils.match_response(http_res, "4XX", "*"):
             http_res_text = await utils.stream_to_text_async(http_res)
             raise errors.SDKDefaultError("API error occurred", http_res, http_res_text)
@@ -8148,7 +8332,7 @@ class Models(BaseSDK):
     ) -> models.EffectivePricesResponse:
         r"""List effective prices for the caller's models
 
-        For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+        For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the gateway's own speech services (`azure-speech-stt`, `azure-speech-fast-transcription`) when this cluster bills them and they are priced; they are billed under these ids but cannot be requested as models. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -8245,7 +8429,7 @@ class Models(BaseSDK):
     ) -> models.EffectivePricesResponse:
         r"""List effective prices for the caller's models
 
-        For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+        For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the gateway's own speech services (`azure-speech-stt`, `azure-speech-fast-transcription`) when this cluster bills them and they are priced; they are billed under these ids but cannot be requested as models. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
 
         If set, this operation will use `bearer_auth` from the global security.
 

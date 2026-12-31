@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.31.16 — 2026-12-31
+### Other changes
+* `sdk.llm.models.list_unpriced_models()`: Added
+
 ## v0.31.15 — 2026-12-31
 ### Other changes
 * `sdk.agents.list_function_tool_versions()`: `error.status[503]` Added
