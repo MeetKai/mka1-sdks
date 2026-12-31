@@ -7,6 +7,7 @@ import { Audio } from "./audio.lazy.js";
 import { Batches } from "./batches.lazy.js";
 import { Chat } from "./chat.lazy.js";
 import { Classify } from "./classify.lazy.js";
+import { ConfigVersions } from "./configversions.lazy.js";
 import { Conversations } from "./conversations.lazy.js";
 import { Embeddings } from "./embeddings.lazy.js";
 import { Evals } from "./evals.lazy.js";
@@ -48,6 +49,11 @@ export class Llm extends ClientSDK {
   private _chat?: Chat;
   get chat(): Chat {
     return (this._chat ??= new Chat(this._options));
+  }
+
+  private _configVersions?: ConfigVersions;
+  get configVersions(): ConfigVersions {
+    return (this._configVersions ??= new ConfigVersions(this._options));
   }
 
   private _conversations?: Conversations;

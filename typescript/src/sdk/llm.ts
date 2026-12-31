@@ -7,6 +7,7 @@ import { Audio } from "./audio.js";
 import { Batches } from "./batches.js";
 import { Chat } from "./chat.js";
 import { Classify } from "./classify.js";
+import { ConfigVersions } from "./configversions.js";
 import { Conversations } from "./conversations.js";
 import { Embeddings } from "./embeddings.js";
 import { Evals } from "./evals.js";
@@ -48,6 +49,11 @@ export class Llm extends ClientSDK {
   private _chat?: Chat;
   get chat(): Chat {
     return (this._chat ??= new Chat(this._options));
+  }
+
+  private _configVersions?: ConfigVersions;
+  get configVersions(): ConfigVersions {
+    return (this._configVersions ??= new ConfigVersions(this._options));
   }
 
   private _conversations?: Conversations;

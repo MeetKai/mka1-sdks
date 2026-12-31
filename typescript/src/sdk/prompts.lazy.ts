@@ -152,6 +152,24 @@ const llmPromptsGetVersion =
       })).then((module) => module.llmPromptsGetVersion(...args).$inspect()),
     )) as typeof import("../funcs/llmPromptsGetVersion.js").llmPromptsGetVersion;
 
+let llmPromptsRestoreVersion$module:
+  | Promise<typeof import("../funcs/llmPromptsRestoreVersion.js")>
+  | undefined;
+const llmPromptsRestoreVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmPromptsRestoreVersion.js").llmPromptsRestoreVersion
+    >
+  ) =>
+    new APIPromise(
+      (llmPromptsRestoreVersion$module ??= import(
+        "../funcs/llmPromptsRestoreVersion.js"
+      ).catch((error: unknown) => {
+        llmPromptsRestoreVersion$module = undefined;
+        throw error;
+      })).then((module) => module.llmPromptsRestoreVersion(...args).$inspect()),
+    )) as typeof import("../funcs/llmPromptsRestoreVersion.js").llmPromptsRestoreVersion;
+
 let llmPromptsRollback$module:
   | Promise<typeof import("../funcs/llmPromptsRollback.js")>
   | undefined;
@@ -300,6 +318,23 @@ export class Prompts extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.CreateVersionResponse> {
     return unwrapAsync(llmPromptsGetVersion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a prompt version
+   *
+   * @remarks
+   * Creates a new active version from an earlier template. All existing versions are kept. Requires permission to write the prompt.
+   */
+  async restoreVersion(
+    request: operations.RestorePromptVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.CreateVersionResponse> {
+    return unwrapAsync(llmPromptsRestoreVersion(
       this,
       request,
       options,

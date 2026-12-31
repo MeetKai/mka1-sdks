@@ -14,7 +14,7 @@ export const tool$llmSkillsUpdate: ToolDefinition<typeof args> = {
   name: "llm-skills-update",
   description: `Update skill
 
-Update the default version pointer for a skill.`,
+Update the default version pointer for a skill. Set default_version to an earlier version to restore it.`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmSkillsUpdate(

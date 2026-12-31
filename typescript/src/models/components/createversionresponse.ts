@@ -40,6 +40,10 @@ export type CreateVersionResponse = {
    */
   createdBy: ConfigVersionActor | null;
   /**
+   * The version restored to create this version, or null.
+   */
+  restoredFrom: number | null;
+  /**
    * Timestamp when this version was created
    */
   createdAt: Date;
@@ -58,6 +62,7 @@ export const CreateVersionResponse$inboundSchema: z.ZodType<
     object: z.literal("prompt.version"),
     template: z.string(),
     created_by: z.nullable(ConfigVersionActor$inboundSchema),
+    restored_from: z.nullable(z.number().int()),
     created_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
     ),
@@ -65,6 +70,7 @@ export const CreateVersionResponse$inboundSchema: z.ZodType<
     return remap$(v, {
       "prompt_id": "promptId",
       "created_by": "createdBy",
+      "restored_from": "restoredFrom",
       "created_at": "createdAt",
     });
   })
@@ -77,6 +83,7 @@ export type CreateVersionResponse$Outbound = {
   object: "prompt.version";
   template: string;
   created_by: ConfigVersionActor$Outbound | null;
+  restored_from: number | null;
   created_at: string;
 };
 
@@ -93,11 +100,13 @@ export const CreateVersionResponse$outboundSchema: z.ZodType<
     object: z.literal("prompt.version"),
     template: z.string(),
     createdBy: z.nullable(ConfigVersionActor$outboundSchema),
+    restoredFrom: z.nullable(z.number().int()),
     createdAt: z.date().transform(v => v.toISOString()),
   }).transform((v) => {
     return remap$(v, {
       promptId: "prompt_id",
       createdBy: "created_by",
+      restoredFrom: "restored_from",
       createdAt: "created_at",
     });
   })

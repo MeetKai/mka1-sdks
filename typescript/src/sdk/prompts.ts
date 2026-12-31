@@ -9,6 +9,7 @@ import { llmPromptsGet } from "../funcs/llmPromptsGet.js";
 import { llmPromptsGetVersion } from "../funcs/llmPromptsGetVersion.js";
 import { llmPromptsList } from "../funcs/llmPromptsList.js";
 import { llmPromptsListVersions } from "../funcs/llmPromptsListVersions.js";
+import { llmPromptsRestoreVersion } from "../funcs/llmPromptsRestoreVersion.js";
 import { llmPromptsRollback } from "../funcs/llmPromptsRollback.js";
 import { llmPromptsUpdate } from "../funcs/llmPromptsUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -147,6 +148,23 @@ export class Prompts extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.CreateVersionResponse> {
     return unwrapAsync(llmPromptsGetVersion(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a prompt version
+   *
+   * @remarks
+   * Creates a new active version from an earlier template. All existing versions are kept. Requires permission to write the prompt.
+   */
+  async restoreVersion(
+    request: operations.RestorePromptVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.CreateVersionResponse> {
+    return unwrapAsync(llmPromptsRestoreVersion(
       this,
       request,
       options,

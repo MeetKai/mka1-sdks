@@ -323,6 +323,8 @@ import { tool$llmBatchesList } from "./tools/llmBatchesList.js";
 import { tool$llmChatCreateChat } from "./tools/llmChatCreateChat.js";
 import { tool$llmChatStream } from "./tools/llmChatStream.js";
 import { tool$llmClassifyClassify } from "./tools/llmClassifyClassify.js";
+import { tool$llmConfigVersionsList } from "./tools/llmConfigVersionsList.js";
+import { tool$llmConfigVersionsRestore } from "./tools/llmConfigVersionsRestore.js";
 import { tool$llmConversationsCreate } from "./tools/llmConversationsCreate.js";
 import { tool$llmConversationsCreateItems } from "./tools/llmConversationsCreateItems.js";
 import { tool$llmConversationsCreatePermission } from "./tools/llmConversationsCreatePermission.js";
@@ -521,6 +523,7 @@ import { tool$llmPromptsGet } from "./tools/llmPromptsGet.js";
 import { tool$llmPromptsGetVersion } from "./tools/llmPromptsGetVersion.js";
 import { tool$llmPromptsList } from "./tools/llmPromptsList.js";
 import { tool$llmPromptsListVersions } from "./tools/llmPromptsListVersions.js";
+import { tool$llmPromptsRestoreVersion } from "./tools/llmPromptsRestoreVersion.js";
 import { tool$llmPromptsRollback } from "./tools/llmPromptsRollback.js";
 import { tool$llmPromptsUpdate } from "./tools/llmPromptsUpdate.js";
 import { tool$llmResponsesCancel } from "./tools/llmResponsesCancel.js";
@@ -724,7 +727,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.75.17",
+    version: "0.75.18",
   });
 
   const client = new SDKCore({
@@ -1009,6 +1012,8 @@ export function createMCPServer(deps: {
   tool(tool$llmBatchesCancel);
   tool(tool$llmChatCreateChat);
   tool(tool$llmChatStream);
+  tool(tool$llmConfigVersionsList);
+  tool(tool$llmConfigVersionsRestore);
   tool(tool$llmConversationsCreate);
   tool(tool$llmConversationsList);
   tool(tool$llmConversationsGet);
@@ -1202,6 +1207,7 @@ export function createMCPServer(deps: {
   tool(tool$llmPromptsCreateVersion);
   tool(tool$llmPromptsListVersions);
   tool(tool$llmPromptsGetVersion);
+  tool(tool$llmPromptsRestoreVersion);
   tool(tool$llmPromptsRollback);
   tool(tool$llmResponsesCreate);
   tool(tool$llmResponsesList);

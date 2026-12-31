@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -13,6 +14,10 @@ export type UpdateEvalSuiteRequest = {
    * Send null to clear the description.
    */
   description?: string | null | undefined;
+  /**
+   * An existing version of this suite to make active.
+   */
+  activeVersion?: number | undefined;
   /**
    * Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
    */
@@ -28,13 +33,19 @@ export const UpdateEvalSuiteRequest$inboundSchema: z.ZodType<
   z.object({
     name: z.string().optional(),
     description: z.nullable(z.string()).optional(),
+    active_version: z.number().int().optional(),
     metadata: z.record(z.nullable(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "active_version": "activeVersion",
+    });
   })
 );
 /** @internal */
 export type UpdateEvalSuiteRequest$Outbound = {
   name?: string | undefined;
   description?: string | null | undefined;
+  active_version?: number | undefined;
   metadata?: { [k: string]: string | null } | undefined;
 };
 
@@ -47,7 +58,12 @@ export const UpdateEvalSuiteRequest$outboundSchema: z.ZodType<
   z.object({
     name: z.string().optional(),
     description: z.nullable(z.string()).optional(),
+    activeVersion: z.number().int().optional(),
     metadata: z.record(z.nullable(z.string())).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      activeVersion: "active_version",
+    });
   })
 );
 

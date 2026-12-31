@@ -355,7 +355,7 @@ export class Skills extends ClientSDK {
    * Update skill
    *
    * @remarks
-   * Update the default version pointer for a skill.
+   * Update the default version pointer for a skill. Set default_version to an earlier version to restore it.
    */
   async update(
     request: operations.UpdateSkillRequest,
