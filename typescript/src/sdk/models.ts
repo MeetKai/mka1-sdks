@@ -30,6 +30,7 @@ import { llmModelsListOrgAutoModels } from "../funcs/llmModelsListOrgAutoModels.
 import { llmModelsListOrgBudgetEnforcements } from "../funcs/llmModelsListOrgBudgetEnforcements.js";
 import { llmModelsListOrgPrices } from "../funcs/llmModelsListOrgPrices.js";
 import { llmModelsListRegistry } from "../funcs/llmModelsListRegistry.js";
+import { llmModelsListUnpricedModels } from "../funcs/llmModelsListUnpricedModels.js";
 import { llmModelsPutOrgAutoModel } from "../funcs/llmModelsPutOrgAutoModel.js";
 import { llmModelsRecomputeAlias } from "../funcs/llmModelsRecomputeAlias.js";
 import { llmModelsReplaceCatalogOrgAccess } from "../funcs/llmModelsReplaceCatalogOrgAccess.js";
@@ -599,7 +600,7 @@ export class Models extends ClientSDK {
    * Clear a cluster-default model price
    *
    * @remarks
-   * Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0).
+   * Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0, or refused with 503 `model_pricing_unavailable` on a cluster that requires prices).
    */
   async clearClusterPrice(
     request: operations.ClearClusterPriceRequest,
@@ -608,6 +609,21 @@ export class Models extends ClientSDK {
     return unwrapAsync(llmModelsClearClusterPrice(
       this,
       request,
+      options,
+    ));
+  }
+
+  /**
+   * List models with no price
+   *
+   * @remarks
+   * Every model across the cluster that can run with no price in effect: cluster catalog models with no cluster default, the gateway's own speech services that this cluster bills (`azure-speech-stt`, `azure-speech-fast-transcription`) with none, and organizations' own active models with no price of their own. Each row names the price to add. Review it before requiring prices on the cluster, and again when a request is refused with `model_pricing_unavailable`.
+   */
+  async listUnpricedModels(
+    options?: RequestOptions,
+  ): Promise<components.UnpricedModelsResponse> {
+    return unwrapAsync(llmModelsListUnpricedModels(
+      this,
       options,
     ));
   }
@@ -667,7 +683,7 @@ export class Models extends ClientSDK {
    * List effective prices for the caller's models
    *
    * @remarks
-   * For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
+   * For every active model, returns its registry-aware price: an org row, a cluster default for cluster lineage, or unpriced ($0). Cached tokens are a subset of input tokens. With a cached rate, only uncached input uses the input rate. Otherwise all input uses it. Batch base rates also cover their cached or reasoning subsets unless a batch subset rate is set. Also lists the gateway's own speech services (`azure-speech-stt`, `azure-speech-fast-transcription`) when this cluster bills them and they are priced; they are billed under these ids but cannot be requested as models. Also lists the `auto` routing alias, priced at the per-metric maximum across every model it can be billed as (`resolves_to`): a judge policy's active candidates, or the direct/YAML target plus any reroute target it can fall through to.
    */
   async listEffectivePrices(
     request: operations.ListEffectivePricesRequest,

@@ -563,6 +563,7 @@ export * from "./llmModelsListOrgAutoModels.js";
 export * from "./llmModelsListOrgBudgetEnforcements.js";
 export * from "./llmModelsListOrgPrices.js";
 export * from "./llmModelsListRegistry.js";
+export * from "./llmModelsListUnpricedModels.js";
 export * from "./llmModelsPutOrgAutoModel.js";
 export * from "./llmModelsRecomputeAlias.js";
 export * from "./llmModelsReplaceCatalogOrgAccess.js";

@@ -1085,6 +1085,8 @@ export * from "./toolpolicyrule.js";
 export * from "./toplogprob.js";
 export * from "./transcriptionresponse.js";
 export * from "./typeaction.js";
+export * from "./unpricedmodelrow.js";
+export * from "./unpricedmodelsresponse.js";
 export * from "./update.js";
 export * from "./updateagentrequest.js";
 export * from "./updateagentschedulerequest.js";

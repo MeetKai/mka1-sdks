@@ -49,7 +49,7 @@ export type LlmModelsClearClusterPriceMutationError =
  * Clear a cluster-default model price
  *
  * @remarks
- * Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0).
+ * Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0, or refused with 503 `model_pricing_unavailable` on a cluster that requires prices).
  */
 export function useLlmModelsClearClusterPriceMutation(
   options?: MutationHookOptions<

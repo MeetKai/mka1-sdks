@@ -503,6 +503,7 @@ import { tool$llmModelsListOrgAutoModels } from "./tools/llmModelsListOrgAutoMod
 import { tool$llmModelsListOrgBudgetEnforcements } from "./tools/llmModelsListOrgBudgetEnforcements.js";
 import { tool$llmModelsListOrgPrices } from "./tools/llmModelsListOrgPrices.js";
 import { tool$llmModelsListRegistry } from "./tools/llmModelsListRegistry.js";
+import { tool$llmModelsListUnpricedModels } from "./tools/llmModelsListUnpricedModels.js";
 import { tool$llmModelsPutOrgAutoModel } from "./tools/llmModelsPutOrgAutoModel.js";
 import { tool$llmModelsRecomputeAlias } from "./tools/llmModelsRecomputeAlias.js";
 import { tool$llmModelsReplaceCatalogOrgAccess } from "./tools/llmModelsReplaceCatalogOrgAccess.js";
@@ -723,7 +724,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.75.15",
+    version: "0.75.16",
   });
 
   const client = new SDKCore({
@@ -1188,6 +1189,7 @@ export function createMCPServer(deps: {
   tool(tool$llmModelsListClusterPrices);
   tool(tool$llmModelsSetClusterPrice);
   tool(tool$llmModelsClearClusterPrice);
+  tool(tool$llmModelsListUnpricedModels);
   tool(tool$llmModelsListOrgPrices);
   tool(tool$llmModelsSetOrgPrice);
   tool(tool$llmModelsClearOrgPrice);

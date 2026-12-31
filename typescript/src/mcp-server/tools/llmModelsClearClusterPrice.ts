@@ -14,7 +14,7 @@ export const tool$llmModelsClearClusterPrice: ToolDefinition<typeof args> = {
   name: "llm-models-clear-cluster-price",
   description: `Clear a cluster-default model price
 
-Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0).`,
+Closes the cluster-default price. Active cluster lineage then uses an org override or becomes unpriced ($0, or refused with 503 \`model_pricing_unavailable\` on a cluster that requires prices).`,
   args,
   tool: async (client, args, ctx) => {
     const [result, apiCall] = await llmModelsClearClusterPrice(
