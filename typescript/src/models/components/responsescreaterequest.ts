@@ -135,6 +135,12 @@ import {
   ReasoningConfiguration$outboundSchema,
 } from "./reasoningconfiguration.js";
 import {
+  RoutingPolicy,
+  RoutingPolicy$inboundSchema,
+  RoutingPolicy$Outbound,
+  RoutingPolicy$outboundSchema,
+} from "./routingpolicy.js";
+import {
   ScheduleToolDefinition,
   ScheduleToolDefinition$inboundSchema,
   ScheduleToolDefinition$Outbound,
@@ -322,6 +328,7 @@ export type ResponsesCreateRequest = {
    * Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: "auto"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
    */
   fallbackModels?: Array<string> | undefined;
+  routingPolicy?: RoutingPolicy | undefined;
   /**
    * The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
    */
@@ -917,6 +924,7 @@ export const ResponsesCreateRequest$inboundSchema: z.ZodType<
     model: z.string(),
     guardrail_agent_id: z.string().optional(),
     fallback_models: z.array(z.string()).optional(),
+    routing_policy: RoutingPolicy$inboundSchema.optional(),
     input: z.union([z.string(), z.array(Item$inboundSchema)]).optional(),
     instructions: z.string().optional(),
     conversation: z.nullable(z.union([Conversation$inboundSchema, z.string()]))
@@ -994,6 +1002,7 @@ export const ResponsesCreateRequest$inboundSchema: z.ZodType<
     return remap$(v, {
       "guardrail_agent_id": "guardrailAgentId",
       "fallback_models": "fallbackModels",
+      "routing_policy": "routingPolicy",
       "previous_response_id": "previousResponseId",
       "stream_options": "streamOptions",
       "stream_events": "streamEvents",
@@ -1027,6 +1036,7 @@ export type ResponsesCreateRequest$Outbound = {
   model: string;
   guardrail_agent_id?: string | undefined;
   fallback_models?: Array<string> | undefined;
+  routing_policy?: RoutingPolicy$Outbound | undefined;
   input?: string | Array<Item$Outbound> | undefined;
   instructions?: string | undefined;
   conversation?: Conversation$Outbound | string | null | undefined;
@@ -1109,6 +1119,7 @@ export const ResponsesCreateRequest$outboundSchema: z.ZodType<
     model: z.string(),
     guardrailAgentId: z.string().optional(),
     fallbackModels: z.array(z.string()).optional(),
+    routingPolicy: RoutingPolicy$outboundSchema.optional(),
     input: z.union([z.string(), z.array(Item$outboundSchema)]).optional(),
     instructions: z.string().optional(),
     conversation: z.nullable(z.union([Conversation$outboundSchema, z.string()]))
@@ -1186,6 +1197,7 @@ export const ResponsesCreateRequest$outboundSchema: z.ZodType<
     return remap$(v, {
       guardrailAgentId: "guardrail_agent_id",
       fallbackModels: "fallback_models",
+      routingPolicy: "routing_policy",
       previousResponseId: "previous_response_id",
       streamOptions: "stream_options",
       streamEvents: "stream_events",
