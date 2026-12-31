@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.20.20 — 2026-12-31
+### Other changes
+* `Sdk.Llm.Models.GetQuota()`: `response.RequestLimits` Added
+
 ## v0.20.19 — 2026-12-31
 No SDK method changes.
 

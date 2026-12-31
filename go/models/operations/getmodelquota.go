@@ -44,33 +44,33 @@ func (g *GetModelQuotaRequest) GetXOnBehalfOf() *string {
 	return g.XOnBehalfOf
 }
 
-type GetModelQuotaScope string
+type LimitScope string
 
 const (
-	GetModelQuotaScopeGlobal       GetModelQuotaScope = "global"
-	GetModelQuotaScopeOrg          GetModelQuotaScope = "org"
-	GetModelQuotaScopeUser         GetModelQuotaScope = "user"
-	GetModelQuotaScopeAPIKey       GetModelQuotaScope = "apiKey"
-	GetModelQuotaScopeExternalUser GetModelQuotaScope = "externalUser"
+	LimitScopeGlobal       LimitScope = "global"
+	LimitScopeOrg          LimitScope = "org"
+	LimitScopeUser         LimitScope = "user"
+	LimitScopeAPIKey       LimitScope = "apiKey"
+	LimitScopeExternalUser LimitScope = "externalUser"
 )
 
-func (e GetModelQuotaScope) ToPointer() *GetModelQuotaScope {
+func (e LimitScope) ToPointer() *LimitScope {
 	return &e
 }
 
-// GetModelQuotaScopeValues returns every known GetModelQuotaScope value in schema order.
-func GetModelQuotaScopeValues() []GetModelQuotaScope {
-	return []GetModelQuotaScope{
-		GetModelQuotaScopeGlobal,
-		GetModelQuotaScopeOrg,
-		GetModelQuotaScopeUser,
-		GetModelQuotaScopeAPIKey,
-		GetModelQuotaScopeExternalUser,
+// LimitScopeValues returns every known LimitScope value in schema order.
+func LimitScopeValues() []LimitScope {
+	return []LimitScope{
+		LimitScopeGlobal,
+		LimitScopeOrg,
+		LimitScopeUser,
+		LimitScopeAPIKey,
+		LimitScopeExternalUser,
 	}
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *GetModelQuotaScope) IsExact() bool {
+func (e *LimitScope) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "global", "org", "user", "apiKey", "externalUser":
@@ -81,9 +81,9 @@ func (e *GetModelQuotaScope) IsExact() bool {
 }
 
 type Limit struct {
-	Scope         GetModelQuotaScope `json:"scope"`
-	WindowSeconds int64              `json:"window_seconds"`
-	Limit         int64              `json:"limit"`
+	Scope         LimitScope `json:"scope"`
+	WindowSeconds int64      `json:"window_seconds"`
+	Limit         int64      `json:"limit"`
 	// Reported tokens; may exceed the limit while admitted requests finish.
 	Used      int64      `json:"used"`
 	Remaining int64      `json:"remaining"`
@@ -101,9 +101,9 @@ func (l *Limit) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (l *Limit) GetScope() GetModelQuotaScope {
+func (l *Limit) GetScope() LimitScope {
 	if l == nil {
-		return GetModelQuotaScope("")
+		return LimitScope("")
 	}
 	return l.Scope
 }
@@ -143,10 +143,110 @@ func (l *Limit) GetResetAt() *time.Time {
 	return l.ResetAt
 }
 
+type RequestLimitScope string
+
+const (
+	RequestLimitScopeGlobal       RequestLimitScope = "global"
+	RequestLimitScopeOrg          RequestLimitScope = "org"
+	RequestLimitScopeUser         RequestLimitScope = "user"
+	RequestLimitScopeAPIKey       RequestLimitScope = "apiKey"
+	RequestLimitScopeExternalUser RequestLimitScope = "externalUser"
+)
+
+func (e RequestLimitScope) ToPointer() *RequestLimitScope {
+	return &e
+}
+
+// RequestLimitScopeValues returns every known RequestLimitScope value in schema order.
+func RequestLimitScopeValues() []RequestLimitScope {
+	return []RequestLimitScope{
+		RequestLimitScopeGlobal,
+		RequestLimitScopeOrg,
+		RequestLimitScopeUser,
+		RequestLimitScopeAPIKey,
+		RequestLimitScopeExternalUser,
+	}
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *RequestLimitScope) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "global", "org", "user", "apiKey", "externalUser":
+			return true
+		}
+	}
+	return false
+}
+
+type RequestLimit struct {
+	Scope         RequestLimitScope `json:"scope"`
+	WindowSeconds int64             `json:"window_seconds"`
+	Limit         int64             `json:"limit"`
+	// Requests admitted in the current window.
+	Used      int64      `json:"used"`
+	Remaining int64      `json:"remaining"`
+	ResetAt   *time.Time `json:"reset_at"`
+}
+
+func (r RequestLimit) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *RequestLimit) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (r *RequestLimit) GetScope() RequestLimitScope {
+	if r == nil {
+		return RequestLimitScope("")
+	}
+	return r.Scope
+}
+
+func (r *RequestLimit) GetWindowSeconds() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.WindowSeconds
+}
+
+func (r *RequestLimit) GetLimit() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.Limit
+}
+
+func (r *RequestLimit) GetUsed() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.Used
+}
+
+func (r *RequestLimit) GetRemaining() int64 {
+	if r == nil {
+		return 0
+	}
+	return r.Remaining
+}
+
+func (r *RequestLimit) GetResetAt() *time.Time {
+	if r == nil {
+		return nil
+	}
+	return r.ResetAt
+}
+
 // GetModelQuotaResponseBody - OK
 type GetModelQuotaResponseBody struct {
-	ModelID string  `json:"model_id"`
-	Limits  []Limit `json:"limits"`
+	ModelID       string         `json:"model_id"`
+	Limits        []Limit        `json:"limits"`
+	RequestLimits []RequestLimit `json:"request_limits"`
 }
 
 func (g *GetModelQuotaResponseBody) GetModelID() string {
@@ -161,6 +261,13 @@ func (g *GetModelQuotaResponseBody) GetLimits() []Limit {
 		return []Limit{}
 	}
 	return g.Limits
+}
+
+func (g *GetModelQuotaResponseBody) GetRequestLimits() []RequestLimit {
+	if g == nil {
+		return []RequestLimit{}
+	}
+	return g.RequestLimits
 }
 
 type GetModelQuotaResponse struct {

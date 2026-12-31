@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.75.20 — 2026-12-31
+### Other changes
+* `sdk.llm.models.getQuota()`: `response.requestLimits` Added
+
 ## v0.75.19 — 2026-12-31
 No SDK method changes.
 

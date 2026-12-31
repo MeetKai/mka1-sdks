@@ -1,0 +1,13 @@
+# RequestLimit
+
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `Scope`                                                                      | [operations.RequestLimitScope](../../models/operations/requestlimitscope.md) | :heavy_check_mark:                                                           | N/A                                                                          |
+| `WindowSeconds`                                                              | `int64`                                                                      | :heavy_check_mark:                                                           | N/A                                                                          |
+| `Limit`                                                                      | `int64`                                                                      | :heavy_check_mark:                                                           | N/A                                                                          |
+| `Used`                                                                       | `int64`                                                                      | :heavy_check_mark:                                                           | Requests admitted in the current window.                                     |
+| `Remaining`                                                                  | `int64`                                                                      | :heavy_check_mark:                                                           | N/A                                                                          |
+| `ResetAt`                                                                    | [*time.Time](https://pkg.go.dev/time#Time)                                   | :heavy_check_mark:                                                           | N/A                                                                          |

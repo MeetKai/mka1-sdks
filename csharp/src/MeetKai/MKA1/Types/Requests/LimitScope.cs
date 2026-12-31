@@ -13,7 +13,7 @@ namespace MeetKai.MKA1.Types.Requests
     using Newtonsoft.Json;
     using System;
 
-    public enum GetModelQuotaScope
+    public enum LimitScope
     {
         [JsonProperty("global")] Global,
         [JsonProperty("org")] Org,
@@ -22,16 +22,16 @@ namespace MeetKai.MKA1.Types.Requests
         [JsonProperty("externalUser")] ExternalUser,
     }
 
-    public static class GetModelQuotaScopeExtension
+    public static class LimitScopeExtension
     {
-        public static string Value(this GetModelQuotaScope value)
+        public static string Value(this LimitScope value)
         {
             return ((JsonPropertyAttribute)value.GetType().GetMember(value.ToString()) [0].GetCustomAttributes(typeof(JsonPropertyAttribute), false)[0]).PropertyName ?? value.ToString();
         }
 
-        public static GetModelQuotaScope ToEnum(this string value)
+        public static LimitScope ToEnum(this string value)
         {
-            foreach (var field in typeof(GetModelQuotaScope).GetFields())
+            foreach (var field in typeof(LimitScope).GetFields())
             {
                 var attributes = field.GetCustomAttributes(typeof(JsonPropertyAttribute), false);
                 if (attributes.Length == 0)
@@ -44,14 +44,14 @@ namespace MeetKai.MKA1.Types.Requests
                 {
                     var enumVal = field.GetValue(null);
 
-                    if (enumVal is GetModelQuotaScope)
+                    if (enumVal is LimitScope)
                     {
-                        return (GetModelQuotaScope)enumVal;
+                        return (LimitScope)enumVal;
                     }
                 }
             }
 
-            throw new Exception($"Unknown value {value} for enum GetModelQuotaScope");
+            throw new Exception($"Unknown value {value} for enum LimitScope");
         }
     }
 }

@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: f9e60354debaf3862b74ee7a25517b4f
+  docChecksum: 0699ef1f10fbd0e933d3a32955c2f338
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.19
-  configChecksum: d52542f0d4a99e0904fdab158e33e78a
+  releaseVersion: 0.20.20
+  configChecksum: ca1499313ef671b4cad8de00ded397bc
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: ce12cffc-3131-47b0-ac2e-33a1312fd678
-  pristine_commit_hash: 1dc277a6fc0ac3aa3571c6ee60212f3d92d1de88
-  pristine_tree_hash: e58fd8f0bb8389b03c8f06a1c0d0182e734263fc
+  generation_id: 6aef47de-a012-4b60-96a5-a5f880f7ce33
+  pristine_commit_hash: 8c103533ee4f10fd95c6ba2d037439db561bf674
+  pristine_tree_hash: c4bb7d12070d8f72fa2b8f44daa58487f681d137
 features:
   go:
     acceptHeaders: 2.81.2
@@ -16155,12 +16155,8 @@ trackedFiles:
     pristine_git_object: 014794be59116b5856d66871aa36948c40ea4e65
   docs/models/operations/getmodelquotaresponsebody.md:
     id: a6d74a684730
-    last_write_checksum: sha1:9e72eed1c545ba4fb8e9813ce80c0c98896e6374
-    pristine_git_object: 4d6f91938a15fc39aa69607e964f03b81d18b9d3
-  docs/models/operations/getmodelquotascope.md:
-    id: d6df8dd4a467
-    last_write_checksum: sha1:5e3ab475aaf45b606814540df4077401a4d29001
-    pristine_git_object: d3d7a93976ef5e2a5cff67a1b6d904b88ab3e04c
+    last_write_checksum: sha1:2ddf3a5c345bbddcd191e1916eb0bb84220ce4ce
+    pristine_git_object: 6a5513150deb9ee7304ba98eb37965a28b8995f1
   docs/models/operations/getmodelrequest.md:
     id: 9891a8e2039c
     last_write_checksum: sha1:9507b923089b11b1cad1f6823febcc4b2116198a
@@ -17463,8 +17459,12 @@ trackedFiles:
     pristine_git_object: caeeaa9afb14ad678ffe728c13fff50549e8edd7
   docs/models/operations/limit.md:
     id: b3d78a2633ea
-    last_write_checksum: sha1:f2b137aea57b92d7f307a782c8973ec357f09309
-    pristine_git_object: 5e18638c49b5b8b4f873ab94ccca48e47fb6566d
+    last_write_checksum: sha1:f6f2b3db1e7c85bbcf9b7be143fff52df14cfe0f
+    pristine_git_object: fd509401b5b1264a3238a1fffae34ea1e8b5b5b8
+  docs/models/operations/limitscope.md:
+    id: 465219d2fb60
+    last_write_checksum: sha1:9ff4479b866f4f8f62938a94951834b1071ce363
+    pristine_git_object: 5395f2d4267a08919fa3e4dda49088312ebd9d5b
   docs/models/operations/linkvectorstoreconnectorrequest.md:
     id: 53b38a470a3e
     last_write_checksum: sha1:2fca056dd16cfebd4eec5d3eb35122094c953743
@@ -20085,6 +20085,14 @@ trackedFiles:
     id: 300dce09e5aa
     last_write_checksum: sha1:311d8e96dbfb7af15a627e302dafaf8e0324f53b
     pristine_git_object: 4ed1021df7b509ed832e9a3a498d22bc7450afb0
+  docs/models/operations/requestlimit.md:
+    id: 820414e3b5b1
+    last_write_checksum: sha1:1f690e97fa73c0232a6b6167271c70ee1ba9bd90
+    pristine_git_object: ec6eb12b3d5660708e216c22637373fe70ed60c3
+  docs/models/operations/requestlimitscope.md:
+    id: 5ff1cb786ce2
+    last_write_checksum: sha1:ec36a1f3366422a959718d5cc0187b402077a4d1
+    pristine_git_object: 58df24b31c9d2ab70b5c6ab53a7f1ebc0945cea4
   docs/models/operations/requestownerkeyrecoverydecidedby.md:
     id: 1eb50bed2e52
     last_write_checksum: sha1:1771583be18c09881eba911932c62123eea56de0
@@ -23235,8 +23243,8 @@ trackedFiles:
     pristine_git_object: 2d1f20057c20d03a2c406205658f58b3b5d23ab4
   docs/sdks/models/README.md:
     id: b35bdf4bc7ed
-    last_write_checksum: sha1:8cadedf4992540ab1355e4b0e651d0392fb233ca
-    pristine_git_object: ec8d950ede7c70bd51b6f46e6ac831c0d5a3c0d5
+    last_write_checksum: sha1:79b71c3fbb107a20611284971fcfef1f4f150c73
+    pristine_git_object: adda1f2820c11bb0129d986fe23900ebaff4b0ce
   docs/sdks/networkpolicies/README.md:
     id: 48b302f81df9
     last_write_checksum: sha1:0458c73e2610f178106bbbbbc9cf5f83d251507c
@@ -23539,8 +23547,8 @@ trackedFiles:
     pristine_git_object: 07d9ef7549a1e8acc06bdc339e42bec7b90bde32
   models.go:
     id: 3af78faf181b
-    last_write_checksum: sha1:56a7c0c8b7186c8bb0457a958748137ac1cf7ce3
-    pristine_git_object: 900d99744efce6d2aa586fb814762b2ac0e723d3
+    last_write_checksum: sha1:633b78ea25ed8022c6cb402dfd0d9221ab4fe12a
+    pristine_git_object: 43a92fe67f164b3d4b10d8a6bab5ccc8768f86a0
   models/apierrors/acceptclusterinvite.go:
     id: 7cd421f4a5d7
     last_write_checksum: sha1:ac23a5b83352d3205f5088f01608530ef155c3dd
@@ -30167,8 +30175,8 @@ trackedFiles:
     pristine_git_object: add45b84ad0148e6c22d62dbeb8e622e379b4976
   models/operations/getmodelquota.go:
     id: ae2d79361b68
-    last_write_checksum: sha1:4ea0f127823967e6dff07b0f7e462f9cdc6e5f92
-    pristine_git_object: c7aaec64fb4a07fc905a6fc3d1494205cee5bd3b
+    last_write_checksum: sha1:888a26864bef05debfeb812282c802fa8ebccb18
+    pristine_git_object: 7e702cd27599235b876fde03c22e746adca68e3a
   models/operations/getnetworkpolicyaccess.go:
     id: a96b4e82f8e7
     last_write_checksum: sha1:b65d3914531b14dd193fd484e6540e9d00b83ee9
@@ -32027,8 +32035,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:3da22d5ee970285d337a72d3396a6be56cb87037
-    pristine_git_object: 602ed6c6e71a80e66980a83cca80b6b5d382dce5
+    last_write_checksum: sha1:8e263a2681937ecb922bf055c6aa3bcb0d028117
+    pristine_git_object: 52fcf783858516e6b76e19f823841c5dd2a4f502
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -33085,7 +33093,7 @@ examples:
           model_id: "meetkai:functionary-urdu-mini-pak"
       responses:
         "200":
-          application/json: {"model_id": "<id>", "limits": [{"scope": "global", "window_seconds": 874522, "limit": 137546, "used": 622504, "remaining": 432491, "reset_at": "2024-11-19T13:36:24.783Z"}]}
+          application/json: {"model_id": "<id>", "limits": [{"scope": "global", "window_seconds": 874522, "limit": 137546, "used": 622504, "remaining": 432491, "reset_at": "2024-11-19T13:36:24.783Z"}], "request_limits": [{"scope": "global", "window_seconds": 874522, "limit": 137546, "used": 622504, "remaining": 432491, "reset_at": "2024-11-19T13:36:24.783Z"}]}
   listModelCatalog:
     speakeasy-default-list-model-catalog:
       responses:
@@ -41212,3 +41220,6 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Llm.Models.GetQuota()`:  `response.RequestLimits` **Added**

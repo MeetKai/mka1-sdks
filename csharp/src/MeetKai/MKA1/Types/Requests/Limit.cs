@@ -17,7 +17,7 @@ namespace MeetKai.MKA1.Types.Requests
     public class Limit
     {
         [JsonProperty("scope")]
-        public GetModelQuotaScope Scope { get; set; } = default!;
+        public LimitScope Scope { get; set; } = default!;
 
         [JsonProperty("window_seconds")]
         public long WindowSeconds { get; set; } = default!;

@@ -24,5 +24,8 @@ namespace MeetKai.MKA1.Types.Requests
 
         [JsonProperty("limits")]
         public List<Limit> Limits { get; set; } = default!;
+
+        [JsonProperty("request_limits")]
+        public List<RequestLimit> RequestLimits { get; set; } = default!;
     }
 }

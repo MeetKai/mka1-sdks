@@ -77,7 +77,7 @@ class GetModelQuotaRequest(BaseModel):
         return m
 
 
-GetModelQuotaScope = Union[
+LimitScope = Union[
     Literal[
         "global",
         "org",
@@ -90,7 +90,7 @@ GetModelQuotaScope = Union[
 
 
 class LimitTypedDict(TypedDict):
-    scope: GetModelQuotaScope
+    scope: LimitScope
     window_seconds: int
     limit: int
     used: int
@@ -100,7 +100,7 @@ class LimitTypedDict(TypedDict):
 
 
 class Limit(BaseModel):
-    scope: GetModelQuotaScope
+    scope: LimitScope
 
     window_seconds: int
 
@@ -135,11 +135,70 @@ class Limit(BaseModel):
         return m
 
 
+RequestLimitScope = Union[
+    Literal[
+        "global",
+        "org",
+        "user",
+        "apiKey",
+        "externalUser",
+    ],
+    UnrecognizedStr,
+]
+
+
+class RequestLimitTypedDict(TypedDict):
+    scope: RequestLimitScope
+    window_seconds: int
+    limit: int
+    used: int
+    r"""Requests admitted in the current window."""
+    remaining: int
+    reset_at: Nullable[datetime]
+
+
+class RequestLimit(BaseModel):
+    scope: RequestLimitScope
+
+    window_seconds: int
+
+    limit: int
+
+    used: int
+    r"""Requests admitted in the current window."""
+
+    remaining: int
+
+    reset_at: Nullable[datetime]
+
+    @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
+    def serialize_model(self, handler):
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
+        serialized = handler(self)
+        m = {}
+
+        for n, f in type(self).model_fields.items():
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
+            val = serialized.get(k, serialized.get(n))
+
+            if val != UNSET_SENTINEL:
+                m[k] = val
+
+        return m
+
+
 class GetModelQuotaResponseTypedDict(TypedDict):
     r"""OK"""
 
     model_id: str
     limits: List[LimitTypedDict]
+    request_limits: List[RequestLimitTypedDict]
 
 
 class GetModelQuotaResponse(BaseModel):
@@ -148,3 +207,5 @@ class GetModelQuotaResponse(BaseModel):
     model_id: str
 
     limits: List[Limit]
+
+    request_limits: List[RequestLimit]

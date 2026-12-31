@@ -2,7 +2,7 @@
 
 {
   "name": "@meetkai/mka1",
-  "version": "0.75.19",
+  "version": "0.75.20",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",

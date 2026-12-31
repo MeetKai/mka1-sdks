@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 0fbcbe79cf8de6cc35dd3ff80cec664e
+  docChecksum: ccd7d32ae633a986cddd18c6b8fcae57
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.19
-  configChecksum: 965396391995206eee5819dfe13bb95c
+  releaseVersion: 0.31.20
+  configChecksum: 172d172bfc5991fb7abeec479d3918b0
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: a7d20cb1-f5e5-4447-aa82-388933e3a7ce
-  pristine_commit_hash: 815937c56660b3696045fd01fda00e7f109f5f5a
-  pristine_tree_hash: ef9a7e3719cf03d5041044ff243af4f54d6231aa
+  generation_id: b07799f8-fe2d-4748-946c-1d44f1bc72be
+  pristine_commit_hash: 6bd98ad4f7c3d46d6425cd2528df74fcbe6b8940
+  pristine_tree_hash: a7f6e38aac1eb5780da8cb2805646b05bd784bda
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:588619cf1267100efef1a114f273ae8f193e1c76
-    pristine_git_object: ed04f9c1023e3c7cfee0995ec77f3abc5e8457a5
+    last_write_checksum: sha1:04a8b6ebf207d9323d8de5bebd0e09fd52d2f60a
+    pristine_git_object: ee4cd846d49278a14700be61f99059e7f8fa3341
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:81e840239a8d3ed890073e4e7a3fb2cc6177a9df
-    pristine_git_object: 8d7df65189189c649533c4cf236f67b6e5c1c22d
+    last_write_checksum: sha1:61cb9af81ade6e27252a801cc448b43ca7d6e1e6
+    pristine_git_object: fec5043ca0b90c2b1b6927db8b8b94c6a3193786
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -922,8 +922,8 @@ trackedFiles:
     pristine_git_object: 7e89d452a53d4fb22d897d18933e33f5985bbbf2
   src/meetkai_mka1/models/__init__.py:
     id: 2ea44c0e1a28
-    last_write_checksum: sha1:4a4e8c156b4e655d8411e57bf73a7816cd256bf0
-    pristine_git_object: eda959ce3e8bb09fe65d277049c09cef72846c13
+    last_write_checksum: sha1:3fd78c8d7a4c6b90ac92e7617c60e1ce4d2432ee
+    pristine_git_object: be430861f989c93f9bef95f2d193f5155b2e4aea
   src/meetkai_mka1/models/_schema0.py:
     id: a64d174b50ee
     last_write_checksum: sha1:e54b58720a32ee1dd7cc9e7940f4c95077536180
@@ -4346,8 +4346,8 @@ trackedFiles:
     pristine_git_object: adeaaf2e937b57a24296357d70e8a8c26bb88f12
   src/meetkai_mka1/models/getmodelquotaop.py:
     id: 81e624620ef7
-    last_write_checksum: sha1:f22bbaed04fd28fa86e3fd774dcc9646eca13d82
-    pristine_git_object: ef35063fea592eda298ae58616cb18647e5d8177
+    last_write_checksum: sha1:6cc9b3bffd50a22d8bb7a2b7bf6f1de0fcf1f8bf
+    pristine_git_object: 7dde0d46a12f0e5ce4654cde41163f4e7d265d41
   src/meetkai_mka1/models/getnetworkpolicyaccessop.py:
     id: 261a813756bb
     last_write_checksum: sha1:493eeda4459ef15131b81208e4e718a748bec6ac
@@ -8662,8 +8662,8 @@ trackedFiles:
     pristine_git_object: cdeafae6702d788144f6c3435cd1c429cfd531b6
   src/meetkai_mka1/models_.py:
     id: 3268fb43f140
-    last_write_checksum: sha1:09653cca6f7de3cb98a7bcbbb30db9981f8949ef
-    pristine_git_object: 0c7db678948818ec759e8ffc1dbe8e93c06d4228
+    last_write_checksum: sha1:1a6e2a0209de7a559c89c4c16ca9f5681c6a8ba0
+    pristine_git_object: bb583a386ca370ff9a47ed8d230b69287d6a888d
   src/meetkai_mka1/networkpolicies.py:
     id: 12cb7b2cfca2
     last_write_checksum: sha1:9db2477a2d2f12661a095f5df019c3847f68187d
@@ -15732,7 +15732,7 @@ examples:
           model_id: "meetkai:functionary-urdu-mini-pak"
       responses:
         "200":
-          application/json: {"model_id": "<id>", "limits": [{"scope": "global", "window_seconds": 874522, "limit": 137546, "used": 622504, "remaining": 432491, "reset_at": "2024-11-19T13:36:24.783Z"}]}
+          application/json: {"model_id": "<id>", "limits": [{"scope": "global", "window_seconds": 874522, "limit": 137546, "used": 622504, "remaining": 432491, "reset_at": "2024-11-19T13:36:24.783Z"}], "request_limits": [{"scope": "global", "window_seconds": 874522, "limit": 137546, "used": 622504, "remaining": 432491, "reset_at": "2024-11-19T13:36:24.783Z"}]}
   getTenantResourcePolicy:
     speakeasy-default-get-tenant-resource-policy:
       parameters:
@@ -19472,3 +19472,6 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Python SDK Changes:
+  * `sdk.llm.models.get_quota()`:  `response.request_limits` **Added**

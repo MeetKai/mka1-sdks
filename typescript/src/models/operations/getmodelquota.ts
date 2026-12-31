@@ -19,6 +19,29 @@ export type GetModelQuotaRequest = {
   xOnBehalfOf?: string | undefined;
 };
 
+export const GetModelQuotaLlmModelsScope = {
+  Global: "global",
+  Org: "org",
+  User: "user",
+  ApiKey: "apiKey",
+  ExternalUser: "externalUser",
+} as const;
+export type GetModelQuotaLlmModelsScope = ClosedEnum<
+  typeof GetModelQuotaLlmModelsScope
+>;
+
+export type Limits = {
+  scope: GetModelQuotaLlmModelsScope;
+  windowSeconds: number;
+  limit: number;
+  /**
+   * Reported tokens; may exceed the limit while admitted requests finish.
+   */
+  used: number;
+  remaining: number;
+  resetAt: Date | null;
+};
+
 export const GetModelQuotaScope = {
   Global: "global",
   Org: "org",
@@ -28,12 +51,12 @@ export const GetModelQuotaScope = {
 } as const;
 export type GetModelQuotaScope = ClosedEnum<typeof GetModelQuotaScope>;
 
-export type Limits = {
+export type RequestLimits = {
   scope: GetModelQuotaScope;
   windowSeconds: number;
   limit: number;
   /**
-   * Reported tokens; may exceed the limit while admitted requests finish.
+   * Requests admitted in the current window.
    */
   used: number;
   remaining: number;
@@ -46,6 +69,7 @@ export type Limits = {
 export type GetModelQuotaResponseBody = {
   modelId: string;
   limits: Array<Limits>;
+  requestLimits: Array<RequestLimits>;
 };
 
 /** @internal */
@@ -115,19 +139,21 @@ export function getModelQuotaRequestFromJSON(
 }
 
 /** @internal */
-export const GetModelQuotaScope$inboundSchema: z.ZodNativeEnum<
-  typeof GetModelQuotaScope
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetModelQuotaScope));
+export const GetModelQuotaLlmModelsScope$inboundSchema: z.ZodNativeEnum<
+  typeof GetModelQuotaLlmModelsScope
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(GetModelQuotaLlmModelsScope)
+);
 /** @internal */
-export const GetModelQuotaScope$outboundSchema: z.ZodNativeEnum<
-  typeof GetModelQuotaScope
-> = GetModelQuotaScope$inboundSchema;
+export const GetModelQuotaLlmModelsScope$outboundSchema: z.ZodNativeEnum<
+  typeof GetModelQuotaLlmModelsScope
+> = GetModelQuotaLlmModelsScope$inboundSchema;
 
 /** @internal */
 export const Limits$inboundSchema: z.ZodType<Limits, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      scope: GetModelQuotaScope$inboundSchema,
+      scope: GetModelQuotaLlmModelsScope$inboundSchema,
       window_seconds: z.number().int(),
       limit: z.number().int(),
       used: z.number().int(),
@@ -159,7 +185,7 @@ export const Limits$outboundSchema: z.ZodType<
   Limits
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    scope: GetModelQuotaScope$outboundSchema,
+    scope: GetModelQuotaLlmModelsScope$outboundSchema,
     windowSeconds: z.number().int(),
     limit: z.number().int(),
     used: z.number().int(),
@@ -187,6 +213,81 @@ export function limitsFromJSON(
 }
 
 /** @internal */
+export const GetModelQuotaScope$inboundSchema: z.ZodNativeEnum<
+  typeof GetModelQuotaScope
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetModelQuotaScope));
+/** @internal */
+export const GetModelQuotaScope$outboundSchema: z.ZodNativeEnum<
+  typeof GetModelQuotaScope
+> = GetModelQuotaScope$inboundSchema;
+
+/** @internal */
+export const RequestLimits$inboundSchema: z.ZodType<
+  RequestLimits,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    scope: GetModelQuotaScope$inboundSchema,
+    window_seconds: z.number().int(),
+    limit: z.number().int(),
+    used: z.number().int(),
+    remaining: z.number().int(),
+    reset_at: z.nullable(
+      z.string().datetime({ offset: true }).transform(v => new Date(v)),
+    ),
+  }).transform((v) => {
+    return remap$(v, {
+      "window_seconds": "windowSeconds",
+      "reset_at": "resetAt",
+    });
+  })
+);
+/** @internal */
+export type RequestLimits$Outbound = {
+  scope: string;
+  window_seconds: number;
+  limit: number;
+  used: number;
+  remaining: number;
+  reset_at: string | null;
+};
+
+/** @internal */
+export const RequestLimits$outboundSchema: z.ZodType<
+  RequestLimits$Outbound,
+  z.ZodTypeDef,
+  RequestLimits
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    scope: GetModelQuotaScope$outboundSchema,
+    windowSeconds: z.number().int(),
+    limit: z.number().int(),
+    used: z.number().int(),
+    remaining: z.number().int(),
+    resetAt: z.nullable(z.date().transform(v => v.toISOString())),
+  }).transform((v) => {
+    return remap$(v, {
+      windowSeconds: "window_seconds",
+      resetAt: "reset_at",
+    });
+  })
+);
+
+export function requestLimitsToJSON(requestLimits: RequestLimits): string {
+  return JSON.stringify(RequestLimits$outboundSchema.parse(requestLimits));
+}
+export function requestLimitsFromJSON(
+  jsonString: string,
+): SafeParseResult<RequestLimits, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RequestLimits$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RequestLimits' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetModelQuotaResponseBody$inboundSchema: z.ZodType<
   GetModelQuotaResponseBody,
   z.ZodTypeDef,
@@ -195,9 +296,11 @@ export const GetModelQuotaResponseBody$inboundSchema: z.ZodType<
   z.object({
     model_id: z.string(),
     limits: z.array(z.lazy(() => Limits$inboundSchema)),
+    request_limits: z.array(z.lazy(() => RequestLimits$inboundSchema)),
   }).transform((v) => {
     return remap$(v, {
       "model_id": "modelId",
+      "request_limits": "requestLimits",
     });
   })
 );
@@ -205,6 +308,7 @@ export const GetModelQuotaResponseBody$inboundSchema: z.ZodType<
 export type GetModelQuotaResponseBody$Outbound = {
   model_id: string;
   limits: Array<Limits$Outbound>;
+  request_limits: Array<RequestLimits$Outbound>;
 };
 
 /** @internal */
@@ -216,9 +320,11 @@ export const GetModelQuotaResponseBody$outboundSchema: z.ZodType<
   z.object({
     modelId: z.string(),
     limits: z.array(z.lazy(() => Limits$outboundSchema)),
+    requestLimits: z.array(z.lazy(() => RequestLimits$outboundSchema)),
   }).transform((v) => {
     return remap$(v, {
       modelId: "model_id",
+      requestLimits: "request_limits",
     });
   })
 );
