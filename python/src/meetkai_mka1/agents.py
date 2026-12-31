@@ -5560,6 +5560,9 @@ class Agents(BaseSDK):
         parallel_tool_calls: Optional[bool] = True,
         max_tool_calls: OptionalNullable[int] = UNSET,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: OptionalNullable[
+            Union[models.AgentRoutingPolicy, models.AgentRoutingPolicyTypedDict]
+        ] = UNSET,
         max_concurrent_runs: OptionalNullable[int] = UNSET,
         concurrency_overflow: Optional[
             models.CreateAgentRequestConcurrencyOverflow
@@ -5594,6 +5597,7 @@ class Agents(BaseSDK):
         :param parallel_tool_calls:
         :param max_tool_calls:
         :param fallback_models: Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model.
+        :param routing_policy: Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
         :param max_concurrent_runs: Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
         :param concurrency_overflow: What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
         :param computer_owner: Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration. Because such runs read the agent's skills as agent:<agent id>, a save that attaches an uploaded skill (skill_reference) to an agent with its own computer, or turns this on for an agent that has one, shares that skill with the agent read-only, as the caller: only the skill's owner or an admin of its organization can, and otherwise the save is refused with 422 and error code agent_skill_share_forbidden, with nothing saved. A save that detaches a skill, or sets caller, takes the agent's share away when the caller may.
@@ -5629,6 +5633,9 @@ class Agents(BaseSDK):
                 parallel_tool_calls=parallel_tool_calls,
                 max_tool_calls=max_tool_calls,
                 fallback_models=utils.unmarshal(fallback_models, Optional[List[str]]),
+                routing_policy=utils.get_pydantic_model(
+                    routing_policy, OptionalNullable[models.AgentRoutingPolicy]
+                ),
                 max_concurrent_runs=max_concurrent_runs,
                 concurrency_overflow=concurrency_overflow,
                 computer_owner=computer_owner,
@@ -5726,6 +5733,9 @@ class Agents(BaseSDK):
         parallel_tool_calls: Optional[bool] = True,
         max_tool_calls: OptionalNullable[int] = UNSET,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: OptionalNullable[
+            Union[models.AgentRoutingPolicy, models.AgentRoutingPolicyTypedDict]
+        ] = UNSET,
         max_concurrent_runs: OptionalNullable[int] = UNSET,
         concurrency_overflow: Optional[
             models.CreateAgentRequestConcurrencyOverflow
@@ -5760,6 +5770,7 @@ class Agents(BaseSDK):
         :param parallel_tool_calls:
         :param max_tool_calls:
         :param fallback_models: Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model.
+        :param routing_policy: Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
         :param max_concurrent_runs: Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
         :param concurrency_overflow: What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
         :param computer_owner: Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration. Because such runs read the agent's skills as agent:<agent id>, a save that attaches an uploaded skill (skill_reference) to an agent with its own computer, or turns this on for an agent that has one, shares that skill with the agent read-only, as the caller: only the skill's owner or an admin of its organization can, and otherwise the save is refused with 422 and error code agent_skill_share_forbidden, with nothing saved. A save that detaches a skill, or sets caller, takes the agent's share away when the caller may.
@@ -5795,6 +5806,9 @@ class Agents(BaseSDK):
                 parallel_tool_calls=parallel_tool_calls,
                 max_tool_calls=max_tool_calls,
                 fallback_models=utils.unmarshal(fallback_models, Optional[List[str]]),
+                routing_policy=utils.get_pydantic_model(
+                    routing_policy, OptionalNullable[models.AgentRoutingPolicy]
+                ),
                 max_concurrent_runs=max_concurrent_runs,
                 concurrency_overflow=concurrency_overflow,
                 computer_owner=computer_owner,
@@ -6085,6 +6099,9 @@ class Agents(BaseSDK):
         parallel_tool_calls: Optional[bool] = None,
         max_tool_calls: OptionalNullable[int] = UNSET,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: OptionalNullable[
+            Union[models.AgentRoutingPolicy, models.AgentRoutingPolicyTypedDict]
+        ] = UNSET,
         max_concurrent_runs: OptionalNullable[int] = UNSET,
         concurrency_overflow: Optional[
             models.UpdateAgentRequestConcurrencyOverflow
@@ -6120,6 +6137,7 @@ class Agents(BaseSDK):
         :param parallel_tool_calls:
         :param max_tool_calls:
         :param fallback_models: Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model.
+        :param routing_policy: Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
         :param max_concurrent_runs: Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
         :param concurrency_overflow: What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
         :param computer_owner: Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration. Because such runs read the agent's skills as agent:<agent id>, a save that attaches an uploaded skill (skill_reference) to an agent with its own computer, or turns this on for an agent that has one, shares that skill with the agent read-only, as the caller: only the skill's owner or an admin of its organization can, and otherwise the save is refused with 422 and error code agent_skill_share_forbidden, with nothing saved. A save that detaches a skill, or sets caller, takes the agent's share away when the caller may.
@@ -6156,6 +6174,9 @@ class Agents(BaseSDK):
                 parallel_tool_calls=parallel_tool_calls,
                 max_tool_calls=max_tool_calls,
                 fallback_models=utils.unmarshal(fallback_models, Optional[List[str]]),
+                routing_policy=utils.get_pydantic_model(
+                    routing_policy, OptionalNullable[models.AgentRoutingPolicy]
+                ),
                 max_concurrent_runs=max_concurrent_runs,
                 concurrency_overflow=concurrency_overflow,
                 computer_owner=computer_owner,
@@ -6253,6 +6274,9 @@ class Agents(BaseSDK):
         parallel_tool_calls: Optional[bool] = None,
         max_tool_calls: OptionalNullable[int] = UNSET,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: OptionalNullable[
+            Union[models.AgentRoutingPolicy, models.AgentRoutingPolicyTypedDict]
+        ] = UNSET,
         max_concurrent_runs: OptionalNullable[int] = UNSET,
         concurrency_overflow: Optional[
             models.UpdateAgentRequestConcurrencyOverflow
@@ -6288,6 +6312,7 @@ class Agents(BaseSDK):
         :param parallel_tool_calls:
         :param max_tool_calls:
         :param fallback_models: Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model.
+        :param routing_policy: Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
         :param max_concurrent_runs: Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
         :param concurrency_overflow: What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
         :param computer_owner: Whose persistent computer this agent's shell uses. caller (the default) is the computer of whoever runs the agent. agent gives the agent one computer of its own, kept across all its runs whoever starts them: runs execute as the account that turned this on (shown in computer_run_as) with the end user agent:<agent id>, and record who started them in triggered_by. Saving agent again keeps the existing account, because another account would reach a different, empty computer; set caller and then agent to change it. Cannot be turned on while acting on behalf of an end user. Not part of the versioned configuration. Because such runs read the agent's skills as agent:<agent id>, a save that attaches an uploaded skill (skill_reference) to an agent with its own computer, or turns this on for an agent that has one, shares that skill with the agent read-only, as the caller: only the skill's owner or an admin of its organization can, and otherwise the save is refused with 422 and error code agent_skill_share_forbidden, with nothing saved. A save that detaches a skill, or sets caller, takes the agent's share away when the caller may.
@@ -6324,6 +6349,9 @@ class Agents(BaseSDK):
                 parallel_tool_calls=parallel_tool_calls,
                 max_tool_calls=max_tool_calls,
                 fallback_models=utils.unmarshal(fallback_models, Optional[List[str]]),
+                routing_policy=utils.get_pydantic_model(
+                    routing_policy, OptionalNullable[models.AgentRoutingPolicy]
+                ),
                 max_concurrent_runs=max_concurrent_runs,
                 concurrency_overflow=concurrency_overflow,
                 computer_owner=computer_owner,

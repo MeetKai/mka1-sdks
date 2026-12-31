@@ -91,6 +91,8 @@ type CreateAgentRequest struct {
 	MaxToolCalls      optionalnullable.OptionalNullable[int64] `json:"max_tool_calls,omitzero"`
 	// Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model.
 	FallbackModels []string `json:"fallback_models,omitzero"`
+	// Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+	RoutingPolicy optionalnullable.OptionalNullable[AgentRoutingPolicy] `json:"routing_policy,omitzero"`
 	// Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
 	MaxConcurrentRuns optionalnullable.OptionalNullable[int64] `json:"max_concurrent_runs,omitzero"`
 	// What a run beyond max_concurrent_runs gets. reject (the default) refuses it with 429 and error code agent_concurrency_limit. queue stores it as waiting and starts it, oldest first, when a run finishes, with the agent configuration current at that time.
@@ -174,6 +176,63 @@ func (c *CreateAgentRequest) GetFallbackModels() []string {
 		return nil
 	}
 	return c.FallbackModels
+}
+
+func (c *CreateAgentRequest) GetRoutingPolicy() optionalnullable.OptionalNullable[AgentRoutingPolicy] {
+	if c == nil {
+		return nil
+	}
+	return c.RoutingPolicy
+}
+
+func (c *CreateAgentRequest) GetRoutingPolicyWeighted() *AgentWeightedRoutingPolicy {
+	if v := c.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentWeightedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (c *CreateAgentRequest) GetRoutingPolicyBalanced() *AgentBalancedRoutingPolicy {
+	if v := c.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentBalancedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (c *CreateAgentRequest) GetRoutingPolicyPrice() *AgentPriceRoutingPolicy {
+	if v := c.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentPriceRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (c *CreateAgentRequest) GetRoutingPolicyQuality() *AgentQualityRoutingPolicy {
+	if v := c.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentQualityRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (c *CreateAgentRequest) GetRoutingPolicySpeed() *AgentSpeedRoutingPolicy {
+	if v := c.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentSpeedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
 }
 
 func (c *CreateAgentRequest) GetMaxConcurrentRuns() optionalnullable.OptionalNullable[int64] {

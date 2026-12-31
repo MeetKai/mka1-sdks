@@ -1574,7 +1574,21 @@ func main() {
         log.Fatal(err)
     }
     if res.Agent != nil {
-        // handle response
+        switch res.Agent.RoutingPolicy.Type {
+            case components.AgentRoutingPolicyTypeWeighted:
+                // res.Agent.RoutingPolicy.AgentWeightedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeBalanced:
+                // res.Agent.RoutingPolicy.AgentBalancedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypePrice:
+                // res.Agent.RoutingPolicy.AgentPriceRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeQuality:
+                // res.Agent.RoutingPolicy.AgentQualityRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeSpeed:
+                // res.Agent.RoutingPolicy.AgentSpeedRoutingPolicy is populated
+            default:
+                // Unknown type - use res.Agent.RoutingPolicy.GetUnknownRaw() for raw JSON
+        }
+
     }
 }
 ```
@@ -1614,6 +1628,7 @@ import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
 	"log"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
 func main() {
@@ -1628,7 +1643,21 @@ func main() {
         log.Fatal(err)
     }
     if res.Agent != nil {
-        // handle response
+        switch res.Agent.RoutingPolicy.Type {
+            case components.AgentRoutingPolicyTypeWeighted:
+                // res.Agent.RoutingPolicy.AgentWeightedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeBalanced:
+                // res.Agent.RoutingPolicy.AgentBalancedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypePrice:
+                // res.Agent.RoutingPolicy.AgentPriceRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeQuality:
+                // res.Agent.RoutingPolicy.AgentQualityRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeSpeed:
+                // res.Agent.RoutingPolicy.AgentSpeedRoutingPolicy is populated
+            default:
+                // Unknown type - use res.Agent.RoutingPolicy.GetUnknownRaw() for raw JSON
+        }
+
     }
 }
 ```
@@ -1684,7 +1713,21 @@ func main() {
         log.Fatal(err)
     }
     if res.Agent != nil {
-        // handle response
+        switch res.Agent.RoutingPolicy.Type {
+            case components.AgentRoutingPolicyTypeWeighted:
+                // res.Agent.RoutingPolicy.AgentWeightedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeBalanced:
+                // res.Agent.RoutingPolicy.AgentBalancedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypePrice:
+                // res.Agent.RoutingPolicy.AgentPriceRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeQuality:
+                // res.Agent.RoutingPolicy.AgentQualityRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeSpeed:
+                // res.Agent.RoutingPolicy.AgentSpeedRoutingPolicy is populated
+            default:
+                // Unknown type - use res.Agent.RoutingPolicy.GetUnknownRaw() for raw JSON
+        }
+
     }
 }
 ```
@@ -1777,6 +1820,7 @@ import(
 	"context"
 	mka1 "github.com/MeetKai/mka1-sdks/go"
 	"log"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
 )
 
 func main() {
@@ -1791,7 +1835,21 @@ func main() {
         log.Fatal(err)
     }
     if res.Agent != nil {
-        // handle response
+        switch res.Agent.RoutingPolicy.Type {
+            case components.AgentRoutingPolicyTypeWeighted:
+                // res.Agent.RoutingPolicy.AgentWeightedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeBalanced:
+                // res.Agent.RoutingPolicy.AgentBalancedRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypePrice:
+                // res.Agent.RoutingPolicy.AgentPriceRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeQuality:
+                // res.Agent.RoutingPolicy.AgentQualityRoutingPolicy is populated
+            case components.AgentRoutingPolicyTypeSpeed:
+                // res.Agent.RoutingPolicy.AgentSpeedRoutingPolicy is populated
+            default:
+                // Unknown type - use res.Agent.RoutingPolicy.GetUnknownRaw() for raw JSON
+        }
+
     }
 }
 ```

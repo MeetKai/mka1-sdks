@@ -1,0 +1,9 @@
+# AgentWeightedRoutingPolicy
+
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `Mode`                                                                                                 | [components.AgentWeightedRoutingPolicyMode](../../models/components/agentweightedroutingpolicymode.md) | :heavy_check_mark:                                                                                     | N/A                                                                                                    |
+| `Targets`                                                                                              | [][components.AgentWeightedRoutingTarget](../../models/components/agentweightedroutingtarget.md)       | :heavy_check_mark:                                                                                     | Distinct models, at least one with a weight above 0.                                                   |

@@ -5,6 +5,7 @@ from .agentreasoningconfiguration import (
     AgentReasoningConfiguration,
     AgentReasoningConfigurationTypedDict,
 )
+from .agentroutingpolicy import AgentRoutingPolicy, AgentRoutingPolicyTypedDict
 from .agenttextconfiguration import (
     AgentTextConfiguration,
     AgentTextConfigurationTypedDict,
@@ -53,6 +54,8 @@ class UpdateAgentRequestTypedDict(TypedDict):
     max_tool_calls: NotRequired[Nullable[int]]
     fallback_models: NotRequired[List[str]]
     r"""Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model."""
+    routing_policy: NotRequired[Nullable[AgentRoutingPolicyTypedDict]]
+    r"""Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it."""
     max_concurrent_runs: NotRequired[Nullable[int]]
     r"""Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version."""
     concurrency_overflow: NotRequired[UpdateAgentRequestConcurrencyOverflow]
@@ -87,6 +90,9 @@ class UpdateAgentRequest(BaseModel):
     fallback_models: Optional[List[str]] = None
     r"""Ordered chain of model IDs the gateway tries when a model call fails on the model before it; forwarded unchanged to the Responses API, which validates it. Empty (the default) means the run keeps the gateway's own fallback rules for the model."""
 
+    routing_policy: OptionalNullable[AgentRoutingPolicy] = UNSET
+    r"""Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it."""
+
     max_concurrent_runs: OptionalNullable[int] = UNSET
     r"""Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version."""
 
@@ -118,6 +124,7 @@ class UpdateAgentRequest(BaseModel):
                 "parallel_tool_calls",
                 "max_tool_calls",
                 "fallback_models",
+                "routing_policy",
                 "max_concurrent_runs",
                 "concurrency_overflow",
                 "computer_owner",
@@ -131,6 +138,7 @@ class UpdateAgentRequest(BaseModel):
                 "description",
                 "instructions",
                 "max_tool_calls",
+                "routing_policy",
                 "max_concurrent_runs",
                 "text",
                 "reasoning",

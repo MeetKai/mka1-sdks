@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
@@ -110,14 +111,16 @@ type AgentVersion struct {
 	Instructions        *string               `json:"instructions"`
 	Tools               []ToolDefinitionUnion `json:"tools"`
 	// Arbitrary JSON value.
-	ToolChoice        any                          `json:"tool_choice"`
-	ParallelToolCalls bool                         `json:"parallel_tool_calls"`
-	MaxToolCalls      *int64                       `json:"max_tool_calls"`
-	FallbackModels    []string                     `json:"fallback_models"`
-	Text              *AgentTextConfiguration      `json:"text"`
-	Reasoning         *AgentReasoningConfiguration `json:"reasoning"`
-	Metadata          map[string]string            `json:"metadata"`
-	CreatedAt         time.Time                    `json:"created_at"`
+	ToolChoice        any      `json:"tool_choice"`
+	ParallelToolCalls bool     `json:"parallel_tool_calls"`
+	MaxToolCalls      *int64   `json:"max_tool_calls"`
+	FallbackModels    []string `json:"fallback_models"`
+	// Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+	RoutingPolicy optionalnullable.OptionalNullable[AgentRoutingPolicy] `json:"routing_policy,omitzero"`
+	Text          *AgentTextConfiguration                               `json:"text"`
+	Reasoning     *AgentReasoningConfiguration                          `json:"reasoning"`
+	Metadata      map[string]string                                     `json:"metadata"`
+	CreatedAt     time.Time                                             `json:"created_at"`
 }
 
 func (a AgentVersion) MarshalJSON() ([]byte, error) {
@@ -241,6 +244,63 @@ func (a *AgentVersion) GetFallbackModels() []string {
 		return []string{}
 	}
 	return a.FallbackModels
+}
+
+func (a *AgentVersion) GetRoutingPolicy() optionalnullable.OptionalNullable[AgentRoutingPolicy] {
+	if a == nil {
+		return nil
+	}
+	return a.RoutingPolicy
+}
+
+func (a *AgentVersion) GetRoutingPolicyWeighted() *AgentWeightedRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentWeightedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *AgentVersion) GetRoutingPolicyBalanced() *AgentBalancedRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentBalancedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *AgentVersion) GetRoutingPolicyPrice() *AgentPriceRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentPriceRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *AgentVersion) GetRoutingPolicyQuality() *AgentQualityRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentQualityRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *AgentVersion) GetRoutingPolicySpeed() *AgentSpeedRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentSpeedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
 }
 
 func (a *AgentVersion) GetText() *AgentTextConfiguration {

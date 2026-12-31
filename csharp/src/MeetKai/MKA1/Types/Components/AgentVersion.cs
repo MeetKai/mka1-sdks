@@ -74,6 +74,37 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("fallback_models")]
         public List<string> FallbackModels { get; set; } = default!;
 
+        /// <summary>
+        /// Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+        /// </summary>
+        [JsonProperty("routing_policy", NullValueHandling = NullValueHandling.Include)]
+        public AgentRoutingPolicy? RoutingPolicy { get; set; } = null;
+
+        public AgentWeightedRoutingPolicy? GetRoutingPolicyWeighted()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentWeightedRoutingPolicy : null;
+        }
+
+        public AgentBalancedRoutingPolicy? GetRoutingPolicyBalanced()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentBalancedRoutingPolicy : null;
+        }
+
+        public AgentPriceRoutingPolicy? GetRoutingPolicyPrice()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentPriceRoutingPolicy : null;
+        }
+
+        public AgentQualityRoutingPolicy? GetRoutingPolicyQuality()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentQualityRoutingPolicy : null;
+        }
+
+        public AgentSpeedRoutingPolicy? GetRoutingPolicySpeed()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentSpeedRoutingPolicy : null;
+        }
+
         [JsonProperty("text", NullValueHandling = NullValueHandling.Include)]
         public AgentTextConfiguration? Text { get; set; }
 

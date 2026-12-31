@@ -245,6 +245,10 @@ if TYPE_CHECKING:
         ComputerRunAs,
         ComputerRunAsTypedDict,
     )
+    from .agentbalancedroutingpolicy import (
+        AgentBalancedRoutingPolicy,
+        AgentBalancedRoutingPolicyTypedDict,
+    )
     from .agentcompactioncontextmanagement import (
         AgentCompactionContextManagement,
         AgentCompactionContextManagementType,
@@ -305,10 +309,23 @@ if TYPE_CHECKING:
         AgentPermissionListObject,
         AgentPermissionListTypedDict,
     )
+    from .agentpriceroutingpolicy import (
+        AgentPriceRoutingPolicy,
+        AgentPriceRoutingPolicyTypedDict,
+    )
+    from .agentqualityroutingpolicy import (
+        AgentQualityRoutingPolicy,
+        AgentQualityRoutingPolicyTypedDict,
+    )
     from .agentreasoningconfiguration import (
         AgentReasoningConfiguration,
         AgentReasoningConfigurationEffort,
         AgentReasoningConfigurationTypedDict,
+    )
+    from .agentroutingpolicy import (
+        AgentRoutingPolicy,
+        AgentRoutingPolicyTypedDict,
+        UnknownAgentRoutingPolicy,
     )
     from .agentrun import (
         AgentRun,
@@ -400,6 +417,10 @@ if TYPE_CHECKING:
         AgentsOpenAPIToolDefinitionType,
         AgentsOpenAPIToolDefinitionTypedDict,
     )
+    from .agentspeedroutingpolicy import (
+        AgentSpeedRoutingPolicy,
+        AgentSpeedRoutingPolicyTypedDict,
+    )
     from .agentspermissiongranteetype import AgentsPermissionGranteeType
     from .agentssandboxsessionscope import AgentsSandboxSessionScope
     from .agentssharepermissionrequest import (
@@ -457,6 +478,14 @@ if TYPE_CHECKING:
         AgentVersionList,
         AgentVersionListObject,
         AgentVersionListTypedDict,
+    )
+    from .agentweightedroutingpolicy import (
+        AgentWeightedRoutingPolicy,
+        AgentWeightedRoutingPolicyTypedDict,
+    )
+    from .agentweightedroutingtarget import (
+        AgentWeightedRoutingTarget,
+        AgentWeightedRoutingTargetTypedDict,
     )
     from .allowedtools import (
         AllowedTools,
@@ -9971,6 +10000,8 @@ __all__ = [
     "AddressRequest",
     "AddressRequestTypedDict",
     "Agent",
+    "AgentBalancedRoutingPolicy",
+    "AgentBalancedRoutingPolicyTypedDict",
     "AgentCompactionContextManagement",
     "AgentCompactionContextManagementType",
     "AgentCompactionContextManagementTypedDict",
@@ -10012,9 +10043,15 @@ __all__ = [
     "AgentPermissionObject",
     "AgentPermissionRole",
     "AgentPermissionTypedDict",
+    "AgentPriceRoutingPolicy",
+    "AgentPriceRoutingPolicyTypedDict",
+    "AgentQualityRoutingPolicy",
+    "AgentQualityRoutingPolicyTypedDict",
     "AgentReasoningConfiguration",
     "AgentReasoningConfigurationEffort",
     "AgentReasoningConfigurationTypedDict",
+    "AgentRoutingPolicy",
+    "AgentRoutingPolicyTypedDict",
     "AgentRun",
     "AgentRunApprovalDecision",
     "AgentRunApprovalDecisionTypedDict",
@@ -10053,6 +10090,8 @@ __all__ = [
     "AgentScheduleSpecTypedDict",
     "AgentScheduleStatus",
     "AgentScheduleTypedDict",
+    "AgentSpeedRoutingPolicy",
+    "AgentSpeedRoutingPolicyTypedDict",
     "AgentTextConfiguration",
     "AgentTextConfigurationFormat",
     "AgentTextConfigurationFormatTypedDict",
@@ -10082,6 +10121,10 @@ __all__ = [
     "AgentVersionObject",
     "AgentVersionType",
     "AgentVersionTypedDict",
+    "AgentWeightedRoutingPolicy",
+    "AgentWeightedRoutingPolicyTypedDict",
+    "AgentWeightedRoutingTarget",
+    "AgentWeightedRoutingTargetTypedDict",
     "AgentsFunctionToolDefinition",
     "AgentsFunctionToolDefinitionType",
     "AgentsFunctionToolDefinitionTypedDict",
@@ -16347,6 +16390,7 @@ __all__ = [
     "UnauthorizedErrorTypedDict",
     "UnknownAddClusterOrgMemberResponse",
     "UnknownAddOrgMemberResponse",
+    "UnknownAgentRoutingPolicy",
     "UnknownAgentScheduleSpec",
     "UnknownChunkingStrategy",
     "UnknownCodeInterpreterOutput",
@@ -17314,6 +17358,8 @@ _dynamic_imports: dict[str, str] = {
     "AgentTypedDict": ".agent",
     "ComputerRunAs": ".agent",
     "ComputerRunAsTypedDict": ".agent",
+    "AgentBalancedRoutingPolicy": ".agentbalancedroutingpolicy",
+    "AgentBalancedRoutingPolicyTypedDict": ".agentbalancedroutingpolicy",
     "AgentCompactionContextManagement": ".agentcompactioncontextmanagement",
     "AgentCompactionContextManagementType": ".agentcompactioncontextmanagement",
     "AgentCompactionContextManagementTypedDict": ".agentcompactioncontextmanagement",
@@ -17357,9 +17403,16 @@ _dynamic_imports: dict[str, str] = {
     "AgentPermissionList": ".agentpermissionlist",
     "AgentPermissionListObject": ".agentpermissionlist",
     "AgentPermissionListTypedDict": ".agentpermissionlist",
+    "AgentPriceRoutingPolicy": ".agentpriceroutingpolicy",
+    "AgentPriceRoutingPolicyTypedDict": ".agentpriceroutingpolicy",
+    "AgentQualityRoutingPolicy": ".agentqualityroutingpolicy",
+    "AgentQualityRoutingPolicyTypedDict": ".agentqualityroutingpolicy",
     "AgentReasoningConfiguration": ".agentreasoningconfiguration",
     "AgentReasoningConfigurationEffort": ".agentreasoningconfiguration",
     "AgentReasoningConfigurationTypedDict": ".agentreasoningconfiguration",
+    "AgentRoutingPolicy": ".agentroutingpolicy",
+    "AgentRoutingPolicyTypedDict": ".agentroutingpolicy",
+    "UnknownAgentRoutingPolicy": ".agentroutingpolicy",
     "AgentRun": ".agentrun",
     "AgentRunObject": ".agentrun",
     "AgentRunStatus": ".agentrun",
@@ -17428,6 +17481,8 @@ _dynamic_imports: dict[str, str] = {
     "AgentsOpenAPIToolDefinitionSecretHeader": ".agentsopenapitooldefinition",
     "AgentsOpenAPIToolDefinitionType": ".agentsopenapitooldefinition",
     "AgentsOpenAPIToolDefinitionTypedDict": ".agentsopenapitooldefinition",
+    "AgentSpeedRoutingPolicy": ".agentspeedroutingpolicy",
+    "AgentSpeedRoutingPolicyTypedDict": ".agentspeedroutingpolicy",
     "AgentsPermissionGranteeType": ".agentspermissiongranteetype",
     "AgentsSandboxSessionScope": ".agentssandboxsessionscope",
     "AgentsSharePermissionRequest": ".agentssharepermissionrequest",
@@ -17473,6 +17528,10 @@ _dynamic_imports: dict[str, str] = {
     "AgentVersionList": ".agentversionlist",
     "AgentVersionListObject": ".agentversionlist",
     "AgentVersionListTypedDict": ".agentversionlist",
+    "AgentWeightedRoutingPolicy": ".agentweightedroutingpolicy",
+    "AgentWeightedRoutingPolicyTypedDict": ".agentweightedroutingpolicy",
+    "AgentWeightedRoutingTarget": ".agentweightedroutingtarget",
+    "AgentWeightedRoutingTargetTypedDict": ".agentweightedroutingtarget",
     "AllowedTools": ".allowedtools",
     "AllowedToolsMode": ".allowedtools",
     "AllowedToolsTool": ".allowedtools",

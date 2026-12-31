@@ -50,6 +50,37 @@ namespace MeetKai.MKA1.Types.Components
         public List<string>? FallbackModels { get; set; }
 
         /// <summary>
+        /// Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+        /// </summary>
+        [JsonProperty("routing_policy", NullValueHandling = NullValueHandling.Include)]
+        public AgentRoutingPolicy? RoutingPolicy { get; set; } = null;
+
+        public AgentWeightedRoutingPolicy? GetRoutingPolicyWeighted()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentWeightedRoutingPolicy : null;
+        }
+
+        public AgentBalancedRoutingPolicy? GetRoutingPolicyBalanced()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentBalancedRoutingPolicy : null;
+        }
+
+        public AgentPriceRoutingPolicy? GetRoutingPolicyPrice()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentPriceRoutingPolicy : null;
+        }
+
+        public AgentQualityRoutingPolicy? GetRoutingPolicyQuality()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentQualityRoutingPolicy : null;
+        }
+
+        public AgentSpeedRoutingPolicy? GetRoutingPolicySpeed()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.AgentSpeedRoutingPolicy : null;
+        }
+
+        /// <summary>
         /// Most runs of this agent that may execute at once. Null (the default) means no limit. Not part of the versioned configuration: a rollback keeps the current limit, and changing only this field or concurrency_overflow creates no new version.
         /// </summary>
         [JsonProperty("max_concurrent_runs")]

@@ -5,6 +5,7 @@ from .agentreasoningconfiguration import (
     AgentReasoningConfiguration,
     AgentReasoningConfigurationTypedDict,
 )
+from .agentroutingpolicy import AgentRoutingPolicy, AgentRoutingPolicyTypedDict
 from .agenttextconfiguration import (
     AgentTextConfiguration,
     AgentTextConfigurationTypedDict,
@@ -14,6 +15,8 @@ from datetime import datetime
 from meetkai_mka1.types import (
     BaseModel,
     Nullable,
+    OptionalNullable,
+    UNSET,
     UNSET_SENTINEL,
     UnrecognizedStr,
     current_exclude_none,
@@ -22,7 +25,7 @@ from meetkai_mka1.types import (
 from meetkai_mka1.types.basemodel import current_filtered_dump
 from pydantic import model_serializer
 from typing import Any, Dict, List, Literal, Union
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 
 AgentVersionObject = Literal["agent.version",]
@@ -97,6 +100,8 @@ class AgentVersionTypedDict(TypedDict):
     reasoning: Nullable[AgentReasoningConfigurationTypedDict]
     metadata: Dict[str, str]
     created_at: datetime
+    routing_policy: NotRequired[Nullable[AgentRoutingPolicyTypedDict]]
+    r"""Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it."""
 
 
 class AgentVersion(BaseModel):
@@ -143,11 +148,27 @@ class AgentVersion(BaseModel):
 
     created_at: datetime
 
+    routing_policy: OptionalNullable[AgentRoutingPolicy] = UNSET
+    r"""Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it."""
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
+        optional_fields = set(["routing_policy"])
+        nullable_fields = set(
+            [
+                "created_by",
+                "restored_from_version",
+                "description",
+                "instructions",
+                "max_tool_calls",
+                "routing_policy",
+                "text",
+                "reasoning",
+            ]
+        )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
@@ -158,8 +179,17 @@ class AgentVersion(BaseModel):
             if k not in serialized and n not in serialized and skip_filtered:
                 continue
             val = serialized.get(k, serialized.get(n))
+            is_nullable_and_explicitly_set = (
+                k in nullable_fields
+                and (self.__pydantic_fields_set__.intersection({n}))  # pylint: disable=no-member
+            )
 
             if val != UNSET_SENTINEL:
-                m[k] = val
+                if (
+                    val is not None
+                    or k not in optional_fields
+                    or is_nullable_and_explicitly_set
+                ):
+                    m[k] = val
 
         return m

@@ -4,6 +4,7 @@ package components
 
 import (
 	"github.com/MeetKai/mka1-sdks/go/internal/utils"
+	"github.com/MeetKai/mka1-sdks/go/optionalnullable"
 	"time"
 )
 
@@ -124,13 +125,15 @@ type Agent struct {
 	Instructions *string               `json:"instructions"`
 	Tools        []ToolDefinitionUnion `json:"tools"`
 	// Arbitrary JSON value.
-	ToolChoice          any                      `json:"tool_choice"`
-	ParallelToolCalls   bool                     `json:"parallel_tool_calls"`
-	MaxToolCalls        *int64                   `json:"max_tool_calls"`
-	FallbackModels      []string                 `json:"fallback_models"`
-	MaxConcurrentRuns   *int64                   `json:"max_concurrent_runs"`
-	ConcurrencyOverflow AgentConcurrencyOverflow `json:"concurrency_overflow"`
-	ComputerOwner       AgentComputerOwner       `json:"computer_owner"`
+	ToolChoice        any      `json:"tool_choice"`
+	ParallelToolCalls bool     `json:"parallel_tool_calls"`
+	MaxToolCalls      *int64   `json:"max_tool_calls"`
+	FallbackModels    []string `json:"fallback_models"`
+	// Requires model auto. Applies while the organization's admins have set no auto policy for Responses; where they have, the agent follows that one. Null (the default) always follows the organization. Models the person running the agent may not use are left out. Changing the agent to another model clears it.
+	RoutingPolicy       optionalnullable.OptionalNullable[AgentRoutingPolicy] `json:"routing_policy,omitzero"`
+	MaxConcurrentRuns   *int64                                                `json:"max_concurrent_runs"`
+	ConcurrencyOverflow AgentConcurrencyOverflow                              `json:"concurrency_overflow"`
+	ComputerOwner       AgentComputerOwner                                    `json:"computer_owner"`
 	// The account runs execute as when computer_owner is agent; null otherwise.
 	ComputerRunAs *ComputerRunAs               `json:"computer_run_as"`
 	Text          *AgentTextConfiguration      `json:"text"`
@@ -234,6 +237,63 @@ func (a *Agent) GetFallbackModels() []string {
 		return []string{}
 	}
 	return a.FallbackModels
+}
+
+func (a *Agent) GetRoutingPolicy() optionalnullable.OptionalNullable[AgentRoutingPolicy] {
+	if a == nil {
+		return nil
+	}
+	return a.RoutingPolicy
+}
+
+func (a *Agent) GetRoutingPolicyWeighted() *AgentWeightedRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentWeightedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *Agent) GetRoutingPolicyBalanced() *AgentBalancedRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentBalancedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *Agent) GetRoutingPolicyPrice() *AgentPriceRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentPriceRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *Agent) GetRoutingPolicyQuality() *AgentQualityRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentQualityRoutingPolicy
+		}
+		return nil
+	}
+	return nil
+}
+
+func (a *Agent) GetRoutingPolicySpeed() *AgentSpeedRoutingPolicy {
+	if v := a.GetRoutingPolicy(); v != nil {
+		if actualValue, ok := v.Get(); ok && actualValue != nil {
+			return actualValue.AgentSpeedRoutingPolicy
+		}
+		return nil
+	}
+	return nil
 }
 
 func (a *Agent) GetMaxConcurrentRuns() *int64 {
