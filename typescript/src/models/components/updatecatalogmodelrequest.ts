@@ -286,6 +286,14 @@ export type DecisionCapabilitiesScoreLevels = {
   max?: number | undefined;
 };
 
+export const DecisionCapabilitiesInputOverflow = {
+  Reject: "reject",
+  Truncate: "truncate",
+} as const;
+export type DecisionCapabilitiesInputOverflow = ClosedEnum<
+  typeof DecisionCapabilitiesInputOverflow
+>;
+
 export type UpdateCatalogModelRequestDecisionCapabilities = {
   questionTypes: Array<DecisionCapabilitiesQuestionTypes>;
   supportsProbabilities: boolean;
@@ -293,6 +301,7 @@ export type UpdateCatalogModelRequestDecisionCapabilities = {
   maxQuestions?: number | undefined;
   choiceOptions?: DecisionCapabilitiesChoiceOptions | undefined;
   scoreLevels?: DecisionCapabilitiesScoreLevels | undefined;
+  inputOverflow?: DecisionCapabilitiesInputOverflow | undefined;
 };
 
 export const UpdateCatalogModelRequestHealthCheck3Method = {
@@ -2226,6 +2235,17 @@ export function decisionCapabilitiesScoreLevelsFromJSON(
 }
 
 /** @internal */
+export const DecisionCapabilitiesInputOverflow$inboundSchema: z.ZodNativeEnum<
+  typeof DecisionCapabilitiesInputOverflow
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(DecisionCapabilitiesInputOverflow)
+);
+/** @internal */
+export const DecisionCapabilitiesInputOverflow$outboundSchema: z.ZodNativeEnum<
+  typeof DecisionCapabilitiesInputOverflow
+> = DecisionCapabilitiesInputOverflow$inboundSchema;
+
+/** @internal */
 export const UpdateCatalogModelRequestDecisionCapabilities$inboundSchema:
   z.ZodType<
     UpdateCatalogModelRequestDecisionCapabilities,
@@ -2242,6 +2262,7 @@ export const UpdateCatalogModelRequestDecisionCapabilities$inboundSchema:
       ).optional(),
       scoreLevels: z.lazy(() => DecisionCapabilitiesScoreLevels$inboundSchema)
         .optional(),
+      inputOverflow: DecisionCapabilitiesInputOverflow$inboundSchema.optional(),
     })
   );
 /** @internal */
@@ -2252,6 +2273,7 @@ export type UpdateCatalogModelRequestDecisionCapabilities$Outbound = {
   maxQuestions?: number | undefined;
   choiceOptions?: DecisionCapabilitiesChoiceOptions$Outbound | undefined;
   scoreLevels?: DecisionCapabilitiesScoreLevels$Outbound | undefined;
+  inputOverflow?: string | undefined;
 };
 
 /** @internal */
@@ -2270,6 +2292,8 @@ export const UpdateCatalogModelRequestDecisionCapabilities$outboundSchema:
         DecisionCapabilitiesChoiceOptions$outboundSchema
       ).optional(),
       scoreLevels: z.lazy(() => DecisionCapabilitiesScoreLevels$outboundSchema)
+        .optional(),
+      inputOverflow: DecisionCapabilitiesInputOverflow$outboundSchema
         .optional(),
     })
   );

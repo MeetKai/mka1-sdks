@@ -261,6 +261,12 @@ export type ScoreLevels = {
   max?: number | undefined;
 };
 
+export const InputOverflow = {
+  Reject: "reject",
+  Truncate: "truncate",
+} as const;
+export type InputOverflow = ClosedEnum<typeof InputOverflow>;
+
 export type DecisionCapabilities = {
   questionTypes: Array<QuestionTypes>;
   supportsProbabilities: boolean;
@@ -268,6 +274,7 @@ export type DecisionCapabilities = {
   maxQuestions?: number | undefined;
   choiceOptions?: ChoiceOptions | undefined;
   scoreLevels?: ScoreLevels | undefined;
+  inputOverflow?: InputOverflow | undefined;
 };
 
 export const AddCatalogModelRequestHealthCheckMethod = {
@@ -1911,6 +1918,15 @@ export function scoreLevelsFromJSON(
 }
 
 /** @internal */
+export const InputOverflow$inboundSchema: z.ZodNativeEnum<
+  typeof InputOverflow
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(InputOverflow));
+/** @internal */
+export const InputOverflow$outboundSchema: z.ZodNativeEnum<
+  typeof InputOverflow
+> = InputOverflow$inboundSchema;
+
+/** @internal */
 export const DecisionCapabilities$inboundSchema: z.ZodType<
   DecisionCapabilities,
   z.ZodTypeDef,
@@ -1923,6 +1939,7 @@ export const DecisionCapabilities$inboundSchema: z.ZodType<
     maxQuestions: z.number().int().optional(),
     choiceOptions: z.lazy(() => ChoiceOptions$inboundSchema).optional(),
     scoreLevels: z.lazy(() => ScoreLevels$inboundSchema).optional(),
+    inputOverflow: InputOverflow$inboundSchema.optional(),
   })
 );
 /** @internal */
@@ -1933,6 +1950,7 @@ export type DecisionCapabilities$Outbound = {
   maxQuestions?: number | undefined;
   choiceOptions?: ChoiceOptions$Outbound | undefined;
   scoreLevels?: ScoreLevels$Outbound | undefined;
+  inputOverflow?: string | undefined;
 };
 
 /** @internal */
@@ -1948,6 +1966,7 @@ export const DecisionCapabilities$outboundSchema: z.ZodType<
     maxQuestions: z.number().int().optional(),
     choiceOptions: z.lazy(() => ChoiceOptions$outboundSchema).optional(),
     scoreLevels: z.lazy(() => ScoreLevels$outboundSchema).optional(),
+    inputOverflow: InputOverflow$outboundSchema.optional(),
   })
 );
 
