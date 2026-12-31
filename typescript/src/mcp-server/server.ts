@@ -727,7 +727,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.75.18",
+    version: "0.75.19",
   });
 
   const client = new SDKCore({

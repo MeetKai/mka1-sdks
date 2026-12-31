@@ -109,7 +109,7 @@ export type ExportAuditCasesRequest = {
    */
   model?: string | undefined;
   /**
-   * Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them.
+   * Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them.
    */
   caseStatus?: string | undefined;
   /**
