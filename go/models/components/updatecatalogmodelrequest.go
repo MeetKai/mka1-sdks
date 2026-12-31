@@ -1831,6 +1831,40 @@ func (u *UpdateCatalogModelRequestScoreLevels) GetMax() *int64 {
 	return u.Max
 }
 
+type UpdateCatalogModelRequestInputOverflow string
+
+const (
+	UpdateCatalogModelRequestInputOverflowReject   UpdateCatalogModelRequestInputOverflow = "reject"
+	UpdateCatalogModelRequestInputOverflowTruncate UpdateCatalogModelRequestInputOverflow = "truncate"
+)
+
+func (e UpdateCatalogModelRequestInputOverflow) ToPointer() *UpdateCatalogModelRequestInputOverflow {
+	return &e
+}
+
+// UpdateCatalogModelRequestInputOverflowValues returns every known UpdateCatalogModelRequestInputOverflow value in schema order.
+func UpdateCatalogModelRequestInputOverflowValues() []UpdateCatalogModelRequestInputOverflow {
+	return []UpdateCatalogModelRequestInputOverflow{
+		UpdateCatalogModelRequestInputOverflowReject,
+		UpdateCatalogModelRequestInputOverflowTruncate,
+	}
+}
+func (e *UpdateCatalogModelRequestInputOverflow) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "reject":
+		fallthrough
+	case "truncate":
+		*e = UpdateCatalogModelRequestInputOverflow(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for UpdateCatalogModelRequestInputOverflow: %v", v)
+	}
+}
+
 type UpdateCatalogModelRequestDecisionCapabilities struct {
 	QuestionTypes         []UpdateCatalogModelRequestQuestionType `json:"questionTypes"`
 	SupportsProbabilities bool                                    `json:"supportsProbabilities"`
@@ -1838,6 +1872,7 @@ type UpdateCatalogModelRequestDecisionCapabilities struct {
 	MaxQuestions          *int64                                  `json:"maxQuestions,omitzero"`
 	ChoiceOptions         *UpdateCatalogModelRequestChoiceOptions `json:"choiceOptions,omitzero"`
 	ScoreLevels           *UpdateCatalogModelRequestScoreLevels   `json:"scoreLevels,omitzero"`
+	InputOverflow         *UpdateCatalogModelRequestInputOverflow `json:"inputOverflow,omitzero"`
 }
 
 func (u UpdateCatalogModelRequestDecisionCapabilities) MarshalJSON() ([]byte, error) {
@@ -1891,6 +1926,13 @@ func (u *UpdateCatalogModelRequestDecisionCapabilities) GetScoreLevels() *Update
 		return nil
 	}
 	return u.ScoreLevels
+}
+
+func (u *UpdateCatalogModelRequestDecisionCapabilities) GetInputOverflow() *UpdateCatalogModelRequestInputOverflow {
+	if u == nil {
+		return nil
+	}
+	return u.InputOverflow
 }
 
 type UpdateCatalogModelRequestMethod2 string

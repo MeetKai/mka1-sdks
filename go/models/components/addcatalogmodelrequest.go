@@ -1830,6 +1830,40 @@ func (a *AddCatalogModelRequestScoreLevels) GetMax() *int64 {
 	return a.Max
 }
 
+type AddCatalogModelRequestInputOverflow string
+
+const (
+	AddCatalogModelRequestInputOverflowReject   AddCatalogModelRequestInputOverflow = "reject"
+	AddCatalogModelRequestInputOverflowTruncate AddCatalogModelRequestInputOverflow = "truncate"
+)
+
+func (e AddCatalogModelRequestInputOverflow) ToPointer() *AddCatalogModelRequestInputOverflow {
+	return &e
+}
+
+// AddCatalogModelRequestInputOverflowValues returns every known AddCatalogModelRequestInputOverflow value in schema order.
+func AddCatalogModelRequestInputOverflowValues() []AddCatalogModelRequestInputOverflow {
+	return []AddCatalogModelRequestInputOverflow{
+		AddCatalogModelRequestInputOverflowReject,
+		AddCatalogModelRequestInputOverflowTruncate,
+	}
+}
+func (e *AddCatalogModelRequestInputOverflow) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "reject":
+		fallthrough
+	case "truncate":
+		*e = AddCatalogModelRequestInputOverflow(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for AddCatalogModelRequestInputOverflow: %v", v)
+	}
+}
+
 type AddCatalogModelRequestDecisionCapabilities struct {
 	QuestionTypes         []AddCatalogModelRequestQuestionType `json:"questionTypes"`
 	SupportsProbabilities bool                                 `json:"supportsProbabilities"`
@@ -1837,6 +1871,7 @@ type AddCatalogModelRequestDecisionCapabilities struct {
 	MaxQuestions          *int64                               `json:"maxQuestions,omitzero"`
 	ChoiceOptions         *AddCatalogModelRequestChoiceOptions `json:"choiceOptions,omitzero"`
 	ScoreLevels           *AddCatalogModelRequestScoreLevels   `json:"scoreLevels,omitzero"`
+	InputOverflow         *AddCatalogModelRequestInputOverflow `json:"inputOverflow,omitzero"`
 }
 
 func (a AddCatalogModelRequestDecisionCapabilities) MarshalJSON() ([]byte, error) {
@@ -1890,6 +1925,13 @@ func (a *AddCatalogModelRequestDecisionCapabilities) GetScoreLevels() *AddCatalo
 		return nil
 	}
 	return a.ScoreLevels
+}
+
+func (a *AddCatalogModelRequestDecisionCapabilities) GetInputOverflow() *AddCatalogModelRequestInputOverflow {
+	if a == nil {
+		return nil
+	}
+	return a.InputOverflow
 }
 
 type AddCatalogModelRequestMethod2 string

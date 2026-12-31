@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.31.21 — 2026-12-31
+### Other changes
+* `sdk.llm.models.add_catalog_entry()`: `request.decision_capabilities.input_overflow` Added
+* `sdk.llm.models.update_catalog_entry()`: `request.decision_capabilities.input_overflow` Added
+
 ## v0.31.20 — 2026-12-31
 ### Other changes
 * `sdk.llm.models.get_quota()`: `response.request_limits` Added

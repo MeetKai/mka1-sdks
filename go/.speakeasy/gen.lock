@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 0699ef1f10fbd0e933d3a32955c2f338
+  docChecksum: c80cd384e3290b792e12b734e6b10f6b
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.20
-  configChecksum: ca1499313ef671b4cad8de00ded397bc
+  releaseVersion: 0.20.21
+  configChecksum: 18f1ac302042d525685a89078be363a7
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 6aef47de-a012-4b60-96a5-a5f880f7ce33
-  pristine_commit_hash: 8c103533ee4f10fd95c6ba2d037439db561bf674
-  pristine_tree_hash: c4bb7d12070d8f72fa2b8f44daa58487f681d137
+  generation_id: 9e29e201-3724-4100-8329-5906c512ed5f
+  pristine_commit_hash: 8f861803aac7b04cd67f6818e1484194e8077daf
+  pristine_tree_hash: 933e9721bc32c519d72f1afe10a8af1133d1cce6
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3807,8 +3807,8 @@ trackedFiles:
     pristine_git_object: 1ff6667fe947660d1782e71ba30111b386a457cf
   docs/models/components/addcatalogmodelrequestdecisioncapabilities.md:
     id: 7e5282430b62
-    last_write_checksum: sha1:fccfd4222ced63fb39c3a85915fc43d0d54d7413
-    pristine_git_object: 864f19e0cf849c16ff7775f1e3e37f22cfafcec8
+    last_write_checksum: sha1:f40865c272b21a6bda8e97753ea12660d283a47e
+    pristine_git_object: 89fcab420584adbf2a2e43063584af18d1448be8
   docs/models/components/addcatalogmodelrequestdefaultparams.md:
     id: 66c2731f13ba
     last_write_checksum: sha1:54c13f3b0d46b29191e42ee756e73bcbbb623862
@@ -3849,6 +3849,10 @@ trackedFiles:
     id: 6194738d92b6
     last_write_checksum: sha1:41eab7029496cd55cebdb1c91a440eee33fd7717
     pristine_git_object: 76a1776bc703e1c02562fd02d3ba23b9813b9071
+  docs/models/components/addcatalogmodelrequestinputoverflow.md:
+    id: b1593d0f28c6
+    last_write_checksum: sha1:aa703a1db39ee69034105f7e7bd28b8befa98273
+    pristine_git_object: bc1a0047c615697170ad0a5ab7d0f9e77233577d
   docs/models/components/addcatalogmodelrequestmaximageresolution.md:
     id: 63ea7bd665e4
     last_write_checksum: sha1:17f38504091bb955debe36b2f2f5b33b40631177
@@ -11411,8 +11415,8 @@ trackedFiles:
     pristine_git_object: c01a0a302c08926d3696a7ff54df6715ffc85768
   docs/models/components/updatecatalogmodelrequestdecisioncapabilities.md:
     id: 147023a058e1
-    last_write_checksum: sha1:26d187b32bb5d414f081e43c42b4881ba5ac3b48
-    pristine_git_object: a4775bd5752abfa3f2a6361ffd1d20a292fa927b
+    last_write_checksum: sha1:da1f7b65a9c0ea6598b0b6fcb86e7dfebb4343b2
+    pristine_git_object: 4df35dd2f71dbbf220797a43753ac8c795b3cd35
   docs/models/components/updatecatalogmodelrequestdefaultparams.md:
     id: 1ef9d5f0234d
     last_write_checksum: sha1:690fcd0244e6e565d2a5b3de2a8b873bbe6967a1
@@ -11453,6 +11457,10 @@ trackedFiles:
     id: 4530c4449433
     last_write_checksum: sha1:addd66c149b4df4ef3659c0e306970a6f38a09e3
     pristine_git_object: 532bb22168a10dd28109798c0781a58481b5b564
+  docs/models/components/updatecatalogmodelrequestinputoverflow.md:
+    id: 36c87da97073
+    last_write_checksum: sha1:bc8ab0c11e77ef8e6a29a5dff415c5e0f4a41ffc
+    pristine_git_object: d67ec4fd3f2778714b51ddd4a5e80f9741aaecdd
   docs/models/components/updatecatalogmodelrequestmaximageresolution.md:
     id: 065a6618aae5
     last_write_checksum: sha1:5f4045573531ee262faf611b0eac7b55e4d02c60
@@ -24135,8 +24143,8 @@ trackedFiles:
     pristine_git_object: 396e4d6a6c0f8a36757460d3e003b640f7176d97
   models/components/addcatalogmodelrequest.go:
     id: 30e662072cf4
-    last_write_checksum: sha1:844e517e4f85c550bb094c3f396cdb5e4efe7655
-    pristine_git_object: a9719e7d51acd544b7d8046fbecdb40452671f92
+    last_write_checksum: sha1:a0b413c9d0f8546a70edf61d74f7ba0432a6b401
+    pristine_git_object: 7dcc254983ac5f43a85947a65bd0d7f1f54f4d04
   models/components/agent.go:
     id: 0c6730e28980
     last_write_checksum: sha1:9a769e545d22d669298bbd7656c1edcb818d755f
@@ -28491,8 +28499,8 @@ trackedFiles:
     pristine_git_object: a4b3acb1360e47374341d6978cf599eede5f0fae
   models/components/updatecatalogmodelrequest.go:
     id: 81062e899a70
-    last_write_checksum: sha1:bfb1e94c40d7de8b2e0da8366c9fe43304340125
-    pristine_git_object: 2b4c5116d260660e8aac2d711de8fca3b4e5235f
+    last_write_checksum: sha1:e02be89d49e8621b36bbfc45b19d9ffa10ad45e2
+    pristine_git_object: e5dba9882773d82e3cde139efb47d8e517397db0
   models/components/updateclusterdefaultguardrailsorgrequest.go:
     id: 7f5046c66cce
     last_write_checksum: sha1:3adf24ae0ee62fadf8d4099238a56defc1d717d8
@@ -32035,8 +32043,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:8e263a2681937ecb922bf055c6aa3bcb0d028117
-    pristine_git_object: 52fcf783858516e6b76e19f823841c5dd2a4f502
+    last_write_checksum: sha1:a94262b73927e2da55be9dedad34729d67cd4b3f
+    pristine_git_object: 60d109e4e54b3146e6644d112934c285919e8f71
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -41220,6 +41228,4 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `Sdk.Llm.Models.GetQuota()`:  `response.RequestLimits` **Added**
+releaseNotes: "## Go SDK Changes:\n* `Sdk.Llm.Models.AddCatalogEntry()`: \n  *  `request.Request.DecisionCapabilities.InputOverflow` **Added**\n* `Sdk.Llm.Models.UpdateCatalogEntry()`: \n  *  `request.Request.DecisionCapabilities.InputOverflow` **Added**\n"

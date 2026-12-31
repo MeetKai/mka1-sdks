@@ -33,5 +33,8 @@ namespace MeetKai.MKA1.Types.Components
 
         [JsonProperty("scoreLevels")]
         public UpdateCatalogModelRequestScoreLevels? ScoreLevels { get; set; }
+
+        [JsonProperty("inputOverflow")]
+        public UpdateCatalogModelRequestInputOverflow? InputOverflow { get; set; }
     }
 }

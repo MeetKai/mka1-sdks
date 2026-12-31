@@ -996,6 +996,12 @@ class UpdateCatalogModelRequestScoreLevels(BaseModel):
         return m
 
 
+UpdateCatalogModelRequestInputOverflow = Literal[
+    "reject",
+    "truncate",
+]
+
+
 class UpdateCatalogModelRequestDecisionCapabilitiesTypedDict(TypedDict):
     question_types: List[UpdateCatalogModelRequestQuestionType]
     supports_probabilities: bool
@@ -1003,6 +1009,7 @@ class UpdateCatalogModelRequestDecisionCapabilitiesTypedDict(TypedDict):
     max_questions: NotRequired[int]
     choice_options: NotRequired[UpdateCatalogModelRequestChoiceOptionsTypedDict]
     score_levels: NotRequired[UpdateCatalogModelRequestScoreLevelsTypedDict]
+    input_overflow: NotRequired[UpdateCatalogModelRequestInputOverflow]
 
 
 class UpdateCatalogModelRequestDecisionCapabilities(BaseModel):
@@ -1031,13 +1038,24 @@ class UpdateCatalogModelRequestDecisionCapabilities(BaseModel):
         pydantic.Field(alias="scoreLevels"),
     ] = None
 
+    input_overflow: Annotated[
+        Optional[UpdateCatalogModelRequestInputOverflow],
+        pydantic.Field(alias="inputOverflow"),
+    ] = None
+
     @model_serializer(mode="wrap")
     def _serialize_model_with_info(self, handler, info):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
         optional_fields = set(
-            ["supportsRefusals", "maxQuestions", "choiceOptions", "scoreLevels"]
+            [
+                "supportsRefusals",
+                "maxQuestions",
+                "choiceOptions",
+                "scoreLevels",
+                "inputOverflow",
+            ]
         )
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

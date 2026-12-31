@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.20.21 — 2026-12-31
+### Other changes
+* `Sdk.Llm.Models.AddCatalogEntry()`: `request.Request.DecisionCapabilities.InputOverflow` Added
+* `Sdk.Llm.Models.UpdateCatalogEntry()`: `request.Request.DecisionCapabilities.InputOverflow` Added
+
 ## v0.20.20 — 2026-12-31
 ### Other changes
 * `Sdk.Llm.Models.GetQuota()`: `response.RequestLimits` Added
