@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: b4f95cecff43f82337aaa0735ddf0c8e
+  docChecksum: bdb3ae01ded6cf6f7f86b382348771e0
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.34.14
-  configChecksum: 9446b86874d5e05ff2e17909e39965c8
+  releaseVersion: 0.34.15
+  configChecksum: 957b00fe30faee7ddb1433a34a9c197b
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 64d6d00a-32d6-4fb1-a620-fc7f2014215e
-  pristine_commit_hash: 3f331184be2dc783ffa2cb00c58d5f1fcea7c24e
-  pristine_tree_hash: 47e0c405c1ac467f6cdc5bf74706eddb60b445ca
+  generation_id: 9f45089a-f681-465a-9e9d-92e8257ef138
+  pristine_commit_hash: a79569a62bf43321f0fa34863815622e9fc59970
+  pristine_tree_hash: 31a9a27ef2f0d7739e675ce1f419f64650223288
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -294,8 +294,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:6befcdf6c86eb66a5f4e4bfbcb265c892219f29a
-    pristine_git_object: eeae484281225a8a7a961544306f9d1e87a24e4c
+    last_write_checksum: sha1:b4e69d959cc789e18c7aa4767125a6c70ead7e1b
+    pristine_git_object: ae94d49a97cd073beeaa654989d40e624d897da7
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -366,8 +366,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:d63c1192e2e909f74bd590a19e0dcc56d1466d5d
-    pristine_git_object: a6becb41f946e30522e770fae1765e1c11f6c0f6
+    last_write_checksum: sha1:2550ac311aa2fa06fa99660f201119786b1587ac
+    pristine_git_object: fd27c919f869bbcdef1333fe2f55fd07cdcb2289
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -23210,8 +23210,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:e96c42b7a0b80d3190d75cb8acd0fe3cddb3a317
-    pristine_git_object: eda2146a98721ea6303b3e91deb1f76268ce6701
+    last_write_checksum: sha1:cf9969d7b1bdb9d08594d63b111a92babeb28666
+    pristine_git_object: d93fd13c3f584db9857666bde2ae655cbcdc0ebe
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -33872,4 +33872,7 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.run", "suite_id": "<id>", "suite_version": 387730, "suite_version_id": "<id>", "org_id": "<id>", "team_id": "<id>", "status": "completed", "models": ["<value 1>", "<value 2>"], "task_ids": ["<value 1>", "<value 2>", "<value 3>"], "judge_model": "<value>", "embedding_model": "<value>", "generation": {}, "request_counts": {"total": 825877, "completed": 215000, "failed": 884927}, "metrics": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "error": {"key": "<value>", "key1": "<value>"}, "artifact_file_ids": ["<value 1>"], "metadata": {}, "agent_name": "<value>", "agent_version": "<value>", "agent_effort": "<value>", "cost_usd": 9848.34, "tokens": {"input": 285732, "output": 835860, "cached": 978241, "reasoning": 526582}, "created_at": 327051, "started_at": 380810, "completed_at": 407955, "cancelled_at": 942013, "failed_at": 522081}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Agents.ListAgents()`:  `response.data[].RoutingPolicy` **Added**\n* `Sdk.Agents.CreateAgent()`: \n  *  `request.body.RoutingPolicy` **Added**\n  *  `response.routingPolicy` **Added**\n* `Sdk.Agents.GetAgent()`:  `response.routingPolicy` **Added**\n* `Sdk.Agents.UpdateAgent()`: \n  *  `request.body.RoutingPolicy` **Added**\n  *  `response.routingPolicy` **Added**\n* `Sdk.Agents.RestoreAgent()`:  `response.routingPolicy` **Added**\n* `Sdk.AgentVersions.ListAgentVersions()`:  `response.data[].RoutingPolicy` **Added**\n* `Sdk.AgentVersions.GetAgentVersion()`:  `response.routingPolicy` **Added**\n* `Sdk.AgentVersions.RollbackAgentVersion()`:  `response.routingPolicy` **Added**\n"
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Agents.ListFunctionToolVersions()`:  `error.status[503]` **Added**
+  * `Sdk.Agents.ListOpenApiToolSetVersions()`:  `error.status[503]` **Added**

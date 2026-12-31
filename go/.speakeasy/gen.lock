@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: b4f95cecff43f82337aaa0735ddf0c8e
+  docChecksum: bdb3ae01ded6cf6f7f86b382348771e0
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.14
-  configChecksum: faaeae7c59f729eea7104ba83229540a
+  releaseVersion: 0.20.15
+  configChecksum: d0322e2d7218240ddce46ace99a46864
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: b8268e3b-b74b-4193-b028-88e474484b6b
-  pristine_commit_hash: e621b3f52d75850d8969e235bdca9923974bc234
-  pristine_tree_hash: a909447b575a04a9bfe511d65cbbdb4ddb71dbc5
+  generation_id: 023c1422-4272-4cb4-92f4-7c0b5cd7befb
+  pristine_commit_hash: c8031f27f4544ae319cd0de337e25119b221598a
+  pristine_tree_hash: e6a9d7e569e8df09a2a6d7b197b90988c615e604
 features:
   go:
     acceptHeaders: 2.81.2
@@ -63,8 +63,8 @@ trackedFiles:
     pristine_git_object: 73db442d67ca5c857b8b54eb51af6e38d3deb2fb
   agents.go:
     id: 148cd435d94c
-    last_write_checksum: sha1:3605099e35c4a4e3e5e485ec020140f641c1a701
-    pristine_git_object: 5abdcaa5bfd1160e006d5dbccae79858449b98b8
+    last_write_checksum: sha1:46f5124746d2f0561d3d1b5705e800cae89890f9
+    pristine_git_object: 930e6d24634d156c88b9b679c31e56a8d156af0d
   agentschedules.go:
     id: 20e05a12b6fa
     last_write_checksum: sha1:faee5c09aabd6232a267ee76a61cea2b63365960
@@ -31923,8 +31923,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:e2fde97840cb89e54cd044adb76b738a2c31f10b
-    pristine_git_object: a6fec2e70ea1d7adba0af2f4c63f4fe1f7aadf2d
+    last_write_checksum: sha1:7adbd542593b52cad54f987a69b2eef39f1959c9
+    pristine_git_object: 9b37a08272cbfb84bab9a1c1362f62803c61c0dd
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -41076,4 +41076,7 @@ examples:
         "200":
           application/json: {"id": "<id>", "object": "eval.run", "suite_id": "<id>", "suite_version": 387730, "suite_version_id": "<id>", "org_id": "<id>", "team_id": "<id>", "status": "completed", "models": ["<value 1>", "<value 2>"], "task_ids": ["<value 1>", "<value 2>", "<value 3>"], "judge_model": "<value>", "embedding_model": "<value>", "generation": {}, "request_counts": {"total": 825877, "completed": 215000, "failed": 884927}, "metrics": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "error": {"key": "<value>", "key1": "<value>"}, "artifact_file_ids": ["<value 1>"], "metadata": {}, "agent_name": "<value>", "agent_version": "<value>", "agent_effort": "<value>", "cost_usd": 9848.34, "tokens": {"input": 285732, "output": 835860, "cached": 978241, "reasoning": 526582}, "created_at": 327051, "started_at": 380810, "completed_at": 407955, "cancelled_at": 942013, "failed_at": 522081}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.Agents.ListAgents()`:  `response.Data[].RoutingPolicy` **Added**\n* `Sdk.Agents.CreateAgent()`: \n  *  `request.Body.RoutingPolicy` **Added**\n  *  `response.RoutingPolicy` **Added**\n* `Sdk.Agents.GetAgent()`:  `response.RoutingPolicy` **Added**\n* `Sdk.Agents.UpdateAgent()`: \n  *  `request.Body.RoutingPolicy` **Added**\n  *  `response.RoutingPolicy` **Added**\n* `Sdk.Agents.RestoreAgent()`:  `response.RoutingPolicy` **Added**\n* `Sdk.AgentVersions.ListAgentVersions()`:  `response.Data[].RoutingPolicy` **Added**\n* `Sdk.AgentVersions.GetAgentVersion()`:  `response.RoutingPolicy` **Added**\n* `Sdk.AgentVersions.RollbackAgentVersion()`:  `response.RoutingPolicy` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Agents.ListFunctionToolVersions()`:  `error.status[503]` **Added**
+  * `Sdk.Agents.ListOpenApiToolSetVersions()`:  `error.status[503]` **Added**

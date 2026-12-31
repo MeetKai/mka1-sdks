@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.34.15 — 2026-12-31
+### Other changes
+* `Sdk.Agents.ListFunctionToolVersions()`: `error.status[503]` Added
+* `Sdk.Agents.ListOpenApiToolSetVersions()`: `error.status[503]` Added
+
 ## v0.34.14 — 2026-12-31
 ### Other changes
 * `Sdk.Agents.ListAgents()`: `response.data[].RoutingPolicy` Added
