@@ -67,7 +67,7 @@ class ExportAuditCasesRequestTypedDict(TypedDict):
     model: NotRequired[str]
     r"""Comma-separated; cases whose requested or served model contains any of them."""
     case_status: NotRequired[str]
-    r"""Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them."""
+    r"""Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them."""
     outcome: NotRequired[str]
     r"""Cases with exactly this outcome."""
     guardrail_triggered: NotRequired[str]
@@ -157,7 +157,7 @@ class ExportAuditCasesRequest(BaseModel):
         pydantic.Field(alias="caseStatus"),
         FieldMetadata(query=QueryParamMetadata(style="form", explode=True)),
     ] = None
-    r"""Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them."""
+    r"""Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them."""
 
     outcome: Annotated[
         Optional[str],

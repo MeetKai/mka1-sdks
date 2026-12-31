@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.31.19 — 2026-12-31
+No SDK method changes.
+
 ## v0.31.18 — 2026-12-31
 ### Other changes
 * `sdk.llm.config_versions.list()`: Added

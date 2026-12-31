@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 3398a214-ec57-40c4-b9d5-ae1287926458
 management:
-  docChecksum: 17d302f100141ca2cb96a1b7d31dd6dd
+  docChecksum: 0fbcbe79cf8de6cc35dd3ff80cec664e
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.31.18
-  configChecksum: 0cbed5ed1fdb876c0376b83e4139d6cd
+  releaseVersion: 0.31.19
+  configChecksum: 965396391995206eee5819dfe13bb95c
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: python
   installationURL: https://github.com/MeetKai/mka1-sdks.git#subdirectory=python
 persistentEdits:
-  generation_id: 43120cee-dda5-43fb-9b96-4039909ae3b6
-  pristine_commit_hash: 0e43e7702a7456a23ee569bad5b3008b408404ef
-  pristine_tree_hash: 4712d28c1f9b7757e8ecb658030cceced179dbd5
+  generation_id: a7d20cb1-f5e5-4447-aa82-388933e3a7ce
+  pristine_commit_hash: 815937c56660b3696045fd01fda00e7f109f5f5a
+  pristine_tree_hash: ef9a7e3719cf03d5041044ff243af4f54d6231aa
 features:
   python:
     acceptHeaders: 3.0.0
@@ -70,8 +70,8 @@ trackedFiles:
     pristine_git_object: 27ebb0b195f80cf21d05694e52a909236e7ca304
   pyproject.toml:
     id: 5d07e7d72637
-    last_write_checksum: sha1:56f60638454e68cb48660500463398c094fa2094
-    pristine_git_object: a89df3f8bbcb405c4e9f08e1695e0f0a8e3c1db5
+    last_write_checksum: sha1:588619cf1267100efef1a114f273ae8f193e1c76
+    pristine_git_object: ed04f9c1023e3c7cfee0995ec77f3abc5e8457a5
   scripts/publish.sh:
     id: fe273b08f514
     last_write_checksum: sha1:b290b25b36dca3d5eb1a2e66a2e1bcf2e7326cf3
@@ -94,8 +94,8 @@ trackedFiles:
     pristine_git_object: d8b0f16ccb7f6afcb37c352391eb1732be13be20
   src/meetkai_mka1/_version.py:
     id: 8b83ccf8fbda
-    last_write_checksum: sha1:aefff4a438d8e8b4fa02abfeebb3fc755305c722
-    pristine_git_object: 8adfafce5594405cd902298b28d6f7d0ae258e05
+    last_write_checksum: sha1:81e840239a8d3ed890073e4e7a3fb2cc6177a9df
+    pristine_git_object: 8d7df65189189c649533c4cf236f67b6e5c1c22d
   src/meetkai_mka1/agent_connectors.py:
     id: 368b69cafd46
     last_write_checksum: sha1:74c64f8a87e90675cde0157a5388b0b83987b165
@@ -138,8 +138,8 @@ trackedFiles:
     pristine_git_object: c95dfc424afad5654ec0945139785dea8055b5db
   src/meetkai_mka1/audit.py:
     id: 244e5326f90e
-    last_write_checksum: sha1:78be393891e13050e2d554dd5ac1b256ce0e0251
-    pristine_git_object: bf9393fdb04daad7f188efa140f78096823899c0
+    last_write_checksum: sha1:c997d6288c67e652bd7f97ba34dc511407c7209a
+    pristine_git_object: f8d56dda2f868b4021a48612f14b14a634d73878
   src/meetkai_mka1/auth_apikey.py:
     id: 042c99fab9cb
     last_write_checksum: sha1:c1d81dc965ce98ca83fe6c3e7d77a02d8433eb92
@@ -3598,8 +3598,8 @@ trackedFiles:
     pristine_git_object: a98896f20c70a5074fdf720b9700b5a8822801bb
   src/meetkai_mka1/models/exportauditcasesop.py:
     id: f70ccfc8a164
-    last_write_checksum: sha1:ad7661b1a0bc78f36815f6bce16b2e78b9f72f2f
-    pristine_git_object: 38cb9cd35355f34bc5f97ac48bdd9b6ff50c8469
+    last_write_checksum: sha1:3d5aabfc35083c7cd6d925d521a26c99713080b8
+    pristine_git_object: 2ebf9e9216b416c9b8a9e96fdce64557d35be5c5
   src/meetkai_mka1/models/exportcompletionfeedbackop.py:
     id: a3bf94d8e15c
     last_write_checksum: sha1:28bcb84bb9446f82219ff187650f70124951243a
@@ -19472,13 +19472,3 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Python SDK Changes:
-  * `sdk.llm.config_versions.list()`: **Added**
-  * `sdk.llm.config_versions.restore()`: **Added**
-  * `sdk.llm.prompts.restore_version()`: **Added**
-  * `sdk.llm.evals.update_suite()`:  `request.active_version` **Added**
-  * `sdk.llm.prompts.create()`:  `response.version.restored_from` **Added**
-  * `sdk.llm.prompts.create_version()`:  `response.restored_from` **Added**
-  * `sdk.llm.prompts.list_versions()`:  `response.data[].restored_from` **Added**
-  * `sdk.llm.prompts.get_version()`:  `response.restored_from` **Added**

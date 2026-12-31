@@ -169,7 +169,7 @@ type ExportAuditCasesRequest struct {
 	ConversationID *string `queryParam:"style=form,explode=true,name=conversationId"`
 	// Comma-separated; cases whose requested or served model contains any of them.
 	Model *string `queryParam:"style=form,explode=true,name=model"`
-	// Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them.
+	// Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them.
 	CaseStatus *string `queryParam:"style=form,explode=true,name=caseStatus"`
 	// Cases with exactly this outcome.
 	Outcome *string `queryParam:"style=form,explode=true,name=outcome"`

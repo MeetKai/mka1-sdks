@@ -82,7 +82,7 @@ namespace MeetKai.MKA1.Types.Requests
         public string? Model { get; set; }
 
         /// <summary>
-        /// Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them.
+        /// Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them.
         /// </summary>
         [SpeakeasyMetadata("queryParam:style=form,explode=true,name=caseStatus")]
         public string? CaseStatus { get; set; }

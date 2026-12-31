@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: d51ee6372fa6fa842faac4b67256ff7e
+  docChecksum: f9e60354debaf3862b74ee7a25517b4f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.34.18
-  configChecksum: 42c070c22f026446547878077da50c55
+  releaseVersion: 0.34.19
+  configChecksum: 3a057b840e7d5dd800ed37a9f56206d1
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 3b46d397-b52a-407b-86e5-c41c225b7d5a
-  pristine_commit_hash: 7b26030339d8acccf90ca331726ad68a817beeed
-  pristine_tree_hash: 2d0205a4fe7c22f5ffe2b71d7dd457b2a1269c81
+  generation_id: e347f7e7-28fb-460e-8631-3e38fff52223
+  pristine_commit_hash: ed1437009a3e73c7a3eb69a092ea0c3584b9f35d
+  pristine_tree_hash: 491f3e63ad30e5f5469fd63bb6fb44ad34880b94
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -298,8 +298,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:760f3afe180bfcb909f00669f7637c1e6e138f87
-    pristine_git_object: 5cd8adfbad7fac9d23d0db1a12e7d6c6c465f3fd
+    last_write_checksum: sha1:6d8d2f1d5fa796155e9be2ededf6cb38c9a56ffc
+    pristine_git_object: 35544aa284225d1ede54f0c36d8b244b311f3fa8
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -370,8 +370,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:8554ffa47f4b3803fdd636941a997c1b805fdb1f
-    pristine_git_object: 3a32ba5e3a1ce314680ac438eb99e3bf03d7177a
+    last_write_checksum: sha1:ffcdadd28c084f851af0593ea4461171b95e62b5
+    pristine_git_object: be57e90ce43d574e97b93cc3bbdad019f03c16f5
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -15258,8 +15258,8 @@ trackedFiles:
     pristine_git_object: eed3af56c552daf246c244b737ca7b57f9ca1047
   src/MeetKai/MKA1/Types/Requests/ExportAuditCasesRequest.cs:
     id: adec6633c31d
-    last_write_checksum: sha1:81799f224187866b8ff95fc04ad6bc32337ee6a6
-    pristine_git_object: 4a070b09113716be3d2449be1a834b15f46f4898
+    last_write_checksum: sha1:e512a39238162bffc38182f5f7b68aed9bfefd8d
+    pristine_git_object: d1f0d40491ca54824a3497eddda60a51058f6033
   src/MeetKai/MKA1/Types/Requests/ExportAuditCasesResponse.cs:
     id: 93f57c93f03b
     last_write_checksum: sha1:8cdc7442198a06d023d2fc2ff5a56a69e35709b0
@@ -23270,8 +23270,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:bd261af9608624912110ff36ba99ff089b3adb02
-    pristine_git_object: f0bada3520d3804c00501f43257d1afb7e7b363d
+    last_write_checksum: sha1:133a14b483142ced29c57c289b2f1b553b695fc8
+    pristine_git_object: 54b40fd69818108a8cc18e3e32c511cdc81c86f2
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -33964,4 +33964,3 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Llm.ConfigVersions.List()`: **Added**\n* `Sdk.Llm.ConfigVersions.Restore()`: **Added**\n* `Sdk.Llm.Prompts.RestoreVersion()`: **Added**\n* `Sdk.Llm.Evals.UpdateSuite()`: \n  *  `request.body.ActiveVersion` **Added**\n* `Sdk.Llm.Prompts.Create()`:  `response.version.RestoredFrom` **Added**\n* `Sdk.Llm.Prompts.CreateVersion()`:  `response.restoredFrom` **Added**\n* `Sdk.Llm.Prompts.ListVersions()`:  `response.data[].RestoredFrom` **Added**\n* `Sdk.Llm.Prompts.GetVersion()`:  `response.restoredFrom` **Added**\n"

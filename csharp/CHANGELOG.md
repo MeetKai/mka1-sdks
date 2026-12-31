@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.34.19 — 2026-12-31
+No SDK method changes.
+
 ## v0.34.18 — 2026-12-31
 ### Other changes
 * `Sdk.Llm.ConfigVersions.List()`: Added

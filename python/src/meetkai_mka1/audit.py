@@ -2452,7 +2452,7 @@ class Audit(BaseSDK):
         :param external_user_id: Cases whose end-user id contains this text.
         :param conversation_id: Cases whose conversation id contains this text.
         :param model: Comma-separated; cases whose requested or served model contains any of them.
-        :param case_status: Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them.
+        :param case_status: Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them.
         :param outcome: Cases with exactly this outcome.
         :param guardrail_triggered: Comma-separated; cases whose triggered guardrail contains any of them.
         :param review_required: Only cases that need review, or only cases that don't.
@@ -2613,7 +2613,7 @@ class Audit(BaseSDK):
         :param external_user_id: Cases whose end-user id contains this text.
         :param conversation_id: Cases whose conversation id contains this text.
         :param model: Comma-separated; cases whose requested or served model contains any of them.
-        :param case_status: Comma-separated; any of completed, incomplete, review, blocked and failed, as the console shows them.
+        :param case_status: Comma-separated; any of completed, incomplete, cancelled, review, blocked and failed, as the console shows them.
         :param outcome: Cases with exactly this outcome.
         :param guardrail_triggered: Comma-separated; cases whose triggered guardrail contains any of them.
         :param review_required: Only cases that need review, or only cases that don't.
