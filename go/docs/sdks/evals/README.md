@@ -41,6 +41,7 @@
 * [CreateRun](#createrun) - Create an eval run
 * [ListRuns](#listruns) - List eval runs
 * [GetRun](#getrun) - Get an eval run
+* [UpdateRun](#updaterun) - Update an eval run's metadata
 * [DeleteRun](#deleterun) - Delete an eval run
 * [CancelRun](#cancelrun) - Cancel an eval run
 * [RerunFailedSamples](#rerunfailedsamples) - Rerun failed eval samples
@@ -2164,6 +2165,65 @@ func main() {
 ### Response
 
 **[*operations.GetEvalRunResponse](../../models/operations/getevalrunresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## UpdateRun
+
+Merges `metadata` into the stored metadata of a finished eval run: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Use it to record a fact about how an existing run was made, such as `reasoning_effort` or `model_parameters`, without importing the run again. Nothing else on the run changes: status, scores, samples and timestamps stay as they are. A run that is queued, in progress, finalizing or cancelling answers 409. Keys the gateway sets itself (`import_source`, `hf_repo`, `hf_revision`, `hf_path`, `hf_path_sha256`, `source_metric`, `source_metrics`, `source_metrics_truncated`, `import_idempotency_key`, `_failed_sample_rerun_snapshot`) cannot be changed and answer 400.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="updateEvalRun" method="patch" path="/api/v1/llm/evals/runs/{run_id}" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"github.com/MeetKai/mka1-sdks/go/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Evals.UpdateRun(ctx, "eval_run_aa87e2b1112a455b8deabed784372198", components.UpdateEvalRunRequest{
+        Metadata: map[string]*string{
+            "reasoning_effort": mka1.Pointer("high"),
+            "model_parameters": mka1.Pointer("27781427952"),
+        },
+    }, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.Object != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                          | Type                                                                               | Required                                                                           | Description                                                                        | Example                                                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `ctx`                                                                              | [context.Context](https://pkg.go.dev/context#Context)                              | :heavy_check_mark:                                                                 | The context to use for the request.                                                |                                                                                    |
+| `runID`                                                                            | `string`                                                                           | :heavy_check_mark:                                                                 | N/A                                                                                | eval_run_aa87e2b1112a455b8deabed784372198                                          |
+| `body`                                                                             | [components.UpdateEvalRunRequest](../../models/components/updateevalrunrequest.md) | :heavy_check_mark:                                                                 | N/A                                                                                |                                                                                    |
+| `xOnBehalfOf`                                                                      | `*string`                                                                          | :heavy_minus_sign:                                                                 | Optional external end-user identifier forwarded by the API gateway.                |                                                                                    |
+| `opts`                                                                             | [][operations.Option](../../models/operations/option.md)                           | :heavy_minus_sign:                                                                 | The options for this request.                                                      |                                                                                    |
+
+### Response
+
+**[*operations.UpdateEvalRunResponse](../../models/operations/updateevalrunresponse.md), error**
 
 ### Errors
 

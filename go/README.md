@@ -738,6 +738,7 @@ func main() {
 * [CreateRun](docs/sdks/evals/README.md#createrun) - Create an eval run
 * [ListRuns](docs/sdks/evals/README.md#listruns) - List eval runs
 * [GetRun](docs/sdks/evals/README.md#getrun) - Get an eval run
+* [UpdateRun](docs/sdks/evals/README.md#updaterun) - Update an eval run's metadata
 * [DeleteRun](docs/sdks/evals/README.md#deleterun) - Delete an eval run
 * [CancelRun](docs/sdks/evals/README.md#cancelrun) - Cancel an eval run
 * [RerunFailedSamples](docs/sdks/evals/README.md#rerunfailedsamples) - Rerun failed eval samples

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.34.11 — 2026-12-31
+### Other changes
+* `Sdk.Llm.Evals.UpdateRun()`: Added
+
 ## v0.34.10 — 2026-12-31
 ### Other changes
 * `Sdk.Sandbox.NetworkPolicies.ListVersions()`: Added

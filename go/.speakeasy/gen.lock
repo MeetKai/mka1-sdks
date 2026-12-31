@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: 0d9d16b333a29d0d65f4f2397690528e
+  docChecksum: 95e4eadeeabf43d5f018b7cd9d4119d4
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.10
-  configChecksum: e91343e6607d6fde5251b820ddf6ff8d
+  releaseVersion: 0.20.11
+  configChecksum: b37c14bc896b06c72e114fdbf7b3e30d
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: e8cb7a3c-0c9f-408a-b53d-ffe1e7f7cb44
-  pristine_commit_hash: a5094162802964709233030bc94443a34f33d9d7
-  pristine_tree_hash: 8c8b461cd87e2cef95e7e1f46724e3538ab87c3f
+  generation_id: 20e36cdb-fdd8-4f52-9294-608f562a6e07
+  pristine_commit_hash: ce7079550d95a6a3a9a02b8b6c8d328eb4acacc0
+  pristine_tree_hash: f203512b102bb50d10a25e866fffc713df256229
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11465,6 +11465,10 @@ trackedFiles:
     id: 14f43061eef5
     last_write_checksum: sha1:d9cbc25573e66efc7978c03aea53eae0ec611a80
     pristine_git_object: 9d4390192410505a96f8f21b2ce8c904b35eebb6
+  docs/models/components/updateevalrunrequest.md:
+    id: 7cf76f8c68bc
+    last_write_checksum: sha1:6bbc666012a9b7ce68265af5dfac37e88ac1833c
+    pristine_git_object: 807fea9063a642ebb19eeddaac8d4ee40b3468c7
   docs/models/components/updateevalschedulerequest.md:
     id: f10a5564a936
     last_write_checksum: sha1:4e34ad4d158e2e705a7623db55548d8ae3251f62
@@ -21941,6 +21945,46 @@ trackedFiles:
     id: ae41032a6804
     last_write_checksum: sha1:0fc0a330e3a145cbf9b71c0274912eebad2c4b5a
     pristine_git_object: 145604a1dd50bda1bd9fb133c0e12317290857f7
+  docs/models/operations/updateevalrungeneration.md:
+    id: 2f103db1ecf1
+    last_write_checksum: sha1:4c146272f7f094d83342a8cf8c90e813b0b76d46
+    pristine_git_object: 513e0c65305d88043f135ccbaf94d7a60a017813
+  docs/models/operations/updateevalrunprefillthink.md:
+    id: 8396a0cdb6f5
+    last_write_checksum: sha1:bb420308d052e8be8dc92713c2424c93027171e4
+    pristine_git_object: 08e9f53f210f94425aaa5d532c3906d973fa64d6
+  docs/models/operations/updateevalrunrequest.md:
+    id: c7120d2ac95e
+    last_write_checksum: sha1:78ce18acff30e13e3cc90f8882c6e4308503c2ce
+    pristine_git_object: 879937459b36775d94b2427343975e8cfbcebe11
+  docs/models/operations/updateevalrunrequestcounts.md:
+    id: 7461e89d7786
+    last_write_checksum: sha1:464e090263998a680fbd87b2863490f0006d3194
+    pristine_git_object: ce065c70f5dfc21877a21f60b632fc8b2aa1c191
+  docs/models/operations/updateevalrunresponse.md:
+    id: 056cb6e2e50d
+    last_write_checksum: sha1:d4029b83ef41dc2d6a4eb6f7efa78ea9d97795f1
+    pristine_git_object: 2db6e159a8d19674c4a6e1438e135a2e5268d1e6
+  docs/models/operations/updateevalrunresponsebody.md:
+    id: 176790b9841c
+    last_write_checksum: sha1:d79ad6269f8a3bc4a6342f5187989a150a8fbfb3
+    pristine_git_object: 5427ef09382e5463085014c1bce79b7693b4bed7
+  docs/models/operations/updateevalrunservicetier.md:
+    id: b5dc35c3ab82
+    last_write_checksum: sha1:c2bc1db240ff6e03d837a2e7e478cb155e91f027
+    pristine_git_object: aadfcd42a6485c2537a2cb03c1d38892872eacc4
+  docs/models/operations/updateevalrunstop.md:
+    id: dfec1560f7d1
+    last_write_checksum: sha1:a1b9f3518e5346042b8fd9a07e1a6c9a272cb930
+    pristine_git_object: f68e5e7adcae4323f43cdf5ae471e7239df43cac
+  docs/models/operations/updateevalruntokens.md:
+    id: fc9d8959f174
+    last_write_checksum: sha1:912a9f8be8d2753a4c9a08a86e2e1aca59b8ece8
+    pristine_git_object: 5a369c009455ecde866a8ecdf3b1b886bafa134a
+  docs/models/operations/updateevalruntruncation.md:
+    id: 627f2dd4d48d
+    last_write_checksum: sha1:267df0dac1c92c12149c443bbf96e708fd43be19
+    pristine_git_object: a061c95bd68c025ced7fba0b15acb3f2d1e9807f
   docs/models/operations/updateevalschedulegeneration.md:
     id: b825fd86b396
     last_write_checksum: sha1:0a4a4d7e26ed80d6513f00391839fb8b03fe8ac9
@@ -22951,8 +22995,8 @@ trackedFiles:
     pristine_git_object: bf88d714892100303a4bc872da9ff8ebfcfe05b7
   docs/sdks/evals/README.md:
     id: cc25bab9f83e
-    last_write_checksum: sha1:7b4fc6a5835366eee6ab308d9722529e1c9cadfb
-    pristine_git_object: 25ff12b84c26eda891362ff61742033c0c5c55e2
+    last_write_checksum: sha1:947cf6c28aec9cb13bdaa46f4f4550c838ac6996
+    pristine_git_object: 761264488d2bb6ebb983bbcdd5311855d157f925
   docs/sdks/events/README.md:
     id: cf45a4390b9b
     last_write_checksum: sha1:79906cec9903e359adc13a6aa72946d84b718afc
@@ -23179,8 +23223,8 @@ trackedFiles:
     pristine_git_object: 3b89b3d9eb3eefcb96edcc40f72c10bb0087c017
   evals.go:
     id: 69130328fa5d
-    last_write_checksum: sha1:768c7c4a742869df2ccc6b7047176908fd7d44f8
-    pristine_git_object: eaa8cd2a6134ba73f8653558e2f311dcc90761da
+    last_write_checksum: sha1:914dcd2891b771f15dabd4bda244538e7f80019d
+    pristine_git_object: 7c98baacd4b7840d1afaba5339762db6846659f2
   events.go:
     id: fe26b3f87ab7
     last_write_checksum: sha1:3ca9ecc15188c1674c3db1915ccf889d0cd022e1
@@ -28237,6 +28281,10 @@ trackedFiles:
     id: 6389512815d1
     last_write_checksum: sha1:76ef63a8dadfbfc623f535720eeb25cddcee6bbd
     pristine_git_object: 7f87e6391df8e9e3ac1517a205ebfb1d10f6a36d
+  models/components/updateevalrunrequest.go:
+    id: c046789af2fd
+    last_write_checksum: sha1:fdd07d2d297afea848bae6871e2fc0cb89e3cb08
+    pristine_git_object: 582ff0e9d583d4ae84baec964fecef524d1323a7
   models/components/updateevalschedulerequest.go:
     id: 84abebd33e6c
     last_write_checksum: sha1:96c9b079d7b908cb2811626eeaa2e6cfd60229ff
@@ -31445,6 +31493,10 @@ trackedFiles:
     id: b2d2583545b7
     last_write_checksum: sha1:b574663024b3416ef6b112d1cefccede41f85969
     pristine_git_object: 8eade9ff0f2259019f6314424ad0bfdc181f7e55
+  models/operations/updateevalrun.go:
+    id: 38353d8fcd1d
+    last_write_checksum: sha1:1b797ef238c4c63e59bb891d8024fb0636ceb1e6
+    pristine_git_object: d223756784970b0927e8b7410efa1a08c4feff2a
   models/operations/updateevalschedule.go:
     id: d2d9f133ada6
     last_write_checksum: sha1:ae8c4e9b04a5db8fa28aedd616bdecb8a3260dcd
@@ -31743,8 +31795,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:24304315cb8a5481eb3f5959e933a9d5ac9ae36d
-    pristine_git_object: 47f587f791ce26ef25062302d783387f86532914
+    last_write_checksum: sha1:419c9abf77bdf4b8832554f30a6392374903bee8
+    pristine_git_object: 7cecf44ff2627733d9b43a91ba5e3694cd46d2fc
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -40885,10 +40937,17 @@ examples:
           application/json: {"revision": 0}
         "422":
           application/json: {}
+  updateEvalRun:
+    speakeasy-default-update-eval-run:
+      parameters:
+        path:
+          run_id: "eval_run_aa87e2b1112a455b8deabed784372198"
+      requestBody:
+        application/json: {"metadata": {"key": "<value>", "key1": "<value>", "key2": "<value>"}}
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "eval.run", "suite_id": "<id>", "suite_version": 387730, "suite_version_id": "<id>", "org_id": "<id>", "team_id": "<id>", "status": "completed", "models": ["<value 1>", "<value 2>"], "task_ids": ["<value 1>", "<value 2>", "<value 3>"], "judge_model": "<value>", "embedding_model": "<value>", "generation": {}, "request_counts": {"total": 825877, "completed": 215000, "failed": 884927}, "metrics": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "error": {"key": "<value>", "key1": "<value>"}, "artifact_file_ids": ["<value 1>"], "metadata": {}, "agent_name": "<value>", "agent_version": "<value>", "agent_effort": "<value>", "cost_usd": 9848.34, "tokens": {"input": 285732, "output": 835860, "cached": 978241, "reasoning": 526582}, "created_at": 327051, "started_at": 380810, "completed_at": 407955, "cancelled_at": 942013, "failed_at": 522081}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `Sdk.Sandbox.NetworkPolicies.ListVersions()`: **Added**
-  * `Sdk.Sandbox.NetworkPolicies.RestoreVersion()`: **Added**
-  * `Sdk.Sandbox.ResourcePolicies.ListVersions()`: **Added**
-  * `Sdk.Sandbox.ResourcePolicies.RestoreVersion()`: **Added**
+  * `Sdk.Llm.Evals.UpdateRun()`: **Added**
