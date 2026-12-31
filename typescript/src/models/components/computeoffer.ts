@@ -8,6 +8,12 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import {
+  ComputeGPUQuota,
+  ComputeGPUQuota$inboundSchema,
+  ComputeGPUQuota$Outbound,
+  ComputeGPUQuota$outboundSchema,
+} from "./computegpuquota.js";
+import {
   ComputeProviderKind,
   ComputeProviderKind$inboundSchema,
   ComputeProviderKind$outboundSchema,
@@ -66,6 +72,10 @@ export type ComputeOffer = {
   capabilities: ComputeOfferCapabilities;
   compute: Compute;
   expiresAt: Date | null;
+  /**
+   * The organization's GPU entitlement on this offer's resource pool. It is shared across workloads and does not report currently free devices.
+   */
+  gpuQuota?: ComputeGPUQuota | undefined;
   /**
    * What drives a backend: kubernetes, the cluster Compute runs in; runai, a Run:ai cluster; or runpod, a RunPod account. A deployment registers the kubernetes kind at most once and any other as often as it has something for it to drive, each under its own name. No request names a kind: a backend is selected by its name.
    */
@@ -304,6 +314,7 @@ export const ComputeOffer$inboundSchema: z.ZodType<
     expires_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ),
+    gpu_quota: ComputeGPUQuota$inboundSchema.optional(),
     kind: ComputeProviderKind$inboundSchema,
     observed_at: z.string().datetime({ offset: true }).transform(v =>
       new Date(v)
@@ -315,6 +326,7 @@ export const ComputeOffer$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "expires_at": "expiresAt",
+      "gpu_quota": "gpuQuota",
       "observed_at": "observedAt",
       "price_usd_hr": "priceUsdHr",
       "provider_sku": "providerSku",
@@ -327,6 +339,7 @@ export type ComputeOffer$Outbound = {
   capabilities: ComputeOfferCapabilities$Outbound;
   compute: Compute$Outbound;
   expires_at: string | null;
+  gpu_quota?: ComputeGPUQuota$Outbound | undefined;
   kind: string;
   observed_at: string;
   price_usd_hr: number;
@@ -346,6 +359,7 @@ export const ComputeOffer$outboundSchema: z.ZodType<
     capabilities: z.lazy(() => ComputeOfferCapabilities$outboundSchema),
     compute: z.lazy(() => Compute$outboundSchema),
     expiresAt: z.nullable(z.date().transform(v => v.toISOString())),
+    gpuQuota: ComputeGPUQuota$outboundSchema.optional(),
     kind: ComputeProviderKind$outboundSchema,
     observedAt: z.date().transform(v => v.toISOString()),
     priceUsdHr: z.number(),
@@ -355,6 +369,7 @@ export const ComputeOffer$outboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       expiresAt: "expires_at",
+      gpuQuota: "gpu_quota",
       observedAt: "observed_at",
       priceUsdHr: "price_usd_hr",
       providerSku: "provider_sku",

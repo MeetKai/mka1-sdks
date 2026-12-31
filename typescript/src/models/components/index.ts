@@ -186,6 +186,7 @@ export * from "./computeerror.js";
 export * from "./computeerrorenvelope.js";
 export * from "./computeevent.js";
 export * from "./computeeventlist.js";
+export * from "./computegpuquota.js";
 export * from "./computehardware.js";
 export * from "./computeinstance.js";
 export * from "./computeinstancelist.js";
