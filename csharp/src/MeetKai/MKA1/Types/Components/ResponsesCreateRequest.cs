@@ -37,6 +37,34 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("fallback_models")]
         public List<string>? FallbackModels { get; set; }
 
+        [JsonProperty("routing_policy", NullValueHandling = NullValueHandling.Include)]
+        public RoutingPolicy? RoutingPolicy { get; set; }
+
+        public WeightedRoutingPolicy? GetRoutingPolicyWeighted()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.WeightedRoutingPolicy : null;
+        }
+
+        public BalancedRoutingPolicy? GetRoutingPolicyBalanced()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.BalancedRoutingPolicy : null;
+        }
+
+        public PriceRoutingPolicy? GetRoutingPolicyPrice()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.PriceRoutingPolicy : null;
+        }
+
+        public QualityRoutingPolicy? GetRoutingPolicyQuality()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.QualityRoutingPolicy : null;
+        }
+
+        public SpeedRoutingPolicy? GetRoutingPolicySpeed()
+        {
+            return RoutingPolicy != null ? RoutingPolicy.SpeedRoutingPolicy : null;
+        }
+
         /// <summary>
         /// The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         /// </summary>

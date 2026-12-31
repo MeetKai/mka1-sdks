@@ -1,0 +1,9 @@
+# WeightedRoutingPolicyTarget
+
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `Model`                                                                                                  | `string`                                                                                                 | :heavy_check_mark:                                                                                       | A model available to your organization. Not `auto`.                                                      |
+| `Weight`                                                                                                 | `int64`                                                                                                  | :heavy_check_mark:                                                                                       | This target's share relative to the other targets' weights. 0 pauses the target: it receives no traffic. |

@@ -1261,7 +1261,8 @@ type ResponsesCreateRequest struct {
 	// Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
 	GuardrailAgentID *string `json:"guardrail_agent_id,omitzero"`
 	// Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: "auto"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
-	FallbackModels []string `json:"fallback_models,omitzero"`
+	FallbackModels []string       `json:"fallback_models,omitzero"`
+	RoutingPolicy  *RoutingPolicy `json:"routing_policy,omitzero"`
 	// The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
 	Input *ResponsesCreateRequestInput `json:"input,omitzero"`
 	// System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
@@ -1377,6 +1378,48 @@ func (r *ResponsesCreateRequest) GetFallbackModels() []string {
 		return nil
 	}
 	return r.FallbackModels
+}
+
+func (r *ResponsesCreateRequest) GetRoutingPolicy() *RoutingPolicy {
+	if r == nil {
+		return nil
+	}
+	return r.RoutingPolicy
+}
+
+func (r *ResponsesCreateRequest) GetRoutingPolicyWeighted() *WeightedRoutingPolicy {
+	if v := r.GetRoutingPolicy(); v != nil {
+		return v.WeightedRoutingPolicy
+	}
+	return nil
+}
+
+func (r *ResponsesCreateRequest) GetRoutingPolicyBalanced() *BalancedRoutingPolicy {
+	if v := r.GetRoutingPolicy(); v != nil {
+		return v.BalancedRoutingPolicy
+	}
+	return nil
+}
+
+func (r *ResponsesCreateRequest) GetRoutingPolicyPrice() *PriceRoutingPolicy {
+	if v := r.GetRoutingPolicy(); v != nil {
+		return v.PriceRoutingPolicy
+	}
+	return nil
+}
+
+func (r *ResponsesCreateRequest) GetRoutingPolicyQuality() *QualityRoutingPolicy {
+	if v := r.GetRoutingPolicy(); v != nil {
+		return v.QualityRoutingPolicy
+	}
+	return nil
+}
+
+func (r *ResponsesCreateRequest) GetRoutingPolicySpeed() *SpeedRoutingPolicy {
+	if v := r.GetRoutingPolicy(); v != nil {
+		return v.SpeedRoutingPolicy
+	}
+	return nil
 }
 
 func (r *ResponsesCreateRequest) GetInput() *ResponsesCreateRequestInput {

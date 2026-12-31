@@ -34,6 +34,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -135,6 +138,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -192,6 +196,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -293,6 +300,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -350,6 +358,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -454,6 +465,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -510,6 +522,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -614,6 +629,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -681,6 +697,9 @@ class Responses(BaseSDK):
                 model=model,
                 guardrail_agent_id=guardrail_agent_id,
                 fallback_models=utils.unmarshal(fallback_models, Optional[List[str]]),
+                routing_policy=utils.get_pydantic_model(
+                    routing_policy, Optional[models.RoutingPolicy]
+                ),
                 input=utils.get_pydantic_model(
                     input, Optional[models.ResponsesCreateRequestInput]
                 ),
@@ -840,6 +859,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -941,6 +963,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -998,6 +1021,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -1099,6 +1125,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1156,6 +1183,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -1260,6 +1290,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1316,6 +1347,9 @@ class Responses(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         guardrail_agent_id: Optional[str] = None,
         fallback_models: Optional[Iterable[str]] = None,
+        routing_policy: Optional[
+            Union[models.RoutingPolicy, models.RoutingPolicyTypedDict]
+        ] = None,
         input: Optional[
             Union[
                 models.ResponsesCreateRequestInput,
@@ -1420,6 +1454,7 @@ class Responses(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param guardrail_agent_id: Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent.
         :param fallback_models: Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5).
+        :param routing_policy:
         :param input: The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to.
         :param instructions: System or developer instructions inserted into the model's context before user input. Use this to guide the agent's behavior, set personality, define constraints, or provide domain-specific knowledge. Acts as a persistent system message for this response.
         :param conversation: The conversation that this response belongs to. Can be a conversation ID string or a conversation object. Used to maintain context and history across multiple agent interactions. Optional - omit for one-off interactions.
@@ -1487,6 +1522,9 @@ class Responses(BaseSDK):
                 model=model,
                 guardrail_agent_id=guardrail_agent_id,
                 fallback_models=utils.unmarshal(fallback_models, Optional[List[str]]),
+                routing_policy=utils.get_pydantic_model(
+                    routing_policy, Optional[models.RoutingPolicy]
+                ),
                 input=utils.get_pydantic_model(
                     input, Optional[models.ResponsesCreateRequestInput]
                 ),

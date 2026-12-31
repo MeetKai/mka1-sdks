@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.31.13 — 2026-12-31
+### Other changes
+* `sdk.llm.responses.create()`: `request.routing_policy` Added
+
 ## v0.31.12 — 2026-12-31
 No SDK method changes.
 

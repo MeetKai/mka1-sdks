@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.20.13 — 2026-12-31
+### Other changes
+* `Sdk.Llm.Responses.Create()`: `request.Body.RoutingPolicy` Added
+
 ## v0.20.12 — 2026-12-31
 No SDK method changes.
 

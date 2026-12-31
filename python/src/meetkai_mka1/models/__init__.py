@@ -784,6 +784,10 @@ if TYPE_CHECKING:
         BalancedOrgAutoModelFallbackLanguage,
         BalancedOrgAutoModelTypedDict,
     )
+    from .balancedroutingpolicy import (
+        BalancedRoutingPolicy,
+        BalancedRoutingPolicyTypedDict,
+    )
     from .banwordsconfig import BanWordsConfig, BanWordsConfigTypedDict
     from .banwordsguardrail import (
         BanWordsGuardrail,
@@ -6592,6 +6596,7 @@ if TYPE_CHECKING:
         PriceOrgAutoModelFallbackLanguage,
         PriceOrgAutoModelTypedDict,
     )
+    from .priceroutingpolicy import PriceRoutingPolicy, PriceRoutingPolicyTypedDict
     from .promptinjectionconfig import (
         PromptInjectionConfig,
         PromptInjectionConfigTypedDict,
@@ -6744,6 +6749,10 @@ if TYPE_CHECKING:
         QualityOrgAutoModel,
         QualityOrgAutoModelFallbackLanguage,
         QualityOrgAutoModelTypedDict,
+    )
+    from .qualityroutingpolicy import (
+        QualityRoutingPolicy,
+        QualityRoutingPolicyTypedDict,
     )
     from .quote_generator_api_v1_datasets_generators_generator_id_quote_postop import (
         QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest,
@@ -7681,6 +7690,7 @@ if TYPE_CHECKING:
         RotateOrgAppSecretSecurity,
         RotateOrgAppSecretSecurityTypedDict,
     )
+    from .routingpolicy import RoutingPolicy, RoutingPolicyTypedDict
     from .run import Run, RunTypedDict
     from .runcodeop import RunCodeRequest, RunCodeRequestTypedDict
     from .runcommandop import RunCommandRequest, RunCommandRequestTypedDict
@@ -8254,6 +8264,7 @@ if TYPE_CHECKING:
         SpeedOrgAutoModelFallbackLanguage,
         SpeedOrgAutoModelTypedDict,
     )
+    from .speedroutingpolicy import SpeedRoutingPolicy, SpeedRoutingPolicyTypedDict
     from .startexportfeedbackresponse import (
         StartExportFeedbackResponse,
         StartExportFeedbackResponseProgress,
@@ -9735,6 +9746,12 @@ if TYPE_CHECKING:
         WebSearchToolDefinitionType,
         WebSearchToolDefinitionTypedDict,
     )
+    from .weightedroutingpolicy import (
+        WeightedRoutingPolicy,
+        WeightedRoutingPolicyTarget,
+        WeightedRoutingPolicyTargetTypedDict,
+        WeightedRoutingPolicyTypedDict,
+    )
     from .whatsappconnectoraccess import (
         WhatsAppConnectorAccess,
         WhatsAppConnectorAccessMode,
@@ -10340,6 +10357,8 @@ __all__ = [
     "BalancedOrgAutoModel",
     "BalancedOrgAutoModelFallbackLanguage",
     "BalancedOrgAutoModelTypedDict",
+    "BalancedRoutingPolicy",
+    "BalancedRoutingPolicyTypedDict",
     "BanWordsConfig",
     "BanWordsConfigTypedDict",
     "BanWordsGuardrail",
@@ -14653,6 +14672,8 @@ __all__ = [
     "PriceOrgAutoModel",
     "PriceOrgAutoModelFallbackLanguage",
     "PriceOrgAutoModelTypedDict",
+    "PriceRoutingPolicy",
+    "PriceRoutingPolicyTypedDict",
     "PromptInjectionConfig",
     "PromptInjectionConfigTypedDict",
     "PromptInjectionGuardrail",
@@ -14749,6 +14770,8 @@ __all__ = [
     "QualityOrgAutoModel",
     "QualityOrgAutoModelFallbackLanguage",
     "QualityOrgAutoModelTypedDict",
+    "QualityRoutingPolicy",
+    "QualityRoutingPolicyTypedDict",
     "Query",
     "QueryParamModelType",
     "QueryTypedDict",
@@ -15401,6 +15424,8 @@ __all__ = [
     "RotateOrgAppSecretResponseTypedDict",
     "RotateOrgAppSecretSecurity",
     "RotateOrgAppSecretSecurityTypedDict",
+    "RoutingPolicy",
+    "RoutingPolicyTypedDict",
     "Row",
     "RowTypedDict",
     "Rule",
@@ -15911,6 +15936,8 @@ __all__ = [
     "SpeedOrgAutoModel",
     "SpeedOrgAutoModelFallbackLanguage",
     "SpeedOrgAutoModelTypedDict",
+    "SpeedRoutingPolicy",
+    "SpeedRoutingPolicyTypedDict",
     "StartExportFeedbackResponse",
     "StartExportFeedbackResponseProgress",
     "StartExportFeedbackResponseProgressTypedDict",
@@ -17064,6 +17091,10 @@ __all__ = [
     "WebSearchToolDefinitionType",
     "WebSearchToolDefinitionTypedDict",
     "WebTypedDict",
+    "WeightedRoutingPolicy",
+    "WeightedRoutingPolicyTarget",
+    "WeightedRoutingPolicyTargetTypedDict",
+    "WeightedRoutingPolicyTypedDict",
     "WhatsAppConnectorAccess",
     "WhatsAppConnectorAccessMode",
     "WhatsAppConnectorAccessTypedDict",
@@ -17680,6 +17711,8 @@ _dynamic_imports: dict[str, str] = {
     "BalancedOrgAutoModel": ".balancedorgautomodel",
     "BalancedOrgAutoModelFallbackLanguage": ".balancedorgautomodel",
     "BalancedOrgAutoModelTypedDict": ".balancedorgautomodel",
+    "BalancedRoutingPolicy": ".balancedroutingpolicy",
+    "BalancedRoutingPolicyTypedDict": ".balancedroutingpolicy",
     "BanWordsConfig": ".banwordsconfig",
     "BanWordsConfigTypedDict": ".banwordsconfig",
     "BanWordsGuardrail": ".banwordsguardrail",
@@ -22041,6 +22074,8 @@ _dynamic_imports: dict[str, str] = {
     "PriceOrgAutoModel": ".priceorgautomodel",
     "PriceOrgAutoModelFallbackLanguage": ".priceorgautomodel",
     "PriceOrgAutoModelTypedDict": ".priceorgautomodel",
+    "PriceRoutingPolicy": ".priceroutingpolicy",
+    "PriceRoutingPolicyTypedDict": ".priceroutingpolicy",
     "PromptInjectionConfig": ".promptinjectionconfig",
     "PromptInjectionConfigTypedDict": ".promptinjectionconfig",
     "PromptInjectionGuardrail": ".promptinjectionguardrail",
@@ -22136,6 +22171,8 @@ _dynamic_imports: dict[str, str] = {
     "QualityOrgAutoModel": ".qualityorgautomodel",
     "QualityOrgAutoModelFallbackLanguage": ".qualityorgautomodel",
     "QualityOrgAutoModelTypedDict": ".qualityorgautomodel",
+    "QualityRoutingPolicy": ".qualityroutingpolicy",
+    "QualityRoutingPolicyTypedDict": ".qualityroutingpolicy",
     "QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequest": ".quote_generator_api_v1_datasets_generators_generator_id_quote_postop",
     "QuoteGeneratorAPIV1DatasetsGeneratorsGeneratorIDQuotePostRequestTypedDict": ".quote_generator_api_v1_datasets_generators_generator_id_quote_postop",
     "QuoteRequest": ".quoterequest",
@@ -22779,6 +22816,8 @@ _dynamic_imports: dict[str, str] = {
     "RotateOrgAppSecretResponseTypedDict": ".rotateorgappsecretop",
     "RotateOrgAppSecretSecurity": ".rotateorgappsecretop",
     "RotateOrgAppSecretSecurityTypedDict": ".rotateorgappsecretop",
+    "RoutingPolicy": ".routingpolicy",
+    "RoutingPolicyTypedDict": ".routingpolicy",
     "Run": ".run",
     "RunTypedDict": ".run",
     "RunCodeRequest": ".runcodeop",
@@ -23251,6 +23290,8 @@ _dynamic_imports: dict[str, str] = {
     "SpeedOrgAutoModel": ".speedorgautomodel",
     "SpeedOrgAutoModelFallbackLanguage": ".speedorgautomodel",
     "SpeedOrgAutoModelTypedDict": ".speedorgautomodel",
+    "SpeedRoutingPolicy": ".speedroutingpolicy",
+    "SpeedRoutingPolicyTypedDict": ".speedroutingpolicy",
     "StartExportFeedbackResponse": ".startexportfeedbackresponse",
     "StartExportFeedbackResponseProgress": ".startexportfeedbackresponse",
     "StartExportFeedbackResponseProgressTypedDict": ".startexportfeedbackresponse",
@@ -24380,6 +24421,10 @@ _dynamic_imports: dict[str, str] = {
     "WebSearchToolDefinitionSearchContextSize": ".websearchtooldefinition",
     "WebSearchToolDefinitionType": ".websearchtooldefinition",
     "WebSearchToolDefinitionTypedDict": ".websearchtooldefinition",
+    "WeightedRoutingPolicy": ".weightedroutingpolicy",
+    "WeightedRoutingPolicyTarget": ".weightedroutingpolicy",
+    "WeightedRoutingPolicyTargetTypedDict": ".weightedroutingpolicy",
+    "WeightedRoutingPolicyTypedDict": ".weightedroutingpolicy",
     "WhatsAppConnectorAccess": ".whatsappconnectoraccess",
     "WhatsAppConnectorAccessMode": ".whatsappconnectoraccess",
     "WhatsAppConnectorAccessTypedDict": ".whatsappconnectoraccess",

@@ -1,0 +1,9 @@
+# WeightedRoutingPolicy
+
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `Mode`                                                                                             | `string`                                                                                           | :heavy_check_mark:                                                                                 | N/A                                                                                                |
+| `Targets`                                                                                          | [][components.WeightedRoutingPolicyTarget](../../models/components/weightedroutingpolicytarget.md) | :heavy_check_mark:                                                                                 | One to 16 distinct targets, at least one with a weight above 0.                                    |

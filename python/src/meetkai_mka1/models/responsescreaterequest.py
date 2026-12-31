@@ -52,6 +52,7 @@ from .reasoningconfiguration import (
     ReasoningConfiguration,
     ReasoningConfigurationTypedDict,
 )
+from .routingpolicy import RoutingPolicy, RoutingPolicyTypedDict
 from .scheduletooldefinition import (
     ScheduleToolDefinition,
     ScheduleToolDefinitionTypedDict,
@@ -320,6 +321,7 @@ class ResponsesCreateRequestTypedDict(TypedDict):
     r"""Apply additional guardrails attached to this saved agent in the caller's team. Saved-agent execution sets this to its canonical agent ID, including pinned versions and background runs. This field only adds policy; it does not authorize access to or execute an agent."""
     fallback_models: NotRequired[List[str]]
     r"""Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5)."""
+    routing_policy: NotRequired[RoutingPolicyTypedDict]
     input: NotRequired[ResponsesCreateRequestInputTypedDict]
     r"""The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to."""
     instructions: NotRequired[str]
@@ -416,6 +418,8 @@ class ResponsesCreateRequest(BaseModel):
 
     fallback_models: Optional[List[str]] = None
     r"""Ordered list of model IDs to fall back to when a model call fails (provider error or unhealthy provider), tried in order after `model`. Use distinct models available to your organization. Omit the primary model and `auto` from the list. When set, this chain replaces any fallback rules configured on the models themselves; an empty list disables fallback for the request. With `model: \"auto\"`, the chain is tried after the routed model fails. Once the run has switched to a fallback it stays on it for the remaining steps; a step that has already streamed output does not fall back. The served model is reported in `resolved_model`. Maximum length is configured by the gateway (default 5)."""
+
+    routing_policy: Optional[RoutingPolicy] = None
 
     input: Optional[ResponsesCreateRequestInput] = None
     r"""The user input to send to the agent. Can be a simple text string for basic queries, or an array of item objects containing text, images, files, or audio for multimodal interactions. This is the main content the agent will respond to."""
@@ -552,6 +556,7 @@ class ResponsesCreateRequest(BaseModel):
             [
                 "guardrail_agent_id",
                 "fallback_models",
+                "routing_policy",
                 "input",
                 "instructions",
                 "conversation",
