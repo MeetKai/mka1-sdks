@@ -5279,7 +5279,7 @@ func (s *Evals) GetSuite(ctx context.Context, suiteID string, xOnBehalfOf *strin
 }
 
 // UpdateSuite - Update an eval suite
-// Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+// Updates an eval suite's name, description, metadata or active version. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Set active_version to an existing version to make it active for schedules and alias benchmarks. Create a suite version to edit the manifest.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Evals) UpdateSuite(ctx context.Context, suiteID string, body components.UpdateEvalSuiteRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateEvalSuiteResponse, error) {

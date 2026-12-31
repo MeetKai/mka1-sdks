@@ -8,31 +8,32 @@ import (
 )
 
 type Llm struct {
-	Audit         *LlmAudit
-	Audio         *Audio
-	Batches       *Batches
-	Chat          *Chat
-	Conversations *Conversations
-	Embeddings    *Embeddings
-	Evals         *Evals
-	Feedback      *Feedback
-	Files         *Files
-	FineTuning    *FineTuning
-	HTTPRequests  *HTTPRequests
-	Images        *Images
-	Labelling     *Labelling
-	McpVault      *McpVault
-	MemoryStores  *MemoryStores
-	Models        *Models
-	Prompts       *Prompts
-	Responses     *Responses
-	Secrets       *Secrets
-	Speech        *Speech
-	Usage         *LlmUsage
-	Classify      *Classify
-	Extract       *Extract
-	Skills        *Skills
-	VectorStores  *VectorStores
+	Audit          *LlmAudit
+	Audio          *Audio
+	Batches        *Batches
+	Chat           *Chat
+	ConfigVersions *ConfigVersions
+	Conversations  *Conversations
+	Embeddings     *Embeddings
+	Evals          *Evals
+	Feedback       *Feedback
+	Files          *Files
+	FineTuning     *FineTuning
+	HTTPRequests   *HTTPRequests
+	Images         *Images
+	Labelling      *Labelling
+	McpVault       *McpVault
+	MemoryStores   *MemoryStores
+	Models         *Models
+	Prompts        *Prompts
+	Responses      *Responses
+	Secrets        *Secrets
+	Speech         *Speech
+	Usage          *LlmUsage
+	Classify       *Classify
+	Extract        *Extract
+	Skills         *Skills
+	VectorStores   *VectorStores
 
 	rootSDK          *SDK
 	sdkConfiguration config.SDKConfiguration
@@ -48,6 +49,7 @@ func newLlm(rootSDK *SDK, sdkConfig config.SDKConfiguration, hooks *hooks.Hooks)
 		Audio:            newAudio(rootSDK, sdkConfig, hooks),
 		Batches:          newBatches(rootSDK, sdkConfig, hooks),
 		Chat:             newChat(rootSDK, sdkConfig, hooks),
+		ConfigVersions:   newConfigVersions(rootSDK, sdkConfig, hooks),
 		Conversations:    newConversations(rootSDK, sdkConfig, hooks),
 		Embeddings:       newEmbeddings(rootSDK, sdkConfig, hooks),
 		Evals:            newEvals(rootSDK, sdkConfig, hooks),

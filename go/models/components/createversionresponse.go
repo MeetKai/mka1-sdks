@@ -21,6 +21,8 @@ type CreateVersionResponse struct {
 	Template string `json:"template"`
 	// Who created this version. Null for older versions or versions owned by another organization.
 	CreatedBy *ConfigVersionActor `json:"created_by"`
+	// The version restored to create this version, or null.
+	RestoredFrom *int64 `json:"restored_from"`
 	// Timestamp when this version was created
 	CreatedAt time.Time `json:"created_at"`
 }
@@ -73,6 +75,13 @@ func (c *CreateVersionResponse) GetCreatedBy() *ConfigVersionActor {
 		return nil
 	}
 	return c.CreatedBy
+}
+
+func (c *CreateVersionResponse) GetRestoredFrom() *int64 {
+	if c == nil {
+		return nil
+	}
+	return c.RestoredFrom
 }
 
 func (c *CreateVersionResponse) GetCreatedAt() time.Time {

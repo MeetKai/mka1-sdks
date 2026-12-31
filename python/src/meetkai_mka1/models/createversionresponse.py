@@ -30,6 +30,8 @@ class CreateVersionResponseTypedDict(TypedDict):
     r"""The prompt template text with {{variable}} placeholders"""
     created_by: Nullable[ConfigVersionActorTypedDict]
     r"""Who created this version. Null for older versions or versions owned by another organization."""
+    restored_from: Nullable[int]
+    r"""The version restored to create this version, or null."""
     created_at: datetime
     r"""Timestamp when this version was created"""
     object: Literal["prompt.version"]
@@ -51,6 +53,9 @@ class CreateVersionResponse(BaseModel):
 
     created_by: Nullable[ConfigVersionActor]
     r"""Who created this version. Null for older versions or versions owned by another organization."""
+
+    restored_from: Nullable[int]
+    r"""The version restored to create this version, or null."""
 
     created_at: datetime
     r"""Timestamp when this version was created"""

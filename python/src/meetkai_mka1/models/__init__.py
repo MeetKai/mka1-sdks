@@ -1353,11 +1353,13 @@ if TYPE_CHECKING:
         ConfigChangeListPageTypedDict,
         ConfigChangeListTypedDict,
     )
+    from .configversion import ConfigVersion, ConfigVersionTypedDict
     from .configversionactor import (
         ConfigVersionActor,
         ConfigVersionActorType,
         ConfigVersionActorTypedDict,
     )
+    from .configversionobjecttype import ConfigVersionObjectType
     from .connectconnectorrequest import (
         ConnectConnectorRequest,
         ConnectConnectorRequestTypedDict,
@@ -5150,6 +5152,14 @@ if TYPE_CHECKING:
         ListConfigChangesRequestTypedDict,
         ListConfigChangesScope,
     )
+    from .listconfigversionsop import (
+        ListConfigVersionsRequest,
+        ListConfigVersionsRequestTypedDict,
+    )
+    from .listconfigversionsresponse import (
+        ListConfigVersionsResponse,
+        ListConfigVersionsResponseTypedDict,
+    )
     from .listconversationpermissionsop import (
         ListConversationPermissionsRequest,
         ListConversationPermissionsRequestTypedDict,
@@ -7548,6 +7558,10 @@ if TYPE_CHECKING:
         RestoreBudgetVersionThreshold2,
         RestoreBudgetVersionThreshold2TypedDict,
     )
+    from .restoreconfigversionop import (
+        RestoreConfigVersionRequest,
+        RestoreConfigVersionRequestTypedDict,
+    )
     from .restorefunctiontoolversionop import (
         RestoreFunctionToolVersionRequest,
         RestoreFunctionToolVersionRequestTypedDict,
@@ -7583,6 +7597,10 @@ if TYPE_CHECKING:
     from .restorepolicyversion import (
         RestorePolicyVersion,
         RestorePolicyVersionTypedDict,
+    )
+    from .restorepromptversionop import (
+        RestorePromptVersionRequest,
+        RestorePromptVersionRequestTypedDict,
     )
     from .restoreresourcepolicyversion import (
         RestoreResourcePolicyVersion,
@@ -10831,9 +10849,12 @@ __all__ = [
     "ConfigChangeTarget",
     "ConfigChangeTargetTypedDict",
     "ConfigChangeTypedDict",
+    "ConfigVersion",
     "ConfigVersionActor",
     "ConfigVersionActorType",
     "ConfigVersionActorTypedDict",
+    "ConfigVersionObjectType",
+    "ConfigVersionTypedDict",
     "ConnectConnectorRequest",
     "ConnectConnectorRequestTypedDict",
     "ConnectGitHubAccountRequest",
@@ -13648,6 +13669,10 @@ __all__ = [
     "ListConfigChangesRequest",
     "ListConfigChangesRequestTypedDict",
     "ListConfigChangesScope",
+    "ListConfigVersionsRequest",
+    "ListConfigVersionsRequestTypedDict",
+    "ListConfigVersionsResponse",
+    "ListConfigVersionsResponseTypedDict",
     "ListConversationPermissionsRequest",
     "ListConversationPermissionsRequestTypedDict",
     "ListEffectivePricesRequest",
@@ -15362,6 +15387,8 @@ __all__ = [
     "RestoreBudgetVersionThreshold1TypedDict",
     "RestoreBudgetVersionThreshold2",
     "RestoreBudgetVersionThreshold2TypedDict",
+    "RestoreConfigVersionRequest",
+    "RestoreConfigVersionRequestTypedDict",
     "RestoreFunctionToolVersionRequest",
     "RestoreFunctionToolVersionRequestTypedDict",
     "RestoreLabellingItemRequest",
@@ -15386,6 +15413,8 @@ __all__ = [
     "RestoreOrgRoleVersionSecurityTypedDict",
     "RestorePolicyVersion",
     "RestorePolicyVersionTypedDict",
+    "RestorePromptVersionRequest",
+    "RestorePromptVersionRequestTypedDict",
     "RestoreResourcePolicyVersion",
     "RestoreResourcePolicyVersionTypedDict",
     "RestoreTenantNetworkPolicyVersionRequest",
@@ -18210,9 +18239,12 @@ _dynamic_imports: dict[str, str] = {
     "ConfigChangeListPage": ".configchangelist",
     "ConfigChangeListPageTypedDict": ".configchangelist",
     "ConfigChangeListTypedDict": ".configchangelist",
+    "ConfigVersion": ".configversion",
+    "ConfigVersionTypedDict": ".configversion",
     "ConfigVersionActor": ".configversionactor",
     "ConfigVersionActorType": ".configversionactor",
     "ConfigVersionActorTypedDict": ".configversionactor",
+    "ConfigVersionObjectType": ".configversionobjecttype",
     "ConnectConnectorRequest": ".connectconnectorrequest",
     "ConnectConnectorRequestTypedDict": ".connectconnectorrequest",
     "ConnectedRepository": ".connectedrepository",
@@ -21029,6 +21061,10 @@ _dynamic_imports: dict[str, str] = {
     "ListConfigChangesRequest": ".listconfigchangesop",
     "ListConfigChangesRequestTypedDict": ".listconfigchangesop",
     "ListConfigChangesScope": ".listconfigchangesop",
+    "ListConfigVersionsRequest": ".listconfigversionsop",
+    "ListConfigVersionsRequestTypedDict": ".listconfigversionsop",
+    "ListConfigVersionsResponse": ".listconfigversionsresponse",
+    "ListConfigVersionsResponseTypedDict": ".listconfigversionsresponse",
     "ListConversationPermissionsRequest": ".listconversationpermissionsop",
     "ListConversationPermissionsRequestTypedDict": ".listconversationpermissionsop",
     "ListEffectivePricesRequest": ".listeffectivepricesop",
@@ -22783,6 +22819,8 @@ _dynamic_imports: dict[str, str] = {
     "RestoreBudgetVersionThreshold1TypedDict": ".restorebudgetversionop",
     "RestoreBudgetVersionThreshold2": ".restorebudgetversionop",
     "RestoreBudgetVersionThreshold2TypedDict": ".restorebudgetversionop",
+    "RestoreConfigVersionRequest": ".restoreconfigversionop",
+    "RestoreConfigVersionRequestTypedDict": ".restoreconfigversionop",
     "RestoreFunctionToolVersionRequest": ".restorefunctiontoolversionop",
     "RestoreFunctionToolVersionRequestTypedDict": ".restorefunctiontoolversionop",
     "RestoreLabellingItemRequest": ".restorelabellingitemop",
@@ -22807,6 +22845,8 @@ _dynamic_imports: dict[str, str] = {
     "RestoreOrgRoleVersionSecurityTypedDict": ".restoreorgroleversionop",
     "RestorePolicyVersion": ".restorepolicyversion",
     "RestorePolicyVersionTypedDict": ".restorepolicyversion",
+    "RestorePromptVersionRequest": ".restorepromptversionop",
+    "RestorePromptVersionRequestTypedDict": ".restorepromptversionop",
     "RestoreResourcePolicyVersion": ".restoreresourcepolicyversion",
     "RestoreResourcePolicyVersionTypedDict": ".restoreresourcepolicyversion",
     "RestoreTenantNetworkPolicyVersionRequest": ".restoretenantnetworkpolicyversionop",

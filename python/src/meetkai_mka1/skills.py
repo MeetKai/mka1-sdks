@@ -659,7 +659,7 @@ class Skills(BaseSDK):
     ) -> models.Skill:
         r"""Update skill
 
-        Update the default version pointer for a skill.
+        Update the default version pointer for a skill. Set default_version to an earlier version to restore it.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -767,7 +767,7 @@ class Skills(BaseSDK):
     ) -> models.Skill:
         r"""Update skill
 
-        Update the default version pointer for a skill.
+        Update the default version pointer for a skill. Set default_version to an earlier version to restore it.
 
         If set, this operation will use `bearer_auth` from the global security.
 

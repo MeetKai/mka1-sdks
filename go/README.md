@@ -677,6 +677,11 @@ func main() {
 
 * [Classify](docs/sdks/classify/README.md#classify) - Classify text into predefined categories
 
+### [Llm.ConfigVersions](docs/sdks/configversions/README.md)
+
+* [List](docs/sdks/configversions/README.md#list) - List configuration versions
+* [Restore](docs/sdks/configversions/README.md#restore) - Restore configuration settings
+
 ### [Llm.Conversations](docs/sdks/conversations/README.md)
 
 * [Create](docs/sdks/conversations/README.md#create) - Create a conversation
@@ -917,6 +922,7 @@ func main() {
 * [CreateVersion](docs/sdks/prompts/README.md#createversion) - Create a new version
 * [ListVersions](docs/sdks/prompts/README.md#listversions) - List versions
 * [GetVersion](docs/sdks/prompts/README.md#getversion) - Get a specific version
+* [RestoreVersion](docs/sdks/prompts/README.md#restoreversion) - Restore a prompt version
 * [Rollback](docs/sdks/prompts/README.md#rollback) - Rollback to a version
 
 ### [Llm.Responses](docs/sdks/responses/README.md)

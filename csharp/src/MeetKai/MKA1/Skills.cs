@@ -104,7 +104,7 @@ namespace MeetKai.MKA1
         /// Update skill.
         /// </summary>
         /// <remarks>
-        /// Update the default version pointer for a skill.<br/>
+        /// Update the default version pointer for a skill. Set default_version to an earlier version to restore it.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="skillId">Description not available.</param>
@@ -927,7 +927,7 @@ namespace MeetKai.MKA1
         /// Update skill.
         /// </summary>
         /// <remarks>
-        /// Update the default version pointer for a skill.<br/>
+        /// Update the default version pointer for a skill. Set default_version to an earlier version to restore it.<br/>
         /// <para>If set, this operation will use <see cref="MeetKai.MKA1.Types.Components.Security.BearerAuth"/> from the global security.</para>
         /// </remarks>
         /// <param name="skillId">Description not available.</param>

@@ -53,6 +53,12 @@ namespace MeetKai.MKA1.Types.Components
         public ConfigVersionActor? CreatedBy { get; set; }
 
         /// <summary>
+        /// The version restored to create this version, or null.
+        /// </summary>
+        [JsonProperty("restored_from", NullValueHandling = NullValueHandling.Include)]
+        public long? RestoredFrom { get; set; }
+
+        /// <summary>
         /// Timestamp when this version was created.
         /// </summary>
         [JsonProperty("created_at")]

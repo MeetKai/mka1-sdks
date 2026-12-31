@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: 434033df461610e4da7e7b1c88f0e58f
+  docChecksum: d51ee6372fa6fa842faac4b67256ff7e
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.34.17
-  configChecksum: 5a5cfafa4fbc384a496a9f0310ee7bbe
+  releaseVersion: 0.34.18
+  configChecksum: 42c070c22f026446547878077da50c55
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 55135396-f3e8-4265-9775-2ea5d2ecb881
-  pristine_commit_hash: 9c76ab0a209d57b45d5b70420424a8dfdaa8c498
-  pristine_tree_hash: 94e163f688c74af888f5857a0834931a5b1504be
+  generation_id: 3b46d397-b52a-407b-86e5-c41c225b7d5a
+  pristine_commit_hash: 7b26030339d8acccf90ca331726ad68a817beeed
+  pristine_tree_hash: 2d0205a4fe7c22f5ffe2b71d7dd457b2a1269c81
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -172,6 +172,10 @@ trackedFiles:
     id: 13cd8b6fcfff
     last_write_checksum: sha1:825ff9b8300f890633ef7c19eeb8533a617f63ac
     pristine_git_object: 6223f0814c9be7d22a64e7ee03571f415280d536
+  src/MeetKai/MKA1/ConfigVersions.cs:
+    id: d874e7636ff7
+    last_write_checksum: sha1:574917de5f7355519e1a315af1b4f5473e0b43ba
+    pristine_git_object: a9ba3211690137edea68dbf53cefa86e9e066650
   src/MeetKai/MKA1/ContentMarking.cs:
     id: 6a39d8c09d72
     last_write_checksum: sha1:ff29682a2a6eb3c90c5169db7b31a510015d419e
@@ -190,8 +194,8 @@ trackedFiles:
     pristine_git_object: 7e56a845e6bf9963fe10b5fc03e4a14c666ac235
   src/MeetKai/MKA1/Evals.cs:
     id: 3212edff9db2
-    last_write_checksum: sha1:4f696ce8b82654bf06f19fa03140b04bde9a935c
-    pristine_git_object: 2ff0a0657ad74d39af3eb8569b764a6f311236b6
+    last_write_checksum: sha1:427886b7b2d8cfc3dc77df1f1c3c23eeab6aba06
+    pristine_git_object: ac2064375154c438c7e96a591df2b847c7eed60d
   src/MeetKai/MKA1/Events.cs:
     id: 49dad1563c72
     last_write_checksum: sha1:dde54fbcf8fcc0e88c0db131d90e5935c42e1712
@@ -278,8 +282,8 @@ trackedFiles:
     pristine_git_object: 1dddf24474c7747563a0e6a10642a178c8cb46bd
   src/MeetKai/MKA1/Llm.cs:
     id: 95f4c8f3b51e
-    last_write_checksum: sha1:8a5eb2a0528091d8472abd45effc23256b5a5544
-    pristine_git_object: 8a02ddc7c8dd4e32fd184e8ffcbb40c3415d6ec2
+    last_write_checksum: sha1:851492674aa1a25d1fb241f698ece3532f9dedd4
+    pristine_git_object: 150e5556de696c398d70673c72d121dda4819a4c
   src/MeetKai/MKA1/LlmAudit.cs:
     id: 69201382c260
     last_write_checksum: sha1:1678505a69e50d51f30f6ab016163fb0eec4eed9
@@ -294,8 +298,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:d92d74bcf60197badf55b6367c1d5ba1e8c00fa8
-    pristine_git_object: 325aa9714153c5445f047efa044545859defba84
+    last_write_checksum: sha1:760f3afe180bfcb909f00669f7637c1e6e138f87
+    pristine_git_object: 5cd8adfbad7fac9d23d0db1a12e7d6c6c465f3fd
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -338,8 +342,8 @@ trackedFiles:
     pristine_git_object: 492b1aa8b09c7f32a863e9044e30af93dcbcdc28
   src/MeetKai/MKA1/Prompts.cs:
     id: 45c49823d63f
-    last_write_checksum: sha1:8900bc805bec5155077935e38f72b8284446ce91
-    pristine_git_object: b6f8300d90d3afbbde51abc18825a2909092a18e
+    last_write_checksum: sha1:361006b64c0498fee62432d4c93ef8586aca7007
+    pristine_git_object: e8717bcfcf99a53014f4371eee05aa4c6f81df8d
   src/MeetKai/MKA1/Repos.cs:
     id: 07a7f390d1c4
     last_write_checksum: sha1:f22c3f40d4ea0b606199af427aed3f0b0d002023
@@ -366,8 +370,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:51ea22f7e7305d69b2745d9c8d2176d12b9baf97
-    pristine_git_object: 27655f1f1459a0e7374b3d6a41da3c64290d90b2
+    last_write_checksum: sha1:8554ffa47f4b3803fdd636941a997c1b805fdb1f
+    pristine_git_object: 3a32ba5e3a1ce314680ac438eb99e3bf03d7177a
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -398,8 +402,8 @@ trackedFiles:
     pristine_git_object: a40567e6f4ce56dc094399d205c6c1774c420fa3
   src/MeetKai/MKA1/Skills.cs:
     id: 9112f66fab68
-    last_write_checksum: sha1:ebea2c2a7b34cdec3a766618e0749c256d906e7b
-    pristine_git_object: 38bb4e3eeac2e4837571a015721980b6de96829c
+    last_write_checksum: sha1:8aab4d98db422727e5baf30db2bb9356bff6e109
+    pristine_git_object: ae0c10acd0cf7d1f9e74c197d646eeef60042a8c
   src/MeetKai/MKA1/Speech.cs:
     id: 2bc62d72660a
     last_write_checksum: sha1:c96ad5195ec7bf0d6f0ef4c66592f16b215365a7
@@ -2268,6 +2272,10 @@ trackedFiles:
     id: db2d023e633e
     last_write_checksum: sha1:f5ceeb1e23b4311564afd6bc5e98e0c33eb09b7e
     pristine_git_object: 2baaa8e0708c784375d44d7f1a28050f5cf7228b
+  src/MeetKai/MKA1/Types/Components/ConfigVersion.cs:
+    id: 51e46a542aba
+    last_write_checksum: sha1:c5a6e234a1959ff8b3134f653c0cd1e433571dec
+    pristine_git_object: ebbd3eb0b880e0cc99611e65acdbbaef58dfb79c
   src/MeetKai/MKA1/Types/Components/ConfigVersionActor.cs:
     id: de0fa668a886
     last_write_checksum: sha1:e24403bf29a5b4f365684cbae939827eaac7ed6d
@@ -2276,6 +2284,10 @@ trackedFiles:
     id: 2ea7e27af24c
     last_write_checksum: sha1:413f8342983d43098d6fbaaab975fe93c2bfdfc7
     pristine_git_object: 7b3958ea2b7795bbea9993235bd85aff576fa624
+  src/MeetKai/MKA1/Types/Components/ConfigVersionObjectType.cs:
+    id: dd458b11c7b0
+    last_write_checksum: sha1:9de893998e6f4fb509d32d747f8864ca780e5b79
+    pristine_git_object: 8a30f00fb5e964dff3170c7ce058ba010fda9036
   src/MeetKai/MKA1/Types/Components/ConnectConnectorRequest.cs:
     id: 6ee74775be04
     last_write_checksum: sha1:1f9186efee3d2564ed67e848f42bd416d94c24c6
@@ -2594,8 +2606,8 @@ trackedFiles:
     pristine_git_object: 75e442691e32979d3bae16105520a644b42a4bef
   src/MeetKai/MKA1/Types/Components/CreatePromptResponseVersion.cs:
     id: c550af700aa2
-    last_write_checksum: sha1:1d9ae8f3e37a5c0a4cbe992ac198382212a59266
-    pristine_git_object: 7402862673bae32b2da834d0b8f21f05509b9922
+    last_write_checksum: sha1:0628d2da97cdd40c9a219590bd832fe476b551ad
+    pristine_git_object: 6d94c248e34089795767d1f58f9caa83df11dcf3
   src/MeetKai/MKA1/Types/Components/CreateQualityMonitorRequest.cs:
     id: 2988b7b4dc80
     last_write_checksum: sha1:e9202531570b0c943e89c8a11c22c57096fbaf06
@@ -2786,8 +2798,8 @@ trackedFiles:
     pristine_git_object: f8dda8cb3ed8c2449ce3571c57fa58b84a76579c
   src/MeetKai/MKA1/Types/Components/CreateVersionResponse.cs:
     id: d8d270d770f0
-    last_write_checksum: sha1:4d196f7541f3a0c7382086102d37485df44ef024
-    pristine_git_object: 24576d7165638739bccee75017f6e302e91772c9
+    last_write_checksum: sha1:865767f2c6ac3e4fad6eb8ab46afe99ea9cdc19c
+    pristine_git_object: 34252b6c72a03ef959142aea9041bc245a6fb878
   src/MeetKai/MKA1/Types/Components/CreateWebAgentConnectorRequest.cs:
     id: bcfa6e3662e2
     last_write_checksum: sha1:2a617dd00afe623d53897f530876a3d7a97f782e
@@ -4800,6 +4812,10 @@ trackedFiles:
     id: ca5c2591ed92
     last_write_checksum: sha1:5372acb87aea20181f284c918fd96ac619ff3f27
     pristine_git_object: 865a5cc421b62f6b06c222ee75ed2203d50b32ed
+  src/MeetKai/MKA1/Types/Components/ListConfigVersionsResponse.cs:
+    id: 1fa4666b05f7
+    last_write_checksum: sha1:47e4fb62c4510d958f5840dfb9edd9b19cb7293a
+    pristine_git_object: 64a87cb7adb8dda95d74101f6bb2cd3f230f64e2
   src/MeetKai/MKA1/Types/Components/ListEventsResponse.cs:
     id: "874911087724"
     last_write_checksum: sha1:2141080d185c7e0ea0fb0916f3e14aab50f6c662
@@ -8282,8 +8298,8 @@ trackedFiles:
     pristine_git_object: 9d0f6bab5b62b8ae0a40af0cc172046bfc95802f
   src/MeetKai/MKA1/Types/Components/UpdateEvalSuiteRequest.cs:
     id: 2a83b6eaf40f
-    last_write_checksum: sha1:ce6ef63ef1f27c26dafb49be6ba8791c54dc1578
-    pristine_git_object: 84c6d8fccfafb92be2152ffe344abc40df18ef23
+    last_write_checksum: sha1:26edcbe8f3ef9b65ff1bcc1c3cbbe73bdf25941b
+    pristine_git_object: e6e35dae36e7ede50d32894c5da5cebcf4def64a
   src/MeetKai/MKA1/Types/Components/UpdateFeedbackResponse.cs:
     id: 2243fe0c2a49
     last_write_checksum: sha1:1a123dd232905d7a844b5bdb235f741db44dceff
@@ -18124,6 +18140,14 @@ trackedFiles:
     id: ff4f7d649edf
     last_write_checksum: sha1:a365e057daef390e1b0b8f08c208502c1b4e3b5f
     pristine_git_object: 4c55339e604d0bf2142fbc6e988caa799fa5d141
+  src/MeetKai/MKA1/Types/Requests/ListConfigVersionsRequest.cs:
+    id: f7703ff59240
+    last_write_checksum: sha1:905816d1483f8b4c7a049f890a769fcff2bf18b9
+    pristine_git_object: d7747faf360092ea2cd699d341f10954724b001a
+  src/MeetKai/MKA1/Types/Requests/ListConfigVersionsResponse.cs:
+    id: df0c6ef0fb26
+    last_write_checksum: sha1:55b7f739b53599ab83bb3f21f52ef77462b38f7f
+    pristine_git_object: f3385fbb7ed23519d73a6cfe60bf40c9994c0431
   src/MeetKai/MKA1/Types/Requests/ListConversationPermissionsRequest.cs:
     id: 7313cded9b59
     last_write_checksum: sha1:16824d7a58af28c7004ffe0e8a9b12971f942269
@@ -20512,6 +20536,14 @@ trackedFiles:
     id: a32d8b5c382c
     last_write_checksum: sha1:6ccedeffcc9788956dd8d6a934eda7a05bc53e23
     pristine_git_object: 5d816f914afaa2c2dc009f3d21788850490ca476
+  src/MeetKai/MKA1/Types/Requests/RestoreConfigVersionRequest.cs:
+    id: 89ce8cfac93d
+    last_write_checksum: sha1:4c0bc0aad6e5b65899b1c734596471c8fd483765
+    pristine_git_object: c8b6ca0113dd6bca7b3913637379c19b82d902a3
+  src/MeetKai/MKA1/Types/Requests/RestoreConfigVersionResponse.cs:
+    id: fac693e0ba1b
+    last_write_checksum: sha1:8f0bb4e2ec53e3829d22fc2841f89cb9796fd455
+    pristine_git_object: 6f5cdb26313fe74f53cd0ae71f09f7f8debe3f1e
   src/MeetKai/MKA1/Types/Requests/RestoreFunctionToolVersionRequest.cs:
     id: 46c32084dbd9
     last_write_checksum: sha1:8c6534039fcd362f8f2428d1e0511fe51f4d8eb8
@@ -20576,6 +20608,14 @@ trackedFiles:
     id: a7a6cf886c41
     last_write_checksum: sha1:fa9fdfdae8465357220a667bcdc3dfb57d3aa8ba
     pristine_git_object: c1c529e96806cdd23b47ba96d4047d4e9aae2134
+  src/MeetKai/MKA1/Types/Requests/RestorePromptVersionRequest.cs:
+    id: dabc3c21b031
+    last_write_checksum: sha1:8512d68d96d0eae8140b7693e69be093e59e1ac7
+    pristine_git_object: ee73bf0f766a73924cf13eaa06c8b4fb19e17d15
+  src/MeetKai/MKA1/Types/Requests/RestorePromptVersionResponse.cs:
+    id: 9629db54cd68
+    last_write_checksum: sha1:fdfb1468cea27db6c7f208ec0e94aeb9dd833ed6
+    pristine_git_object: 52e9a5ddd86dd64c3eff75ace0f7a0ffbbe0ffcb
   src/MeetKai/MKA1/Types/Requests/RestoreTenantNetworkPolicyVersionRequest.cs:
     id: 3dac3c303986
     last_write_checksum: sha1:4bcbab311f963a3848331b1ab117740fb4a18f7f
@@ -23230,8 +23270,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:f87de4bbd064100f6f5fc956f50c3fcb4e9b5a80
-    pristine_git_object: 6689d0e09547ffa5aeb4e05be9947ff69e82215a
+    last_write_checksum: sha1:bd261af9608624912110ff36ba99ff089b3adb02
+    pristine_git_object: f0bada3520d3804c00501f43257d1afb7e7b363d
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -24738,7 +24778,7 @@ examples:
         application/json: {"name": "<value>", "template": "<value>"}
       responses:
         "201":
-          application/json: {"id": "<id>", "object": "prompt", "name": "<value>", "active_version": 472022, "latest_version": 68118, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": "2025-09-28T05:03:07.030Z", "updated_at": "2025-01-12T18:45:48.683Z", "version": {"id": "<id>", "prompt_id": "<id>", "version": 749974, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "created_at": "2026-12-01T00:12:39.953Z"}}
+          application/json: {"id": "<id>", "object": "prompt", "name": "<value>", "active_version": 472022, "latest_version": 68118, "metadata": {"key": "<value>", "key1": "<value>"}, "created_at": "2025-09-28T05:03:07.030Z", "updated_at": "2025-01-12T18:45:48.683Z", "version": {"id": "<id>", "prompt_id": "<id>", "version": 749974, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 68118, "created_at": "2026-12-01T00:12:39.953Z"}}
   listPrompts:
     speakeasy-default-list-prompts:
       parameters:
@@ -24783,7 +24823,7 @@ examples:
         application/json: {"template": "<value>"}
       responses:
         "201":
-          application/json: {"id": "<id>", "prompt_id": "<id>", "version": 102024, "object": "prompt.version", "template": "<value>", "created_by": {"type": "service-account", "id": "<id>", "api_key_id": "<id>"}, "created_at": "2025-07-08T21:20:01.857Z"}
+          application/json: {"id": "<id>", "prompt_id": "<id>", "version": 102024, "object": "prompt.version", "template": "<value>", "created_by": {"type": "service-account", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 506286, "created_at": "2025-07-08T21:20:01.857Z"}
   listPromptVersions:
     speakeasy-default-list-prompt-versions:
       parameters:
@@ -24794,7 +24834,7 @@ examples:
           order: "desc"
       responses:
         "200":
-          application/json: {"object": "list", "data": [{"id": "<id>", "prompt_id": "<id>", "version": 910018, "object": "prompt.version", "template": "<value>", "created_by": {"type": "system", "id": "<id>", "api_key_id": null}, "created_at": "2024-04-17T03:15:51.157Z"}]}
+          application/json: {"object": "list", "data": [{"id": "<id>", "prompt_id": "<id>", "version": 910018, "object": "prompt.version", "template": "<value>", "created_by": {"type": "system", "id": "<id>", "api_key_id": null}, "restored_from": 910018, "created_at": "2024-04-17T03:15:51.157Z"}]}
   getPromptVersion:
     speakeasy-default-get-prompt-version:
       parameters:
@@ -24803,7 +24843,7 @@ examples:
           version: 1
       responses:
         "200":
-          application/json: {"id": "<id>", "prompt_id": "<id>", "version": 740432, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "created_at": "2024-08-25T19:39:02.226Z"}
+          application/json: {"id": "<id>", "prompt_id": "<id>", "version": 740432, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 216988, "created_at": "2024-08-25T19:39:02.226Z"}
   rollbackPrompt:
     speakeasy-default-rollback-prompt:
       parameters:
@@ -33896,7 +33936,32 @@ examples:
       responses:
         "200":
           application/json: {"object": "list", "pricing_required": true, "data": []}
+  listConfigVersions:
+    speakeasy-default-list-config-versions:
+      parameters:
+        query:
+          object_type: "retention_policy"
+          object_id: "organization"
+          limit: 20
+      responses:
+        "200":
+          application/json: {"object": "list", "data": [], "has_more": true}
+  restoreConfigVersion:
+    speakeasy-default-restore-config-version:
+      parameters:
+        path:
+          version_id: "a072609f-5358-47d1-b922-bcf1cbe051ed"
+      responses:
+        "200":
+          application/json: {"id": "<id>", "object": "config_version", "object_type": "retention_policy", "object_id": "<id>", "team_id": "<id>", "version": 233865, "action": "<value>", "changed_fields": ["<value 1>"], "snapshot": {"key": "<value>", "key1": "<value>", "key2": "<value>"}, "restored_from": 979965, "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "created_at": "2024-08-28T01:57:48.867Z"}
+  restorePromptVersion:
+    speakeasy-default-restore-prompt-version:
+      parameters:
+        path:
+          id: "prompt_aa87e2b1112a455b8deabed784372198"
+          version: 1
+      responses:
+        "200":
+          application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Csharp SDK Changes:
-  * `Sdk.ComputeCatalog.ListComputeOffers()`:  `response.data[].GpuQuota` **Added**
+releaseNotes: "## Csharp SDK Changes:\n* `Sdk.Llm.ConfigVersions.List()`: **Added**\n* `Sdk.Llm.ConfigVersions.Restore()`: **Added**\n* `Sdk.Llm.Prompts.RestoreVersion()`: **Added**\n* `Sdk.Llm.Evals.UpdateSuite()`: \n  *  `request.body.ActiveVersion` **Added**\n* `Sdk.Llm.Prompts.Create()`:  `response.version.RestoredFrom` **Added**\n* `Sdk.Llm.Prompts.CreateVersion()`:  `response.restoredFrom` **Added**\n* `Sdk.Llm.Prompts.ListVersions()`:  `response.data[].RestoredFrom` **Added**\n* `Sdk.Llm.Prompts.GetVersion()`:  `response.restoredFrom` **Added**\n"

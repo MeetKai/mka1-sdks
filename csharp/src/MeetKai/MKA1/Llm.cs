@@ -24,6 +24,8 @@ namespace MeetKai.MKA1
 
         public IChat Chat { get; }
 
+        public IConfigVersions ConfigVersions { get; }
+
         public IConversations Conversations { get; }
 
         public IEmbeddings Embeddings { get; }
@@ -98,6 +100,12 @@ namespace MeetKai.MKA1
         /// <see cref="IChat"/>
         /// </summary>
         public IChat Chat { get; private set; }
+
+        /// <summary>
+        /// ConfigVersions SubSDK.
+        /// <see cref="IConfigVersions"/>
+        /// </summary>
+        public IConfigVersions ConfigVersions { get; private set; }
 
         /// <summary>
         /// Conversations SubSDK.
@@ -232,6 +240,7 @@ namespace MeetKai.MKA1
             Audio = new Audio(SDKConfiguration);
             Batches = new Batches(SDKConfiguration);
             Chat = new Chat(SDKConfiguration);
+            ConfigVersions = new ConfigVersions(SDKConfiguration);
             Conversations = new Conversations(SDKConfiguration);
             Embeddings = new Embeddings(SDKConfiguration);
             Evals = new Evals(SDKConfiguration);

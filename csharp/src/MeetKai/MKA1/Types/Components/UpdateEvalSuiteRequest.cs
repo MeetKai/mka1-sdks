@@ -25,6 +25,12 @@ namespace MeetKai.MKA1.Types.Components
         public string? Description { get; set; } = null;
 
         /// <summary>
+        /// An existing version of this suite to make active.
+        /// </summary>
+        [JsonProperty("active_version")]
+        public long? ActiveVersion { get; set; }
+
+        /// <summary>
         /// Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
         /// </summary>
         [JsonProperty("metadata")]

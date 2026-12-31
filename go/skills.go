@@ -720,7 +720,7 @@ func (s *Skills) Get(ctx context.Context, skillID string, xOnBehalfOf *string, o
 }
 
 // Update skill
-// Update the default version pointer for a skill.
+// Update the default version pointer for a skill. Set default_version to an earlier version to restore it.
 //
 // If set, this operation will use [Security.BearerAuth] from the global security.
 func (s *Skills) Update(ctx context.Context, skillID string, body components.SkillUpdateRequest, xOnBehalfOf *string, opts ...operations.Option) (*operations.UpdateSkillResponse, error) {

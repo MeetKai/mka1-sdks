@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.20.18 — 2026-12-31
+### Other changes
+* `Sdk.Llm.ConfigVersions.List()`: Added
+* `Sdk.Llm.ConfigVersions.Restore()`: Added
+* `Sdk.Llm.Prompts.RestoreVersion()`: Added
+* `Sdk.Llm.Evals.UpdateSuite()`: `request.Body.ActiveVersion` Added
+* `Sdk.Llm.Prompts.Create()`: `response.Version.RestoredFrom` Added
+* `Sdk.Llm.Prompts.CreateVersion()`: `response.RestoredFrom` Added
+* `Sdk.Llm.Prompts.ListVersions()`: `response.Data[].RestoredFrom` Added
+* `Sdk.Llm.Prompts.GetVersion()`: `response.RestoredFrom` Added
+
 ## v0.20.17 — 2026-12-31
 ### Other changes
 * `Sdk.ComputeCatalog.ListComputeOffers()`: `response.Data[].GpuQuota` Added

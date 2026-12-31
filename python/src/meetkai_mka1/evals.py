@@ -5420,6 +5420,7 @@ class Evals(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
+        active_version: Optional[int] = None,
         metadata: Optional[Mapping[str, Nullable[str]]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -5428,7 +5429,7 @@ class Evals(BaseSDK):
     ) -> models_.EvalSuiteObject:
         r"""Update an eval suite
 
-        Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+        Updates an eval suite's name, description, metadata or active version. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Set active_version to an existing version to make it active for schedules and alias benchmarks. Create a suite version to edit the manifest.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -5436,6 +5437,7 @@ class Evals(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param name:
         :param description: Send null to clear the description.
+        :param active_version: An existing version of this suite to make active.
         :param metadata: Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -5458,6 +5460,7 @@ class Evals(BaseSDK):
             body=models_.UpdateEvalSuiteRequest(
                 name=name,
                 description=description,
+                active_version=active_version,
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, Nullable[str]]]),
             ),
         )
@@ -5535,6 +5538,7 @@ class Evals(BaseSDK):
         x_on_behalf_of: Optional[str] = None,
         name: Optional[str] = None,
         description: OptionalNullable[str] = UNSET,
+        active_version: Optional[int] = None,
         metadata: Optional[Mapping[str, Nullable[str]]] = None,
         retries: OptionalNullable[utils.RetryConfig] = UNSET,
         server_url: Optional[str] = None,
@@ -5543,7 +5547,7 @@ class Evals(BaseSDK):
     ) -> models_.EvalSuiteObject:
         r"""Update an eval suite
 
-        Updates an eval suite's name, description or metadata. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Versions, runs and the active version are not changed: create a suite version to edit the manifest.
+        Updates an eval suite's name, description, metadata or active version. Send at least one field; a field that is not sent is not changed. `metadata` is merged into the stored metadata: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Error analysis reads the metadata keys `tag`, `asr_model`, `metric_labels` and `language`, so changing or removing them changes later analyses. Set active_version to an existing version to make it active for schedules and alias benchmarks. Create a suite version to edit the manifest.
 
         If set, this operation will use `bearer_auth` from the global security.
 
@@ -5551,6 +5555,7 @@ class Evals(BaseSDK):
         :param x_on_behalf_of: Optional external end-user identifier forwarded by the API gateway.
         :param name:
         :param description: Send null to clear the description.
+        :param active_version: An existing version of this suite to make active.
         :param metadata: Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
         :param retries: Override the default retry configuration for this method
         :param server_url: Override the default server URL for this method
@@ -5573,6 +5578,7 @@ class Evals(BaseSDK):
             body=models_.UpdateEvalSuiteRequest(
                 name=name,
                 description=description,
+                active_version=active_version,
                 metadata=utils.unmarshal(metadata, Optional[Dict[str, Nullable[str]]]),
             ),
         )

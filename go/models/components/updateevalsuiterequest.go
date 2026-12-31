@@ -11,6 +11,8 @@ type UpdateEvalSuiteRequest struct {
 	Name *string `json:"name,omitzero"`
 	// Send null to clear the description.
 	Description optionalnullable.OptionalNullable[string] `json:"description,omitzero"`
+	// An existing version of this suite to make active.
+	ActiveVersion *int64 `json:"active_version,omitzero"`
 	// Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept.
 	Metadata map[string]*string `json:"metadata,omitzero"`
 }
@@ -38,6 +40,13 @@ func (u *UpdateEvalSuiteRequest) GetDescription() optionalnullable.OptionalNulla
 		return nil
 	}
 	return u.Description
+}
+
+func (u *UpdateEvalSuiteRequest) GetActiveVersion() *int64 {
+	if u == nil {
+		return nil
+	}
+	return u.ActiveVersion
 }
 
 func (u *UpdateEvalSuiteRequest) GetMetadata() map[string]*string {

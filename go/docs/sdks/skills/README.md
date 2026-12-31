@@ -183,7 +183,7 @@ func main() {
 
 ## Update
 
-Update the default version pointer for a skill.
+Update the default version pointer for a skill. Set default_version to an earlier version to restore it.
 
 ### Example Usage
 

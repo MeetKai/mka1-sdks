@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.31.18 — 2026-12-31
+### Other changes
+* `sdk.llm.config_versions.list()`: Added
+* `sdk.llm.config_versions.restore()`: Added
+* `sdk.llm.prompts.restore_version()`: Added
+* `sdk.llm.evals.update_suite()`: `request.active_version` Added
+* `sdk.llm.prompts.create()`: `response.version.restored_from` Added
+* `sdk.llm.prompts.create_version()`: `response.restored_from` Added
+* `sdk.llm.prompts.list_versions()`: `response.data[].restored_from` Added
+* `sdk.llm.prompts.get_version()`: `response.restored_from` Added
+
 ## v0.31.17 — 2026-12-31
 ### Other changes
 * `sdk.compute_catalog.list_compute_offers()`: `response.data[].gpu_quota` Added

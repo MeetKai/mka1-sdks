@@ -20,6 +20,8 @@ class UpdateEvalSuiteRequestTypedDict(TypedDict):
     name: NotRequired[str]
     description: NotRequired[Nullable[str]]
     r"""Send null to clear the description."""
+    active_version: NotRequired[int]
+    r"""An existing version of this suite to make active."""
     metadata: NotRequired[Dict[str, Nullable[str]]]
     r"""Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept."""
 
@@ -30,6 +32,9 @@ class UpdateEvalSuiteRequest(BaseModel):
     description: OptionalNullable[str] = UNSET
     r"""Send null to clear the description."""
 
+    active_version: Optional[int] = None
+    r"""An existing version of this suite to make active."""
+
     metadata: Optional[Dict[str, Nullable[str]]] = None
     r"""Merged into the stored metadata. A key sent with a string value is added or replaced. A key sent with null is removed. A key that is not sent is kept."""
 
@@ -38,7 +43,7 @@ class UpdateEvalSuiteRequest(BaseModel):
         return serialize_with_info(self.serialize_model, handler, info)
 
     def serialize_model(self, handler):
-        optional_fields = set(["name", "description", "metadata"])
+        optional_fields = set(["name", "description", "active_version", "metadata"])
         nullable_fields = set(["description"])
         exclude_none = current_exclude_none()
         skip_filtered = exclude_none is False or current_filtered_dump()

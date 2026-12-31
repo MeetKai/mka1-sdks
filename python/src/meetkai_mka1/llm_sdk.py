@@ -5,6 +5,7 @@ from .sdkconfiguration import SDKConfiguration
 from meetkai_mka1.batches import Batches
 from meetkai_mka1.chat import Chat
 from meetkai_mka1.classify import Classify
+from meetkai_mka1.configversions import ConfigVersions
 from meetkai_mka1.conversations import Conversations
 from meetkai_mka1.embeddings import Embeddings
 from meetkai_mka1.evals import Evals
@@ -35,6 +36,7 @@ class LlmSDK(BaseSDK):
     audio: LlmAudio
     batches: Batches
     chat: Chat
+    config_versions: ConfigVersions
     conversations: Conversations
     embeddings: Embeddings
     evals: Evals
@@ -69,6 +71,9 @@ class LlmSDK(BaseSDK):
         self.audio = LlmAudio(self.sdk_configuration, parent_ref=self.parent_ref)
         self.batches = Batches(self.sdk_configuration, parent_ref=self.parent_ref)
         self.chat = Chat(self.sdk_configuration, parent_ref=self.parent_ref)
+        self.config_versions = ConfigVersions(
+            self.sdk_configuration, parent_ref=self.parent_ref
+        )
         self.conversations = Conversations(
             self.sdk_configuration, parent_ref=self.parent_ref
         )

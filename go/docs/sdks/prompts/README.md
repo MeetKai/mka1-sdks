@@ -12,6 +12,7 @@
 * [CreateVersion](#createversion) - Create a new version
 * [ListVersions](#listversions) - List versions
 * [GetVersion](#getversion) - Get a specific version
+* [RestoreVersion](#restoreversion) - Restore a prompt version
 * [Rollback](#rollback) - Rollback to a version
 
 ## Create
@@ -445,6 +446,59 @@ func main() {
 ### Response
 
 **[*operations.GetPromptVersionResponse](../../models/operations/getpromptversionresponse.md), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| apierrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## RestoreVersion
+
+Creates a new active version from an earlier template. All existing versions are kept. Requires permission to write the prompt.
+
+### Example Usage
+
+<!-- UsageSnippet language="go" operationID="restorePromptVersion" method="post" path="/api/v1/llm/prompts/{id}/versions/{version}/restore" -->
+```go
+package main
+
+import(
+	"context"
+	mka1 "github.com/MeetKai/mka1-sdks/go"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := mka1.New(
+        mka1.WithSecurity("<YOUR_BEARER_TOKEN_HERE>"),
+    )
+
+    res, err := s.Llm.Prompts.RestoreVersion(ctx, "prompt_aa87e2b1112a455b8deabed784372198", 1, nil)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res.CreateVersionResponse != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                           | Type                                                                | Required                                                            | Description                                                         | Example                                                             |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `ctx`                                                               | [context.Context](https://pkg.go.dev/context#Context)               | :heavy_check_mark:                                                  | The context to use for the request.                                 |                                                                     |
+| `id`                                                                | `string`                                                            | :heavy_check_mark:                                                  | N/A                                                                 | prompt_aa87e2b1112a455b8deabed784372198                             |
+| `version`                                                           | `int64`                                                             | :heavy_check_mark:                                                  | N/A                                                                 | 1                                                                   |
+| `xOnBehalfOf`                                                       | `*string`                                                           | :heavy_minus_sign:                                                  | Optional external end-user identifier forwarded by the API gateway. |                                                                     |
+| `opts`                                                              | [][operations.Option](../../models/operations/option.md)            | :heavy_minus_sign:                                                  | The options for this request.                                       |                                                                     |
+
+### Response
+
+**[*operations.RestorePromptVersionResponse](../../models/operations/restorepromptversionresponse.md), error**
 
 ### Errors
 
