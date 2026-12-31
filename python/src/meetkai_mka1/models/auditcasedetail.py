@@ -275,6 +275,8 @@ class FinalOutput(BaseModel):
 
 class SafetyReviewTypedDict(TypedDict):
     guardrail_triggered: NotRequired[Nullable[str]]
+    harm_categories: NotRequired[Nullable[List[str]]]
+    r"""The harm categories behind the block (hate, violence, sexual, self_harm). Null when the rule that blocked has no categories."""
     review_required: NotRequired[Nullable[bool]]
     review_reason: NotRequired[Nullable[str]]
     review_queue: NotRequired[Nullable[str]]
@@ -285,6 +287,11 @@ class SafetyReview(BaseModel):
     guardrail_triggered: Annotated[
         OptionalNullable[str], pydantic.Field(alias="guardrailTriggered")
     ] = UNSET
+
+    harm_categories: Annotated[
+        OptionalNullable[List[str]], pydantic.Field(alias="harmCategories")
+    ] = UNSET
+    r"""The harm categories behind the block (hate, violence, sexual, self_harm). Null when the rule that blocked has no categories."""
 
     review_required: Annotated[
         OptionalNullable[bool], pydantic.Field(alias="reviewRequired")
@@ -310,6 +317,7 @@ class SafetyReview(BaseModel):
         optional_fields = set(
             [
                 "guardrailTriggered",
+                "harmCategories",
                 "reviewRequired",
                 "reviewReason",
                 "reviewQueue",
@@ -319,6 +327,7 @@ class SafetyReview(BaseModel):
         nullable_fields = set(
             [
                 "guardrailTriggered",
+                "harmCategories",
                 "reviewRequired",
                 "reviewReason",
                 "reviewQueue",

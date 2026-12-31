@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.34.23 — 2026-12-31
+### Other changes
+* `Sdk.Audit.ExportCases()`: `response.[].HarmCategories` Added
+* `Sdk.Audit.ExportCase()`: `response.safetyReview.HarmCategories` Added
+
 ## v0.34.22 — 2026-12-31
 ### Other changes
 * `Sdk.ComputeSecrets.RotateComputeSecret()`: `request.body.ExpiresAt` Changed

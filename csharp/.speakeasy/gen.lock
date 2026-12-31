@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: ad10c794-49c9-4038-b1eb-c43f5735aee2
 management:
-  docChecksum: f8c0ec0716d85c2dc48b20bbd1dd117e
+  docChecksum: bb5bab48c952b908c5ed11bdbfd0b00f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.34.22
-  configChecksum: 14d45042a59aa540c4bc6ed5f149af9a
+  releaseVersion: 0.34.23
+  configChecksum: 10e49552b1ef71a2d7e4b1730dda51a0
   repoURL: https://github.com/MeetKai/mka1-sdks.git
   repoSubDirectory: csharp
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 83095540-47a5-447a-86f8-19b4ba384fcb
-  pristine_commit_hash: 6bd735ee465bfe607ef4139f699976acf4bf31e5
-  pristine_tree_hash: 6e539ec559b50a53dfede2a715a4ca14b106d02b
+  generation_id: 9e199023-715c-497c-92f0-a5b8acca8cc7
+  pristine_commit_hash: 53b1f4e38f4955d0f2959d46b9a2a94d6ab268c1
+  pristine_tree_hash: 8dc3133182b16a240e4a9051591ea90d392d1031
 features:
   csharp:
     additionalDependencies: 0.1.0
@@ -298,8 +298,8 @@ trackedFiles:
     pristine_git_object: cce1e21a6421938adb63ab09cb47a409fc959897
   src/MeetKai/MKA1/MeetKai.MKA1.csproj:
     id: 0dad393ca1ed
-    last_write_checksum: sha1:83c31cef1befa060063dc63e9538d3d20d533704
-    pristine_git_object: 5e187d4985ae25c25d7cfd0953a9aa7a3cf3ad2e
+    last_write_checksum: sha1:5a8c73f5ee49294af4e88339566dcd62b0f36aa6
+    pristine_git_object: 12d2d946c1e43f3f0162a4c5e55cfc8b34d5b0b3
   src/MeetKai/MKA1/MemoryStores.cs:
     id: c9346fe480fe
     last_write_checksum: sha1:dd87e086cb5ec0fdda6c0d4a005606cd469812f7
@@ -370,8 +370,8 @@ trackedFiles:
     pristine_git_object: 080f4aec26aa87df9380ecdfbc4fbc75ca47f2d9
   src/MeetKai/MKA1/SDKConfig.cs:
     id: 440419b53884
-    last_write_checksum: sha1:40a209fb3507ee6c3494477de542eb003d752574
-    pristine_git_object: c3253467f39c7bf9eadac48b0bdc972cb868e019
+    last_write_checksum: sha1:50d6541b2751470043e85434b6f1137969b1eca7
+    pristine_git_object: 65fdaf27317b611f7ea7f02b46d47e5f05fdd271
   src/MeetKai/MKA1/Sandbox.cs:
     id: af2324fcb429
     last_write_checksum: sha1:1bf2fb2f9ba9e1ac3b2bcc0b57adeb63fffa3299
@@ -1330,8 +1330,8 @@ trackedFiles:
     pristine_git_object: 80b3f8c857d41cbedf437ce71305cd152f6b758e
   src/MeetKai/MKA1/Types/Components/AuditCaseExportRow.cs:
     id: aa45c72691d9
-    last_write_checksum: sha1:6b9dd7789aaa3cdc954624a6c49cf3dca869fd69
-    pristine_git_object: 4dd1175b94125a0099211254dcf4eae78e2e56b1
+    last_write_checksum: sha1:3e837b2ae07716f5f5fea6ad79d8ba3ea485a730
+    pristine_git_object: d82be8df307f9bae63c496f7de1df635b02c84ae
   src/MeetKai/MKA1/Types/Components/AuditCaseTimelineEvent.cs:
     id: f5f66250dd96
     last_write_checksum: sha1:6f8d334b2dbec30f23f2977a0b64f46982b1fdbf
@@ -6986,8 +6986,8 @@ trackedFiles:
     pristine_git_object: 319342a4b341701c5f2b7c8757f7231a68b6110f
   src/MeetKai/MKA1/Types/Components/SafetyReview.cs:
     id: 61ac01fba3d3
-    last_write_checksum: sha1:989d1412bab7761b662f444a1593b61f6328c2b0
-    pristine_git_object: aa2e882186e5efd0918d0d9af4a097af9cc676b4
+    last_write_checksum: sha1:1ba5fab73137b80a6de9f4f74e096a50bd06cf3e
+    pristine_git_object: 072b599e5702a7728eab17de2d6d760050104621
   src/MeetKai/MKA1/Types/Components/SamplingParams.cs:
     id: 3a65780624eb
     last_write_checksum: sha1:fc2793b1dedcfc944faf46a09a2c19e1efe5797f
@@ -23286,8 +23286,8 @@ trackedFiles:
     pristine_git_object: fb25195627c2f9a09462b2f458b08ddb93adc41d
   src/MeetKai/MKA1/Utils/Constants.cs:
     id: 75bce3e6e069
-    last_write_checksum: sha1:a09171b8f77e0bee83351055e7134432e4933b85
-    pristine_git_object: 607670188d6618e505f542f238174c731da116fc
+    last_write_checksum: sha1:78e3e4c5586638b588934de195de80e835cb8103
+    pristine_git_object: a8386af16f860592a318ecd3e6d0081bdf3b034f
   src/MeetKai/MKA1/Utils/DecimalStrConverter.cs:
     id: bb421f012024
     last_write_checksum: sha1:a5d10940fde9723c5795aa200bcca1de32d4b1b6
@@ -33980,4 +33980,7 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: "## Csharp SDK Changes:\n* `Sdk.ComputeSecrets.RotateComputeSecret()`: \n  *  `request.body.ExpiresAt` **Changed**\n"
+releaseNotes: |
+  ## Csharp SDK Changes:
+  * `Sdk.Audit.ExportCases()`:  `response.[].HarmCategories` **Added**
+  * `Sdk.Audit.ExportCase()`:  `response.safetyReview.HarmCategories` **Added**

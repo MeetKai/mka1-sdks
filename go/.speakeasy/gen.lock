@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: f863e27a-eff0-43d5-ac4c-af89c5ae0d43
 management:
-  docChecksum: f8c0ec0716d85c2dc48b20bbd1dd117e
+  docChecksum: bb5bab48c952b908c5ed11bdbfd0b00f
   docVersion: 1.1.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 0.20.22
-  configChecksum: 846f2caacb18e4403d6437572ba7220a
+  releaseVersion: 0.20.23
+  configChecksum: 2adb6a2dc449543e4f60f1616e5e5eee
   repoURL: https://github.com/MeetKai/mka1-sdks
   repoSubDirectory: go
   installationURL: https://github.com/MeetKai/mka1-sdks
 persistentEdits:
-  generation_id: 28dc943b-91ad-4b2e-a1c8-77ef3f865a88
-  pristine_commit_hash: f4990adff11c3a3defa1ffbdf83ecfd306d59b93
-  pristine_tree_hash: 3f371cd6d272b50182abab316f44fdc13691cdc1
+  generation_id: 322a3bc6-875d-471a-99d2-e5b99f0febfe
+  pristine_commit_hash: a6740665d5a570634e9ac03ccc105d135cccefef
+  pristine_tree_hash: 2c965ed8381bff0d8d3d3557424d07f84d4110d3
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4611,8 +4611,8 @@ trackedFiles:
     pristine_git_object: 9d33b724df8d0aa4a55297c6a19846f1295b14f8
   docs/models/components/auditcaseexportrow.md:
     id: cfa9caf1787b
-    last_write_checksum: sha1:e6d93fbf6f52caad9e3c4f4051210ead7f003d5e
-    pristine_git_object: b7503a0fc35cb9ca7a8d71a6814a9d53dae136cc
+    last_write_checksum: sha1:1c97d846b79f8f7bec84fe29f80622d3f3cffded
+    pristine_git_object: e745ffdb5c916e129f9d533d196b7e0459690744
   docs/models/components/auditcasetimelineevent.md:
     id: 38a631532ef5
     last_write_checksum: sha1:6d767876e1968db9aa6caae740dcf1720e8ee2db
@@ -10267,8 +10267,8 @@ trackedFiles:
     pristine_git_object: 488c6db98251c6db6c4c2dda1d3d4a5d7ee80642
   docs/models/components/safetyreview.md:
     id: a3c9f38e1af9
-    last_write_checksum: sha1:bd4eb6566895362777febec45d2ac666a92941bb
-    pristine_git_object: 808262cf5c8d438f86bf14f6a2f608a1e009c0f2
+    last_write_checksum: sha1:4a8ed0d5d521e4e86fae48377f5cac66dfbe70e4
+    pristine_git_object: 968d486e24b9a2fa77087f8353e88a8e652ffbe7
   docs/models/components/samplingparams.md:
     id: f4ae14ad480b
     last_write_checksum: sha1:af83503ea7afdf3a3acc3c705ad663e309e036da
@@ -24459,12 +24459,12 @@ trackedFiles:
     pristine_git_object: 0aa0b7d17f350448bb23b2895931b17dcd6f66eb
   models/components/auditcasedetail.go:
     id: f8dcb5401a81
-    last_write_checksum: sha1:949122d5243370af0f4f330f070c27341ef72395
-    pristine_git_object: 0519cb728cb37ee64c0b05da4415e1cd2c89d147
+    last_write_checksum: sha1:e491fdff40acf156cbc307d5e26b432d3df5eb09
+    pristine_git_object: 35d183ada8ddbb69c5c105b137ad1109c5d313fe
   models/components/auditcaseexportrow.go:
     id: 117bf2c183f3
-    last_write_checksum: sha1:52eb583f2d856f9d78c6eb0a5a3c00b40715533f
-    pristine_git_object: f5171cacf207f5472a60095265278bc1d44201cf
+    last_write_checksum: sha1:038082e7e29639fcd28f3c78aca6f4bf94d9bdcd
+    pristine_git_object: 6ef28eeddb9670a7e28eae1c75d9010c5d8439e2
   models/components/auditcasetimelineevent.go:
     id: 05f82b02d8e7
     last_write_checksum: sha1:352a7b08737e8ec86d5204b4068d4d9e1b31e930
@@ -32043,8 +32043,8 @@ trackedFiles:
     pristine_git_object: 5c7b1b8b18802264013c33bb24c9230bd4a7cf75
   sdk.go:
     id: 8db9b9536b0a
-    last_write_checksum: sha1:ce6d3a42f2f1ca093f818f1dd76dcbd88b7c26c5
-    pristine_git_object: c3faea6464b18f24fe798fdbec0d24bde756e29a
+    last_write_checksum: sha1:c6fe3564fe209473e7c7ad801b4dffbd06fe0933
+    pristine_git_object: 2cb3d50a9e0f4aeaf2b0598ee09511fb80d0535c
   secrets.go:
     id: a7cb06737994
     last_write_checksum: sha1:062181f28ff2f41663907971e4932f139110b1be
@@ -41228,4 +41228,7 @@ examples:
         "200":
           application/json: {"id": "<id>", "prompt_id": "<id>", "version": 916111, "object": "prompt.version", "template": "<value>", "created_by": {"type": "user", "id": "<id>", "api_key_id": "<id>"}, "restored_from": 161154, "created_at": "2026-07-28T21:00:53.688Z"}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `Sdk.ComputeSecrets.RotateComputeSecret()`: \n  *  `request.Body.ExpiresAt` **Changed**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `Sdk.Audit.ExportCases()`:  `response.[].HarmCategories` **Added**
+  * `Sdk.Audit.ExportCase()`:  `response.SafetyReview.HarmCategories` **Added**

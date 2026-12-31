@@ -25,6 +25,7 @@ type AuditCaseExportRow struct {
 	// Recorded serving location (resolved_serving_location). Null when no location was reported or inferred.
 	ServingLocation    optionalnullable.OptionalNullable[string] `json:"servingLocation,omitzero"`
 	GuardrailTriggered any                                       `json:"guardrailTriggered,omitzero"`
+	HarmCategories     any                                       `json:"harmCategories,omitzero"`
 	ReviewRequired     any                                       `json:"reviewRequired,omitzero"`
 	ReviewReason       any                                       `json:"reviewReason,omitzero"`
 	FeedbackRating     any                                       `json:"feedbackRating,omitzero"`
@@ -130,6 +131,13 @@ func (a *AuditCaseExportRow) GetGuardrailTriggered() any {
 		return nil
 	}
 	return a.GuardrailTriggered
+}
+
+func (a *AuditCaseExportRow) GetHarmCategories() any {
+	if a == nil {
+		return nil
+	}
+	return a.HarmCategories
 }
 
 func (a *AuditCaseExportRow) GetReviewRequired() any {

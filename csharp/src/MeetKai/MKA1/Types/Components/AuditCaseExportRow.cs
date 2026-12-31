@@ -68,6 +68,9 @@ namespace MeetKai.MKA1.Types.Components
         [JsonProperty("guardrailTriggered")]
         public object? GuardrailTriggered { get; set; }
 
+        [JsonProperty("harmCategories")]
+        public object? HarmCategories { get; set; }
+
         [JsonProperty("reviewRequired")]
         public object? ReviewRequired { get; set; }
 

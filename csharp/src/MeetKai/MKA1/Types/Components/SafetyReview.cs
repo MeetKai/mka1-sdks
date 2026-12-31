@@ -11,11 +11,18 @@ namespace MeetKai.MKA1.Types.Components
 {
     using MeetKai.MKA1.Utils;
     using Newtonsoft.Json;
+    using System.Collections.Generic;
 
     public class SafetyReview
     {
         [JsonProperty("guardrailTriggered")]
         public string? GuardrailTriggered { get; set; } = null;
+
+        /// <summary>
+        /// The harm categories behind the block (hate, violence, sexual, self_harm). Null when the rule that blocked has no categories.
+        /// </summary>
+        [JsonProperty("harmCategories")]
+        public List<string>? HarmCategories { get; set; } = null;
 
         [JsonProperty("reviewRequired")]
         public bool? ReviewRequired { get; set; } = null;

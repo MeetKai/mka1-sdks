@@ -186,10 +186,23 @@ func (f *FinalOutput) GetText() optionalnullable.OptionalNullable[string] {
 
 type SafetyReview struct {
 	GuardrailTriggered optionalnullable.OptionalNullable[string] `json:"guardrailTriggered,omitzero"`
-	ReviewRequired     optionalnullable.OptionalNullable[bool]   `json:"reviewRequired,omitzero"`
-	ReviewReason       optionalnullable.OptionalNullable[string] `json:"reviewReason,omitzero"`
-	ReviewQueue        optionalnullable.OptionalNullable[string] `json:"reviewQueue,omitzero"`
-	IncidentID         optionalnullable.OptionalNullable[string] `json:"incidentId,omitzero"`
+	// The harm categories behind the block (hate, violence, sexual, self_harm). Null when the rule that blocked has no categories.
+	HarmCategories optionalnullable.OptionalNullable[[]string] `json:"harmCategories,omitzero"`
+	ReviewRequired optionalnullable.OptionalNullable[bool]     `json:"reviewRequired,omitzero"`
+	ReviewReason   optionalnullable.OptionalNullable[string]   `json:"reviewReason,omitzero"`
+	ReviewQueue    optionalnullable.OptionalNullable[string]   `json:"reviewQueue,omitzero"`
+	IncidentID     optionalnullable.OptionalNullable[string]   `json:"incidentId,omitzero"`
+}
+
+func (s SafetyReview) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SafetyReview) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *SafetyReview) GetGuardrailTriggered() optionalnullable.OptionalNullable[string] {
@@ -197,6 +210,13 @@ func (s *SafetyReview) GetGuardrailTriggered() optionalnullable.OptionalNullable
 		return nil
 	}
 	return s.GuardrailTriggered
+}
+
+func (s *SafetyReview) GetHarmCategories() optionalnullable.OptionalNullable[[]string] {
+	if s == nil {
+		return nil
+	}
+	return s.HarmCategories
 }
 
 func (s *SafetyReview) GetReviewRequired() optionalnullable.OptionalNullable[bool] {

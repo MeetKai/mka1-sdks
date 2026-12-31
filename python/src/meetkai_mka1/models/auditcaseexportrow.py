@@ -36,6 +36,7 @@ class AuditCaseExportRowTypedDict(TypedDict):
     serving_location: NotRequired[Nullable[str]]
     r"""Recorded serving location (resolved_serving_location). Null when no location was reported or inferred."""
     guardrail_triggered: NotRequired[Any]
+    harm_categories: NotRequired[Any]
     review_required: NotRequired[Any]
     review_reason: NotRequired[Any]
     feedback_rating: NotRequired[Any]
@@ -92,6 +93,10 @@ class AuditCaseExportRow(BaseModel):
         Optional[Any], pydantic.Field(alias="guardrailTriggered")
     ] = None
 
+    harm_categories: Annotated[
+        Optional[Any], pydantic.Field(alias="harmCategories")
+    ] = None
+
     review_required: Annotated[
         Optional[Any], pydantic.Field(alias="reviewRequired")
     ] = None
@@ -135,6 +140,7 @@ class AuditCaseExportRow(BaseModel):
                 "providerId",
                 "servingLocation",
                 "guardrailTriggered",
+                "harmCategories",
                 "reviewRequired",
                 "reviewReason",
                 "feedbackRating",
