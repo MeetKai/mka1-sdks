@@ -34,6 +34,7 @@ export type AuditCaseExportRow = {
    */
   servingLocation?: string | null | undefined;
   guardrailTriggered?: any | undefined;
+  harmCategories?: any | undefined;
   reviewRequired?: any | undefined;
   reviewReason?: any | undefined;
   feedbackRating?: any | undefined;
@@ -64,6 +65,7 @@ export const AuditCaseExportRow$inboundSchema: z.ZodType<
     providerId: z.nullable(z.string()).optional(),
     servingLocation: z.nullable(z.string()).optional(),
     guardrailTriggered: z.any().optional(),
+    harmCategories: z.any().optional(),
     reviewRequired: z.any().optional(),
     reviewReason: z.any().optional(),
     feedbackRating: z.any().optional(),
@@ -89,6 +91,7 @@ export type AuditCaseExportRow$Outbound = {
   providerId?: string | null | undefined;
   servingLocation?: string | null | undefined;
   guardrailTriggered?: any | undefined;
+  harmCategories?: any | undefined;
   reviewRequired?: any | undefined;
   reviewReason?: any | undefined;
   feedbackRating?: any | undefined;
@@ -119,6 +122,7 @@ export const AuditCaseExportRow$outboundSchema: z.ZodType<
     providerId: z.nullable(z.string()).optional(),
     servingLocation: z.nullable(z.string()).optional(),
     guardrailTriggered: z.any().optional(),
+    harmCategories: z.any().optional(),
     reviewRequired: z.any().optional(),
     reviewReason: z.any().optional(),
     feedbackRating: z.any().optional(),

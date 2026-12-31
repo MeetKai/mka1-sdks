@@ -61,6 +61,10 @@ export type FinalOutput = {
 
 export type SafetyReview = {
   guardrailTriggered?: string | null | undefined;
+  /**
+   * The harm categories behind the block (hate, violence, sexual, self_harm). Null when the rule that blocked has no categories.
+   */
+  harmCategories?: Array<string> | null | undefined;
   reviewRequired?: boolean | null | undefined;
   reviewReason?: string | null | undefined;
   reviewQueue?: string | null | undefined;
@@ -314,6 +318,7 @@ export const SafetyReview$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     guardrailTriggered: z.nullable(z.string()).optional(),
+    harmCategories: z.nullable(z.array(z.string())).optional(),
     reviewRequired: z.nullable(z.boolean()).optional(),
     reviewReason: z.nullable(z.string()).optional(),
     reviewQueue: z.nullable(z.string()).optional(),
@@ -323,6 +328,7 @@ export const SafetyReview$inboundSchema: z.ZodType<
 /** @internal */
 export type SafetyReview$Outbound = {
   guardrailTriggered?: string | null | undefined;
+  harmCategories?: Array<string> | null | undefined;
   reviewRequired?: boolean | null | undefined;
   reviewReason?: string | null | undefined;
   reviewQueue?: string | null | undefined;
@@ -337,6 +343,7 @@ export const SafetyReview$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     guardrailTriggered: z.nullable(z.string()).optional(),
+    harmCategories: z.nullable(z.array(z.string())).optional(),
     reviewRequired: z.nullable(z.boolean()).optional(),
     reviewReason: z.nullable(z.string()).optional(),
     reviewQueue: z.nullable(z.string()).optional(),
