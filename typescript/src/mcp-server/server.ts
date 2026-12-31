@@ -393,6 +393,7 @@ import { tool$llmEvalsRetryFailedRun } from "./tools/llmEvalsRetryFailedRun.js";
 import { tool$llmEvalsTriggerSchedule } from "./tools/llmEvalsTriggerSchedule.js";
 import { tool$llmEvalsUpdateQualityDriftAlert } from "./tools/llmEvalsUpdateQualityDriftAlert.js";
 import { tool$llmEvalsUpdateQualityMonitor } from "./tools/llmEvalsUpdateQualityMonitor.js";
+import { tool$llmEvalsUpdateRun } from "./tools/llmEvalsUpdateRun.js";
 import { tool$llmEvalsUpdateSchedule } from "./tools/llmEvalsUpdateSchedule.js";
 import { tool$llmEvalsUpdateSuite } from "./tools/llmEvalsUpdateSuite.js";
 import { tool$llmEvalsUploadSampleTrajectory } from "./tools/llmEvalsUploadSampleTrajectory.js";
@@ -722,7 +723,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.75.10",
+    version: "0.75.11",
   });
 
   const client = new SDKCore({
@@ -1060,6 +1061,7 @@ export function createMCPServer(deps: {
   tool(tool$llmEvalsCreateRun);
   tool(tool$llmEvalsListRuns);
   tool(tool$llmEvalsGetRun);
+  tool(tool$llmEvalsUpdateRun);
   tool(tool$llmEvalsDeleteRun);
   tool(tool$llmEvalsCancelRun);
   tool(tool$llmEvalsRerunFailedSamples);

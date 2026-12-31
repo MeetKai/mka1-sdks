@@ -453,6 +453,7 @@ export * from "./llmEvalsRetryFailedRun.js";
 export * from "./llmEvalsTriggerSchedule.js";
 export * from "./llmEvalsUpdateQualityDriftAlert.js";
 export * from "./llmEvalsUpdateQualityMonitor.js";
+export * from "./llmEvalsUpdateRun.js";
 export * from "./llmEvalsUpdateSchedule.js";
 export * from "./llmEvalsUpdateSuite.js";
 export * from "./llmEvalsUploadSampleTrajectory.js";

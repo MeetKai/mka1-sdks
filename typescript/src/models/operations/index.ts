@@ -692,6 +692,7 @@ export * from "./updateclusterinvite.js";
 export * from "./updateclusterorgdefaults.js";
 export * from "./updatecompletionfeedback.js";
 export * from "./updatecontentmarking.js";
+export * from "./updateevalrun.js";
 export * from "./updateevalschedule.js";
 export * from "./updateevalsuite.js";
 export * from "./updateextractschema.js";

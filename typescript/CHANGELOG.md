@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.75.11 — 2026-12-31
+### Other changes
+* `sdk.llm.evals.updateRun()`: Added
+
 ## v0.75.10 — 2026-12-31
 ### Other changes
 * `sdk.sandbox.networkPolicies.listVersions()`: Added

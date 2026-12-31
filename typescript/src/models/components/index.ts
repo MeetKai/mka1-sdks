@@ -1080,6 +1080,7 @@ export * from "./updateagenttriggerrequest.js";
 export * from "./updatecatalogmodelrequest.js";
 export * from "./updateclusterdefaultguardrailsorgrequest.js";
 export * from "./updateclusterdefaultguardrailsrequest.js";
+export * from "./updateevalrunrequest.js";
 export * from "./updateevalschedulerequest.js";
 export * from "./updateevalsuiterequest.js";
 export * from "./updatefeedbackresponse.js";

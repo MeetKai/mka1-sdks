@@ -717,6 +717,23 @@ const llmEvalsGetRun =
       )).then((module) => module.llmEvalsGetRun(...args).$inspect()),
     )) as typeof import("../funcs/llmEvalsGetRun.js").llmEvalsGetRun;
 
+let llmEvalsUpdateRun$module:
+  | Promise<typeof import("../funcs/llmEvalsUpdateRun.js")>
+  | undefined;
+const llmEvalsUpdateRun =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/llmEvalsUpdateRun.js").llmEvalsUpdateRun
+    >
+  ) =>
+    new APIPromise(
+      (llmEvalsUpdateRun$module ??= import("../funcs/llmEvalsUpdateRun.js")
+        .catch((error: unknown) => {
+          llmEvalsUpdateRun$module = undefined;
+          throw error;
+        })).then((module) => module.llmEvalsUpdateRun(...args).$inspect()),
+    )) as typeof import("../funcs/llmEvalsUpdateRun.js").llmEvalsUpdateRun;
+
 let llmEvalsDeleteRun$module:
   | Promise<typeof import("../funcs/llmEvalsDeleteRun.js")>
   | undefined;
@@ -1707,6 +1724,23 @@ export class Evals extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetEvalRunResponseBody> {
     return unwrapAsync(llmEvalsGetRun(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update an eval run's metadata
+   *
+   * @remarks
+   * Merges `metadata` into the stored metadata of a finished eval run: a key with a string value is added or replaced, a key with `null` is removed, and a key that is not sent is kept. Use it to record a fact about how an existing run was made, such as `reasoning_effort` or `model_parameters`, without importing the run again. Nothing else on the run changes: status, scores, samples and timestamps stay as they are. A run that is queued, in progress, finalizing or cancelling answers 409. Keys the gateway sets itself (`import_source`, `hf_repo`, `hf_revision`, `hf_path`, `hf_path_sha256`, `source_metric`, `source_metrics`, `source_metrics_truncated`, `import_idempotency_key`, `_failed_sample_rerun_snapshot`) cannot be changed and answer 400.
+   */
+  async updateRun(
+    request: operations.UpdateEvalRunRequest,
+    options?: RequestOptions,
+  ): Promise<operations.UpdateEvalRunResponseBody> {
+    return unwrapAsync(llmEvalsUpdateRun(
       this,
       request,
       options,
