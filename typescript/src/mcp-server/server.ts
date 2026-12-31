@@ -658,9 +658,13 @@ import { tool$sandboxList } from "./tools/sandboxList.js";
 import { tool$sandboxListBrowserFiles } from "./tools/sandboxListBrowserFiles.js";
 import { tool$sandboxNetworkPoliciesEffective } from "./tools/sandboxNetworkPoliciesEffective.js";
 import { tool$sandboxNetworkPoliciesGet } from "./tools/sandboxNetworkPoliciesGet.js";
+import { tool$sandboxNetworkPoliciesListVersions } from "./tools/sandboxNetworkPoliciesListVersions.js";
+import { tool$sandboxNetworkPoliciesRestoreVersion } from "./tools/sandboxNetworkPoliciesRestoreVersion.js";
 import { tool$sandboxNetworkPoliciesSet } from "./tools/sandboxNetworkPoliciesSet.js";
 import { tool$sandboxProxyBrowserPortRequest } from "./tools/sandboxProxyBrowserPortRequest.js";
 import { tool$sandboxResourcePoliciesGet } from "./tools/sandboxResourcePoliciesGet.js";
+import { tool$sandboxResourcePoliciesListVersions } from "./tools/sandboxResourcePoliciesListVersions.js";
+import { tool$sandboxResourcePoliciesRestoreVersion } from "./tools/sandboxResourcePoliciesRestoreVersion.js";
 import { tool$sandboxResourcePoliciesSet } from "./tools/sandboxResourcePoliciesSet.js";
 import { tool$sandboxRunCode } from "./tools/sandboxRunCode.js";
 import { tool$sandboxRunCommand } from "./tools/sandboxRunCommand.js";
@@ -718,7 +722,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "SDK",
-    version: "0.75.9",
+    version: "0.75.10",
   });
 
   const client = new SDKCore({
@@ -1355,8 +1359,12 @@ export function createMCPServer(deps: {
   tool(tool$sandboxNetworkPoliciesEffective);
   tool(tool$sandboxNetworkPoliciesGet);
   tool(tool$sandboxNetworkPoliciesSet);
+  tool(tool$sandboxNetworkPoliciesListVersions);
+  tool(tool$sandboxNetworkPoliciesRestoreVersion);
   tool(tool$sandboxResourcePoliciesGet);
   tool(tool$sandboxResourcePoliciesSet);
+  tool(tool$sandboxResourcePoliciesListVersions);
+  tool(tool$sandboxResourcePoliciesRestoreVersion);
   tool(tool$sandboxEnvironmentsList);
   tool(tool$sandboxEnvironmentsCreate);
   tool(tool$sandboxEnvironmentsGet);

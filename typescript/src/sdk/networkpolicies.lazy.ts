@@ -68,6 +68,46 @@ const sandboxNetworkPoliciesSet =
       ),
     )) as typeof import("../funcs/sandboxNetworkPoliciesSet.js").sandboxNetworkPoliciesSet;
 
+let sandboxNetworkPoliciesListVersions$module:
+  | Promise<typeof import("../funcs/sandboxNetworkPoliciesListVersions.js")>
+  | undefined;
+const sandboxNetworkPoliciesListVersions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxNetworkPoliciesListVersions.js").sandboxNetworkPoliciesListVersions
+    >
+  ) =>
+    new APIPromise(
+      (sandboxNetworkPoliciesListVersions$module ??= import(
+        "../funcs/sandboxNetworkPoliciesListVersions.js"
+      ).catch((error: unknown) => {
+        sandboxNetworkPoliciesListVersions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.sandboxNetworkPoliciesListVersions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/sandboxNetworkPoliciesListVersions.js").sandboxNetworkPoliciesListVersions;
+
+let sandboxNetworkPoliciesRestoreVersion$module:
+  | Promise<typeof import("../funcs/sandboxNetworkPoliciesRestoreVersion.js")>
+  | undefined;
+const sandboxNetworkPoliciesRestoreVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxNetworkPoliciesRestoreVersion.js").sandboxNetworkPoliciesRestoreVersion
+    >
+  ) =>
+    new APIPromise(
+      (sandboxNetworkPoliciesRestoreVersion$module ??= import(
+        "../funcs/sandboxNetworkPoliciesRestoreVersion.js"
+      ).catch((error: unknown) => {
+        sandboxNetworkPoliciesRestoreVersion$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.sandboxNetworkPoliciesRestoreVersion(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/sandboxNetworkPoliciesRestoreVersion.js").sandboxNetworkPoliciesRestoreVersion;
+
 export class NetworkPolicies extends ClientSDK {
   /**
    * Get Effective Network Policy
@@ -114,6 +154,40 @@ export class NetworkPolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.TenantNetworkPolicy> {
     return unwrapAsync(sandboxNetworkPoliciesSet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List tenant network policy versions
+   *
+   * @remarks
+   * Read saved settings for the authenticated organization or team, newest first. Requires the same permission as reading the current policy. Use limit and pass next_page as page to read older versions. Returns 503 while the history is unavailable.
+   */
+  async listVersions(
+    request: operations.ListTenantNetworkPolicyVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.PolicyVersionPageNetworkPolicySnapshot> {
+    return unwrapAsync(sandboxNetworkPoliciesListVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a tenant network policy version
+   *
+   * @remarks
+   * Save an earlier version as a new revision. Requires a browser session and a fresh administrator check. Send expected_revision to reject stale writes. Current policy validation and runner upgrade checks apply. Returns 503 while the history is unavailable.
+   */
+  async restoreVersion(
+    request: operations.RestoreTenantNetworkPolicyVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.TenantNetworkPolicy> {
+    return unwrapAsync(sandboxNetworkPoliciesRestoreVersion(
       this,
       request,
       options,

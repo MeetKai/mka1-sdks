@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.75.10 — 2026-12-31
+### Other changes
+* `sdk.sandbox.networkPolicies.listVersions()`: Added
+* `sdk.sandbox.networkPolicies.restoreVersion()`: Added
+* `sdk.sandbox.resourcePolicies.listVersions()`: Added
+* `sdk.sandbox.resourcePolicies.restoreVersion()`: Added
+
 ## v0.75.9 — 2026-12-31
 ### Other changes
 * `sdk.auth.orgs.listRoleVersions()`: Added

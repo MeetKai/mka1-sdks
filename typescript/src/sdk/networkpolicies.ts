@@ -4,6 +4,8 @@
 
 import { sandboxNetworkPoliciesEffective } from "../funcs/sandboxNetworkPoliciesEffective.js";
 import { sandboxNetworkPoliciesGet } from "../funcs/sandboxNetworkPoliciesGet.js";
+import { sandboxNetworkPoliciesListVersions } from "../funcs/sandboxNetworkPoliciesListVersions.js";
+import { sandboxNetworkPoliciesRestoreVersion } from "../funcs/sandboxNetworkPoliciesRestoreVersion.js";
 import { sandboxNetworkPoliciesSet } from "../funcs/sandboxNetworkPoliciesSet.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -56,6 +58,40 @@ export class NetworkPolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.TenantNetworkPolicy> {
     return unwrapAsync(sandboxNetworkPoliciesSet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List tenant network policy versions
+   *
+   * @remarks
+   * Read saved settings for the authenticated organization or team, newest first. Requires the same permission as reading the current policy. Use limit and pass next_page as page to read older versions. Returns 503 while the history is unavailable.
+   */
+  async listVersions(
+    request: operations.ListTenantNetworkPolicyVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.PolicyVersionPageNetworkPolicySnapshot> {
+    return unwrapAsync(sandboxNetworkPoliciesListVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a tenant network policy version
+   *
+   * @remarks
+   * Save an earlier version as a new revision. Requires a browser session and a fresh administrator check. Send expected_revision to reject stale writes. Current policy validation and runner upgrade checks apply. Returns 503 while the history is unavailable.
+   */
+  async restoreVersion(
+    request: operations.RestoreTenantNetworkPolicyVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.TenantNetworkPolicy> {
+    return unwrapAsync(sandboxNetworkPoliciesRestoreVersion(
       this,
       request,
       options,

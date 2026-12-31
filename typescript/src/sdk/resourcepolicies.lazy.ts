@@ -48,6 +48,46 @@ const sandboxResourcePoliciesSet =
       ),
     )) as typeof import("../funcs/sandboxResourcePoliciesSet.js").sandboxResourcePoliciesSet;
 
+let sandboxResourcePoliciesListVersions$module:
+  | Promise<typeof import("../funcs/sandboxResourcePoliciesListVersions.js")>
+  | undefined;
+const sandboxResourcePoliciesListVersions =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxResourcePoliciesListVersions.js").sandboxResourcePoliciesListVersions
+    >
+  ) =>
+    new APIPromise(
+      (sandboxResourcePoliciesListVersions$module ??= import(
+        "../funcs/sandboxResourcePoliciesListVersions.js"
+      ).catch((error: unknown) => {
+        sandboxResourcePoliciesListVersions$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.sandboxResourcePoliciesListVersions(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/sandboxResourcePoliciesListVersions.js").sandboxResourcePoliciesListVersions;
+
+let sandboxResourcePoliciesRestoreVersion$module:
+  | Promise<typeof import("../funcs/sandboxResourcePoliciesRestoreVersion.js")>
+  | undefined;
+const sandboxResourcePoliciesRestoreVersion =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/sandboxResourcePoliciesRestoreVersion.js").sandboxResourcePoliciesRestoreVersion
+    >
+  ) =>
+    new APIPromise(
+      (sandboxResourcePoliciesRestoreVersion$module ??= import(
+        "../funcs/sandboxResourcePoliciesRestoreVersion.js"
+      ).catch((error: unknown) => {
+        sandboxResourcePoliciesRestoreVersion$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.sandboxResourcePoliciesRestoreVersion(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/sandboxResourcePoliciesRestoreVersion.js").sandboxResourcePoliciesRestoreVersion;
+
 export class ResourcePolicies extends ClientSDK {
   /**
    * Get Tenant Resource Policy
@@ -77,6 +117,40 @@ export class ResourcePolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.TenantResourcePolicy> {
     return unwrapAsync(sandboxResourcePoliciesSet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List tenant resource policy versions
+   *
+   * @remarks
+   * Read saved settings for the authenticated organization or team, newest first. Requires the same permission as reading the current policy. Use limit and pass next_page as page to read older versions. Returns 503 while the history is unavailable.
+   */
+  async listVersions(
+    request: operations.ListTenantResourcePolicyVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.PolicyVersionPageResourcePolicySnapshot> {
+    return unwrapAsync(sandboxResourcePoliciesListVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a tenant resource policy version
+   *
+   * @remarks
+   * Save an earlier version as a new revision. Requires a browser session and a fresh administrator check. Send expected_revision to reject stale writes. Current policy validation and standard sandbox limits apply. Returns 503 while the history is unavailable.
+   */
+  async restoreVersion(
+    request: operations.RestoreTenantResourcePolicyVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.TenantResourcePolicy> {
+    return unwrapAsync(sandboxResourcePoliciesRestoreVersion(
       this,
       request,
       options,

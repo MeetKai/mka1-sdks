@@ -3,6 +3,8 @@
  */
 
 import { sandboxResourcePoliciesGet } from "../funcs/sandboxResourcePoliciesGet.js";
+import { sandboxResourcePoliciesListVersions } from "../funcs/sandboxResourcePoliciesListVersions.js";
+import { sandboxResourcePoliciesRestoreVersion } from "../funcs/sandboxResourcePoliciesRestoreVersion.js";
 import { sandboxResourcePoliciesSet } from "../funcs/sandboxResourcePoliciesSet.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
@@ -38,6 +40,40 @@ export class ResourcePolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<components.TenantResourcePolicy> {
     return unwrapAsync(sandboxResourcePoliciesSet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List tenant resource policy versions
+   *
+   * @remarks
+   * Read saved settings for the authenticated organization or team, newest first. Requires the same permission as reading the current policy. Use limit and pass next_page as page to read older versions. Returns 503 while the history is unavailable.
+   */
+  async listVersions(
+    request: operations.ListTenantResourcePolicyVersionsRequest,
+    options?: RequestOptions,
+  ): Promise<components.PolicyVersionPageResourcePolicySnapshot> {
+    return unwrapAsync(sandboxResourcePoliciesListVersions(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a tenant resource policy version
+   *
+   * @remarks
+   * Save an earlier version as a new revision. Requires a browser session and a fresh administrator check. Send expected_revision to reject stale writes. Current policy validation and standard sandbox limits apply. Returns 503 while the history is unavailable.
+   */
+  async restoreVersion(
+    request: operations.RestoreTenantResourcePolicyVersionRequest,
+    options?: RequestOptions,
+  ): Promise<components.TenantResourcePolicy> {
+    return unwrapAsync(sandboxResourcePoliciesRestoreVersion(
       this,
       request,
       options,
